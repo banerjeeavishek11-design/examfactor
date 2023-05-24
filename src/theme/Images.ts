@@ -1,6 +1,6 @@
 import { ThemeVariables } from '../../@types/theme';
 
-export default function ({}: ThemeVariables) {
+export default function ({ }: ThemeVariables) {
   return {
     logo: require('./assets/images/tom_light.png'),
     sparkles: {
@@ -17,5 +17,12 @@ export default function ({}: ThemeVariables) {
       send: require('./assets/images/send.png'),
       translate: require('./assets/images/translate.png'),
     },
+    loginScreenImage: {
+      rightArrow: require('./assets/images/rightarrow.png'),
+      dropdown: require('./assets/images/dropdownarrow.png')
+    },
+    categoryScreenArrow: {
+      arrow: require('./assets/images/categoryscreenarrow.png')
+    }
   };
 }

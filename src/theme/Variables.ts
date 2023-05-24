@@ -11,19 +11,31 @@ import { ThemeNavigationColors } from '../../@types/theme';
  * Colors
  */
 export const Colors = {
+  //screenBackgroundColor
+  screenBackgroundColor: '#09070E',
+
   transparent: 'rgba(0,0,0,0)',
   inputBackground: '#FFFFFF',
   white: '#ffffff',
+  black: '#22222D',
   //Typography
   textGray800: '#000000',
   textGray400: '#4D4D4D',
   textGray200: '#A1A1A1',
+  textGray: '#8F8F94',
   primary: '#E14032',
   success: '#28a745',
   error: '#dc3545',
   //ComponentColors
   circleButtonBackground: '#E1E1EF',
   circleButtonColor: '#44427D',
+  //ButtonColor
+  buttonTextColor: '#27D4FA',
+  buttonBackgroundColor: '#7AF4FC',
+  buttonBorderColor: '#7AF4FC',
+
+  //CategoryScreenButtonColor
+  categoryScreenbuttonBackgroundColor: '#222230'
 };
 
 export const NavigationColors: Partial<ThemeNavigationColors> = {
@@ -36,10 +48,12 @@ export const NavigationColors: Partial<ThemeNavigationColors> = {
  * FontSize
  */
 export const FontSize = {
+  small: 12,
   tiny: 14,
-  small: 16,
-  regular: 20,
-  large: 40,
+  extraSmall: 16,
+  regular: 18,
+  large: 20,
+  extraLarge: 32
 };
 
 /**
@@ -55,10 +69,21 @@ export const MetricsSizes = {
   regular,
   large,
 };
+/**
+ * FontWeight
+ */
+export const FontWeight = {
+  small: 400,
+  tiny: 500,
+  regular: 600,
+  large: 700,
+};
+
 
 export default {
   Colors,
   NavigationColors,
   FontSize,
   MetricsSizes,
+  FontWeight
 };
