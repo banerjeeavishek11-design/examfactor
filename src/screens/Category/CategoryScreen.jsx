@@ -8,7 +8,7 @@ const Category = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
 
     const gotoDropdown = () => {
-        navigation.navigate('Dropdown')
+        navigation.navigate('LandingAssessment')
     }
 
 

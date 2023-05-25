@@ -23,7 +23,7 @@ export default function ({ FontSize, Colors, FontWeight }: ThemeVariables) {
     },
     fontSizeExtraLarge: {
       fontSize: FontSize.extraLarge,
-    },
+    },  
     fontWeightSmall: {
       fontWeight: FontWeight.small,
     },

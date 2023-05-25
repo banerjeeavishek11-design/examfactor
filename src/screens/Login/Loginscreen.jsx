@@ -6,12 +6,18 @@ import { useTheme } from '../../hooks';
 import { Dropdown } from '../../components'
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import Ionicons from 'react-native-vector-icons/Ionicons'
-
+import { useNavigation, DrawerActions } from '@react-navigation/native';
+// import LinearGradient from 'react-native-linear-gradient';
 
 const Drawer = createDrawerNavigator();
 
-const Loginscreen = ({ navigation }) => {
+const Loginscreen = () => {
     const { Layout, Images, Fonts } = useTheme();
+    const navigation = useNavigation();
+
+    const handleOpenDrawer = () => {
+        navigation.dispatch(DrawerActions.openDrawer());
+    };
 
     const goToCategoryScreen = () => {
         navigation.navigate('Category')
@@ -19,10 +25,14 @@ const Loginscreen = ({ navigation }) => {
 
     return (
         <View style={styles.container}>
+            <View style={{ display: 'flex', flexDirection: 'row-reverse' }}>
+                <TouchableOpacity onPress={handleOpenDrawer}>
+                    <Ionicons name="menu-outline" size={30} color='white' />
+                </TouchableOpacity>
+            </View>
             <View style={{ paddingLeft: '8%', paddingRight: '8%', marginBottom: "30%" }}>
                 <View style={[styles.welcomeText,]}>
                     <Text style={[Fonts.fontSizeExtraLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>Welcome to Exam Factor!</Text>
-                    <Ionicons name="menu-outline" size={30} color='white'/>
                 </View>
                 <View style={styles.subText}>
                     <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>Top-quality, tech-driven learning resource created by our experts for transformative education.</Text>
@@ -34,14 +44,21 @@ const Loginscreen = ({ navigation }) => {
                     <TextInput style={[styles.mobileNumber, Layout.justifyContentCenter, Fonts.textCenter, { color: Colors.textGray, textAlign: 'left', paddingLeft: '3%' }]} keyboardType="phone-pad" placeholder='Mobile Number' placeholderTextColor="#94939B" ></TextInput>
                 </View>
                 <View style={styles.freeTestButton}>
-                    <TouchableOpacity style={[styles.button, Layout.row]} onPress={goToCategoryScreen}>
-                        <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>TAKE A FREE TEST</Text>
-                        <Image
-                            style={styles.image}
-                            source={Images.loginScreenImage.rightArrow}
-                            resizeMode={'contain'}
-                        />
-                    </TouchableOpacity>
+                    {/* <LinearGradient
+                        colors={['#27D4FA', '#7AF4FC']} // Specify your gradient colors here
+                        start={{ x: 0, y: 0 }} // Gradient start point (0, 0) is top left
+                        end={{ x: 1, y: 0 }} // Gradient end point (1, 0) is top right
+                        style={{ borderRadius: 5 }} // Apply any additional styles
+                    > */}
+                        <TouchableOpacity style={[styles.button, Layout.row]} onPress={goToCategoryScreen}>
+                            <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>TAKE A FREE TEST</Text>
+                            <Image
+                                style={styles.image}
+                                source={Images.loginScreenImage.rightArrow}
+                                resizeMode={'contain'}
+                            />
+                        </TouchableOpacity>
+                    {/* </LinearGradient> */}
                 </View>
             </View>
 

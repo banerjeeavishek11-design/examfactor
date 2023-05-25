@@ -23,6 +23,7 @@ export const Colors = {
   textGray400: '#4D4D4D',
   textGray200: '#A1A1A1',
   textGray: '#8F8F94',
+  seeAllTextColor: '#27D4FA',
   primary: '#E14032',
   success: '#28a745',
   error: '#dc3545',

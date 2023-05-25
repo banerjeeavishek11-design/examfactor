@@ -23,6 +23,13 @@ export default function ({ }: ThemeVariables) {
     },
     categoryScreenArrow: {
       arrow: require('./assets/images/categoryscreenarrow.png')
+    },
+    header: {
+      coin: require('./assets/images/coin.png'),
+      user: require('./assets/images/user.png')
+    },
+    assessment: {
+      seeAllArrow: require('./assets/images/seeallarrow.png')
     }
   };
 }
