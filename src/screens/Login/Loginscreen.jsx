@@ -2,35 +2,36 @@ import { StyleSheet, Text, View, TouchableOpacity, TextInput, Image } from 'reac
 import React from 'react'
 import { Colors, FontWeight } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
+// import Dropdown from '../dropdown/Dropdown';
+import { Dropdown } from '../../components'
+import { createDrawerNavigator } from '@react-navigation/drawer';
+import Ionicons from 'react-native-vector-icons/Ionicons'
+
+
+const Drawer = createDrawerNavigator();
 
 const Loginscreen = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
 
-
     const goToCategoryScreen = () => {
         navigation.navigate('Category')
     }
-
 
     return (
         <View style={styles.container}>
             <View style={{ paddingLeft: '8%', paddingRight: '8%', marginBottom: "30%" }}>
                 <View style={[styles.welcomeText,]}>
                     <Text style={[Fonts.fontSizeExtraLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>Welcome to Exam Factor!</Text>
+                    <Ionicons name="menu-outline" size={30} color='white'/>
                 </View>
                 <View style={styles.subText}>
                     <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>Top-quality, tech-driven learning resource created by our experts for transformative education.</Text>
                 </View>
                 <View style={[Layout.row, { marginTop: '30%', width: '100%' }]}>
-                    <View style={[styles.countryCode, Layout.row, Layout.justifyContentBetween]}>
-                        <TextInput style={[{ color: Colors.white, }]}>+91</TextInput>
-                        <Image
-                            style={styles.image1}
-                            source={Images.loginScreenImage.dropdown}
-                            resizeMode={'contain'}
-                        />
+                    <View style={[styles.countryCode,]}>
+                        <Dropdown />
                     </View>
-                    <TextInput style={[styles.mobileNumber, Layout.justifyContentCenter, Fonts.textCenter, { color: Colors.textGray, }]} keyboardType="phone-pad"> Mobile Number </TextInput>
+                    <TextInput style={[styles.mobileNumber, Layout.justifyContentCenter, Fonts.textCenter, { color: Colors.textGray, textAlign: 'left', paddingLeft: '3%' }]} keyboardType="phone-pad" placeholder='Mobile Number' placeholderTextColor="#94939B" ></TextInput>
                 </View>
                 <View style={styles.freeTestButton}>
                     <TouchableOpacity style={[styles.button, Layout.row]} onPress={goToCategoryScreen}>
@@ -64,21 +65,17 @@ const styles = StyleSheet.create({
         marginTop: 5
     },
     countryCode: {
-        width: '34%',
-        height: 48,
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.3)',
-        borderRadius: 12,
-        paddingLeft: '2%',
-        paddingRight: '2%'
+        width: '45%',
+        // minWidth: '44%',
+        // maxWidth: '44%'
     },
     mobileNumber: {
-        width: '62%',
+        width: '50%',
         height: 48,
         borderWidth: 1,
         borderColor: 'rgba(255, 255, 255, 0.3)',
         borderRadius: 12,
-        marginLeft: '4%'
+        marginLeft: '5%'
     },
     freeTestButton: {
         marginTop: '8%',

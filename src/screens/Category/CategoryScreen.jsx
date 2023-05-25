@@ -4,8 +4,14 @@ import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { ScrollView } from 'react-native-gesture-handler';
 
-const Category = () => {
+const Category = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
+
+    const gotoDropdown = () => {
+        navigation.navigate('Dropdown')
+    }
+
+
     return (
         <View style={styles.container}>
             <ScrollView>
@@ -16,7 +22,7 @@ const Category = () => {
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>CUET</Text>
                 </View>
                 <View style={{ paddingRight: '5%', paddingLeft: '5%', }}>
-                    <TouchableOpacity style={[styles.button, Layout.row, Layout.justifyContentBetween]}>
+                    <TouchableOpacity style={[styles.button, Layout.row, Layout.justifyContentBetween]} onPress={gotoDropdown}>
                         <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>Science</Text>
                         <Image
                             style={styles.image}
