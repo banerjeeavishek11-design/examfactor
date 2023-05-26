@@ -41,6 +41,10 @@ const LandingAssesment = () => {
         }
     };
 
+    const goToProductInfositeBeforeEnrollingscreen = () => {
+        navigation.navigate('ProductInfosite');
+    }
+
     return (
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
@@ -60,12 +64,8 @@ const LandingAssesment = () => {
                             </TouchableOpacity>
                         ))}
                     </View>
-
-
-
                 </ScrollView>
             </View>
-
             <ScrollView>
                 <View style={{ paddingLeft: '6%', marginTop: '4%', paddingBottom: '25%' }}>
                     <View>
@@ -88,14 +88,14 @@ const LandingAssesment = () => {
                         </View>
                         <ScrollView horizontal={isHorizontalProduct} showsHorizontalScrollIndicator={false}>
                             {assessmentType.PRODUCT_PURCHASED.card.map((item, id) => (
-                                // <TouchableOpacity key={item.id}>
-                                <View style={isHorizontalProduct ? styles.card : styles.verticalwidth} key={item.id}>
-                                    <View style={[Layout.row, Layout.justifyContentBetween, { padding: '6%' }]}>
-                                        <Text style={[styles.description, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
-                                        <Image source={{ uri: item.image }} style={styles.image} />
+                                <TouchableOpacity key={item.id}>
+                                    <View style={isHorizontalProduct ? styles.card : styles.verticalwidth}>
+                                        <View style={[Layout.row, Layout.justifyContentBetween, { padding: '6%' }]}>
+                                            <Text style={[styles.description, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
+                                            <Image source={{ uri: item.image }} style={styles.image} />
+                                        </View>
                                     </View>
-                                </View>
-                                // </TouchableOpacity>
+                                </TouchableOpacity>
                             ))}
                         </ScrollView>
                     </View>
@@ -144,12 +144,14 @@ const LandingAssesment = () => {
                         </View>
                         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                             {assessmentType.RECOMMENDED.card.map((item) => (
-                                <View style={isHorizontal ? styles.card : styles.verticalwidth} key={item.id}>
-                                    <View style={[Layout.row, Layout.justifyContentBetween, { padding: '6%' }]}>
-                                        <Text style={[styles.description, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
-                                        <Image source={{ uri: item.image }} style={styles.image} />
+                                <TouchableOpacity key={item.id} onPress={goToProductInfositeBeforeEnrollingscreen}>
+                                    <View style={isHorizontal ? styles.card : styles.verticalwidth} key={item.id}>
+                                        <View style={[Layout.row, Layout.justifyContentBetween, { padding: '6%' }]}>
+                                            <Text style={[styles.description, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
+                                            <Image source={{ uri: item.image }} style={styles.image} />
+                                        </View>
                                     </View>
-                                </View>
+                                </TouchableOpacity>
                             ))}
                         </ScrollView>
                     </View>

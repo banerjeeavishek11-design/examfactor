@@ -26,7 +26,8 @@ export default function ({ }: ThemeVariables) {
     },
     header: {
       coin: require('./assets/images/coin.png'),
-      user: require('./assets/images/user.png')
+      user: require('./assets/images/user.png'),
+      backArrow: require('./assets/images/headerback.png')
     },
     assessment: {
       seeAllArrow: require('./assets/images/seeallarrow.png')

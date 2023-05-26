@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View,StatusBar } from 'react-native'
+import { StyleSheet, Text, View, StatusBar } from 'react-native'
 import React from 'react'
 import { Colors } from '../../theme/Variables';
 import { Header } from '../../components'
