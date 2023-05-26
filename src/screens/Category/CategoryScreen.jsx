@@ -3,7 +3,7 @@ import React from 'react'
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { ScrollView } from 'react-native-gesture-handler';
-
+import BottomTabNavigator from '../../navigators/TabNavigator/BottomTabNavigator';
 const Category = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
 
@@ -98,6 +98,9 @@ const Category = ({ navigation }) => {
                     </TouchableOpacity>
                 </View>
             </ScrollView>
+            {/* <View style={{ height: '100%', backgroundColor: '#1C1827', borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
+                <BottomTabNavigator />
+            </View> */}
         </View>
     )
 }

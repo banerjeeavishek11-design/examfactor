@@ -15,6 +15,12 @@ const SidebarUnAuthed = (props) => {
                     props.navigation.navigate('Login');
                 }}
             />
+             {/* <DrawerItem
+                label="BottomTabNavigator"
+                onPress={() => {
+                    props.navigation.navigate('BottomTabNavigator');
+                }}
+            /> */}
         </DrawerContentScrollView>
     )
 }

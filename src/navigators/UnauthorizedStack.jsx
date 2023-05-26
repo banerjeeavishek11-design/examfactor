@@ -4,7 +4,7 @@ import { Login, SidebarUnAuthed } from '../screens'
 import { Dimensions } from 'react-native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-
+import BottomTabNavigator from './TabNavigator/BottomTabNavigator';
 
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -21,14 +21,18 @@ const UnauthorizedStack = () => {
                 }
             }}
             drawerContent={(props) => <SidebarUnAuthed {...props} />}>
+            <Stack.Screen name="BottomTabNavigator"
+                component={BottomTabNavigator}
+                options={{
+                    drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+                    drawerContentContainerStyle: { paddingVertical: 20 },
+                }} />
             <Stack.Screen name="Login"
                 component={Login}
                 options={{
                     drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
                     drawerContentContainerStyle: { paddingVertical: 20 },
                 }} />
-
-
         </Drawer.Navigator>
     )
 }

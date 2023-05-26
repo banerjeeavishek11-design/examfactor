@@ -1,11 +1,11 @@
-import { StyleSheet, Text, View, TouchableOpacity, TextInput, Image } from 'react-native'
+import { StyleSheet, Text, View, TouchableOpacity, TextInput, Image, StatusBar } from 'react-native'
 import React from 'react'
 import { Colors, FontWeight } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 // import Dropdown from '../dropdown/Dropdown';
 import { Dropdown } from '../../components'
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import Ionicons from 'react-native-vector-icons/Ionicons'
+// import Ionicons from 'react-native-vector-icons/Ionicons'
 import { useNavigation, DrawerActions } from '@react-navigation/native';
 // import LinearGradient from 'react-native-linear-gradient';
 
@@ -15,9 +15,9 @@ const Loginscreen = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
 
-    const handleOpenDrawer = () => {
-        navigation.dispatch(DrawerActions.openDrawer());
-    };
+    // const handleOpenDrawer = () => {
+    //     navigation.dispatch(DrawerActions.openDrawer());
+    // };
 
     const goToCategoryScreen = () => {
         navigation.navigate('Category')
@@ -25,14 +25,15 @@ const Loginscreen = () => {
 
     return (
         <View style={styles.container}>
-            <View style={{ display: 'flex', flexDirection: 'row-reverse' }}>
+            <StatusBar backgroundColor="#09070E" barStyle="light-content" />
+            {/* <View style={{ display: 'flex', flexDirection: 'row-reverse' }}>
                 <TouchableOpacity onPress={handleOpenDrawer}>
                     <Ionicons name="menu-outline" size={30} color='white' />
                 </TouchableOpacity>
-            </View>
+            </View> */}
             <View style={{ paddingLeft: '8%', paddingRight: '8%', marginBottom: "30%" }}>
                 <View style={[styles.welcomeText,]}>
-                    <Text style={[Fonts.fontSizeExtraLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>Welcome to Exam Factor!</Text>
+                    <Text style={[Fonts.fontSizeExtraLarge, Fonts.fontWeightLarge, { color: Colors.white, fontFamily: 'Poppins-Thin' }]}>Welcome to Exam Factor!</Text>
                 </View>
                 <View style={styles.subText}>
                     <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>Top-quality, tech-driven learning resource created by our experts for transformative education.</Text>
@@ -50,14 +51,14 @@ const Loginscreen = () => {
                         end={{ x: 1, y: 0 }} // Gradient end point (1, 0) is top right
                         style={{ borderRadius: 5 }} // Apply any additional styles
                     > */}
-                        <TouchableOpacity style={[styles.button, Layout.row]} onPress={goToCategoryScreen}>
-                            <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>TAKE A FREE TEST</Text>
-                            <Image
-                                style={styles.image}
-                                source={Images.loginScreenImage.rightArrow}
-                                resizeMode={'contain'}
-                            />
-                        </TouchableOpacity>
+                    <TouchableOpacity style={[styles.button, Layout.row]} onPress={goToCategoryScreen}>
+                        <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>TAKE A FREE TEST</Text>
+                        <Image
+                            style={styles.image}
+                            source={Images.loginScreenImage.rightArrow}
+                            resizeMode={'contain'}
+                        />
+                    </TouchableOpacity>
                     {/* </LinearGradient> */}
                 </View>
             </View>

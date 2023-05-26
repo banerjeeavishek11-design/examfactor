@@ -11,7 +11,7 @@ const MainNavigator = () => {
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="UnauthorizedStack" component={UnauthorizedStack} />
        <Stack.Screen name="Category" component={Category} />
-       <Stack.Screen name="LandingAssessment" component={LandingAssessment} />
+       {/* <Stack.Screen name="LandingAssessment" component={LandingAssessment} /> */}
       {/* <Stack.Screen name="AuthorizedStack" component={AuthorizedStack} /> */}
     </Stack.Navigator>
   );

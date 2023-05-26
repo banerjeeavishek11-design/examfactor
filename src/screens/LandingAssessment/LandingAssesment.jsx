@@ -5,11 +5,23 @@ import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { Header } from '../../components'
 import { assessmentType } from './AssessmentType';
+import LinearGradient from 'react-native-linear-gradient';
+import { useNavigation, DrawerActions } from '@react-navigation/native';
 
 const LandingAssesment = () => {
     const { Layout, Images, Fonts } = useTheme();
+    const navigation = useNavigation();
     const [isHorizontal, setIsHorizontal] = useState(true);
     const [isHorizontalProduct, setIsHorizontalProduct] = useState(true);
+
+    const buttonsData = [
+        { id: 1, text: 'All', active: true },
+        { id: 2, text: 'Bundle', active: false },
+        { id: 3, text: 'Physics', active: false },
+        { id: 4, text: 'Mathematics', active: false },
+        { id: 5, text: 'Chemistry', active: false },
+
+    ];
 
     const toggleScrollDirection = () => {
         setIsHorizontal(!isHorizontal);
@@ -19,36 +31,53 @@ const LandingAssesment = () => {
         setIsHorizontalProduct(!isHorizontalProduct);
     };
 
+    const handleButtonPress = (id) => {
+        if (id === 1) {
+            navigation.navigate('LandingAssessment');
+        } else if (id === 2) {
+            navigation.navigate('Practice');
+        } else if (id === 3) {
+            navigation.navigate('Home');
+        }
+    };
+
     return (
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-            <View style={{ backgroundColor: '#0D0D1B' }}>
+            <View style={{ backgroundColor: '#0D0D1B', paddingBottom: '3%' }}>
                 <Header />
-            </View>
-            <View style={{ paddingLeft: '6%', paddingRight: '6%', marginTop: '4%' }}>
-                {/* <View style={[Layout.row, Layout.justifyContentBetween]}>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.textGray }]}>PRODUCT PURCHASED</Text>
-                    <View style={[Layout.row]}>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
-                        <Image
-                            style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '5%' }}
-                            source={Images.assessment.seeAllArrow}
-                            resizeMode={'contain'}
-                        />
+                <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+                    <View style={[Layout.row, { paddingLeft: '2%', marginTop: '4%' }]}>
+                        {buttonsData.map((button) => (
+                            <TouchableOpacity
+                                key={button.id}
+                                style={[styles.button, button.active && styles.activeButton]}
+                                onPress={() => handleButtonPress(button.id)}
+                            >
+                                <Text style={[styles.buttonText, button.active && styles.activeButtonText]}>
+                                    {button.text}
+                                </Text>
+                            </TouchableOpacity>
+                        ))}
                     </View>
-                </View> */}
 
-                <ScrollView>
+
+
+                </ScrollView>
+            </View>
+
+            <ScrollView>
+                <View style={{ paddingLeft: '6%', marginTop: '4%', paddingBottom: '25%' }}>
                     <View>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.textGray }]}>{assessmentType.PRODUCT_PURCHASED.name}</Text>
                             <TouchableOpacity onPress={toggleScrollDirectionProduct}>
-                                <Text style={[Fonts.poppinsMedium, styles.viewAllText, { marginRight: '2%' }]} >{isHorizontalProduct ? (
+                                <Text style={[Fonts.poppinsMedium, styles.viewAllText,]} >{isHorizontalProduct ? (
                                     <TouchableOpacity>
                                         <View style={[Layout.row]}>
                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '5%' }}
+                                                style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '4%' }}
                                                 source={Images.assessment.seeAllArrow}
                                                 resizeMode={'contain'}
                                             />
@@ -59,26 +88,52 @@ const LandingAssesment = () => {
                         </View>
                         <ScrollView horizontal={isHorizontalProduct} showsHorizontalScrollIndicator={false}>
                             {assessmentType.PRODUCT_PURCHASED.card.map((item, id) => (
+                                // <TouchableOpacity key={item.id}>
                                 <View style={isHorizontalProduct ? styles.card : styles.verticalwidth} key={item.id}>
                                     <View style={[Layout.row, Layout.justifyContentBetween, { padding: '6%' }]}>
-                                        <Text style={styles.description}>{item.content}</Text>
+                                        <Text style={[styles.description, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
                                         <Image source={{ uri: item.image }} style={styles.image} />
                                     </View>
                                 </View>
+                                // </TouchableOpacity>
                             ))}
                         </ScrollView>
                     </View>
 
-                    <View style={{ marginTop: '5%' }}>
+
+                    <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter]}>
+                        {/* <LinearGradient
+                            colors={['#F0C654', '#F3D678', '#D6BDA6']}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 0 }}
+                            style={{ flex: 1 }}
+                        > */}
+                        <TouchableOpacity style={styles.referAndearnButton}>
+                            <View style={{ padding: '3%' }}>
+                                <View style={[Layout.row,]}>
+                                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
+                                    <Image
+                                        style={{ width: 16, height: 9, marginTop: '2%', marginLeft: '5%', }}
+                                        source={Images.loginScreenImage.rightArrow}
+                                        resizeMode={'contain'}
+                                    />
+                                </View>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
+                            </View>
+                        </TouchableOpacity>
+                        {/* </LinearGradient> */}
+                    </View>
+
+                    <View style={{ marginTop: '4%' }}>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.textGray }]}>{assessmentType.RECOMMENDED.name}</Text>
                             <TouchableOpacity onPress={toggleScrollDirection}>
-                                <Text style={[Fonts.poppinsMedium, styles.viewAllText, { marginRight: '2%' }]} >{isHorizontal ? (
+                                <Text style={[Fonts.poppinsMedium, styles.viewAllText,]} >{isHorizontal ? (
                                     <TouchableOpacity>
                                         <View style={[Layout.row]}>
                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '5%' }}
+                                                style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '4%' }}
                                                 source={Images.assessment.seeAllArrow}
                                                 resizeMode={'contain'}
                                             />
@@ -91,7 +146,7 @@ const LandingAssesment = () => {
                             {assessmentType.RECOMMENDED.card.map((item) => (
                                 <View style={isHorizontal ? styles.card : styles.verticalwidth} key={item.id}>
                                     <View style={[Layout.row, Layout.justifyContentBetween, { padding: '6%' }]}>
-                                        <Text style={styles.description}>{item.content}</Text>
+                                        <Text style={[styles.description, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
                                         <Image source={{ uri: item.image }} style={styles.image} />
                                     </View>
                                 </View>
@@ -103,12 +158,12 @@ const LandingAssesment = () => {
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.textGray }]}>{assessmentType.COMBOS.name}</Text>
                             <TouchableOpacity onPress={toggleScrollDirection}>
-                                <Text style={[Fonts.poppinsMedium, styles.viewAllText, { marginRight: '2%' }]} >{isHorizontal ? (
+                                <Text style={[Fonts.poppinsMedium, styles.viewAllText,]} >{isHorizontal ? (
                                     <TouchableOpacity>
                                         <View style={[Layout.row]}>
                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '5%' }}
+                                                style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '4%' }}
                                                 source={Images.assessment.seeAllArrow}
                                                 resizeMode={'contain'}
                                             />
@@ -121,16 +176,77 @@ const LandingAssesment = () => {
                             {assessmentType.COMBOS.card.map((item) => (
                                 <View style={isHorizontal ? styles.card : styles.verticalwidth} key={item.id}>
                                     <View style={[Layout.row, Layout.justifyContentBetween, { padding: '5%' }]}>
-                                        <Text style={styles.description}>{item.content}</Text>
+                                        <Text style={[styles.description, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
                                         <Image source={{ uri: item.image }} style={styles.image} />
                                     </View>
                                 </View>
                             ))}
                         </ScrollView>
                     </View>
-                </ScrollView >
-            </View>
-        </View>
+
+                    <View style={{ marginTop: '5%' }}>
+                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.textGray }]}>{assessmentType.COMBOS.name}</Text>
+                            <TouchableOpacity onPress={toggleScrollDirection}>
+                                <Text style={[Fonts.poppinsMedium, styles.viewAllText,]} >{isHorizontal ? (
+                                    <TouchableOpacity>
+                                        <View style={[Layout.row]}>
+                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
+                                            <Image
+                                                style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '4%' }}
+                                                source={Images.assessment.seeAllArrow}
+                                                resizeMode={'contain'}
+                                            />
+                                        </View>
+                                    </TouchableOpacity>
+                                ) : 'Close'}</Text>
+                            </TouchableOpacity>
+                        </View>
+                        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                            {assessmentType.COMBOS.card.map((item) => (
+                                <View style={isHorizontal ? styles.card : styles.verticalwidth} key={item.id}>
+                                    <View style={[Layout.row, Layout.justifyContentBetween, { padding: '5%' }]}>
+                                        <Text style={[styles.description, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
+                                        <Image source={{ uri: item.image }} style={styles.image} />
+                                    </View>
+                                </View>
+                            ))}
+                        </ScrollView>
+                    </View>
+
+                    <View style={{ marginTop: '5%' }}>
+                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.textGray }]}>{assessmentType.COMBOS.name}</Text>
+                            <TouchableOpacity onPress={toggleScrollDirection}>
+                                <Text style={[Fonts.poppinsMedium, styles.viewAllText,]} >{isHorizontal ? (
+                                    <TouchableOpacity>
+                                        <View style={[Layout.row]}>
+                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
+                                            <Image
+                                                style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '4%' }}
+                                                source={Images.assessment.seeAllArrow}
+                                                resizeMode={'contain'}
+                                            />
+                                        </View>
+                                    </TouchableOpacity>
+                                ) : 'Close'}</Text>
+                            </TouchableOpacity>
+                        </View>
+                        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                            {assessmentType.COMBOS.card.map((item) => (
+                                <View style={isHorizontal ? styles.card : styles.verticalwidth} key={item.id}>
+                                    <View style={[Layout.row, Layout.justifyContentBetween, { padding: '5%' }]}>
+                                        <Text style={[styles.description, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
+                                        <Image source={{ uri: item.image }} style={styles.image} />
+                                    </View>
+                                </View>
+                            ))}
+                        </ScrollView>
+                    </View>
+
+                </View>
+            </ScrollView >
+        </View >
     )
 }
 
@@ -159,7 +275,7 @@ const styles = StyleSheet.create({
     card: {
         backgroundColor: '#222230',
         borderRadius: 16,
-        margin: 5,
+        // margin: 5,
         width: 241,
         height: 'auto',
         borderWidth: 1,
@@ -190,16 +306,11 @@ const styles = StyleSheet.create({
         marginLeft: '2%'
     },
     description: {
-        fontSize: 14,
         fontFamily: 'Poppins-Regular',
-        fontWeight: '400',
-        lineHeight: 21,
-        color: '#3A3A3A',
         marginTop: '3%',
         height: '90',
         width: '60%',
         flexWrap: 'wrap'
-
     },
     verticalwidth: {
         backgroundColor: 'white',
@@ -209,5 +320,49 @@ const styles = StyleSheet.create({
         borderColor: '#E2E2E2',
         borderWidth: 1,
         elevation: 2
-    }
+    },
+    referAndearnButton: {
+        width: '95%',
+        height: 67,
+        borderRadius: 16,
+        backgroundColor: '#F0C654',
+        marginTop: '5%',
+        marginLeft: '1%',
+        marginRight: '4%'
+    },
+    linearGradient: {
+        flex: 1,
+        paddingLeft: 15,
+        paddingRight: 15,
+        borderRadius: 5
+    },
+    buttonText: {
+        fontSize: 18,
+        fontFamily: 'Gill Sans',
+        textAlign: 'center',
+        margin: 10,
+        color: '#ffffff',
+        backgroundColor: 'transparent',
+    },
+    button: {
+        height: 42,
+        borderRadius: 12,
+        backgroundColor: '#22222F',
+        paddingLeft: 20,
+        paddingRight: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+        margin: 6,
+        borderWidth: 1,
+        borderColor: '#22222F',
+    },
+    activeButton: {
+        borderColor: '#27D4FA',
+    },
+    buttonText: {
+        color: '#94939B',
+    },
+    activeButtonText: {
+        color: '#27D4FA',
+    },
 })
