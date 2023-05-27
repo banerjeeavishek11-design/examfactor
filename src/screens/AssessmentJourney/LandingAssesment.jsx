@@ -13,15 +13,21 @@ const LandingAssesment = () => {
     const navigation = useNavigation();
     const [isHorizontal, setIsHorizontal] = useState(true);
     const [isHorizontalProduct, setIsHorizontalProduct] = useState(true);
-
-    const buttonsData = [
+    const [buttons, setButtons] = useState([
         { id: 1, text: 'All', active: true },
         { id: 2, text: 'Bundle', active: false },
         { id: 3, text: 'Physics', active: false },
         { id: 4, text: 'Mathematics', active: false },
         { id: 5, text: 'Chemistry', active: false },
+    ]);
+    // const buttonsData = [
+    //     { id: 1, text: 'All', active: true },
+    //     { id: 2, text: 'Bundle', active: false },
+    //     { id: 3, text: 'Physics', active: false },
+    //     { id: 4, text: 'Mathematics', active: false },
+    //     { id: 5, text: 'Chemistry', active: false },
 
-    ];
+    // ];
 
     const toggleScrollDirection = () => {
         setIsHorizontal(!isHorizontal);
@@ -31,15 +37,26 @@ const LandingAssesment = () => {
         setIsHorizontalProduct(!isHorizontalProduct);
     };
 
+    // const handleButtonPress = (id) => {
+    //     if (id === 1) {
+    //         navigation.navigate('LandingAssessment');
+    //     } else if (id === 2) {
+    //         navigation.navigate('Practice');
+    //     } else if (id === 3) {
+    //         navigation.navigate('Home');
+    //     }
+    // };
+
     const handleButtonPress = (id) => {
-        if (id === 1) {
-            navigation.navigate('LandingAssessment');
-        } else if (id === 2) {
-            navigation.navigate('Practice');
-        } else if (id === 3) {
-            navigation.navigate('Home');
-        }
+        setButtons((prevButtons) =>
+            prevButtons.map((button) => ({
+                ...button,
+                active: button.id === id,
+            }))
+        );
     };
+
+
 
     const goToProductInfositeBeforeEnrollingscreen = () => {
         navigation.navigate('ProductInfosite');
@@ -52,13 +69,32 @@ const LandingAssesment = () => {
                 <Header />
                 <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
                     <View style={[Layout.row, { paddingLeft: '2%', marginTop: '4%' }]}>
-                        {buttonsData.map((button) => (
+                        {/* {buttonsData.map((button) => (
                             <TouchableOpacity
                                 key={button.id}
                                 style={[styles.button, button.active && styles.activeButton]}
                                 onPress={() => handleButtonPress(button.id)}
                             >
                                 <Text style={[styles.buttonText, button.active && styles.activeButtonText]}>
+                                    {button.text}
+                                </Text>
+                            </TouchableOpacity>
+                        ))} */}
+                        {buttons.map((button) => (
+                            <TouchableOpacity
+                                key={button.id}
+                                style={[
+                                    styles.button,
+                                    button.active && styles.activeButton,
+                                ]}
+                                onPress={() => handleButtonPress(button.id)}
+                            >
+                                <Text
+                                    style={[
+                                        styles.buttonText,
+                                        button.active && styles.activeButtonText,
+                                    ]}
+                                >
                                     {button.text}
                                 </Text>
                             </TouchableOpacity>

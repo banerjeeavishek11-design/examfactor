@@ -14,7 +14,7 @@ const ProductInfositeBeforeEnrolling = () => {
                     <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                         <Image
                             style={{ width: 7, height: 9, }}
-                            source={Images.header.backArrow}
+                            source={Images.assessment.seeAllArrow}
                             resizeMode={'contain'}
                         />
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '12%' }]}>Back</Text>
