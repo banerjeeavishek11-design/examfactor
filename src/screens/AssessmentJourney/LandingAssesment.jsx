@@ -7,6 +7,7 @@ import { Header } from '../../components'
 import { assessmentType } from './AssessmentType';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
+import Rightarrow from 'react-native-vector-icons/FontAwesome5';
 
 const LandingAssesment = () => {
     const { Layout, Images, Fonts } = useTheme();
@@ -55,8 +56,6 @@ const LandingAssesment = () => {
             }))
         );
     };
-
-
 
     const goToProductInfositeBeforeEnrollingscreen = () => {
         navigation.navigate('ProductInfosite');
@@ -113,7 +112,7 @@ const LandingAssesment = () => {
                                         <View style={[Layout.row]}>
                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '4%' }}
+                                                style={{ width: 7, height: 9, marginTop: '8%', marginLeft: '4%' }}
                                                 source={Images.assessment.seeAllArrow}
                                                 resizeMode={'contain'}
                                             />
@@ -146,13 +145,14 @@ const LandingAssesment = () => {
                         > */}
                         <TouchableOpacity style={styles.referAndearnButton}>
                             <View style={{ padding: '3%' }}>
-                                <View style={[Layout.row,]}>
+                                <View style={[Layout.row, Layout.justifyContentBetween,{marginRight:'3%'}]}>
                                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
-                                    <Image
-                                        style={{ width: 16, height: 9, marginTop: '2%', marginLeft: '5%', }}
+                                    {/* <Image
+                                        style={{ width: 16, height: 10, marginTop: '2%', marginLeft: '5%', }}
                                         source={Images.loginScreenImage.rightArrow}
                                         resizeMode={'contain'}
-                                    />
+                                    /> */}
+                                      <Rightarrow name="arrow-right" color={'black'} size={18} style={{ marginRight: '2%' }} />
                                 </View>
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
                             </View>
@@ -169,7 +169,7 @@ const LandingAssesment = () => {
                                         <View style={[Layout.row]}>
                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '4%' }}
+                                                style={{ width: 7, height: 9, marginTop: '8%', marginLeft: '4%' }}
                                                 source={Images.assessment.seeAllArrow}
                                                 resizeMode={'contain'}
                                             />
@@ -201,7 +201,7 @@ const LandingAssesment = () => {
                                         <View style={[Layout.row]}>
                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '4%' }}
+                                                style={{ width: 7, height: 9, marginTop: '8%', marginLeft: '4%' }}
                                                 source={Images.assessment.seeAllArrow}
                                                 resizeMode={'contain'}
                                             />
@@ -231,7 +231,7 @@ const LandingAssesment = () => {
                                         <View style={[Layout.row]}>
                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '4%' }}
+                                                style={{ width: 7, height: 9, marginTop: '8%', marginLeft: '4%' }}
                                                 source={Images.assessment.seeAllArrow}
                                                 resizeMode={'contain'}
                                             />
@@ -261,7 +261,7 @@ const LandingAssesment = () => {
                                         <View style={[Layout.row]}>
                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginTop: '6%', marginLeft: '4%' }}
+                                                style={{ width: 7, height: 9, marginTop: '8%', marginLeft: '4%' }}
                                                 source={Images.assessment.seeAllArrow}
                                                 resizeMode={'contain'}
                                             />
@@ -313,7 +313,9 @@ const styles = StyleSheet.create({
     card: {
         backgroundColor: '#222230',
         borderRadius: 16,
-        // margin: 5,
+        margin: 12,
+        marginLeft: 0,
+        marginTop: 0,
         width: 241,
         height: 'auto',
         borderWidth: 1,
@@ -364,7 +366,7 @@ const styles = StyleSheet.create({
         height: 67,
         borderRadius: 16,
         backgroundColor: '#F0C654',
-        marginTop: '5%',
+        marginTop: '2%',
         marginLeft: '1%',
         marginRight: '4%'
     },

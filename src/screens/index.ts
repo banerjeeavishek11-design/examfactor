@@ -8,3 +8,5 @@ export { default as LandingAssessment } from './AssessmentJourney/LandingAssesme
 export { default as Home } from './Home/Home';
 export { default as Practice } from './PracticeJourney/LandingPractice';
 export { default as ProductInfosite } from './AssessmentJourney/ProductInfositeBeforeEnrolling';
+export { default as ProductInfositeAfterEnroll } from './AssessmentJourney/ProductInfositeAfterEnrolling';
+export { default as Instructions } from './AssessmentJourney/Instructions';

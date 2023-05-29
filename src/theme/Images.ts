@@ -30,7 +30,10 @@ export default function ({ }: ThemeVariables) {
       backArrow: require('./assets/images/headerback.png')
     },
     assessment: {
-      seeAllArrow: require('./assets/images/seeallarrow.png')
+      seeAllArrow: require('./assets/images/seeallarrow.png'),
+      physics: require('./assets/images/physicsimage.png'),
+      downarrow: require('./assets/images/downarrow.png'),
+      lock: require('./assets/images/lock.png')
     }
   };
 }
