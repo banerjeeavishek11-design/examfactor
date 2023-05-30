@@ -22,16 +22,40 @@ export default function <C>({ Colors, Gutters, Layout }: CommonParams<C>) {
     fill: Colors.circleButtonColor,
   };
 
+  const outline = {
+    ...base,
+    backgroundColor: Colors.transparent,
+    borderWidth: 2,
+    borderColor: Colors.primary,
+  };
+
+  const commonButton = {
+    flex: 1,
+    borderRadius: 16,
+    ...Layout.row,
+    ...Layout.justifyContentBetween,
+    ...Layout.alignItemsCenter,
+    backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+    borderWidth: 1,
+    padding: '5%',
+    height: 'auto',
+    width: '100%',
+    marginTop: '3%'
+  }
+
+
   return StyleSheet.create({
     base,
     rounded,
     circle,
-    outline: {
-      ...base,
-      backgroundColor: Colors.transparent,
-      borderWidth: 2,
-      borderColor: Colors.primary,
-    },
+    outline,
+    commonButton,
+    // outline: {
+    //   ...base,
+    //   backgroundColor: Colors.transparent,
+    //   borderWidth: 2,
+    //   borderColor: Colors.primary,
+    // },
     outlineRounded: {
       ...rounded,
       backgroundColor: Colors.transparent,

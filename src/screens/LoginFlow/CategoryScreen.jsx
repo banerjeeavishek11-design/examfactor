@@ -1,16 +1,50 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native'
 import React from 'react'
-import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
+import { Colors } from '../../theme/Variables';
 import { ScrollView } from 'react-native-gesture-handler';
-import BottomTabNavigator from '../../navigators/TabNavigator/BottomTabNavigator';
+import { CommonButton } from '../../theme';
+import Rightarrow from 'react-native-vector-icons/AntDesign';
+
+const buttons = {
+    CUET: {
+        name: 'CUET',
+        buttonDetails: [
+            { id: 1, title: 'Science' },
+            { id: 2, title: 'Commerce' },
+            { id: 3, title: 'Humanities' },
+            { id: 4, title: 'Compulsary' },
+        ]
+    },
+    CBSE: {
+        name: 'CBSE',
+        buttonDetails: [
+            { id: 5, title: 'Class IX' },
+            { id: 6, title: 'Class X' },
+        ]
+    },
+    ICSE: {
+        name: 'ICSE',
+        buttonDetails: [
+            { id: 7, title: 'Class IX' },
+            { id: 8, title: 'Class X' },
+        ]
+    },
+    ICSE: {
+        name: 'ICSE',
+        buttonDetails: [
+            { id: 7, title: 'Class IX' },
+            { id: 8, title: 'Class X' },
+        ]
+    },
+}
+
 const Category = ({ navigation }) => {
-    const { Layout, Images, Fonts } = useTheme();
+    const { Layout, Images, Fonts, Common } = useTheme();
 
     const gotoDropdown = () => {
         navigation.navigate('LandingAssessment')
     }
-
 
     return (
         <View style={styles.container}>
@@ -19,93 +53,72 @@ const Category = ({ navigation }) => {
                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>Choose your category</Text>
                 </View>
                 <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>CUET</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.CUET.name}</Text>
                 </View>
                 <View style={{ paddingRight: '5%', paddingLeft: '5%', }}>
-                    <TouchableOpacity style={[styles.button, Layout.row, Layout.justifyContentBetween]} onPress={gotoDropdown}>
-                        <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>Science</Text>
-                        <Image
-                            style={styles.image}
-                            source={Images.categoryScreenArrow.arrow}
-                            resizeMode={'contain'}
-                        />
-                    </TouchableOpacity>
-                    <TouchableOpacity style={[styles.button, Layout.row, Layout.justifyContentBetween]}>
-                        <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>Commerce</Text>
-                        <Image
-                            style={styles.image}
-                            source={Images.categoryScreenArrow.arrow}
-                            resizeMode={'contain'}
-                        />
-                    </TouchableOpacity>
-                    <TouchableOpacity style={[styles.button, Layout.row, Layout.justifyContentBetween]}>
-                        <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>Humanities</Text>
-                        <Image
-                            style={styles.image}
-                            source={Images.categoryScreenArrow.arrow}
-                            resizeMode={'contain'}
-                        />
-                    </TouchableOpacity>
-                    <TouchableOpacity style={[styles.button, Layout.row, Layout.justifyContentBetween]}>
-                        <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>Compulsory</Text>
-                        <Image
-                            style={styles.image}
-                            source={Images.categoryScreenArrow.arrow}
-                            resizeMode={'contain'}
-                        />
-                    </TouchableOpacity>
+                    {buttons.CUET.buttonDetails.map((ele) =>
+                        <View key={ele.id}>
+                            <CommonButton title={ele.title}
+                                subTitle={ele.subtitle}
+                                onPress={gotoDropdown}
+                                icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
+                                titleColor={Colors.white}
+                            // subTitleColor={Colors.buttonTextColor}
+                            />
+                        </View>
+                    )}
                 </View>
                 <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>CBSE</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.CBSE.name}</Text>
                 </View>
                 <View style={{ paddingRight: '5%', paddingLeft: '5%', }}>
-                    <TouchableOpacity style={[styles.button, Layout.row, Layout.justifyContentBetween]}>
-                        <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>Class IX</Text>
-                        <Image
-                            style={styles.image}
-                            source={Images.categoryScreenArrow.arrow}
-                            resizeMode={'contain'}
-                        />
-                    </TouchableOpacity>
-                    <TouchableOpacity style={[styles.button, Layout.row, Layout.justifyContentBetween]}>
-                        <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>Class X</Text>
-                        <Image
-                            style={styles.image}
-                            source={Images.categoryScreenArrow.arrow}
-                            resizeMode={'contain'}
-                        />
-                    </TouchableOpacity>
+                    {buttons.CBSE.buttonDetails.map((ele) =>
+                        <View key={ele.id}>
+                            <CommonButton title={ele.title}
+                                subTitle={ele.subtitle}
+                                onPress={() => console.log('category')}
+                                icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
+                                titleColor={Colors.white}
+                            />
+                        </View>
+                    )}
                 </View>
                 <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>ICSE</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.ICSE.name}</Text>
                 </View>
                 <View style={{ paddingRight: '5%', paddingLeft: '5%', paddingBottom: '5%' }}>
-                    <TouchableOpacity style={[styles.button, Layout.row, Layout.justifyContentBetween]}>
-                        <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>Class IX</Text>
-                        <Image
-                            style={styles.image}
-                            source={Images.categoryScreenArrow.arrow}
-                            resizeMode={'contain'}
-                        />
-                    </TouchableOpacity>
-                    <TouchableOpacity style={[styles.button, Layout.row, Layout.justifyContentBetween]}>
-                        <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>Class X</Text>
-                        <Image
-                            style={styles.image}
-                            source={Images.categoryScreenArrow.arrow}
-                            resizeMode={'contain'}
-                        />
-                    </TouchableOpacity>
+                    {buttons.ICSE.buttonDetails.map((ele) =>
+                        <View key={ele.id}>
+                            <CommonButton title={ele.title}
+                                subTitle={ele.subtitle}
+                                onPress={() => console.log('category')}
+                                icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
+                                titleColor={Colors.white}
+                            />
+                        </View>
+                    )}
+                </View>
+                <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.ICSE.name}</Text>
+                </View>
+                <View style={{ paddingRight: '5%', paddingLeft: '5%', paddingBottom: '5%' }}>
+                    {buttons.ICSE.buttonDetails.map((ele) =>
+                        <View key={ele.id}>
+                            <CommonButton title={ele.title}
+                                subTitle={ele.subtitle}
+                                onPress={() => console.log('category')}
+                                icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
+                                titleColor={Colors.white}
+                            />
+                        </View>
+                    )}
                 </View>
             </ScrollView>
-            {/* <View style={{ height: '100%', backgroundColor: '#1C1827', borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
-                <BottomTabNavigator />
-            </View> */}
         </View>
     )
 }
 
-export default Category
+export default Category;
 
 const styles = StyleSheet.create({
     container: {
@@ -132,7 +145,11 @@ const styles = StyleSheet.create({
         width: 25,
         height: 12,
         marginLeft: '4%',
-
+    },
+    textstyle: {
+        fontSize: 14,
+        fontWeight: 700,
+        color: Colors.white
     }
 
 })

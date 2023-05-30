@@ -33,7 +33,7 @@ const Loginscreen = () => {
             </View> */}
             <View style={{ paddingLeft: '8%', paddingRight: '8%', marginBottom: "30%" }}>
                 <View style={[styles.welcomeText,]}>
-                    <Text style={[Fonts.fontSizeExtraLarge, Fonts.fontWeightLarge, { color: Colors.white, fontFamily: 'Poppins-Thin' }]}>Welcome to Exam Factor!</Text>
+                    <Text style={[Fonts.fontSizeExtraLarge, Fonts.fontWeightLarge, { color: Colors.white, }]}>Welcome to Exam Factor!</Text>
                 </View>
                 <View style={styles.subText}>
                     <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>Top-quality, tech-driven learning resource created by our experts for transformative education.</Text>

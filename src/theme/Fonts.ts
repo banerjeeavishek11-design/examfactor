@@ -23,7 +23,7 @@ export default function ({ FontSize, Colors, FontWeight }: ThemeVariables) {
     },
     fontSizeExtraLarge: {
       fontSize: FontSize.extraLarge,
-    },  
+    },
     fontWeightSmall: {
       fontWeight: FontWeight.small,
     },
@@ -82,5 +82,17 @@ export default function ({ FontSize, Colors, FontWeight }: ThemeVariables) {
       fontFamily: 'lobster',
       fontWeight: FontWeight.large,
     },
+    poppinsRegular: {
+      fontFamily: 'Poppins-Regular',
+    },
+    poppinsMedium: {
+      fontFamily: 'Poppins-Medium',
+    },
+    poppinsBlack: {
+      fontFamily: 'Poppins-Black',
+    },
+    poppinsItalic: {
+      fontFamily: 'Poppins-Italic'
+    }
   });
 }

@@ -8,6 +8,8 @@ import { assessmentType } from './AssessmentType';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
 import Rightarrow from 'react-native-vector-icons/FontAwesome5';
+import { CommonButton } from '../../theme';
+
 
 const LandingAssesment = () => {
     const { Layout, Images, Fonts } = useTheme();
@@ -145,14 +147,14 @@ const LandingAssesment = () => {
                         > */}
                         <TouchableOpacity style={styles.referAndearnButton}>
                             <View style={{ padding: '3%' }}>
-                                <View style={[Layout.row, Layout.justifyContentBetween,{marginRight:'3%'}]}>
+                                <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
                                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
                                     {/* <Image
                                         style={{ width: 16, height: 10, marginTop: '2%', marginLeft: '5%', }}
                                         source={Images.loginScreenImage.rightArrow}
                                         resizeMode={'contain'}
                                     /> */}
-                                      <Rightarrow name="arrow-right" color={'black'} size={18} style={{ marginRight: '2%' }} />
+                                    <Rightarrow name="arrow-right" color={'black'} size={18} style={{ marginRight: '2%' }} />
                                 </View>
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
                             </View>

@@ -93,18 +93,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                         </View>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.textGray }]}>Launching on May 20, 2022</Text>
                     </View>
-                    <View>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '8%' }]}>The Questions in pack umbrella all the Topics & concepts of Physics as per the CUET syllabus.
-                            The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online.
-                            These tests will be available till 3 months from unlocking the test.
-                            1 Mock & 1 Diagnostic is already Live</Text>
-                    </View>
-                    <View style={styles.textCard}>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Highlights</Text>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '2%', marginTop: '2%' }]}>. Complete CUET Syllabus will be covered. </Text>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '2%', marginTop: '2%' }]}>. We will cover Physics </Text>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '2%', marginTop: '2%' }]}>. Scheduled tests will be held.  </Text>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '2%', marginTop: '2%' }]}>.The complete course will be accessible to all the students until the CUET 2024 exams. </Text>
+                    <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%' }]}>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>View Details</Text>
+                        <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '2%' }} />
                     </View>
                     <View style={[Layout.row, Layout.justifyContentBetween, { marginTop: '8%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Contents</Text>
@@ -144,6 +135,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                                 </View>
                                 <View>
                                     <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, }]}>20 Questions •  30 mins</Text>
+                                </View>
+                                <View style={styles.progressBar}>
+
                                 </View>
                             </TouchableOpacity>
                             <TouchableOpacity style={[styles.button]}>
@@ -220,13 +214,14 @@ const styles = StyleSheet.create({
         // alignItems: 'center',
         // justifyContent: 'center',
         backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+        // backgroundColor:'lightblue',
         width: '100%',
         height: 67,
         borderWidth: 1,
         paddingTop: '3%',
         paddingLeft: '4%',
         paddingRight: '4%',
-        marginTop: '3%'
+        marginTop: '3%',
     },
     btnText: {
         color: 'white',
@@ -297,4 +292,11 @@ const styles = StyleSheet.create({
     activeButtonText: {
         color: '#27D4FA',
     },
+    progressBar: {
+        position: 'absolute',
+        bottom: 0,
+        height: 2,
+        backgroundColor: Colors.error,
+        width: '20%'
+    }
 })

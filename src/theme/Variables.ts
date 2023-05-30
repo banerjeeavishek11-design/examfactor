@@ -80,7 +80,6 @@ export const FontWeight = {
   large: 700,
 };
 
-
 export default {
   Colors,
   NavigationColors,

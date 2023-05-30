@@ -5,8 +5,41 @@ import { useTheme } from '../../hooks';
 import { useRoute } from '@react-navigation/native';
 import Downarrow from 'react-native-vector-icons/FontAwesome';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Cipher } from 'crypto';
+import { CommonButton } from '../../theme';
+import Lock from 'react-native-vector-icons/MaterialIcons';
 
+const buttons = {
+    DIAGNOSTIC: {
+        name: 'DIAGNOSTIC',
+        buttonDetails: [
+            { id: 1, title: 'Science  -  Thermodynamics', subTitle: '20 Questions •  30 mins' },
+            { id: 2, title: 'Physics  -  Magnetism', subTitle: '20 Questions •  30 mins' },
+        ]
+    },
+    MOCKS: {
+        name: 'MOCKS',
+        buttonDetails: [
+            { id: 1, title: 'Conductors and insulators', subTitle: '20 Questions •  30 mins' },
+            { id: 2, title: 'Electric potential', subTitle: '20 Questions •  30 mins' },
+        ]
+    },
+    Frequently_Asked_Question: {
+        name: 'Frequently asked questions',
+        buttonDetails: [
+            { id: 1, title: 'What kind of question will be there?', },
+            { id: 2, title: 'How long is this course?' },
+            { id: 3, title: 'Will there be a report after completion?' },
+            { id: 4, title: 'How long is this course?' },
+        ]
+    },
+    ICSE: {
+        name: 'ICSE',
+        buttonDetails: [
+            { id: 1, title: 'Class IX' },
+            { id: 2, title: 'Class X' },
+        ]
+    },
+}
 const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
     const route = useRoute();
@@ -23,7 +56,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     const goToProductInfositeAfterEnrollScreen = () => {
         navigation.navigate('ProductInfositeAfterEnroll')
     }
-
 
     return (
         <View style={styles.container}>
@@ -47,6 +79,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                             resizeMode={'contain'}
                         />
                     </View>
+
                     <View style={styles.card}>
                         <Image
                             style={{ width: 340, height: 145, }}
@@ -87,72 +120,55 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '2%' }]}>2 Diagnostic ∙ 2 Mocks ∙ 1 Live </Text>
                     <View>
                         <View style={{ marginTop: '5%' }}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>DIAGNOSTIC</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.DIAGNOSTIC.name}</Text>
                         </View>
                         <View>
-                            <TouchableOpacity style={[styles.button]}>
-                                <View style={[Layout.row, Layout.justifyContentBetween]}>
-                                    <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>Science  -  Thermodynamics</Text>
-                                    <Image
-                                        style={styles.image}
-                                        source={Images.assessment.lock}
-                                        resizeMode={'contain'}
+                            {buttons.DIAGNOSTIC.buttonDetails.map((ele) =>
+                                <View key={ele.id}>
+                                    <CommonButton title={ele.title}
+                                        subTitle={ele.subTitle}
+                                        icon={<Lock name="lock-outline" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
+                                        titleColor={Colors.white}
+                                        subTitleColor={Colors.buttonTextColor}
                                     />
                                 </View>
-                                <View>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>20 Questions •  30 mins</Text>
-                                </View>
-                            </TouchableOpacity>
-                            <TouchableOpacity style={[styles.button]}>
-                                <View style={[Layout.row, Layout.justifyContentBetween]}>
-                                    <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>Physics  -  Magnetism</Text>
-                                    <Image
-                                        style={styles.image}
-                                        source={Images.assessment.lock}
-                                        resizeMode={'contain'}
-                                    />
-                                </View>
-                                <View>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>20 Questions •  30 mins</Text>
-                                </View>
-                            </TouchableOpacity>
+                            )}
                         </View>
                         <View style={{ marginTop: '5%' }}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>MOCKS</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.MOCKS.name}</Text>
                         </View>
+
                         <View>
-                            <TouchableOpacity style={[styles.button]}>
-                                <View style={[Layout.row, Layout.justifyContentBetween]}>
-                                    <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>Conductors and insulators</Text>
-                                    <Image
-                                        style={styles.image}
-                                        source={Images.assessment.lock}
-                                        resizeMode={'contain'}
+                            {buttons.MOCKS.buttonDetails.map((ele) =>
+                                <View key={ele.id}>
+                                    <CommonButton title={ele.title}
+                                        subTitle={ele.subTitle}
+                                        icon={<Lock name="lock-outline" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
+                                        titleColor={Colors.white}
+                                        subTitleColor={Colors.buttonTextColor}
                                     />
                                 </View>
-                                <View>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>20 Questions •  30 mins</Text>
-                                </View>
-                            </TouchableOpacity>
-                            <TouchableOpacity style={[styles.button]}>
-                                <View style={[Layout.row, Layout.justifyContentBetween]}>
-                                    <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge]}>Electric potential</Text>
-                                    <Image
-                                        style={styles.image}
-                                        source={Images.assessment.lock}
-                                        resizeMode={'contain'}
-                                    />
-                                </View>
-                                <View>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>20 Questions •  30 mins</Text>
-                                </View>
-                            </TouchableOpacity>
+                            )}
                         </View>
                     </View>
                     <View style={{ marginTop: '5%' }}>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>Frequently asked questions</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.Frequently_Asked_Question.name}</Text>
                     </View>
-                    <View style={[styles.arrowView]}>
+
+                    <View>
+                        {buttons.Frequently_Asked_Question.buttonDetails.map((ele) =>
+                            <View key={ele.id}>
+                                <CommonButton title={ele.title}
+                                    subTitle={ele.subTitle}
+                                    icon={<Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
+                                    titleColor={Colors.white}
+                                    subTitleColor={Colors.buttonTextColor}
+                                />
+                            </View>
+                        )}
+                    </View>
+
+                    {/* <View style={[styles.arrowView]}>
                         <View style={[Layout.row, Layout.justifyContentBetween]}>
                             <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall,]}>What kind of question will be there?</Text>
                             <TouchableOpacity onPress={toggleExpanded}>
@@ -168,8 +184,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                                 </View>
                             ) : null}
                         </View>
-                    </View>
-                    <View style={[styles.arrowView]}>
+                    </View> */}
+                    {/* <View style={[styles.arrowView]}>
                         <View style={[Layout.row, Layout.justifyContentBetween]}>
                             <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall,]}>How long is this course?</Text>
                             <TouchableOpacity onPress={toggleExpanded}>
@@ -185,8 +201,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                                 </View>
                             ) : null}
                         </View>
-                    </View>
-                    <View style={[styles.arrowView]}>
+                    </View> */}
+                    {/* <View style={[styles.arrowView]}>
                         <View style={[Layout.row, Layout.justifyContentBetween]}>
                             <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall,]}>Will there be a report after completion?</Text>
                             <TouchableOpacity onPress={toggleExpanded}>
@@ -202,8 +218,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                                 </View>
                             ) : null}
                         </View>
-                    </View>
-                    <View style={[styles.arrowView]}>
+                    </View> */}
+                    {/* <View style={[styles.arrowView]}>
                         <View style={[Layout.row, Layout.justifyContentBetween]}>
                             <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall,]}>How long is this course?</Text>
                             <TouchableOpacity onPress={toggleExpanded}>
@@ -219,7 +235,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                                 </View>
                             ) : null}
                         </View>
-                    </View>
+                    </View> */}
                 </View>
             </ScrollView>
             <View style={[styles.buttomView, Layout.row, Layout.justifyContentBetween]}>
