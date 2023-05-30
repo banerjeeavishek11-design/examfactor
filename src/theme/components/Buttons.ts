@@ -30,7 +30,7 @@ export default function <C>({ Colors, Gutters, Layout }: CommonParams<C>) {
   };
 
   const commonButton = {
-    flex: 1,
+    // flex: 1,
     borderRadius: 16,
     ...Layout.row,
     ...Layout.justifyContentBetween,
@@ -38,11 +38,11 @@ export default function <C>({ Colors, Gutters, Layout }: CommonParams<C>) {
     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
     borderWidth: 1,
     padding: '5%',
+    // paddingTop:'4%',
     height: 'auto',
     width: '100%',
     marginTop: '3%'
   }
-
 
   return StyleSheet.create({
     base,

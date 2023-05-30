@@ -61,7 +61,7 @@ const Category = ({ navigation }) => {
                             <CommonButton title={ele.title}
                                 subTitle={ele.subtitle}
                                 onPress={gotoDropdown}
-                                icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
+                                icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20}/>}
                                 titleColor={Colors.white}
                             // subTitleColor={Colors.buttonTextColor}
                             />

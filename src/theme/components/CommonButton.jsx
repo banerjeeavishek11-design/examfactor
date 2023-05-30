@@ -2,31 +2,26 @@ import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native'
 import React from 'react'
 import { useTheme } from '../../hooks';
 import { Colors, FontSize } from '../Variables';
-import { fonts } from 'mobile-app-rn/@types/theme';
+
 
 const CommonButton = ({ title, onPress, icon, titleColor, subTitleColor, subTitle }) => {
     // console.log(textstyle)
     const { Layout, Images, Fonts, Common } = useTheme();
     return (
-        <View>
-            {/* {icon} */}
-            <TouchableOpacity style={[Common.button.commonButton]} onPress={onPress}>
-                <View style={[Layout.col, Layout.justifyContentCenter, Layout.alignItemsCenter]}>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: titleColor }]}>{title}</Text>
-                    {subTitle ? (
-                        <Text style={{ color: subTitleColor }}>{subTitle}</Text>
-                    ) : null}
-                </View>
-                {/* <Image
-                style={styles.image}
-                source={icon}
-                resizeMode={'contain'}
-            /> */}
+        <TouchableOpacity style={[Common.button.commonButton]} onPress={onPress}>
+            <View style={[{ display: 'flex' }, Layout.col, Layout.alignItemsCenter,]}>
+                <Text style={[Fonts.fontSizeTiny, { color: titleColor }]}>{title}</Text>
+                {subTitle ? (
+                    <Text style={{ color: subTitleColor, marginTop: '5%' }}>{subTitle}</Text>
+                ) : null}
+            </View>
+            <View>
                 {icon}
-            </TouchableOpacity>
-        </View>
+            </View>
+            {/* <View style={styles.progressBar}>
 
-
+            </View> */}
+        </TouchableOpacity>
     )
 }
 
@@ -39,4 +34,13 @@ const styles = StyleSheet.create({
         height: 12,
         marginLeft: '4%',
     },
+    progressBar: {
+        position: 'absolute',
+        bottom: 0,
+        // left:0,
+        marginLeft:'2%',
+        height: 2,
+        backgroundColor: Colors.error,
+        width: '20%'
+    }
 })

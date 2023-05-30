@@ -26,22 +26,18 @@ const buttons = {
     Frequently_Asked_Question: {
         name: 'Frequently asked questions',
         buttonDetails: [
-            { id: 1, title: 'What kind of question will be there?', },
+            { id: 1, title: 'What kind of question will be there?', subTitle: 'The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock & 1 Diagnostic is already Live' },
             { id: 2, title: 'How long is this course?' },
             { id: 3, title: 'Will there be a report after completion?' },
             { id: 4, title: 'How long is this course?' },
         ]
     },
-    ICSE: {
-        name: 'ICSE',
-        buttonDetails: [
-            { id: 1, title: 'Class IX' },
-            { id: 2, title: 'Class X' },
-        ]
-    },
 }
+
+var buttonId;
+
 const ProductInfositeBeforeEnrolling = ({ navigation }) => {
-    const { Layout, Images, Fonts } = useTheme();
+    const { Layout, Images, Fonts, Common } = useTheme();
     const route = useRoute();
     // const { text } = route.params;
     const [expanded, setExpanded] = useState(false);
@@ -49,8 +45,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     const backToLandingAssessmentScreen = () => {
         navigation.navigate('LandingAssessment')
     }
-    const toggleExpanded = () => {
+    const toggleExpanded = (id) => {
         setExpanded(!expanded);
+        buttonId = id
+        console.log(id)
     };
 
     const goToProductInfositeAfterEnrollScreen = () => {
@@ -64,17 +62,17 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '4%', paddingBottom: '15%' }}>
                     <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex' }]}>
                         <TouchableOpacity onPress={backToLandingAssessmentScreen}>
-                            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
+                            <View style={[Layout.row, Layout.alignItemsCenter,{ display: 'flex' }]}>
                                 <Image
                                     style={{ width: 7, height: 11, }}
                                     source={Images.header.backArrow}
                                     resizeMode={'contain'}
                                 />
-                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '12%' }]}>Back</Text>
+                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '10%' }]}>Back</Text>
                             </View>
                         </TouchableOpacity>
                         <Image
-                            style={{ width: 28, height: 28, marginRight: '2%' }}
+                            style={{ width: 28, height: 28, }}
                             source={Images.header.coin}
                             resizeMode={'contain'}
                         />
@@ -82,42 +80,49 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
 
                     <View style={styles.card}>
                         <Image
-                            style={{ width: 340, height: 145, }}
+                            style={{ width: '100%', height: 145, }}
                             source={Images.assessment.physics}
                             resizeMode={'contain'}
                         />
                     </View>
                     <View style={{ marginTop: 10 }}>
                         <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>Physics Diagnosis Kit</Text>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '2%' }]}>90 Days Course . English</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '1%' }]}>90 Days Course . English</Text>
                         <View style={[Layout.row]}>
                             <Text></Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48' }]}>224 students </Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}> bought this pack</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48',marginTop: '1%' }]}>224 students </Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white,marginTop: '1%' }]}> bought this pack</Text>
                         </View>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.textGray }]}>Launching on May 20, 2022</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.textGray,marginTop: '1%' }]}>Launching on May 20, 2022</Text>
                     </View>
                     <View>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '8%' }]}>The Questions in pack umbrella all the Topics & concepts of Physics as per the CUET syllabus.
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '5%' }]}>The Questions in pack umbrella all the Topics & concepts of Physics as per the CUET syllabus.
                             The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online.
                             These tests will be available till 3 months from unlocking the test.
                             1 Mock & 1 Diagnostic is already Live</Text>
                     </View>
-                    <View style={styles.textCard}>
+                    <View style={[styles.card, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor, padding: 15, borderRadius: 12 }]}>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Highlights</Text>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '2%', marginTop: '2%' }]}>. Complete CUET Syllabus will be covered. </Text>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '2%', marginTop: '2%' }]}>. We will cover Physics </Text>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '2%', marginTop: '2%' }]}>. Scheduled tests will be held.  </Text>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '2%', marginTop: '2%' }]}>.The complete course will be accessible to all the students until the CUET 2024 exams. </Text>
                     </View>
-                    <View style={[Layout.row, Layout.justifyContentBetween, { marginTop: '8%' }]}>
+
+                    <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex', marginTop: '5%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Contents</Text>
-                        <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
-                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: Colors.white, }]}>All</Text>
-                            <Downarrow name="angle-down" color={'white'} size={20} style={{ marginRight: '2%' }} />
+                        <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween,{marginRight:'2%'}]}>
+                            <View style={{ marginLeft: '2%' }}>
+                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, }]}>All</Text>
+                            </View>
+                            <View>
+                                <Downarrow name="angle-down" color={'white'} size={20} style={{}} />
+                            </View>
                         </View>
                     </View>
-                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '2%' }]}>2 Diagnostic ∙ 2 Mocks ∙ 1 Live </Text>
+
+
+                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '1%' }]}>2 Diagnostic ∙ 2 Mocks ∙ 1 Live </Text>
                     <View>
                         <View style={{ marginTop: '5%' }}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.DIAGNOSTIC.name}</Text>
@@ -127,7 +132,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                                 <View key={ele.id}>
                                     <CommonButton title={ele.title}
                                         subTitle={ele.subTitle}
-                                        icon={<Lock name="lock-outline" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
+                                        icon={<Lock name="lock-outline" color={'#27D4FA'} size={18} />}
                                         titleColor={Colors.white}
                                         subTitleColor={Colors.buttonTextColor}
                                     />
@@ -137,13 +142,12 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                         <View style={{ marginTop: '5%' }}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.MOCKS.name}</Text>
                         </View>
-
                         <View>
                             {buttons.MOCKS.buttonDetails.map((ele) =>
                                 <View key={ele.id}>
                                     <CommonButton title={ele.title}
                                         subTitle={ele.subTitle}
-                                        icon={<Lock name="lock-outline" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
+                                        icon={<Lock name="lock-outline" color={'#27D4FA'} size={18} />}
                                         titleColor={Colors.white}
                                         subTitleColor={Colors.buttonTextColor}
                                     />
@@ -151,104 +155,40 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                             )}
                         </View>
                     </View>
+
                     <View style={{ marginTop: '5%' }}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.Frequently_Asked_Question.name}</Text>
                     </View>
-
-                    <View>
-                        {buttons.Frequently_Asked_Question.buttonDetails.map((ele) =>
-                            <View key={ele.id}>
-                                <CommonButton title={ele.title}
-                                    subTitle={ele.subTitle}
-                                    icon={<Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
-                                    titleColor={Colors.white}
-                                    subTitleColor={Colors.buttonTextColor}
-                                />
-                            </View>
-                        )}
-                    </View>
-
-                    {/* <View style={[styles.arrowView]}>
-                        <View style={[Layout.row, Layout.justifyContentBetween]}>
-                            <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall,]}>What kind of question will be there?</Text>
-                            <TouchableOpacity onPress={toggleExpanded}>
-                                {expanded ? <Downarrow name="angle-up" color={'#27D4FA'} size={25} /> : <Downarrow name="angle-down" color={'#27D4FA'} size={25} />}
+                    {buttons.Frequently_Asked_Question.buttonDetails.map((ele) =>
+                        <View style={[styles.arrowView, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor, }]} key={ele.id}>
+                            <TouchableOpacity onPress={() => toggleExpanded(ele.id)}>
+                                <View style={[Layout.row, Layout.justifyContentBetween]}>
+                                    <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>{ele.title}</Text>
+                                    {(expanded && buttonId === ele.id) ? <Downarrow name="angle-up" color={'#27D4FA'} size={20} style={{ bottom: 3 }} /> : <Downarrow name="angle-down" color={'#27D4FA'} size={20} />}
+                                </View>
+                                <View>
+                                    {(expanded && buttonId === ele.id) ? (
+                                        <View>
+                                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>{ele.subTitle}</Text>
+                                        </View>
+                                    ) : null}
+                                </View>
                             </TouchableOpacity>
                         </View>
-                        <View>
-                            {expanded ? (
-                                <View>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>The test has questions varying in levels from Easy to moderate to difficult.
-                                        Live test will be scheduled online. These tests will be available till 3 months from unlocking the test.
-                                        1 Mock & 1 Diagnostic is already Live</Text>
-                                </View>
-                            ) : null}
-                        </View>
-                    </View> */}
-                    {/* <View style={[styles.arrowView]}>
-                        <View style={[Layout.row, Layout.justifyContentBetween]}>
-                            <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall,]}>How long is this course?</Text>
-                            <TouchableOpacity onPress={toggleExpanded}>
-                                {expanded ? <Downarrow name="angle-up" color={'#27D4FA'} size={25} /> : <Downarrow name="angle-down" color={'#27D4FA'} size={25} />}
-                            </TouchableOpacity>
-                        </View>
-                        <View>
-                            {expanded ? (
-                                <View>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>The test has questions varying in levels from Easy to moderate to difficult.
-                                        Live test will be scheduled online. These tests will be available till 3 months from unlocking the test.
-                                        1 Mock & 1 Diagnostic is already Live</Text>
-                                </View>
-                            ) : null}
-                        </View>
-                    </View> */}
-                    {/* <View style={[styles.arrowView]}>
-                        <View style={[Layout.row, Layout.justifyContentBetween]}>
-                            <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall,]}>Will there be a report after completion?</Text>
-                            <TouchableOpacity onPress={toggleExpanded}>
-                                {expanded ? <Downarrow name="angle-up" color={'#27D4FA'} size={25} /> : <Downarrow name="angle-down" color={'#27D4FA'} size={25} />}
-                            </TouchableOpacity>
-                        </View>
-                        <View>
-                            {expanded ? (
-                                <View>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>The test has questions varying in levels from Easy to moderate to difficult.
-                                        Live test will be scheduled online. These tests will be available till 3 months from unlocking the test.
-                                        1 Mock & 1 Diagnostic is already Live</Text>
-                                </View>
-                            ) : null}
-                        </View>
-                    </View> */}
-                    {/* <View style={[styles.arrowView]}>
-                        <View style={[Layout.row, Layout.justifyContentBetween]}>
-                            <Text style={[styles.btnText, Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall,]}>How long is this course?</Text>
-                            <TouchableOpacity onPress={toggleExpanded}>
-                                {expanded ? <Downarrow name="angle-up" color={'#27D4FA'} size={25} /> : <Downarrow name="angle-down" color={'#27D4FA'} size={25} />}
-                            </TouchableOpacity>
-                        </View>
-                        <View>
-                            {expanded ? (
-                                <View>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>The test has questions varying in levels from Easy to moderate to difficult.
-                                        Live test will be scheduled online. These tests will be available till 3 months from unlocking the test.
-                                        1 Mock & 1 Diagnostic is already Live</Text>
-                                </View>
-                            ) : null}
-                        </View>
-                    </View> */}
+                    )}
                 </View>
             </ScrollView>
-            <View style={[styles.buttomView, Layout.row, Layout.justifyContentBetween]}>
-                <View style={[Layout.row, { marginTop: '3%' }]}>
+            <View style={[styles.buttomView, Layout.row, Layout.justifyContentBetween, { backgroundColor: Colors.bottomTabBackgroundColor, borderTopColor: Colors.borderTopColor }]}>
+                <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentCenter,]}>
                     <Image
-                        style={{ width: 28, height: 28, marginRight: '2%' }}
+                        style={{ width: 28, height: 28, }}
                         source={Images.header.coin}
                         resizeMode={'contain'}
                     />
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '3%', marginLeft: '4%' }]}>120</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '8%' }]}>120</Text>
                 </View>
 
-                <TouchableOpacity style={styles.enrollBtn} onPress={goToProductInfositeAfterEnrollScreen}>
+                <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} onPress={goToProductInfositeAfterEnrollScreen}>
                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>ENROLL NOW</Text>
                 </TouchableOpacity>
             </View>
@@ -262,85 +202,35 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: Colors.screenBackgroundColor,
+        width: '100%'
     },
     card: {
-        backgroundColor: '#222230',
         borderRadius: 6,
-        // margin: 5,
         width: '100%',
         height: 'auto',
         borderWidth: 1,
         elevation: 2,
-        marginTop: 25
-    },
-    textCard: {
-        backgroundColor: '#222230',
-        borderRadius: 12,
-        // margin: 5,
-        width: '100%',
-        height: '148',
-        borderWidth: 1,
-        elevation: 2,
-        marginTop: 25,
-        padding: 15
-    },
-    button: {
-        borderRadius: 16,
-        overflow: 'hidden',
-        // alignItems: 'center',
-        // justifyContent: 'center',
-        backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-        width: '100%',
-        height: 67,
-        borderWidth: 1,
-        paddingTop: '3%',
-        paddingLeft: '4%',
-        paddingRight: '4%',
-        marginTop: '3%'
-    },
-    btnText: {
-        color: 'white',
-    },
-    image: {
-        width: 9,
-        height: 12,
-        marginLeft: '4%',
-        marginTop: '5%'
+        marginTop: 15
     },
     arrowView: {
         borderRadius: 16,
         overflow: 'hidden',
-        // alignItems: 'center',
-        // justifyContent: 'center',
-        backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
         width: '100%',
         height: 'auto',
         borderWidth: 1,
-        // paddingTop: '3%',
-        // paddingLeft: '4%',
-        // paddingRight: '4%',
         padding: '4%',
         marginTop: '3%'
     },
     buttomView: {
-        backgroundColor: '#1C1827',
         height: 90,
-        // borderRadius: 14,
         borderTopRightRadius: 14,
         borderTopLeftRadius: 14,
-        borderTopWidth: 2,
-        borderTopColor: 'gray',
-        // padding: '7%'
-        paddingTop: '5%',
-        paddingLeft: '5%',
-        paddingRight: '5%'
+        borderTopWidth: 1,
+        padding: '5%'
     },
     enrollBtn: {
-        backgroundColor: '#27D4FA',
-        alignItems: 'center',
-        justifyContent: 'center',
         width: '45%',
         height: 45,
         borderRadius: 7
-    }
+    },
 })

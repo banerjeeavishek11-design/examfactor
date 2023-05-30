@@ -36,7 +36,16 @@ export const Colors = {
   buttonBorderColor: '#7AF4FC',
 
   //CategoryScreenButtonColor
-  categoryScreenbuttonBackgroundColor: '#222230'
+  categoryScreenbuttonBackgroundColor: '#222230',
+  //BottomTabBar
+  bottomTabBackgroundColor: '#1C1827',
+  borderTopColor: 'gray',
+  //DownArrowColor
+  downArrowColor: '#FFFFFF',
+  //progressBarBackgroundColor
+  progressbarBackgroundColor: '#FF575F',
+  //mocksSubTitleColor
+  mocksSubTitleColor:'#FFAB48'
 };
 
 export const NavigationColors: Partial<ThemeNavigationColors> = {
@@ -79,6 +88,11 @@ export const FontWeight = {
   regular: 600,
   large: 700,
 };
+
+// export const BorderWidth = [
+
+// ]
+
 
 export default {
   Colors,
