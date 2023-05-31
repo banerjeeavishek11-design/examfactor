@@ -9,18 +9,15 @@ const CommonButton = ({ title, onPress, icon, titleColor, subTitleColor, subTitl
     const { Layout, Images, Fonts, Common } = useTheme();
     return (
         <TouchableOpacity style={[Common.button.commonButton]} onPress={onPress}>
-            <View style={[{ display: 'flex' }, Layout.col, Layout.alignItemsCenter,]}>
+            <View style={[{ display: 'flex', flex: 17 }, Layout.col, Layout.justifyContentCenter,]}>
                 <Text style={[Fonts.fontSizeTiny, { color: titleColor }]}>{title}</Text>
                 {subTitle ? (
-                    <Text style={{ color: subTitleColor, marginTop: '5%' }}>{subTitle}</Text>
+                    <Text style={{ color: subTitleColor, marginTop: '2%' }}>{subTitle}</Text>
                 ) : null}
             </View>
-            <View>
+            <View style={{ flex: 1 }}>
                 {icon}
             </View>
-            {/* <View style={styles.progressBar}>
-
-            </View> */}
         </TouchableOpacity>
     )
 }
@@ -34,13 +31,4 @@ const styles = StyleSheet.create({
         height: 12,
         marginLeft: '4%',
     },
-    progressBar: {
-        position: 'absolute',
-        bottom: 0,
-        // left:0,
-        marginLeft:'2%',
-        height: 2,
-        backgroundColor: Colors.error,
-        width: '20%'
-    }
 })

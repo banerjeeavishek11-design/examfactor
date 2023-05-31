@@ -5,6 +5,7 @@ import { useTheme } from '../../hooks';
 import { useRoute } from '@react-navigation/native';
 import Downarrow from 'react-native-vector-icons/FontAwesome';
 import Rightarrow from 'react-native-vector-icons/AntDesign';
+import Arrow from 'react-native-vector-icons/AntDesign';
 import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 
@@ -45,7 +46,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     ]);
 
     const backToLandingAssessmentScreen = () => {
-        navigation.navigate('LandingAssessment')
+        navigation.navigate('ProductInfositeBeforeEnroll')
     }
     const handleClick = (buttonId) => {
         // Update the active state of buttons
@@ -83,25 +84,25 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     return (
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-            <ScrollView>
-                <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '4%', paddingBottom: '15%' }}>
-                    <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex' }]}>
-                        <TouchableOpacity onPress={backToLandingAssessmentScreen}>
-                            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
-                                <Image
-                                    style={{ width: 7, height: 11, }}
-                                    source={Images.header.backArrow}
-                                    resizeMode={'contain'}
-                                />
-                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '10%' }]}>Back</Text>
-                            </View>
-                        </TouchableOpacity>
-                        <Image
-                            style={{ width: 28, height: 28, }}
-                            source={Images.header.coin}
-                            resizeMode={'contain'}
-                        />
-                    </View>
+            <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '4%', paddingBottom: '15%' }}>
+                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex', paddingBottom: '3%' }]}>
+                    <TouchableOpacity onPress={backToLandingAssessmentScreen}>
+                        <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
+                            <Image
+                                style={{ width: 7, height: 11, }}
+                                source={Images.header.backArrow}
+                                resizeMode={'contain'}
+                            />
+                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '10%' }]}>Back</Text>
+                        </View>
+                    </TouchableOpacity>
+                    <Image
+                        style={{ width: 28, height: 28, }}
+                        source={Images.header.coin}
+                        resizeMode={'contain'}
+                    />
+                </View>
+                <ScrollView>
                     <View style={styles.card}>
                         <Image
                             style={{ width: '100%', height: 145, }}
@@ -134,7 +135,6 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                             <View>
                                 <Downarrow name="angle-down" color={Colors.downArrowColor} size={20} style={{}} />
                             </View>
-
                         </View>
                     </View>
                     <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '2%' }]}>2 Diagnostic ∙ 2 Mocks ∙ 1 Live </Text>
@@ -203,24 +203,31 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                             <View style={{ marginTop: '5%' }}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.DIAGNOSTIC.name}</Text>
                             </View>
-                            <View>
-                                {buttons.DIAGNOSTIC.buttonDetails.map((ele) =>
-                                    <View key={ele.id}>
-                                        <CommonButton title={ele.title}
-                                            subTitle={ele.subTitle}
-                                            titleColor={Colors.white}
-                                            subTitleColor={Colors.buttonTextColor}
-                                        />
-                                    </View>
-                                )}
+                            <View style={{ backgroundColor: '#22222D', width: '100%', height: 'auto', padding: 20, paddingTop: 10, borderRadius: 16, marginTop: 10 }}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Science  -  Thermodynamics</Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '3%' }]}>Completed on May 5, 2023</Text>
+                                <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%' }]}>
+                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: '#27D4FA' }]}>View Details</Text>
+                                    <Arrow name="right" color={'#27D4FA'} size={10} style={{ marginLeft: '2%', }} />
+                                </View>
+                            </View>
+
+                            <View style={{ backgroundColor: '#22222D', width: '100%', height: 'auto', padding: 20, paddingTop: 10, borderRadius: 16, marginTop: 10 }}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Conductors and insulators</Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '3%' }]}>Completed on May 10, 2023</Text>
+                                <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%' }]}>
+                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: '#27D4FA' }]}>View Details</Text>
+                                    <Arrow name="right" color={'#27D4FA'} size={10} style={{ marginLeft: '2%', }} />
+                                </View>
                             </View>
                         </View>
                     ) : tabButtons[2].active ? (
                         <Text style={{ textAlign: 'center', marginVertical: '20%', color: 'white' }}>Blank Screen</Text>
                     ) : null}
-                </View>
-            </ScrollView>
-        </View>
+                </ScrollView>
+            </View>
+
+        </View >
     )
 }
 
@@ -257,6 +264,6 @@ const styles = StyleSheet.create({
         marginRight: '4%',
         height: 2,
         backgroundColor: Colors.progressbarBackgroundColor,
-        width: '92%'
+        width: '18.4%'
     }
 })

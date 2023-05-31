@@ -60,7 +60,7 @@ const LandingAssesment = () => {
     };
 
     const goToProductInfositeBeforeEnrollingscreen = () => {
-        navigation.navigate('ProductInfosite');
+        navigation.navigate('ProductInfositeBeforeEnroll');
     }
 
     return (

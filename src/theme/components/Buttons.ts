@@ -33,7 +33,7 @@ export default function <C>({ Colors, Gutters, Layout }: CommonParams<C>) {
     // flex: 1,
     borderRadius: 16,
     ...Layout.row,
-    ...Layout.justifyContentBetween,
+    // ...Layout.justifyContentBetween,
     ...Layout.alignItemsCenter,
     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
     borderWidth: 1,

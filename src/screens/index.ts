@@ -10,4 +10,5 @@ export { default as Practice } from './PracticeJourney/LandingPractice';
 export { default as ProductInfosite } from './AssessmentJourney/ProductInfositeBeforeEnrolling';
 export { default as ProductInfositeAfterEnroll } from './AssessmentJourney/ProductInfositeAfterEnrolling';
 export { default as Instructions } from './AssessmentJourney/Instructions';
-export { default as Demo } from './Demo'
+export { default as Demo } from './Demo';
+export { default as CountdownScreen } from './AssessmentJourney/CountdownScreen';

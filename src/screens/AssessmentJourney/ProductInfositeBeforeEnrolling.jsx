@@ -7,6 +7,7 @@ import Downarrow from 'react-native-vector-icons/FontAwesome';
 import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 import Lock from 'react-native-vector-icons/MaterialIcons';
+import LinearGradient from 'react-native-linear-gradient';
 
 const buttons = {
     DIAGNOSTIC: {
@@ -62,7 +63,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '4%', paddingBottom: '15%' }}>
                     <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex' }]}>
                         <TouchableOpacity onPress={backToLandingAssessmentScreen}>
-                            <View style={[Layout.row, Layout.alignItemsCenter,{ display: 'flex' }]}>
+                            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                                 <Image
                                     style={{ width: 7, height: 11, }}
                                     source={Images.header.backArrow}
@@ -90,10 +91,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '1%' }]}>90 Days Course . English</Text>
                         <View style={[Layout.row]}>
                             <Text></Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48',marginTop: '1%' }]}>224 students </Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white,marginTop: '1%' }]}> bought this pack</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48', marginTop: '1%' }]}>224 students </Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> bought this pack</Text>
                         </View>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.textGray,marginTop: '1%' }]}>Launching on May 20, 2022</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.textGray, marginTop: '1%' }]}>Launching on May 20, 2022</Text>
                     </View>
                     <View>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '5%' }]}>The Questions in pack umbrella all the Topics & concepts of Physics as per the CUET syllabus.
@@ -111,7 +112,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
 
                     <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex', marginTop: '5%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Contents</Text>
-                        <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween,{marginRight:'2%'}]}>
+                        <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, { marginRight: '2%' }]}>
                             <View style={{ marginLeft: '2%' }}>
                                 <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, }]}>All</Text>
                             </View>
@@ -187,10 +188,16 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     />
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '8%' }]}>120</Text>
                 </View>
-
+                {/* <LinearGradient
+                    colors={['#27D4FA', '#7AF4FC']}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 0 }}
+                    style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter]}
+                > */}
                 <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} onPress={goToProductInfositeAfterEnrollScreen}>
-                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>ENROLL NOW</Text>
+                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>Enroll Now</Text>
                 </TouchableOpacity>
+                {/* </LinearGradient> */}
             </View>
         </View>
     )
