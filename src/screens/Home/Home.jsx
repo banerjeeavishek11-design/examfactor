@@ -4,15 +4,15 @@ import { Colors } from '../../theme/Variables';
 import { Header, Bottomsheet } from '../../components'
 
 const Home = () => {
-    const [isOpen, setIsOpen] = useState(false);
+    // const [isOpen, setIsOpen] = useState(false);
 
-    const handleOpenBottomSheet = () => {
-        setIsOpen(true);
-    };
+    // const handleOpenBottomSheet = () => {
+    //     setIsOpen(true);
+    // };
 
-    const handleCloseBottomSheet = () => {
-        setIsOpen(false);
-    };
+    // const handleCloseBottomSheet = () => {
+    //     setIsOpen(false);
+    // };
 
     return (
         <View style={styles.container}>
@@ -20,17 +20,18 @@ const Home = () => {
             <View style={{ backgroundColor: '#0D0D1B' }}>
                 <Header />
             </View>
-            <View style={styles.content}>
+            {/* <View style={styles.content}>
                 <TouchableOpacity onPress={handleOpenBottomSheet}>
                     <Text style={{ color: 'white' }}>Open Bottom Modal</Text>
                 </TouchableOpacity>
-            </View>
-            <View style={styles.content}>
+            </View> */}
+            {/* <View style={styles.content}>
                 <TouchableOpacity onPress={handleCloseBottomSheet}>
                     <Text style={{ color: 'white' }}>Close Bottom Modal</Text>
                 </TouchableOpacity>
             </View>
-            {isOpen && <Bottomsheet />}
+            {isOpen && <Bottomsheet />} */}
+
         </View>
     )
 }

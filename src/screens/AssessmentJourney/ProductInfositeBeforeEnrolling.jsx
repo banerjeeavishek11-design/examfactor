@@ -7,8 +7,15 @@ import Downarrow from 'react-native-vector-icons/FontAwesome';
 import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 import Lock from 'react-native-vector-icons/MaterialIcons';
+import Star from 'react-native-vector-icons/FontAwesome';
 import LinearGradient from 'react-native-linear-gradient';
 
+const data = [
+    { id: 1, text: 'Complete CUET Syllabus will be covered.' },
+    { id: 2, text: 'We will cover Physics' },
+    { id: 3, text: 'Scheduled tests will be held.' },
+    { id: 4, text: 'The complete course will be accessible to all the students until the CUET 2024 exams.' },
+];
 const buttons = {
     DIAGNOSTIC: {
         name: 'DIAGNOSTIC',
@@ -33,16 +40,13 @@ const buttons = {
             { id: 4, title: 'How long is this course?' },
         ]
     },
-}
-
+};
 var buttonId;
-
 const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     const { Layout, Images, Fonts, Common } = useTheme();
     const route = useRoute();
     // const { text } = route.params;
     const [expanded, setExpanded] = useState(false);
-
     const backToLandingAssessmentScreen = () => {
         navigation.navigate('LandingAssessment')
     }
@@ -51,11 +55,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
         buttonId = id
         console.log(id)
     };
-
     const goToProductInfositeAfterEnrollScreen = () => {
         navigation.navigate('ProductInfositeAfterEnroll')
     }
-
     return (
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
@@ -89,9 +91,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     <View style={{ marginTop: 10 }}>
                         <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>Physics Diagnosis Kit</Text>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '1%' }]}>90 Days Course . English</Text>
-                        <View style={[Layout.row]}>
-                            <Text></Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48', marginTop: '1%' }]}>224 students </Text>
+                        <View style={[Layout.row, Layout.alignItemsCenter]}>
+                            <Star name="star" color={'#FFAB48'} size={10} style={{ marginTop: '1%' }} />
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> 4.5 •</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48', marginTop: '1%' }]}> 224 students </Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> bought this pack</Text>
                         </View>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.textGray, marginTop: '1%' }]}>Launching on May 20, 2022</Text>
@@ -104,12 +107,13 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     </View>
                     <View style={[styles.card, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor, padding: 15, borderRadius: 12 }]}>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Highlights</Text>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '2%', marginTop: '2%' }]}>. Complete CUET Syllabus will be covered. </Text>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '2%', marginTop: '2%' }]}>. We will cover Physics </Text>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '2%', marginTop: '2%' }]}>. Scheduled tests will be held.  </Text>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '2%', marginTop: '2%' }]}>.The complete course will be accessible to all the students until the CUET 2024 exams. </Text>
+                        {data.map((ele) =>
+                            <View key={ele.id}>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall,
+                                { color: Colors.white, marginLeft: '2%', marginTop: '2%',}]}>• {ele.text}</Text>
+                            </View>
+                        )}
                     </View>
-
                     <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex', marginTop: '5%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Contents</Text>
                         <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, { marginRight: '2%' }]}>
@@ -121,8 +125,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                             </View>
                         </View>
                     </View>
-
-
                     <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '1%' }]}>2 Diagnostic ∙ 2 Mocks ∙ 1 Live </Text>
                     <View>
                         <View style={{ marginTop: '5%' }}>
@@ -156,7 +158,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                             )}
                         </View>
                     </View>
-
                     <View style={{ marginTop: '5%' }}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.Frequently_Asked_Question.name}</Text>
                     </View>

@@ -35,6 +35,14 @@ export default function ({ }: ThemeVariables) {
       downarrow: require('./assets/images/downarrow.png'),
       lock: require('./assets/images/lock.png'),
       clearResponse: require('./assets/images/clearresponse.png')
+    },
+    instructions:{
+      attempted:require('./assets/images/attempted.png'),
+      current:require('./assets/images/current.png'),
+      marked:require('./assets/images/marked.png'),
+      markedAndAnswered:require('./assets/images/markedandanswered.png'),
+      notAnswered:require('./assets/images/notanswered.png'),
+      notVisited:require('./assets/images/notvisited.png')
     }
   };
 }

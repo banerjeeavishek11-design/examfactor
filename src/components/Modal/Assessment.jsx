@@ -14,9 +14,14 @@ import Flag from 'react-native-vector-icons/Feather';
 const Questions = (props) => {
     const { Images, Fonts, Layout } = useTheme();
     const [selected, setSelected] = React.useState(null);
-    const { setModalVisible, modalVisible } = props;
+    const { setModalVisible, modalVisible, isModalVisible, setIsModalVisible } = props;
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
     const navigation = useNavigation()
+
+
+    // const toggleModal = () => {
+    //     setIsModalVisible(!isModalVisible)
+    // }
 
     const goToInstructionsScreen = () => {
         navigation.navigate('Instructions')
