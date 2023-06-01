@@ -1,65 +1,182 @@
-import React, { useState } from 'react';
-import { Modal, View, Text, StyleSheet, Image, TouchableOpacity, FlatList } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image, TextInput, Modal } from 'react-native'
+import React, { useState } from 'react'
 import { useTheme } from '../../hooks';
 import { Colors } from '../../theme/Variables'
-import Cross from 'react-native-vector-icons/AntDesign';
 import { useNavigation } from '@react-navigation/native';
+import { sampleQuestion } from './SampleQuestions';
 import Timer from '../Timer/Timer';
+import Cross from 'react-native-vector-icons/AntDesign';
 import Downarrow from 'react-native-vector-icons/FontAwesome';
 import Tripledot from 'react-native-vector-icons/Entypo';
+import Flag from 'react-native-vector-icons/Feather';
+// import { Modal as Modal } from 'react-native-modal';
 
-const Assessment = (props) => {
-    const { Images, Layout, Fonts } = useTheme();
+const Questions = (props) => {
+    const { Images, Fonts, Layout } = useTheme();
+    const [selected, setSelected] = React.useState(null);
     const { setModalVisible, modalVisible } = props;
+    const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
     const navigation = useNavigation()
 
     const goToInstructionsScreen = () => {
         navigation.navigate('Instructions')
     }
 
+    const handleClick = (value) => {
+        setSelected(value);
+        console.log(value)
+    };
+    const isRadioSelected = (value) => {
+        return selected === value;
+    };
+    const goToNextQuestion = () => {
+        let lastQuestionIndex = sampleQuestion.questionsData.length - 1
+        if (lastQuestionIndex == currentQuestionIndex) {
+            setCurrentQuestionIndex(currentQuestionIndex);
+        }
+        else {
+            setCurrentQuestionIndex(currentQuestionIndex + 1);
+        }
+    };
+    const goToPreviousQuestion = () => {
+        if (currentQuestionIndex == 0) {
+            setCurrentQuestionIndex(currentQuestionIndex);
+        }
+        else {
+            setCurrentQuestionIndex(currentQuestionIndex - 1);
+        }
+    };
+    const currentQuestion = sampleQuestion.questionsData[currentQuestionIndex];
     return (
-        <Modal visible={modalVisible} >
+        <Modal visible={modalVisible}>
             <View style={styles.container}>
-                <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '4%', paddingBottom: '15%' }}>
+                <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '4%', paddingBottom: '15%', }}>
                     <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
                         <Cross name="close" color={'gray'} size={28} onPress={goToInstructionsScreen} />
                         <View style={[Layout.alignItemsCenter, Layout.justifyContentBetween, Layout.row, { width: '55%', height: 'auto', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 16, padding: 10 }]}>
                             <Timer />
-                            <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]}>
+                            <TouchableOpacity style={[styles.finishBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>FINISH</Text>
                             </TouchableOpacity>
                         </View>
                     </View>
                     <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '8%' }]}>Mathematics Mock Test</Text>
                     <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                        <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Section 1 - Question 7/50</Text>
-                            <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '2%' }} />
-                        </View>
+                        <TouchableOpacity>
+                            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Section 1 - Question 7/50</Text>
+                                <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '2%' }} />
+                            </View>
+                        </TouchableOpacity>
+
                         <View>
                             <Tripledot name="dots-three-vertical" color={'#FFFFFF'} size={20} />
                         </View>
                     </View>
+                    <View style={[Layout.row, { margin: 12, marginLeft: 0 }]}>
+                        <View style={[Layout.alignItemsCenter, { width: '22%', height: '25', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 8, padding: 5, }]}>
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, }]}>+ 2 marks</Text>
+                        </View>
+                        <View style={[Layout.alignItemsCenter, { width: '22%', height: '25', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 8, padding: 3, marginLeft: '2%' }]}>
+                            <Text style={{ color: 'white' }}>- 1 marks</Text>
+                        </View>
+                    </View>
+                    {currentQuestion.questionContents.map((ele) => (
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '3%' }]} key={ele.id}>{ele.data}</Text>
+                    ))}
+                    {currentQuestion.answerChoices.map((item) => (
+                        <TouchableOpacity onPress={() => handleClick(item.answerChoiceContents[0].data)} key={item.index}>
+                            <View style={[styles.SectionStyle,
+                            { borderColor: isRadioSelected(item.answerChoiceContents[0].data) ? '#27D4FA' : "#6A6A6A" }]}>
+                                <View style={[Layout.row]}>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, flex: 1, marginLeft: '5%' }]}>{item.answerChoiceContents[0].options}</Text>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, flex: 10 }]}>{item.answerChoiceContents[0].data}</Text>
+                                </View>
+
+                            </View>
+                        </TouchableOpacity>
+                    ))}
+
+                    <View style={[Layout.row, { marginTop: '5%' }]}>
+                        <TouchableOpacity>
+                            <View style={[{ display: 'flex' }, Layout.row, Layout.alignItemsCenter,]}>
+                                <Flag name="flag" color={'#FFFFFF'} size={22} />
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '8%' }]}>Mark for review</Text>
+                            </View>
+                        </TouchableOpacity>
+
+                        <View style={[Layout.row]}>
+                            <Image
+                                style={{ width: 25, height: 18, }}
+                                source={Images.assessment.clearResponse}
+                                resizeMode={'contain'}
+                            />
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.textGray, marginLeft: '6%' }]}>Clear response</Text>
+                        </View>
+                    </View>
+
+                    <View style={[Layout.row, Layout.justifyContentBetween, styles.footerContainer, { marginTop: '5%', }]}>
+                        <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} onPress={goToPreviousQuestion}>
+                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>Previous</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} onPress={goToNextQuestion}>
+                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>Save & Next</Text>
+                        </TouchableOpacity>
+                    </View>
                 </View>
             </View>
-            <View>
-            </View>
         </Modal>
-    );
-};
+
+    )
+}
+export default Questions
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: Colors.screenBackgroundColor,
-        // backgroundColor:'lightblue',
         width: '100%'
     },
-    enrollBtn: {
+    SectionStyle: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'black',
+        borderWidth: 1,
+        borderColor: 'red',
+        width: '100%',
+        height: 50,
+        borderRadius: 10,
+        margin: 10,
+        marginLeft: 0
+    },
+    ImageStyle: {
+        padding: 10,
+        margin: 5,
+        height: 25,
+        width: 25,
+        resizeMode: 'stretch',
+        alignItems: 'center',
+    },
+    button: {
+        backgroundColor: '#F26D0C',
+        padding: "10%",
+        borderRadius: 5,
+        left: '10%'
+    },
+    touchablebutton: {
+        alignItems: 'center',
+        backgroundColor: '#DDDDDD',
+        padding: 10,
+    },
+    finishBtn: {
         width: '50%',
         height: 32,
         borderRadius: 9
     },
-});
-
-export default Assessment;
+    previousAndNextBtn: {
+        width: '48%',
+        height: 50,
+        borderRadius: 9
+    },
+})

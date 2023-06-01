@@ -19,13 +19,13 @@ const CountdownModal = ({ navigation }) => {
         }, 2000)
         setTimeout(() => {
             setTime(1)
-            // navigation.navigate('Assessment')
             setModalVisible(true)
+            setTime(null)
         }, 3000)
     }
     return (
         <View style={styles.container}>
-            <Text style={{ fontSize: 50, fontWeight: 'bold', color: 'white', textAlign: 'center', }}>{time}</Text>
+            <Text style={{ fontSize: 90, fontWeight: 'bold', color: 'white', textAlign: 'center', }}>{time}</Text>
             <Assessment setModalVisible={setModalVisible} modalVisible={modalVisible} />
         </View>
     )

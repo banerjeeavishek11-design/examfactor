@@ -33,7 +33,8 @@ export default function ({ }: ThemeVariables) {
       seeAllArrow: require('./assets/images/seeallarrow.png'),
       physics: require('./assets/images/physicsimage.png'),
       downarrow: require('./assets/images/downarrow.png'),
-      lock: require('./assets/images/lock.png')
+      lock: require('./assets/images/lock.png'),
+      clearResponse: require('./assets/images/clearresponse.png')
     }
   };
 }
