@@ -1,117 +1,129 @@
-// import { StyleSheet, Text, View, StatusBar } from 'react-native'
-// import React from 'react'
-// import { Colors } from '../../theme/Variables';
-// import { Header } from '../../components'
-
-// const Practice = () => {
-//     return (
-//         <View style={styles.container}>
-//             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-//             <View style={{ backgroundColor: '#0D0D1B' }}>
-//                 <Header />
-//             </View>
-//         </View>
-//     )
-// }
-
-// export default Practice;
-
-// const styles = StyleSheet.create({
-//     container: {
-//         flex: 1,
-//         backgroundColor: Colors.screenBackgroundColor,
-//     },
-// })
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native'
+import React from 'react'
+import { Header } from '../../components';
+import { Colors } from '../../theme/Variables'
+import { useTheme } from '../../hooks';
+import { FontSize } from '../../theme/Variables';
+import Rightarrow from 'react-native-vector-icons/AntDesign';
+import Downarrow from 'react-native-vector-icons/FontAwesome';
 
 
-import { StyleSheet, Text, View, Button } from 'react-native'
-import React, { useState } from 'react'
-import Modal from 'react-native-modal'
-import Cross from 'react-native-vector-icons/AntDesign';
+const LandingPractice = ({ navigation }) => {
+  const { Layout, Images, Fonts } = useTheme();
 
-const Bottomsheet = () => {
-    const [isModalVisible, setIsModalVisible] = useState(false);
-    // console.log(isModalVisible)s
+  const gotToPracticeStartDiagnosticNudge = () => {
+    navigation.navigate('PracticeStartDiagnosticNudge')
+  }
 
-    const toggleModal = () => {
-        setIsModalVisible(!isModalVisible)
-        // console.log('click')
-    }
 
-    return (
-        <View style={styles.flexView}>
-            <Text style={{ color: 'white' }}>Bottomsheet</Text>
-            <View style={styles.btnContainer}>
-                <Button title="Show modal" onPress={toggleModal} />
-            </View>
-            <Modal
-                onBackButtonPress={() => setIsModalVisible(false)}
-                onBackdropPress={() => setIsModalVisible(false)}
-                isVisible={isModalVisible}
-                swipeDirection='down'
-                onSwipeComplete={toggleModal}
-                animationIn='slideInUp'
-                animationOut='slideOutDown'
-                animationInTiming={900}
-                animationOutTiming={500}
-                backdropTransitionInTiming={1000}
-                backdropTransitionOutTiming={500}
-                style={styles.modal}
-            >
-                <View style={{ marginLeft: '90%', bottom: 5 }}>
-                    <Cross name="close" color={'gray'} size={28} onPress={toggleModal} />
-                </View>
-                <View style={styles.modalContent}>
-                    <View style={styles.center}>
-                        <View style={styles.barIcon}></View>
-                        <Text style={styles.text}>Welcome to bottom sheet</Text>
-                    </View>
-                </View>
-            </Modal>
+  return (
+    <View style={styles.container}>
+      <Header />
+      <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '2%', paddingBottom: '30%' }}>
+        <View style={styles.journeycard}>
+          {/* <Image
+            style={{ width: '100%', height: 325, borderTopLeftRadius: 15, borderTopRightRadius: 15, backgroundColor: '#324E78' }}
+            source={Images.practiceJourney.arrow}
+            resizeMode={'contain'}
+          >
+          </Image> */}
+          <View style={{ padding: '4%', marginTop: '20%' }}>
+            <Image
+              style={{ width: 28, height: 28, alignSelf: 'flex-start' }}
+              source={Images.practiceJourney.arrowIcon}
+              resizeMode={'contain'}
+            />
+            <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white, top: 10 }]}>Practice Journey</Text>
+            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.textGray, top: 10 }]}>Practice all units across all subjects </Text>
+          </View>
+          <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]}>
+            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>START YOUR JOURNEY</Text>
+          </TouchableOpacity>
         </View>
-    )
+        <View style={styles.card}>
+          <Image
+            style={{ width: 45, height: 30, bottom: 0, position: 'absolute', bottom: '105%', alignSelf: 'center' }}
+            source={Images.practiceJourney.cardArrow}
+            resizeMode={'contain'}
+          />
+          <View style={[Layout.row, Layout.justifyContentBetween,]}>
+            <View style={{ width: '60%' }}>
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '8%' }]}>Shorten Your Practice Journey</Text>
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '8%' }]}>
+                Take a quick assessment test
+                and identify your strong areas
+              </Text>
+              <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%', }]}>
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Assess Now</Text>
+                <Downarrow name="angle-right" color={'#27D4FA'} size={19} style={{ marginLeft: '5%' }} />
+              </TouchableOpacity>
+            </View>
+            <Image
+              style={{ width: 95, height: 93, marginLeft: '15.5%', borderTopRightRadius: 12, }}
+              source={Images.practiceJourney.search}
+              resizeMode={'contain'}
+            />
+          </View>
+        </View>
+        <View style={[styles.card, { marginTop: '5%' }]}>
+          <View style={[Layout.row, Layout.justifyContentBetween,]}>
+            <View style={{ width: '60%' }}>
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '8%' }]}>Shorten Your Practice Journey</Text>
+              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '8%' }]}>
+                Take a quick assessment test
+                and identify your strong areas
+              </Text>
+              <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%', }]} onPress={gotToPracticeStartDiagnosticNudge}>
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Assess Now</Text>
+                <Downarrow name="angle-right" color={'#27D4FA'} size={19} style={{ marginLeft: '5%' }} />
+              </TouchableOpacity>
+            </View>
+            <Image
+              style={{ width: 95, height: 93, marginLeft: '15.5%', borderTopRightRadius: 12, }}
+              source={Images.practiceJourney.search}
+              resizeMode={'contain'}
+            />
+          </View>
+        </View>
+      </View>
+    </View>
+  )
 }
 
-export default Bottomsheet
+export default LandingPractice
 
 const styles = StyleSheet.create({
-    flexView: {
-        flex: 1,
-        backgroundColor: 'white'
-    },
-    modal: {
-        justifyContent: 'flex-end',
-        margin: 0
-    },
-    modalContent: {
-        backgroundColor: '#161616',
-        paddingTop: 12,
-        paddingHorizontal: 12,
-        borderTopRightRadius: 20,
-        borderTopLeftRadius: 20,
-        minHeight: 400,
-        paddingBottom: 20
-    },
-    center: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    barIcon: {
-        width: 60,
-        height: 5,
-        backgroundColor: '#bbb',
-        borderRadius: 3
-    },
-    text: {
-        color: '#bbb',
-        fontSize: 24,
-        marginTop: 100
-    },
-    btnContainer: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: 500
-    }
+  container: {
+    flex: 1,
+    backgroundColor: Colors.screenBackgroundColor,
+  },
+  journeycard: {
+    justifyContent: "center",
+    width: '100%',
+    height: 280,
+    backgroundColor: '#324E78',
+    borderRadius: 10
+  },
+  enrollBtn: {
+    width: '100%',
+    height: 45,
+    borderBottomLeftRadius: 15,
+    borderBottomRightRadius: 15,
+    bottom: 0,
+    position: 'absolute'
+  },
+  card: {
+    backgroundColor: '#22222D',
+    borderRadius: 16,
+    top: '4%',
+    width: '100%',
+    height: 'auto',
+    borderWidth: 1,
+    padding: '4%',
+    paddingTop: 0
+    // paddingLeft: '4%',
+    // paddingRight: '4%',
+    // paddingBottom: '4%'
+  },
+
 })

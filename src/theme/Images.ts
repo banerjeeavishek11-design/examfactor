@@ -2,7 +2,8 @@ import { ThemeVariables } from '../../@types/theme';
 
 export default function ({ }: ThemeVariables) {
   return {
-    logo: require('./assets/images/tom_light.png'),
+    // logo: require('./assets/images/tom_light.png'),
+    logo: require('./assets/images/ExamFactor-logo.png'),
     sparkles: {
       topLeft: require('./assets/images/sparkles-top-left.png'),
       top: require('./assets/images/sparkles-top.png'),
@@ -36,13 +37,19 @@ export default function ({ }: ThemeVariables) {
       lock: require('./assets/images/lock.png'),
       clearResponse: require('./assets/images/clearresponse.png')
     },
-    instructions:{
-      attempted:require('./assets/images/attempted.png'),
-      current:require('./assets/images/current.png'),
-      marked:require('./assets/images/marked.png'),
-      markedAndAnswered:require('./assets/images/markedandanswered.png'),
-      notAnswered:require('./assets/images/notanswered.png'),
-      notVisited:require('./assets/images/notvisited.png')
+    instructions: {
+      attempted: require('./assets/images/attempted.png'),
+      current: require('./assets/images/current.png'),
+      marked: require('./assets/images/marked.png'),
+      markedAndAnswered: require('./assets/images/markedandanswered.png'),
+      notAnswered: require('./assets/images/notanswered.png'),
+      notVisited: require('./assets/images/notvisited.png')
+    },
+    practiceJourney: {
+      arrow: require('./assets/images/practiceicon.png'),
+      arrowIcon: require('./assets/images/arrow.png'),
+      cardArrow: require('./assets/images/cardarrow.png'),
+      search: require('./assets/images/search.png')
     }
   };
 }

@@ -45,7 +45,9 @@ export const Colors = {
   //progressBarBackgroundColor
   progressbarBackgroundColor: '#FF575F',
   //mocksSubTitleColor
-  mocksSubTitleColor:'#FFAB48'
+  mocksSubTitleColor: '#FFAB48',
+  //AllCardBackgroundColor
+  CardBackgroundColor: '#222230'
 };
 
 export const NavigationColors: Partial<ThemeNavigationColors> = {

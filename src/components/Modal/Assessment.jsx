@@ -9,19 +9,27 @@ import Cross from 'react-native-vector-icons/AntDesign';
 import Downarrow from 'react-native-vector-icons/FontAwesome';
 import Tripledot from 'react-native-vector-icons/Entypo';
 import Flag from 'react-native-vector-icons/Feather';
-// import { Modal as Modal } from 'react-native-modal';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import Bottomsheet from '../CustomBottomSheet/Bottomsheet';
+
+
 
 const Questions = (props) => {
     const { Images, Fonts, Layout } = useTheme();
     const [selected, setSelected] = React.useState(null);
-    const { setModalVisible, modalVisible, isModalVisible, setIsModalVisible } = props;
+    const { setModalVisible, modalVisible, } = props;
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+    const [isBottomSheetVisible, setBottomSheetVisible] = React.useState(false);
     const navigation = useNavigation()
 
 
-    // const toggleModal = () => {
-    //     setIsModalVisible(!isModalVisible)
-    // }
+    const openBottomSheet = () => {
+        setBottomSheetVisible(true);
+    };
+
+    const closeBottomSheet = () => {
+        setBottomSheetVisible(false);
+    };
 
     const goToInstructionsScreen = () => {
         navigation.navigate('Instructions')
@@ -29,7 +37,7 @@ const Questions = (props) => {
 
     const handleClick = (value) => {
         setSelected(value);
-        console.log(value)
+        // console.log(value)
     };
     const isRadioSelected = (value) => {
         return selected === value;
@@ -67,7 +75,7 @@ const Questions = (props) => {
                     </View>
                     <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '8%' }]}>Mathematics Mock Test</Text>
                     <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                        <TouchableOpacity>
+                        <TouchableOpacity onPress={openBottomSheet}>
                             <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Section 1 - Question 7/50</Text>
                                 <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '2%' }} />
@@ -101,7 +109,6 @@ const Questions = (props) => {
                             </View>
                         </TouchableOpacity>
                     ))}
-
                     <View style={[Layout.row, { marginTop: '5%' }]}>
                         <TouchableOpacity>
                             <View style={[{ display: 'flex' }, Layout.row, Layout.alignItemsCenter,]}>
@@ -109,26 +116,30 @@ const Questions = (props) => {
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '8%' }]}>Mark for review</Text>
                             </View>
                         </TouchableOpacity>
-
-                        <View style={[Layout.row]}>
-                            <Image
-                                style={{ width: 25, height: 18, }}
-                                source={Images.assessment.clearResponse}
-                                resizeMode={'contain'}
-                            />
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.textGray, marginLeft: '6%' }]}>Clear response</Text>
-                        </View>
+                        <TouchableOpacity onPress={() => handleClick('')}>
+                            <View style={[Layout.row]}>
+                                <Image
+                                    style={{ width: 25, height: 18, }}
+                                    source={Images.assessment.clearResponse}
+                                    resizeMode={'contain'}
+                                />
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.textGray, marginLeft: '6%' }]}>Clear response</Text>
+                            </View>
+                        </TouchableOpacity>
                     </View>
 
                     <View style={[Layout.row, Layout.justifyContentBetween, styles.footerContainer, { marginTop: '5%', }]}>
-                        <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} onPress={goToPreviousQuestion}>
-                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>Previous</Text>
+                        <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.row, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} onPress={goToPreviousQuestion}>
+                            <AntDesign name="arrowleft" color={'#27D4FA'} size={20} />
+                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor, marginLeft: '6%' }]}>Previous</Text>
                         </TouchableOpacity>
-                        <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} onPress={goToNextQuestion}>
+                        <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.row, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} onPress={goToNextQuestion}>
                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>Save & Next</Text>
+                            <AntDesign name="arrowright" color={'#27D4FA'} size={20} style={{ marginLeft: '6%' }} />
                         </TouchableOpacity>
                     </View>
                 </View>
+                <Bottomsheet isVisible={isBottomSheetVisible} onClose={closeBottomSheet} />
             </View>
         </Modal>
 
@@ -180,8 +191,9 @@ const styles = StyleSheet.create({
         borderRadius: 9
     },
     previousAndNextBtn: {
-        width: '48%',
+        width: '49%',
         height: 50,
-        borderRadius: 9
+        borderRadius: 9,
+        marginTop: '10%'
     },
 })

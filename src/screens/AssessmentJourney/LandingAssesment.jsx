@@ -3,19 +3,19 @@ import React, { useState } from 'react'
 import { Divider, Badge } from 'react-native-paper';
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
-import { Header } from '../../components'
+import { Header, Bottomsheet } from '../../components'
 import { assessmentType } from './AssessmentType';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
 import Rightarrow from 'react-native-vector-icons/FontAwesome5';
 import { CommonButton } from '../../theme';
 
-
 const LandingAssesment = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
     const [isHorizontal, setIsHorizontal] = useState(true);
     const [isHorizontalProduct, setIsHorizontalProduct] = useState(true);
+    const [isBottomSheetVisible, setBottomSheetVisible] = React.useState(false);
     const [buttons, setButtons] = useState([
         { id: 1, text: 'All', active: true },
         { id: 2, text: 'Bundle', active: false },
@@ -31,15 +31,21 @@ const LandingAssesment = () => {
     //     { id: 5, text: 'Chemistry', active: false },
 
     // ];
-
+    const handleOpenDrawer = () => {
+        navigation.dispatch(DrawerActions.openDrawer());
+    };
+    const openBottomSheet = () => {
+        setBottomSheetVisible(true);
+    };
+    const closeBottomSheet = () => {
+        setBottomSheetVisible(false);
+    };
     const toggleScrollDirection = () => {
         setIsHorizontal(!isHorizontal);
     };
-
     const toggleScrollDirectionProduct = () => {
         setIsHorizontalProduct(!isHorizontalProduct);
     };
-
     // const handleButtonPress = (id) => {
     //     if (id === 1) {
     //         navigation.navigate('LandingAssessment');
@@ -49,7 +55,6 @@ const LandingAssesment = () => {
     //         navigation.navigate('Home');
     //     }
     // };
-
     const handleButtonPress = (id) => {
         setButtons((prevButtons) =>
             prevButtons.map((button) => ({
@@ -58,18 +63,53 @@ const LandingAssesment = () => {
             }))
         );
     };
-
     const goToProductInfositeBeforeEnrollingscreen = () => {
         navigation.navigate('ProductInfositeBeforeEnroll');
     }
+    const goToAssessmentsScreen = () => {
+        navigation.navigate('AssessmentsScreen')
+    }
+
+
 
     return (
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-            <View style={{ backgroundColor: '#0D0D1B', paddingBottom: '3%' }}>
-                <Header />
+            <View style={{ backgroundColor: '#0D0D1B', paddingBottom: '1%' }}>
+                {/* <Header /> */}
+                <View>
+                    <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '5%' }}>
+                        <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display,]}>
+                            <TouchableOpacity onPress={openBottomSheet}>
+                                <View style={[Layout.row]}>
+                                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.white }]}>CUET Science</Text>
+                                    <Image
+                                        style={{ width: 12, height: 8, marginTop: '6%', marginLeft: '6%' }}
+                                        source={Images.loginScreenImage.dropdown}
+                                        resizeMode={'contain'}
+                                    />
+                                </View>
+                            </TouchableOpacity>
+                            <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
+                                <Image
+                                    style={{ width: 28, height: 28, marginRight: '5%' }}
+                                    source={Images.header.coin}
+                                    resizeMode={'contain'}
+                                />
+                                <TouchableOpacity onPress={handleOpenDrawer}>
+                                    <Image
+                                        style={{ width: 23, height: 23, }}
+                                        source={Images.header.user}
+                                        resizeMode={'contain'}
+                                    />
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+                    </View>
+                </View>
+
                 <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-                    <View style={[Layout.row, { paddingLeft: '2%', marginTop: '4%' }]}>
+                    <View style={[Layout.row, { paddingLeft: '2%', marginTop: '4%', }]}>
                         {/* {buttonsData.map((button) => (
                             <TouchableOpacity
                                 key={button.id}
@@ -104,17 +144,17 @@ const LandingAssesment = () => {
                 </ScrollView>
             </View>
             <ScrollView>
-                <View style={{ paddingLeft: '6%', marginTop: '4%', paddingBottom: '25%' }}>
+                <View style={{ paddingLeft: '4%', marginTop: '4%', paddingBottom: '25%' }}>
                     <View>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.textGray }]}>{assessmentType.PRODUCT_PURCHASED.name}</Text>
                             <TouchableOpacity onPress={toggleScrollDirectionProduct}>
                                 <Text style={[Fonts.poppinsMedium, styles.viewAllText,]} >{isHorizontalProduct ? (
-                                    <TouchableOpacity>
+                                    <TouchableOpacity >
                                         <View style={[Layout.row]}>
                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginTop: '8%', marginLeft: '4%' }}
+                                                style={{ width: 7, height: 9, marginTop: '8%', marginLeft: '5%' }}
                                                 source={Images.assessment.seeAllArrow}
                                                 resizeMode={'contain'}
                                             />
@@ -167,11 +207,11 @@ const LandingAssesment = () => {
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.textGray }]}>{assessmentType.RECOMMENDED.name}</Text>
                             <TouchableOpacity onPress={toggleScrollDirection}>
                                 <Text style={[Fonts.poppinsMedium, styles.viewAllText,]} >{isHorizontal ? (
-                                    <TouchableOpacity>
+                                    <TouchableOpacity onPress={goToAssessmentsScreen}>
                                         <View style={[Layout.row]}>
                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginTop: '8%', marginLeft: '4%' }}
+                                                style={{ width: 7, height: 9, marginTop: '8%', marginLeft: '5%' }}
                                                 source={Images.assessment.seeAllArrow}
                                                 resizeMode={'contain'}
                                             />
@@ -233,7 +273,7 @@ const LandingAssesment = () => {
                                         <View style={[Layout.row]}>
                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginTop: '8%', marginLeft: '4%' }}
+                                                style={{ width: 7, height: 9, marginTop: '8%', marginLeft: '5%' }}
                                                 source={Images.assessment.seeAllArrow}
                                                 resizeMode={'contain'}
                                             />
@@ -263,7 +303,7 @@ const LandingAssesment = () => {
                                         <View style={[Layout.row]}>
                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginTop: '8%', marginLeft: '4%' }}
+                                                style={{ width: 7, height: 9, marginTop: '8%', marginLeft: '5%' }}
                                                 source={Images.assessment.seeAllArrow}
                                                 resizeMode={'contain'}
                                             />
@@ -286,6 +326,7 @@ const LandingAssesment = () => {
 
                 </View>
             </ScrollView >
+            <Bottomsheet isVisible={isBottomSheetVisible} onClose={closeBottomSheet} />
         </View >
     )
 }

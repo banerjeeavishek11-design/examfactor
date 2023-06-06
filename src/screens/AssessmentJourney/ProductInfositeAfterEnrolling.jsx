@@ -213,7 +213,6 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                                     <Arrow name="right" color={'#27D4FA'} size={10} style={{ marginLeft: '2%', }} />
                                 </View>
                             </View>
-
                             <View style={{ backgroundColor: '#22222D', width: '100%', height: 'auto', padding: 20, paddingTop: 10, borderRadius: 16, marginTop: 10 }}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Conductors and insulators</Text>
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '3%' }]}>Completed on May 10, 2023</Text>

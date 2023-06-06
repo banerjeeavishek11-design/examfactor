@@ -22,7 +22,7 @@ const BottomTabNavigator = () => {
                     backgroundColor: '#1C1827', height: 80, position: 'absolute', left: 0, bottom: -2,
                     borderRadius: 0, borderBottomEndRadius: 0, borderBottomStartRadius: 0,
                     borderTopStartRadius: 10, borderTopEndRadius: 10, paddingTop: '3%',
-                    paddingBottom: '5%', borderWidth: 0, borderTopWidth: 2, borderColor: 'white'
+                    paddingBottom: '5%', borderWidth: 0, borderTopWidth: 1, borderColor: '#FFFFFF'
                 },
                 tabBarInactiveTintColor: '#96A7AF',
                 tabBarActiveTintColor: '#27D4FA',
