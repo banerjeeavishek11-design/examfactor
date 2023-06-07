@@ -1,12 +1,13 @@
 import { StyleSheet, Text, View, StatusBar, TouchableOpacity, Image, ScrollView } from 'react-native'
 import React, { useState } from 'react'
 import { useTheme } from '../../hooks';
-import { Circularprogressbar } from '../../components';
+import { Circularprogressbar, ChapterStepper } from '../../components';
 import { Colors } from '../../theme/Variables'
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Divider } from 'react-native-paper';
 
 const PracticeStartDiagnosticNudge = () => {
+    const progress = 15;
     const { Layout, Images, Fonts } = useTheme();
     const [buttons, setButtons] = useState([
         { id: 1, text: 'All', active: true },
@@ -15,6 +16,9 @@ const PracticeStartDiagnosticNudge = () => {
         { id: 4, text: 'Mathematics', active: false },
         { id: 5, text: 'Chemistry', active: false },
     ]);
+    const [activeButton, setActiveButton] = useState("button1");
+
+
     const handleButtonPress = (id) => {
         setButtons((prevButtons) =>
             prevButtons.map((button) => ({
@@ -23,7 +27,11 @@ const PracticeStartDiagnosticNudge = () => {
             }))
         );
     };
-    const progress = 15;
+
+    const handleButtonClick = (buttonName) => {
+        setActiveButton(buttonName);
+    };
+
 
     return (
         <View>
@@ -118,7 +126,58 @@ const PracticeStartDiagnosticNudge = () => {
                         </View>
                     </View>
                     <View style={styles.unitProgressCard}>
+                        <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween,]}>
+                            <View>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Unit Progress</Text>
+                                {activeButton === 'button1' ? (
+                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>Journey View</Text>
+                                ) : (<Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>List View</Text>)}
 
+
+                            </View>
+                            <View style={[Layout.row]}>
+                                <TouchableOpacity
+                                    onPress={() => handleButtonClick('button1')}
+                                    style={[
+                                        styles.button1,
+                                        activeButton === 'button1' && styles.activeButton1,
+                                    ]}
+                                >
+                                    <Image
+                                        source={Images.practiceJourney.roadStepper}
+                                        style={[
+                                            styles.buttonImage,
+                                            { width: 25, height: 25, },
+                                            activeButton === 'button1' && { tintColor: '#27D4FA' },
+                                        ]}
+                                    />
+                                </TouchableOpacity>
+                                <TouchableOpacity
+                                    onPress={() => handleButtonClick('button2')}
+                                    style={[
+                                        styles.button1,
+                                        activeButton === 'button2' && styles.activeButton1,
+                                    ]}
+                                >
+                                    <Image
+                                        source={Images.practiceJourney.menuStepper}
+                                        style={[
+                                            styles.buttonImage,
+                                            { width: 25, height: 25, },
+                                            activeButton === 'button2' && { tintColor: '#27D4FA' },
+                                        ]}
+                                    />
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+                        <View>
+                            {activeButton === 'button1' && <Text style={{ color: 'white' }}>Content 1</Text>}
+                            {activeButton === 'button2' &&
+                                <View>
+                                    <ChapterStepper />
+                                </View>
+                            }
+                        </View>
                     </View>
                     <View style={styles.unitProgressCard}>
 
@@ -157,7 +216,7 @@ const styles = StyleSheet.create({
     },
     subjectCard: {
         width: '100%',
-        height: '200',
+        height: '185',
         backgroundColor: Colors.CardBackgroundColor,
         borderRadius: 14,
         paddingBottom: '20%'
@@ -168,9 +227,25 @@ const styles = StyleSheet.create({
     },
     unitProgressCard: {
         width: '100%',
-        height: 300,
+        height: 'auto',
         backgroundColor: Colors.CardBackgroundColor,
         borderRadius: 14,
-        marginTop: '3%'
-    }
+        marginTop: '3%',
+        padding: '4%'
+    },
+
+    button1: {
+        borderColor: 'lightgray',
+        width: 50,
+        height: 50,
+        borderWidth: 1,
+        borderRadius: 15,
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginLeft: 10,
+    },
+    activeButton1: {
+        borderColor: '#27D4FA',
+    },
+
 })

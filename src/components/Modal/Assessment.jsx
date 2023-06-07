@@ -95,17 +95,16 @@ const Questions = (props) => {
                         </View>
                     </View>
                     {currentQuestion.questionContents.map((ele) => (
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '3%' }]} key={ele.id}>{ele.data}</Text>
+                        <Text key={ele} style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '3%' }]}>{ele.data}</Text>
                     ))}
                     {currentQuestion.answerChoices.map((item) => (
-                        <TouchableOpacity onPress={() => handleClick(item.answerChoiceContents[0].data)} key={item.index}>
+                        <TouchableOpacity key={item.id} onPress={() => handleClick(item.answerChoiceContents[0].data)}>
                             <View style={[styles.SectionStyle,
-                            { borderColor: isRadioSelected(item.answerChoiceContents[0].data) ? '#27D4FA' : "#6A6A6A" }]}>
+                            { borderColor: isRadioSelected(item.answerChoiceContents[0].data) ? '#27D4FA' : "1px solid rgba(255, 255, 255, 0.2);" }]}>
                                 <View style={[Layout.row]}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, flex: 1, marginLeft: '5%' }]}>{item.answerChoiceContents[0].options}</Text>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, flex: 10 }]}>{item.answerChoiceContents[0].data}</Text>
                                 </View>
-
                             </View>
                         </TouchableOpacity>
                     ))}
@@ -127,7 +126,6 @@ const Questions = (props) => {
                             </View>
                         </TouchableOpacity>
                     </View>
-
                     <View style={[Layout.row, Layout.justifyContentBetween, styles.footerContainer, { marginTop: '5%', }]}>
                         <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.row, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} onPress={goToPreviousQuestion}>
                             <AntDesign name="arrowleft" color={'#27D4FA'} size={20} />
@@ -139,7 +137,7 @@ const Questions = (props) => {
                         </TouchableOpacity>
                     </View>
                 </View>
-                <Bottomsheet isVisible={isBottomSheetVisible} onClose={closeBottomSheet} />
+                {/* <Bottomsheet isVisible={isBottomSheetVisible} onClose={closeBottomSheet} /> */}
             </View>
         </Modal>
 
@@ -159,7 +157,6 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         backgroundColor: 'black',
         borderWidth: 1,
-        borderColor: 'red',
         width: '100%',
         height: 50,
         borderRadius: 10,

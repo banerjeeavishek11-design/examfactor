@@ -49,7 +49,9 @@ export default function ({ }: ThemeVariables) {
       arrow: require('./assets/images/practiceicon.png'),
       arrowIcon: require('./assets/images/arrow.png'),
       cardArrow: require('./assets/images/cardarrow.png'),
-      search: require('./assets/images/search.png')
+      search: require('./assets/images/search.png'),
+      roadStepper:require('./assets/images/roadstepper.png'),
+      menuStepper:require('./assets/images/menustepper.png')
     }
   };
 }

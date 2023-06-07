@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, StatusBar, Dimensions, TouchableOpacity, Scroll
 import React, { useState } from 'react'
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { Header, Bottomsheet, } from '../../components'
+import { Header, Bottomsheet, ChapterStepper, Timer } from '../../components'
 
 
 const Home = () => {
@@ -67,7 +67,7 @@ const Home = () => {
             <View style={{ backgroundColor: '#0D0D1B' }}>
                 <Header />
             </View>
-            <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+            {/* <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
                 <View style={[Layout.row, { paddingLeft: '2%', marginTop: '4%', }]}>
                     {content.map((item) => (
                         <View key={item.id} style={{ width: 50, height: 50, padding: 5, borderColor: '#FF575F', borderRadius: 50, borderWidth: 2, marginLeft: 8 }}>
@@ -77,7 +77,9 @@ const Home = () => {
                         </View>
                     ))}
                 </View>
-            </ScrollView>
+            </ScrollView> */}
+
+            <ChapterStepper />
         </View>
     )
 }
