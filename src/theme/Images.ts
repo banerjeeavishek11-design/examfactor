@@ -50,8 +50,9 @@ export default function ({ }: ThemeVariables) {
       arrowIcon: require('./assets/images/arrow.png'),
       cardArrow: require('./assets/images/cardarrow.png'),
       search: require('./assets/images/search.png'),
-      roadStepper:require('./assets/images/roadstepper.png'),
-      menuStepper:require('./assets/images/menustepper.png')
+      roadStepper: require('./assets/images/roadstepper.png'),
+      menuStepper: require('./assets/images/menustepper.png'),
+      stepperAnimatedIcon: require('./assets/images/stepperanimation.png')
     }
   };
 }

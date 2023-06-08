@@ -100,7 +100,7 @@ const Questions = (props) => {
                     {currentQuestion.answerChoices.map((item) => (
                         <TouchableOpacity key={item.id} onPress={() => handleClick(item.answerChoiceContents[0].data)}>
                             <View style={[styles.SectionStyle,
-                            { borderColor: isRadioSelected(item.answerChoiceContents[0].data) ? '#27D4FA' : "1px solid rgba(255, 255, 255, 0.2);" }]}>
+                            { borderColor: isRadioSelected(item.answerChoiceContents[0].data) ? '#27D4FA' : "1px solid rgba(255, 255, 255, 0.2);" },]}>
                                 <View style={[Layout.row]}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, flex: 1, marginLeft: '5%' }]}>{item.answerChoiceContents[0].options}</Text>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, flex: 10 }]}>{item.answerChoiceContents[0].data}</Text>

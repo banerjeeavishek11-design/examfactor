@@ -79,7 +79,7 @@ const Home = () => {
                 </View>
             </ScrollView> */}
 
-            <ChapterStepper />
+            {/* <ChapterStepper /> */}
         </View>
     )
 }
