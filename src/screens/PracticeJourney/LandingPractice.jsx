@@ -53,7 +53,7 @@ const LandingPractice = ({ navigation }) => {
                 Take a quick assessment test
                 and identify your strong areas
               </Text>
-              <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%', }]}>
+              <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%', }]} onPress={gotToPracticeStartDiagnosticNudge}>
                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Assess Now</Text>
                 <Downarrow name="angle-right" color={'#27D4FA'} size={19} style={{ marginLeft: '5%' }} />
               </TouchableOpacity>

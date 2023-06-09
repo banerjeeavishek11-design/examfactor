@@ -109,8 +109,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Highlights</Text>
                         {data.map((ele) =>
                             <View key={ele.id}>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall,
-                                { color: Colors.white, marginLeft: '2%', marginTop: '2%',}]}>• {ele.text}</Text>
+                                <Text numberOfLines={0} style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, 
+                                { color: Colors.white, marginLeft: '2%', marginTop: '2%',textAlign:'justify'}]}>• {ele.text}</Text>
                             </View>
                         )}
                     </View>

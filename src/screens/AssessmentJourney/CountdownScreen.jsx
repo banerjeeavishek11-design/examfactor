@@ -19,9 +19,11 @@ const CountdownModal = ({ navigation }) => {
         }, 2000)
         setTimeout(() => {
             setTime(1)
+        }, 3000)
+        setTimeout(() => {
             setModalVisible(true)
             setTime(null)
-        }, 3000)
+        }, 3500)
     }
     return (
         <View style={styles.container}>

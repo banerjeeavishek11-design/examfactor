@@ -4,6 +4,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import UnauthorizedStack from './UnauthorizedStack';
 import AuthorizedStack from './AuthorizecStack';
 import { Assessment } from '../components';
+import LandingPractice from '../screens/PracticeJourney/LandingPractice';
 const Stack = createStackNavigator();
 
 // @refresh reset
@@ -17,6 +18,7 @@ const MainNavigator = () => {
       <Stack.Screen name="Demo" component={Demo} />
       <Stack.Screen name="CountdownScreen" component={CountdownScreen} />
       <Stack.Screen name="LandingAssessment" component={LandingAssessment} />
+      <Stack.Screen name="LandingPractice" component={LandingPractice} />
       <Stack.Screen name="Assessment" component={Assessment} />
       <Stack.Screen name="Instructions" component={Instructions} />
       <Stack.Screen name="AssessmentsScreen" component={AssessmentsScreen} />

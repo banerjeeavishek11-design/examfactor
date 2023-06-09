@@ -213,7 +213,7 @@ export const sampleQuestion = {
         "classStandardType": "CLS-10",
         "marks": 1,
         "questionContents": [{
-            "data": "Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________",
+            "data": "Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________",
             "contentType": "Text",
             "order": 1
         }],

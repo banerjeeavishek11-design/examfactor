@@ -6,7 +6,7 @@ import { Colors } from '../../theme/Variables'
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Divider } from 'react-native-paper';
 
-const PracticeStartDiagnosticNudge = () => {
+const PracticeStartDiagnosticNudge = ({ navigation }) => {
     const progress = 15;
     const { Layout, Images, Fonts } = useTheme();
     const [buttons, setButtons] = useState([
@@ -17,7 +17,6 @@ const PracticeStartDiagnosticNudge = () => {
         { id: 5, text: 'Chemistry', active: false },
     ]);
     const [activeButton, setActiveButton] = useState("button1");
-
 
     const handleButtonPress = (id) => {
         setButtons((prevButtons) =>
@@ -32,14 +31,13 @@ const PracticeStartDiagnosticNudge = () => {
         setActiveButton(buttonName);
     };
 
-
     return (
         <View>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
             <View style={{ backgroundColor: '#0D0D1B' }}>
                 <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '5%', paddingBottom: "5%" }}>
                     <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display,]}>
-                        <TouchableOpacity>
+                        <TouchableOpacity  onPress={() => navigation.goBack()}>
                             <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
                                 <Image
                                     style={{ width: 7, height: 11, }}

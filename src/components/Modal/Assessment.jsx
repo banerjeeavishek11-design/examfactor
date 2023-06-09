@@ -4,6 +4,7 @@ import { useTheme } from '../../hooks';
 import { Colors } from '../../theme/Variables'
 import { useNavigation } from '@react-navigation/native';
 import { sampleQuestion } from './SampleQuestions';
+import Header from '../Header/Header';
 import Timer from '../Timer/Timer';
 import Cross from 'react-native-vector-icons/AntDesign';
 import Downarrow from 'react-native-vector-icons/FontAwesome';
@@ -11,6 +12,7 @@ import Tripledot from 'react-native-vector-icons/Entypo';
 import Flag from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Bottomsheet from '../CustomBottomSheet/Bottomsheet';
+import { ScrollView } from 'react-native-gesture-handler';
 
 
 
@@ -63,46 +65,46 @@ const Questions = (props) => {
     return (
         <Modal visible={modalVisible}>
             <View style={styles.container}>
-                <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '4%', paddingBottom: '15%', }}>
-                    <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
-                        <Cross name="close" color={'gray'} size={28} onPress={goToInstructionsScreen} />
-                        <View style={[Layout.alignItemsCenter, Layout.justifyContentBetween, Layout.row, { width: '55%', height: 'auto', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 16, padding: 10 }]}>
-                            <Timer />
-                            <TouchableOpacity style={[styles.finishBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>FINISH</Text>
-                            </TouchableOpacity>
-                        </View>
-                    </View>
-                    <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '8%' }]}>Mathematics Mock Test</Text>
-                    <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                        <TouchableOpacity onPress={openBottomSheet}>
-                            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Section 1 - Question 7/50</Text>
-                                <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '2%' }} />
-                            </View>
+                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
+                    <Cross name="close" color={'gray'} size={28} onPress={goToInstructionsScreen} />
+                    <View style={[Layout.alignItemsCenter, Layout.justifyContentBetween, Layout.row, { width: '55%', height: 'auto', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 16, padding: 10 }]}>
+                        <Timer />
+                        <TouchableOpacity style={[styles.finishBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]}>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>FINISH</Text>
                         </TouchableOpacity>
+                    </View>
+                </View>
+                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '8%' }]}>Mathematics Mock Test</Text>
+                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                    <TouchableOpacity onPress={openBottomSheet}>
+                        <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Section 1 - Question 7/50</Text>
+                            <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '2%' }} />
+                        </View>
+                    </TouchableOpacity>
 
-                        <View>
-                            <Tripledot name="dots-three-vertical" color={'#FFFFFF'} size={20} />
-                        </View>
+                    <View>
+                        <Tripledot name="dots-three-vertical" color={'#FFFFFF'} size={20} />
                     </View>
-                    <View style={[Layout.row, { margin: 12, marginLeft: 0 }]}>
-                        <View style={[Layout.alignItemsCenter, { width: '22%', height: '25', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 8, padding: 5, }]}>
-                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, }]}>+ 2 marks</Text>
-                        </View>
-                        <View style={[Layout.alignItemsCenter, { width: '22%', height: '25', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 8, padding: 3, marginLeft: '2%' }]}>
-                            <Text style={{ color: 'white' }}>- 1 marks</Text>
-                        </View>
+                </View>
+                <View style={[Layout.row, { margin: 12, marginLeft: 0 }]}>
+                    <View style={[Layout.alignItemsCenter, { width: '22%', height: '25', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 8, padding: 5, }]}>
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, }]}>+ 2 marks</Text>
                     </View>
+                    <View style={[Layout.alignItemsCenter, { width: '22%', height: '25', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 8, padding: 3, marginLeft: '2%' }]}>
+                        <Text style={{ color: 'white' }}>- 1 marks</Text>
+                    </View>
+                </View>
+                <ScrollView>
                     {currentQuestion.questionContents.map((ele) => (
-                        <Text key={ele} style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '3%' }]}>{ele.data}</Text>
+                        <Text key={ele} style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '2%', marginBottom: '3%' }]}>{ele.data}</Text>
                     ))}
-                    {currentQuestion.answerChoices.map((item) => (
+                    {currentQuestion.answerChoices.map((item, index) => (
                         <TouchableOpacity key={item.id} onPress={() => handleClick(item.answerChoiceContents[0].data)}>
                             <View style={[styles.SectionStyle,
                             { borderColor: isRadioSelected(item.answerChoiceContents[0].data) ? '#27D4FA' : "1px solid rgba(255, 255, 255, 0.2);" },]}>
                                 <View style={[Layout.row]}>
-                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, flex: 1, marginLeft: '5%' }]}>{item.answerChoiceContents[0].options}</Text>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, flex: 1, marginLeft: '5%' }]}>{index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'} </Text>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, flex: 10 }]}>{item.answerChoiceContents[0].data}</Text>
                                 </View>
                             </View>
@@ -126,21 +128,26 @@ const Questions = (props) => {
                             </View>
                         </TouchableOpacity>
                     </View>
-                    <View style={[Layout.row, Layout.justifyContentBetween, styles.footerContainer, { marginTop: '5%', }]}>
-                        <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.row, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} onPress={goToPreviousQuestion}>
-                            <AntDesign name="arrowleft" color={'#27D4FA'} size={20} />
-                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor, marginLeft: '6%' }]}>Previous</Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.row, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} onPress={goToNextQuestion}>
-                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>Save & Next</Text>
-                            <AntDesign name="arrowright" color={'#27D4FA'} size={20} style={{ marginLeft: '6%' }} />
-                        </TouchableOpacity>
+                </ScrollView>
+
+                <View style={styles.footerContainer}>
+                    <View style={styles.footer}>
+                        <View style={[Layout.row, Layout.justifyContentBetween, styles.footerContainer,]}>
+                            <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.row, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} onPress={goToPreviousQuestion}>
+                                <AntDesign name="arrowleft" color={'#27D4FA'} size={20} />
+                                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor, marginLeft: '6%' }]}>Previous</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.row, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} onPress={goToNextQuestion}>
+                                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>Save & Next</Text>
+                                <AntDesign name="arrowright" color={'#27D4FA'} size={20} style={{ marginLeft: '6%' }} />
+                            </TouchableOpacity>
+                        </View>
                     </View>
                 </View>
+
                 {/* <Bottomsheet isVisible={isBottomSheetVisible} onClose={closeBottomSheet} /> */}
             </View>
         </Modal>
-
     )
 }
 export default Questions
@@ -148,19 +155,30 @@ export default Questions
 const styles = StyleSheet.create({
     container: {
         flex: 1,
+        width: '100%',
         backgroundColor: Colors.screenBackgroundColor,
-        width: '100%'
+        padding: '4%'
     },
+    header: {
+        height: 50,
+        backgroundColor: 'lightblue',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+
+    contentText: {
+        fontSize: 16,
+    },
+
     SectionStyle: {
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: 'black',
         borderWidth: 1,
         width: '100%',
         height: 50,
         borderRadius: 10,
-        margin: 10,
+        margin: 6,
         marginLeft: 0
     },
     ImageStyle: {
@@ -187,10 +205,25 @@ const styles = StyleSheet.create({
         height: 32,
         borderRadius: 9
     },
+    // footerContainer: {
+    //     // position: 'absolute',
+    //     bottom: 0,
+    //     left: 0,
+    //     right: 0,
+    // },
     previousAndNextBtn: {
         width: '49%',
         height: 50,
         borderRadius: 9,
-        marginTop: '10%'
+        marginTop: '5%',
+        justifyContent: 'center',
+        alignItems: 'center',
     },
+
+
+
+
 })
+
+
+
