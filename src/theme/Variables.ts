@@ -13,7 +13,6 @@ import { ThemeNavigationColors } from '../../@types/theme';
 export const Colors = {
   //screenBackgroundColor
   screenBackgroundColor: '#09070E',
-
   transparent: 'rgba(0,0,0,0)',
   inputBackground: '#FFFFFF',
   white: '#ffffff',
@@ -35,6 +34,15 @@ export const Colors = {
   buttonBackgroundColor: '#7AF4FC',
   buttonBorderColor: '#7AF4FC',
 
+
+  //HomeScreenAllColor
+  memberTookTestCardBorderColor: '#27FA55',
+  memberTookTestTextColor: '#3DD598',
+  memberTookTestCardBackgroundColor: '#222230',
+  progresJourneyCardBorderColor: '#FFAB48',
+  progresJourneyCardBackgroundColor: 'rgba(255, 171, 72, 0.2)',
+  getRewardCardBackgroundColor: '#C112FF',
+  earnAdisCountCOuponText: '#FFAB48',
   //CategoryScreenButtonColor
   categoryScreenbuttonBackgroundColor: '#222230',
   //BottomTabBar
@@ -47,7 +55,8 @@ export const Colors = {
   //mocksSubTitleColor
   mocksSubTitleColor: '#FFAB48',
   //AllCardBackgroundColor
-  CardBackgroundColor: '#222230'
+  CardBackgroundColor: '#222230',
+  commonCardBackgroundColor: '#22222E',
 };
 
 export const NavigationColors: Partial<ThemeNavigationColors> = {

@@ -2,8 +2,8 @@ import { StyleSheet, Text, View, StatusBar, Dimensions, TouchableOpacity, Scroll
 import React, { useState } from 'react'
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { Header, Bottomsheet, ChapterStepper, Timer } from '../../components'
-
+import { Header, SubjectDetailsCarousel } from '../../components'
+import Rightarrow from 'react-native-vector-icons/FontAwesome5';
 
 const Home = () => {
     const { Layout, Images, Fonts } = useTheme();
@@ -59,61 +59,184 @@ const Home = () => {
             type: 'image',
         },
     ])
-    // const [activeSlide, setActiveSlide] = React.useState(0);
 
     return (
-        <View style={styles.container}>
+        <View style={[Layout.container]}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
             <View style={{ backgroundColor: '#0D0D1B' }}>
                 <Header />
             </View>
-            {/* <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-                <View style={[Layout.row, { paddingLeft: '2%', marginTop: '4%', }]}>
-                    {content.map((item) => (
-                        <View key={item.id} style={{ width: 50, height: 50, padding: 5, borderColor: '#FF575F', borderRadius: 50, borderWidth: 2, marginLeft: 8 }}>
-                            <TouchableOpacity>
-                                <Image source={{ uri: item.image }} style={{ width: 36, height: 36, borderRadius: 50, borderColor: '#ffffff', borderWidth: 1 }} />
+            <ScrollView>
+                <View style={[Layout.paddingForFullScreen, { paddingBottom: '30%' }]}>
+                    <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+                        {content.map((item) => (
+                            <View key={item.id} style={{ width: 50, height: 50, padding: 5, borderColor: '#FF575F', borderRadius: 50, borderWidth: 2, marginLeft: 8 }}>
+                                <TouchableOpacity>
+                                    <Image source={{ uri: item.image }} style={{ width: 36, height: 36, borderRadius: 50, borderColor: Colors.white, borderWidth: 1 }} />
+                                </TouchableOpacity>
+                            </View>
+                        ))}
+                    </ScrollView>
+
+                    <View style={styles.memberTookTestCard}>
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter,]}>
+                            <Image
+                                style={{ width: 30, height: 16 }}
+                                source={Images.homeScreen.group}
+                                resizeMode={'contain'}
+                            />
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.memberTookTestTextColor, paddingLeft: '2%' }]}>1024 learners took a test today</Text>
+                        </View>
+                    </View>
+                    <View style={{ marginTop: '5%' }}>
+                        <SubjectDetailsCarousel />
+                    </View>
+                    <View style={[Layout.row, Layout.justifyContentBetween, { marginTop: '5%' }]}>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>SUBJECT LEVEL PREPAREDNESS</Text>
+                        <TouchableOpacity>
+                            <View style={[Layout.row, Layout.alignItemsCenter]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor, }]}>SEE ALL</Text>
+                                <Image
+                                    style={{ width: 7, height: 9, }}
+                                    source={Images.assessment.seeAllArrow}
+                                    resizeMode={'contain'}
+                                />
+                            </View>
+                        </TouchableOpacity>
+                    </View>
+                    <View style={styles.subjectAchiveScoreView}>
+                        <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white }]}>Physics</Text>
+                        <View style={styles.circle} />
+
+                    </View>
+                    <View style={[styles.progresJourneyView, Layout.justifyContentCenter]}>
+                        <View style={[Layout.row]}>
+                            <Image
+                                style={{ width: 40, height: 40, }}
+                                source={Images.homeScreen.smile}
+                                resizeMode={'contain'}
+                            />
+                            <View style={{ width: '80%', marginLeft: '4%' }}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
+                                    It seems you have made progress. Now, let's embark on a personalized journey to delve deeper
+                                </Text>
+                            </View>
+                        </View>
+                    </View>
+                    <View style={styles.scholarshipTestcard}>
+                        <View style={styles.getRewardView}>
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.white }]}>GET  REWARDS</Text>
+                        </View>
+                        <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '3%' }]}>Scholarship Test</Text>
+                        <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween]}>
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>Take this 10 minute quiz and</Text>
+                            <TouchableOpacity style={[styles.startBtn, Layout.justifyContentCenter,]}>
+                                <Text style={[Layout.textAlignCenter]}>START</Text>
                             </TouchableOpacity>
                         </View>
-                    ))}
-                </View>
-            </ScrollView> */}
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.earnAdisCountCOuponText }]}>earn a discount coupon</Text>
+                    </View>
 
-            {/* <ChapterStepper /> */}
-        </View>
+                    <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '10%' }]}>
+                        <TouchableOpacity style={styles.referAndearnButton}>
+                            <View style={{ padding: '3%' }}>
+                                <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
+                                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
+                                    <Rightarrow name="arrow-right" color={'black'} size={20} style={{ marginRight: '2%' }} />
+                                </View>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
+                            </View>
+                        </TouchableOpacity>
+                    </View>
+
+                    <View style={styles.daystreakView}>
+
+                    </View>
+
+                </View>
+            </ScrollView>
+        </View >
     )
 }
 
 export default Home
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: Colors.screenBackgroundColor,
-    },
-    carouselImage: {
+    memberTookTestCard: {
         width: '100%',
-        height: '200',
-        resizeMode: 'cover',
+        height: '40',
+        borderColor: Colors.memberTookTestCardBorderColor,
+        borderWidth: 1,
+        marginTop: '5%',
+        borderRadius: 12,
+        backgroundColor: Colors.memberTookTestCardBackgroundColor,
+        justifyContent: 'center',
+        paddingLeft: '4%'
     },
-    carouselView: {
-        flex: 1,
+    subjectAchiveScoreView: {
+        width: '100%',
+        height: '300',
+        backgroundColor: Colors.commonCardBackgroundColor,
+        borderRadius: 12,
+        marginTop: '5%',
         justifyContent: 'center',
         alignItems: 'center',
     },
-    carouselItem: {
-        width: 300,
+    circle: {
+        width: 200,
         height: 200,
+        color: 'white',
+        marginTop: '5%',
+        borderRadius: 100,
+        borderBottomLeftRadius: 0,
+        borderBottomRightRadius: 0,
+        borderWidth: 2,
+        borderBottomWidth: 0
+    },
+    progresJourneyView: {
+        width: '100%',
+        height: 'auto',
+        borderWidth: 1,
+        marginTop: '5%',
+        padding: '5%',
+        borderColor: Colors.progresJourneyCardBorderColor,
+        backgroundColor: Colors.progresJourneyCardBackgroundColor,
+        borderRadius: 14
+    },
+    scholarshipTestcard: {
+        width: '100%',
+        height: 'auto',
+        backgroundColor: Colors.CardBackgroundColor,
+        marginTop: '15%',
+        borderRadius: 14,
+        padding: '5%'
+
+    },
+    getRewardView: {
+        width: 'auto',
+        height: 'auto',
+        borderRadius: 3,
         justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#ccc',
+        padding: '1%',
+        backgroundColor: Colors.getRewardCardBackgroundColor,
+        position: 'absolute',
+        top: -10,
+        left: 12
     },
-    dot: {
-        width: 10,
-        height: 10,
-        borderRadius: 5,
-        marginHorizontal: 8,
-        // backgroundColor: 'rgba(0, 0, 0, 0.75)',
-        backgroundColor: 'white'
+    startBtn: {
+        backgroundColor: Colors.buttonBackgroundColor,
+        width: '70',
+        height: '40',
+        borderRadius: 8
     },
+    referAndearnButton: {
+        width: '100%',
+        height: 67,
+        borderRadius: 16,
+        backgroundColor: '#F0C654',
+        marginTop: '2%',
+    },
+    daystreakView: {
+
+    }
 })

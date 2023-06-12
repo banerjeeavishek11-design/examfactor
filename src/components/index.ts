@@ -6,3 +6,4 @@ export { default as Timer } from './Timer/Timer';
 export { default as Bottomsheet } from './CustomBottomSheet/Bottomsheet';
 export { default as Circularprogressbar } from './CircularProgressBar/Circularprogressbar';
 export { default as ChapterStepper } from './Stepper/ChapterStepper';
+export { default as SubjectDetailsCarousel } from './Carousel/SubjectDetailsCarousel';

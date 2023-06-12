@@ -327,7 +327,7 @@ const LandingAssesment = () => {
 
                     </View>
                 </ScrollView >
-                <Bottomsheet isBottomSheetVisible={isBottomSheetVisible} onDismiss={() => setBottomSheetVisible(false)} />
+                {/* <Bottomsheet isBottomSheetVisible={isBottomSheetVisible} onDismiss={() => setBottomSheetVisible(false)} /> */}
             </View >
         </Provider>
     )

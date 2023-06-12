@@ -65,6 +65,8 @@ const LandingPractice = ({ navigation }) => {
             />
           </View>
         </View>
+
+        
         <View style={[styles.card, { marginTop: '5%' }]}>
           <View style={[Layout.row, Layout.justifyContentBetween,]}>
             <View style={{ width: '60%' }}>

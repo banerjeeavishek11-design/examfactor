@@ -1,7 +1,8 @@
 import { StyleSheet } from 'react-native';
 import { ThemeVariables } from '../../@types/theme';
+import { Colors } from './Variables';
 
-export default function ({}: ThemeVariables) {
+export default function ({ }: ThemeVariables) {
   return StyleSheet.create({
     /* Column Layouts */
     col: {
@@ -83,6 +84,20 @@ export default function ({}: ThemeVariables) {
     selfStretch: {
       alignSelf: 'stretch',
     },
+    display: {
+      display: 'flex'
+    },
+    container: {
+      flex: 1,
+      backgroundColor: Colors.screenBackgroundColor
+    },
+    paddingForFullScreen: {
+      padding: '3.9%'
+    },
+    textAlignCenter: {
+      textAlign: 'center'
+    },
+
     /* Sizes Layouts */
     fill: {
       flex: 1,

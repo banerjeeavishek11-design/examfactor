@@ -13,8 +13,8 @@ const Header = () => {
     };
 
     return (
-        <View style={{ paddingBottom: '3%' }}>
-            <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '5%' }}>
+        <View>
+            <View style={[Layout.paddingForFullScreen]}>
                 <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display,]}>
                     <View style={[Layout.row]}>
                         <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.white }]}>CUET Science</Text>

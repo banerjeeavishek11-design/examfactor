@@ -53,6 +53,10 @@ export default function ({ }: ThemeVariables) {
       roadStepper: require('./assets/images/roadstepper.png'),
       menuStepper: require('./assets/images/menustepper.png'),
       stepperAnimatedIcon: require('./assets/images/stepperanimation.png')
+    },
+    homeScreen: {
+      group: require('./assets/images/Group.png'),
+      smile: require('./assets/images/smile.png')
     }
   };
 }
