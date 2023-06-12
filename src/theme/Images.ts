@@ -56,7 +56,10 @@ export default function ({ }: ThemeVariables) {
     },
     homeScreen: {
       group: require('./assets/images/Group.png'),
-      smile: require('./assets/images/smile.png')
+      smile: require('./assets/images/smile.png'),
+      streak: require('./assets/images/streak.png'),
+      backgroundStreak: require('./assets/images/backgroundstreak.png'),
+      // star: require('./assets/images/star.png')
     }
   };
 }

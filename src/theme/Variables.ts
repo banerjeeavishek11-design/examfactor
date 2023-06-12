@@ -43,6 +43,12 @@ export const Colors = {
   progresJourneyCardBackgroundColor: 'rgba(255, 171, 72, 0.2)',
   getRewardCardBackgroundColor: '#C112FF',
   earnAdisCountCOuponText: '#FFAB48',
+  streakTextColor: '#96A7AF',
+  dayStreakBackgroundColor: '#3DD598',
+  dayStreakTextColor: '#3DD598',
+  homeScreenSmallBtnText: '#31313F',
+
+
   //CategoryScreenButtonColor
   categoryScreenbuttonBackgroundColor: '#222230',
   //BottomTabBar

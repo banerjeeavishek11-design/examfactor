@@ -1,9 +1,10 @@
-import { StyleSheet, Text, View, StatusBar, Dimensions, TouchableOpacity, ScrollView, Image } from 'react-native'
+import { StyleSheet, Text, View, StatusBar, Dimensions, TouchableOpacity, ScrollView, Image, ImageBackground } from 'react-native'
 import React, { useState } from 'react'
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { Header, SubjectDetailsCarousel } from '../../components'
 import Rightarrow from 'react-native-vector-icons/FontAwesome5';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 
 const Home = () => {
     const { Layout, Images, Fonts } = useTheme();
@@ -59,6 +60,9 @@ const Home = () => {
             type: 'image',
         },
     ])
+
+    const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+
 
     return (
         <View style={[Layout.container]}>
@@ -130,8 +134,8 @@ const Home = () => {
                         <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '3%' }]}>Scholarship Test</Text>
                         <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween]}>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>Take this 10 minute quiz and</Text>
-                            <TouchableOpacity style={[styles.startBtn, Layout.justifyContentCenter,]}>
-                                <Text style={[Layout.textAlignCenter]}>START</Text>
+                            <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter,]}>
+                                <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>START</Text>
                             </TouchableOpacity>
                         </View>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.earnAdisCountCOuponText }]}>earn a discount coupon</Text>
@@ -150,8 +154,83 @@ const Home = () => {
                     </View>
 
                     <View style={styles.daystreakView}>
+                        <View style={styles.backgroundContainer}>
+                            <ImageBackground
+                                source={Images.homeScreen.backgroundStreak}
+                                style={styles.backgroundImage}
+                            >
+                            </ImageBackground>
+                        </View>
+                        <View style={[Layout.row, Layout.alignItemsCenter]}>
+                            <View>
+                                <Image
+                                    style={{ width: 32, height: 40, }}
+                                    source={Images.homeScreen.streak}
+                                    resizeMode={'contain'}
+                                />
+                            </View>
+                            <View style={{ marginLeft: '5%' }}>
+                                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>5 day streak</Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>Longest streak: 12 days</Text>
+                            </View>
+                        </View>
+                        <View style={styles.daysContainer}>
+                            {days.map((day, index) => (
+                                <View key={index} style={styles.dayContainer}>
+                                    <View style={styles.circleIcon}>
+                                        <AntDesign name="check" color="black" size={18} />
+                                    </View>
+                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.dayStreakTextColor }]}>{day[0]}</Text>
+                                </View>
+                            ))}
+                        </View>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '5%' }]}>Daily Goal: Practice for 10 mins or attempt 5 questions</Text>
+
+                        <View style={[Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                            <Image
+                                style={{ width: 28, height: 28, marginRight: '5%' }}
+                                source={Images.header.coin}
+                                resizeMode={'contain'}
+                            />
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>Earn 50 coins on 7 day streak</Text>
+                        </View>
+                    </View>
+
+                    <View style={styles.planCard}>
+                        <View style={styles.backgroundContainerStar}>
+                            {/* <ImageBackground
+                                source={Images.homeScreen.star}
+                                style={styles.backgroundImage}
+                            >
+                            </ImageBackground> */}
+                        </View>
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween]}>
+                            <View style={{ width: '50%' }}>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.earnAdisCountCOuponText }]}>Get unlimited access to practice module</Text>
+                                <View style={[Layout.row, Layout.alignItemsCenter, { width: '30%', marginTop: '10%' }]}>
+                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>starting </Text>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}> ₹2,199</Text>
+                                </View>
+                            </View>
+                            <View>
+                                <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { marginTop: '5%' }]}>
+                                    <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>SELECT PLAN</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+                    </View>
+
+                    <View>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '5%' }]}>OFFERS</Text>
+                        <View style={styles.offersCard}>
+
+                        </View>
+                    </View>
+
+                    <View style={styles.reedemCard}>
 
                     </View>
+
 
                 </View>
             </ScrollView>
@@ -223,11 +302,14 @@ const styles = StyleSheet.create({
         top: -10,
         left: 12
     },
-    startBtn: {
+    smallBtn: {
+        height: 42,
+        borderRadius: 12,
         backgroundColor: Colors.buttonBackgroundColor,
-        width: '70',
-        height: '40',
-        borderRadius: 8
+        paddingLeft: 20,
+        paddingRight: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
     referAndearnButton: {
         width: '100%',
@@ -237,6 +319,79 @@ const styles = StyleSheet.create({
         marginTop: '2%',
     },
     daystreakView: {
-
+        width: '100%',
+        height: 'auto',
+        backgroundColor: Colors.CardBackgroundColor,
+        borderRadius: 14,
+        marginTop: '8%',
+        padding: '5%'
+    },
+    backgroundContainer: {
+        position: 'absolute',
+        top: 0,
+        right: 0,
+        width: '110',
+        height: '166',
+    },
+    backgroundImage: {
+        flex: 1,
+        resizeMode: 'cover',
+    },
+    daysContainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        marginTop: '5%'
+    },
+    dayContainer: {
+        alignItems: 'center',
+    },
+    circleIcon: {
+        width: 30,
+        height: 30,
+        borderRadius: 15,
+        backgroundColor: Colors.dayStreakBackgroundColor,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    planCard: {
+        width: '100%',
+        height: '100',
+        backgroundColor: Colors.CardBackgroundColor,
+        borderRadius: 14,
+        marginTop: '8%',
+        padding: '5%',
+        elevation: 5,
+        shadowColor: Colors.progresJourneyCardBorderColor,
+        shadowOffset: {
+            width: 2,
+            height: 5,
+        },
+        shadowOpacity: 0.28,
+        shadowRadius: 3.84,
+    },
+    backgroundContainerStar: {
+        position: 'absolute',
+        top: 0,
+        right: 0,
+        width: '95',
+        height: '93',
+    },
+    offersCard: {
+        width: '100%',
+        height: 150,
+        backgroundColor: '#D63BB3',
+        borderRadius: 14,
+        marginTop: '3%',
+        padding: '5%',
+        elevation: 5,
+    },
+    reedemCard:{
+        width: '100%',
+        height: 150,
+        backgroundColor: Colors.CardBackgroundColor,
+        borderRadius: 14,
+        marginTop: '10%',
+        padding: '5%',
+        elevation: 5,
     }
 })

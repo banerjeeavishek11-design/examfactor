@@ -237,8 +237,12 @@ const styles = StyleSheet.create({
         padding: '5%'
     },
     enrollBtn: {
-        width: '45%',
-        height: 45,
-        borderRadius: 7
+        height: 42,
+        borderRadius: 7,
+        backgroundColor: Colors.buttonBackgroundColor,
+        paddingLeft: 20,
+        paddingRight: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 })
