@@ -59,7 +59,11 @@ export default function ({ }: ThemeVariables) {
       smile: require('./assets/images/smile.png'),
       streak: require('./assets/images/streak.png'),
       backgroundStreak: require('./assets/images/backgroundstreak.png'),
-      // star: require('./assets/images/star.png')
+      star: require('./assets/images/star.png'),
+      batch: require('./assets/images/batch.png'),
+      copy: require('./assets/images/copy.png'),
+      percentage: require('./assets/images/percentage.png'),
+      backgroundCoin: require('./assets/images/backgroundcoin.png')
     }
   };
 }

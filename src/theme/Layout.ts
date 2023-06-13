@@ -115,6 +115,9 @@ export default function ({ }: ThemeVariables) {
     fullHeight: {
       height: '100%',
     },
+    autoHeight: {
+      height: 'auto'
+    },
     /* Operation Layout */
     mirror: {
       transform: [{ scaleX: -1 }],

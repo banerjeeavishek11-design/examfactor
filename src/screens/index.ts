@@ -14,3 +14,4 @@ export { default as Demo } from './Demo';
 export { default as CountdownScreen } from './AssessmentJourney/CountdownScreen';
 export { default as AssessmentsScreen } from './AssessmentJourney/AssessmentsScreen';
 export { default as PracticeStartDiagnosticNudge } from './PracticeJourney/PracticeStartDiagnosticNudge';
+export { default as Story } from './Home/Story';

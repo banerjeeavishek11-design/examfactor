@@ -47,8 +47,8 @@ export const Colors = {
   dayStreakBackgroundColor: '#3DD598',
   dayStreakTextColor: '#3DD598',
   homeScreenSmallBtnText: '#31313F',
-
-
+  offersSmallCardBackgroundColor: '#FFD2ED',
+  offersSmallCardTextColor: '#5A5A69',
   //CategoryScreenButtonColor
   categoryScreenbuttonBackgroundColor: '#222230',
   //BottomTabBar
