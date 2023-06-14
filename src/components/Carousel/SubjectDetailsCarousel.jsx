@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, TouchableOpacity, Text, Image } from 'react-native';
+import { View, FlatList, StyleSheet, TouchableOpacity, Text, Image, Dimensions } from 'react-native';
 
 const carouselData = [
     {
@@ -56,7 +56,7 @@ const carouselData = [
 
 
 const itemWidth = 280;
-
+const { height, width } = Dimensions.get('window');
 export default function App() {
     const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -100,7 +100,7 @@ export default function App() {
                 snapToInterval={itemWidth}
                 decelerationRate={'fast'}
             />
-            <View style={styles.dotContainer}>
+            {/* <View style={styles.dotContainer}>
                 {carouselData.map((_, index) => (
                     <TouchableOpacity
                         key={index}
@@ -111,7 +111,35 @@ export default function App() {
                         onPress={() => handleIndexSelect(index)}
                     />
                 ))}
+            </View> */}
+
+            <View
+                style={{
+                    flexDirection: 'row',
+                    width: width,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                }}>
+                {carouselData.map((item, index) => {
+                    return (
+                        <TouchableOpacity
+                            key={index}
+                            style={[
+                                {
+                                    width: selectedIndex == index ? 20 : 8,
+                                    height: selectedIndex == index ? 10 : 8,
+                                    borderRadius: selectedIndex == index ? 5 : 4,
+                                    backgroundColor: selectedIndex == index ? 'green' : 'gray',
+                                    marginLeft: 5,
+                                }]}
+                        // onPress={() => handleIndexSelect(index)}
+                        ></TouchableOpacity>
+                    );
+                })}
             </View>
+
+
+
         </View>
     );
 }
@@ -145,9 +173,9 @@ const styles = StyleSheet.create({
         marginHorizontal: 5,
         marginTop: '3%'
     },
-    activeDot: {
-        backgroundColor: '#F26D0C',
-    },
+    // activeDot: {
+    //     backgroundColor: '#F26D0C',
+    // },
     text: {
         textAlign: 'center'
     },

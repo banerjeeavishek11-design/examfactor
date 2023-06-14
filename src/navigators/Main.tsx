@@ -1,5 +1,5 @@
 import React from 'react';
-import { Example, Login, Category, LandingAssessment, ProductInfosite, ProductInfositeAfterEnroll, Instructions, Demo, CountdownScreen, AssessmentsScreen, PracticeStartDiagnosticNudge, Story } from '../screens';
+import { Example, Login, Category, LandingAssessment, ProductInfosite, ProductInfositeAfterEnroll, Instructions, Demo, CountdownScreen, AssessmentsScreen, PracticeStartDiagnosticNudge, Story, Coins, Home } from '../screens';
 import { createStackNavigator } from '@react-navigation/stack';
 import UnauthorizedStack from './UnauthorizedStack';
 import AuthorizedStack from './AuthorizecStack';
@@ -19,11 +19,13 @@ const MainNavigator = () => {
       <Stack.Screen name="CountdownScreen" component={CountdownScreen} />
       <Stack.Screen name="LandingAssessment" component={LandingAssessment} />
       <Stack.Screen name="LandingPractice" component={LandingPractice} />
+      <Stack.Screen name="Home" component={Home} />
       <Stack.Screen name="Assessment" component={Assessment} />
       <Stack.Screen name="Instructions" component={Instructions} />
       <Stack.Screen name="AssessmentsScreen" component={AssessmentsScreen} />
       <Stack.Screen name="PracticeStartDiagnosticNudge" component={PracticeStartDiagnosticNudge} />
       <Stack.Screen name="Story" component={Story} />
+      <Stack.Screen name="Coins" component={Coins} />
 
 
       {/* <Stack.Screen name="AuthorizedStack" component={AuthorizedStack} /> */}

@@ -4,7 +4,7 @@ import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
 
-const Header = () => {
+const Header = ({ goToCoinScreen }) => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
 
@@ -25,11 +25,14 @@ const Header = () => {
                         />
                     </View>
                     <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
-                        <Image
-                            style={{ width: 28, height: 28, marginRight: '5%' }}
-                            source={Images.header.coin}
-                            resizeMode={'contain'}
-                        />
+                        <TouchableOpacity onPress={goToCoinScreen}>
+                            <Image
+                                style={{ width: 28, height: 28, marginRight: '5%' }}
+                                source={Images.header.coin}
+                                resizeMode={'contain'}
+                            />
+                        </TouchableOpacity>
+
                         <TouchableOpacity onPress={handleOpenDrawer}>
                             <Image
                                 style={{ width: 23, height: 23, }}

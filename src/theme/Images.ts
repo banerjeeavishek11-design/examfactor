@@ -63,7 +63,7 @@ export default function ({ }: ThemeVariables) {
       batch: require('./assets/images/batch.png'),
       copy: require('./assets/images/copy.png'),
       percentage: require('./assets/images/percentage.png'),
-      backgroundCoin: require('./assets/images/backgroundcoin.png')
+      // backgroundCoin: require('./assets/images/backgroundcoin.png')
     }
   };
 }
