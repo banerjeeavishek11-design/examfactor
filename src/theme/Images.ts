@@ -63,7 +63,13 @@ export default function ({ }: ThemeVariables) {
       batch: require('./assets/images/batch.png'),
       copy: require('./assets/images/copy.png'),
       percentage: require('./assets/images/percentage.png'),
-      // backgroundCoin: require('./assets/images/backgroundcoin.png')
+      backgroundCoin: require('./assets/images/backgroundcoin.png'),
+      user: require('./assets/images/userprofile.png'),
+      beginnermember: require('./assets/images/beginnermember.png'),
+      starmember: require('./assets/images/starmember.png'),
+      quickStarTick: require('./assets/images/quickstartick.png'),
+      hand: require('./assets/images/hand.png'),
+      cap: require('./assets/images/cap.png')
     }
   };
 }

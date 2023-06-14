@@ -63,6 +63,10 @@ export const Colors = {
   //AllCardBackgroundColor
   CardBackgroundColor: '#222230',
   commonCardBackgroundColor: '#22222E',
+  //coinScreenColor
+  coinScreenCardColor: '#22222F',
+  becomeAMemberText:'#77747D',
+  smallStarColor:'#FFE0D2',
 };
 
 export const NavigationColors: Partial<ThemeNavigationColors> = {

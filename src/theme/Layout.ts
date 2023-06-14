@@ -92,11 +92,13 @@ export default function ({ }: ThemeVariables) {
       backgroundColor: Colors.screenBackgroundColor
     },
     paddingForFullScreen: {
-      // padding: '3.9%'
-      paddingLeft:'4%',
-      paddingRight:'4%',
-      paddingBottom:'5%',
-      paddingTop:'4%'
+      paddingLeft: '4%',
+      paddingRight: '4%',
+      paddingBottom: '14%',
+      paddingTop: '4%'
+    },
+    paddingForCard: {
+      padding: '4%'
     },
     textAlignCenter: {
       textAlign: 'center'
