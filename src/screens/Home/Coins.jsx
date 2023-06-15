@@ -52,7 +52,7 @@ const Coins = () => {
             <ScrollView>
                 <View style={[Layout.paddingForFullScreen]}>
                     <View style={[Layout.alignItemsCenter]}>
-                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontSizeSmall, Layout.textAlignCenter, { color: Colors.white, marginTop: '1%' }]}>Welcome!</Text>
+                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontSizeTiny, Layout.textAlignCenter, { color: Colors.white, marginTop: '1%' }]}>Welcome!</Text>
                         <View style={[Layout.alignItemsCenter, Layout.justifyContentCenter, { width: '61', height: '61', marginTop: '3%', backgroundColor: Colors.buttonBackgroundColor, borderRadius: 50, }]}>
                             <Image
                                 style={{ width: 61, height: 61, }}

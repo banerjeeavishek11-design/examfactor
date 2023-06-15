@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, StatusBar, Dimensions, TouchableOpacity, Scroll
 import React, { useState } from 'react'
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { Header, SubjectDetailsCarousel, TestimonialsCarousel } from '../../components'
+import { Header, SubjectDetailsCarousel, TestimonialsCarousel, Concentrix } from '../../components'
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { offersDetails } from './OffersCardDetails';
@@ -91,16 +91,6 @@ const Home = () => {
             </View>
             <ScrollView>
                 <View style={[Layout.paddingForFullScreen, { paddingBottom: '30%' }]}>
-                    {/* <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-                        {content.map((item) => (
-                            <View key={item.id} style={{ width: 50, height: 50, padding: 5, borderColor: '#FF575F', borderRadius: 50, borderWidth: 2, marginLeft: 8 }}>
-                                <TouchableOpacity onPress={() => goToStoryScreen(item.image)}>
-                                    <Image source={{ uri: item.image }} style={{ width: 36, height: 36, borderRadius: 50, borderColor: Colors.white, borderWidth: 1 }} />
-                                </TouchableOpacity>
-                            </View>
-                        ))}
-                    </ScrollView> */}
-
                     <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
                         {content.map((item) => (
                             <View
@@ -150,11 +140,18 @@ const Home = () => {
                     </View>
 
                     <View style={styles.subjectAchiveScoreView}>
-                        <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white }]}>Physics</Text>
-                        <View style={styles.circle} />
+                        {/* <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white,marginTop:'8%' }]}>Physics</Text> */}
+                        <Concentrix
+                            radius={50}
+                            strokeWidth={8}
+                            bigColor={'#F26D0C'}
+                            startAngleBig={280}
+                            endAngleBig={300}
+                        />
                     </View>
 
-                    {/* <View style={[styles.progresJourneyView, Layout.justifyContentCenter]}>
+                    <View style={[styles.progresJourneyView, Layout.justifyContentCenter]}>
+                        <View style={styles.calloutArrow2} />
                         <View style={styles.calloutArrow} />
                         <View style={[Layout.row]}>
                             <Image
@@ -168,25 +165,7 @@ const Home = () => {
                                 </Text>
                             </View>
                         </View>
-                    </View> */}
-
-
-                    {/* <View style={styles.content}>
-                        <View style={styles.card}>
-                            <View style={styles.notch} />
-                        </View>
-                    </View> */}
-
-                    <View style={styles.content}>
-                        <View style={styles.card}>
-                            <View style={styles.notchContainer}>
-                                <View style={styles.notch} />
-                            </View>
-                            {/* Content of the card */}
-                        </View>
                     </View>
-
-
 
                     <View style={styles.scholarshipTestcard}>
                         <View style={styles.backgroundContainerBatch}>
@@ -212,8 +191,7 @@ const Home = () => {
                             </View>
                         </View>
                     </View>
-
-                    <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '10%' }]}>
+                    <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter]}>
                         <TouchableOpacity style={styles.referAndearnButton}>
                             <View style={{ padding: '3%' }}>
                                 <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
@@ -224,7 +202,6 @@ const Home = () => {
                             </View>
                         </TouchableOpacity>
                     </View>
-
                     <View style={styles.daystreakView}>
                         <View style={styles.backgroundContainer}>
                             <ImageBackground
@@ -292,17 +269,17 @@ const Home = () => {
                     </View>
 
 
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '10%' }]}>{offersDetails.OFFERS_CARD_DETAILS.name}</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '10%' }]}>{offersDetails.PRODUCT_PURCHASED.name}</Text>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                        {offersDetails.OFFERS_CARD_DETAILS.card.map((item) => (
+                        {offersDetails.PRODUCT_PURCHASED.card.map((item) => (
                             <View style={styles.offersCard} key={item.id}>
                                 <TouchableOpacity onPress={() => goToCouponsDetailsScreen(item.source1, item.source2, item.title, item.offers)}>
                                     <View style={styles.offersSmallCard}>
                                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.offersSmallCardTextColor }]}>{item.journeyType}</Text>
                                     </View>
-                                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
+                                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { padding: '4%', marginTop: '3%' }]}>
                                         <Image source={item.source1} style={{ width: 20, height: 20 }} />
-                                        <View style={{ width: '85%' }}>
+                                        <View style={{ width: '85%', }}>
                                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, }]}>{item.title}</Text>
                                                 <Image source={item.source2} style={{ width: 20, height: 20 }} />
@@ -374,90 +351,65 @@ const styles = StyleSheet.create({
         height: '300',
         backgroundColor: Colors.commonCardBackgroundColor,
         borderRadius: 12,
-        marginTop: '5%',
-        justifyContent: 'center',
+        marginTop: '3%',
+        // justifyContent: 'center',
         alignItems: 'center',
     },
-    circle: {
-        width: 200,
-        height: 200,
-        color: 'white',
-        marginTop: '5%',
-        borderRadius: 100,
-        borderBottomLeftRadius: 0,
-        borderBottomRightRadius: 0,
-        borderWidth: 2,
-        borderBottomWidth: 0
-    },
-
-    // progresJourneyView: {
-    //     width: '100%',
-    //     height: 'auto',
-    //     borderWidth: 1,
-    //     marginTop: '5%',
-    //     padding: '5%',
-    //     borderColor: Colors.progresJourneyCardBorderColor,
-    //     backgroundColor: Colors.progresJourneyCardBackgroundColor,
-    //     borderRadius: 14
-    // },
-    // calloutArrow: {
-    //     width: 0,
-    //     height: 0,
-    //     borderStyle: 'solid',
-    //     borderTopWidth: 0,
-    //     borderRightWidth: 10,
-    //     borderBottomWidth: 10,
-    //     borderLeftWidth: 10,
-    //     borderTopColor: '',
-    //     borderRightColor: 'transparent',
-    //     borderBottomColor: Colors.progresJourneyCardBackgroundColor,
-    //     borderLeftColor: 'transparent',
-    //     position: 'absolute',
-    //     top: -10,
-    //     left: '50%',
-    //     borderWidth: 2,
-    // },
-
-
-    content: {
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    card: {
+    progresJourneyView: {
         marginTop: 20,
         width: '100%',
-        height: 200,
         borderWidth: 2,
-        borderColor: 'red',
-        borderRadius: 10,
-        backgroundColor: 'green',
+        padding: '5%',
+        borderColor: Colors.earnAdisCountCOuponText,
+        borderRadius: 16,
+        backgroundColor: 'rgba(255, 171, 72, 0.2)',
         position: 'relative',
     },
-    notch: {
+    calloutArrow: {
         width: 0,
         height: 0,
-        borderLeftWidth: 10,
+        backgroundColor: 'transparent',
+        borderStyle: 'solid',
+        borderTopWidth: 0,
         borderRightWidth: 10,
         borderBottomWidth: 10,
-        borderLeftColor: 'transparent',
+        borderLeftWidth: 10,
+        borderTopColor: 'transparent',
         borderRightColor: 'transparent',
-        borderBottomColor: 'red',
+        borderBottomColor: '#3E2906',
+        borderLeftColor: 'transparent',
         position: 'absolute',
         top: -10,
-        alignSelf: 'center',
-        borderBottomColor: 'red',
+        left: '55%',
+        transform: [{ translateX: -5 }],
     },
-
+    calloutArrow2: {
+        width: 0,
+        height: 0,
+        backgroundColor: 'transparent',
+        borderStyle: 'solid',
+        borderTopWidth: 0,
+        borderRightWidth: 10,
+        borderBottomWidth: 10,
+        borderLeftWidth: 10,
+        borderTopColor: 'transparent',
+        borderRightColor: 'transparent',
+        borderBottomColor: Colors.earnAdisCountCOuponText,
+        borderLeftColor: 'transparent',
+        position: 'absolute',
+        top: -12,
+        left: '55%',
+        transform: [{ translateX: -5 }],
+    },
     calloutText: {
         color: 'white',
         fontSize: 16,
     },
-
     scholarshipTestcard: {
         width: '100%',
         height: 'auto',
         backgroundColor: Colors.CardBackgroundColor,
-        marginTop: '15%',
+        marginTop: '10%',
         borderRadius: 14,
         padding: '5%'
 
@@ -495,7 +447,7 @@ const styles = StyleSheet.create({
         height: 67,
         borderRadius: 16,
         backgroundColor: '#F0C654',
-        marginTop: '2%',
+        marginTop: '5%'
     },
     daystreakView: {
         width: '100%',
@@ -535,16 +487,13 @@ const styles = StyleSheet.create({
     planCard: {
         backgroundColor: Colors.CardBackgroundColor,
         borderRadius: 14,
-        marginTop: '8%',
         padding: '5%',
+        marginTop: '8%',
         elevation: 5,
-        shadowColor: Colors.progresJourneyCardBorderColor,
-        shadowOffset: {
-            width: 5,
-            height: 5,
-        },
-        shadowOpacity: 0.28,
-        shadowRadius: 3.84,
+        borderBottomWidth: 2,
+        borderBottomColor: Colors.mocksSubTitleColor,
+        borderLeftWidth: 2,
+        borderLeftColor: Colors.mocksSubTitleColor
     },
     backgroundContainerStar: {
         position: 'absolute',
@@ -553,14 +502,12 @@ const styles = StyleSheet.create({
     },
     offersCard: {
         width: '270',
-        height: '90',
-        backgroundColor: '#D63BB3',
+        height: 'auto',
         borderRadius: 16,
+        backgroundColor: '#D63BB3',
         marginHorizontal: 15,
         marginLeft: 0,
-        marginTop: '5%',
-        padding: '4%',
-        elevation: 5,
+        marginTop: 20
     },
     offersSmallCard: {
         width: 'auto',
@@ -570,7 +517,8 @@ const styles = StyleSheet.create({
         padding: '1%',
         backgroundColor: Colors.offersSmallCardBackgroundColor,
         position: 'absolute',
-        top: -32,
+        top: -10,
+        left: 15
     },
     reedemCard: {
         height: '100',

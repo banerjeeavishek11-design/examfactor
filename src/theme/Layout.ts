@@ -94,7 +94,7 @@ export default function ({ }: ThemeVariables) {
     paddingForFullScreen: {
       paddingLeft: '4%',
       paddingRight: '4%',
-      paddingBottom: '14%',
+      paddingBottom: '4%',
       paddingTop: '4%'
     },
     paddingForCard: {
