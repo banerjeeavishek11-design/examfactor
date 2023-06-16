@@ -18,6 +18,11 @@ export default function ({ }: ThemeVariables) {
       send: require('./assets/images/send.png'),
       translate: require('./assets/images/translate.png'),
     },
+    //TabBarIcon\\
+    tabBar: {
+      home: require('./assets/images/home.png'),
+      assessment: require('./assets/images/assessmenttick.png')
+    },
     loginScreenImage: {
       rightArrow: require('./assets/images/rightarrow.png'),
       dropdown: require('./assets/images/dropdownarrow.png')

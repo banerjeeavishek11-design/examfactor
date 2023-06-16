@@ -170,6 +170,19 @@ const StoryScreen = () => {
                     </TouchableOpacity>
                 </View>
                 {/* {renderProgressBar()} */}
+                {/* <View style={styles.progressBarContainer}>
+                    <Animated.View
+                        style={[styles.progressBar, {
+                            width: progressAnimation.interpolate({
+                                inputRange: [0, 100],
+                                outputRange: ['0%', '100%'],
+                                extrapolate: 'clamp',
+                            })
+                        }]}
+                    />
+                </View> */}
+            </View>
+            <View style={{ width: '100%', height: '85%', borderRadius: 15, backgroundColor: 'lightblue', marginTop: '3%' }}>
                 <View style={styles.progressBarContainer}>
                     <Animated.View
                         style={[styles.progressBar, {
@@ -181,12 +194,7 @@ const StoryScreen = () => {
                         }]}
                     />
                 </View>
-
-
-                <View style={{ width: '100%', height: 'auto', borderRadius: 15, backgroundColor: 'lightblue', marginTop: '3%' }}>
-                    <Image source={{ uri: selectedImage }} style={styles.image} />
-                </View>
-
+                <Image source={{ uri: selectedImage }} style={styles.image} />
             </View>
         </View>
     )

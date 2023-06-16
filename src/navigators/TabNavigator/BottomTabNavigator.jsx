@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, Image } from 'react-native';
 import React from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -32,7 +32,12 @@ const BottomTabNavigator = () => {
                 options={{
                     tabBarLabel: 'Home',
                     tabBarIcon: ({ color, size }) => (
-                        <MaterialCommunityIcons name="home" color={color} size={size} />
+                        // <MaterialCommunityIcons name="home" color={color} size={size} />
+                        <Image
+                            style={[{ width: 24, height: 24, tintColor: color }]}
+                            source={Images.tabBar.home}
+                            resizeMode={'contain'}
+                        />
                     ),
                 }}
             />
@@ -48,7 +53,12 @@ const BottomTabNavigator = () => {
                 options={{
                     tabBarLabel: 'Assessment',
                     tabBarIcon: ({ color, size }) => (
-                        <Octicons name="check-circle-fill" color={color} size={size} />
+                        // <Octicons name="check-circle-fill" color={color} size={size} />
+                        <Image
+                            style={[{ width: 24, height: 24, tintColor: color }]}
+                            source={Images.tabBar.assessment}
+                            resizeMode={'contain'}
+                        />
                     ),
                 }}
             />

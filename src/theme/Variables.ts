@@ -49,6 +49,7 @@ export const Colors = {
   homeScreenSmallBtnText: '#31313F',
   offersSmallCardBackgroundColor: '#FFD2ED',
   offersSmallCardTextColor: '#5A5A69',
+  coinTextColor: '#FEE98D',
   //CategoryScreenButtonColor
   categoryScreenbuttonBackgroundColor: '#222230',
   //BottomTabBar
@@ -65,8 +66,11 @@ export const Colors = {
   commonCardBackgroundColor: '#22222E',
   //coinScreenColor
   coinScreenCardColor: '#22222F',
-  becomeAMemberText:'#77747D',
-  smallStarColor:'#FFE0D2',
+  becomeAMemberText: '#77747D',
+  smallStarColor: '#FFE0D2',
+  thisWeekProgressbarColor: '#3DD598',
+  lastWeekProgressBarColor: '#FFAB48',
+  othersProgressbarColor: '#FF575F'
 };
 
 export const NavigationColors: Partial<ThemeNavigationColors> = {

@@ -63,6 +63,19 @@ const LandingAssesment = () => {
             }))
         );
     };
+
+    // const handleAnotherFunction = (id) => {
+    //     if (id === 1) {
+    //         navigation.navigate('SubjectInsights');
+    //     } else if (id === 2) {
+    //         navigation.navigate('Practice');
+    //     } else if (id === 3) {
+    //         navigation.navigate('Home');
+    //     }
+    //     console.log('data')
+    // }
+
+
     const goToProductInfositeBeforeEnrollingscreen = () => {
         navigation.navigate('ProductInfositeBeforeEnroll');
     }
@@ -129,7 +142,12 @@ const LandingAssesment = () => {
                                         styles.button,
                                         button.active && styles.activeButton,
                                     ]}
-                                    onPress={() => handleButtonPress(button.id)}
+                                    // onPress={() => handleButtonPress(button.id)}
+                                    onPress={() => {
+                                        handleButtonPress(button.id);
+                                        // handleAnotherFunction(button.id); // Add your second function here
+                                    }}
+
                                 >
                                     <Text
                                         style={[

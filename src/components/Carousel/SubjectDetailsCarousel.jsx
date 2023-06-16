@@ -146,31 +146,31 @@ const carouselData = [
         image: 'https://www.shutterstock.com/image-illustration/atomic-structure-scientific-breakthrough-modern-260nw-1140894395.jpg',
         type: 'image',
     },
-    {
-        id: 6,
-        image: 'https://www.shutterstock.com/image-illustration/atomic-structure-scientific-breakthrough-modern-260nw-1140894395.jpg',
-        type: 'image',
-    },
-    {
-        id: 7,
-        image: 'https://d2r55xnwy6nx47.cloudfront.net/uploads/2021/12/Physics_Galaxy_Lede_2560-1720x968.jpg',
-        type: 'image',
-    },
-    {
-        id: 8,
-        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJsc2BLdyDrpUrsADeSVBLEDlmnTBsvqyQoKYpxJom0w&usqp=CAU&ec=48665701',
-        type: 'image',
-    },
-    {
-        id: 9,
-        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBcZlK9qmlIi6qoxci7wxxFA5FXxKpEY3-yfE1LC4y8g&usqp=CAU&ec=48665701',
-        type: 'image',
-    },
-    {
-        id: 10,
-        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBcZlK9qmlIi6qoxci7wxxFA5FXxKpEY3-yfE1LC4y8g&usqp=CAU&ec=48665701',
-        type: 'image',
-    },
+    // {
+    //     id: 6,
+    //     image: 'https://www.shutterstock.com/image-illustration/atomic-structure-scientific-breakthrough-modern-260nw-1140894395.jpg',
+    //     type: 'image',
+    // },
+    // {
+    //     id: 7,
+    //     image: 'https://d2r55xnwy6nx47.cloudfront.net/uploads/2021/12/Physics_Galaxy_Lede_2560-1720x968.jpg',
+    //     type: 'image',
+    // },
+    // {
+    //     id: 8,
+    //     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJsc2BLdyDrpUrsADeSVBLEDlmnTBsvqyQoKYpxJom0w&usqp=CAU&ec=48665701',
+    //     type: 'image',
+    // },
+    // {
+    //     id: 9,
+    //     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBcZlK9qmlIi6qoxci7wxxFA5FXxKpEY3-yfE1LC4y8g&usqp=CAU&ec=48665701',
+    //     type: 'image',
+    // },
+    // {
+    //     id: 10,
+    //     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBcZlK9qmlIi6qoxci7wxxFA5FXxKpEY3-yfE1LC4y8g&usqp=CAU&ec=48665701',
+    //     type: 'image',
+    // },
 ]
 
 
@@ -194,7 +194,7 @@ export default function App() {
         return (
             <View>
                 <View style={styles.item}>
-                    <Image source={{ uri: item.image }} style={{ height: 140, width: itemWidth,borderRadius:16 }} />
+                    <Image source={{ uri: item.image }} style={{ height: 140, width: itemWidth, borderRadius: 16 }} />
                 </View>
                 <View style={styles.textView}>
                     <Text style={styles.text}>{item.title}</Text>
@@ -219,7 +219,7 @@ export default function App() {
                 snapToInterval={itemWidth}
                 decelerationRate={'fast'}
             />
-            <View style={styles.dotContainer}>
+            {/* <View style={styles.dotContainer}>
                 {carouselData.map((_, index) => (
                     <TouchableOpacity
                         key={index}
@@ -230,7 +230,30 @@ export default function App() {
                         onPress={() => handleIndexSelect(index)}
                     />
                 ))}
+            </View> */}
+            <View
+                style={{
+                    flexDirection: 'row',
+                    // width: width,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                }}>
+                {carouselData.map((item, index) => {
+                    return (
+                        <View
+                            key={index}
+                            style={{
+                                width: selectedIndex == index ? 20 : 8,
+                                height: selectedIndex == index ? 10 : 8,
+                                borderRadius: selectedIndex == index ? 5 : 4,
+                                backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
+                                marginLeft: 5,
+                            }}></View>
+                    );
+                })}
             </View>
+
+
         </View>
     );
 }
@@ -249,7 +272,7 @@ const styles = StyleSheet.create({
         marginHorizontal: 10,
         borderColor: '#E2E2E2',
         borderWidth: 1,
-        borderRadius: 16    
+        borderRadius: 16
     },
     dotContainer: {
         flexDirection: 'row',

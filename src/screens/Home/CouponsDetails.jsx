@@ -21,7 +21,7 @@ const CouponsDetails = () => {
 
     return (
         <View style={[Layout.container]}>
-            <View style={{ paddingLeft: '4%', paddingRight: '4%', paddingTop: '4%' }}>
+            <View style={[Layout.paddingForFullScreen]}>
                 <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex' }]}>
                     <TouchableOpacity onPress={backToHomeScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
@@ -55,8 +55,28 @@ const CouponsDetails = () => {
                     {subjectType.PRODUCT_PURCHASED.card.map((item, id) => (
                         <TouchableOpacity key={item.id}>
                             <View style={styles.card}>
-                                <View style={[Layout.row, Layout.justifyContentBetween,Layout.alignItemsCenter, { padding: '3%' }]}>
-                                    <Text style={[styles.description, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
+                                {/* <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { padding: '3%' }]}>
+                                    <View>
+                                        <Text style={[styles.description, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
+                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>{item.duration}</Text>
+                                    </View>
+                                    <Image source={{ uri: item.image }} style={styles.image} />
+                                </View> */}
+                                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
+                                    <View style={{ width: '60%' }}>
+                                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
+                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>{item.duration}</Text>
+                                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                                            <Image
+                                                style={{ width: 14, height: 14, marginRight: '5%' }}
+                                                source={Images.header.coin}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.coinTextColor, marginRight: '4%', marginLeft: '-2%' }]}>90</Text>
+                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%' }]}>or</Text>
+                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%', marginLeft: '' }]}>₹90</Text>
+                                        </View>
+                                    </View>
                                     <Image source={{ uri: item.image }} style={styles.image} />
                                 </View>
                             </View>
@@ -89,6 +109,7 @@ const styles = StyleSheet.create({
         marginTop: 15,
         width: '100%',
         height: 'auto',
+        padding: '4%',
         borderWidth: 1,
         elevation: 2
     },
@@ -100,8 +121,9 @@ const styles = StyleSheet.create({
         flexWrap: 'wrap'
     },
     image: {
-        width: 69,
-        height: 62,
-        borderRadius: 12
+        width: 76,
+        height: 66,
+        borderRadius: 12,
+        top: -5
     },
 })

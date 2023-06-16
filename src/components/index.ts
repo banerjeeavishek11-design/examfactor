@@ -9,3 +9,4 @@ export { default as ChapterStepper } from './Stepper/ChapterStepper';
 export { default as SubjectDetailsCarousel } from './Carousel/SubjectDetailsCarousel';
 export { default as TestimonialsCarousel } from './Carousel/TestimonialsCarousel';
 export { default as Concentrix } from './Concentrix/Concentrix';
+export { default as Progressbar } from './Progressbar/Progressbar';

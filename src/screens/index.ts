@@ -17,3 +17,5 @@ export { default as PracticeStartDiagnosticNudge } from './PracticeJourney/Pract
 export { default as Story } from './Home/Story';
 export { default as Coins } from './Home/Coins';
 export { default as CouponsDetails } from './Home/CouponsDetails';
+export { default as SubjectInsights } from './Home/SubjectInsights';
+export { default as NEOInsights } from './Home/NEOInsights';

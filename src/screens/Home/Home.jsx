@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, StatusBar, Dimensions, TouchableOpacity, Scroll
 import React, { useState } from 'react'
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { Header, SubjectDetailsCarousel, TestimonialsCarousel, Concentrix } from '../../components'
+import { Header, SubjectDetailsCarousel, TestimonialsCarousel, Concentrix, Progressbar } from '../../components'
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { offersDetails } from './OffersCardDetails';
@@ -10,11 +10,12 @@ import { useNavigation } from '@react-navigation/native';
 import Svg, { Path } from 'react-native-svg';
 
 const Home = () => {
+
+    const progressPercentage = 50;
+
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
     const [selectedImage, setSelectedImage] = useState(null);
-
-
     const content = [
         {
             id: 1,
@@ -67,21 +68,29 @@ const Home = () => {
             type: 'image',
         },
     ]
-
-    const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
-
+    const allDays = [
+        { id: 1, day: 'M' },
+        { id: 2, day: 'T' },
+        { id: 3, day: 'W' },
+        { id: 4, day: 'T' },
+        { id: 5, day: 'F' },
+        { id: 6, day: 'S' },
+        { id: 7, day: 'S' },
+    ]
     const goToStoryScreen = (image) => {
         setSelectedImage(image);
         navigation.navigate('Story', { selectedImage: image });
     };
-
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     };
-
     const goToCouponsDetailsScreen = (source1, source2, data1, data2) => {
         navigation.navigate('CouponsDetails', { image1: source1, image2: source2, data1: data1, data2: data2 });
     }
+    const goToSubjectInsightsScreen = () => {
+        navigation.navigate('SubjectInsights')
+    }
+
 
     return (
         <View style={[Layout.container]}>
@@ -127,7 +136,7 @@ const Home = () => {
                     </View>
                     <View style={[Layout.row, Layout.justifyContentBetween, { marginTop: '5%' }]}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>SUBJECT LEVEL PREPAREDNESS</Text>
-                        <TouchableOpacity>
+                        <TouchableOpacity onPress={goToSubjectInsightsScreen}>
                             <View style={[Layout.row, Layout.alignItemsCenter]}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor, }]}>SEE DETAILS</Text>
                                 <Image
@@ -140,14 +149,10 @@ const Home = () => {
                     </View>
 
                     <View style={styles.subjectAchiveScoreView}>
-                        {/* <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white,marginTop:'8%' }]}>Physics</Text> */}
-                        <Concentrix
-                            radius={50}
-                            strokeWidth={8}
-                            bigColor={'#F26D0C'}
-                            startAngleBig={280}
-                            endAngleBig={300}
-                        />
+                        <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white, marginTop: '5%' }]}>Physics</Text>
+                        <Concentrix />
+                        <Progressbar percentage={progressPercentage} />
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginTop: "5%" }]}>IMPROVE YOUR SCORE</Text>
                     </View>
 
                     <View style={[styles.progresJourneyView, Layout.justifyContentCenter]}>
@@ -185,7 +190,7 @@ const Home = () => {
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.earnAdisCountCOuponText, }]}>earn a discount coupon</Text>
                             </View>
                             <View style={[{ width: '30%' }]}>
-                                <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter,]}>
+                                <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { width: 85 }]}>
                                     <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>START</Text>
                                 </TouchableOpacity>
                             </View>
@@ -224,13 +229,23 @@ const Home = () => {
                             </View>
                         </View>
                         <View style={styles.daysContainer}>
-                            {days.map((day, index) => (
-                                <View key={index} style={styles.dayContainer}>
-                                    <View style={styles.circleIcon}>
-                                        <AntDesign name="check" color="black" size={18} />
-                                    </View>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.dayStreakTextColor }]}>{day[0]}</Text>
+                            {allDays.map((day, index) => (
+                                <View key={index}>
+                                    {day.day != 'S' ? (
+                                        <View style={styles.dayContainer}>
+                                            <View style={styles.circleIcon1}>
+                                                <AntDesign name="check" color="black" size={18} />
+                                            </View>
+                                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.dayStreakTextColor, top: 5 }]}>{day.day}</Text>
+                                        </View>
+                                    ) : (<View style={styles.dayContainer}>
+                                        <View style={styles.circleIcon2}>
+                                        </View>
+                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, top: 5 }]}>{day.day}</Text>
+                                    </View>)}
+
                                 </View>
+
                             ))}
                         </View>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '5%' }]}>Daily Goal: Practice for 10 mins or attempt 5 questions</Text>
@@ -267,7 +282,6 @@ const Home = () => {
                             </View>
                         </View>
                     </View>
-
 
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '10%' }]}>{offersDetails.PRODUCT_PURCHASED.name}</Text>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
@@ -348,12 +362,13 @@ const styles = StyleSheet.create({
     },
     subjectAchiveScoreView: {
         width: '100%',
-        height: '300',
+        height: 'auto',
         backgroundColor: Colors.commonCardBackgroundColor,
         borderRadius: 12,
         marginTop: '3%',
         // justifyContent: 'center',
         alignItems: 'center',
+        paddingBottom: '5%'
     },
     progresJourneyView: {
         marginTop: 20,
@@ -435,7 +450,7 @@ const styles = StyleSheet.create({
     },
     smallBtn: {
         height: 32,
-        borderRadius: 12,
+        borderRadius: 9,
         backgroundColor: Colors.buttonBackgroundColor,
         paddingLeft: 20,
         paddingRight: 20,
@@ -476,11 +491,19 @@ const styles = StyleSheet.create({
     dayContainer: {
         alignItems: 'center',
     },
-    circleIcon: {
+    circleIcon1: {
         width: 24,
         height: 24,
         borderRadius: 15,
         backgroundColor: Colors.dayStreakBackgroundColor,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    circleIcon2: {
+        width: 24,
+        height: 24,
+        borderRadius: 15,
+        backgroundColor: Colors.white,
         justifyContent: 'center',
         alignItems: 'center',
     },
@@ -541,7 +564,7 @@ const styles = StyleSheet.create({
         borderColor: 'transparent',
     },
     notSelectedStoryContainer: {
-        borderColor: 'red',
+        borderColor: '#FF575F',
     },
     storyImage: {
         width: 36,

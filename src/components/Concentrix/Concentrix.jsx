@@ -3,17 +3,17 @@
 // import Svg, { Circle, Path } from 'react-native-svg';
 // import { Colors } from '../../theme/Variables';
 // import { useTheme } from '../../hooks';
-// const ConcentricArcs = ({
-//     radius,
-//     strokeWidth,
-//     startAngleBig,
-//     endAngleBig,
-//     bigColor,
-// }) => {
+// const ConcentricArcs = () => {
+
+//     const radius = 50;
+//     const strokeWidth = 10;
+//     const startAngleBig = 300;
+//     const endAngleBig = 300;
+
+
 //     const { Layout, Images, Fonts } = useTheme();
 //     const startRadiansBig = startAngleBig * (Math.PI / 160);
 //     const endRadiansBig = endAngleBig * (Math.PI / 160);
-
 
 //     const endXBig = radius + radius * Math.cos(endRadiansBig) + strokeWidth / 2;
 //     const endYBig = radius + radius * Math.sin(endRadiansBig) + strokeWidth / 2;
@@ -34,7 +34,7 @@
 //                 </Svg>
 //                 <Svg height={2 * radius + strokeWidth * 2} width={2 * radius + strokeWidth * 2}>
 //                     <Path
-//                         d={`M ${300} ${500} A ${30} ${5} 0 ${endRadiansBig - startRadiansBig > Math.PI ? 1 : 0
+//                         d={`M ${200} ${200} A ${80} ${40} 0 ${endRadiansBig - startRadiansBig > Math.PI ? 1 : 0
 //                             } 1 ${endXBig} ${endYBig}`}
 //                         stroke={'blue'}
 //                         fill="none"
@@ -44,7 +44,7 @@
 //                 </Svg>
 //                 <Svg height={2 * radius + strokeWidth * 2} width={2 * radius + strokeWidth * 2}>
 //                     <Path
-//                         d={`M ${50} ${800} A ${10} ${10} 0 ${endRadiansBig - startRadiansBig > Math.PI ? 1 : 0
+//                         d={`M ${50} ${500} A ${20} ${30} 0 ${endRadiansBig - startRadiansBig > Math.PI ? 1 : 0
 //                             } 1 ${endXBig} ${endYBig}`}
 //                         stroke={'green'}
 //                         fill="none"
@@ -59,6 +59,764 @@
 // };
 
 // export default ConcentricArcs;
+
+
+
+
+
+import React from 'react';
+import { View, Text } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+
+const ConcentricArcs = () => {
+    const { Layout, Images, Fonts } = useTheme();
+    const radius = 80;
+    const strokeWidth = 6;
+    const startAngle = 0;
+    const endAngle = 180;
+
+    // Calculating start and end angles in radians
+    const startRadians = startAngle * (Math.PI / 180);
+    const endRadians = endAngle * (Math.PI / 180);
+
+    // Calculating the end point coordinates of the arcs
+    const endX = radius + radius * Math.cos(endRadians);
+    const endY = radius + radius * Math.sin(endRadians);
+
+    return (
+        <View style={{ marginLeft: '20%', top: -30 }}>
+            <Svg height={2 * radius + strokeWidth * 2} width={2 * radius + strokeWidth * 2}>
+                {/* Orange Semi-Circle */}
+                {/* <Path
+                    d={`M ${radius} ${radius + strokeWidth / 1} A ${radius} ${radius} 1 0 1 ${endX} ${endY}`}
+                    stroke={'#F26D0C'}
+                    fill="none"
+                    strokeWidth={strokeWidth}
+                    strokeLinecap="round"
+                /> */}
+                {/* Blue Semi-Circle */}
+                <Path
+                    d={`M ${radius} ${radius + strokeWidth / 2} A ${radius} ${radius} 0 0 0 ${endX} ${endY}`}
+                    stroke={'#FDD649'}
+                    fill="none"
+                    strokeWidth={strokeWidth}
+                    strokeLinecap="round"
+                />
+
+                {/* Green Semi-Circle */}
+                <Path
+                    d={`M ${radius} ${radius + strokeWidth / 2} A ${radius} ${radius} 0 1 1 ${endX} ${endY}`}
+                    stroke={'#3DD598'}
+                    fill="none"
+                    strokeWidth={strokeWidth}
+                    strokeLinecap="round"
+                />
+            </Svg>
+            <Text style={[{ color: Colors.white }]}>Achievable Score</Text>
+        </View>
+    );
+};
+
+export default ConcentricArcs;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//trial code\\
+
+// import React from 'react';
+// import { View } from 'react-native';
+// import Svg, { Path } from 'react-native-svg';
+
+// const CustomSemiCircle = () => {
+//     const radius = 100;
+//     const strokeWidth = 10;
+//     const center = radius + strokeWidth / 2;
+//     const circumference = 2 * Math.PI * radius;
+
+//     const dasharrayRed = [circumference / 3, circumference];
+//     const dasharrayGreen = [circumference / 3, circumference / 3 * 2];
+//     const dasharrayBlue = [circumference / 3 * 2, circumference / 3];
+
+//     const dashoffsetGreen = -circumference / 3; // Adjusted dash offset for the green segment
+//     const dashoffsetBlue = -circumference / 3 * 2; // Adjusted dash offset for the blue segment
+
+
+//     return (
+//         <View>
+//             <Svg width={radius * 2} height={radius}>
+//                 <Path
+//                     d={`M${center} ${center - radius} a${radius} ${radius} 0 0 0 0 ${radius * 2}`}
+//                     fill="transparent"
+//                     strokeWidth={strokeWidth}
+//                     strokeDasharray={dasharrayRed}
+//                     strokeDashoffset={0}
+//                     stroke="red"
+//                 />
+//                 <Path
+//                     d={`M${center} ${center - radius} a${radius} ${radius} 0 0 0 0 ${radius * 2}`}
+//                     fill="transparent"
+//                     strokeWidth={strokeWidth}
+//                     strokeDasharray={dasharrayGreen}
+//                     strokeDashoffset={dashoffsetGreen}
+//                     stroke="green"
+//                 />
+//                 <Path
+//                     d={`M${center} ${center - radius} a${radius} ${radius} 0 0 0 0 ${radius * 2}`}
+//                     fill="transparent"
+//                     strokeWidth={strokeWidth}
+//                     strokeDasharray={dasharrayBlue}
+//                     strokeDashoffset={dashoffsetBlue}
+//                     stroke="blue"
+//                 />
+//             </Svg>
+//         </View>
+//     );
+// };
+
+// export default CustomSemiCircle;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -114,128 +872,6 @@
 //     );
 // };
 // export default ConcentricArcs;
-
-
-
-//trial code
-
-import React from 'react';
-import { View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
-
-const CustomSemiCircle = () => {
-    const radius = 100;
-    const strokeWidth = 10;
-    const center = radius + strokeWidth / 2;
-    const circumference = 2 * Math.PI * radius;
-
-    // Calculate the stroke-dasharray for each color segment
-    const dasharrayRed = [circumference / 3, circumference];
-    const dasharrayGreen = [circumference / 3, circumference / 3 * 2];
-    const dasharrayBlue = [circumference / 3 * 2, circumference / 3];
-
-    return (
-        <View>
-            <Svg width={radius * 2} height={radius}>
-                <Path
-                    d={`M${center} ${center - radius} a${radius} ${radius} 0 0 0 0 ${radius * 2}`}
-                    fill="transparent"
-                    strokeWidth={strokeWidth}
-                    strokeDasharray={dasharrayRed}
-                    strokeDashoffset={0}
-                    stroke="red"
-                />
-                <Path
-                    d={`M${center} ${center - radius} a${radius} ${radius} 0 0 0 0 ${radius * 2}`}
-                    fill="transparent"
-                    strokeWidth={strokeWidth}
-                    strokeDasharray={dasharrayGreen}
-                    strokeDashoffset={-circumference / 3}
-                    stroke="green"
-                />
-                <Path
-                    d={`M${center} ${center - radius} a${radius} ${radius} 0 0 0 0 ${radius * 2}`}
-                    fill="transparent"
-                    strokeWidth={strokeWidth}
-                    strokeDasharray={dasharrayBlue}
-                    strokeDashoffset={-circumference / 3 * 2}
-                    stroke="blue"
-                />
-            </Svg>
-        </View>
-    );
-};
-
-export default CustomSemiCircle;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

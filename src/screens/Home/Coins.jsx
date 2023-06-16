@@ -33,7 +33,7 @@ const Coins = () => {
     return (
         // <ScrollView>
         <View style={[Layout.container]}>
-            <View style={{ paddingLeft: '4%', paddingRight: '4%', paddingTop: '4%' }}>
+            <View style={[Layout.paddingForFullScreen]}>
                 <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex' }]}>
                     <TouchableOpacity onPress={backToHomeScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
@@ -42,7 +42,7 @@ const Coins = () => {
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />
-                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>Back</Text>
+                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>Coins</Text>
                         </View>
                     </TouchableOpacity>
                     <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>SHARE</Text>
