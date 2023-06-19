@@ -10,3 +10,4 @@ export { default as SubjectDetailsCarousel } from './Carousel/SubjectDetailsCaro
 export { default as TestimonialsCarousel } from './Carousel/TestimonialsCarousel';
 export { default as Concentrix } from './Concentrix/Concentrix';
 export { default as Progressbar } from './Progressbar/Progressbar';
+export { default as NewStory } from './NewStory/NewStory';

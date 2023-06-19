@@ -33,7 +33,7 @@ export const Colors = {
   buttonTextColor: '#27D4FA',
   buttonBackgroundColor: '#7AF4FC',
   buttonBorderColor: '#7AF4FC',
-
+  crossButtonColor: '#262F56',
 
   //HomeScreenAllColor
   memberTookTestCardBorderColor: '#27FA55',
@@ -71,7 +71,8 @@ export const Colors = {
   thisWeekProgressbarColor: '#3DD598',
   lastWeekProgressBarColor: '#FFAB48',
   othersProgressbarColor: '#FF575F',
-  referAndEarnText:'#0C0C1A'
+  referAndEarnText: '#0C0C1A',
+  referAndEarnButton: '#F0C654'
 };
 
 export const NavigationColors: Partial<ThemeNavigationColors> = {

@@ -66,7 +66,7 @@ const Coins = () => {
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>Member since 6th June, 2023</Text>
                     </View>
 
-                    <View style={styles.earnsCoinsCardForMembership}>
+                    <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 12 }]}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Earn <Text style={{ color: Colors.buttonTextColor }}>200</Text> Coins to Become a Star Member</Text>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>And you can even use them along the way!!</Text>
 
@@ -104,7 +104,7 @@ const Coins = () => {
                         </View>
                     </View>
 
-                    <View style={styles.becomeAStarMemberView}>
+                    <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 12 }]}>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightRegular, Layout.textAlignCenter, { color: Colors.white, marginTop: '5%' }]}>What you will get?</Text>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentAround]}>
                             <Image
@@ -128,7 +128,7 @@ const Coins = () => {
                             </View>
                         </View>
                     </View>
-                    <View style={styles.reachQuicklyCard}>
+                    <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 12 }]}>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightRegular, { color: Colors.white, marginTop: '3%' }]}>What you can do to reach quickly to Star?</Text>
                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}>
                             <Image
@@ -156,7 +156,7 @@ const Coins = () => {
                         </View>
                     </View>
 
-                    <View style={styles.redeemCard}>
+                    <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 14 }]}>
                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, {}]}>
                             <View style={{ width: '60%' }}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Redeem your coins to buy assessment tests!</Text>
@@ -168,21 +168,16 @@ const Coins = () => {
                     </View>
 
                     <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                        <TouchableOpacity style={styles.referAndearnButton}>
-                            <View style={{ padding: '3%' }}>
+                        <TouchableOpacity style={[Layout.fullWidth,Layout.paddingForCard,{height:67,backgroundColor:Colors.referAndEarnButton,borderRadius:16,}]}>
                                 <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
                                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
                                     <FontAwesome5 name="arrow-right" color={'black'} size={20} style={{ marginRight: '2%' }} />
                                 </View>
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
-                            </View>
                         </TouchableOpacity>
                     </View>
-
                 </View>
             </ScrollView>
-
-
         </View >
         // </ScrollView >
     )
@@ -191,14 +186,6 @@ const Coins = () => {
 export default Coins
 
 const styles = StyleSheet.create({
-    earnsCoinsCardForMembership: {
-        width: '100%',
-        height: 'auto',
-        backgroundColor: Colors.coinScreenCardColor,
-        borderRadius: 12,
-        marginTop: '5%',
-        padding: '4%'
-    },
     progressBarContainer: {
         flex: 1,
         alignItems: 'center',
@@ -210,35 +197,11 @@ const styles = StyleSheet.create({
         height: 7,
         backgroundColor: Colors.buttonTextColor,
     },
-    becomeAStarMemberView: {
-        width: '100%',
-        height: 'auto',
-        backgroundColor: Colors.coinScreenCardColor,
-        borderRadius: 12,
-        marginTop: '5%',
-        padding: '4%',
-    },
     line: {
         width: 1,
         height: 60,
         backgroundColor: 'rgba(255, 255, 255, 0.5)',
         marginTop: '3%'
-    },
-    reachQuicklyCard: {
-        width: '100%',
-        height: 'auto',
-        backgroundColor: Colors.coinScreenCardColor,
-        borderRadius: 12,
-        padding: '4%',
-        marginTop: '5%'
-    },
-    redeemCard: {
-        width: '100%',
-        height: 'auto',
-        backgroundColor: Colors.CardBackgroundColor,
-        borderRadius: 14,
-        padding: '4%',
-        marginTop: '4%'
     },
     smallBtn: {
         height: 32,
@@ -248,12 +211,5 @@ const styles = StyleSheet.create({
         paddingRight: 20,
         alignItems: 'center',
         justifyContent: 'center',
-    },
-    referAndearnButton: {
-        width: '100%',
-        height: 67,
-        borderRadius: 16,
-        backgroundColor: '#F0C654',
-        marginTop: '2%',
     },
 })

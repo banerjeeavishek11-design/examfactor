@@ -89,13 +89,13 @@ const ConcentricArcs = () => {
         <View style={{ marginLeft: '20%', top: -30 }}>
             <Svg height={2 * radius + strokeWidth * 2} width={2 * radius + strokeWidth * 2}>
                 {/* Orange Semi-Circle */}
-                {/* <Path
-                    d={`M ${radius} ${radius + strokeWidth / 1} A ${radius} ${radius} 1 0 1 ${endX} ${endY}`}
+                <Path
+                    d={`M ${radius} ${radius + strokeWidth / 1} A ${radius} ${radius} 0 0 1 ${endX} ${endY}`}
                     stroke={'#F26D0C'}
                     fill="none"
                     strokeWidth={strokeWidth}
                     strokeLinecap="round"
-                /> */}
+                />
                 {/* Blue Semi-Circle */}
                 <Path
                     d={`M ${radius} ${radius + strokeWidth / 2} A ${radius} ${radius} 0 0 0 ${endX} ${endY}`}
