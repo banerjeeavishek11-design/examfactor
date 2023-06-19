@@ -119,28 +119,27 @@ const Home = () => {
                         ))}
                     </ScrollView>
 
-
-                    <View style={styles.memberTookTestCard}>
+                    <View style={[styles.memberTookTestCard, Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard]}>
                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter,]}>
                             <Image
                                 style={{ width: 30, height: 16 }}
                                 source={Images.homeScreen.group}
                                 resizeMode={'contain'}
                             />
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.memberTookTestTextColor, paddingLeft: '2%' }]}>1024 learners took a test today</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.memberTookTestTextColor, paddingLeft: '2%' }]}>150k questions attempted in 30 days</Text>
                         </View>
                     </View>
 
-                    <View style={{ marginTop: '5%' }}>
+                    <View style={{ marginTop: '5%', }}>
                         <SubjectDetailsCarousel />
                     </View>
-                    <View style={[Layout.row, Layout.justifyContentBetween, { marginTop: '5%' }]}>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>SUBJECT LEVEL PREPAREDNESS</Text>
+                    <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '8%' }]}>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>SUBJECT LEVEL PREPAREDNESS</Text>
                         <TouchableOpacity onPress={goToSubjectInsightsScreen}>
                             <View style={[Layout.row, Layout.alignItemsCenter]}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.seeAllTextColor, }]}>SEE DETAILS</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.seeAllTextColor, }]}>SEE DETAILS </Text>
                                 <Image
-                                    style={{ width: 7, height: 9, }}
+                                    style={{ width: 7, height: 11, }}
                                     source={Images.assessment.seeAllArrow}
                                     resizeMode={'contain'}
                                 />
@@ -148,14 +147,14 @@ const Home = () => {
                         </TouchableOpacity>
                     </View>
 
-                    <View style={styles.subjectAchiveScoreView}>
+                    <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, Layout.autoHeight,]}>
                         <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white, marginTop: '5%' }]}>Physics</Text>
                         <Concentrix />
                         <Progressbar percentage={progressPercentage} />
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginTop: "5%" }]}>IMPROVE YOUR SCORE</Text>
                     </View>
 
-                    <View style={[styles.progresJourneyView, Layout.justifyContentCenter]}>
+                    <View style={[styles.progresJourneyView, Layout.justifyContentCenter, Layout.fullWidth, Layout.paddingForCard]}>
                         <View style={styles.calloutArrow2} />
                         <View style={styles.calloutArrow} />
                         <View style={[Layout.row]}>
@@ -172,11 +171,11 @@ const Home = () => {
                         </View>
                     </View>
 
-                    <View style={styles.scholarshipTestcard}>
+                    <View style={[styles.scholarshipTestcard, Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard]}>
                         <View style={styles.backgroundContainerBatch}>
                             <ImageBackground
                                 source={Images.homeScreen.batch}
-                                style={styles.backgroundImage}
+                                style={[styles.backgroundImage,Layout.fill]}
                             >
                             </ImageBackground>
                         </View>
@@ -196,22 +195,24 @@ const Home = () => {
                             </View>
                         </View>
                     </View>
+
                     <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter]}>
-                        <TouchableOpacity style={styles.referAndearnButton}>
-                            <View style={{ padding: '3%' }}>
+                        <TouchableOpacity style={[styles.referAndearnButton, Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard]}>
+                            <View style={{}}>
                                 <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
-                                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
-                                    <FontAwesome5 name="arrow-right" color={'black'} size={20} style={{ marginRight: '2%' }} />
+                                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.referAndEarnText }]}>Refer & Earn 100 coins</Text>
+                                    <FontAwesome5 name="arrow-right" color={'black'} size={20} />
                                 </View>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray800 }]}>Invite your friends today!</Text>
                             </View>
                         </TouchableOpacity>
                     </View>
-                    <View style={styles.daystreakView}>
+
+                    <View style={[styles.daystreakView, Layout.fullWidth, Layout.autoHeight,Layout.paddingForCard]}>
                         <View style={styles.backgroundContainer}>
                             <ImageBackground
                                 source={Images.homeScreen.backgroundStreak}
-                                style={styles.backgroundImage}
+                                style={[styles.backgroundImage,Layout.fill]}
                             >
                             </ImageBackground>
                         </View>
@@ -228,18 +229,18 @@ const Home = () => {
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>Longest streak: 12 days</Text>
                             </View>
                         </View>
-                        <View style={styles.daysContainer}>
+                        <View style={[Layout.row,Layout.justifyContentBetween,{marginTop:'5%'}]}>
                             {allDays.map((day, index) => (
                                 <View key={index}>
                                     {day.day != 'S' ? (
-                                        <View style={styles.dayContainer}>
-                                            <View style={styles.circleIcon1}>
+                                        <View style={[Layout.alignItemsCenter]}>
+                                            <View style={[styles.circleIcon1,Layout.justifyContentCenter,Layout.alignItemsCenter]}>
                                                 <AntDesign name="check" color="black" size={18} />
                                             </View>
                                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.dayStreakTextColor, top: 5 }]}>{day.day}</Text>
                                         </View>
-                                    ) : (<View style={styles.dayContainer}>
-                                        <View style={styles.circleIcon2}>
+                                    ) : (<View style={[Layout.alignItemsCenter]}>
+                                        <View style={[styles.circleIcon2,Layout.justifyContentCenter,Layout.alignItemsCenter]}>
                                         </View>
                                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, top: 5 }]}>{day.day}</Text>
                                     </View>)}
@@ -259,11 +260,11 @@ const Home = () => {
                         </View>
                     </View>
 
-                    <View style={[styles.planCard, Layout.fullWidth, Layout.autoHeight]}>
+                    <View style={[styles.planCard, Layout.fullWidth,Layout.paddingForCard]}>
                         <View style={[styles.backgroundContainerStar, Layout.top0, Layout.right0]}>
                             <ImageBackground
                                 source={Images.homeScreen.star}
-                                style={styles.backgroundImage}
+                                style={[styles.backgroundImage,Layout.fill]}
                             >
                             </ImageBackground>
                         </View>
@@ -288,7 +289,7 @@ const Home = () => {
                         {offersDetails.PRODUCT_PURCHASED.card.map((item) => (
                             <View style={styles.offersCard} key={item.id}>
                                 <TouchableOpacity onPress={() => goToCouponsDetailsScreen(item.source1, item.source2, item.title, item.offers)}>
-                                    <View style={styles.offersSmallCard}>
+                                    <View style={[styles.offersSmallCard,Layout.autoHeight,Layout.autoWidth]}>
                                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.offersSmallCardTextColor }]}>{item.journeyType}</Text>
                                     </View>
                                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { padding: '4%', marginTop: '3%' }]}>
@@ -312,7 +313,7 @@ const Home = () => {
                         <View style={[styles.backgroundContainerStar, Layout.top0, Layout.right0]}>
                             <ImageBackground
                                 source={Images.homeScreen.backgroundCoin}
-                                style={styles.backgroundImage}
+                                style={[styles.backgroundImage,Layout.fill]}
                             >
                             </ImageBackground>
                         </View>
@@ -350,31 +351,22 @@ export default Home
 
 const styles = StyleSheet.create({
     memberTookTestCard: {
-        width: '100%',
-        height: '40',
         borderColor: Colors.memberTookTestCardBorderColor,
         borderWidth: 1,
         marginTop: '5%',
         borderRadius: 12,
         backgroundColor: Colors.memberTookTestCardBackgroundColor,
-        justifyContent: 'center',
-        paddingLeft: '4%'
     },
     subjectAchiveScoreView: {
-        width: '100%',
-        height: 'auto',
         backgroundColor: Colors.commonCardBackgroundColor,
         borderRadius: 12,
-        marginTop: '3%',
-        // justifyContent: 'center',
+        marginTop: '5%',
         alignItems: 'center',
-        paddingBottom: '5%'
+        paddingBottom: '4%'
     },
     progresJourneyView: {
-        marginTop: 20,
-        width: '100%',
+        marginTop: '8%',
         borderWidth: 2,
-        padding: '5%',
         borderColor: Colors.earnAdisCountCOuponText,
         borderRadius: 16,
         backgroundColor: 'rgba(255, 171, 72, 0.2)',
@@ -421,13 +413,9 @@ const styles = StyleSheet.create({
         fontSize: 16,
     },
     scholarshipTestcard: {
-        width: '100%',
-        height: 'auto',
         backgroundColor: Colors.CardBackgroundColor,
-        marginTop: '10%',
+        marginTop: '12%',
         borderRadius: 14,
-        padding: '5%'
-
     },
     getRewardView: {
         width: 'auto',
@@ -435,7 +423,6 @@ const styles = StyleSheet.create({
         borderRadius: 3,
         justifyContent: 'center',
         padding: '1%',
-        // backgroundColor: Colors.offersSmallCardBackgroundColor,
         backgroundColor: Colors.getRewardCardBackgroundColor,
         position: 'absolute',
         top: -10,
@@ -444,9 +431,9 @@ const styles = StyleSheet.create({
     backgroundContainerBatch: {
         position: 'absolute',
         top: 0,
-        right: 0,
-        width: '62',
-        height: '95',
+        right: 5,
+        width: '53',
+        height: '79',
     },
     smallBtn: {
         height: 32,
@@ -458,19 +445,14 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     referAndearnButton: {
-        width: '100%',
-        height: 67,
         borderRadius: 16,
         backgroundColor: '#F0C654',
-        marginTop: '5%'
+        marginTop: '8%'
     },
     daystreakView: {
-        width: '100%',
-        height: 'auto',
         backgroundColor: Colors.CardBackgroundColor,
         borderRadius: 14,
         marginTop: '8%',
-        padding: '5%'
     },
     backgroundContainer: {
         position: 'absolute',
@@ -480,37 +462,24 @@ const styles = StyleSheet.create({
         height: '166',
     },
     backgroundImage: {
-        flex: 1,
         resizeMode: 'cover',
-    },
-    daysContainer: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        marginTop: '5%'
-    },
-    dayContainer: {
-        alignItems: 'center',
     },
     circleIcon1: {
         width: 24,
         height: 24,
         borderRadius: 15,
         backgroundColor: Colors.dayStreakBackgroundColor,
-        justifyContent: 'center',
-        alignItems: 'center',
     },
     circleIcon2: {
         width: 24,
         height: 24,
         borderRadius: 15,
         backgroundColor: Colors.white,
-        justifyContent: 'center',
-        alignItems: 'center',
     },
     planCard: {
+        height: "103",
         backgroundColor: Colors.CardBackgroundColor,
         borderRadius: 14,
-        padding: '5%',
         marginTop: '8%',
         elevation: 5,
         borderBottomWidth: 2,
@@ -533,8 +502,6 @@ const styles = StyleSheet.create({
         marginTop: 20
     },
     offersSmallCard: {
-        width: 'auto',
-        height: 'auto',
         borderRadius: 3,
         justifyContent: 'center',
         padding: '1%',

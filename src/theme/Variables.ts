@@ -70,7 +70,8 @@ export const Colors = {
   smallStarColor: '#FFE0D2',
   thisWeekProgressbarColor: '#3DD598',
   lastWeekProgressBarColor: '#FFAB48',
-  othersProgressbarColor: '#FF575F'
+  othersProgressbarColor: '#FF575F',
+  referAndEarnText:'#0C0C1A'
 };
 
 export const NavigationColors: Partial<ThemeNavigationColors> = {
