@@ -326,29 +326,29 @@ const styles = StyleSheet.create({
     // },
 
 
-    animationBar: {
-        width: 10, // Set the width to adjust the thickness of the bar
-        height: '5%', // Set the height to fill the vertical space
-        position: 'absolute',
-        top: '50%',
-        right: 10,
-        flexDirection: 'column', // Display the bar vertically
-        color: 'white',
-    },
+    // animationBar: {
+    //     width: 10, // Set the width to adjust the thickness of the bar
+    //     height: '5%', // Set the height to fill the vertical space
+    //     position: 'absolute',
+    //     top: '50%',
+    //     right: 10,
+    //     flexDirection: 'column', // Display the bar vertically
+    //     color: 'white',
+    // },
 
-    loadedAnimationBar: {
-        height: 10,
-        width: 10,
-        borderRadius: 100,
-        // backgroundColor: 'green', 
-    },
-    unloadedAnimationBar: {
-        height: 10,
-        width: 10,
-        borderRadius: 100,
-        // backgroundColor: 'red',
+    // loadedAnimationBar: {
+    //     height: 10,
+    //     width: 10,
+    //     borderRadius: 100,
+    //     // backgroundColor: 'green', 
+    // },
+    // unloadedAnimationBar: {
+    //     height: 10,
+    //     width: 10,
+    //     borderRadius: 100,
+    //     // backgroundColor: 'red',
        
-    },
+    // },
 });
 
 export default NewStory;

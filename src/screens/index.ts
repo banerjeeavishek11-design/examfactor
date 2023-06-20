@@ -19,3 +19,4 @@ export { default as Coins } from './Home/Coins';
 export { default as CouponsDetails } from './Home/CouponsDetails';
 export { default as SubjectInsights } from './Home/SubjectInsights';
 export { default as NEOInsights } from './Home/NEOInsights';
+export { default as AssessmentInsights } from './Home/AssessmentInsights';

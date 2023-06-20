@@ -5,10 +5,13 @@ import { useTheme } from '../../hooks';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { CommonButton } from '../../theme';
+import { TermsAndConditions } from '../../components';
+
 
 const NEOInsights = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
+    const [modalVisible, setModalVisible] = React.useState(false);
     const [buttons, setButtons] = useState([
         { id: 1, text: 'Unit 1', active: true },
         { id: 2, text: 'Unit 2', active: false },
@@ -106,14 +109,14 @@ const NEOInsights = () => {
                                 icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
                                 titleColor={Colors.white}
                                 subTitleColor={Colors.mocksSubTitleColor}
+                                onPress={() => setModalVisible(true)}
                             />
                         </View>
                     )}
                 </View>
             </ScrollView>
-
-
-
+            
+            <TermsAndConditions setModalVisible={setModalVisible} modalVisible={modalVisible} />
         </View>
     )
 }

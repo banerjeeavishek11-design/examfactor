@@ -74,7 +74,8 @@ export default function ({ }: ThemeVariables) {
       starmember: require('./assets/images/starmember.png'),
       quickStarTick: require('./assets/images/quickstartick.png'),
       hand: require('./assets/images/hand.png'),
-      cap: require('./assets/images/cap.png')
+      cap: require('./assets/images/cap.png'),
+      cardBackground: require('./assets/images/carouselbackground.png')
     }
   };
 }

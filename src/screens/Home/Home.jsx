@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, StatusBar, Dimensions, TouchableOpacity, Scroll
 import React, { useState } from 'react'
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { Header, SubjectDetailsCarousel, TestimonialsCarousel, Concentrix, Progressbar, NewStory } from '../../components'
+import { Header, SubjectDetailsCarousel, TestimonialsCarousel,Blogscarousel, Concentrix, Progressbar, NewStory } from '../../components'
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { offersDetails } from './OffersCardDetails';
@@ -12,10 +12,12 @@ import Svg, { Path } from 'react-native-svg';
 const Home = () => {
 
     const progressPercentage = 50;
-
+    const scoreCredit = 20;
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
     const [selectedImage, setSelectedImage] = useState(null);
+    const [rating, setRating] = useState(5);
+
     const content = [
         {
             id: 1,
@@ -154,12 +156,15 @@ const Home = () => {
                         </TouchableOpacity>
                     </View>
 
-                    <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, Layout.autoHeight,]}>
+                    {/* <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, Layout.autoHeight,]}>
                         <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white, marginTop: '5%' }]}>Physics</Text>
                         <Concentrix />
                         <Progressbar percentage={progressPercentage} />
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginTop: "5%" }]}>IMPROVE YOUR SCORE</Text>
-                    </View>
+                    </View> */}
+
+                    {/* <Concentrix score={scoreCredit} /> */}
+
 
                     <View style={[styles.progresJourneyView, Layout.justifyContentCenter, Layout.fullWidth, Layout.paddingForCard]}>
                         <View style={styles.calloutArrow2} />
@@ -345,9 +350,13 @@ const Home = () => {
                     </View>
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '10%' }]}>TESTIMONIALS</Text>
                     <View style={{ marginTop: '5%' }}>
-                        <TestimonialsCarousel />
+                        <TestimonialsCarousel rating={rating}/>
                     </View>
 
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '5%' }]}>BLogs</Text>
+                    <View style={{ marginTop: '5%' }}>
+                        <Blogscarousel />
+                    </View>
                 </View>
             </ScrollView>
         </View >

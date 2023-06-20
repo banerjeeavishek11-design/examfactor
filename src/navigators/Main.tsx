@@ -3,7 +3,7 @@ import {
   Example, Login, Category, LandingAssessment, ProductInfosite,
   ProductInfositeAfterEnroll, Instructions, Demo, CountdownScreen,
   AssessmentsScreen, PracticeStartDiagnosticNudge, Story, Coins, Home,
-  CouponsDetails, SubjectInsights, NEOInsights
+  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights
 } from '../screens';
 import { createStackNavigator } from '@react-navigation/stack';
 import UnauthorizedStack from './UnauthorizedStack';
@@ -34,6 +34,7 @@ const MainNavigator = () => {
       <Stack.Screen name="CouponsDetails" component={CouponsDetails} />
       <Stack.Screen name="SubjectInsights" component={SubjectInsights} />
       <Stack.Screen name="NEOInsights" component={NEOInsights} />
+      <Stack.Screen name="AssessmentInsights" component={AssessmentInsights} />
       <Stack.Screen name="NewStory" component={NewStory} />
 
 

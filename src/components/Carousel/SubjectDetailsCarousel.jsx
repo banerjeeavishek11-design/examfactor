@@ -74,9 +74,15 @@ export default function App() {
 
     const renderItem = ({ item }) => {
         return (
-            <View style={[styles.item, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
-                <Image source={{ uri: item.image }} style={{ height: 140, width: itemWidth, borderRadius: 16 }} />
+            <View>
+                <TouchableOpacity>
+                    <View style={[styles.item, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
+                        <Image source={{ uri: item.image }} style={{ height: 140, width: itemWidth, borderRadius: 16 }} />
+                    </View>
+                </TouchableOpacity>
+
             </View>
+
         );
     };
 

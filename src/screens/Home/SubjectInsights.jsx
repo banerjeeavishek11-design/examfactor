@@ -37,7 +37,9 @@ const SubjectInsights = () => {
     const goToNEOInsightsScreen = () => {
         navigation.navigate('NEOInsights')
     }
-
+    const goToAssessmentInsightsScreen = () => {
+        navigation.navigate('AssessmentInsights')
+    }
 
     return (
         <View style={[Layout.container]}>
@@ -94,7 +96,9 @@ const SubjectInsights = () => {
                     </View>
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>NEO INSIGHTS</Text>
-                        <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>SEE DETAILS</Text>
+                        <TouchableOpacity onPress={goToNEOInsightsScreen}>
+                            <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>SEE DETAILS</Text>
+                        </TouchableOpacity>
                     </View>
                     <View style={[styles.totalNoOfChaptersCard, Layout.fullWidth, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, padding: '4%' }]}>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, {}]}>
@@ -134,7 +138,7 @@ const SubjectInsights = () => {
                     </View>
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>ASSESSMENT INSIGHTS</Text>
-                        <TouchableOpacity onPress={goToNEOInsightsScreen}>
+                        <TouchableOpacity onPress={goToAssessmentInsightsScreen}>
                             <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>SEE DETAILS</Text>
                         </TouchableOpacity>
                     </View>
