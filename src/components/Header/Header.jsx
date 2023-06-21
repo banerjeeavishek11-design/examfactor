@@ -4,7 +4,7 @@ import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
 
-const Header = ({ goToCoinScreen }) => {
+const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
 
@@ -16,14 +16,17 @@ const Header = ({ goToCoinScreen }) => {
         <View>
             <View style={[Layout.paddingForFullScreen]}>
                 <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display,]}>
-                    <View style={[Layout.row]}>
-                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.white }]}>CUET Science</Text>
-                        <Image
-                            style={{ width: 12, height: 8, marginTop: '6%', marginLeft: '5%' }}
-                            source={Images.loginScreenImage.dropdown}
-                            resizeMode={'contain'}
-                        />
-                    </View>
+                    <TouchableOpacity onPress={openCategoryBottomSheet}>
+                        <View style={[Layout.row]}>
+                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.white }]}>CUET Science</Text>
+                            <Image
+                                style={{ width: 12, height: 8, marginTop: '6%', marginLeft: '5%' }}
+                                source={Images.loginScreenImage.dropdown}
+                                resizeMode={'contain'}
+                            />
+                        </View>
+                    </TouchableOpacity>
+
                     <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
                         <TouchableOpacity onPress={goToCoinScreen}>
                             <Image

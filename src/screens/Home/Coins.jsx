@@ -13,6 +13,7 @@ const Coins = () => {
     const navigation = useNavigation();
     const [collectedCoins, setCollectedCoins] = useState(0);
 
+
     const progressPercentage = (collectedCoins / 200) * 100;
 
     const progressBarWidth = new Animated.Value(0);
@@ -29,6 +30,11 @@ const Coins = () => {
     const backToHomeScreen = () => {
         navigation.navigate('Home')
     }
+
+
+    // const openButtomSheet = () => {
+    //     navigation.navigate('ReferandearnBottomsheet')
+    // }
 
     return (
         // <ScrollView>
@@ -167,18 +173,18 @@ const Coins = () => {
                         </View>
                     </View>
 
-                    <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]}>
+                    {/* <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]}  >
                             <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
                                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
                                 <FontAwesome5 name="arrow-right" color={'black'} size={20} style={{ marginRight: '2%' }} />
                             </View>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
                         </TouchableOpacity>
-                    </View>
+                    </View> */}
                 </View>
             </ScrollView>
-            <ReferandearnBottomsheet />
+
         </View >
         // </ScrollView >
     )

@@ -8,7 +8,7 @@ import {
 import { createStackNavigator } from '@react-navigation/stack';
 import UnauthorizedStack from './UnauthorizedStack';
 import AuthorizedStack from './AuthorizecStack';
-import { Assessment, NewStory } from '../components';
+import { Assessment, NewStory, ReferandearnBottomsheet } from '../components';
 import LandingPractice from '../screens/PracticeJourney/LandingPractice';
 const Stack = createStackNavigator();
 

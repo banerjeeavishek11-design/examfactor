@@ -24,8 +24,9 @@ export default function ({ }: ThemeVariables) {
       assessment: require('./assets/images/assessmenttick.png')
     },
     loginScreenImage: {
+      logoScreenLogo: require('./assets/images/logoscreenlogo.png'),
       rightArrow: require('./assets/images/rightarrow.png'),
-      dropdown: require('./assets/images/dropdownarrow.png')
+      dropdown: require('./assets/images/dropdownarrow.png'),
     },
     categoryScreenArrow: {
       arrow: require('./assets/images/categoryscreenarrow.png')
@@ -75,7 +76,8 @@ export default function ({ }: ThemeVariables) {
       quickStarTick: require('./assets/images/quickstartick.png'),
       hand: require('./assets/images/hand.png'),
       cap: require('./assets/images/cap.png'),
-      cardBackground: require('./assets/images/carouselbackground.png')
+      cardBackground: require('./assets/images/carouselbackground.png'),
+      referUnion: require('./assets/images/referUnion.png')
     }
   };
 }

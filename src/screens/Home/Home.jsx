@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, StatusBar, Dimensions, TouchableOpacity, Scroll
 import React, { useState } from 'react'
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { Header, SubjectDetailsCarousel, TestimonialsCarousel,Blogscarousel, Concentrix, Progressbar, NewStory } from '../../components'
+import { Header, SubjectDetailsCarousel, TestimonialsCarousel, Blogscarousel, Concentrix, Progressbar, NewStory, ReferandearnBottomsheet,ChangeYourCategoryBottomSheet } from '../../components'
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { offersDetails } from './OffersCardDetails';
@@ -12,12 +12,13 @@ import Svg, { Path } from 'react-native-svg';
 const Home = () => {
 
     const progressPercentage = 50;
-    const scoreCredit = 20;
+    const scoreCredit = 10;
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
     const [selectedImage, setSelectedImage] = useState(null);
     const [rating, setRating] = useState(5);
-
+    const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
+    const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] = React.useState(false);
     const content = [
         {
             id: 1,
@@ -79,10 +80,15 @@ const Home = () => {
         { id: 6, day: 'S' },
         { id: 7, day: 'S' },
     ]
-    const goToStoryScreen = (image) => {
-        setSelectedImage(image);
-        navigation.navigate('Story', { selectedImage: image });
-    };
+    // const goToStoryScreen = (image) => {
+    //     setSelectedImage(image);
+    //     navigation.navigate('Story', { selectedImage: image });
+    // };
+
+    const openCategoryBottomSheet = () => {
+        setchangeYourCategoryBottomsheetVisible(true)
+    }
+
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     };
@@ -102,10 +108,10 @@ const Home = () => {
         <View style={[Layout.container]}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
             <View style={{ backgroundColor: '#0D0D1B' }}>
-                <Header goToCoinScreen={goToCoinScreen} />
+                <Header goToCoinScreen={goToCoinScreen} openCategoryBottomSheet={openCategoryBottomSheet} />
             </View>
             <ScrollView>
-                <View style={[Layout.paddingForFullScreen, { paddingBottom: '30%' }]}>
+                <View style={[Layout.paddingForFullScreen, { paddingBottom: '5%' }]}>
                     {/* <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
                         {content.map((item) => (
                             <View
@@ -156,15 +162,14 @@ const Home = () => {
                         </TouchableOpacity>
                     </View>
 
-                    {/* <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, Layout.autoHeight,]}>
+                    <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, Layout.autoHeight,]}>
                         <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white, marginTop: '5%' }]}>Physics</Text>
-                        <Concentrix />
-                        <Progressbar percentage={progressPercentage} />
+                        <View style={{ marginTop: '5%' }}>
+                            <Concentrix score={scoreCredit} />
+                        </View>
+                        <Progressbar percentage={progressPercentage} newData="New Data Text" />
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginTop: "5%" }]}>IMPROVE YOUR SCORE</Text>
-                    </View> */}
-
-                    {/* <Concentrix score={scoreCredit} /> */}
-
+                    </View>
 
                     <View style={[styles.progresJourneyView, Layout.justifyContentCenter, Layout.fullWidth, Layout.paddingForCard]}>
                         <View style={styles.calloutArrow2} />
@@ -209,7 +214,7 @@ const Home = () => {
                     </View>
 
                     <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '8%' }]}>
-                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]}>
+                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
                             <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
                                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
                                 <FontAwesome5 name="arrow-right" color={'black'} size={20} style={{ marginRight: '2%' }} />
@@ -350,7 +355,7 @@ const Home = () => {
                     </View>
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '10%' }]}>TESTIMONIALS</Text>
                     <View style={{ marginTop: '5%' }}>
-                        <TestimonialsCarousel rating={rating}/>
+                        <TestimonialsCarousel rating={rating} />
                     </View>
 
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '5%' }]}>BLogs</Text>
@@ -359,6 +364,8 @@ const Home = () => {
                     </View>
                 </View>
             </ScrollView>
+            <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
+            <ChangeYourCategoryBottomSheet setchangeYourCategoryBottomsheetVisible={setchangeYourCategoryBottomsheetVisible} changeYourCategoryBottomsheetVisible={changeYourCategoryBottomsheetVisible}/>
         </View >
     )
 }
@@ -378,7 +385,7 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         marginTop: '5%',
         alignItems: 'center',
-        // paddingBottom: '4%'
+        paddingBottom: '4%'
     },
     progresJourneyView: {
         marginTop: '8%',

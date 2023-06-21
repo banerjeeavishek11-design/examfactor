@@ -75,106 +75,86 @@
 
 
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
-import Svg, { Circle, Defs, Filter, FeDropShadow } from 'react-native-svg';
+import { View, Text, Image } from 'react-native';
+import { Svg, Path, Circle } from 'react-native-svg';
 
-const Concentrix = ({ score }) => {
-    const radius = 80; // Adjust the radius as per your requirements
-    const strokeWidth = 5; // Adjust the stroke width as per your requirements
-    const centerX = radius + strokeWidth;
-    const centerY = radius + strokeWidth;
 
-    const startAngles = [0, -60, -90]; // Starting angle of the arc in degrees
-    const endAngles = [45, 60, 90]; // Ending angle of the arc in degrees
-    const circumference = 2 * Math.PI * radius;
-    const arcLength = ((endAngles[0] - startAngles[0]) / 360) * circumference;
+class ArcComponent extends React.Component {
+    render() {
+        const scorePercentage = 50;
+        const strokeWidth = 5;
+        const radius = 100;
+        const targetRadius = 5;
+        const buffer = 4
+        const canvasSize = radius * 2 + strokeWidth + targetRadius + buffer; // Adjusted canvas size
 
-    const pointerRadius = 5
-    return (
-        <View style={styles.container}>
-            <Svg width={radius * 2 + strokeWidth * 2} height={radius * 2 + strokeWidth * 2}
-                transform={`rotate(${-15} ${0} ${0})`}
-                fill="red"
-            >
-                <Circle
-                    cx={centerX}
-                    cy={centerY}
-                    r={4}
-                    fill="green"
-                    stroke="#ccc0"
-                    strokeWidth={strokeWidth}
-                />
-                <Circle
-                    cx={centerX}
-                    cy={centerY}
-                    r={radius}
-                    fill="none"
-                    stroke="red"
-                    strokeWidth={strokeWidth}
-                    strokeDasharray={`${arcLength} ${circumference - arcLength}`}
-                    strokeDashoffset={(circumference - arcLength) / 2}
-                    transform={`rotate(${0} ${centerX} ${centerY})`}
-                    strokeLinecap="round"
-                />
+        const centerX = canvasSize / 2;
+        const centerY = canvasSize / 2;
 
-                <Circle
-                    cx={centerX}
-                    cy={centerY}
-                    r={radius}
-                    fill="none"
-                    stroke="orange"
-                    strokeWidth={strokeWidth}
-                    strokeDasharray={`${arcLength} ${circumference - arcLength}`}
-                    strokeDashoffset={(circumference - arcLength) / 2}
-                    transform={`rotate(${60} ${centerX} ${centerY})`}
-                    strokeLinecap="round"
-                />
+        const targetAngle = (100 - scorePercentage) * 1.80
+        const targetX = centerX + radius * Math.cos((targetAngle * Math.PI) / 180);
+        const targetY = centerY - radius * Math.sin((targetAngle * Math.PI) / 180);
 
-                <Circle
-                    cx={centerX}
-                    cy={centerY}
-                    r={radius}
-                    fill="none"
-                    stroke="green"
-                    strokeWidth={strokeWidth}
-                    strokeDasharray={`${arcLength} ${circumference - arcLength}`}
-                    strokeDashoffset={(circumference - arcLength) / 2}
-                    transform={`rotate(${120} ${centerX} ${centerY})`}
-                    strokeLinecap="round"
-                />
+        const getPathData = (_startAngle, _endAngle) => {
+            const startAngleRad = (_startAngle * Math.PI) / 180;
+            const endAngleRad = (_endAngle * Math.PI) / 180;
+            const startX = centerX + radius * Math.cos(startAngleRad);
+            const startY = centerY + radius * Math.sin(startAngleRad);
+            const endX = centerX + radius * Math.cos(endAngleRad);
+            const endY = centerY + radius * Math.sin(endAngleRad);
+            const largeArcFlag = _endAngle - _startAngle <= 180 ? 0 : 1;
 
-                <Circle
-                    cx={centerX + radius * Math.cos(-score / Math.PI)}
-                    cy={centerY + radius * Math.sin(-score / Math.PI)}
-                    r={pointerRadius}
-                    fill="#1004FFAA"
-                    transform={`rotate(${120} ${centerX} ${centerY})`}
-                    strokeLinecap="round"
-                    filter="url(#dropShadow)"
-                />
-                <Circle
-                    cx={centerX + radius * Math.cos(-score / Math.PI)}
-                    cy={centerY + radius * Math.sin(-score / Math.PI)}
-                    r={pointerRadius + 3}
-                    fill="none"
-                    stroke="#1004FFAA"
-                    transform={`rotate(${120} ${centerX} ${centerY})`}
-                    strokeLinecap="round"
-                />
-            </Svg>
-        </View>
-    );
-};
+            return `M ${startX} ${startY} 
+              A ${radius} ${radius} 0 ${largeArcFlag} 1 ${endX} ${endY}
+            `;
+        };
 
-const styles = StyleSheet.create({
-    container: {
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-});
+        return (
+            <View>
+                <Svg width={canvasSize} height={canvasSize}>
 
-export default Concentrix;
+                    <Path
+                        d={getPathData(-180, -125)}
+                        fill="none"
+                        stroke="#F26D0C"
+                        strokeWidth={strokeWidth}
+                        strokeLinecap="round"
+                    />
+                    <Path
+                        d={getPathData(-115, -65)}
+                        fill="none"
+                        stroke="#FDD649"
+                        strokeWidth={strokeWidth}
+                        strokeLinecap="round"
+                    />
+                    <Path
+                        d={getPathData(-55, 0)}
+                        fill="none"
+                        stroke="#3DD598"
+                        strokeWidth={strokeWidth}
+                        strokeLinecap="round"
+                    />
+                    <Circle
+                        cx={targetX}
+                        cy={targetY}
+                        r={targetRadius}
+                        fill="none"
+                        stroke="black"
+                        strokeWidth={2}
+                    />
+                    <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+                        <Text style={{ color: 'white', textAlign: 'center', marginTop: '25%', fontSize: 20, fontWeight: 700 }}>75/<Text style={{ fontSize: 14, fontWeight: 400 }}>100</Text></Text>
+                        <Text style={{ color: 'white', textAlign: 'center', marginTop: '2%' }}>Achievable Score</Text>
+                        <Text style={{ color: 'white', textAlign: 'center', marginTop: '2%', width: '60%' }}>based on chapters <Text>covered till date</Text></Text>
+                    </View>
 
+                </Svg>
+            </View>
+        );
+    }
+}
+
+export default ArcComponent;
 
 
 

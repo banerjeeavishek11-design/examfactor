@@ -1,48 +1,74 @@
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-
-// const ReferandearnBottomsheet = () => {
-//     return (
-//         <View>
-//             <Text>ReferandearnBottomsheet</Text>
-//         </View>
-//     )
-// }
-
-// export default ReferandearnBottomsheet
-
-// const styles = StyleSheet.create({})
-
 import React, { useState } from 'react';
-import { View, Button, Modal, StyleSheet } from 'react-native';
+import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image } from 'react-native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+const ReferandearnBottomsheet = (props) => {
 
-const BottomSheetExample = () => {
-    const [isVisible, setIsVisible] = useState(false);
+    const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } = props;
+    const { Layout, Images, Fonts } = useTheme();
 
-    const openBottomSheet = () => {
-        setIsVisible(true);
-    };
-
-    const closeBottomSheet = () => {
-        setIsVisible(false);
+    const handleSlideDown = () => {
+        setreferAndEarnBottomsheetVisible(false)
     };
 
     return (
         <View style={styles.container}>
-            <Button title="Open Bottom Sheet" onPress={openBottomSheet} />
-
             <Modal
-                visible={isVisible}
+                visible={referAndEarnBottomsheetVisible}
                 animationType="slide"
                 transparent={true}
-                onRequestClose={closeBottomSheet}
+            // onRequestClose={closeBottomSheet}
             >
                 <View style={styles.modalContainer}>
                     {/* Content of the bottom sheet */}
-                    <View style={styles.bottomSheetContent}>
+                    <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor }]}>
                         {/* Add your bottom sheet content here */}
                         {/* For example: */}
-                        <Button title="Close Bottom Sheet" onPress={closeBottomSheet} />
+                        <View style={styles.center}>
+                            <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
+                                <AntDesign name="minus" size={24} color="#2F2B3A" />
+                            </TouchableOpacity>
+                        </View>
+                        <View style={{ marginTop: '5%' }}>
+                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>Get more out of your friends</Text>
+                        </View>
+                        <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%' }]}>
+                            <View style={[Layout.display, Layout.row]}>
+                                <Image
+                                    style={{ width: 14, height: 14, marginRight: '5%' }}
+                                    source={Images.header.coin}
+                                    resizeMode={'contain'}
+                                />
+                                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '90%' }]}>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Coins earned</Text>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>300</Text>
+                                </View>
+                            </View>
+                            <View style={styles.line} />
+                            <View style={[Layout.display, Layout.row, { marginTop: '10%' }]}>
+                                <Image
+                                    style={{ width: 14, height: 14, marginRight: '5%' }}
+                                    source={Images.homeScreen.referUnion}
+                                    resizeMode={'contain'}
+                                />
+                                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '90%' }]}>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Referrals</Text>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>3</Text>
+                                </View>
+                            </View>
+                        </View>
+                        <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 14 }]}>
+                            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, {}]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white }]}>VIN2424</Text>
+                                <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter,]}>
+                                    <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>COPY CODE</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+                        <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { height: 48, borderRadius: 12, marginTop: '10%' }]}>
+                            <Text style={[Layout.textAlignCenter, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>INVITE</Text>
+                        </TouchableOpacity>
                     </View>
                 </View>
             </Modal>
@@ -62,11 +88,47 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(0, 0, 0, 0.5)',
     },
     bottomSheetContent: {
-        backgroundColor: '#FFF',
-        padding: 16,
+        height: 400,
+        borderTopWidth: 1,
+        borderTopColor: Colors.white,
         borderTopLeftRadius: 10,
         borderTopRightRadius: 10,
     },
+    center: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    slideIndicator: {
+        width: 88,
+        height: 8,
+        backgroundColor: '#2F2B3A',
+        borderRadius: 20,
+        alignSelf: 'center',
+        // marginTop: '3%'
+    },
+    // line: {
+    //     borderBottomWidth: 1,
+    //     borderBottomColor: '#fff',
+    //     marginVertical: 10,
+    //   },
+    line: {
+        position: 'absolute',
+        top: '70%',
+        left: 18,
+        right: 18,
+        borderBottomWidth: 1,
+        borderBottomColor: 'white',
+    },
+    smallBtn: {
+        height: 32,
+        borderRadius: 9,
+        backgroundColor: Colors.buttonBackgroundColor,
+        paddingLeft: 20,
+        paddingRight: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
 });
 
-export default BottomSheetExample;
+export default ReferandearnBottomsheet;

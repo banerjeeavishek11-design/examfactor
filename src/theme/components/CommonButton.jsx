@@ -10,7 +10,7 @@ const CommonButton = ({ title, onPress, icon, titleColor, subTitleColor, subTitl
     return (
         <TouchableOpacity style={[Common.button.commonButton]} onPress={onPress}>
             <View style={[{ display: 'flex', flex: 17 }, Layout.col, Layout.justifyContentCenter,]}>
-                <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightSmall, { color: titleColor }]}>{title}</Text>
+                <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightLarge, { color: titleColor }]}>{title}</Text>
                 {subTitle ? (
                     <Text style={{ color: subTitleColor, marginTop: '2%' }}>{subTitle}</Text>
                 ) : null}
