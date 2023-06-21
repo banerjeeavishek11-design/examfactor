@@ -2,7 +2,7 @@ export { default as Startup } from './Startup/Startup';
 export { default as Example } from './Example/Example';
 export { default as LogoScreen } from './LoginFlow/Logoscreen';
 export { default as Login } from './LoginFlow/Login';
-export { default as LoginScreen } from './LoginFlow/LoginScreen';
+export { default as LoginScreen } from './LoginFlow/Loginscreen';
 export { default as Category } from './LoginFlow/CategoryScreen';
 export { default as SidebarUnAuthed } from './SidebarUnAuthed/SidebarUnAuthed';
 export { default as SidebarAuthed } from './SidebarAuthed/SidebarAuthed';
