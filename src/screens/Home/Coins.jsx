@@ -11,21 +11,9 @@ import { ReferandearnBottomsheet } from '../../components';
 const Coins = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
-    const [collectedCoins, setCollectedCoins] = useState(0);
-
-
-    const progressPercentage = (collectedCoins / 200) * 100;
-
-    const progressBarWidth = new Animated.Value(0);
-
-    useEffect(() => {
-        Animated.timing(progressBarWidth, {
-            toValue: progressPercentage,
-            duration: 500,
-            useNativeDriver: false,
-        }).start();
-    }, [collectedCoins]);
-
+    const [coinCount, setCoinCount] = useState(100);
+    // const progress = (coinCount > 200 ? 100 : (coinCount / 200) * 100);
+    const progress = (coinCount / 200) * 100;
 
     const backToHomeScreen = () => {
         navigation.navigate('Home')
@@ -76,20 +64,26 @@ const Coins = () => {
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Earn <Text style={{ color: Colors.buttonTextColor }}>200</Text> Coins to Become a Star Member</Text>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>And you can even use them along the way!!</Text>
 
-                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+
+
+
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '12%' }]}>
                             <Image
-                                style={{ width: 31, height: 31, }}
+                                style={{ width: 31, height: 31 }}
                                 source={Images.homeScreen.beginnermember}
                                 resizeMode={'contain'}
                             />
                             <View style={styles.progressBarContainer}>
-                                <Animated.View
-                                    style={[
-                                        styles.progressBar,
-                                        { width: progressBarWidth.interpolate({ inputRange: [0, 100], outputRange: ['0%', '100%'] }) },
-                                    ]}
-                                />
-
+                                <View style={[styles.progressBarFill, { width: `${progress}%` }]} />
+                                <View style={styles.progressBar} />
+                                <View style={[styles.badgeContainer, Layout.display, Layout.row, Layout.alignItemsCenter, { left: `${progress}%`, }]}>
+                                <Image
+                                style={{ width: 18, height: 18, }}
+                                source={Images.header.coin}
+                                resizeMode={'contain'}
+                            />
+                                    <Text style={styles.badgeText}>{coinCount}</Text>
+                                </View>
                             </View>
                             <Image
                                 style={{ width: 31, height: 31, position: 'absolute', right: 0 }}
@@ -97,6 +91,7 @@ const Coins = () => {
                                 resizeMode={'contain'}
                             />
                         </View>
+
 
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { marginTop: '3%' }]}>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>Beginner</Text>
@@ -196,15 +191,54 @@ export default Coins
 const styles = StyleSheet.create({
     progressBarContainer: {
         flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
+        // alignItems: 'center',
         backgroundColor: 'white',
         borderRadius: 32,
     },
-    progressBar: {
-        height: 7,
-        backgroundColor: Colors.buttonTextColor,
+    progressBarFill: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        height: 10,
+        backgroundColor: 'blue',
     },
+    progressBar: {
+        height: 10,
+        backgroundColor: 'transparent',
+        width: '100%',
+    },
+    // badgeContainer: {
+    //     position: 'absolute',
+    //     top: -24,
+    //     backgroundColor: 'blue',
+    //     borderRadius: 10,
+    //     paddingHorizontal: 8,
+    //     paddingVertical: 2,
+    //     justifyContent: 'center',
+    //     alignItems: 'center',
+    // },
+    badgeContainer: {
+        position: 'absolute',
+        top: -35,
+        // width: '25%',
+        // height: 25,
+        paddingHorizontal: 8,
+        paddingVertical: 2,
+        backgroundColor: '#fff',
+        borderRadius: 15,
+        // padding: '4%'
+    },
+    badgeText: {
+        color: 'black',
+        fontSize: 16,
+        fontWeight: 'bold',
+        marginLeft: '6%'
+    },
+
+
+
+
+
     line: {
         width: 1,
         height: 60,
