@@ -93,9 +93,9 @@ android {
 
     compileSdkVersion rootProject.ext.compileSdkVersion
 
-    namespace "com.myapp"
+    namespace "com.examfactor"
     defaultConfig {
-        applicationId "com.myapp"
+        applicationId "com.examfactor"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
@@ -111,11 +111,17 @@ android {
         }
     }
     signingConfigs {
-        debug {
+         debug {
             storeFile file('debug.keystore')
-            storePassword 'android'
-            keyAlias 'androiddebugkey'
-            keyPassword 'android'
+            storePassword '123456'
+            keyAlias 'debug'
+            keyPassword '123456'
+        }
+         release {
+            storeFile file('debug.keystore')
+            storePassword '123456'
+            keyAlias 'debug'
+            keyPassword '123456'
         }
     }
     buildTypes {
@@ -168,3 +174,4 @@ dependencies {
 }
 
 apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
+apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"

@@ -4,43 +4,54 @@
 import { StyleSheet } from 'react-native';
 import { ThemeVariables } from '../../@types/theme';
 
-export default function ({ FontSize, Colors }: ThemeVariables) {
+export default function ({ FontSize, Colors, FontWeight }: ThemeVariables) {
   return StyleSheet.create({
-    textTiny: {
-      fontSize: FontSize.tiny,
-      color: Colors.textGray400,
-    },
-    textSmall: {
+    fontSizeSmall: {
       fontSize: FontSize.small,
-      color: Colors.textGray400,
     },
-    textRegular: {
+    fontSizeTiny: {
+      fontSize: FontSize.tiny,
+    },
+    fontSizeExtraSmall: {
+      fontSize: FontSize.extraSmall,
+    },
+    fontSizeRegular: {
       fontSize: FontSize.regular,
-      color: Colors.textGray400,
     },
-    textLarge: {
+    fontSizeLarge: {
       fontSize: FontSize.large,
-      color: Colors.textGray400,
     },
-    textBold: {
-      fontWeight: 'bold',
+    fontSizeExtraLarge: {
+      fontSize: FontSize.extraLarge,
+    },
+    fontWeightSmall: {
+      fontWeight: FontWeight.small,
+    },
+    fontWeightTiny: {
+      fontWeight: FontWeight.tiny,
+    },
+    fontWeightRegular: {
+      fontWeight: FontWeight.regular,
+    },
+    fontWeightLarge: {
+      fontWeight: FontWeight.large,
     },
     textUppercase: {
       textTransform: 'uppercase',
     },
     titleSmall: {
       fontSize: FontSize.small * 1.5,
-      fontWeight: 'bold',
+      fontWeight: FontWeight.large,
       color: Colors.textGray800,
     },
     titleRegular: {
       fontSize: FontSize.regular * 2,
-      fontWeight: 'bold',
+      fontWeight: FontWeight.large,
       color: Colors.textGray800,
     },
     titleLarge: {
       fontSize: FontSize.large * 2,
-      fontWeight: 'bold',
+      fontWeight: FontWeight.large,
       color: Colors.textGray800,
     },
     textCenter: {
@@ -69,7 +80,19 @@ export default function ({ FontSize, Colors }: ThemeVariables) {
     },
     textLobster: {
       fontFamily: 'lobster',
-      fontWeight: 'normal',
+      fontWeight: FontWeight.large,
     },
+    poppinsRegular: {
+      fontFamily: 'Poppins-Regular',
+    },
+    poppinsMedium: {
+      fontFamily: 'Poppins-Medium',
+    },
+    poppinsBlack: {
+      fontFamily: 'Poppins-Black',
+    },
+    poppinsItalic: {
+      fontFamily: 'Poppins-Italic'
+    }
   });
 }

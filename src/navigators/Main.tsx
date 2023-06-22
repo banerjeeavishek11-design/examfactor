@@ -1,14 +1,46 @@
 import React from 'react';
-import { Example } from '../screens';
+import {
+  Example, Login, Category, LandingAssessment, ProductInfosite,
+  ProductInfositeAfterEnroll, Instructions, Demo, CountdownScreen,
+  AssessmentsScreen, PracticeStartDiagnosticNudge, Story, Coins, Home,
+  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights
+} from '../screens';
 import { createStackNavigator } from '@react-navigation/stack';
-
+import UnauthorizedStack from './UnauthorizedStack';
+import AuthorizedStack from './AuthorizecStack';
+import { Assessment, NewStory, ReferandearnBottomsheet } from '../components';
+import LandingPractice from '../screens/PracticeJourney/LandingPractice';
 const Stack = createStackNavigator();
 
 // @refresh reset
 const MainNavigator = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Home" component={Example} />
+      <Stack.Screen name="UnauthorizedStack" component={UnauthorizedStack} />
+      <Stack.Screen name="Category" component={Category} />
+      <Stack.Screen name="ProductInfositeBeforeEnroll" component={ProductInfosite} />
+      <Stack.Screen name="ProductInfositeAfterEnroll" component={ProductInfositeAfterEnroll} />
+      <Stack.Screen name="Demo" component={Demo} />
+      <Stack.Screen name="CountdownScreen" component={CountdownScreen} />
+      <Stack.Screen name="LandingAssessment" component={LandingAssessment} />
+      <Stack.Screen name="LandingPractice" component={LandingPractice} />
+      <Stack.Screen name="Home" component={Home} />
+      <Stack.Screen name="Assessment" component={Assessment} />
+      <Stack.Screen name="Instructions" component={Instructions} />
+      <Stack.Screen name="AssessmentsScreen" component={AssessmentsScreen} />
+      <Stack.Screen name="PracticeStartDiagnosticNudge" component={PracticeStartDiagnosticNudge} />
+      <Stack.Screen name="Story" component={Story} />
+      <Stack.Screen name="Coins" component={Coins} />
+      <Stack.Screen name="CouponsDetails" component={CouponsDetails} />
+      <Stack.Screen name="SubjectInsights" component={SubjectInsights} />
+      <Stack.Screen name="NEOInsights" component={NEOInsights} />
+      <Stack.Screen name="AssessmentInsights" component={AssessmentInsights} />
+      <Stack.Screen name="NewStory" component={NewStory} />
+
+
+
+
+      {/* <Stack.Screen name="AuthorizedStack" component={AuthorizedStack} /> */}
     </Stack.Navigator>
   );
 };

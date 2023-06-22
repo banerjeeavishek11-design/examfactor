@@ -1,0 +1,222 @@
+import { StyleSheet, Text, View, Image, TouchableOpacity, Animated } from 'react-native'
+import React, { useState, useEffect } from 'react'
+import { Colors } from '../../theme/Variables'
+import { useTheme } from '../../hooks';
+import { useNavigation } from '@react-navigation/native';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+import { ScrollView } from 'react-native-gesture-handler';
+import { ReferandearnBottomsheet } from '../../components';
+
+const Coins = () => {
+    const { Layout, Images, Fonts } = useTheme();
+    const navigation = useNavigation();
+    const [collectedCoins, setCollectedCoins] = useState(0);
+
+
+    const progressPercentage = (collectedCoins / 200) * 100;
+
+    const progressBarWidth = new Animated.Value(0);
+
+    useEffect(() => {
+        Animated.timing(progressBarWidth, {
+            toValue: progressPercentage,
+            duration: 500,
+            useNativeDriver: false,
+        }).start();
+    }, [collectedCoins]);
+
+
+    const backToHomeScreen = () => {
+        navigation.navigate('Home')
+    }
+
+
+    // const openButtomSheet = () => {
+    //     navigation.navigate('ReferandearnBottomsheet')
+    // }
+
+    return (
+        // <ScrollView>
+        <View style={[Layout.container]}>
+            <View style={[Layout.paddingForFullScreen]}>
+                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex' }]}>
+                    <TouchableOpacity onPress={backToHomeScreen}>
+                        <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
+                            <Image
+                                style={{ width: 7, height: 11, }}
+                                source={Images.header.backArrow}
+                                resizeMode={'contain'}
+                            />
+                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>Coins</Text>
+                        </View>
+                    </TouchableOpacity>
+                    <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>SHARE</Text>
+                </View>
+            </View>
+
+            <ScrollView>
+                <View style={[Layout.paddingForFullScreen]}>
+                    <View style={[Layout.alignItemsCenter]}>
+                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontSizeTiny, Layout.textAlignCenter, { color: Colors.white, marginTop: '1%' }]}>Welcome!</Text>
+                        <View style={[Layout.alignItemsCenter, Layout.justifyContentCenter, { width: '61', height: '61', marginTop: '3%', backgroundColor: Colors.buttonBackgroundColor, borderRadius: 50, }]}>
+                            <Image
+                                style={{ width: 61, height: 61, }}
+                                source={Images.homeScreen.user}
+                                resizeMode={'contain'}
+                            />
+                        </View>
+                    </View>
+                    <View style={{ marginTop: '5%' }}>
+                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Beginner Member</Text>
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>Member since 6th June, 2023</Text>
+                    </View>
+
+                    <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 12 }]}>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Earn <Text style={{ color: Colors.buttonTextColor }}>200</Text> Coins to Become a Star Member</Text>
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>And you can even use them along the way!!</Text>
+
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                            <Image
+                                style={{ width: 31, height: 31, }}
+                                source={Images.homeScreen.beginnermember}
+                                resizeMode={'contain'}
+                            />
+                            <View style={styles.progressBarContainer}>
+                                <Animated.View
+                                    style={[
+                                        styles.progressBar,
+                                        { width: progressBarWidth.interpolate({ inputRange: [0, 100], outputRange: ['0%', '100%'] }) },
+                                    ]}
+                                />
+                            </View>
+                            <Image
+                                style={{ width: 31, height: 31, position: 'absolute', right: 0 }}
+                                source={Images.homeScreen.starmember}
+                                resizeMode={'contain'}
+                            />
+                        </View>
+
+                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { marginTop: '3%' }]}>
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>Beginner</Text>
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginRight: '2%' }]}>Star</Text>
+                        </View>
+                    </View>
+
+                    <View style={[Layout.display, Layout.row, { marginTop: '5%' }]}>
+                        <View style={[Layout.display, Layout.row,]}>
+                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.becomeAMemberText }]}>Become a star member</Text>
+                            <AntDesign name="staro" size={18} style={{ color: Colors.smallStarColor, marginLeft: '5%' }} />
+                        </View>
+                    </View>
+
+                    <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 12 }]}>
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightRegular, Layout.textAlignCenter, { color: Colors.white, marginTop: '5%' }]}>What you will get?</Text>
+                        <View style={[Layout.display, Layout.row, Layout.justifyContentAround]}>
+                            <Image
+                                style={{ width: 50, height: 50, }}
+                                source={Images.homeScreen.cap}
+                                resizeMode={'contain'}
+                            />
+                            <View style={styles.line} />
+                            <Image
+                                style={{ width: 50, height: 50, }}
+                                source={Images.homeScreen.hand}
+                                resizeMode={'contain'}
+                            />
+                        </View>
+                        <View style={[Layout.display, Layout.row, Layout.justifyContentAround,]}>
+                            <View style={{ marginLeft: '5%' }}>
+                                <Text style={[Fonts.fontWeightTiny, { color: Colors.white, marginTop: '5%', fontSize: 8 }]}>ExamFactor Cap</Text>
+                            </View>
+                            <View style={{ marginLeft: '25%' }}>
+                                <Text style={[Fonts.fontWeightTiny, { color: Colors.white, marginTop: '5%', fontSize: 8, }]}>Amazon Voucher worth Rs 150</Text>
+                            </View>
+                        </View>
+                    </View>
+                    <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 12 }]}>
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightRegular, { color: Colors.white, marginTop: '3%' }]}>What you can do to reach quickly to Star?</Text>
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}>
+                            <Image
+                                style={{ width: 11, height: 10, }}
+                                source={Images.homeScreen.quickStarTick}
+                                resizeMode={'contain'}
+                            />
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '3%' }]}>ExamFactor Cap</Text>
+                        </View>
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}>
+                            <Image
+                                style={{ width: 11, height: 10, }}
+                                source={Images.homeScreen.quickStarTick}
+                                resizeMode={'contain'}
+                            />
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '3%' }]}>Complete 5 Chapters & 1 Units</Text>
+                        </View>
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}>
+                            <Image
+                                style={{ width: 11, height: 10, }}
+                                source={Images.homeScreen.quickStarTick}
+                                resizeMode={'contain'}
+                            />
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '3%' }]}>Give 5 practice test</Text>
+                        </View>
+                    </View>
+
+                    <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 14 }]}>
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, {}]}>
+                            <View style={{ width: '60%' }}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Redeem your coins to buy assessment tests!</Text>
+                            </View>
+                            <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { marginTop: '5%' }]}>
+                                <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+
+                    {/* <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]}  >
+                            <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
+                                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
+                                <FontAwesome5 name="arrow-right" color={'black'} size={20} style={{ marginRight: '2%' }} />
+                            </View>
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
+                        </TouchableOpacity>
+                    </View> */}
+                </View>
+            </ScrollView>
+
+        </View >
+        // </ScrollView >
+    )
+}
+
+export default Coins
+
+const styles = StyleSheet.create({
+    progressBarContainer: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: 'white',
+        borderRadius: 32,
+    },
+    progressBar: {
+        height: 7,
+        backgroundColor: Colors.buttonTextColor,
+    },
+    line: {
+        width: 1,
+        height: 60,
+        backgroundColor: 'rgba(255, 255, 255, 0.5)',
+        marginTop: '3%'
+    },
+    smallBtn: {
+        height: 32,
+        borderRadius: 12,
+        backgroundColor: Colors.buttonBackgroundColor,
+        paddingLeft: 20,
+        paddingRight: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+})

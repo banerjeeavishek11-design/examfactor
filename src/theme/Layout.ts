@@ -1,7 +1,8 @@
 import { StyleSheet } from 'react-native';
 import { ThemeVariables } from '../../@types/theme';
+import { Colors } from './Variables';
 
-export default function ({}: ThemeVariables) {
+export default function ({ }: ThemeVariables) {
   return StyleSheet.create({
     /* Column Layouts */
     col: {
@@ -83,6 +84,27 @@ export default function ({}: ThemeVariables) {
     selfStretch: {
       alignSelf: 'stretch',
     },
+    display: {
+      display: 'flex'
+    },
+    container: {
+      flex: 1,
+      backgroundColor: Colors.screenBackgroundColor
+    },
+    paddingForFullScreen: {
+      // paddingLeft: '4%',
+      // paddingRight: '4%',
+      // paddingBottom: '4%',
+      // paddingTop: '4%'
+      padding: '4%',
+    },
+    paddingForCard: {
+      padding: '4%',
+    },
+    textAlignCenter: {
+      textAlign: 'center'
+    },
+
     /* Sizes Layouts */
     fill: {
       flex: 1,
@@ -99,6 +121,9 @@ export default function ({}: ThemeVariables) {
     },
     fullHeight: {
       height: '100%',
+    },
+    autoHeight: {
+      height: 'auto'
     },
     /* Operation Layout */
     mirror: {

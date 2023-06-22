@@ -1,8 +1,9 @@
 import { ThemeVariables } from '../../@types/theme';
 
-export default function ({}: ThemeVariables) {
+export default function ({ }: ThemeVariables) {
   return {
-    logo: require('./assets/images/tom_light.png'),
+    // logo: require('./assets/images/tom_light.png'),
+    logo: require('./assets/images/ExamFactor-logo.png'),
     sparkles: {
       topLeft: require('./assets/images/sparkles-top-left.png'),
       top: require('./assets/images/sparkles-top.png'),
@@ -17,5 +18,66 @@ export default function ({}: ThemeVariables) {
       send: require('./assets/images/send.png'),
       translate: require('./assets/images/translate.png'),
     },
+    //TabBarIcon\\
+    tabBar: {
+      home: require('./assets/images/home.png'),
+      assessment: require('./assets/images/assessmenttick.png')
+    },
+    loginScreenImage: {
+      logoScreenLogo: require('./assets/images/logoscreenlogo.png'),
+      rightArrow: require('./assets/images/rightarrow.png'),
+      dropdown: require('./assets/images/dropdownarrow.png'),
+    },
+    categoryScreenArrow: {
+      arrow: require('./assets/images/categoryscreenarrow.png')
+    },
+    header: {
+      coin: require('./assets/images/coin.png'),
+      user: require('./assets/images/user.png'),
+      backArrow: require('./assets/images/headerback.png')
+    },
+    assessment: {
+      seeAllArrow: require('./assets/images/seeallarrow.png'),
+      physics: require('./assets/images/physicsimage.png'),
+      downarrow: require('./assets/images/downarrow.png'),
+      lock: require('./assets/images/lock.png'),
+      clearResponse: require('./assets/images/clearresponse.png')
+    },
+    instructions: {
+      attempted: require('./assets/images/attempted.png'),
+      current: require('./assets/images/current.png'),
+      marked: require('./assets/images/marked.png'),
+      markedAndAnswered: require('./assets/images/markedandanswered.png'),
+      notAnswered: require('./assets/images/notanswered.png'),
+      notVisited: require('./assets/images/notvisited.png')
+    },
+    practiceJourney: {
+      arrow: require('./assets/images/practiceicon.png'),
+      arrowIcon: require('./assets/images/arrow.png'),
+      cardArrow: require('./assets/images/cardarrow.png'),
+      search: require('./assets/images/search.png'),
+      roadStepper: require('./assets/images/roadstepper.png'),
+      menuStepper: require('./assets/images/menustepper.png'),
+      stepperAnimatedIcon: require('./assets/images/stepperanimation.png')
+    },
+    homeScreen: {
+      group: require('./assets/images/Group.png'),
+      smile: require('./assets/images/smile.png'),
+      streak: require('./assets/images/streak.png'),
+      backgroundStreak: require('./assets/images/backgroundstreak.png'),
+      star: require('./assets/images/star.png'),
+      batch: require('./assets/images/batch.png'),
+      copy: require('./assets/images/copy.png'),
+      percentage: require('./assets/images/percentage.png'),
+      backgroundCoin: require('./assets/images/backgroundcoin.png'),
+      user: require('./assets/images/userprofile.png'),
+      beginnermember: require('./assets/images/beginnermember.png'),
+      starmember: require('./assets/images/starmember.png'),
+      quickStarTick: require('./assets/images/quickstartick.png'),
+      hand: require('./assets/images/hand.png'),
+      cap: require('./assets/images/cap.png'),
+      cardBackground: require('./assets/images/carouselbackground.png'),
+      referUnion: require('./assets/images/referUnion.png')
+    }
   };
 }

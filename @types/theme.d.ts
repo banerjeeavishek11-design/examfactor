@@ -6,6 +6,7 @@ export type ThemeVariables = {
   Colors: typeof Variables.Colors;
   NavigationColors: typeof Variables.NavigationColors;
   FontSize: typeof Variables.FontSize;
+  FontWeight: typeof Variables.FontWeight;
   MetricsSizes: typeof Variables.MetricsSizes;
 };
 
