@@ -89,6 +89,7 @@ const Coins = () => {
                                         { width: progressBarWidth.interpolate({ inputRange: [0, 100], outputRange: ['0%', '100%'] }) },
                                     ]}
                                 />
+
                             </View>
                             <Image
                                 style={{ width: 31, height: 31, position: 'absolute', right: 0 }}

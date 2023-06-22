@@ -4,12 +4,9 @@ import { Colors, FontWeight } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 
-
-
 const SplashScreen = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
-
 
     return (
         <View style={[Layout.container]}>
