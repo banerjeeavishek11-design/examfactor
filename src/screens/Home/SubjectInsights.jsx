@@ -88,11 +88,12 @@ const SubjectInsights = () => {
 
             <ScrollView>
                 <View style={[Layout.paddingForFullScreen,]}>
-                    <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, Layout.autoHeight]}>
-                        <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white, marginTop: '5%' }]}>Physics</Text>
-                        <Concentrix />
+                    <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, Layout.autoHeight,]}>
+                        <View style={{marginTop:'3%'}}>
+                            <Concentrix />
+                        </View>
                         <Progressbar percentage={progressPercentage} />
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginTop: "5%" }]}>IMPROVE YOUR SCORE</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor,}]}>IMPROVE YOUR SCORE</Text>
                     </View>
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>NEO INSIGHTS</Text>

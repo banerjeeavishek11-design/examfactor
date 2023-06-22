@@ -1,22 +1,28 @@
 import React from 'react';
 import {
-  Example, Login, Category, LandingAssessment, ProductInfosite,
+  Example, Category, LandingAssessment, ProductInfosite,
   ProductInfositeAfterEnroll, Instructions, Demo, CountdownScreen,
   AssessmentsScreen, PracticeStartDiagnosticNudge, Story, Coins, Home,
-  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights
+  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights, Login, LogoScreen, SplashScreen,
 } from '../screens';
 import { createStackNavigator } from '@react-navigation/stack';
-import UnauthorizedStack from './UnauthorizedStack';
-import AuthorizedStack from './AuthorizecStack';
+// import UnauthorizedStack from './UnauthorizedStack';
 import { Assessment, NewStory, ReferandearnBottomsheet } from '../components';
 import LandingPractice from '../screens/PracticeJourney/LandingPractice';
+import BottomTabNavigator from './TabNavigator/BottomTabNavigator';
+import AuthorizecStack from './AuthorizecStack';
 const Stack = createStackNavigator();
 
 // @refresh reset
 const MainNavigator = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="UnauthorizedStack" component={UnauthorizedStack} />
+      {/* <Stack.Screen name="UnauthorizedStack" component={UnauthorizedStack} /> */}
+      <Stack.Screen name="LogoScreen" component={LogoScreen} />
+      <Stack.Screen name="SplashScreen" component={SplashScreen} />
+      <Stack.Screen name="Login" component={Login} />
+      <Stack.Screen name="AuthorizecStack" component={AuthorizecStack} />
+      {/* <Stack.Screen name="BottomTabNavigator" component={BottomTabNavigator} /> */}
       <Stack.Screen name="Category" component={Category} />
       <Stack.Screen name="ProductInfositeBeforeEnroll" component={ProductInfosite} />
       <Stack.Screen name="ProductInfositeAfterEnroll" component={ProductInfositeAfterEnroll} />

@@ -32,6 +32,7 @@ const LandingAssesment = () => {
 
     // ];
     const handleOpenDrawer = () => {
+        console.log('open drawer')
         navigation.dispatch(DrawerActions.openDrawer());
     };
     // const openBottomSheet = () => {

@@ -168,7 +168,7 @@ const Home = () => {
                             <Concentrix score={scoreCredit} />
                         </View>
                         <Progressbar percentage={progressPercentage} newData="New Data Text" />
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginTop: "5%" }]}>IMPROVE YOUR SCORE</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor,}]}>IMPROVE YOUR SCORE</Text>
                     </View>
 
                     <View style={[styles.progresJourneyView, Layout.justifyContentCenter, Layout.fullWidth, Layout.paddingForCard]}>

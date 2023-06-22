@@ -25,6 +25,7 @@ export default function ({ }: ThemeVariables) {
     },
     loginScreenImage: {
       logoScreenLogo: require('./assets/images/logoscreenlogo.png'),
+      splashScreenLogo: require('./assets/images/splashscreenlogo.png'),
       rightArrow: require('./assets/images/rightarrow.png'),
       dropdown: require('./assets/images/dropdownarrow.png'),
     },
@@ -78,6 +79,11 @@ export default function ({ }: ThemeVariables) {
       cap: require('./assets/images/cap.png'),
       cardBackground: require('./assets/images/carouselbackground.png'),
       referUnion: require('./assets/images/referUnion.png')
+    },
+    profile: {
+      profileIcon: require('./assets/images/profileicon.png'),
+      ratingUs: require('./assets/images/rateus.png'),
+      supportUs: require('./assets/images/supportus.png')
     }
   };
 }

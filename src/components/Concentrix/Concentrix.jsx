@@ -81,7 +81,7 @@ import { Svg, Path, Circle } from 'react-native-svg';
 
 class ArcComponent extends React.Component {
     render() {
-        const scorePercentage = 50;
+        const scorePercentage = 78;
         const strokeWidth = 5;
         const radius = 100;
         const targetRadius = 5;
@@ -139,8 +139,24 @@ class ArcComponent extends React.Component {
                         cy={targetY}
                         r={targetRadius}
                         fill="none"
-                        stroke="black"
-                        strokeWidth={2}
+                        stroke="gray"
+                        strokeWidth={28}
+                    />
+                    <Circle
+                        cx={targetX}
+                        cy={targetY}
+                        r={targetRadius}
+                        fill="none"
+                        stroke="#fff"
+                        strokeWidth={18}
+                    />
+                    <Circle
+                        cx={targetX}
+                        cy={targetY}
+                        r={targetRadius}
+                        fill="none"
+                        stroke="#3DD598"
+                        strokeWidth={8}
                     />
                     <View style={{ alignItems: 'center', justifyContent: 'center' }}>
                         <Text style={{ color: 'white', textAlign: 'center', marginTop: '25%', fontSize: 20, fontWeight: 700 }}>75/<Text style={{ fontSize: 14, fontWeight: 400 }}>100</Text></Text>

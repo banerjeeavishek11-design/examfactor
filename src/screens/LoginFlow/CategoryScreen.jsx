@@ -43,7 +43,7 @@ const Category = ({ navigation }) => {
     const { Layout, Images, Fonts, Common } = useTheme();
 
     const gotoDropdown = () => {
-        navigation.navigate('LandingAssessment')
+        navigation.navigate('AuthorizecStack')
     }
 
     return (
@@ -61,7 +61,7 @@ const Category = ({ navigation }) => {
                             <CommonButton title={ele.title}
                                 subTitle={ele.subtitle}
                                 onPress={gotoDropdown}
-                                icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20}/>}
+                                icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} />}
                                 titleColor={Colors.white}
                             // subTitleColor={Colors.buttonTextColor}
                             />
