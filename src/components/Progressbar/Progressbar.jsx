@@ -8,9 +8,9 @@ const ProgressBar = ({ percentage }) => {
     const progressWidth = `${percentage}%`;
     return (
         <View style={styles.progressBarContainer}>
-            <View style={[Layout.display, Layout.row]}>
-                <Text style={styles.progressText1}>NEO Journey</Text>
-                <Text style={styles.progressText}>{`${percentage}% Complete`}</Text>
+            <View style={[Layout.display, Layout.row,]}>
+                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, position: 'absolute', top: -30, fontFamily: 'Poppins-Medium' }]}>NEO Journey</Text>
+                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, position: 'absolute', top: -30, marginLeft: '72%', fontFamily: 'Poppins-Medium' }]}>{`${percentage}% Complete`}</Text>
             </View>
             <View style={styles.progressBarBackground}>
                 <View style={[styles.progressBar, { width: progressWidth, }]} />
@@ -31,14 +31,6 @@ const styles = StyleSheet.create({
         borderRadius: 5,
         position: 'relative',
     },
-    progressText: {
-        position: 'absolute',
-        top: -30,
-        marginLeft: '72%',
-        color: '#FFFFFF',
-        fontSize: 14,
-        fontWeight: 400
-    },
     progressBarBackground: {
         flex: 1,
         borderRadius: 5,
@@ -48,11 +40,4 @@ const styles = StyleSheet.create({
         height: '100%',
         backgroundColor: '#FF575F'
     },
-    progressText1: {
-        position: 'absolute',
-        top: -30,
-        color: '#FFFFFF',
-        fontSize: 14,
-        fontWeight: 400
-    }
 });

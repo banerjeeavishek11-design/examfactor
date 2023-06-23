@@ -81,7 +81,7 @@ import { Svg, Path, Circle } from 'react-native-svg';
 
 class ArcComponent extends React.Component {
     render() {
-        const scorePercentage = 78;
+        const scorePercentage = 80;
         const strokeWidth = 5;
         const radius = 100;
         const targetRadius = 5;
@@ -159,9 +159,9 @@ class ArcComponent extends React.Component {
                         strokeWidth={8}
                     />
                     <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-                        <Text style={{ color: 'white', textAlign: 'center', marginTop: '25%', fontSize: 20, fontWeight: 700 }}>75/<Text style={{ fontSize: 14, fontWeight: 400 }}>100</Text></Text>
-                        <Text style={{ color: 'white', textAlign: 'center', marginTop: '2%' }}>Achievable Score</Text>
-                        <Text style={{ color: 'white', textAlign: 'center', marginTop: '2%', width: '60%' }}>based on chapters <Text>covered till date</Text></Text>
+                        <Text style={{ color: 'white', textAlign: 'center', marginTop: '25%', fontSize: 20, fontWeight: 700,fontFamily:'Poppins-Bold' }}>75/<Text style={{ fontSize: 10, fontWeight: 400,fontFamily:'Poppins-Regular' }}>100</Text></Text>
+                        <Text style={{ color: 'white', textAlign: 'center', marginTop: '2%',fontSize:12,fontWeight:400,fontFamily:'Poppins-Regular' }}>Achievable Score</Text>
+                        <Text style={[{ color: 'white', textAlign: 'center', width: '60%',fontSize:10,fontWeight:400,fontFamily:'Poppins-Regular' }]}>based on chapters <Text>covered till date</Text></Text>
                     </View>
 
                 </Svg>

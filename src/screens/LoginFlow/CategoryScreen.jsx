@@ -50,7 +50,7 @@ const Category = ({ navigation }) => {
         <View style={styles.container}>
             <ScrollView>
                 <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '10%' }}>
-                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>Choose your category</Text>
+                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white,fontFamily:'Poppins-Bold' }]}>Choose your category</Text>
                 </View>
                 <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.CUET.name}</Text>

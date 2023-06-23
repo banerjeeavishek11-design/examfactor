@@ -15,4 +15,4 @@ export { default as Concentrix } from './Concentrix/Concentrix';
 export { default as Progressbar } from './Progressbar/Progressbar';
 export { default as NewStory } from './NewStory/NewStory';
 export { default as TermsAndConditions } from './Modal/TermsAndConditions';
-
+export { default as CallOut } from './callOut/callOut'; 

@@ -154,7 +154,7 @@ const Home = () => {
                             <View style={[Layout.row, Layout.alignItemsCenter]}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.seeAllTextColor, }]}>SEE DETAILS </Text>
                                 <Image
-                                    style={{ width: 7, height: 11, }}
+                                    style={{ width: 7, height: 11, marginLeft: '2%' }}
                                     source={Images.assessment.seeAllArrow}
                                     resizeMode={'contain'}
                                 />
@@ -171,7 +171,7 @@ const Home = () => {
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>IMPROVE YOUR SCORE</Text>
                     </View>
 
-                    <View style={[styles.progresJourneyView, Layout.justifyContentCenter, Layout.fullWidth, Layout.paddingForCard]}>
+                    <View style={[styles.progresJourneyView, Layout.justifyContentCenter, Layout.fullWidth, Layout.paddingForCard,]}>
                         <View style={styles.calloutArrow2} />
                         <View style={styles.calloutArrow} />
                         <View style={[Layout.row]}>
@@ -215,9 +215,9 @@ const Home = () => {
 
                     <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '8%' }]}>
                         <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
-                            <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
+                            <View style={[Layout.row, Layout.justifyContentBetween]}>
                                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
-                                <FontAwesome5 name="arrow-right" color={'black'} size={20} style={{ marginRight: '2%' }} />
+                                <FontAwesome5 name="arrow-right" color={'black'} size={20} />
                             </View>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
                         </TouchableOpacity>
@@ -358,7 +358,19 @@ const Home = () => {
                         <TestimonialsCarousel rating={rating} />
                     </View>
 
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '5%' }]}>BLogs</Text>
+                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
+                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>BLOGS</Text>
+                        <TouchableOpacity >
+                            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+                                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>SEE DETAILS</Text>
+                                <Image
+                                    style={{ width: 7, height: 11, marginLeft: '5%' }}
+                                    source={Images.assessment.seeAllArrow}
+                                    resizeMode={'contain'}
+                                />
+                            </View>
+                        </TouchableOpacity>
+                    </View>
                     <View style={{ marginTop: '5%' }}>
                         <Blogscarousel />
                     </View>

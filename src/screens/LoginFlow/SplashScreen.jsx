@@ -12,7 +12,7 @@ const SplashScreen = () => {
         <View style={[Layout.container]}>
             <View style={[Layout.display, Layout.rowReverse, Layout.justifyContentBetween, Layout.alignItemsCenter, Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
                 <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-                    <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>Skip</Text>
+                    <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>SKIP</Text>
                 </TouchableOpacity>
             </View>
             <View style={{ alignItems: 'center', justifyContent: 'center', top: '10%' }}>
@@ -21,10 +21,10 @@ const SplashScreen = () => {
                     source={Images.loginScreenImage.splashScreenLogo}
                     resizeMode={'contain'}
                 />
-                <View style={{ width: '45%', marginTop: '10%' }}>
-                    <Text style={[Fonts.fontWeightLarge, { fontSize: 24, color: Colors.white, textAlign: 'center' }]}>The Best Online <Text style={{ textAlign: 'center' }}>Learning App</Text> </Text>
+                <View style={{ width: '55%', marginTop: '10%' }}>
+                    <Text style={[ Fonts.fontSizeExtraRegular,Fonts.fontWeightLarge,{ color: Colors.white, textAlign: 'center',}]}>The Best Online Learning App</Text>
                 </View>
-                <View style={{ width: '70%', marginTop: '10%' }}>
+                <View style={{ width: '80%', marginTop: '10%' }}>
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>Lorem ipsum dolor sit amet, consectetur </Text>
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>Lorem ipsum dolor sit amet, consectetur </Text>
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>ncididunt ut labore et dolore </Text>

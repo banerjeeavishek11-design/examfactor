@@ -6,23 +6,37 @@ import { ThemeVariables } from '../../@types/theme';
 
 export default function ({ FontSize, Colors, FontWeight }: ThemeVariables) {
   return StyleSheet.create({
+    fontSizeTooSmall: {
+      fontSize: FontSize.tooSmall,
+      fontFamily: 'Poppins-Regular'
+    },
     fontSizeSmall: {
       fontSize: FontSize.small,
+      fontFamily: 'Poppins-Regular'
     },
     fontSizeTiny: {
       fontSize: FontSize.tiny,
+      fontFamily: "Poppins-Medium"
     },
     fontSizeExtraSmall: {
       fontSize: FontSize.extraSmall,
+      fontFamily: "Poppins-Medium"
     },
     fontSizeRegular: {
       fontSize: FontSize.regular,
+      // fontFamily: "Poppins-Medium"
+    },
+    fontSizeExtraRegular: {
+      fontSize: FontSize.extraRegular,
+      fontFamily: "Poppins-Medium"
     },
     fontSizeLarge: {
       fontSize: FontSize.large,
+      fontFamily: "Poppins-Medium"
     },
     fontSizeExtraLarge: {
       fontSize: FontSize.extraLarge,
+      fontFamily: "Poppins-Medium"
     },
     fontWeightSmall: {
       fontWeight: FontWeight.small,

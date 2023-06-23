@@ -72,7 +72,9 @@ export const Colors = {
   lastWeekProgressBarColor: '#FFAB48',
   othersProgressbarColor: '#FF575F',
   referAndEarnText: '#0C0C1A',
-  referAndEarnButton: '#F0C654'
+  referAndEarnButton: '#F0C654',
+  //Login
+  inputFieldTextColor: '#94939B'
 };
 
 export const NavigationColors: Partial<ThemeNavigationColors> = {
@@ -85,10 +87,12 @@ export const NavigationColors: Partial<ThemeNavigationColors> = {
  * FontSize
  */
 export const FontSize = {
+  tooSmall: 10,
   small: 12,
   tiny: 14,
   extraSmall: 16,
   regular: 18,
+  extraRegular: 24,
   large: 20,
   extraLarge: 32
 };

@@ -6,12 +6,12 @@ import { useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { ScrollView } from 'react-native-gesture-handler';
-import { ReferandearnBottomsheet } from '../../components';
+import { ReferandearnBottomsheet, CallOut } from '../../components';
 
 const Coins = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
-    const [coinCount, setCoinCount] = useState(100);
+    const [coinCount, setCoinCount] = useState(90);
     // const progress = (coinCount > 200 ? 100 : (coinCount / 200) * 100);
     const progress = (coinCount / 200) * 100;
 
@@ -42,7 +42,6 @@ const Coins = () => {
                     <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>SHARE</Text>
                 </View>
             </View>
-
             <ScrollView>
                 <View style={[Layout.paddingForFullScreen]}>
                     <View style={[Layout.alignItemsCenter]}>
@@ -76,14 +75,22 @@ const Coins = () => {
                             <View style={styles.progressBarContainer}>
                                 <View style={[styles.progressBarFill, { width: `${progress}%` }]} />
                                 <View style={styles.progressBar} />
-                                <View style={[styles.badgeContainer, Layout.display, Layout.row, Layout.alignItemsCenter, { left: `${progress}%`, }]}>
-                                <Image
-                                style={{ width: 18, height: 18, }}
-                                source={Images.header.coin}
-                                resizeMode={'contain'}
-                            />
-                                    <Text style={styles.badgeText}>{coinCount}</Text>
+                                <View style={{ marginRight: '15%', top: -10 }}>
+                                    <View style={[styles.calloutContainer, { left: `${progress}%`, }]}>
+                                        <View style={styles.calloutArrow} />
+                                        <View style={styles.calloutArrow2} />
+                                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+                                            <Image
+                                                style={{ width: 18, height: 18, }}
+                                                source={Images.header.coin}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { marginLeft: '5%' }]}>{coinCount}</Text>
+                                        </View>
+                                    </View>
                                 </View>
+
+
                             </View>
                             <Image
                                 style={{ width: 31, height: 31, position: 'absolute', right: 0 }}
@@ -159,11 +166,11 @@ const Coins = () => {
                     </View>
 
                     <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 14 }]}>
-                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, {}]}>
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween,]}>
                             <View style={{ width: '60%' }}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Redeem your coins to buy assessment tests!</Text>
                             </View>
-                            <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { marginTop: '5%' }]}>
+                            <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter,]}>
                                 <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
                             </TouchableOpacity>
                         </View>
@@ -200,7 +207,7 @@ const styles = StyleSheet.create({
         top: 0,
         left: 0,
         height: 10,
-        backgroundColor: 'blue',
+        backgroundColor: '#27D4FA',
     },
     progressBar: {
         height: 10,
@@ -219,7 +226,7 @@ const styles = StyleSheet.create({
     // },
     badgeContainer: {
         position: 'absolute',
-        top: -35,
+        // top: -35,
         // width: '25%',
         // height: 25,
         paddingHorizontal: 8,
@@ -230,9 +237,10 @@ const styles = StyleSheet.create({
     },
     badgeText: {
         color: 'black',
-        fontSize: 16,
-        fontWeight: 'bold',
-        marginLeft: '6%'
+        fontSize: 14,
+        fontWeight: '500',
+        marginLeft: '6%',
+        fontFamily: 'Poppins-Bold'
     },
 
 
@@ -254,4 +262,73 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
+
+
+    calloutContainer: {
+        position: 'absolute',
+        top: -41,
+        width: 60,
+        height: 30,
+        backgroundColor: '#fff',
+        borderWidth: 1,
+        borderColor: '#fff',
+        borderRadius: 25,
+        paddingHorizontal: 4,
+        paddingVertical: 2,
+    },
+    calloutArrow: {
+        width: 0,
+        height: 0,
+        backgroundColor: 'transparent',
+        borderStyle: 'solid',
+        borderTopWidth: 0,
+        borderRightWidth: 0,
+        borderBottomWidth: 0,
+        borderLeftWidth: 0,
+        borderTopColor: 'red',
+        borderRightColor: 'transparent',
+        borderBottomColor: 'transparent',
+        borderLeftColor: 'transparent',
+        position: 'absolute',
+        bottom: -10,
+        left: 10,
+        borderWidth: 2,
+        borderColor: 'red',
+    },
+    calloutArrow2: {
+        width: 0,
+        height: 0,
+        backgroundColor: 'transparent',
+        borderStyle: 'solid',
+        borderTopWidth: 11,
+        borderRightWidth: 11,
+        borderBottomWidth: 0,
+        borderLeftWidth: 11,
+        borderTopColor: '#fff',
+        borderRightColor: 'transparent',
+        borderBottomColor: 'transparent',
+        borderLeftColor: 'transparent',
+        position: 'absolute',
+        bottom: -9,
+        left: 10,
+    },
+    calloutText: {
+        color: 'black',
+        fontSize: 10,
+        fontWeight: 'bold'
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 })
