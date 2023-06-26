@@ -8,6 +8,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { offersDetails } from './OffersCardDetails';
 import { useNavigation } from '@react-navigation/native';
 import Svg, { Path } from 'react-native-svg';
+import { layout } from 'mobile-app-rn/@types/theme';
 
 const Home = () => {
 
@@ -214,15 +215,16 @@ const Home = () => {
                     </View>
 
                     <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '8%' }]}>
-                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
-                            <View style={[Layout.row, Layout.justifyContentBetween]}>
-                                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
-                                <FontAwesome5 name="arrow-right" color={'black'} size={20} />
+                        <TouchableOpacity style={[styles.referAndearnButton, Layout.fullWidth, Layout.paddingForCard, { height: 75, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
+                            <View>
+                                <View style={[Layout.row, Layout.justifyContentBetween,]}>
+                                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
+                                    <FontAwesome5 name="arrow-right" color={'black'} size={20} />
+                                </View>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
                             </View>
-                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
                         </TouchableOpacity>
                     </View>
-
 
 
                     <View style={[styles.daystreakView, Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard]}>
@@ -358,11 +360,11 @@ const Home = () => {
                         <TestimonialsCarousel rating={rating} />
                     </View>
 
-                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
+                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '2%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>BLOGS</Text>
                         <TouchableOpacity >
                             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-                                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>SEE DETAILS</Text>
+                                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginTop: '3%' }]}>SEE DETAILS</Text>
                                 <Image
                                     style={{ width: 7, height: 11, marginLeft: '5%' }}
                                     source={Images.assessment.seeAllArrow}

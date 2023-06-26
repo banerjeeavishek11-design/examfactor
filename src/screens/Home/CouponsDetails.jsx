@@ -55,13 +55,6 @@ const CouponsDetails = () => {
                     {subjectType.PRODUCT_PURCHASED.card.map((item, id) => (
                         <TouchableOpacity key={item.id}>
                             <View style={styles.card}>
-                                {/* <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { padding: '3%' }]}>
-                                    <View>
-                                        <Text style={[styles.description, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
-                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>{item.duration}</Text>
-                                    </View>
-                                    <Image source={{ uri: item.image }} style={styles.image} />
-                                </View> */}
                                 <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                     <View style={{ width: '60%' }}>
                                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>

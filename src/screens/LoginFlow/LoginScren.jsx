@@ -239,7 +239,7 @@ const Loginscreen = () => {
                         source={Images.logo}
                         resizeMode={'contain'}
                     />
-                    <View style={{ width: '60%', }}>
+                    <View style={{ width: '70%', }}>
                         <Text style={[Fonts.fontSizeExtraLarge, Fonts.fontWeightLarge, { color: Colors.white, }]}>Welcome to Exam Factor!</Text>
                     </View>
                     {loginMode === 'Mobile' ? (
@@ -300,6 +300,8 @@ const Loginscreen = () => {
                                             {errors.mobileNumber && touched.mobileNumber && (
                                                 <Text style={{ color: 'red' }}>{errors.mobileNumber}</Text>
                                             )}
+
+                                            
                                             <View style={{ marginTop: '5%' }}>
                                                 <TextInput
                                                     style={[

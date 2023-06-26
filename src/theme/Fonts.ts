@@ -28,7 +28,7 @@ export default function ({ FontSize, Colors, FontWeight }: ThemeVariables) {
     },
     fontSizeExtraRegular: {
       fontSize: FontSize.extraRegular,
-      fontFamily: "Poppins-Medium"
+      fontFamily: "Poppins-Italic"
     },
     fontSizeLarge: {
       fontSize: FontSize.large,
@@ -48,7 +48,9 @@ export default function ({ FontSize, Colors, FontWeight }: ThemeVariables) {
       fontWeight: FontWeight.regular,
     },
     fontWeightLarge: {
-      fontWeight: FontWeight.large,
+      // fontWeight: FontWeight.large,
+      fontFamily: 'Poppins-Black',
+
     },
     textUppercase: {
       textTransform: 'uppercase',

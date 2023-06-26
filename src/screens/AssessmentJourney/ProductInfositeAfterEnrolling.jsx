@@ -39,7 +39,8 @@ const buttons = {
 const ProductInfositeAfterEnrolling = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
     const route = useRoute();
-    // const { text } = route.params;
+    const { image, title } = route.params;
+
     const [tabButtons, setTabButtons] = useState([
         { id: 1, text: 'To do', active: true },
         { id: 2, text: 'Completed', active: false },
@@ -47,7 +48,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     ]);
 
     const backToLandingAssessmentScreen = () => {
-        navigation.navigate('ProductInfositeBeforeEnroll')
+        navigation.navigate('LandingAssessment', { image, title });
     }
     const handleClick = (buttonId) => {
         // Update the active state of buttons
@@ -85,8 +86,8 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     return (
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-            <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '4%', paddingBottom: '15%' }}>
-                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex', paddingBottom: '3%' }]}>
+            <View style={[Layout.paddingForFullScreen, { paddingBottom: '10%' }]}>
+                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,]}>
                     <TouchableOpacity onPress={backToLandingAssessmentScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
@@ -104,16 +105,16 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                     />
                 </View>
                 <ScrollView>
-                    <View style={styles.card}>
+                    {image ? (
                         <Image
-                            style={{ width: '100%', height: 145, }}
-                            source={Images.assessment.physics}
-                            resizeMode={'contain'}
+                            style={{ width: '100%', height: '140', borderRadius: 6, marginTop: '5%' }}
+                            source={{ uri: image }}
+                            resizeMode={'cover'}
                         />
-                    </View>
+                    ) : null}
 
                     <View style={{ marginTop: 10 }}>
-                        <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>Physics Diagnosis Kit</Text>
+                        <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{title}</Text>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '1%' }]}>90 Days Course . English</Text>
                         <View style={[Layout.row, Layout.alignItemsCenter]}>
                             <Star name="star" color={'#FFAB48'} size={10} style={{ marginTop: '1%' }} />

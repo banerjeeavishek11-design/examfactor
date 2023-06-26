@@ -76,8 +76,8 @@ const styles = {
         // minheight: '30%',
         borderTopRightRadius: 10,
         borderTopLeftRadius: 10,
-        borderTopWidth: 1,
-        borderTopColor: '#FFFFFF',
+        // borderTopWidth: 1,
+        // borderTopColor: '#FFFFFF',
     },
     center: {
         display: 'flex',

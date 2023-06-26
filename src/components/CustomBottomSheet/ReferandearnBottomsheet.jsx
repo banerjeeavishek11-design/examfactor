@@ -25,6 +25,9 @@ const ReferandearnBottomsheet = (props) => {
                     <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor }]}>
                         {/* Add your bottom sheet content here */}
                         {/* For example: */}
+                        <TouchableOpacity onPress={handleSlideDown} style={{ position: 'absolute', top: '-35', left: "98%" }}>
+                            <AntDesign name="close" size={24} color="white" />
+                        </TouchableOpacity>
                         <View style={styles.center}>
                             <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
                                 <AntDesign name="minus" size={24} color="#2F2B3A" />
@@ -89,8 +92,8 @@ const styles = StyleSheet.create({
     },
     bottomSheetContent: {
         height: 400,
-        borderTopWidth: 1,
-        borderTopColor: Colors.white,
+        // borderTopWidth: 1,
+        // borderTopColor: Colors.white,
         borderTopLeftRadius: 10,
         borderTopRightRadius: 10,
     },
