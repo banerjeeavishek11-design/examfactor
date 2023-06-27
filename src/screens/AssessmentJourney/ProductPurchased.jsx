@@ -1,3 +1,19 @@
+// import { StyleSheet, Text, View } from 'react-native'
+// import React from 'react'
+
+// const ProductPurchased = () => {
+//     return (
+//         <View>
+//             <Text>ProductPurchased</Text>
+//         </View>
+//     )
+// }
+
+// export default ProductPurchased
+
+// const styles = StyleSheet.create({})
+
+
 import { StyleSheet, Text, View, Image, TouchableOpacity, ScrollView } from 'react-native'
 import React, { useState } from 'react'
 import { Colors } from '../../theme/Variables'
@@ -23,11 +39,12 @@ const Assessments = ({ navigation }) => {
     };
 
     const backToLandingAssessmentScreen = () => {
-        navigation.navigate('LandingAssessment')
+        // navigation.navigate('LandingAssessment')
+        navigation.navigate('BottomTabNavigator')
     }
     return (
         <View style={styles.container}>
-            <View style={[Layout.paddingForFullScreen,{paddingBottom:'30%'}]}>
+            <View style={[Layout.paddingForFullScreen, { paddingBottom: '30%' }]}>
                 <TouchableOpacity onPress={backToLandingAssessmentScreen}>
                     <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
                         <Image
@@ -35,7 +52,7 @@ const Assessments = ({ navigation }) => {
                             source={Images.header.backArrow}
                             resizeMode={'contain'}
                         />
-                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '2%' }]}>Recommended</Text>
+                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '2%' }]}>Product Purchased</Text>
                     </View>
                 </TouchableOpacity>
                 <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>

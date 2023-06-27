@@ -51,7 +51,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
 
 
     const backToLandingAssessmentScreen = () => {
-        navigation.navigate('LandingAssessment')
+        navigation.navigate('BottomTabNavigator',)
     }
     const toggleExpanded = (id) => {
         setExpanded(!expanded);

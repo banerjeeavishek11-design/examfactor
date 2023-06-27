@@ -42,7 +42,7 @@ const buttons = {
 const Category = ({ navigation }) => {
     const { Layout, Images, Fonts, Common } = useTheme();
 
-    const gotoDropdown = () => {
+    const gotoHomeScreen = () => {
         navigation.navigate('AuthorizecStack')
     }
 
@@ -50,7 +50,7 @@ const Category = ({ navigation }) => {
         <View style={styles.container}>
             <ScrollView>
                 <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '10%' }}>
-                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white,fontFamily:'Poppins-Bold' }]}>Choose your category</Text>
+                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, fontFamily: 'Poppins-Bold' }]}>Choose your category</Text>
                 </View>
                 <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.CUET.name}</Text>
@@ -60,7 +60,7 @@ const Category = ({ navigation }) => {
                         <View key={ele.id}>
                             <CommonButton title={ele.title}
                                 subTitle={ele.subtitle}
-                                onPress={gotoDropdown}
+                                onPress={gotoHomeScreen}
                                 icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} />}
                                 titleColor={Colors.white}
                             // subTitleColor={Colors.buttonTextColor}
@@ -76,7 +76,7 @@ const Category = ({ navigation }) => {
                         <View key={ele.id}>
                             <CommonButton title={ele.title}
                                 subTitle={ele.subtitle}
-                                onPress={() => console.log('category')}
+                                onPress={gotoHomeScreen}
                                 icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
                                 titleColor={Colors.white}
                             />
@@ -91,7 +91,7 @@ const Category = ({ navigation }) => {
                         <View key={ele.id}>
                             <CommonButton title={ele.title}
                                 subTitle={ele.subtitle}
-                                onPress={() => console.log('category')}
+                                onPress={gotoHomeScreen}
                                 icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
                                 titleColor={Colors.white}
                             />
@@ -106,7 +106,7 @@ const Category = ({ navigation }) => {
                         <View key={ele.id}>
                             <CommonButton title={ele.title}
                                 subTitle={ele.subtitle}
-                                onPress={() => console.log('category')}
+                                onPress={gotoHomeScreen}
                                 icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
                                 titleColor={Colors.white}
                             />

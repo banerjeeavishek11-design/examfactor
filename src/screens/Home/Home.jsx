@@ -99,12 +99,6 @@ const Home = () => {
     const goToSubjectInsightsScreen = () => {
         navigation.navigate('SubjectInsights')
     }
-
-    const goToNewStoryScreen = () => {
-        navigation.navigate('NewStory')
-    }
-
-
     return (
         <View style={[Layout.container]}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
@@ -149,23 +143,22 @@ const Home = () => {
                     <View style={{ marginTop: '5%', }}>
                         <SubjectDetailsCarousel />
                     </View>
-                    <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '8%' }]}>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>SUBJECT LEVEL PREPAREDNESS</Text>
+                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '8%' }]}>
+                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>SUBJECT LEVEL PREPAREDNESS</Text>
                         <TouchableOpacity onPress={goToSubjectInsightsScreen}>
-                            <View style={[Layout.row, Layout.alignItemsCenter]}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.seeAllTextColor, }]}>SEE DETAILS </Text>
+                            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+                                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE DETAILS</Text>
                                 <Image
-                                    style={{ width: 7, height: 11, marginLeft: '2%' }}
+                                    style={{ width: 7, height: 11 }}
                                     source={Images.assessment.seeAllArrow}
-                                    resizeMode={'contain'}
+                                    resizeMode="contain"
                                 />
                             </View>
                         </TouchableOpacity>
                     </View>
-
                     <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, Layout.autoHeight,]}>
                         <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white, marginTop: '5%' }]}>Physics</Text>
-                        <View style={{ marginTop: '5%' }}>
+                        <View style={{ marginTop: '3%' }}>
                             <Concentrix score={scoreCredit} />
                         </View>
                         <Progressbar percentage={progressPercentage} newData="New Data Text" />
@@ -201,14 +194,14 @@ const Home = () => {
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.white }]}>GET  REWARDS</Text>
                         </View>
                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-                            <View style={[{ width: '70%' }]}>
+                            <View style={[{ width: '72%' }]}>
                                 <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '3%' }]}>Scholarship Test</Text>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: 'rgba(255, 255, 255, 0.7)', marginTop: '5%' }]}>Take this 10 minute quiz and</Text>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.earnAdisCountCOuponText, }]}>earn a discount coupon</Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: 'rgba(255, 255, 255, 0.7)', marginTop: '2%' }]}>Take this 10 minute quiz and</Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.earnAdisCountCOuponText, marginTop: '1%' }]}>earn a discount coupon</Text>
                             </View>
-                            <View style={[{ width: '30%' }]}>
-                                <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { width: 85 }]}>
-                                    <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>START</Text>
+                            <View style={[{ width: '25%' }]}>
+                                <TouchableOpacity style={[styles.button,]}>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>START</Text>
                                 </TouchableOpacity>
                             </View>
                         </View>
@@ -278,8 +271,7 @@ const Home = () => {
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>Earn 50 coins on 7 day streak</Text>
                         </View>
                     </View>
-
-                    <View style={[styles.planCard, Layout.fullWidth, Layout.paddingForCard]}>
+                    <View style={[styles.planCard, Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, }]}>
                         <View style={[styles.backgroundContainerStar, Layout.top0, Layout.right0]}>
                             <ImageBackground
                                 source={Images.homeScreen.star}
@@ -287,36 +279,41 @@ const Home = () => {
                             >
                             </ImageBackground>
                         </View>
-                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween]}>
-                            <View style={{ width: '50%' }}>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.earnAdisCountCOuponText }]}>Get unlimited access to practice module</Text>
-                                <View style={[Layout.row, Layout.alignItemsCenter, { width: '30%', marginTop: '10%' }]}>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>starting </Text>
-                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}> ₹2,199</Text>
+                        <View style={{ width: '100%' }}>
+                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
+                                <View style={{ width: '55%' }}>
+                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.earnAdisCountCOuponText }]}>Get unlimited access to practice module</Text>
+                                    <View style={[Layout.row, Layout.alignItemsCenter, { width: '30%', marginTop: '3%' }]}>
+                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>starting </Text>
+                                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}> ₹2,199</Text>
+                                    </View>
+                                </View>
+                                <View style={{ width: '40%' }}>
+                                    <TouchableOpacity style={[styles.button,]}>
+                                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>SELECT PLAN</Text>
+                                    </TouchableOpacity>
                                 </View>
                             </View>
-                            <View>
-                                <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { marginTop: '5%' }]}>
-                                    <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>SELECT PLAN</Text>
-                                </TouchableOpacity>
-                            </View>
+
                         </View>
                     </View>
+
+
 
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '10%' }]}>{offersDetails.PRODUCT_PURCHASED.name}</Text>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                         {offersDetails.PRODUCT_PURCHASED.card.map((item) => (
                             <View style={styles.offersCard} key={item.id}>
                                 <TouchableOpacity onPress={() => goToCouponsDetailsScreen(item.source1, item.source2, item.title, item.offers)}>
-                                    <View style={[styles.offersSmallCard, Layout.autoHeight, Layout.autoWidth]}>
+                                    <View style={[styles.offersSmallCard, Layout.autoWidth]}>
                                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.offersSmallCardTextColor }]}>{item.journeyType}</Text>
                                     </View>
                                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { padding: '4%', marginTop: '3%' }]}>
-                                        <Image source={item.source1} style={{ width: 20, height: 20 }} />
+                                        <Image source={item.source1} style={{ width: 20, height: 20, marginLeft: '2%' }} />
                                         <View style={{ width: '85%', }}>
                                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, }]}>{item.title}</Text>
-                                                <Image source={item.source2} style={{ width: 20, height: 20 }} />
+                                                <Image source={item.source2} style={{ width: 20, height: 20, marginRight: '2%' }} />
                                             </View>
                                             <View style={{ width: '85%', marginTop: '2%' }}>
                                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.offers}</Text>
@@ -328,7 +325,7 @@ const Home = () => {
                         ))}
                     </ScrollView>
 
-                    <View style={[styles.reedemCard, Layout.fullWidth]}>
+                    <View style={[styles.reedemCard, Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]}>
                         <View style={[styles.backgroundContainerStar, Layout.top0, Layout.right0]}>
                             <ImageBackground
                                 source={Images.homeScreen.backgroundCoin}
@@ -336,43 +333,45 @@ const Home = () => {
                             >
                             </ImageBackground>
                         </View>
-                        <View style={{ width: '60%' }}>
+                        <View style={{ width: '67%' }}>
                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                 <Image
-                                    style={{ width: 28, height: 28, marginRight: '5%' }}
+                                    style={{ width: 28, height: 28, marginRight: '6%' }}
                                     source={Images.header.coin}
                                     resizeMode={'contain'}
                                 />
-                                <View style={{ width: '90%' }}>
+                                <View style={{ width: '88%' }}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>You have 2,882 coins</Text>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>Redeem your coins to buy assessment tests!</Text>
+                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, }]}>Redeem your coins to buy assessment tests!</Text>
                                 </View>
-                                <View style={{ width: '50%' }}>
-                                    <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { marginTop: '5%' }]} onPress={goToNewStoryScreen}>
-                                        <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
+                                <View style={{ width: '42%' }}>
+                                    <TouchableOpacity style={[styles.button,]}>
+                                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
                                     </TouchableOpacity>
                                 </View>
                             </View>
                         </View>
                     </View>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '10%' }]}>TESTIMONIALS</Text>
+
+                    <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '8%' }]}>TESTIMONIALS</Text>
                     <View style={{ marginTop: '5%' }}>
                         <TestimonialsCarousel rating={rating} />
                     </View>
 
-                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '2%' }]}>
+                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '8%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>BLOGS</Text>
                         <TouchableOpacity >
                             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-                                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginTop: '3%' }]}>SEE DETAILS</Text>
+                                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE DETAILS</Text>
                                 <Image
-                                    style={{ width: 7, height: 11, marginLeft: '5%' }}
+                                    style={{ width: 7, height: 11 }}
                                     source={Images.assessment.seeAllArrow}
-                                    resizeMode={'contain'}
+                                    resizeMode="contain"
                                 />
                             </View>
                         </TouchableOpacity>
                     </View>
+
                     <View style={{ marginTop: '5%' }}>
                         <Blogscarousel />
                     </View>
@@ -390,14 +389,13 @@ const styles = StyleSheet.create({
     memberTookTestCard: {
         borderColor: Colors.memberTookTestCardBorderColor,
         borderWidth: 1,
-        // marginTop: '5%',
         borderRadius: 12,
         backgroundColor: Colors.memberTookTestCardBackgroundColor,
     },
     subjectAchiveScoreView: {
         backgroundColor: Colors.commonCardBackgroundColor,
         borderRadius: 12,
-        marginTop: '5%',
+        marginTop: '3%',
         alignItems: 'center',
         paddingBottom: '4%'
     },
@@ -456,30 +454,31 @@ const styles = StyleSheet.create({
     },
     getRewardView: {
         width: 'auto',
-        height: 'auto',
+        height: '20',
         borderRadius: 3,
         justifyContent: 'center',
-        padding: '1%',
+        paddingLeft: '2%',
+        paddingRight: '2%',
+        paddingTop: '1%',
+        paddingBottom: '0%',
         backgroundColor: Colors.getRewardCardBackgroundColor,
         position: 'absolute',
         top: -10,
         left: 12
     },
+    button: {
+        backgroundColor: Colors.buttonBackgroundColor,
+        padding: 10,
+        paddingTop: '11',
+        borderRadius: 9,
+        alignItems: 'center',
+    },
     backgroundContainerBatch: {
         position: 'absolute',
         top: 0,
         right: 5,
-        width: '53',
-        height: '79',
-    },
-    smallBtn: {
-        height: 32,
-        borderRadius: 9,
-        backgroundColor: Colors.buttonBackgroundColor,
-        paddingLeft: 20,
-        paddingRight: 20,
-        alignItems: 'center',
-        justifyContent: 'center',
+        width: '55',
+        height: '92',
     },
     daystreakView: {
         backgroundColor: Colors.CardBackgroundColor,
@@ -509,8 +508,6 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.white,
     },
     planCard: {
-        height: "103",
-        backgroundColor: Colors.CardBackgroundColor,
         borderRadius: 14,
         marginTop: '8%',
         elevation: 5,
@@ -534,23 +531,22 @@ const styles = StyleSheet.create({
         marginTop: 20
     },
     offersSmallCard: {
+        height: '20',
         borderRadius: 3,
         justifyContent: 'center',
-        padding: '1%',
+        padding: '2%',
+        paddingTop: '0',
+        paddingBottom: "0",
         backgroundColor: Colors.offersSmallCardBackgroundColor,
         position: 'absolute',
         top: -10,
         left: 15
     },
     reedemCard: {
-        height: '100',
-        backgroundColor: Colors.CardBackgroundColor,
         borderRadius: 14,
         marginTop: '8%',
-        padding: '5%',
         elevation: 5,
     },
-
     storyContainer: {
         width: 50,
         height: 50,
@@ -572,10 +568,4 @@ const styles = StyleSheet.create({
         borderColor: 'white',
         borderWidth: 1,
     },
-
-
-
-
-
-
 })

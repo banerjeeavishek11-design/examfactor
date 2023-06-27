@@ -22,12 +22,12 @@ const SplashScreen = () => {
                     resizeMode={'contain'}
                 />
                 <View style={{ width: '55%', marginTop: '10%' }}>
-                    <Text style={[ Fonts.fontSizeExtraRegular,Fonts.fontWeightLarge,{ color: Colors.white, textAlign: 'center',}]}>The Best Online Learning App</Text>
+                    <Text style={[Fonts.fontSizeExtraRegular, Fonts.fontWeightLarge, { color: Colors.white, textAlign: 'center', }]}>Know yourself!</Text>
                 </View>
                 <View style={{ width: '80%', marginTop: '10%' }}>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>Lorem ipsum dolor sit amet, consectetur </Text>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>Lorem ipsum dolor sit amet, consectetur </Text>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>ncididunt ut labore et dolore </Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>Unlock Your Potential through </Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>Self-Awareness</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>Prepare for CUET/CBSE/ICSE </Text>
                 </View>
             </View>
         </View>

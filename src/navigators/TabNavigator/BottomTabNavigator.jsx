@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, Image } from 'react-native';
 import React from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { LandingAssessment, Home, Practice } from '../../screens';
+import { LandingAssessment, Home, Practice, Coins } from '../../screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Octicons from 'react-native-vector-icons/Octicons';
@@ -22,7 +22,7 @@ const BottomTabNavigator = () => {
                     backgroundColor: '#1C1827', height: 80, position: 'absolute', left: 0, bottom: -2,
                     borderRadius: 0, borderBottomEndRadius: 0, borderBottomStartRadius: 0,
                     borderTopStartRadius: 10, borderTopEndRadius: 10, paddingTop: '3%',
-                    paddingBottom: '5%', borderWidth: 0, 
+                    paddingBottom: '5%', borderWidth: 0,
                 },
                 tabBarInactiveTintColor: '#96A7AF',
                 tabBarActiveTintColor: '#27D4FA',

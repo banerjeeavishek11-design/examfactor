@@ -22,7 +22,7 @@ const ReferandearnBottomsheet = (props) => {
             >
                 <View style={styles.modalContainer}>
                     {/* Content of the bottom sheet */}
-                    <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor }]}>
+                    <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor, }]}>
                         {/* Add your bottom sheet content here */}
                         {/* For example: */}
                         <TouchableOpacity onPress={handleSlideDown} style={{ position: 'absolute', top: '-35', left: "98%" }}>
@@ -64,14 +64,19 @@ const ReferandearnBottomsheet = (props) => {
                         <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 14 }]}>
                             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, {}]}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white }]}>VIN2424</Text>
-                                <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter,]}>
-                                    <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>COPY CODE</Text>
+                                <TouchableOpacity style={[styles.button,]}>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>COPY CODE</Text>
                                 </TouchableOpacity>
                             </View>
                         </View>
-                        <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { height: 48, borderRadius: 12, marginTop: '10%' }]}>
+                        <View style={{ marginTop: '10%', marginBottom: '10%' }}>
+                            {/* <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { height: 48, borderRadius: 12, marginTop: '10%' }]}>
                             <Text style={[Layout.textAlignCenter, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>INVITE</Text>
-                        </TouchableOpacity>
+                        </TouchableOpacity> */}
+                            <TouchableOpacity style={[styles.button]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>INVITE</Text>
+                            </TouchableOpacity>
+                        </View>
                     </View>
                 </View>
             </Modal>
@@ -123,14 +128,21 @@ const styles = StyleSheet.create({
         borderBottomWidth: 1,
         borderBottomColor: 'white',
     },
-    smallBtn: {
-        height: 32,
-        borderRadius: 9,
+    // smallBtn: {
+    //     height: 32,
+    //     borderRadius: 9,
+    //     backgroundColor: Colors.buttonBackgroundColor,
+    //     paddingLeft: 20,
+    //     paddingRight: 20,
+    //     alignItems: 'center',
+    //     justifyContent: 'center',
+    // },
+    button: {
         backgroundColor: Colors.buttonBackgroundColor,
-        paddingLeft: 20,
-        paddingRight: 20,
+        padding: 10,
+        paddingTop: '11',
+        borderRadius: 9,
         alignItems: 'center',
-        justifyContent: 'center',
     },
 });
 

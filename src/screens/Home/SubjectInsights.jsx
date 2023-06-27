@@ -22,7 +22,7 @@ const SubjectInsights = () => {
     ]);
 
     const backToHomeScreen = () => {
-        navigation.navigate('Home')
+        navigation.navigate('BottomTabNavigator')
     }
 
     const handleButtonPress = (id) => {

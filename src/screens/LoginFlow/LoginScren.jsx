@@ -233,7 +233,7 @@ const Loginscreen = () => {
     return (
         <View style={[Layout.container]}>
             <ScrollView>
-                <View style={[{ padding: '6%' }]}>
+                <View style={[{ padding: '6%',paddingTop:'4%' }]}>
                     <Image
                         style={{ width: 171, height: 133, }}
                         source={Images.logo}
@@ -283,10 +283,12 @@ const Loginscreen = () => {
                                                         Layout.fullWidth,
                                                         Layout.justifyContentCenter,
                                                         Fonts.textCenter,
+                                                        Fonts.fontSizeExtraSmall,
                                                         {
                                                             color: Colors.inputFieldTextColor,
                                                             textAlign: 'left',
                                                             paddingLeft: '0%',
+                                                            top:'1%'
                                                         },
                                                     ]}
                                                     keyboardType="phone-pad"
@@ -298,7 +300,7 @@ const Loginscreen = () => {
                                                 />
                                             </View>
                                             {errors.mobileNumber && touched.mobileNumber && (
-                                                <Text style={{ color: 'red' }}>{errors.mobileNumber}</Text>
+                                                <Text style={{ color: 'red',}}>{errors.mobileNumber}</Text>
                                             )}
 
                                             
@@ -309,6 +311,7 @@ const Loginscreen = () => {
                                                         Layout.fullWidth,
                                                         Layout.justifyContentCenter,
                                                         Fonts.textCenter,
+                                                        Fonts.fontSizeExtraSmall,
                                                         {
                                                             color: Colors.inputFieldTextColor,
                                                             textAlign: 'left',
@@ -334,6 +337,7 @@ const Loginscreen = () => {
                                                     Layout.fullWidth,
                                                     Layout.justifyContentCenter,
                                                     Fonts.textCenter,
+                                                    Fonts.fontSizeExtraSmall,
                                                     {
                                                         color: Colors.textGray,
                                                         textAlign: 'left',
@@ -355,6 +359,7 @@ const Loginscreen = () => {
                                                         styles.inputField,
                                                         Layout.justifyContentCenter,
                                                         Fonts.textCenter,
+                                                        Fonts.fontSizeExtraSmall,
                                                         {
                                                             color: Colors.textGray,
                                                             textAlign: 'left',

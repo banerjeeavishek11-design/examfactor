@@ -16,7 +16,8 @@ const Coins = () => {
     const progress = (coinCount / 200) * 100;
 
     const backToHomeScreen = () => {
-        navigation.navigate('Home')
+        // navigation.navigate('Home')
+        navigation.navigate('BottomTabNavigator');
     }
 
 
@@ -176,7 +177,7 @@ const Coins = () => {
                         </View>
                     </View>
 
-                    {/* <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                    <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
                         <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]}  >
                             <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
                                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
@@ -184,7 +185,7 @@ const Coins = () => {
                             </View>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
                         </TouchableOpacity>
-                    </View> */}
+                    </View>
                 </View>
             </ScrollView>
 

@@ -10,6 +10,7 @@ import Star from 'react-native-vector-icons/FontAwesome';
 import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 
+
 const buttons = {
     DIAGNOSTIC: {
         name: 'DIAGNOSTIC',
@@ -39,7 +40,7 @@ const buttons = {
 const ProductInfositeAfterEnrolling = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
     const route = useRoute();
-    const { image, title } = route.params;
+    // const { image, title } = route.params;
 
     const [tabButtons, setTabButtons] = useState([
         { id: 1, text: 'To do', active: true },
@@ -48,7 +49,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     ]);
 
     const backToLandingAssessmentScreen = () => {
-        navigation.navigate('LandingAssessment', { image, title });
+        navigation.navigate('BottomTabNavigator',);
     }
     const handleClick = (buttonId) => {
         // Update the active state of buttons
@@ -105,16 +106,20 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                     />
                 </View>
                 <ScrollView>
-                    {image ? (
+                    {/* {image ? (
                         <Image
                             style={{ width: '100%', height: '140', borderRadius: 6, marginTop: '5%' }}
                             source={{ uri: image }}
                             resizeMode={'cover'}
                         />
-                    ) : null}
-
+                    ) : null} */}
+                    <Image
+                        style={{ width: '100%', height: '140', borderRadius: 6, marginTop: '5%' }}
+                        source={Images.assessment.physics}
+                        resizeMode={'cover'}
+                    />
                     <View style={{ marginTop: 10 }}>
-                        <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{title}</Text>
+                        {/* <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{title}</Text> */}
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '1%' }]}>90 Days Course . English</Text>
                         <View style={[Layout.row, Layout.alignItemsCenter]}>
                             <Star name="star" color={'#FFAB48'} size={10} style={{ marginTop: '1%' }} />
@@ -174,9 +179,9 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                                     <View key={ele.id}>
                                         <CommonButton title={ele.title}
                                             subTitle={ele.subTitle}
-                                            icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} />}
+                                            icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={30} />}
                                             titleColor={Colors.white}
-                                            subTitleColor={Colors.buttonTextColor}
+                                            subTitleColor={Colors.white}
                                             onPress={goToInstructionsScreen}
                                         />
                                         <View style={styles.progressBar}>
@@ -193,9 +198,10 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                                     <View key={ele.id}>
                                         <CommonButton title={ele.title}
                                             subTitle={ele.subTitle}
-                                            icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} />}
+                                            icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={25} style={{ marginTop: '2%' }} />}
                                             titleColor={Colors.white}
-                                            subTitleColor={Colors.mocksSubTitleColor}
+                                            subTitleColor={Colors.lastWeekProgressBarColor}
+                                        // subTitleFontFamily={Fonts.poppinsItalic}
                                         />
                                     </View>
                                 )}
@@ -262,7 +268,7 @@ const styles = StyleSheet.create({
     progressBar: {
         position: 'absolute',
         bottom: 0,
-        marginLeft: '4%',
+        marginLeft: '5%',
         marginRight: '4%',
         height: 2,
         backgroundColor: Colors.progressbarBackgroundColor,

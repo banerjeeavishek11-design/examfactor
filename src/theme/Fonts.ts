@@ -49,7 +49,7 @@ export default function ({ FontSize, Colors, FontWeight }: ThemeVariables) {
     },
     fontWeightLarge: {
       // fontWeight: FontWeight.large,
-      fontFamily: 'Poppins-Black',
+      fontFamily: 'Poppins-SemiBold',
 
     },
     textUppercase: {

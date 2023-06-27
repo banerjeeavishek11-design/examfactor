@@ -259,7 +259,7 @@ const NewStory = () => {
                 animationBarContainerStyle={styles.animationBar}
                 loadedAnimationBarStyle={styles.loadedAnimationBar}
                 unloadedAnimationBarStyle={styles.unloadedAnimationBar}
-                unPressedBorderColor={'green'}
+                unPressedBorderColor={Colors.othersProgressbarColor}
                 pressedBorderColor={'white'}
                 onStart={(item) => console.log(item)}
                 onClose={handleSeenStories}
@@ -304,7 +304,7 @@ const styles = StyleSheet.create({
     },
     storyAvatarContainer: {
         borderWidth: 2,
-        borderColor: 'green',
+        borderColor: Colors.othersProgressbarColor,
         borderRadius: 100,
         padding: 4,
     },

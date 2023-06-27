@@ -73,22 +73,22 @@ const LandingAssesment = () => {
     //     }
     //     console.log('data')
     // }
-
-
     // const goToProductInfositeBeforeEnrollingscreen = () => {
     //     navigation.navigate('ProductInfositeBeforeEnroll');
     // }
 
-    const handleButtonClick = (image, title) => {
-        navigation.navigate('ProductInfositeBeforeEnroll', { image, title });
-    };
-
-    const goToAssessmentsScreen = () => {
-        navigation.navigate('AssessmentsScreen')
+    const goToProductPurchasedScreen = () => {
+        navigation.navigate('ProductPurchased')
+    }
+    const goToRecommendedScreen = () => {
+        navigation.navigate('Recommended')
     }
 
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
+    };
+    const handleButtonClick = (image, title) => {
+        navigation.navigate('ProductInfositeBeforeEnroll', { image, title });
     };
 
     return (
@@ -175,13 +175,13 @@ const LandingAssesment = () => {
                     <View style={[Layout.paddingForFullScreen, { paddingBottom: '30%' }]}>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.textGray }]}>{assessmentType.PRODUCT_PURCHASED.name}</Text>
-                            <TouchableOpacity onPress={goToAssessmentsScreen}>
+                            <TouchableOpacity onPress={goToProductPurchasedScreen}>
                                 <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-                                    <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginTop: '2%' }]}>SEE ALL</Text>
+                                    <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                     <Image
-                                        style={{ width: 7, height: 9, marginLeft: '5%' }}
+                                        style={{ width: 7, height: 11 }}
                                         source={Images.assessment.seeAllArrow}
-                                        resizeMode={'contain'}
+                                        resizeMode="contain"
                                     />
                                 </View>
                             </TouchableOpacity>
@@ -216,13 +216,13 @@ const LandingAssesment = () => {
                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.textGray }]}>{assessmentType.RECOMMENDED.name}</Text>
                                 <Text style={[Fonts.poppinsMedium, styles.viewAllText,]} >
-                                    <TouchableOpacity>
+                                    <TouchableOpacity onPress={goToRecommendedScreen}>
                                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-                                            <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginTop: '2%' }]}>SEE ALL</Text>
+                                            <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginLeft: '5%' }}
+                                                style={{ width: 7, height: 11 }}
                                                 source={Images.assessment.seeAllArrow}
-                                                resizeMode={'contain'}
+                                                resizeMode="contain"
                                             />
                                         </View>
                                     </TouchableOpacity>
@@ -265,11 +265,11 @@ const LandingAssesment = () => {
                                 <Text style={[Fonts.poppinsMedium, styles.viewAllText,]} >
                                     <TouchableOpacity >
                                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-                                            <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginTop: '2%' }]}>SEE ALL</Text>
+                                            <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginLeft: '5%' }}
+                                                style={{ width: 7, height: 11 }}
                                                 source={Images.assessment.seeAllArrow}
-                                                resizeMode={'contain'}
+                                                resizeMode="contain"
                                             />
                                         </View>
                                     </TouchableOpacity>
@@ -298,11 +298,11 @@ const LandingAssesment = () => {
                                 <Text style={[Fonts.poppinsMedium, styles.viewAllText,]} >
                                     <TouchableOpacity >
                                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-                                            <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginTop: '2%' }]}>SEE ALL</Text>
+                                            <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                             <Image
-                                                style={{ width: 7, height: 9, marginLeft: '5%' }}
+                                                style={{ width: 7, height: 11 }}
                                                 source={Images.assessment.seeAllArrow}
-                                                resizeMode={'contain'}
+                                                resizeMode="contain"
                                             />
                                         </View>
                                     </TouchableOpacity>
