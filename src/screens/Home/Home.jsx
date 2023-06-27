@@ -271,7 +271,7 @@ const Home = () => {
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>Earn 50 coins on 7 day streak</Text>
                         </View>
                     </View>
-                    <View style={[styles.planCard, Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, }]}>
+                    <View style={[styles.planCard, Layout.fullWidth,  Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, }]}>
                         <View style={[styles.backgroundContainerStar, Layout.top0, Layout.right0]}>
                             <ImageBackground
                                 source={Images.homeScreen.star}
@@ -288,7 +288,7 @@ const Home = () => {
                                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}> ₹2,199</Text>
                                     </View>
                                 </View>
-                                <View style={{ width: '40%' }}>
+                                <View style={{ width: '40%',marginTop:'5%' }}>
                                     <TouchableOpacity style={[styles.button,]}>
                                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>SELECT PLAN</Text>
                                     </TouchableOpacity>
@@ -325,8 +325,8 @@ const Home = () => {
                         ))}
                     </ScrollView>
 
-                    <View style={[styles.reedemCard, Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]}>
-                        <View style={[styles.backgroundContainerStar, Layout.top0, Layout.right0]}>
+                    <View style={[styles.reedemCard, Layout.fullWidth,  Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]}>
+                        <View style={[styles.backgroundContainerCoin, Layout.top0, Layout.right0]}>
                             <ImageBackground
                                 source={Images.homeScreen.backgroundCoin}
                                 style={[styles.backgroundImage, Layout.fill]}
@@ -508,6 +508,7 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.white,
     },
     planCard: {
+        height:'95',
         borderRadius: 14,
         marginTop: '8%',
         elevation: 5,
@@ -518,8 +519,8 @@ const styles = StyleSheet.create({
     },
     backgroundContainerStar: {
         position: 'absolute',
-        width: '95',
-        height: '93',
+        width: '90',
+        height: '88',
     },
     offersCard: {
         width: '270',
@@ -543,9 +544,15 @@ const styles = StyleSheet.create({
         left: 15
     },
     reedemCard: {
+        height:'85',
         borderRadius: 14,
         marginTop: '8%',
         elevation: 5,
+    },
+    backgroundContainerCoin:{
+        position: 'absolute',
+        width: '80',
+        height: '77',
     },
     storyContainer: {
         width: 50,

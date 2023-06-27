@@ -193,13 +193,14 @@ import { useTheme } from '../../hooks';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import { CheckBox } from 'react-native-elements';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useNavigation } from '@react-navigation/native';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 
 const Loginscreen = () => {
     const { Layout, Images, Fonts } = useTheme();
-    const [checked, setChecked] = useState(false);
+    const [isChecked, setIsChecked] = useState(false);
     const [loginMode, setLoginMode] = useState('Mobile');
     const navigation = useNavigation();
 
@@ -222,6 +223,10 @@ const Loginscreen = () => {
             .required('Password is required')
     });
 
+    const handleToggle = () => {
+        setIsChecked(!isChecked);
+      };
+
     const handleSubmit = (values, { resetForm }) => {
         console.log('Form values:', values);
         resetForm({ values: '' });
@@ -233,7 +238,7 @@ const Loginscreen = () => {
     return (
         <View style={[Layout.container]}>
             <ScrollView>
-                <View style={[{ padding: '6%',paddingTop:'4%' }]}>
+                <View style={[{ padding: '6%', paddingTop: '4%' }]}>
                     <Image
                         style={{ width: 171, height: 133, }}
                         source={Images.logo}
@@ -288,7 +293,7 @@ const Loginscreen = () => {
                                                             color: Colors.inputFieldTextColor,
                                                             textAlign: 'left',
                                                             paddingLeft: '0%',
-                                                            top:'1%'
+                                                            top: '.6%'
                                                         },
                                                     ]}
                                                     keyboardType="phone-pad"
@@ -300,10 +305,10 @@ const Loginscreen = () => {
                                                 />
                                             </View>
                                             {errors.mobileNumber && touched.mobileNumber && (
-                                                <Text style={{ color: 'red',}}>{errors.mobileNumber}</Text>
+                                                <Text style={{ color: 'red',marginTop:8,paddingLeft:6 }}>{errors.mobileNumber}</Text>
                                             )}
 
-                                            
+
                                             <View style={{ marginTop: '5%' }}>
                                                 <TextInput
                                                     style={[
@@ -351,7 +356,7 @@ const Loginscreen = () => {
                                                 value={values.username}
                                             />
                                             {errors.username && touched.username && (
-                                                <Text style={{ color: 'red' }}>{errors.username}</Text>
+                                                <Text style={{ color: 'red',marginTop:8,paddingLeft:6 }}>{errors.username}</Text>
                                             )}
                                             <View style={{ marginTop: '5%' }}>
                                                 <TextInput
@@ -374,7 +379,7 @@ const Loginscreen = () => {
                                                     value={values.password}
                                                 />
                                                 {errors.password && touched.password && (
-                                                    <Text style={{ color: 'red' }}>{errors.password}</Text>
+                                                    <Text style={{ color: 'red',marginTop:8,paddingLeft:6 }}>{errors.password}</Text>
                                                 )}
                                             </View>
                                         </View>
@@ -416,16 +421,15 @@ const Loginscreen = () => {
                                     </TouchableOpacity>
                                 </View>
                                 <View>
-                                    <View style={{ marginTop: '6%' }}>
-                                        <CheckBox
-                                            title="Get updates on WhatsApp"
-                                            titleProps={{ style: [Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '2%' }] }}
-                                            checked={checked}
-                                            onPress={() => setChecked(!checked)}
-                                            checkedIcon="check-square"
-                                            uncheckedIcon="square"
-                                            containerStyle={styles.checkboxContainer}
-                                        />
+                                    <View style={[Layout.row, Layout.alignItemsCenter, { marginTop: '6%' }]}>
+                                        <TouchableOpacity onPress={handleToggle} activeOpacity={0.8}>
+                                            <View style={[styles.checkbox, isChecked && styles.checkboxChecked]}>
+                                                {isChecked && (
+                                                    <Ionicons name="checkmark-outline" size={18} color="black" />
+                                                )}
+                                            </View>
+                                        </TouchableOpacity>
+                                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '4%' }]}>Get updates on WhatsApp</Text>
                                     </View>
                                     <View style={{ marginTop: '10%' }}>
 
@@ -500,5 +504,17 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
+    checkbox: {
+        width: 22,
+        height: 22,
+        borderRadius:6,
+        // borderWidth: 2,
+        // borderColor: 'gray',
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor:Colors.white
+      },
+      checkboxChecked: {
+        backgroundColor: Colors.buttonBackgroundColor,
+      },
 });
-
