@@ -1,132 +1,137 @@
-import { StyleSheet, Text, View, Button, TouchableOpacity, Animated, ScrollView } from 'react-native'
-import React, { useState } from 'react'
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { Colors } from '../../theme/Variables'
+import React, { useState } from 'react';
+import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image, ScrollView } from 'react-native';
+import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 
+const ChangeYourCategoryBottmsheet = (props) => {
 
-const Bottomsheet = ({ isVisible, onClose, height }) => {
+    const { setQuestionGridBottomSheet, questionGridBottomSheet } = props;
     const { Layout, Images, Fonts } = useTheme();
-    const bottomSheetHeight = React.useMemo(() => new Animated.Value(0), []);
-    const overlayOpacity = React.useMemo(() => new Animated.Value(0), []);
-
-    React.useEffect(() => {
-        if (isVisible) {
-            Animated.timing(bottomSheetHeight, {
-                toValue: 600,
-                duration: 300,
-                useNativeDriver: false,
-            }).start();
-        } else {
-            Animated.timing(bottomSheetHeight, {
-                toValue: 0,
-                duration: 300,
-                useNativeDriver: false,
-            }).start();
-        }
-    }, [isVisible, bottomSheetHeight, height]);
 
     const handleSlideDown = () => {
-        onClose();
+        setQuestionGridBottomSheet(false)
     };
 
     return (
         <View style={styles.container}>
-            {isVisible && (
-                <TouchableOpacity style={styles.overlay} activeOpacity={1} onPress={onClose}>
-                    <Animated.View style={[styles.overlayBackground, { opacity: overlayOpacity }]} />
-                </TouchableOpacity>
-            )}
-            <Animated.View style={[styles.bottomSheet, { height: bottomSheetHeight }]} >
-                <View style={styles.center}>
-                    <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
-                        <AntDesign name="minus" size={24} color="#2F2B3A" />
-                    </TouchableOpacity>
+            <Modal
+                visible={questionGridBottomSheet}
+                animationType="slide"
+                transparent={true}
+            // onRequestClose={closeBottomSheet}
+            >
+                <View style={styles.modalContainer}>
+                    {/* Content of the bottom sheet */}
+                    <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor }]}>
+                        <TouchableOpacity onPress={handleSlideDown} style={{ position: 'absolute', top: '-35', left: "98%" }}>
+                            <AntDesign name="close" size={24} color="white" />
+                        </TouchableOpacity>
+                        <View style={styles.center}>
+                            <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
+                                <AntDesign name="minus" size={24} color="#2F2B3A" />
+                            </TouchableOpacity>
+                        </View>
+                        <ScrollView contentContainerStyle={styles.scrollContentContainer} showsVerticalScrollIndicator={false}>
+                            <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 12, marginTop: '5%' }]}>
+                                <View style={[Layout.row, Layout.justifyContentBetween, { paddingLeft: '3%', paddingRight: '3%' }]}>
+                                    <View>
+                                        <View style={[Layout.row]}>
+                                            <Image
+                                                style={{ width: 20, height: 20, marginRight: '5%' }}
+                                                source={Images.instructions.notAnswered}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Not answered</Text>
+                                        </View>
+                                        <View style={[Layout.row, { marginTop: '4%' }]}>
+                                            <Image
+                                                style={{ width: 20, height: 20, marginRight: '5%' }}
+                                                source={Images.instructions.notVisited}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Not visited</Text>
+                                        </View>
+                                        <View style={[Layout.row, { marginTop: '4%' }]}>
+                                            <Image
+                                                style={{ width: 20, height: 20, marginRight: '5%' }}
+                                                source={Images.instructions.current}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Current</Text>
+                                        </View>
+                                    </View>
+                                    <View>
+                                        <View style={[Layout.row]}>
+                                            <Image
+                                                style={{ width: 20, height: 20, marginRight: '5%' }}
+                                                source={Images.instructions.attempted}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Answered</Text>
+                                        </View>
+                                        <View style={[Layout.row, { marginTop: '4%' }]}>
+                                            <Image
+                                                style={{ width: 20, height: 20, marginRight: '5%' }}
+                                                source={Images.instructions.markedAndAnswered}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Marked & answered</Text>
+                                        </View>
+                                        <View style={[Layout.row, { marginTop: '4%' }]}>
+                                            <Image
+                                                style={{ width: 20, height: 20, marginRight: '5%' }}
+                                                source={Images.instructions.marked}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Marked for review</Text>
+                                        </View>
+                                    </View>
+                                </View>
+                            </View>
+                            <View>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '6%' }]}>SECTION 1 - COMMON MATHEMATICS</Text>
+                            </View>
+                        </ScrollView>
+                    </View>
                 </View>
-            </Animated.View>
+            </Modal>
         </View>
     );
 };
 
-export default Bottomsheet;
-
-const styles = {
+const styles = StyleSheet.create({
     container: {
         flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
-    overlay: {
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
+    modalContainer: {
+        flex: 1,
+        justifyContent: 'flex-end',
         backgroundColor: 'rgba(0, 0, 0, 0.5)',
     },
-    overlayBackground: {
-        flex: 1,
-        backgroundColor: 'black',
-    },
-    bottomSheet: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        bottom: -50,
-        backgroundColor: '#1C1827',
-        padding: 16,
-        // minheight: '30%',
-        borderTopRightRadius: 10,
+    bottomSheetContent: {
+        height: '450',
         borderTopLeftRadius: 10,
-        // borderTopWidth: 1,
-        // borderTopColor: '#FFFFFF',
+        borderTopRightRadius: 10,
+    },
+    scrollContentContainer: {
+        flexGrow: 1,
+        paddingBottom: '5%',
     },
     center: {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
     },
-    barIcon: {
-        width: 88,
-        height: 8,
-        backgroundColor: '#2F2B3A',
-        borderRadius: 3
-    },
     slideIndicator: {
         width: 88,
         height: 8,
         backgroundColor: '#2F2B3A',
-        borderRadius: 3,
-        alignSelf: 'center',
-        marginBottom: 10,
-    },
-    closeButton: {
         borderRadius: 20,
-        padding: 8,
-        marginLeft: '90%'
+        alignSelf: 'center',
     },
-    button: {
-        borderRadius: 16,
-        overflow: 'hidden',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-        width: '100%',
-        height: 50,
-        borderWidth: 1,
-        paddingLeft: '4%',
-        paddingRight: '4%',
-        marginTop: '3%'
-    },
-    btnText: {
-        color: 'white',
-    },
-    image: {
-        width: 25,
-        height: 12,
-        marginLeft: '4%',
-    },
-    textstyle: {
-        fontSize: 14,
-        fontWeight: 700,
-        color: Colors.white
-    }
-};
+});
+
+export default ChangeYourCategoryBottmsheet;

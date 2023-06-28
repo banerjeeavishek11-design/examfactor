@@ -21,3 +21,5 @@ export { default as SubjectInsights } from './Home/SubjectInsights';
 export { default as NEOInsights } from './Home/NEOInsights';
 export { default as AssessmentInsights } from './Home/AssessmentInsights';
 export { default as ProductPurchased } from './AssessmentJourney/ProductPurchased';
+export { default as FinishTestSuccess } from './AssessmentJourney/FinishTestSuccess';
+export { default as ProfileDetails } from './Profile/ProfileDetails';

@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View, Image, ImageBackground } from 'react-native'
 import React, { useState } from 'react'
 import { DrawerContent, DrawerContentScrollView, DrawerItem, } from '@react-navigation/drawer';
+import { DrawerActions } from '@react-navigation/native';
 import { useTheme } from '../../hooks';
 import { Colors, } from '../../theme/Variables';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
@@ -14,13 +15,19 @@ const SidebarUnAuthed = (props) => {
     const navigation = useNavigation();
     const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
 
-    const goToCloseDrawer = () => {
-        navigation.navigate('Home');
-    }
+    const closeDrawer = () => {
+        navigation.dispatch(DrawerActions.closeDrawer());
+    };
 
+    const goToProfileDetailsScreen = () => {
+        navigation.navigate('ProfileDetails')
+    }
 
     return (
         <View style={[Layout.container]}>
+            <View>
+                <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
+            </View>
             <DrawerContentScrollView {...props} contentContainerStyle={{ paddingLeft: '4%', paddingRight: '4%', paddingTop: '4%', paddingBottom: '5%' }}>
                 {/* <DrawerItem
                 label="Category"
@@ -29,7 +36,7 @@ const SidebarUnAuthed = (props) => {
                 }}
             /> */}
                 <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex' }]}>
-                    <TouchableOpacity onPress={goToCloseDrawer}>
+                    <TouchableOpacity onPress={closeDrawer}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
                                 style={{ width: 7, height: 11, }}
@@ -41,7 +48,7 @@ const SidebarUnAuthed = (props) => {
                     </TouchableOpacity>
                 </View>
 
-                <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 75, marginTop: '5%', }]}>
+                <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 75, marginTop: '5%', }]} onPress={goToProfileDetailsScreen}>
                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                         <View style={{ height: '50', width: 50, borderRadius: 100, backgroundColor: 'gray', justifyContent: 'center', alignItems: 'center' }}>
                             <AntDesign
@@ -62,13 +69,10 @@ const SidebarUnAuthed = (props) => {
                             />
                         </View>
                     </View>
-                </View>
+                </TouchableOpacity>
 
                 <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%' }]}>SUBSCRIPTIONS</Text>
-                {/* <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, height: '100', borderRadius: 14, marginTop: '5%' }]}>
-                </View> */}
-
-                <View style={[styles.planCard, Layout.fullWidth, Layout.paddingForCard]}>
+                <View style={[styles.planCard, Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]}>
                     <View style={[styles.backgroundContainerStar, Layout.top0, Layout.right0]}>
                         <ImageBackground
                             source={Images.homeScreen.star}
@@ -79,22 +83,22 @@ const SidebarUnAuthed = (props) => {
                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween]}>
                         <View style={{ width: '50%' }}>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.earnAdisCountCOuponText }]}>Get unlimited access to practice module</Text>
-                            <View style={[Layout.row, Layout.alignItemsCenter, { width: '30%', marginTop: '10%' }]}>
+                            <View style={[Layout.row, Layout.alignItemsCenter, { width: '30%', marginTop: '3%' }]}>
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>starting </Text>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}> ₹2,199</Text>
                             </View>
                         </View>
-                        <View>
-                            <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { marginTop: '5%' }]}>
-                                <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>BUY NOW</Text>
+                        <View style={{ width: '40%', marginTop: '3%' }}>
+                            <TouchableOpacity style={[styles.button,]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>BUY NOW</Text>
                             </TouchableOpacity>
                         </View>
                     </View>
                 </View>
                 <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%' }]}>WALLET</Text>
 
-                <View style={[styles.reedemCard, Layout.fullWidth]}>
-                    <View style={[styles.backgroundContainerStar, Layout.top0, Layout.right0]}>
+                <View style={[styles.reedemCard, Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]}>
+                    <View style={[styles.backgroundContainerCoin, Layout.top0, Layout.right0]}>
                         <ImageBackground
                             source={Images.homeScreen.backgroundCoin}
                             style={[styles.backgroundImage, Layout.fill]}
@@ -108,20 +112,20 @@ const SidebarUnAuthed = (props) => {
                                 source={Images.header.coin}
                                 resizeMode={'contain'}
                             />
-                            <View style={{ width: '90%' }}>
+                            <View style={{ width: '95%' }}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>You have 2,882 coins</Text>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>Redeem your coins to buy assessment tests!</Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>Redeem your coins to buy assessment tests!</Text>
                             </View>
-                            <View style={{ width: '50%' }}>
-                                <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { marginTop: '5%' }]}>
-                                    <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
+                            <View style={{ width: '40%', marginTop: '3%' }}>
+                                <TouchableOpacity style={[styles.button,]}>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
                                 </TouchableOpacity>
                             </View>
                         </View>
                     </View>
                 </View>
 
-                <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '8%' }]}>
+                <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
                     <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
                         <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
@@ -132,15 +136,8 @@ const SidebarUnAuthed = (props) => {
                 </View>
                 <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%' }]}>HELP & SUPPORT</Text>
 
-                <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '5%', }]}>
+                <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '3%', }]}>
                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-                        {/* <View style={{ height: '50', width: 50, borderRadius: 100, backgroundColor: 'gray', justifyContent: 'center', alignItems: 'center' }}>
-                            <AntDesign
-                                name="user"
-                                size={30}
-                                style={{ color: 'white', }}
-                            />
-                        </View> */}
                         <Image
                             style={{ width: 38, height: 38, }}
                             source={Images.profile.ratingUs}
@@ -161,13 +158,6 @@ const SidebarUnAuthed = (props) => {
                 </View>
                 <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '5%', }]}>
                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-                        {/* <View style={{ height: '50', width: 50, borderRadius: 100, backgroundColor: 'gray', justifyContent: 'center', alignItems: 'center' }}>
-                            <AntDesign
-                                name="user"
-                                size={30}
-                                style={{ color: 'white', }}
-                            />
-                        </View> */}
                         <Image
                             style={{ width: 38, height: 38, }}
                             source={Images.profile.supportUs}
@@ -186,15 +176,32 @@ const SidebarUnAuthed = (props) => {
                         </View>
                     </View>
                 </View>
+                <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '5%', }]}>
+                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+                        <Image
+                            style={{ width: 38, height: 38, }}
+                            source={Images.profile.appGuide}
+                            resizeMode={'contain'}
+                        />
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, { flex: 1 }]}>
+                            <View style={{ marginLeft: '6%' }}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>App guide</Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>Your guide through the app</Text>
+                            </View>
+                            <AntDesign
+                                name="right"
+                                size={20}
+                                style={{ marginLeft: '2%', color: 'white' }}
+                            />
+                        </View>
+                    </View>
+                </View>
                 <TouchableOpacity style={{ marginTop: '10%' }} onPress={() => navigation.navigate('Login')}>
                     <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightRegular, { color: Colors.buttonTextColor, textAlign: 'center' }]}>LOGOUT</Text>
                 </TouchableOpacity>
                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.buttonTextColor, marginTop: '5%' }]}>Terms of use    Privacy policy </Text>
                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.textGray, marginTop: '5%' }]}>APP VERSION 1.2.43432 </Text>
-
             </DrawerContentScrollView>
-            {/* <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} /> */}
-
         </View>
 
 
@@ -217,11 +224,14 @@ const styles = StyleSheet.create({
         lineHeight: 24,
     },
     planCard: {
-        height: "103",
-        backgroundColor: Colors.CardBackgroundColor,
+        height: '110',
         borderRadius: 14,
-        marginTop: '5%',
+        marginTop: '3%',
         elevation: 5,
+        borderBottomWidth: 2,
+        borderBottomColor: Colors.mocksSubTitleColor,
+        borderLeftWidth: 2,
+        borderLeftColor: Colors.mocksSubTitleColor
     },
     backgroundContainerStar: {
         position: 'absolute',
@@ -231,21 +241,22 @@ const styles = StyleSheet.create({
     backgroundImage: {
         resizeMode: 'cover',
     },
-    smallBtn: {
-        height: 32,
-        borderRadius: 9,
+    button: {
         backgroundColor: Colors.buttonBackgroundColor,
-        paddingLeft: 20,
-        paddingRight: 20,
+        padding: 10,
+        paddingTop: '11',
+        borderRadius: 9,
         alignItems: 'center',
-        justifyContent: 'center',
     },
     reedemCard: {
-        height: '100',
-        backgroundColor: Colors.CardBackgroundColor,
+        height: '85',
         borderRadius: 14,
-        marginTop: '5%',
-        padding: '5%',
+        marginTop: '3%',
         elevation: 5,
+    },
+    backgroundContainerCoin: {
+        position: 'absolute',
+        width: '80',
+        height: '77',
     },
 })

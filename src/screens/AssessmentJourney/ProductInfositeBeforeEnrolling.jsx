@@ -51,7 +51,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
 
 
     const backToLandingAssessmentScreen = () => {
-        navigation.navigate('BottomTabNavigator',)
+        navigation.goBack()
     }
     const toggleExpanded = (id) => {
         setExpanded(!expanded);
@@ -61,28 +61,37 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     const goToProductInfositeAfterEnrollScreen = (image, title) => {
         navigation.navigate('ProductInfositeAfterEnroll', { image, title });
     }
+
+    const goToCoinScreen = () => {
+        navigation.navigate('Coins');
+    }
+
     return (
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-            <ScrollView>
-                <View style={[Layout.paddingForFullScreen]}>
-                    <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,]}>
-                        <TouchableOpacity onPress={backToLandingAssessmentScreen}>
-                            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
-                                <Image
-                                    style={{ width: 7, height: 11, }}
-                                    source={Images.header.backArrow}
-                                    resizeMode={'contain'}
-                                />
-                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '10%' }]}>Back</Text>
-                            </View>
-                        </TouchableOpacity>
+            <View style={[Layout.paddingForFullScreen]}>
+                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,]}>
+                    <TouchableOpacity onPress={backToLandingAssessmentScreen}>
+                        <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
+                            <Image
+                                style={{ width: 7, height: 11, }}
+                                source={Images.header.backArrow}
+                                resizeMode={'contain'}
+                            />
+                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '10%' }]}>Back</Text>
+                        </View>
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={goToCoinScreen}>
                         <Image
                             style={{ width: 28, height: 28, }}
                             source={Images.header.coin}
                             resizeMode={'contain'}
                         />
-                    </View>
+                    </TouchableOpacity>
+                </View>
+            </View>
+            <ScrollView>
+                <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
                     {image ? (
                         <Image
                             style={{ width: '100%', height: '140', borderRadius: 6, marginTop: '5%' }}
@@ -119,7 +128,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     </View>
                     <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex', marginTop: '5%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Contents</Text>
-                        <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, { marginRight: '2%' }]}>
+                        <View style={[Layout.row, Layout.justifyContentBetween]}>
                             <View style={{ marginLeft: '2%' }}>
                                 <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, }]}>All</Text>
                             </View>
@@ -183,7 +192,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                         </View>
                     )}
                 </View>
-
             </ScrollView>
 
 

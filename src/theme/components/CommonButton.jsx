@@ -12,7 +12,7 @@ const CommonButton = ({ title, onPress, icon, titleColor, subTitleColor, subTitl
             <View style={[{ display: 'flex', flex: 12 }, Layout.col, Layout.justifyContentCenter,]}>
                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: titleColor, marginTop: '3%' }]}>{title}</Text>
                 {subTitle ? (
-                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: subTitleColor, marginTop: '2%',}]}>{subTitle}</Text>
+                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: subTitleColor,}]}>{subTitle}</Text>
                 ) : null}
             </View>
             <View style={{ flex: 1, marginTop: "2%" }}>

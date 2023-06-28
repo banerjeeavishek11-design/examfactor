@@ -446,7 +446,7 @@ const Loginscreen = () => {
                                         ]}
                                         onPress={handleSubmit}
                                     >
-                                        <View style={[Layout.display, Layout.row]}>
+                                        <View style={[Layout.display, Layout.row,Layout.alignItemsCenter]}>
                                             <Text
                                                 style={[
                                                     Layout.textAlignCenter,

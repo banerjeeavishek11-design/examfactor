@@ -14,7 +14,7 @@ const CouponsDetails = () => {
     const { image1, image2, data1, data2 } = route.params;
 
     const backToHomeScreen = () => {
-        navigation.navigate('Home')
+        navigation.goBack()
     }
 
 

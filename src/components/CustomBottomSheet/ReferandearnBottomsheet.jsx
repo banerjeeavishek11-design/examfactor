@@ -3,8 +3,8 @@ import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image } from '
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-const ReferandearnBottomsheet = (props) => {
 
+const ReferandearnBottomsheet = (props) => {
     const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } = props;
     const { Layout, Images, Fonts } = useTheme();
 
@@ -37,7 +37,7 @@ const ReferandearnBottomsheet = (props) => {
                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>Get more out of your friends</Text>
                         </View>
                         <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%' }]}>
-                            <View style={[Layout.display, Layout.row]}>
+                            <View style={[Layout.display, Layout.row,Layout.alignItemsCenter]}>
                                 <Image
                                     style={{ width: 14, height: 14, marginRight: '5%' }}
                                     source={Images.header.coin}

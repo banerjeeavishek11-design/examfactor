@@ -40,7 +40,7 @@ const NEOInsights = () => {
 
 
     const backToHomeScreen = () => {
-        navigation.navigate('SubjectInsights')
+        navigation.goBack()
     }
 
     const handleButtonPress = (id) => {

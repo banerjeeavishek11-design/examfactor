@@ -17,7 +17,10 @@ const Instructions = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
 
     const backToProductInfositeAfterEnrollmentScreen = () => {
-        navigation.navigate('ProductInfositeAfterEnroll')
+        navigation.goBack()
+    }
+    const goToCoinScreen = () => {
+        navigation.navigate('Coins');
     }
     const openModal = () => {
         navigation.navigate('CountdownScreen')
@@ -38,11 +41,14 @@ const Instructions = ({ navigation }) => {
                                 <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '10%' }]}>Back</Text>
                             </View>
                         </TouchableOpacity>
-                        <Image
-                            style={{ width: 28, height: 28, }}
-                            source={Images.header.coin}
-                            resizeMode={'contain'}
-                        />
+                        <TouchableOpacity onPress={goToCoinScreen}>
+                            <Image
+                                style={{ width: 28, height: 28, }}
+                                source={Images.header.coin}
+                                resizeMode={'contain'}
+                            />
+                        </TouchableOpacity>
+
                     </View>
                     <ScrollView>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>2.1 Science  -  Thermodynamics</Text>

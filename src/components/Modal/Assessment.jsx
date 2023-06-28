@@ -4,34 +4,26 @@ import { useTheme } from '../../hooks';
 import { Colors } from '../../theme/Variables'
 import { useNavigation } from '@react-navigation/native';
 import { sampleQuestion } from './SampleQuestions';
-import Header from '../Header/Header';
 import Timer from '../Timer/Timer';
 import Cross from 'react-native-vector-icons/AntDesign';
 import Downarrow from 'react-native-vector-icons/FontAwesome';
 import Tripledot from 'react-native-vector-icons/Entypo';
 import Flag from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import Bottomsheet from '../CustomBottomSheet/Bottomsheet';
 import { ScrollView } from 'react-native-gesture-handler';
-
-
+import FinishAssessmentBottomSheet from '../CustomBottomSheet/FinishAssessmentBottomSheet';
+import QuestionGridBottomSheet from '../CustomBottomSheet/QuestionGridBottomSheet';
+import BookmarkAndReportBottomSheet from '../CustomBottomSheet/BookmarkAndReportBottomSheet';
 
 const Questions = (props) => {
     const { Images, Fonts, Layout } = useTheme();
+    const navigation = useNavigation();
     const [selected, setSelected] = React.useState(null);
     const { setModalVisible, modalVisible, } = props;
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-    const [isBottomSheetVisible, setBottomSheetVisible] = React.useState(false);
-    const navigation = useNavigation()
-
-
-    const openBottomSheet = () => {
-        setBottomSheetVisible(true);
-    };
-
-    const closeBottomSheet = () => {
-        setBottomSheetVisible(false);
-    };
+    const [finishAssessmentBottomSheet, setFinishAssessmentBottomSheet] = useState(false);
+    const [questionGridBottomSheet, setQuestionGridBottomSheet] = useState(false);
+    const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] = useState(false);
 
     const goToInstructionsScreen = () => {
         navigation.navigate('Instructions')
@@ -62,6 +54,7 @@ const Questions = (props) => {
         }
     };
     const currentQuestion = sampleQuestion.questionsData[currentQuestionIndex];
+
     return (
         <Modal visible={modalVisible}>
             <View style={styles.container}>
@@ -69,23 +62,23 @@ const Questions = (props) => {
                     <Cross name="close" color={'gray'} size={28} onPress={goToInstructionsScreen} />
                     <View style={[Layout.alignItemsCenter, Layout.justifyContentBetween, Layout.row, { width: '55%', height: 'auto', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 16, padding: 10 }]}>
                         <Timer />
-                        <TouchableOpacity style={[styles.finishBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]}>
+                        <TouchableOpacity style={[styles.finishBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} onPress={() => setFinishAssessmentBottomSheet(true)}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>FINISH</Text>
                         </TouchableOpacity>
                     </View>
                 </View>
                 <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '8%' }]}>Mathematics Mock Test</Text>
                 <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                    <TouchableOpacity onPress={openBottomSheet}>
-                        <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
+                    <TouchableOpacity onPress={() => setQuestionGridBottomSheet(true)}>
+                        <View style={[Layout.row]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Section 1 - Question 7/50</Text>
                             <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '2%' }} />
                         </View>
                     </TouchableOpacity>
 
-                    <View>
+                    <TouchableOpacity onPress={() => setbookmarkAndReportBottomSheet(true)}>
                         <Tripledot name="dots-three-vertical" color={'#FFFFFF'} size={20} />
-                    </View>
+                    </TouchableOpacity>
                 </View>
                 <View style={[Layout.row, { margin: 12, marginLeft: 0 }]}>
                     <View style={[Layout.alignItemsCenter, { width: '22%', height: '25', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 8, padding: 5, }]}>
@@ -128,6 +121,9 @@ const Questions = (props) => {
                             </View>
                         </TouchableOpacity>
                     </View>
+                    <FinishAssessmentBottomSheet finishAssessmentBottomSheet={finishAssessmentBottomSheet} setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet} />
+                    <QuestionGridBottomSheet questionGridBottomSheet={questionGridBottomSheet} setQuestionGridBottomSheet={setQuestionGridBottomSheet} />
+                    <BookmarkAndReportBottomSheet bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet} setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet} />
                 </ScrollView>
 
                 <View style={styles.footerContainer}>
@@ -144,8 +140,6 @@ const Questions = (props) => {
                         </View>
                     </View>
                 </View>
-
-                {/* <Bottomsheet isVisible={isBottomSheetVisible} onClose={closeBottomSheet} /> */}
             </View>
         </Modal>
     )

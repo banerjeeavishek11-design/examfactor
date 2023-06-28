@@ -82,12 +82,12 @@ const Assessments = ({ navigation }) => {
                 </ScrollView>
                 <ScrollView style={{ marginTop: '5%' }}>
                     <TouchableOpacity>
-                        <View style={[styles.card, Layout.fullWidth, { height: '145' }]}>
+                        <View style={[styles.card, Layout.fullWidth, { height: '125' }]}>
                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                 <View style={{ width: '60%' }}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>2.1 Science  -  Thermodynamics</Text>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>3 months</Text>
-                                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>3 months</Text>
+                                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '1%' }]}>
                                         <Image
                                             style={{ width: 14, height: 14, marginRight: '5%' }}
                                             source={Images.header.coin}
@@ -103,12 +103,12 @@ const Assessments = ({ navigation }) => {
                         </View>
                     </TouchableOpacity>
                     <TouchableOpacity>
-                        <View style={[styles.card, Layout.fullWidth, { height: '145' }]}>
+                        <View style={[styles.card, Layout.fullWidth, { height: '125' }]}>
                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                 <View style={{ width: '60%' }}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>2.1 Science  -  Thermodynamics</Text>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>3 months</Text>
-                                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>3 months</Text>
+                                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '1%' }]}>
                                         <Image
                                             style={{ width: 14, height: 14, marginRight: '5%' }}
                                             source={Images.header.coin}
@@ -124,12 +124,12 @@ const Assessments = ({ navigation }) => {
                         </View>
                     </TouchableOpacity>
                     <TouchableOpacity>
-                        <View style={[styles.card, Layout.fullWidth, { height: '145' }]}>
+                        <View style={[styles.card, Layout.fullWidth, { height: '125' }]}>
                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                 <View style={{ width: '60%' }}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>2.1 Science  -  Thermodynamics</Text>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>3 months</Text>
-                                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>3 months</Text>
+                                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '1' }]}>
                                         <Image
                                             style={{ width: 14, height: 14, marginRight: '5%' }}
                                             source={Images.header.coin}
@@ -145,12 +145,12 @@ const Assessments = ({ navigation }) => {
                         </View>
                     </TouchableOpacity>
                     <TouchableOpacity>
-                        <View style={[styles.card, Layout.fullWidth, { height: '145' }]}>
+                        <View style={[styles.card, Layout.fullWidth, { height: '125' }]}>
                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                 <View style={{ width: '60%' }}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>2.1 Science  -  Thermodynamics</Text>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>3 months</Text>
-                                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>3 months</Text>
+                                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '1%' }]}>
                                         <Image
                                             style={{ width: 14, height: 14, marginRight: '5%' }}
                                             source={Images.header.coin}
@@ -167,12 +167,12 @@ const Assessments = ({ navigation }) => {
                     </TouchableOpacity>
 
                     <TouchableOpacity>
-                        <View style={[styles.card, Layout.fullWidth, { height: '145' }]}>
+                        <View style={[styles.card, Layout.fullWidth, { height: '125' }]}>
                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                 <View style={{ width: '60%' }}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>2.1 Science  -  Thermodynamics</Text>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>3 months</Text>
-                                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>3 months</Text>
+                                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '1%' }]}>
                                         <Image
                                             style={{ width: 14, height: 14, marginRight: '5%' }}
                                             source={Images.header.coin}
@@ -188,12 +188,12 @@ const Assessments = ({ navigation }) => {
                         </View>
                     </TouchableOpacity>
                     <TouchableOpacity>
-                        <View style={[styles.card, Layout.fullWidth, { height: '145' }]}>
+                        <View style={[styles.card, Layout.fullWidth, { height: '125' }]}>
                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                 <View style={{ width: '60%' }}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>2.1 Science  -  Thermodynamics</Text>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>3 months</Text>
-                                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>3 months</Text>
+                                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '1%' }]}>
                                         <Image
                                             style={{ width: 14, height: 14, marginRight: '5%' }}
                                             source={Images.header.coin}

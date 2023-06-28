@@ -49,8 +49,13 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     ]);
 
     const backToLandingAssessmentScreen = () => {
-        navigation.navigate('BottomTabNavigator',);
+        navigation.goBack()
     }
+
+    const goToCoinScreen = () => {
+        navigation.navigate('Coins');
+    }
+
     const handleClick = (buttonId) => {
         // Update the active state of buttons
         const updatedButtons = tabButtons.map((button) => {
@@ -99,11 +104,14 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                             <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '10%' }]}>Back</Text>
                         </View>
                     </TouchableOpacity>
-                    <Image
-                        style={{ width: 28, height: 28, }}
-                        source={Images.header.coin}
-                        resizeMode={'contain'}
-                    />
+                    <TouchableOpacity onPress={goToCoinScreen}>
+                        <Image
+                            style={{ width: 28, height: 28, }}
+                            source={Images.header.coin}
+                            resizeMode={'contain'}
+                        />
+                    </TouchableOpacity>
+
                 </View>
                 <ScrollView>
                     {/* {image ? (
@@ -179,7 +187,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                                     <View key={ele.id}>
                                         <CommonButton title={ele.title}
                                             subTitle={ele.subTitle}
-                                            icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={30} />}
+                                            icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={25} />}
                                             titleColor={Colors.white}
                                             subTitleColor={Colors.white}
                                             onPress={goToInstructionsScreen}

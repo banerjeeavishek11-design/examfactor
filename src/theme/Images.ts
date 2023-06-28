@@ -41,7 +41,9 @@ export default function ({ }: ThemeVariables) {
       physics: require('./assets/images/physicsimage.png'),
       downarrow: require('./assets/images/downarrow.png'),
       lock: require('./assets/images/lock.png'),
-      clearResponse: require('./assets/images/clearresponse.png')
+      clearResponse: require('./assets/images/clearresponse.png'),
+      finishTestTick: require('./assets/images/finishTest.png'),
+      viewInstructions: require('./assets/images/viewinstructions.png')
     },
     instructions: {
       attempted: require('./assets/images/attempted.png'),
@@ -82,7 +84,9 @@ export default function ({ }: ThemeVariables) {
     profile: {
       profileIcon: require('./assets/images/profileicon.png'),
       ratingUs: require('./assets/images/rateus.png'),
-      supportUs: require('./assets/images/supportus.png')
+      supportUs: require('./assets/images/supportus.png'),
+      appGuide: require('./assets/images/appguide.png'),
+      profileDetails:require('./assets/images/profiledetails.png')
     }
   };
 }

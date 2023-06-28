@@ -33,7 +33,6 @@ const LandingAssesment = () => {
 
     // ];
     const handleOpenDrawer = () => {
-        console.log('open drawer')
         navigation.dispatch(DrawerActions.openDrawer());
     };
     // const openBottomSheet = () => {
@@ -229,14 +228,14 @@ const LandingAssesment = () => {
                             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                                 {assessmentType.RECOMMENDED.card.map((item, index) => (
                                     <TouchableOpacity key={index} onPress={() => handleButtonClick(item.image, item.content)}>
-                                        <View style={[styles.card, { height: '120' }]}>
+                                        <View style={[styles.card, { height: '135' }]}>
                                             {item.id === 6 ? (
                                                 <View style={styles.getRewardView}>
                                                     <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.white }]}>MOST POPULAR</Text>
                                                 </View>
                                             ) : null}
                                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
-                                                <View style={{ width: '50%' }}>
+                                                <View style={{ width: '60%' }}>
                                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
                                                     <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>{item.duration}</Text>
                                                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
@@ -375,8 +374,8 @@ const styles = StyleSheet.create({
         padding: '6%'
     },
     getRewardView: {
-        width: '86',
-        height: '15',
+        width: 'auto',
+        height: '20',
         borderRadius: 3,
         justifyContent: 'center',
         padding: '1%',
@@ -470,19 +469,19 @@ const styles = StyleSheet.create({
     activeButtonText: {
         color: '#27D4FA',
     },
-      overlay: {
+    overlay: {
         position: 'absolute',
         backgroundColor: 'white',
         height: 1,
         width: '85%',
-      },
-      text: {
+    },
+    text: {
         fontSize: 14,
         color: 'white',
         marginLeft: '-2%',
-        fontWeight:'700'
-      },
-      lineThrough: {
+        fontWeight: '700'
+    },
+    lineThrough: {
         // textDecorationLine: 'line-through',
-      },
+    },
 })

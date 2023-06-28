@@ -294,12 +294,8 @@ const Home = () => {
                                     </TouchableOpacity>
                                 </View>
                             </View>
-
                         </View>
                     </View>
-
-
-
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '10%' }]}>{offersDetails.PRODUCT_PURCHASED.name}</Text>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                         {offersDetails.PRODUCT_PURCHASED.card.map((item) => (
@@ -508,7 +504,7 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.white,
     },
     planCard: {
-        height:'95',
+        height:'110',
         borderRadius: 14,
         marginTop: '8%',
         elevation: 5,

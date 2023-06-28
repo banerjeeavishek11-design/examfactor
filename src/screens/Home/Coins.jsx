@@ -17,7 +17,8 @@ const Coins = () => {
 
     const backToHomeScreen = () => {
         // navigation.navigate('Home')
-        navigation.navigate('BottomTabNavigator');
+        // navigation.navigate('BottomTabNavigator');
+        navigation.goBack()
     }
 
 

@@ -12,7 +12,7 @@ const AssessmentInsights = () => {
     const navigation = useNavigation();
 
     const backToHomeScreen = () => {
-        navigation.navigate('SubjectInsights')
+        navigation.goBack()
     }
 
     return (
