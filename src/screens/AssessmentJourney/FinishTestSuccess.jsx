@@ -11,6 +11,11 @@ const FinishTestSuccess = () => {
     const { Images, Fonts, Layout } = useTheme();
     const navigation = useNavigation();
 
+const goToReportScreen=()=>{
+    navigation.navigate('ReportScreen')
+}
+
+
     return (
         <View style={[Layout.container, { flex: 1 }]}>
             <View style={[Layout.paddingForFullScreen, { flex: 1 }]}>
@@ -50,7 +55,7 @@ const FinishTestSuccess = () => {
                         </TouchableOpacity>
                         <View style={{ width: 10 }}>
                         </View>
-                        <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.row, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]}>
+                        <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.row, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} onPress={goToReportScreen}>
                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.black }]}>View Report</Text>
                         </TouchableOpacity>
                     </View>

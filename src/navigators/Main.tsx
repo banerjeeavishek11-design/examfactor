@@ -3,7 +3,7 @@ import {
   Category, LandingAssessment, ProductInfositeBeforeEnroll,
   ProductInfositeAfterEnroll, Instructions, CountdownScreen,
   PracticeStartDiagnosticNudge, Story, Coins, Home,
-  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights, Login, LogoScreen, SplashScreen, ProductPurchased, Recommended, FinishTestSuccess, ProfileDetails,
+  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights, Login, LogoScreen, SplashScreen, ProductPurchased, Recommended, FinishTestSuccess, ProfileDetails, ReportScreen, LeaderboardScreen, ChapterwisePreparationScreen, SolutionScreen, SuppportScreen, AppGuideScreen,
 } from '../screens';
 import { createStackNavigator } from '@react-navigation/stack';
 // import UnauthorizedStack from './UnauthorizedStack';
@@ -45,10 +45,12 @@ const MainNavigator = () => {
       <Stack.Screen name="AssessmentInsights" component={AssessmentInsights} />
       <Stack.Screen name="NewStory" component={NewStory} />
       <Stack.Screen name="ProfileDetails" component={ProfileDetails} />
-
-
-
-      {/* <Stack.Screen name="AuthorizedStack" component={AuthorizedStack} /> */}
+      <Stack.Screen name="ReportScreen" component={ReportScreen} />
+      <Stack.Screen name="LeaderboardScreen" component={LeaderboardScreen} />
+      <Stack.Screen name="ChapterwisePreparationScreen" component={ChapterwisePreparationScreen} />
+      <Stack.Screen name="SolutionScreen" component={SolutionScreen} />
+      <Stack.Screen name="SuppportScreen" component={SuppportScreen} />
+      <Stack.Screen name="AppGuideScreen" component={AppGuideScreen} />
     </Stack.Navigator>
   );
 };

@@ -12,6 +12,7 @@ const Coins = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
     const [coinCount, setCoinCount] = useState(90);
+    const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
     // const progress = (coinCount > 200 ? 100 : (coinCount / 200) * 100);
     const progress = (coinCount / 200) * 100;
 
@@ -34,7 +35,7 @@ const Coins = () => {
                     <TouchableOpacity onPress={backToHomeScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
-                                style={{ width: 7, height: 11, }}
+                                style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1' }}
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />
@@ -132,10 +133,10 @@ const Coins = () => {
                         </View>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentAround,]}>
                             <View style={{ marginLeft: '5%' }}>
-                                <Text style={[Fonts.fontWeightTiny, { color: Colors.white, marginTop: '5%', fontSize: 8 }]}>ExamFactor Cap</Text>
+                                <Text style={[Fonts.fontSizeTooSmall,Fonts.fontWeightTiny, { color: Colors.coinsScreenMembersText, marginTop: '-1%',  }]}>ExamFactor Cap</Text>
                             </View>
-                            <View style={{ marginLeft: '25%' }}>
-                                <Text style={[Fonts.fontWeightTiny, { color: Colors.white, marginTop: '5%', fontSize: 8, }]}>Amazon Voucher worth Rs 150</Text>
+                            <View style={{ marginLeft: '30%' }}>
+                                <Text style={[Fonts.fontSizeTooSmall,Fonts.fontWeightTiny, { color: Colors.coinsScreenMembersText, marginTop: '-1%',  }]}>Amazon Voucher worth Rs 150</Text>
                             </View>
                         </View>
                     </View>
@@ -172,14 +173,14 @@ const Coins = () => {
                             <View style={{ width: '60%' }}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Redeem your coins to buy assessment tests!</Text>
                             </View>
-                            <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter,]}>
-                                <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
-                            </TouchableOpacity>
+                            <TouchableOpacity style={[styles.button,]}>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
+                                </TouchableOpacity>
                         </View>
                     </View>
 
                     <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]}  >
+                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]}  onPress={() => setreferAndEarnBottomsheetVisible(true)}>
                             <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
                                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
                                 <FontAwesome5 name="arrow-right" color={'black'} size={20} style={{ marginRight: '2%' }} />
@@ -189,7 +190,7 @@ const Coins = () => {
                     </View>
                 </View>
             </ScrollView>
-
+            <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
         </View >
         // </ScrollView >
     )
@@ -200,7 +201,6 @@ export default Coins
 const styles = StyleSheet.create({
     progressBarContainer: {
         flex: 1,
-        // alignItems: 'center',
         backgroundColor: 'white',
         borderRadius: 32,
     },
@@ -216,26 +216,12 @@ const styles = StyleSheet.create({
         backgroundColor: 'transparent',
         width: '100%',
     },
-    // badgeContainer: {
-    //     position: 'absolute',
-    //     top: -24,
-    //     backgroundColor: 'blue',
-    //     borderRadius: 10,
-    //     paddingHorizontal: 8,
-    //     paddingVertical: 2,
-    //     justifyContent: 'center',
-    //     alignItems: 'center',
-    // },
     badgeContainer: {
         position: 'absolute',
-        // top: -35,
-        // width: '25%',
-        // height: 25,
         paddingHorizontal: 8,
         paddingVertical: 2,
         backgroundColor: '#fff',
         borderRadius: 15,
-        // padding: '4%'
     },
     badgeText: {
         color: 'black',
@@ -244,28 +230,12 @@ const styles = StyleSheet.create({
         marginLeft: '6%',
         fontFamily: 'Poppins-Bold'
     },
-
-
-
-
-
     line: {
         width: 1,
         height: 60,
         backgroundColor: 'rgba(255, 255, 255, 0.5)',
         marginTop: '3%'
     },
-    smallBtn: {
-        height: 32,
-        borderRadius: 12,
-        backgroundColor: Colors.buttonBackgroundColor,
-        paddingLeft: 20,
-        paddingRight: 20,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-
-
     calloutContainer: {
         position: 'absolute',
         top: -41,
@@ -319,8 +289,13 @@ const styles = StyleSheet.create({
         fontSize: 10,
         fontWeight: 'bold'
     },
-
-
+    button: {
+        backgroundColor: Colors.buttonBackgroundColor,
+        padding: 10,
+        paddingTop: '11',
+        borderRadius: 9,
+        alignItems: 'center',
+    },
 
 
 

@@ -67,12 +67,12 @@ const Questions = (props) => {
                         </TouchableOpacity>
                     </View>
                 </View>
-                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '8%' }]}>Mathematics Mock Test</Text>
+                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '8%' }]}>Mathematics Mock Test</Text>
                 <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '5%' }]}>
                     <TouchableOpacity onPress={() => setQuestionGridBottomSheet(true)}>
                         <View style={[Layout.row]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Section 1 - Question 7/50</Text>
-                            <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '2%' }} />
+                            <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '3%',top:'-2%' }} />
                         </View>
                     </TouchableOpacity>
 
@@ -84,8 +84,8 @@ const Questions = (props) => {
                     <View style={[Layout.alignItemsCenter, { width: '22%', height: '25', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 8, padding: 5, }]}>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, }]}>+ 2 marks</Text>
                     </View>
-                    <View style={[Layout.alignItemsCenter, { width: '22%', height: '25', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 8, padding: 3, marginLeft: '2%' }]}>
-                        <Text style={{ color: 'white' }}>- 1 marks</Text>
+                    <View style={[Layout.alignItemsCenter, { width: '22%', height: '25', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 8, padding: 5,marginLeft:'2%' }]}>
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, }]}>- 1 mark</Text>
                     </View>
                 </View>
                 <ScrollView>

@@ -86,7 +86,18 @@ export default function ({ }: ThemeVariables) {
       ratingUs: require('./assets/images/rateus.png'),
       supportUs: require('./assets/images/supportus.png'),
       appGuide: require('./assets/images/appguide.png'),
-      profileDetails:require('./assets/images/profiledetails.png')
+      profileDetails: require('./assets/images/profiledetails.png'),
+      youtubeScreen:require('./assets/images/youtube.png'),
+      adduserImage:require('./assets/images/adduserprofile.png')
+    },
+    report: {
+      score: require('./assets/images/score.png'),
+      accuracy: require('./assets/images/accuracy.png'),
+      rank: require('./assets/images/rank.png'),
+      percentage: require('./assets/images/percentage.png'),
+      percentile: require('./assets/images/Percentile.png'),
+      cross: require('./assets/images/cross.png'),
+      tick: require('./assets/images/rightmark.png')
     }
   };
 }

@@ -43,7 +43,7 @@ const ReferandearnBottomsheet = (props) => {
                                     source={Images.header.coin}
                                     resizeMode={'contain'}
                                 />
-                                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '90%' }]}>
+                                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Coins earned</Text>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>300</Text>
                                 </View>
@@ -55,7 +55,7 @@ const ReferandearnBottomsheet = (props) => {
                                     source={Images.homeScreen.referUnion}
                                     resizeMode={'contain'}
                                 />
-                                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '90%' }]}>
+                                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Referrals</Text>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>3</Text>
                                 </View>

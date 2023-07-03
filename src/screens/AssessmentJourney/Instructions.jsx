@@ -3,6 +3,7 @@ import React from 'react'
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { ScrollView } from 'react-native-gesture-handler';
+import { toNamespacedPath } from 'path';
 
 
 const data = [
@@ -34,11 +35,11 @@ const Instructions = ({ navigation }) => {
                         <TouchableOpacity onPress={backToProductInfositeAfterEnrollmentScreen}>
                             <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                                 <Image
-                                    style={{ width: 7, height: 11, }}
+                                    style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1%' }}
                                     source={Images.header.backArrow}
                                     resizeMode={'contain'}
                                 />
-                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '10%' }]}>Back</Text>
+                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>Back</Text>
                             </View>
                         </TouchableOpacity>
                         <TouchableOpacity onPress={goToCoinScreen}>
@@ -48,11 +49,10 @@ const Instructions = ({ navigation }) => {
                                 resizeMode={'contain'}
                             />
                         </TouchableOpacity>
-
                     </View>
                     <ScrollView>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>2.1 Science  -  Thermodynamics</Text>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '5%' }]}>GENERAL INSTRUCTIONS</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%' }]}>GENERAL INSTRUCTIONS</Text>
                         <View style={[Layout.fullWidth, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, padding: 20, paddingTop: 10, borderRadius: 16, marginTop: 10 }]}>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Read the instruction carefully before attempting the questions</Text>
                             <View style={{ marginLeft: '2%', }}>

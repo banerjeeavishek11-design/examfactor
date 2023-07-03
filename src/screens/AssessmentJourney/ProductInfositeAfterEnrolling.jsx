@@ -97,11 +97,11 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                     <TouchableOpacity onPress={backToLandingAssessmentScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
-                                style={{ width: 7, height: 11, }}
+                                style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1%' }}
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />
-                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '10%' }]}>Back</Text>
+                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>Back</Text>
                         </View>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={goToCoinScreen}>
@@ -128,14 +128,14 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                     />
                     <View style={{ marginTop: 10 }}>
                         {/* <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{title}</Text> */}
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '1%' }]}>90 Days Course . English</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}>90 Days Course • English</Text>
                         <View style={[Layout.row, Layout.alignItemsCenter]}>
-                            <Star name="star" color={'#FFAB48'} size={10} style={{ marginTop: '1%' }} />
+                            <Star name="star" color={'#FFAB48'} size={10}/>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> 4.5 •</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48', marginTop: '1%' }]}> 224 students </Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> bought this pack</Text>
                         </View>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.textGray, marginTop: '1%' }]}>Launching on May 20, 2022</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white, marginTop: '1%' }]}>Launching on May 20, 2022</Text>
                     </View>
 
                     <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%' }]}>
@@ -144,16 +144,16 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                     </View>
                     <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex', marginTop: '5%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Contents</Text>
-                        <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, { marginRight: '1%' }]}>
+                        <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween,]}>
                             <View style={{ marginLeft: '2%' }}>
                                 <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>All</Text>
                             </View>
                             <View>
-                                <Downarrow name="angle-down" color={Colors.downArrowColor} size={20} style={{}} />
+                                <Downarrow name="angle-down" color={Colors.downArrowColor} size={20} style={{top:'-3'}} />
                             </View>
                         </View>
                     </View>
-                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '2%' }]}>2 Diagnostic ∙ 2 Mocks ∙ 1 Live </Text>
+                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>2 Diagnostic ∙ 2 Mocks ∙ 1 Live </Text>
                     <View style={[Layout.row, { marginTop: '4%' }]}>
                         {tabButtons.map((button) => (
                             <TouchableOpacity

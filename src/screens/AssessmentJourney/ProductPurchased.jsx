@@ -40,7 +40,7 @@ const Assessments = ({ navigation }) => {
 
     const backToLandingAssessmentScreen = () => {
         // navigation.navigate('LandingAssessment')
-        navigation.navigate('BottomTabNavigator')
+        navigation.goBack()
     }
     return (
         <View style={styles.container}>
@@ -48,11 +48,11 @@ const Assessments = ({ navigation }) => {
                 <TouchableOpacity onPress={backToLandingAssessmentScreen}>
                     <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
                         <Image
-                            style={{ width: 7, height: 11, }}
+                            style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1' }}
                             source={Images.header.backArrow}
                             resizeMode={'contain'}
                         />
-                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '2%' }]}>Product Purchased</Text>
+                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '2%' }]}>Product Purchased</Text>
                     </View>
                 </TouchableOpacity>
                 <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>

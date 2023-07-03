@@ -74,7 +74,9 @@ export const Colors = {
   referAndEarnText: '#0C0C1A',
   referAndEarnButton: '#F0C654',
   //Login
-  inputFieldTextColor: '#94939B'
+  inputFieldTextColor: '#94939B',
+  leaderBoardCellBackgroundColor:'#2C2C39',
+  coinsScreenMembersText:'#69788C'
 };
 
 export const NavigationColors: Partial<ThemeNavigationColors> = {

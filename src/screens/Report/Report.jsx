@@ -1,0 +1,318 @@
+import { StyleSheet, Text, View, TouchableOpacity, ScrollView, Image } from 'react-native'
+import React, { useState } from 'react'
+import { Divider, Badge, Provider } from 'react-native-paper';
+import { Colors } from '../../theme/Variables'
+import { useTheme } from '../../hooks';
+import { useNavigation,  } from '@react-navigation/native';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+
+const Report = () => {
+    const { Layout, Images, Fonts } = useTheme();
+    const navigation = useNavigation();
+
+    const [buttons, setButtons] = useState([
+        { id: 1, text: 'All', active: true },
+        { id: 2, text: 'Section 1', active: false },
+        { id: 3, text: 'Section 2', active: false },
+        { id: 4, text: 'Section 3', active: false },
+        { id: 5, text: 'Section 4', active: false },
+    ]);
+
+    const leaderboardData = [
+        { name: 'Rahul K.', rank: '1' },
+        { name: 'Sanya M.', rank: '2' },
+        { name: 'John D.', rank: '3' },
+        { name: 'Emma W.', rank: '4' },
+        { name: 'Michael S.', rank: '5' },
+        { name: 'Michael S.', rank: '6' },
+        { name: 'Michael S.', rank: '7' },
+        { name: 'Michael S.', rank: '8' },
+        { name: 'Michael S.', rank: '9' },
+        { name: 'Michael S.', rank: '10' },
+        { name: 'Michael S.', rank: '11' },
+        { name: 'Michael S.', rank: '12' },
+        { name: 'Michael S.', rank: '13' },
+        { name: 'Michael S.', rank: '14' },
+        { name: 'Michael S.', rank: '15' },
+        // Add more data as needed
+    ];
+
+
+    const displayedData = leaderboardData.slice(0, 5); // Get the first 5 items
+
+    const handleButtonPress = (id) => {
+        setButtons((prevButtons) =>
+            prevButtons.map((button) => ({
+                ...button,
+                active: button.id === id,
+            }))
+        );
+    };
+
+    const goToLeaderBoardScreen = () => {
+        // navigation.navigate('LeaderboardScreen')
+        navigation.navigate('LeaderboardScreen', { leaderboardData: leaderboardData });
+    }
+
+    const goToLandingAssessment = () => {
+        navigation.goBack()
+    }
+
+    const goToChapterwisePreparationScreen = () => {
+        navigation.navigate('ChapterwisePreparationScreen')
+    }
+
+const goToSolutionScreen=()=>{
+    navigation.navigate('SolutionScreen')
+}
+
+    return (
+        <View style={[Layout.container]}>
+            <ScrollView>
+                <View style={[Layout.paddingForFullScreen, { paddingBottom: '10%' }]}>
+                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,]}>
+                        <TouchableOpacity onPress={goToLandingAssessment}>
+                            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
+                                <Image
+                                    style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1' }}
+                                    source={Images.header.backArrow}
+                                    resizeMode={'contain'}
+                                />
+                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>Back</Text>
+                            </View>
+                        </TouchableOpacity>
+                    </View>
+                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '2%' }]}>Report: 2.1 Science  -  Thermodynamics</Text>
+                    <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+                        <View style={[Layout.row, { marginTop: '2%' }]}>
+                            {buttons.map((button) => (
+                                <TouchableOpacity
+                                    key={button.id}
+                                    style={[
+                                        styles.button,
+                                        button.active && styles.activeButton,
+                                    ]}
+                                    onPress={() => {
+                                        handleButtonPress(button.id);
+                                    }}
+
+                                >
+                                    <Text
+                                        style={[
+                                            styles.buttonText,
+                                            button.active && styles.activeButtonText,
+                                        ]}
+                                    >
+                                        {button.text}
+                                    </Text>
+                                </TouchableOpacity>
+                            ))}
+                        </View>
+                    </ScrollView>
+
+                    <View style={[Layout.fullWidth, { height: '100', backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%', }]}>
+                        <Divider style={{ marginTop: '18%' }} />
+                        <View>
+                            <TouchableOpacity style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween,]} onPress={goToSolutionScreen}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor,paddingLeft:'3%',marginTop:'3%' }]}>VIEW SOLUTION</Text>
+                                <AntDesign name="arrowright"  size={20} style={{paddingRight:'3%',color:Colors.buttonBackgroundColor}}/>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                    <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%' }]}>
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+                            <Image
+                                style={{ width: 20, height: 20, marginRight: '5%' }}
+                                source={Images.report.score}
+                                resizeMode={'contain'}
+                            />
+                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Score</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>87/100</Text>
+                            </View>
+                        </View>
+                        <Divider style={{ marginTop: '5%' }} />
+
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                            <Image
+                                style={{ width: 20, height: 20, marginRight: '5%' }}
+                                source={Images.report.accuracy}
+                                resizeMode={'contain'}
+                            />
+                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Accuracy</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>67%</Text>
+                            </View>
+                        </View>
+                        <Divider style={{ marginTop: '5%' }} />
+
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                            <Image
+                                style={{ width: 20, height: 20, marginRight: '5%' }}
+                                source={Images.report.rank}
+                                resizeMode={'contain'}
+                            />
+                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Rank</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>19/29</Text>
+                            </View>
+                        </View>
+                        <Divider style={{ marginTop: '5%' }} />
+
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                            <Image
+                                style={{ width: 20, height: 20, marginRight: '5%' }}
+                                source={Images.report.percentage}
+                                resizeMode={'contain'}
+                            />
+                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Percentage</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>87%</Text>
+                            </View>
+                        </View>
+                        <Divider style={{ marginTop: '5%' }} />
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                            <Image
+                                style={{ width: 20, height: 20, marginRight: '5%' }}
+                                source={Images.report.percentile}
+                                resizeMode={'contain'}
+                            />
+                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Percentile</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>74%</Text>
+                            </View>
+                        </View>
+                    </View>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%' }]}>CHAPTER-WISE REPORT</Text>
+                    <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '3%' }]}>
+                        <View style={[Layout.row,]}>
+                            <AntDesign name="star" color={'#FFAB48'} size={19} />
+                            <View style={{ width: '70%' }}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '4%' }]}>We have identified <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.progresJourneyCardBorderColor }]}>2 Chapters that you should definitely practice</Text></Text>
+                                <TouchableOpacity style={{ marginLeft: '4%', marginTop: '3%' }} onPress={goToChapterwisePreparationScreen}>
+                                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>PRACTISE CHAPTER WISE</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+                    </View>
+                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { marginTop: '5%' }]}>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.white }]}>LEADERBOARD</Text>
+                        <TouchableOpacity onPress={goToLeaderBoardScreen}>
+                            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+                                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
+                                <Image
+                                    style={{ width: 7, height: 11,top:'-1' }}
+                                    source={Images.assessment.seeAllArrow}
+                                    resizeMode="contain"
+                                />
+                            </View>
+                        </TouchableOpacity>
+                    </View>
+
+                    {/* <View style={styles.content}>
+                        <View style={styles.header}>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Avishek</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>(your rank) 1</Text>
+                        </View>
+                        {leaderboardData.map((item, index) => (
+                            <View
+                                key={index}
+                                style={[
+                                    styles.row,
+                                    index % 2 === 0 ? styles.evenRow : styles.oddRow,
+                                    index === leaderboardData.length - 1 && styles.lastRow,
+                                ]}
+                            >
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>{item.name}</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>{item.rank}</Text>
+                            </View>
+                        ))}
+                    </View> */}
+                    <View style={styles.content}>
+                        <View style={styles.header}>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Avishek</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>(your rank) 1</Text>
+                        </View>
+                        {displayedData.map((item, index) => (
+                            <View
+                                key={index}
+                                style={[
+                                    styles.row,
+                                    index % 2 === 0 ? styles.evenRow : styles.oddRow,
+                                    index === displayedData.length - 1 && styles.lastRow,
+                                ]}
+                            >
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>{item.name}</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>{item.rank}</Text>
+                            </View>
+                        ))}
+                    </View>
+
+
+                </View>
+            </ScrollView>
+        </View >
+    )
+}
+
+export default Report
+
+const styles = StyleSheet.create({
+    button: {
+        height: 42,
+        borderRadius: 12,
+        backgroundColor: '#22222F',
+        paddingLeft: 20,
+        paddingRight: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+        margin: 6,
+        borderWidth: 1,
+        borderColor: '#22222F',
+    },
+    activeButton: {
+        borderColor: '#27D4FA',
+    },
+    buttonText: {
+        color: Colors.streakTextColor,
+    },
+    activeButtonText: {
+        color: '#27D4FA',
+    },
+    content: {
+        borderRadius: 14,
+        marginTop: '5%',
+    },
+    header: {
+        backgroundColor: '#2C2C39',
+        height: 45,
+        borderRadius: 14,
+        borderBottomLeftRadius: 0,
+        borderBottomRightRadius: 0,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingHorizontal: 16,
+    },
+    row: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        height: 45,
+        paddingHorizontal: 16,
+    },
+    headerRow: {
+        // backgroundColor: '#2C3E50',
+        // color: '#FFFFFF',
+    },
+    evenRow: {
+        backgroundColor: '#222230',
+    },
+    oddRow: {
+        backgroundColor: '#2C2C39',
+    },
+    lastRow: {
+        borderBottomLeftRadius: 14,
+        borderBottomRightRadius: 14,
+    },
+})

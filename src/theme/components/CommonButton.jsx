@@ -4,16 +4,17 @@ import { useTheme } from '../../hooks';
 import { Colors, FontSize } from '../Variables';
 
 
-const CommonButton = ({ title, onPress, icon, titleColor, subTitleColor, subTitle, subTitleFontFamily }) => {
+const CommonButton = ({ title, onPress, icon, titleColor, subTitleColor, subTitle, concepts, conceptsColor, subTitleFontFamily }) => {
     // console.log(textstyle)
     const { Layout, Images, Fonts, Common } = useTheme();
     return (
-        <TouchableOpacity style={[Common.button.commonButton]} onPress={onPress}>
+        <TouchableOpacity style={[Common.button.commonButton, {}]} onPress={onPress}>
             <View style={[{ display: 'flex', flex: 12 }, Layout.col, Layout.justifyContentCenter,]}>
                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: titleColor, marginTop: '3%' }]}>{title}</Text>
                 {subTitle ? (
-                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: subTitleColor,}]}>{subTitle}</Text>
+                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: subTitleColor, marginTop: '2%', }]}>{subTitle}</Text>
                 ) : null}
+                {concepts ? (<Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: conceptsColor }]}>{concepts}</Text>) : null}
             </View>
             <View style={{ flex: 1, marginTop: "2%" }}>
                 {icon}

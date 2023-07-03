@@ -5,13 +5,13 @@ import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Divider } from 'react-native-paper';
-import { EditProfileDetailsBottomSheet } from '../../components'
+import { EditProfileDetailsBottomSheet, EditAcademicDetailsBottomSheet } from '../../components'
 
 const ProfileDetails = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
     const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] = useState(false)
-
+    const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] = useState(false)
     const goToProfileScreen = () => {
         navigation.goBack()
     }
@@ -24,7 +24,7 @@ const ProfileDetails = () => {
                         <TouchableOpacity onPress={goToProfileScreen}>
                             <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                                 <Image
-                                    style={{ width: 7, height: 11, }}
+                                    style={{ width: 7, height: 11,top:'-1'}}
                                     source={Images.header.backArrow}
                                     resizeMode={'contain'}
                                 />
@@ -33,11 +33,11 @@ const ProfileDetails = () => {
                         </TouchableOpacity>
                     </View>
                     <View style={[Layout.alignItemsCenter]}>
-                        <View style={[{ width: 120, height: 120, backgroundColor: Colors.CardBackgroundColor, borderRadius: 100, alignItems: 'center' }]}>
+                        <View style={[{ width: 80, height: 80, backgroundColor: Colors.CardBackgroundColor, borderRadius: 100, alignItems: 'center' }]}>
                             <Image
-                                style={[{ width: 80, height: 80, marginTop: '25%' }]}
-                                // source={Images.profile.profileDetails}
-                                source={{ uri: 'https://cdn3.iconfinder.com/data/icons/3d-printing-icon-set/512/User.png' }}
+                                style={[{ width: 80, height: 80, }]}
+                                source={Images.profile.adduserImage}
+                                // source={{ uri: 'https://cdn3.iconfinder.com/data/icons/3d-printing-icon-set/512/User.png' }}
                                 resizeMode={'contain'}
                             />
                         </View>
@@ -102,7 +102,7 @@ const ProfileDetails = () => {
 
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '8%' }]}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>ACADEMIC</Text>
-                        <TouchableOpacity>
+                        <TouchableOpacity onPress={() => setEditAcademicDetailsBottomSheet(true)}>
                             <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>EDIT</Text>
                         </TouchableOpacity>
                     </View>
@@ -135,6 +135,7 @@ const ProfileDetails = () => {
                 </View>
             </ScrollView>
             <EditProfileDetailsBottomSheet setEditProfileDetailsBottomSheet={setEditProfileDetailsBottomSheet} editProfileDetailsBottomSheet={editProfileDetailsBottomSheet} />
+            <EditAcademicDetailsBottomSheet setEditAcademicDetailsBottomSheet={setEditAcademicDetailsBottomSheet} editAcademicDetailsBottomSheet={editAcademicDetailsBottomSheet} />
         </View >
     )
 }

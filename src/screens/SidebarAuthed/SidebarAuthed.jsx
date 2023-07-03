@@ -23,6 +23,15 @@ const SidebarUnAuthed = (props) => {
         navigation.navigate('ProfileDetails')
     }
 
+    const goToSupportScreen = () => {
+        navigation.navigate('SuppportScreen')
+    }
+
+    const goToAppGuideScreen = () => {
+        navigation.navigate('AppGuideScreen')
+    }
+
+
     return (
         <View style={[Layout.container]}>
             <View>
@@ -156,7 +165,7 @@ const SidebarUnAuthed = (props) => {
                         </View>
                     </View>
                 </View>
-                <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '5%', }]}>
+                <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '5%', }]} onPress={goToSupportScreen}>
                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                         <Image
                             style={{ width: 38, height: 38, }}
@@ -175,8 +184,8 @@ const SidebarUnAuthed = (props) => {
                             />
                         </View>
                     </View>
-                </View>
-                <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '5%', }]}>
+                </TouchableOpacity>
+                <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '5%', }]} onPress={goToAppGuideScreen}>
                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                         <Image
                             style={{ width: 38, height: 38, }}
@@ -195,7 +204,7 @@ const SidebarUnAuthed = (props) => {
                             />
                         </View>
                     </View>
-                </View>
+                </TouchableOpacity>
                 <TouchableOpacity style={{ marginTop: '10%' }} onPress={() => navigation.navigate('Login')}>
                     <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightRegular, { color: Colors.buttonTextColor, textAlign: 'center' }]}>LOGOUT</Text>
                 </TouchableOpacity>

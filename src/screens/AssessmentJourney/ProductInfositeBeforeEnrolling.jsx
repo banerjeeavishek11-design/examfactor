@@ -10,6 +10,7 @@ import Lock from 'react-native-vector-icons/MaterialIcons';
 import Star from 'react-native-vector-icons/FontAwesome';
 import LinearGradient from 'react-native-linear-gradient';
 import { assessmentType } from './AssessmentType';
+import { color } from 'react-native-elements/dist/helpers';
 
 const data = [
     { id: 1, text: 'Complete CUET Syllabus will be covered.' },
@@ -74,11 +75,11 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     <TouchableOpacity onPress={backToLandingAssessmentScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
-                                style={{ width: 7, height: 11, }}
+                                style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1%' }}
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />
-                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '10%' }]}>Back</Text>
+                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>Back</Text>
                         </View>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={goToCoinScreen}>
@@ -102,14 +103,14 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
 
                     <View style={{ marginTop: 10 }}>
                         <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{title}</Text>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '1%' }]}>90 Days Course . English</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}>90 Days Course • English</Text>
                         <View style={[Layout.row, Layout.alignItemsCenter]}>
-                            <Star name="star" color={'#FFAB48'} size={10} style={{ marginTop: '1%' }} />
+                            <Star name="star" color={'#FFAB48'} size={10}/>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> 4.5 •</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48', marginTop: '1%' }]}> 224 students </Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> bought this pack</Text>
                         </View>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, Fonts.poppinsItalic, { color: Colors.textGray, marginTop: '1%', }]}>Launching on May 20, 2022</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, Fonts.poppinsItalic, { color: Colors.white, marginTop: '1%', }]}>Launching on May 20, 2022</Text>
                     </View>
                     <View>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '5%' }]}>The Questions in pack umbrella all the Topics & concepts of Physics as per the CUET syllabus.
@@ -130,14 +131,14 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Contents</Text>
                         <View style={[Layout.row, Layout.justifyContentBetween]}>
                             <View style={{ marginLeft: '2%' }}>
-                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, }]}>All</Text>
+                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, }]}>All</Text>
                             </View>
                             <View>
-                                <Downarrow name="angle-down" color={'white'} size={20} style={{}} />
+                                <Downarrow name="angle-down" color={'white'} size={20} style={{top:'-1'}} />
                             </View>
                         </View>
                     </View>
-                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '1%' }]}>2 Diagnostic ∙ 2 Mocks ∙ 1 Live </Text>
+                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '1%' }]}>2 Diagnostic ∙ 2 Mocks ∙ 1 Live </Text>
                     <View>
                         <View style={{ marginTop: '5%' }}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.DIAGNOSTIC.name}</Text>

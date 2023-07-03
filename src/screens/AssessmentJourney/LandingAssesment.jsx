@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import { Divider, Badge, Provider } from 'react-native-paper';
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
-import { Header, Bottomsheet, ChangeYourCategoryBottomSheet } from '../../components'
+import { Header, Bottomsheet, ChangeYourCategoryBottomSheet,ReferandearnBottomsheet } from '../../components'
 import { assessmentType } from './AssessmentType';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
@@ -15,8 +15,9 @@ const LandingAssesment = () => {
     const navigation = useNavigation();
     const [isHorizontal, setIsHorizontal] = useState(true);
     const [isHorizontalProduct, setIsHorizontalProduct] = useState(true);
-    const [isBottomSheetVisible, setBottomSheetVisible] = React.useState(true);
     const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] = React.useState(false);
+    const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
+    
     const [buttons, setButtons] = useState([
         { id: 1, text: 'All', active: true },
         { id: 2, text: 'Bundle', active: false },
@@ -35,12 +36,8 @@ const LandingAssesment = () => {
     const handleOpenDrawer = () => {
         navigation.dispatch(DrawerActions.openDrawer());
     };
-    // const openBottomSheet = () => {
-    //     setBottomSheetVisible(true);
-    // };
-    const closeBottomSheet = () => {
-        setBottomSheetVisible(false);
-    };
+    
+   
     const toggleScrollDirection = () => {
         setIsHorizontal(!isHorizontal);
     };
@@ -89,6 +86,13 @@ const LandingAssesment = () => {
     const handleButtonClick = (image, title) => {
         navigation.navigate('ProductInfositeBeforeEnroll', { image, title });
     };
+
+
+
+    const goToReportScreen=()=>{
+        navigation.navigate('ReportScreen')
+    }
+    
 
     return (
         <Provider>
@@ -178,7 +182,7 @@ const LandingAssesment = () => {
                                 <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                     <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                     <Image
-                                        style={{ width: 7, height: 11 }}
+                                        style={{ width: 7, height: 11,top:'-1' }}
                                         source={Images.assessment.seeAllArrow}
                                         resizeMode="contain"
                                     />
@@ -218,7 +222,7 @@ const LandingAssesment = () => {
                                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                         <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                         <Image
-                                            style={{ width: 7, height: 11 }}
+                                            style={{ width: 7, height: 11,top:'-1' }}
                                             source={Images.assessment.seeAllArrow}
                                             resizeMode="contain"
                                         />
@@ -276,11 +280,11 @@ const LandingAssesment = () => {
                         <View style={{ marginTop: '3%' }}>
                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.textGray }]}>{assessmentType.COMBOS.name}</Text>
-                                <TouchableOpacity >
+                                <TouchableOpacity onPress={goToReportScreen}>
                                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                         <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                         <Image
-                                            style={{ width: 7, height: 11 }}
+                                            style={{ width: 7, height: 11,top:'-1' }}
                                             source={Images.assessment.seeAllArrow}
                                             resizeMode="contain"
                                         />
@@ -311,7 +315,7 @@ const LandingAssesment = () => {
                                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                         <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                         <Image
-                                            style={{ width: 7, height: 11 }}
+                                            style={{ width: 7, height: 11,top:'-1' }}
                                             source={Images.assessment.seeAllArrow}
                                             resizeMode="contain"
                                         />
@@ -337,6 +341,7 @@ const LandingAssesment = () => {
                     </View>
                 </ScrollView >
                 <ChangeYourCategoryBottomSheet setchangeYourCategoryBottomsheetVisible={setchangeYourCategoryBottomsheetVisible} changeYourCategoryBottomsheetVisible={changeYourCategoryBottomsheetVisible} />
+                <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
             </View >
         </Provider>
     )
