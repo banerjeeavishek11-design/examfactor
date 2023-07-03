@@ -3,13 +3,14 @@ import React, { useState } from 'react'
 import { Divider, Badge, Provider } from 'react-native-paper';
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
-import { Header, Bottomsheet, ChangeYourCategoryBottomSheet,ReferandearnBottomsheet } from '../../components'
+import { Header, Bottomsheet, ChangeYourCategoryBottomSheet, ReferandearnBottomsheet } from '../../components'
 import { assessmentType } from './AssessmentType';
 import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
 import Rightarrow from 'react-native-vector-icons/FontAwesome5';
 import { CommonButton } from '../../theme';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+
 const LandingAssesment = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
@@ -17,7 +18,7 @@ const LandingAssesment = () => {
     const [isHorizontalProduct, setIsHorizontalProduct] = useState(true);
     const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] = React.useState(false);
     const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
-    
+
     const [buttons, setButtons] = useState([
         { id: 1, text: 'All', active: true },
         { id: 2, text: 'Bundle', active: false },
@@ -36,8 +37,8 @@ const LandingAssesment = () => {
     const handleOpenDrawer = () => {
         navigation.dispatch(DrawerActions.openDrawer());
     };
-    
-   
+
+
     const toggleScrollDirection = () => {
         setIsHorizontal(!isHorizontal);
     };
@@ -89,10 +90,10 @@ const LandingAssesment = () => {
 
 
 
-    const goToReportScreen=()=>{
+    const goToReportScreen = () => {
         navigation.navigate('ReportScreen')
     }
-    
+
 
     return (
         <Provider>
@@ -182,7 +183,7 @@ const LandingAssesment = () => {
                                 <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                     <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                     <Image
-                                        style={{ width: 7, height: 11,top:'-1' }}
+                                        style={{ width: 7, height: 11, top: '-1' }}
                                         source={Images.assessment.seeAllArrow}
                                         resizeMode="contain"
                                     />
@@ -206,13 +207,11 @@ const LandingAssesment = () => {
                         </ScrollView>
                         <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '3%' }]}>
                             <TouchableOpacity style={[styles.referAndearnButton, Layout.fullWidth, Layout.paddingForCard, { height: 75, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
-                                <View>
-                                    <View style={[Layout.row, Layout.justifyContentBetween,]}>
-                                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
-                                        <FontAwesome5 name="arrow-right" color={'black'} size={20} />
-                                    </View>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
+                                <View style={[Layout.row, Layout.justifyContentBetween,Layout.alignItemsCenter]}>
+                                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
+                                    <FontAwesome5 name="arrow-right" color={'black'} size={20} />
                                 </View>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
                             </TouchableOpacity>
                         </View>
                         <View style={{ marginTop: '6%' }}>
@@ -222,7 +221,7 @@ const LandingAssesment = () => {
                                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                         <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                         <Image
-                                            style={{ width: 7, height: 11,top:'-1' }}
+                                            style={{ width: 7, height: 11, top: '-1' }}
                                             source={Images.assessment.seeAllArrow}
                                             resizeMode="contain"
                                         />
@@ -284,7 +283,7 @@ const LandingAssesment = () => {
                                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                         <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                         <Image
-                                            style={{ width: 7, height: 11,top:'-1' }}
+                                            style={{ width: 7, height: 11, top: '-1' }}
                                             source={Images.assessment.seeAllArrow}
                                             resizeMode="contain"
                                         />
@@ -315,7 +314,7 @@ const LandingAssesment = () => {
                                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                         <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                         <Image
-                                            style={{ width: 7, height: 11,top:'-1' }}
+                                            style={{ width: 7, height: 11, top: '-1' }}
                                             source={Images.assessment.seeAllArrow}
                                             resizeMode="contain"
                                         />

@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native'
+import { StyleSheet, Text, View,} from 'react-native'
 import React from 'react'
 import { useTheme } from '../../hooks';
 import { Colors } from '../../theme/Variables';

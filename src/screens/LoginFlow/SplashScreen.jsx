@@ -1,9 +1,9 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native'
+import { StyleSheet, Text, View, Image,} from 'react-native'
 import React, { useState, useEffect } from 'react'
 import { Colors, FontWeight } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
-
+import { TouchableOpacity } from 'react-native-gesture-handler';
 const SplashScreen = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();

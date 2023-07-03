@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native'
+import { StyleSheet, Text, View,Image } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import React from 'react'
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
@@ -40,7 +41,7 @@ const ChapterwisePreparation = () => {
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />
-                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '5%' }]}>Chapter-wise Report</Text>
+                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '5%' }]}>Chapter-wise Report</Text>
                         </View>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={goToCoinScreen}>

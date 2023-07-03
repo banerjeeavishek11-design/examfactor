@@ -1,19 +1,3 @@
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-
-// const EditAcademicDetailsBottomSheet = () => {
-//   return (
-//     <View>
-//       <Text>EditAcademicDetailsBottomSheet</Text>
-//     </View>
-//   )
-// }
-
-// export default EditAcademicDetailsBottomSheet
-
-// const styles = StyleSheet.create({})
-
-
 import React, { useState } from 'react';
 import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image, ScrollView, TextInput } from 'react-native';
 import { Colors } from '../../theme/Variables';

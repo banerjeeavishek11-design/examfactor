@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View, Image, StatusBar, TouchableOpacity } from 'react-native'
+import { StyleSheet, Text, View, Image, StatusBar,} from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
@@ -8,9 +9,8 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 import Lock from 'react-native-vector-icons/MaterialIcons';
 import Star from 'react-native-vector-icons/FontAwesome';
-import LinearGradient from 'react-native-linear-gradient';
 import { assessmentType } from './AssessmentType';
-import { color } from 'react-native-elements/dist/helpers';
+
 
 const data = [
     { id: 1, text: 'Complete CUET Syllabus will be covered.' },
@@ -91,7 +91,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     </TouchableOpacity>
                 </View>
             </View>
-            <ScrollView>
+            <ScrollView showsVerticalScrollIndicator={false}>
                 <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
                     {image ? (
                         <Image

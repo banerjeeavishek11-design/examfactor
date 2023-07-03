@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View, StatusBar, TouchableOpacity, Image, ScrollView } from 'react-native'
+import { StyleSheet, Text, View, StatusBar,Image, ScrollView } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
 import { useTheme } from '../../hooks';
 import { Circularprogressbar, ChapterStepper } from '../../components';

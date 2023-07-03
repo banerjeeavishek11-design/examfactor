@@ -24,7 +24,6 @@ const MainNavigator = () => {
       <Stack.Screen name="AuthorizecStack" component={AuthorizecStack} />
       <Stack.Screen name="BottomTabNavigator" component={BottomTabNavigator} />
       <Stack.Screen name="Category" component={Category} />
-
       <Stack.Screen name="ProductPurchased" component={ProductPurchased} />
       <Stack.Screen name="ProductInfositeBeforeEnroll" component={ProductInfositeBeforeEnroll} />
       <Stack.Screen name="ProductInfositeAfterEnroll" component={ProductInfositeAfterEnroll} />

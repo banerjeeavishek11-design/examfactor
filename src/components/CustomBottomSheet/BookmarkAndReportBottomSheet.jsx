@@ -1,21 +1,3 @@
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-
-// const BookmarkAndReportBottomSheet = () => {
-//     return (
-//         <View>
-//             <Text>BookmarkAndReportBottomSheet</Text>
-//         </View>
-//     )
-// }
-
-// export default BookmarkAndReportBottomSheet
-
-// const styles = StyleSheet.create({})
-
-
-
-
 import { StyleSheet, Text, View, Modal, TouchableOpacity, Image } from 'react-native'
 import React from 'react'
 import { Colors } from '../../theme/Variables';

@@ -1,24 +1,8 @@
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-
-// const Blogscarousel = () => {
-//   return (
-//     <View>
-//       <Text>Blogscarousel</Text>
-//     </View>
-//   )
-// }
-
-// export default Blogscarousel
-
-// const styles = StyleSheet.create({})
-
-
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, TouchableOpacity, Text, Image, ImageBackground } from 'react-native';
+import { View, FlatList, StyleSheet,Text, Image,} from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { color } from 'react-native-elements/dist/helpers';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 const carouselData = [
     {
         id: 1,

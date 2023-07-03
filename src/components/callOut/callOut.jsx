@@ -1,19 +1,3 @@
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-
-// const callOut = () => {
-//   return (
-//     <View>
-//       <Text style={{color:'white'}}>callOut</Text>
-//     </View>
-//   )
-// }
-
-// export default callOut
-
-// const styles = StyleSheet.create({})
-
-
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 

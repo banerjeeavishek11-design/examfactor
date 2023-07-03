@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity, Animated } from 'react-native'
-import React, { useState, useEffect } from 'react'
-import { Colors } from '../../theme/Variables'
+import { StyleSheet, Text, View, Image, Animated } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { Colors } from '../../theme/Variables';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -35,7 +36,7 @@ const Coins = () => {
                     <TouchableOpacity onPress={backToHomeScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
-                                style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1' }}
+                                style={{ width: 7, height: 11, tintColor: Colors.streakTextColor, top: '-1' }}
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />
@@ -65,10 +66,6 @@ const Coins = () => {
                     <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 12 }]}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Earn <Text style={{ color: Colors.buttonTextColor }}>200</Text> Coins to Become a Star Member</Text>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>And you can even use them along the way!!</Text>
-
-
-
-
                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '12%' }]}>
                             <Image
                                 style={{ width: 31, height: 31 }}
@@ -133,10 +130,10 @@ const Coins = () => {
                         </View>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentAround,]}>
                             <View style={{ marginLeft: '5%' }}>
-                                <Text style={[Fonts.fontSizeTooSmall,Fonts.fontWeightTiny, { color: Colors.coinsScreenMembersText, marginTop: '-1%',  }]}>ExamFactor Cap</Text>
+                                <Text style={[Fonts.fontSizeTooSmall, Fonts.fontWeightTiny, { color: Colors.coinsScreenMembersText, marginTop: '-1%', }]}>ExamFactor Cap</Text>
                             </View>
                             <View style={{ marginLeft: '30%' }}>
-                                <Text style={[Fonts.fontSizeTooSmall,Fonts.fontWeightTiny, { color: Colors.coinsScreenMembersText, marginTop: '-1%',  }]}>Amazon Voucher worth Rs 150</Text>
+                                <Text style={[Fonts.fontSizeTooSmall, Fonts.fontWeightTiny, { color: Colors.coinsScreenMembersText, marginTop: '-1%', }]}>Amazon Voucher worth Rs 150</Text>
                             </View>
                         </View>
                     </View>
@@ -173,13 +170,13 @@ const Coins = () => {
                             <View style={{ width: '60%' }}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Redeem your coins to buy assessment tests!</Text>
                             </View>
-                            <TouchableOpacity style={[styles.button,]}>
-                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
-                                </TouchableOpacity>
+                            <TouchableOpacity style={[styles.button,]} onPress={()=>navigation.navigate('BottomTabNavigator')}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
+                            </TouchableOpacity>
                         </View>
                     </View>
 
-                    <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                    {/* <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
                         <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]}  onPress={() => setreferAndEarnBottomsheetVisible(true)}>
                             <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
                                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
@@ -187,7 +184,19 @@ const Coins = () => {
                             </View>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
                         </TouchableOpacity>
+                    </View> */}
+
+                    <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 70, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
+                            <View style={[Layout.row, Layout.justifyContentBetween,Layout.alignItemsCenter, { marginRight: '3%' }]}>
+                                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
+                                <FontAwesome5 name="arrow-right" color={'black'} size={20} style={{ marginRight: '2%' }} />
+                            </View>
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
+                        </TouchableOpacity>
                     </View>
+
+
                 </View>
             </ScrollView>
             <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />

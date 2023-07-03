@@ -7,8 +7,7 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { offersDetails } from './OffersCardDetails';
 import { useNavigation } from '@react-navigation/native';
-import Svg, { Path } from 'react-native-svg';
-import { layout } from 'mobile-app-rn/@types/theme';
+
 
 const Home = () => {
 
@@ -162,7 +161,7 @@ const Home = () => {
                             <Concentrix score={scoreCredit} />
                         </View>
                         <Progressbar percentage={progressPercentage} newData="New Data Text" />
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>IMPROVE YOUR SCORE</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>CHECK YOUR SCORE</Text>
                     </View>
 
                     <View style={[styles.progresJourneyView, Layout.justifyContentCenter, Layout.fullWidth, Layout.paddingForCard,]}>
@@ -207,7 +206,7 @@ const Home = () => {
                         </View>
                     </View>
 
-                    <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '8%' }]}>
+                    {/* <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '8%' }]}>
                         <TouchableOpacity style={[styles.referAndearnButton, Layout.fullWidth, Layout.paddingForCard, { height: 75, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
                             <View>
                                 <View style={[Layout.row, Layout.justifyContentBetween,]}>
@@ -217,8 +216,17 @@ const Home = () => {
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
                             </View>
                         </TouchableOpacity>
-                    </View>
+                    </View> */}
 
+                    <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 70, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
+                            <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
+                                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
+                                <FontAwesome5 name="arrow-right" color={'black'} size={20} />
+                            </View>
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
+                        </TouchableOpacity>
+                    </View>
 
                     <View style={[styles.daystreakView, Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard]}>
                         <View style={styles.backgroundContainer}>
@@ -271,7 +279,7 @@ const Home = () => {
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>Earn 50 coins on 7 day streak</Text>
                         </View>
                     </View>
-                    <View style={[styles.planCard, Layout.fullWidth,  Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, }]}>
+                    <View style={[styles.planCard, Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, }]}>
                         <View style={[styles.backgroundContainerStar, Layout.top0, Layout.right0]}>
                             <ImageBackground
                                 source={Images.homeScreen.star}
@@ -288,7 +296,7 @@ const Home = () => {
                                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}> ₹2,199</Text>
                                     </View>
                                 </View>
-                                <View style={{ width: '40%',marginTop:'5%' }}>
+                                <View style={{ width: '40%', marginTop: '5%' }}>
                                     <TouchableOpacity style={[styles.button,]}>
                                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>SELECT PLAN</Text>
                                     </TouchableOpacity>
@@ -321,7 +329,7 @@ const Home = () => {
                         ))}
                     </ScrollView>
 
-                    <View style={[styles.reedemCard, Layout.fullWidth,  Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]}>
+                    <View style={[styles.reedemCard, Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]}>
                         <View style={[styles.backgroundContainerCoin, Layout.top0, Layout.right0]}>
                             <ImageBackground
                                 source={Images.homeScreen.backgroundCoin}
@@ -341,7 +349,7 @@ const Home = () => {
                                     <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, }]}>Redeem your coins to buy assessment tests!</Text>
                                 </View>
                                 <View style={{ width: '42%' }}>
-                                    <TouchableOpacity style={[styles.button,]}>
+                                    <TouchableOpacity style={[styles.button,]} onPress={()=>navigation.navigate('LandingAssessment')}>
                                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
                                     </TouchableOpacity>
                                 </View>
@@ -504,7 +512,7 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.white,
     },
     planCard: {
-        height:'110',
+        height: '110',
         borderRadius: 14,
         marginTop: '8%',
         elevation: 5,
@@ -540,12 +548,12 @@ const styles = StyleSheet.create({
         left: 15
     },
     reedemCard: {
-        height:'85',
+        height: '85',
         borderRadius: 14,
         marginTop: '8%',
         elevation: 5,
     },
-    backgroundContainerCoin:{
+    backgroundContainerCoin: {
         position: 'absolute',
         width: '80',
         height: '77',

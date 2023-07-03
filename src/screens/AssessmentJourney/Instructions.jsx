@@ -2,8 +2,9 @@ import { StyleSheet, Text, View, StatusBar, TouchableOpacity, Image } from 'reac
 import React from 'react'
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
+import { useRoute } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
-import { toNamespacedPath } from 'path';
+
 
 
 const data = [
@@ -16,9 +17,13 @@ const data = [
 ];
 const Instructions = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
-
-    const backToProductInfositeAfterEnrollmentScreen = () => {
-        navigation.goBack()
+    const route = useRoute();
+    const { image, title } = route.params;
+    // const backToProductInfositeAfterEnrollmentScreen = () => {
+    //     navigation.navigate('ProductInfositeAfterEnroll')
+    // }
+    const backToProductInfositeAfterEnrollmentScreen = (image, title) => {
+        navigation.navigate('ProductInfositeAfterEnroll', { image, title });
     }
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
@@ -32,10 +37,10 @@ const Instructions = ({ navigation }) => {
             <View style={[{ display: 'flex', flex: 1 }]}>
                 <View style={[Layout.paddingForFullScreen]}>
                     <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex', paddingBottom: '3%' }]}>
-                        <TouchableOpacity onPress={backToProductInfositeAfterEnrollmentScreen}>
+                        <TouchableOpacity onPress={() => backToProductInfositeAfterEnrollmentScreen(image, title)}>
                             <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                                 <Image
-                                    style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1%' }}
+                                    style={{ width: 7, height: 11, tintColor: Colors.streakTextColor, top: '-1%' }}
                                     source={Images.header.backArrow}
                                     resizeMode={'contain'}
                                 />

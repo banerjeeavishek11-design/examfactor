@@ -7,7 +7,7 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Entypo from 'react-native-vector-icons/Entypo';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Divider } from 'react-native-paper';
-import { QuestionGridBottomSheet,BookmarkAndReportBottomSheet } from '../../components';
+import { QuestionGridBottomSheet, BookmarkAndReportBottomSheet } from '../../components';
 
 const Solution = () => {
     const { Layout, Images, Fonts } = useTheme();
@@ -54,20 +54,20 @@ const Solution = () => {
             <ScrollView>
                 <View style={[Layout.paddingForFullScreen]}>
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,]}>
-                        <TouchableOpacity>
+                        <TouchableOpacity onPress={() => navigation.navigate('Instructions')}>
                             <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                                 <Image
-                                    style={{ width: 7, height: 11, }}
+                                    style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1' }}
                                     source={Images.header.backArrow}
                                     resizeMode={'contain'}
                                 />
-                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '10%' }]}>Solutions</Text>
+                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>Solutions</Text>
                             </View>
                         </TouchableOpacity>
                     </View>
                     <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
                         <View style={[Layout.row, { marginTop: '1%' }]}>
-                            {buttons.map((button,index) => (
+                            {buttons.map((button, index) => (
                                 <TouchableOpacity
                                     key={index}
                                     style={[
@@ -100,7 +100,7 @@ const Solution = () => {
                             </View>
                         </TouchableOpacity>
 
-                        <TouchableOpacity  onPress={() => setbookmarkAndReportBottomSheet(true)}>
+                        <TouchableOpacity onPress={() => setbookmarkAndReportBottomSheet(true)}>
                             <Entypo name="dots-three-vertical" color={'#FFFFFF'} size={20} />
                         </TouchableOpacity>
                     </View>
@@ -170,10 +170,10 @@ const Solution = () => {
                         </View>
                     </View>
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%' }]}>SOLUTION</Text>
-                    <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14,marginTop:'3%' }]}>
+                    <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '3%' }]}>
                         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
                             <View style={[Layout.row, { marginTop: '1%' }]}>
-                                {stepButtons.map((button,index) => (
+                                {stepButtons.map((button, index) => (
                                     <TouchableOpacity
                                         key={index}
                                         style={[
@@ -214,7 +214,7 @@ const Solution = () => {
                 </View>
             </View>
             <QuestionGridBottomSheet questionGridBottomSheet={questionGridBottomSheet} setQuestionGridBottomSheet={setQuestionGridBottomSheet} />
-            <BookmarkAndReportBottomSheet bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet} setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}/>
+            <BookmarkAndReportBottomSheet bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet} setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet} />
         </View >
     )
 }

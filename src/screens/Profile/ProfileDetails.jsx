@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native'
+import { StyleSheet, Text, View, Image,} from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -12,6 +13,7 @@ const ProfileDetails = () => {
     const navigation = useNavigation();
     const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] = useState(false)
     const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] = useState(false)
+    
     const goToProfileScreen = () => {
         navigation.goBack()
     }

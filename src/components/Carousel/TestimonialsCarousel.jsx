@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, TouchableOpacity, Text, Image, ImageBackground } from 'react-native';
+import { View, FlatList, StyleSheet,Text, Image, ImageBackground } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import Icon from 'react-native-vector-icons/FontAwesome';

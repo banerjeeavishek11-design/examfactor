@@ -87,7 +87,7 @@ export default function ({ }: ThemeVariables) {
       supportUs: require('./assets/images/supportus.png'),
       appGuide: require('./assets/images/appguide.png'),
       profileDetails: require('./assets/images/profiledetails.png'),
-      youtubeScreen:require('./assets/images/youtube.png'),
+      youtubeScreen:require('./assets/images/mask.png'),
       adduserImage:require('./assets/images/adduserprofile.png')
     },
     report: {

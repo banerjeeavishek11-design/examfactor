@@ -72,7 +72,7 @@ const Questions = (props) => {
                     <TouchableOpacity onPress={() => setQuestionGridBottomSheet(true)}>
                         <View style={[Layout.row]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Section 1 - Question 7/50</Text>
-                            <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '3%',top:'-2%' }} />
+                            <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '3%',top:'0%' }} />
                         </View>
                     </TouchableOpacity>
 

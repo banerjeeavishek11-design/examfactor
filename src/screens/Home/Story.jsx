@@ -1,46 +1,6 @@
-// import { View, Image, ScrollView, TouchableOpacity, Text, StyleSheet } from 'react-native';
-// import React, { useState } from 'react'
-// import { useTheme } from '../../hooks';
-// import { Colors } from '../../theme/Variables';
-// import AntDesign from 'react-native-vector-icons/AntDesign';
-// import { useRoute, useNavigation } from '@react-navigation/native';
-
-// const Story = () => {
-//     const { Layout, Images, Fonts } = useTheme();
-//     const navigation = useNavigation();
-//     const route = useRoute();
-//     const { story } = route.params;
-//     const [currentStoryIndex, setCurrentStoryIndex] = useState(0);
-//     const currentStory = stories[currentStoryIndex];
-
-//     const goBack = () => {
-//         navigation.goBack();
-//     };
-
-
-//     return (
-//         <View style={[Layout.container]}>
-//             <View style={{ padding: '4%' }}>
-//                 <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
-//                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightSmall, { color: Colors.white }]}>Title of the story</Text>
-//                     <TouchableOpacity onPress={goBack}>
-//                         <AntDesign name="close" color={'gray'} size={28} />
-//                     </TouchableOpacity>
-//                 </View>
-//                 <Image source={{ uri: story.image }} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
-//             </View>
-//         </View>
-//     )
-// }
-
-// export default Story
-
-// const styles = StyleSheet.create({})
-
-
-
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Image, TouchableOpacity, Text, Animated, StyleSheet } from 'react-native';
+import { View, Image,Text, Animated, StyleSheet } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { Colors } from '../../theme/Variables';
 import AntDesign from 'react-native-vector-icons/AntDesign';

@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native'
+import { StyleSheet, Text, View, Image } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import React from 'react'
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -22,7 +23,7 @@ const AssessmentInsights = () => {
                     <TouchableOpacity onPress={backToHomeScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
-                                style={{ width: 7, height: 11, }}
+                                style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1' }}
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />

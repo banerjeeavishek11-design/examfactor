@@ -1,10 +1,12 @@
-import { StyleSheet, Text, View, TouchableOpacity, ScrollView, Image } from 'react-native'
+import { StyleSheet, Text, View, ScrollView, Image } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
 import { Divider, Badge, Provider } from 'react-native-paper';
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
-import { useNavigation,  } from '@react-navigation/native';
+import { useNavigation, } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Header, SubjectDetailsCarousel, TestimonialsCarousel, Blogscarousel, Concentrix, Progressbar, NewStory, ReferandearnBottomsheet, ChangeYourCategoryBottomSheet, Reportcharts } from '../../components'
 
 const Report = () => {
     const { Layout, Images, Fonts } = useTheme();
@@ -37,7 +39,6 @@ const Report = () => {
         // Add more data as needed
     ];
 
-
     const displayedData = leaderboardData.slice(0, 5); // Get the first 5 items
 
     const handleButtonPress = (id) => {
@@ -62,9 +63,13 @@ const Report = () => {
         navigation.navigate('ChapterwisePreparationScreen')
     }
 
-const goToSolutionScreen=()=>{
-    navigation.navigate('SolutionScreen')
-}
+    const goToSolutionScreen = () => {
+        // navigation.navigate('SolutionScreen')
+    }
+
+
+
+
 
     return (
         <View style={[Layout.container]}>
@@ -74,7 +79,7 @@ const goToSolutionScreen=()=>{
                         <TouchableOpacity onPress={goToLandingAssessment}>
                             <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                                 <Image
-                                    style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1' }}
+                                    style={{ width: 7, height: 11, tintColor: Colors.streakTextColor, top: '-1' }}
                                     source={Images.header.backArrow}
                                     resizeMode={'contain'}
                                 />
@@ -110,12 +115,13 @@ const goToSolutionScreen=()=>{
                         </View>
                     </ScrollView>
 
-                    <View style={[Layout.fullWidth, { height: '100', backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%', }]}>
-                        <Divider style={{ marginTop: '18%' }} />
+                    <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%', }]}>
+                        <Reportcharts />
+                        <Divider style={{ marginTop: '0%' }} />
                         <View>
                             <TouchableOpacity style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween,]} onPress={goToSolutionScreen}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor,paddingLeft:'3%',marginTop:'3%' }]}>VIEW SOLUTION</Text>
-                                <AntDesign name="arrowright"  size={20} style={{paddingRight:'3%',color:Colors.buttonBackgroundColor}}/>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, paddingLeft: '3%', marginTop: '3%' }]}>VIEW SOLUTION</Text>
+                                <AntDesign name="arrowright" size={20} style={{ paddingRight: '3%', color: Colors.buttonBackgroundColor }} />
                             </TouchableOpacity>
                         </View>
                     </View>
@@ -201,7 +207,7 @@ const goToSolutionScreen=()=>{
                             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                 <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                 <Image
-                                    style={{ width: 7, height: 11,top:'-1' }}
+                                    style={{ width: 7, height: 11, top: '-1' }}
                                     source={Images.assessment.seeAllArrow}
                                     resizeMode="contain"
                                 />

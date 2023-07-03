@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native'
+import { StyleSheet, Text, View, Image,} from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import React from 'react'
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -21,12 +22,12 @@ const CouponsDetails = () => {
 
     return (
         <View style={[Layout.container]}>
-            <View style={[Layout.paddingForFullScreen]}>
+            <View style={[Layout.paddingForFullScreen,{paddingBottom:'1%'}]}>
                 <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex' }]}>
                     <TouchableOpacity onPress={backToHomeScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
-                                style={{ width: 7, height: 11, }}
+                                style={{ width: 7, height: 11,top:'-1%' }}
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />
@@ -91,7 +92,7 @@ const styles = StyleSheet.create({
         borderRadius: 16,
         marginHorizontal: 15,
         marginLeft: 0,
-        marginTop: '5%',
+        // marginTop: '5%',
         padding: '4%',
         elevation: 5,
     },

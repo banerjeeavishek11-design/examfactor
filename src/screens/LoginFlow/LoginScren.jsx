@@ -186,7 +186,7 @@
 //     },
 // })
 
-import { StyleSheet, Text, View, Image, TextInput } from 'react-native';
+import { StyleSheet, Text, View, Image, } from 'react-native';
 import React, { useState } from 'react';
 import { Colors, FontWeight } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -197,7 +197,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useNavigation } from '@react-navigation/native';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
-
+import { TextInput } from 'react-native-gesture-handler';
 const Loginscreen = () => {
     const { Layout, Images, Fonts } = useTheme();
     const [isChecked, setIsChecked] = useState(false);
@@ -225,7 +225,7 @@ const Loginscreen = () => {
 
     const handleToggle = () => {
         setIsChecked(!isChecked);
-      };
+    };
 
     const handleSubmit = (values, { resetForm }) => {
         console.log('Form values:', values);
@@ -305,7 +305,7 @@ const Loginscreen = () => {
                                                 />
                                             </View>
                                             {errors.mobileNumber && touched.mobileNumber && (
-                                                <Text style={{ color: 'red',marginTop:8,paddingLeft:6 }}>{errors.mobileNumber}</Text>
+                                                <Text style={{ color: 'red', marginTop: 8, paddingLeft: 6 }}>{errors.mobileNumber}</Text>
                                             )}
 
 
@@ -356,7 +356,7 @@ const Loginscreen = () => {
                                                 value={values.username}
                                             />
                                             {errors.username && touched.username && (
-                                                <Text style={{ color: 'red',marginTop:8,paddingLeft:6 }}>{errors.username}</Text>
+                                                <Text style={{ color: 'red', marginTop: 8, paddingLeft: 6 }}>{errors.username}</Text>
                                             )}
                                             <View style={{ marginTop: '5%' }}>
                                                 <TextInput
@@ -379,7 +379,7 @@ const Loginscreen = () => {
                                                     value={values.password}
                                                 />
                                                 {errors.password && touched.password && (
-                                                    <Text style={{ color: 'red',marginTop:8,paddingLeft:6 }}>{errors.password}</Text>
+                                                    <Text style={{ color: 'red', marginTop: 8, paddingLeft: 6 }}>{errors.password}</Text>
                                                 )}
                                             </View>
                                         </View>
@@ -446,7 +446,7 @@ const Loginscreen = () => {
                                         ]}
                                         onPress={handleSubmit}
                                     >
-                                        <View style={[Layout.display, Layout.row,Layout.alignItemsCenter]}>
+                                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                             <Text
                                                 style={[
                                                     Layout.textAlignCenter,
@@ -507,14 +507,14 @@ const styles = StyleSheet.create({
     checkbox: {
         width: 22,
         height: 22,
-        borderRadius:6,
+        borderRadius: 6,
         // borderWidth: 2,
         // borderColor: 'gray',
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor:Colors.white
-      },
-      checkboxChecked: {
+        backgroundColor: Colors.white
+    },
+    checkboxChecked: {
         backgroundColor: Colors.buttonBackgroundColor,
-      },
+    },
 });

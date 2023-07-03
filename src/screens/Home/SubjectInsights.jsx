@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity, ScrollView } from 'react-native'
+import { StyleSheet, Text, View, Image,ScrollView } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
 import { Concentrix, Progressbar } from '../../components'
 import { Colors } from '../../theme/Variables';
@@ -48,7 +49,7 @@ const SubjectInsights = () => {
                     <TouchableOpacity onPress={backToHomeScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
-                                style={{ width: 7, height: 11, }}
+                                style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1' }}
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />

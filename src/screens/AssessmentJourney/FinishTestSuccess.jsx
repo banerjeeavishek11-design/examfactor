@@ -11,9 +11,9 @@ const FinishTestSuccess = () => {
     const { Images, Fonts, Layout } = useTheme();
     const navigation = useNavigation();
 
-const goToReportScreen=()=>{
-    navigation.navigate('ReportScreen')
-}
+    const goToReportScreen = () => {
+        navigation.navigate('ReportScreen')
+    }
 
 
     return (

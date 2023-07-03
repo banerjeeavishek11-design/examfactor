@@ -1,7 +1,8 @@
 import React from 'react';
-import { View, Text, StyleSheet, Image, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, StyleSheet, Image, FlatList } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useTheme } from '../../hooks';
-import { Colors, FontWeight } from '../../theme/Variables'
+import { Colors} from '../../theme/Variables'
 
 const Dropdown = (props) => {
     const { Images, Layout } = useTheme();
