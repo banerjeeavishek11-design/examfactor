@@ -1,13 +1,13 @@
-import { StyleSheet, Text, View, Image,ScrollView } from 'react-native';
+import { StyleSheet, Text, View, Image, ScrollView } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
 import { Concentrix, Progressbar } from '../../components'
-import { Colors } from '../../theme/Variables';
+import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { CommonButton } from '../../theme';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-
+import Feather from 'react-native-vector-icons/Feather';
 
 const SubjectInsights = () => {
     const progressPercentage = 50;
@@ -49,7 +49,7 @@ const SubjectInsights = () => {
                     <TouchableOpacity onPress={backToHomeScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
-                                style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1' }}
+                                style={{ width: 7, height: 11, tintColor: Colors.streakTextColor, top: '-1' }}
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />
@@ -89,69 +89,76 @@ const SubjectInsights = () => {
 
             <ScrollView>
                 <View style={[Layout.paddingForFullScreen,]}>
-                    <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, Layout.autoHeight,]}>
-                        <View style={{marginTop:'3%'}}>
+                    <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, { height: '272' }]}>
+                        <View style={{ marginTop: '3%' }}>
                             <Concentrix />
                         </View>
                         <Progressbar percentage={progressPercentage} />
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor,}]}>IMPROVE YOUR SCORE</Text>
+                        <TouchableOpacity style={{ top: '-85%' }}>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>IMPROVE YOUR SCORE</Text>
+                        </TouchableOpacity>
                     </View>
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>NEO INSIGHTS</Text>
+                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, opacity: Opacity.opacity }]}>NEO INSIGHTS</Text>
                         <TouchableOpacity onPress={goToNEOInsightsScreen}>
                             <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>SEE DETAILS</Text>
                         </TouchableOpacity>
                     </View>
                     <View style={[styles.totalNoOfChaptersCard, Layout.fullWidth, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, padding: '4%' }]}>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, {}]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Number of chapters covered</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white,opacity:Opacity.tinyOpacity }]}>Number of chapters covered</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>24</Text>
                         </View>
                         <View style={styles.horizontalLine} />
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '3%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Strong areas</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white,opacity:Opacity.tinyOpacity }]}>Strong areas</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>18</Text>
                         </View>
                         <View style={styles.horizontalLine} />
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '3%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Weak areas</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white,opacity:Opacity.tinyOpacity }]}>Weak areas</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>06</Text>
                         </View>
                     </View>
-                    <View style={[styles.timeSpentCard, Layout.fullWidth, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, height: 150, }]}>
+                    <View style={[styles.timeSpentCard, Layout.fullWidth, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, height: 200, }]}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Time spent</Text>
+
+                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}>
+                         <Feather name="arrow-down" color={'#FFAB48'} size={18} />
+                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.lastWeekProgressBarColor,top:'2',marginLeft:"1%" }]}>44% down from previous week</Text>
+                        </View>
                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>This week</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>This week</Text>
                             <View style={styles.timeLine1} />
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '3%' }]}>2h 5m</Text>
                         </View>
 
                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Last week</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Last week</Text>
                             <View style={styles.timeLine2} />
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '3%' }]}>1h 50m</Text>
                         </View>
 
                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Others</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Others</Text>
                             <View style={styles.timeLine3} />
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '3%' }]}>2h 15m</Text>
                         </View>
                     </View>
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>ASSESSMENT INSIGHTS</Text>
+                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, opacity: Opacity.opacity }]}>ASSESSMENT INSIGHTS</Text>
                         <TouchableOpacity onPress={goToAssessmentInsightsScreen}>
                             <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>SEE DETAILS</Text>
                         </TouchableOpacity>
                     </View>
                     <View style={[styles.assessmentInsightCard, Layout.fullWidth, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, padding: '4%' }]}>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '3%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Number of test taken</Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>24</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white,opacity:Opacity.tinyOpacity }]}>Number of test taken</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, }]}>24</Text>
                         </View>
                         <View style={styles.horizontalLine} />
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '3%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Accuracy percentage</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white,opacity:Opacity.tinyOpacity }]}>Accuracy percentage</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>55%</Text>
                         </View>
                     </View>

@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     progressBarContainer: {
         width: '90%',
         height: 3,
-        top: -15,
+        top: -50,
         backgroundColor: '#474752',
         borderRadius: 5,
         position: 'relative',

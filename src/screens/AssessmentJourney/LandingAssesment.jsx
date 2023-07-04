@@ -18,6 +18,7 @@ const LandingAssesment = () => {
     const [isHorizontalProduct, setIsHorizontalProduct] = useState(true);
     const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] = React.useState(false);
     const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
+    const [coinCount, setCoinCount] = useState(200);
 
     const [buttons, setButtons] = useState([
         { id: 1, text: 'All', active: true },
@@ -116,13 +117,21 @@ const LandingAssesment = () => {
                                 </TouchableOpacity>
                                 <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
                                     <TouchableOpacity onPress={goToCoinScreen}>
-                                        <Image
-                                            style={{ width: 28, height: 28, marginRight: '5%' }}
-                                            source={Images.header.coin}
-                                            resizeMode={'contain'}
-                                        />
+                                        <View>
+                                            <Image
+                                                style={{ width: 28, height: 28, marginRight: '5%', marginTop: '20%' }}
+                                                source={Images.header.coin}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Badge
+                                                style={{ position: 'absolute', top: -10, height: '20',width:'auto', right: 3, backgroundColor: '#E53777', fontSize: 12, fontWeight: '600', }}
+                                                visible={coinCount > 0}
+                                                size={18}
+                                            >
+                                                {coinCount}
+                                            </Badge>
+                                        </View>
                                     </TouchableOpacity>
-
                                     <TouchableOpacity onPress={handleOpenDrawer}>
                                         <Image
                                             style={{ width: 23, height: 23, }}
@@ -207,7 +216,7 @@ const LandingAssesment = () => {
                         </ScrollView>
                         <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '3%' }]}>
                             <TouchableOpacity style={[styles.referAndearnButton, Layout.fullWidth, Layout.paddingForCard, { height: 75, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
-                                <View style={[Layout.row, Layout.justifyContentBetween,Layout.alignItemsCenter]}>
+                                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
                                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
                                     <FontAwesome5 name="arrow-right" color={'black'} size={20} />
                                 </View>

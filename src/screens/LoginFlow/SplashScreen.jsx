@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, Image,} from 'react-native'
 import React, { useState, useEffect } from 'react'
-import { Colors, FontWeight } from '../../theme/Variables';
+import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
@@ -24,10 +24,10 @@ const SplashScreen = () => {
                 <View style={{ width: '55%', marginTop: '10%' }}>
                     <Text style={[Fonts.fontSizeExtraRegular, Fonts.fontWeightLarge, { color: Colors.white, textAlign: 'center', }]}>Know yourself!</Text>
                 </View>
-                <View style={{ width: '80%', marginTop: '10%' }}>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>Unlock Your Potential through </Text>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>Self-Awareness</Text>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>Prepare for CUET/CBSE/ICSE </Text>
+                <View style={{ width: '80%', }}>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center',opacity:Opacity.opacity }]}>Unlock Your Potential through </Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center',opacity:Opacity.opacity }]}>Self-Awareness</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center',opacity:Opacity.opacity }]}>Prepare for CUET/CBSE/ICSE </Text>
                 </View>
             </View>
         </View>

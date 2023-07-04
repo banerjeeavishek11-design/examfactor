@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, StatusBar, TouchableOpacity, Image } from 'react-native'
 import React from 'react'
-import { Colors } from '../../theme/Variables'
+import { Colors, Opacity } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { useRoute } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -57,7 +57,7 @@ const Instructions = ({ navigation }) => {
                     </View>
                     <ScrollView>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>2.1 Science  -  Thermodynamics</Text>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%' }]}>GENERAL INSTRUCTIONS</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%',opacity:Opacity.opacity }]}>GENERAL INSTRUCTIONS</Text>
                         <View style={[Layout.fullWidth, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, padding: 20, paddingTop: 10, borderRadius: 16, marginTop: 10 }]}>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Read the instruction carefully before attempting the questions</Text>
                             <View style={{ marginLeft: '2%', }}>

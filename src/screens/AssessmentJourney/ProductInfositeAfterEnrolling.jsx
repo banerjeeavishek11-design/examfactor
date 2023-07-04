@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View, Image, StatusBar,} from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
-import { Colors } from '../../theme/Variables'
+import { Colors, Opacity } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { useRoute } from '@react-navigation/native';
 import Downarrow from 'react-native-vector-icons/FontAwesome';
@@ -134,14 +134,14 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                     />
                     <View style={{ marginTop: 10 }}>
                         {/* <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{title}</Text> */}
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}>90 Days Course • English</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%',opacity:Opacity.opacity }]}>90 Days Course • English</Text>
                         <View style={[Layout.row, Layout.alignItemsCenter]}>
                             <Star name="star" color={'#FFAB48'} size={10}/>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> 4.5 •</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48', marginTop: '1%' }]}> 224 students </Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> bought this pack</Text>
                         </View>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white, marginTop: '1%' }]}>Launching on May 20, 2022</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white, marginTop: '1%',opacity:Opacity.opacity }]}>Launching on May 20, 2022</Text>
                     </View>
 
                     <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%' }]}>

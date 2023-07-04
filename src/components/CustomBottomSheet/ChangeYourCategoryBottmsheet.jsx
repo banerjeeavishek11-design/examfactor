@@ -40,7 +40,7 @@ const buttons = {
 
 const ChangeYourCategoryBottmsheet = (props) => {
 
-    const { setchangeYourCategoryBottomsheetVisible, changeYourCategoryBottomsheetVisible } = props;
+    const { setchangeYourCategoryBottomsheetVisible, changeYourCategoryBottomsheetVisible, text } = props;
     const { Layout, Images, Fonts } = useTheme();
 
     const handleSlideDown = () => {
@@ -58,7 +58,7 @@ const ChangeYourCategoryBottmsheet = (props) => {
                 <View style={styles.modalContainer}>
                     {/* Content of the bottom sheet */}
                     <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor }]}>
-                        <TouchableOpacity onPress={handleSlideDown} style={{ position: 'absolute', top: '-35',left:"98%" }}>
+                        <TouchableOpacity onPress={handleSlideDown} style={{ position: 'absolute', top: '-35', left: "98%" }}>
                             <AntDesign name="close" size={24} color="white" />
                         </TouchableOpacity>
                         <View style={styles.center}>
@@ -67,7 +67,7 @@ const ChangeYourCategoryBottmsheet = (props) => {
                             </TouchableOpacity>
                         </View>
                         <View style={{ marginTop: '5%', paddingBottom: '4%' }}>
-                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>Change your category</Text>
+                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>{text ? text : 'Change your category'}</Text>
                         </View>
                         <ScrollView contentContainerStyle={styles.scrollContentContainer} showsVerticalScrollIndicator={false}>
                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>{buttons.CUET.name}</Text>

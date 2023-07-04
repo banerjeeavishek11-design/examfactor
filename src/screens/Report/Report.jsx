@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, ScrollView, Image } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
 import { Divider, Badge, Provider } from 'react-native-paper';
-import { Colors } from '../../theme/Variables'
+import { Colors, Opacity } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { useNavigation, } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -87,7 +87,7 @@ const Report = () => {
                             </View>
                         </TouchableOpacity>
                     </View>
-                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '2%' }]}>Report: 2.1 Science  -  Thermodynamics</Text>
+                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '2%',opacity:Opacity.opacity }]}>Report: 2.1 Science  -  Thermodynamics</Text>
                     <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
                         <View style={[Layout.row, { marginTop: '2%' }]}>
                             {buttons.map((button) => (
@@ -120,7 +120,7 @@ const Report = () => {
                         <Divider style={{ marginTop: '0%' }} />
                         <View>
                             <TouchableOpacity style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween,]} onPress={goToSolutionScreen}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, paddingLeft: '3%', marginTop: '3%' }]}>VIEW SOLUTION</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, paddingLeft: '3%', marginTop: '3%', }]}>VIEW SOLUTION</Text>
                                 <AntDesign name="arrowright" size={20} style={{ paddingRight: '3%', color: Colors.buttonBackgroundColor }} />
                             </TouchableOpacity>
                         </View>
@@ -189,7 +189,7 @@ const Report = () => {
                             </View>
                         </View>
                     </View>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%' }]}>CHAPTER-WISE REPORT</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%',opacity:Opacity.opacity }]}>CHAPTER-WISE REPORT</Text>
                     <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '3%' }]}>
                         <View style={[Layout.row,]}>
                             <AntDesign name="star" color={'#FFAB48'} size={19} />
@@ -202,7 +202,7 @@ const Report = () => {
                         </View>
                     </View>
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { marginTop: '5%' }]}>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.white }]}>LEADERBOARD</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.white,opacity:Opacity.opacity }]}>LEADERBOARD</Text>
                         <TouchableOpacity onPress={goToLeaderBoardScreen}>
                             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                 <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>

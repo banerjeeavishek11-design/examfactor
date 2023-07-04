@@ -53,8 +53,6 @@ const NEOInsights = () => {
         );
     };
 
-
-
     return (
         <View style={[Layout.container]}>
             <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
@@ -62,11 +60,11 @@ const NEOInsights = () => {
                     <TouchableOpacity onPress={backToHomeScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
-                                style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'1' }}
+                                style={{ width: 7, height: 11, tintColor: Colors.streakTextColor, top: '-1' }}
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />
-                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>NEO Insights</Text>
+                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '5%' }]}>NEO Insights</Text>
                         </View>
                     </TouchableOpacity>
                 </View>
@@ -116,7 +114,7 @@ const NEOInsights = () => {
                     )}
                 </View>
             </ScrollView>
-            
+
             <TermsAndConditions setModalVisible={setModalVisible} modalVisible={modalVisible} />
         </View>
     )

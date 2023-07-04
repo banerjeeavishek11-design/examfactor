@@ -248,8 +248,8 @@ const Loginscreen = () => {
                         <Text style={[Fonts.fontSizeExtraLarge, Fonts.fontWeightLarge, { color: Colors.white, }]}>Welcome to Exam Factor!</Text>
                     </View>
                     {loginMode === 'Mobile' ? (
-                        <View style={{ width: '70%', marginTop: "3%" }}>
-                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>Share your basic details for a personalised experience</Text>
+                        <View style={{ width: '70%', }}>
+                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: Colors.shareText }]}>Share your basic details for a personalised experience</Text>
                         </View>
                     ) : (<View style={{ marginTop: '3%' }}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>Login with username & password</Text>
@@ -276,13 +276,64 @@ const Loginscreen = () => {
                         {({ handleChange, handleBlur, handleSubmit, values, errors, touched }) => (
                             <View >
                                 {loginMode === 'Mobile' ? (
+                                    <View style={{ marginTop: '6%' }}>
+                                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, styles.inputField, { paddingHorizontal: 10 }]}>
+                                            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginRight: 10, }]}>
+                                                <Text style={styles.flag}>🇮🇳</Text>
+                                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightRegular, { color: Colors.white, marginTop: '5%' }]}>+91</Text>
+                                            </View>
+                                            <TextInput
+                                                style={[
+                                                    Layout.fullWidth,
+                                                    Layout.justifyContentCenter,
+                                                    Fonts.textCenter,
+                                                    Fonts.fontSizeExtraSmall,
+                                                    {
+                                                        color: Colors.inputFieldTextColor,
+                                                        textAlign: 'left',
+                                                        paddingLeft: '0%',
+                                                        top: '.6%'
+                                                    },
+                                                ]}
+                                                keyboardType="phone-pad"
+                                                placeholder="Mobile Number"
+                                                placeholderTextColor="#94939B"
+                                                onChangeText={handleChange('mobileNumber')}
+                                                onBlur={handleBlur('mobileNumber')}
+                                                value={values.mobileNumber}
+                                            />
+                                        </View>
+                                        {errors.mobileNumber && touched.mobileNumber && (
+                                            <Text style={{ color: 'red', marginTop: 8, paddingLeft: 6 }}>{errors.mobileNumber}</Text>
+                                        )}
+                                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, styles.inputField, { paddingHorizontal: 10, marginTop: '5%' }]}>
+                                            <TextInput
+                                                style={[
+                                                    Layout.fullWidth,
+                                                    Layout.justifyContentCenter,
+                                                    Fonts.textCenter,
+                                                    Fonts.fontSizeExtraSmall,
+                                                    {
+                                                        color: Colors.inputFieldTextColor,
+                                                        textAlign: 'left',
+                                                        paddingLeft: '0%',
+                                                        top: '.6%'
+                                                    },
+                                                ]}
+                                                keyboardType="phone-pad"
+                                                placeholder="Enter referral code (optional)"
+                                                placeholderTextColor="#94939B"
+                                                onChangeText={handleChange('referralCode')}
+                                                onBlur={handleBlur('referralCode')}
+                                                value={values.referralCode}
+                                            />
+                                        </View>
+                                    </View>
+
+                                ) : (
                                     <View>
                                         <View style={{ marginTop: '6%' }}>
-                                            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, styles.inputField, { paddingHorizontal: 10 }]}>
-                                                <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginRight: 10, }]}>
-                                                    <Text style={styles.flag}>🇮🇳</Text>
-                                                    <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightRegular, { color: Colors.white, marginTop: '5%' }]}>+91</Text>
-                                                </View>
+                                            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, styles.inputField, { paddingHorizontal: 10, }]}>
                                                 <TextInput
                                                     style={[
                                                         Layout.fullWidth,
@@ -296,88 +347,39 @@ const Loginscreen = () => {
                                                             top: '.6%'
                                                         },
                                                     ]}
-                                                    keyboardType="phone-pad"
-                                                    placeholder="Mobile Number"
+                                                    placeholder="Username"
                                                     placeholderTextColor="#94939B"
-                                                    onChangeText={handleChange('mobileNumber')}
-                                                    onBlur={handleBlur('mobileNumber')}
-                                                    value={values.mobileNumber}
+                                                    onChangeText={handleChange('username')}
+                                                    onBlur={handleBlur('username')}
+                                                    value={values.username}
                                                 />
                                             </View>
-                                            {errors.mobileNumber && touched.mobileNumber && (
-                                                <Text style={{ color: 'red', marginTop: 8, paddingLeft: 6 }}>{errors.mobileNumber}</Text>
-                                            )}
-
-
-                                            <View style={{ marginTop: '5%' }}>
-                                                <TextInput
-                                                    style={[
-                                                        styles.inputField,
-                                                        Layout.fullWidth,
-                                                        Layout.justifyContentCenter,
-                                                        Fonts.textCenter,
-                                                        Fonts.fontSizeExtraSmall,
-                                                        {
-                                                            color: Colors.inputFieldTextColor,
-                                                            textAlign: 'left',
-                                                            paddingLeft: '3%',
-                                                        },
-                                                    ]}
-                                                    keyboardType="phone-pad"
-                                                    placeholder="Enter referral code (optional)"
-                                                    placeholderTextColor="#94939B"
-                                                    onChangeText={handleChange('referralCode')}
-                                                    onBlur={handleBlur('referralCode')}
-                                                    value={values.referralCode}
-                                                />
-                                            </View>
-                                        </View>
-                                    </View>
-                                ) : (
-                                    <View>
-                                        <View style={{ marginTop: '6%' }}>
-                                            <TextInput
-                                                style={[
-                                                    styles.inputField,
-                                                    Layout.fullWidth,
-                                                    Layout.justifyContentCenter,
-                                                    Fonts.textCenter,
-                                                    Fonts.fontSizeExtraSmall,
-                                                    {
-                                                        color: Colors.textGray,
-                                                        textAlign: 'left',
-                                                        paddingLeft: '3%',
-                                                    },
-                                                ]}
-                                                placeholder="Username"
-                                                placeholderTextColor="#94939B"
-                                                onChangeText={handleChange('username')}
-                                                onBlur={handleBlur('username')}
-                                                value={values.username}
-                                            />
                                             {errors.username && touched.username && (
                                                 <Text style={{ color: 'red', marginTop: 8, paddingLeft: 6 }}>{errors.username}</Text>
                                             )}
                                             <View style={{ marginTop: '5%' }}>
-                                                <TextInput
-                                                    style={[
-                                                        styles.inputField,
-                                                        Layout.justifyContentCenter,
-                                                        Fonts.textCenter,
-                                                        Fonts.fontSizeExtraSmall,
-                                                        {
-                                                            color: Colors.textGray,
-                                                            textAlign: 'left',
-                                                            paddingLeft: '3%',
-                                                        },
-                                                    ]}
-                                                    placeholder="Password"
-                                                    placeholderTextColor="#94939B"
-                                                    secureTextEntry={true}
-                                                    onChangeText={handleChange('password')}
-                                                    onBlur={handleBlur('password')}
-                                                    value={values.password}
-                                                />
+                                                <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, styles.inputField, { paddingHorizontal: 10, }]}>
+                                                    <TextInput
+                                                        style={[
+                                                            Layout.fullWidth,
+                                                            Layout.justifyContentCenter,
+                                                            Fonts.textCenter,
+                                                            Fonts.fontSizeExtraSmall,
+                                                            {
+                                                                color: Colors.inputFieldTextColor,
+                                                                textAlign: 'left',
+                                                                paddingLeft: '0%',
+                                                                top: '.6%'
+                                                            },
+                                                        ]}
+                                                        placeholder="Password"
+                                                        placeholderTextColor="#94939B"
+                                                        secureTextEntry={true}
+                                                        onChangeText={handleChange('password')}
+                                                        onBlur={handleBlur('password')}
+                                                        value={values.password}
+                                                    />
+                                                </View>
                                                 {errors.password && touched.password && (
                                                     <Text style={{ color: 'red', marginTop: 8, paddingLeft: 6 }}>{errors.password}</Text>
                                                 )}
@@ -442,7 +444,7 @@ const Loginscreen = () => {
                                         style={[
                                             styles.smallBtn,
                                             Layout.justifyContentCenter,
-                                            { height: 48, borderRadius: 12, marginTop: '6%' },
+                                            { height: 48, borderRadius: 12, marginTop: '4%' },
                                         ]}
                                         onPress={handleSubmit}
                                     >

@@ -3,19 +3,20 @@ import React, { useState } from 'react'
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
+import { Badge } from 'react-native-paper';
 
 const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
+    const [coinCount, setCoinCount] = useState(200);
 
     const handleOpenDrawer = () => {
         navigation.dispatch(DrawerActions.openDrawer());
     };
-
     return (
         <View>
-            <View style={[Layout.paddingForFullScreen]}>
-                <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display,]}>
+            <View style={[Layout.paddingForFullScreen, { paddingTop: '2%',paddingBottom:'2%' }]}>
+                <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display, { marginTop: '2%' }]}>
                     <TouchableOpacity onPress={openCategoryBottomSheet}>
                         <View style={[Layout.row]}>
                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.white }]}>CUET Science</Text>
@@ -29,11 +30,20 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
 
                     <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
                         <TouchableOpacity onPress={goToCoinScreen}>
-                            <Image
-                                style={{ width: 28, height: 28, marginRight: '5%' }}
-                                source={Images.header.coin}
-                                resizeMode={'contain'}
-                            />
+                            <View>
+                                <Image
+                                    style={{ width: 28, height: 28, marginRight: '5%', marginTop: '20%' }}
+                                    source={Images.header.coin}
+                                    resizeMode={'contain'}
+                                />
+                                <Badge
+                                    style={{ position: 'absolute', top: -2, right: 3, backgroundColor: '#E53777', fontSize: 12, fontWeight: '600', }}
+                                    visible={coinCount > 0}
+                                    size={22}
+                                >
+                                    {coinCount}
+                                </Badge>
+                            </View>
                         </TouchableOpacity>
 
                         <TouchableOpacity onPress={handleOpenDrawer}>
@@ -74,6 +84,8 @@ const styles = StyleSheet.create({
     },
     activeButtonText: {
         color: '#27D4FA',
-    },
-
+    }
 })
+
+
+

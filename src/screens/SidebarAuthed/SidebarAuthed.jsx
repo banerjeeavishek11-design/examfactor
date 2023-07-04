@@ -278,7 +278,7 @@ import React, { useState } from 'react'
 import { DrawerContent, DrawerContentScrollView, DrawerItem, } from '@react-navigation/drawer';
 import { DrawerActions } from '@react-navigation/native';
 import { useTheme } from '../../hooks';
-import { Colors, } from '../../theme/Variables';
+import { Colors, Opacity, } from '../../theme/Variables';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { TouchableOpacity } from 'react-native-gesture-handler';
@@ -312,7 +312,7 @@ const SidebarUnAuthed = (props) => {
             <View>
                 <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
             </View>
-            <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, Layout.paddingForFullScreen]}>
+            <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
                 <TouchableOpacity onPress={closeDrawer}>
                     <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                         <Image
@@ -324,20 +324,7 @@ const SidebarUnAuthed = (props) => {
                     </View>
                 </TouchableOpacity>
             </View>
-            <DrawerContentScrollView {...props} contentContainerStyle={{ paddingLeft: '4%', paddingRight: '4%', paddingTop: '4%', paddingBottom: '5%' }}>
-                {/* <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex' }]}>
-                    <TouchableOpacity onPress={closeDrawer}>
-                        <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
-                            <Image
-                                style={{ width: 7, height: 11, top: '-1' }}
-                                source={Images.header.backArrow}
-                                resizeMode={'contain'}
-                            />
-                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>Profile</Text>
-                        </View>
-                    </TouchableOpacity>
-                </View> */}
-
+            <DrawerContentScrollView {...props} contentContainerStyle={{ paddingLeft: '4%', paddingRight: '4%', paddingTop: '4%', paddingBottom: '2%' }}>
                 <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 75, }]} onPress={goToProfileDetailsScreen}>
                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                         <View style={{ height: '50', width: 50, borderRadius: 100, backgroundColor: 'gray', justifyContent: 'center', alignItems: 'center' }}>
@@ -361,7 +348,7 @@ const SidebarUnAuthed = (props) => {
                     </View>
                 </TouchableOpacity>
 
-                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%' }]}>SUBSCRIPTIONS</Text>
+                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity }]}>SUBSCRIPTIONS</Text>
                 <View style={[styles.planCard, Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]}>
                     <View style={[styles.backgroundContainerStar, Layout.top0, Layout.right0]}>
                         <ImageBackground
@@ -385,7 +372,7 @@ const SidebarUnAuthed = (props) => {
                         </View>
                     </View>
                 </View>
-                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%' }]}>WALLET</Text>
+                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity }]}>WALLET</Text>
 
                 <View style={[styles.reedemCard, Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]}>
                     <View style={[styles.backgroundContainerCoin, Layout.top0, Layout.right0]}>
@@ -414,18 +401,17 @@ const SidebarUnAuthed = (props) => {
                         </View>
                     </View>
                 </View>
-
-                <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                    <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
-                        <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
+                <View style={{ marginTop: '5%' }}>
+                    <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.referAndEarnButton, borderRadius: 16, height: '67', paddingTop: '2%' }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
+                        <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween]}>
                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
-                            <FontAwesome5 name="arrow-right" color={'black'} size={20} style={{ marginRight: '2%' }} />
+                            <FontAwesome5 name="arrow-right" color={'black'} size={20} />
                         </View>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
                     </TouchableOpacity>
                 </View>
 
-                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%' }]}>HELP & SUPPORT</Text>
+                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity }]}>HELP & SUPPORT</Text>
                 <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '3%', }]}>
                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                         <Image
@@ -446,7 +432,7 @@ const SidebarUnAuthed = (props) => {
                         </View>
                     </View>
                 </View>
-                <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '5%', }]} onPress={goToSupportScreen}>
+                <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '3%', }]} onPress={goToSupportScreen}>
                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                         <Image
                             style={{ width: 38, height: 38, }}
@@ -466,7 +452,7 @@ const SidebarUnAuthed = (props) => {
                         </View>
                     </View>
                 </TouchableOpacity>
-                <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '5%', }]} onPress={goToAppGuideScreen}>
+                <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '3%', }]} onPress={goToAppGuideScreen}>
                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                         <Image
                             style={{ width: 38, height: 38, }}
@@ -490,7 +476,7 @@ const SidebarUnAuthed = (props) => {
                     <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightRegular, { color: Colors.buttonTextColor, textAlign: 'center' }]}>LOGOUT</Text>
                 </TouchableOpacity>
                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.buttonTextColor, marginTop: '5%' }]}>Terms of use    Privacy policy </Text>
-                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.textGray, marginTop: '5%' }]}>APP VERSION 1.2.43432 </Text>
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.textGray, marginTop: '1%' }]}>APP VERSION 1.2.43432 </Text>
             </DrawerContentScrollView>
         </View>
 

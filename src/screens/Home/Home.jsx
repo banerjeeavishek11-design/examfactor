@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, StatusBar, Dimensions, TouchableOpacity, ScrollView, Image, ImageBackground } from 'react-native'
 import React, { useState } from 'react'
-import { Colors } from '../../theme/Variables';
+import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { Header, SubjectDetailsCarousel, TestimonialsCarousel, Blogscarousel, Concentrix, Progressbar, NewStory, ReferandearnBottomsheet, ChangeYourCategoryBottomSheet } from '../../components'
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
@@ -124,7 +124,7 @@ const Home = () => {
                             </View>
                         ))}
                     </ScrollView> */}
-                    <View style={{}}>
+                    <View>
                         <NewStory />
                     </View>
 
@@ -143,7 +143,7 @@ const Home = () => {
                         <SubjectDetailsCarousel />
                     </View>
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '8%' }]}>
-                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>SUBJECT LEVEL PREPAREDNESS</Text>
+                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, opacity: Opacity.opacity }]}>SUBJECT LEVEL PREPAREDNESS</Text>
                         <TouchableOpacity onPress={goToSubjectInsightsScreen}>
                             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                 <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE DETAILS</Text>
@@ -155,15 +155,24 @@ const Home = () => {
                             </View>
                         </TouchableOpacity>
                     </View>
-                    <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, Layout.autoHeight,]}>
+                    {/* <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, { height: '300' }]}>
                         <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white, marginTop: '5%' }]}>Physics</Text>
-                        <View style={{ marginTop: '3%' }}>
+                        <View style={{ marginTop: '2%' }}>
                             <Concentrix score={scoreCredit} />
                         </View>
                         <Progressbar percentage={progressPercentage} newData="New Data Text" />
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>CHECK YOUR SCORE</Text>
+                    </View> */}
+                    <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, { height: '300' }]}>
+                        <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white, marginTop: '5%' }]}>Physics</Text>
+                        <View style={{ marginTop: '3%' }}>
+                            <Concentrix />
+                        </View>
+                        <Progressbar percentage={progressPercentage} />
+                        <TouchableOpacity style={{top: '-12%'}}>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor,}]}>CHECK YOUR SCORE</Text>
+                        </TouchableOpacity>
                     </View>
-
                     <View style={[styles.progresJourneyView, Layout.justifyContentCenter, Layout.fullWidth, Layout.paddingForCard,]}>
                         <View style={styles.calloutArrow2} />
                         <View style={styles.calloutArrow} />
@@ -206,21 +215,9 @@ const Home = () => {
                         </View>
                     </View>
 
-                    {/* <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '8%' }]}>
-                        <TouchableOpacity style={[styles.referAndearnButton, Layout.fullWidth, Layout.paddingForCard, { height: 75, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
-                            <View>
-                                <View style={[Layout.row, Layout.justifyContentBetween,]}>
-                                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
-                                    <FontAwesome5 name="arrow-right" color={'black'} size={20} />
-                                </View>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
-                            </View>
-                        </TouchableOpacity>
-                    </View> */}
-
-                    <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 70, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
-                            <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
+                    <View style={{ marginTop: '8%' }}>
+                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.referAndEarnButton, borderRadius: 16, height: '67', paddingTop: '2%' }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
+                            <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween]}>
                                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
                                 <FontAwesome5 name="arrow-right" color={'black'} size={20} />
                             </View>
@@ -304,7 +301,7 @@ const Home = () => {
                             </View>
                         </View>
                     </View>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '10%' }]}>{offersDetails.PRODUCT_PURCHASED.name}</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '10%',opacity:Opacity.opacity }]}>{offersDetails.PRODUCT_PURCHASED.name}</Text>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                         {offersDetails.PRODUCT_PURCHASED.card.map((item) => (
                             <View style={styles.offersCard} key={item.id}>
@@ -349,7 +346,7 @@ const Home = () => {
                                     <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, }]}>Redeem your coins to buy assessment tests!</Text>
                                 </View>
                                 <View style={{ width: '42%' }}>
-                                    <TouchableOpacity style={[styles.button,]} onPress={()=>navigation.navigate('LandingAssessment')}>
+                                    <TouchableOpacity style={[styles.button,]} onPress={() => navigation.navigate('LandingAssessment')}>
                                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
                                     </TouchableOpacity>
                                 </View>
@@ -357,13 +354,13 @@ const Home = () => {
                         </View>
                     </View>
 
-                    <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '8%' }]}>TESTIMONIALS</Text>
+                    <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '8%',opacity:Opacity.opacity }]}>TESTIMONIALS</Text>
                     <View style={{ marginTop: '5%' }}>
                         <TestimonialsCarousel rating={rating} />
                     </View>
 
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '8%' }]}>
-                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>BLOGS</Text>
+                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white,opacity:Opacity.opacity }]}>BLOGS</Text>
                         <TouchableOpacity >
                             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                 <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE DETAILS</Text>
@@ -382,7 +379,7 @@ const Home = () => {
                 </View>
             </ScrollView>
             <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
-            <ChangeYourCategoryBottomSheet setchangeYourCategoryBottomsheetVisible={setchangeYourCategoryBottomsheetVisible} changeYourCategoryBottomsheetVisible={changeYourCategoryBottomsheetVisible} />
+            <ChangeYourCategoryBottomSheet setchangeYourCategoryBottomsheetVisible={setchangeYourCategoryBottomsheetVisible} changeYourCategoryBottomsheetVisible={changeYourCategoryBottomsheetVisible} text={"Change your goal"} />
         </View >
     )
 }

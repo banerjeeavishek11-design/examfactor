@@ -20,7 +20,7 @@ const Leaderboard = () => {
     }
     return (
         <View style={[Layout.container]}>
-            <View style={[Layout.paddingForFullScreen,]}>
+            <View style={[Layout.paddingForFullScreen,{paddingBottom:'0%'}]}>
                 <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,]}>
                     <TouchableOpacity onPress={backToReportScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>

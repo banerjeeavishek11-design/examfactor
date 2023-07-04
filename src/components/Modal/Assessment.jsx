@@ -26,7 +26,7 @@ const Questions = (props) => {
     const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] = useState(false);
 
     const goToInstructionsScreen = () => {
-        navigation.navigate('Instructions')
+        navigation.goBack()
     }
 
     const handleClick = (value) => {
@@ -62,9 +62,11 @@ const Questions = (props) => {
                     <Cross name="close" color={'gray'} size={28} onPress={goToInstructionsScreen} />
                     <View style={[Layout.alignItemsCenter, Layout.justifyContentBetween, Layout.row, { width: '55%', height: 'auto', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 16, padding: 10 }]}>
                         <Timer />
-                        <TouchableOpacity style={[styles.finishBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} onPress={() => setFinishAssessmentBottomSheet(true)}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>FINISH</Text>
-                        </TouchableOpacity>
+                        <View>
+                            <TouchableOpacity style={[styles.button,]} onPress={() => setFinishAssessmentBottomSheet(true)}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>FINISH</Text>
+                            </TouchableOpacity>
+                        </View>
                     </View>
                 </View>
                 <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '8%' }]}>Mathematics Mock Test</Text>
@@ -72,7 +74,7 @@ const Questions = (props) => {
                     <TouchableOpacity onPress={() => setQuestionGridBottomSheet(true)}>
                         <View style={[Layout.row]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Section 1 - Question 7/50</Text>
-                            <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '3%',top:'0%' }} />
+                            <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '3%', top: '0%' }} />
                         </View>
                     </TouchableOpacity>
 
@@ -84,7 +86,7 @@ const Questions = (props) => {
                     <View style={[Layout.alignItemsCenter, { width: '22%', height: '25', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 8, padding: 5, }]}>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, }]}>+ 2 marks</Text>
                     </View>
-                    <View style={[Layout.alignItemsCenter, { width: '22%', height: '25', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 8, padding: 5,marginLeft:'2%' }]}>
+                    <View style={[Layout.alignItemsCenter, { width: '22%', height: '25', backgroundColor: Colors.categoryScreenbuttonBackgroundColor, borderRadius: 8, padding: 5, marginLeft: '2%' }]}>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, }]}>- 1 mark</Text>
                     </View>
                 </View>
@@ -194,17 +196,15 @@ const styles = StyleSheet.create({
         backgroundColor: '#DDDDDD',
         padding: 10,
     },
-    finishBtn: {
-        width: '50%',
-        height: 32,
-        borderRadius: 9
+    button: {
+        backgroundColor: Colors.buttonBackgroundColor,
+        padding: 5,
+        paddingTop: '7',
+        borderRadius: 9,
+        paddingLeft: 25,
+        paddingRight: 25,
+        alignItems: 'center',
     },
-    // footerContainer: {
-    //     // position: 'absolute',
-    //     bottom: 0,
-    //     left: 0,
-    //     right: 0,
-    // },
     previousAndNextBtn: {
         width: '49%',
         height: 50,

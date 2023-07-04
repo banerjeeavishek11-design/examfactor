@@ -37,7 +37,7 @@ const ReportsChart = () => {
         const centerX = 100; // X-coordinate of the center of the circle
         const centerY = 100; // Y-coordinate of the center of the circle
         const radius = 80; // Radius of the circle
-        const strokeWidth = 15; // Width of the donut
+        const strokeWidth = 10; // Width of the donut
 
         return angles.map((angle, index) => {
             const startAngle = index === 0 ? -Math.PI / 2 : cumulativeAngles[index - 1] - Math.PI / 2;

@@ -50,10 +50,10 @@ const Coins = () => {
                 <View style={[Layout.paddingForFullScreen]}>
                     <View style={[Layout.alignItemsCenter]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontSizeTiny, Layout.textAlignCenter, { color: Colors.white, }]}>Welcome!</Text>
-                        <View style={[Layout.alignItemsCenter, Layout.justifyContentCenter, { width: '61', height: '61', marginTop: '1%', backgroundColor: Colors.buttonBackgroundColor, borderRadius: 50, }]}>
+                        <View style={[Layout.alignItemsCenter, Layout.justifyContentCenter, { width: '61', height: '61', marginTop: '1%', backgroundColor: Colors.CardBackgroundColor, borderRadius: 50, }]}>
                             <Image
                                 style={{ width: 61, height: 61, }}
-                                source={Images.homeScreen.user}
+                                source={Images.profile.adduserImage}
                                 resizeMode={'contain'}
                             />
                         </View>
@@ -89,8 +89,6 @@ const Coins = () => {
                                         </View>
                                     </View>
                                 </View>
-
-
                             </View>
                             <Image
                                 style={{ width: 31, height: 31, position: 'absolute', right: 0 }}
@@ -170,27 +168,17 @@ const Coins = () => {
                             <View style={{ width: '60%' }}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Redeem your coins to buy assessment tests!</Text>
                             </View>
-                            <TouchableOpacity style={[styles.button,]} onPress={()=>navigation.navigate('BottomTabNavigator')}>
+                            <TouchableOpacity style={[styles.button,]} onPress={() => navigation.navigate('BottomTabNavigator')}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
                             </TouchableOpacity>
                         </View>
                     </View>
 
-                    {/* <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 67, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]}  onPress={() => setreferAndEarnBottomsheetVisible(true)}>
-                            <View style={[Layout.row, Layout.justifyContentBetween, { marginRight: '3%' }]}>
+                    <View style={{ marginTop: '5%' }}>
+                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.referAndEarnButton, borderRadius: 16, height: '67', paddingTop: '2%' }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
+                            <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween]}>
                                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
-                                <FontAwesome5 name="arrow-right" color={'black'} size={20} style={{ marginRight: '2%' }} />
-                            </View>
-                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
-                        </TouchableOpacity>
-                    </View> */}
-
-                    <View style={[Layout.justifyContentCenter, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { height: 70, backgroundColor: Colors.referAndEarnButton, borderRadius: 16, }]} onPress={() => setreferAndEarnBottomsheetVisible(true)}>
-                            <View style={[Layout.row, Layout.justifyContentBetween,Layout.alignItemsCenter, { marginRight: '3%' }]}>
-                                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>Refer & Earn 100 coins</Text>
-                                <FontAwesome5 name="arrow-right" color={'black'} size={20} style={{ marginRight: '2%' }} />
+                                <FontAwesome5 name="arrow-right" color={'black'} size={20} />
                             </View>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>Invite your friends today!</Text>
                         </TouchableOpacity>

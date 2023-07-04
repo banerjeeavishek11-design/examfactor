@@ -75,8 +75,9 @@ export const Colors = {
   referAndEarnButton: '#F0C654',
   //Login
   inputFieldTextColor: '#94939B',
-  leaderBoardCellBackgroundColor:'#2C2C39',
-  coinsScreenMembersText:'#69788C'
+  leaderBoardCellBackgroundColor: '#2C2C39',
+  coinsScreenMembersText: '#69788C',
+  shareText:'#8F8F94'
 };
 
 export const NavigationColors: Partial<ThemeNavigationColors> = {
@@ -125,12 +126,16 @@ export const FontWeight = {
 // export const BorderWidth = [
 
 // ]
-
+export const Opacity = {
+  opacity: 0.6,
+  tinyOpacity:0.6
+}
 
 export default {
   Colors,
   NavigationColors,
   FontSize,
   MetricsSizes,
-  FontWeight
+  FontWeight,
+  Opacity
 };

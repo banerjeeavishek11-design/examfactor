@@ -62,7 +62,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                         <View style={[styles.arrowView, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor, }]} key={ele.id}>
                             <TouchableOpacity onPress={() => toggleExpanded(ele.id)}>
                                 <View style={[Layout.row, Layout.justifyContentBetween]}>
+                                    <View style={{width:'95%'}}>
                                     <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>{ele.title}</Text>
+
+                                    </View>
                                     {(expanded && buttonId === ele.id) ? <FontAwesome name="angle-up" color={'#27D4FA'} size={20} style={{ bottom: 3,color:Colors.buttonTextColor }} /> : <FontAwesome name="angle-down" color={'#27D4FA'} size={20} style={{color:Colors.buttonTextColor }}/>}
                                 </View>
                                 <View>
