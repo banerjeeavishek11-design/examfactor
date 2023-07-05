@@ -10,7 +10,8 @@ export { default as FinishAssessmentBottomSheet } from './CustomBottomSheet/Fini
 export { default as QuestionGridBottomSheet } from './CustomBottomSheet/QuestionGridBottomSheet';
 export { default as BookmarkAndReportBottomSheet } from './CustomBottomSheet/BookmarkAndReportBottomSheet';
 export { default as EditProfileDetailsBottomSheet } from './CustomBottomSheet/EditProfileDetailsBottomSheet';
-export { default as EditAcademicDetailsBottomSheet } from './CustomBottomSheet/EditAcademicDetailsBottomSheet'
+export { default as EditAcademicDetailsBottomSheet } from './CustomBottomSheet/EditAcademicDetailsBottomSheet';
+export { default as RateUsBotttomSheet } from './CustomBottomSheet/RateUsBottomSheet'
 export { default as Circularprogressbar } from './CircularProgressBar/Circularprogressbar';
 export { default as ChapterStepper } from './Stepper/ChapterStepper';
 export { default as SubjectDetailsCarousel } from './Carousel/SubjectDetailsCarousel';

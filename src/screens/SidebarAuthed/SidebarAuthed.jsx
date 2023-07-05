@@ -283,12 +283,13 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
-import { ReferandearnBottomsheet } from '../../components';
+import { ReferandearnBottomsheet, RateUsBotttomSheet } from '../../components';
 
 const SidebarUnAuthed = (props) => {
     const { Fonts, Layout, Images, } = useTheme();
     const navigation = useNavigation();
     const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
+    const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false)
 
     const closeDrawer = () => {
         navigation.dispatch(DrawerActions.closeDrawer());
@@ -311,6 +312,7 @@ const SidebarUnAuthed = (props) => {
         <View style={[Layout.container]}>
             <View>
                 <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
+                <RateUsBotttomSheet setRateUsBottomsheet={setRateUsBottomsheet} rateUsBottomSheet={rateUsBottomSheet}/>
             </View>
             <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
                 <TouchableOpacity onPress={closeDrawer}>
@@ -412,7 +414,8 @@ const SidebarUnAuthed = (props) => {
                 </View>
 
                 <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity }]}>HELP & SUPPORT</Text>
-                <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '3%', }]}>
+
+                <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '3%', }]} onPress={() => setRateUsBottomsheet(true)}>
                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                         <Image
                             style={{ width: 38, height: 38, }}
@@ -431,7 +434,8 @@ const SidebarUnAuthed = (props) => {
                             />
                         </View>
                     </View>
-                </View>
+                </TouchableOpacity>
+
                 <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '3%', }]} onPress={goToSupportScreen}>
                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                         <Image
@@ -452,6 +456,7 @@ const SidebarUnAuthed = (props) => {
                         </View>
                     </View>
                 </TouchableOpacity>
+
                 <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 72, marginTop: '3%', }]} onPress={goToAppGuideScreen}>
                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                         <Image

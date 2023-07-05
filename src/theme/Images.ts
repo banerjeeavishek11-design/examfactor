@@ -87,8 +87,11 @@ export default function ({ }: ThemeVariables) {
       supportUs: require('./assets/images/supportus.png'),
       appGuide: require('./assets/images/appguide.png'),
       profileDetails: require('./assets/images/profiledetails.png'),
-      youtubeScreen:require('./assets/images/mask.png'),
-      adduserImage:require('./assets/images/adduserprofile.png')
+      youtubeScreen: require('./assets/images/mask.png'),
+      adduserImage: require('./assets/images/adduserprofile.png'),
+      rateUsStar: require('./assets/images/rateusstar.png'),
+      smileEmoji: require('./assets/images/smileemoji.png'),
+      sadEmoji: require('./assets/images/sademoji.png')
     },
     report: {
       score: require('./assets/images/score.png'),

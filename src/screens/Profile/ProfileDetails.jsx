@@ -1,54 +1,70 @@
-import { StyleSheet, Text, View, Image, Button } from 'react-native';
+import { StyleSheet, Text, View, Image, Modal } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Divider } from 'react-native-paper';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Divider, Button } from 'react-native-paper';
 import { EditProfileDetailsBottomSheet, EditAcademicDetailsBottomSheet } from '../../components'
-// import ImagePicker from 'react-native-image-picker';
+import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 
 const ProfileDetails = () => {
     const { Layout, Images, Fonts } = useTheme();
+    const getImage = Images.profile.adduserImage
     const navigation = useNavigation();
     const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] = useState(false)
     const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] = useState(false)
-    const [imageSource, setImageSource] = useState(null);
+    const [selectImage, setSelectImage] = useState(getImage);
+    // const [modalVisible, setModalVisible] = useState(false);
 
     const goToProfileScreen = () => {
         navigation.goBack()
     }
 
+    useEffect(() => {
+        setSelectImage(getImage)
+    }, [])
 
-    // const selectImage = () => {
-    //     const options = {
-    //         title: 'Select Profile Image',
-    //         cancelButtonTitle: 'Cancel',
-    //         takePhotoButtonTitle: 'Take Photo',
-    //         chooseFromLibraryButtonTitle: 'Choose from Library',
-    //         mediaType: 'photo',
+    const imagePicker = () => {
+        let options = {
+            storageOptions: {
+                path: 'image'
+            },
+        };
+        launchImageLibrary(options, response => {
+            if (response && response.assets && response.assets.length > 0) {
+                setSelectImage(response.assets[0].uri);
+                // console.log(response.assets[0].uri);
+            }
+        });
+    }
+
+    // const imagePicker = (option) => {
+    //     let options = {
     //         storageOptions: {
-    //             skipBackup: true,
-    //             path: 'images',
+    //             path: 'image'
     //         },
     //     };
-
-    //     ImagePicker.launchImageLibrary(options, (response) => {
-    //         if (response.didCancel) {
-    //             console.log('User cancelled image picker');
-    //         } else if (response.error) {
-    //             console.log('ImagePicker Error: ', response.error);
-    //         } else {
-    //             const source = { uri: response.uri };
-    //             setImageSource(source);
-    //         }
-    //     });
-    //     // ImagePicker.launchImageLibrary
+    //     if (option === 'camera') {
+    //         launchCamera(options, response => {
+    //             if (response && response.assets && response.assets.length > 0) {
+    //                 setSelectImage(response.assets[0].uri);
+    //                 console.log(response.assets[0].uri);
+    //             }
+    //             setModalVisible(false);
+    //         });
+    //     } else if (option === 'gallery') {
+    //         launchImageLibrary(options, response => {
+    //             if (response && response.assets && response.assets.length > 0) {
+    //                 setSelectImage(response.assets[0].uri);
+    //                 console.log(response.assets[0].uri);
+    //             }
+    //             setModalVisible(false);
+    //         });
+    //     }
     // };
-
-
-
 
     return (
         <View style={[Layout.container]}>
@@ -68,25 +84,62 @@ const ProfileDetails = () => {
                     </View>
                     <View style={[Layout.alignItemsCenter]}>
                         <View style={[{ width: 80, height: 80, backgroundColor: Colors.CardBackgroundColor, borderRadius: 100, alignItems: 'center' }]}>
-                            <Image
-                                style={[{ width: 80, height: 80, }]}
-                                source={Images.profile.adduserImage}
-                                // source={{ uri: 'https://cdn3.iconfinder.com/data/icons/3d-printing-icon-set/512/User.png' }}
-                                resizeMode={'contain'}
-                            />
-                        </View>
+                            {selectImage === getImage ? (
+                                <Image
+                                    style={[{ width: 80, height: 80, borderRadius: 100 }]}
+                                    source={selectImage}
+                                    resizeMode={'cover'}
+                                />
+                            ) : (
+                                <Image
+                                    style={[{ width: 80, height: 80, borderRadius: 100 }]}
+                                    source={{ uri: selectImage }}
+                                    resizeMode={'cover'}
+                                />
+                            )}
 
+                        </View>
                     </View>
                     <View style={[Layout.alignItemsCenter]}>
-                        <TouchableOpacity style={[Layout.alignItemsCenter, { width: '60%', marginTop: '2%' }]}>
+                        <TouchableOpacity style={[Layout.alignItemsCenter, { width: '60%', marginTop: '2%' }]} onPress={imagePicker}>
                             <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.buttonTextColor }]}>Add Image</Text>
                         </TouchableOpacity>
                     </View>
 
-                    {/* <View>
-                        {imageSource && <Image source={imageSource} style={{ width: 200, height: 200 }} />}
-                        <Button title="Add Image" onPress={selectImage} />
+                    {/* <View style={[Layout.alignItemsCenter]}>
+                        <TouchableOpacity style={[Layout.alignItemsCenter, { width: '60%', marginTop: '2%' }]} onPress={() => setModalVisible(true)}>
+                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.buttonTextColor }]}>Add Image</Text>
+                        </TouchableOpacity>
                     </View> */}
+                    {/* <Modal
+                        visible={modalVisible}
+                        animationType="slide"
+                        transparent={true}
+                    >
+                        <View style={styles.modalContainer}>
+                            <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor, }]}>
+                                <TouchableOpacity onPress={() => setModalVisible(flase)} style={{ position: 'absolute', left: "98%" }}>
+                                    <AntDesign name="close" size={24} color="white" />
+                                </TouchableOpacity>
+                                <View style={styles.center}>
+                                    <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
+                                        <AntDesign name="minus" size={24} color="#2F2B3A" />
+                                    </TouchableOpacity>
+                                </View>
+                                <View style={[Layout.row, Layout.justifyContentBetween, { marginTop: '10%' }]}>
+                                    <Button icon="camera" mode="contained" onPress={() => imagePicker('camera')} style={{ width: '45%' }}>
+                                        CAMERA
+                                    </Button>
+                                    <Button icon="camera" mode="contained" onPress={() => imagePicker('gallery')} style={{ width: '45%' }}>
+                                        GALLARY
+                                    </Button>
+                                </View>
+                                <Button mode="contained" onPress={() => setModalVisible(false)} style={{ width: '100%', backgroundColor: 'red', marginTop: '30%' }}>
+                                    CANCEL
+                                </Button>
+                            </View>
+                        </View>
+                    </Modal> */}
 
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity }]}>REGISTERED PHONE NUMBER</Text>
                     <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%' }]}>
@@ -191,4 +244,44 @@ const ProfileDetails = () => {
 
 export default ProfileDetails
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+    container: {
+        // flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    modalContainer: {
+        flex: 1,
+        justifyContent: 'flex-end',
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    },
+    bottomSheetContent: {
+        height: 300,
+        borderTopLeftRadius: 10,
+        borderTopRightRadius: 10,
+    },
+    center: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    slideIndicator: {
+        width: 88,
+        height: 8,
+        backgroundColor: '#2F2B3A',
+        borderRadius: 20,
+        alignSelf: 'center',
+    },
+
+    button: {
+        backgroundColor: Colors.buttonBackgroundColor,
+        padding: 10,
+        paddingTop: '11',
+        borderRadius: 9,
+        alignItems: 'center',
+    },
+})
+
+
+
+// 'https://cdn3.iconfinder.com/data/icons/3d-printing-icon-set/512/User.png'

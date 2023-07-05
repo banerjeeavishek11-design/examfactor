@@ -97,8 +97,6 @@ const styles = StyleSheet.create({
     },
     bottomSheetContent: {
         height: 400,
-        // borderTopWidth: 1,
-        // borderTopColor: Colors.white,
         borderTopLeftRadius: 10,
         borderTopRightRadius: 10,
     },
@@ -113,13 +111,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#2F2B3A',
         borderRadius: 20,
         alignSelf: 'center',
-        // marginTop: '3%'
     },
-    // line: {
-    //     borderBottomWidth: 1,
-    //     borderBottomColor: '#fff',
-    //     marginVertical: 10,
-    //   },
     line: {
         position: 'absolute',
         top: '70%',
@@ -128,15 +120,6 @@ const styles = StyleSheet.create({
         borderBottomWidth: 1,
         borderBottomColor: 'white',
     },
-    // smallBtn: {
-    //     height: 32,
-    //     borderRadius: 9,
-    //     backgroundColor: Colors.buttonBackgroundColor,
-    //     paddingLeft: 20,
-    //     paddingRight: 20,
-    //     alignItems: 'center',
-    //     justifyContent: 'center',
-    // },
     button: {
         backgroundColor: Colors.buttonBackgroundColor,
         padding: 10,
