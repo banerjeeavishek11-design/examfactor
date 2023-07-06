@@ -29,4 +29,4 @@ export { default as ChapterwisePreparationScreen } from './Report/ChapterwisePre
 export { default as SolutionScreen } from './AssessmentJourney/Solution';
 export { default as SuppportScreen } from './Profile/SupportScreen';
 export { default as AppGuideScreen } from './Profile/AppGuideScreen';
-
+export { default as ApiScreen } from './Report/ApiScreen';

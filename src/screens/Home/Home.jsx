@@ -98,6 +98,11 @@ const Home = () => {
     const goToSubjectInsightsScreen = () => {
         navigation.navigate('SubjectInsights')
     }
+
+    const gotoapiscreen = () => {
+        navigation.navigate('ApiScreen')
+    }
+
     return (
         <View style={[Layout.container]}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
@@ -106,28 +111,12 @@ const Home = () => {
             </View>
             <ScrollView>
                 <View style={[Layout.paddingForFullScreen, { paddingBottom: '30%' }]}>
-                    {/* <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-                        {content.map((item) => (
-                            <View
-                                key={item.id}
-                                style={[
-                                    styles.storyContainer,
-                                    selectedImage === item.image ? styles.selectedStoryContainer : styles.notSelectedStoryContainer,
-                                ]}
-                            >
-                                <TouchableOpacity onPress={() => goToStoryScreen(item.image)}>
-                                    <Image
-                                        source={{ uri: item.image }}
-                                        style={styles.storyImage}
-                                    />
-                                </TouchableOpacity>
-                            </View>
-                        ))}
-                    </ScrollView> */}
                     <View>
                         <NewStory />
                     </View>
-
+                    <TouchableOpacity onPress={gotoapiscreen} style={{backgroundColor:'lightblue'}}>
+                        <Text>GoToApiScreen</Text>
+                    </TouchableOpacity>
                     <View style={[styles.memberTookTestCard, Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard]}>
                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter,]}>
                             <Image
@@ -169,8 +158,8 @@ const Home = () => {
                             <Concentrix />
                         </View>
                         <Progressbar percentage={progressPercentage} />
-                        <TouchableOpacity style={{top: '-12%'}}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor,}]}>CHECK YOUR SCORE</Text>
+                        <TouchableOpacity style={{ top: '-12%' }}>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>CHECK YOUR SCORE</Text>
                         </TouchableOpacity>
                     </View>
                     <View style={[styles.progresJourneyView, Layout.justifyContentCenter, Layout.fullWidth, Layout.paddingForCard,]}>
@@ -301,7 +290,7 @@ const Home = () => {
                             </View>
                         </View>
                     </View>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '10%',opacity:Opacity.opacity }]}>{offersDetails.PRODUCT_PURCHASED.name}</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '10%', opacity: Opacity.opacity }]}>{offersDetails.PRODUCT_PURCHASED.name}</Text>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                         {offersDetails.PRODUCT_PURCHASED.card.map((item) => (
                             <View style={styles.offersCard} key={item.id}>
@@ -354,16 +343,16 @@ const Home = () => {
                         </View>
                     </View>
 
-                    <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '8%',opacity:Opacity.opacity }]}>TESTIMONIALS</Text>
+                    <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '8%', opacity: Opacity.opacity }]}>TESTIMONIALS</Text>
                     <View style={{ marginTop: '5%' }}>
                         <TestimonialsCarousel rating={rating} />
                     </View>
 
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '8%' }]}>
-                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white,opacity:Opacity.opacity }]}>BLOGS</Text>
+                        <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, opacity: Opacity.opacity }]}>BLOGS</Text>
                         <TouchableOpacity >
                             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-                                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE DETAILS</Text>
+                                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                 <Image
                                     style={{ width: 7, height: 11 }}
                                     source={Images.assessment.seeAllArrow}
