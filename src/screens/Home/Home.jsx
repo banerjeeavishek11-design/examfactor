@@ -114,9 +114,6 @@ const Home = () => {
                     <View>
                         <NewStory />
                     </View>
-                    <TouchableOpacity onPress={gotoapiscreen} style={{backgroundColor:'lightblue'}}>
-                        <Text>GoToApiScreen</Text>
-                    </TouchableOpacity>
                     <View style={[styles.memberTookTestCard, Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard]}>
                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter,]}>
                             <Image

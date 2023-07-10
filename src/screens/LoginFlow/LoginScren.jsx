@@ -198,6 +198,8 @@ import { useNavigation } from '@react-navigation/native';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import { TextInput } from 'react-native-gesture-handler';
+import { authorize } from 'react-native-app-auth';
+
 const Loginscreen = () => {
     const { Layout, Images, Fonts } = useTheme();
     const [isChecked, setIsChecked] = useState(false);
@@ -227,13 +229,31 @@ const Loginscreen = () => {
         setIsChecked(!isChecked);
     };
 
-    const handleSubmit = (values, { resetForm }) => {
-        console.log('Form values:', values);
-        resetForm({ values: '' });
-        navigation.navigate('Category');
-        // Perform additional actions with the form values
+    // const handleSubmit = async (values, { resetForm }) => {
+    //     const authState = await authorize(config);
+    //     console.log('Form values:', values);
+    //     resetForm({ values: '' });
+    //     navigation.navigate('Category');
+    //     // Perform additional actions with the form values
+    // };
+
+    const config = {
+        issuer: 'http://43.204.250.113:8080/auth/realms/exam-factor',
+        clientId: 'ef-mobile-client',
+        redirectUrl: '<examfactor://home>:/callback',
+        scopes: ['openid', 'profile']
     };
 
+    const handleSubmit = async (values, { resetForm }) => {
+        try {
+            const authState = await authorize(config);
+            console.log(authState);
+            resetForm({ values: '' });
+            navigation.navigate('Category');
+        } catch (error) {
+            console.error('Authentication error:', error);
+        }
+    };
 
     return (
         <View style={[Layout.container]}>
