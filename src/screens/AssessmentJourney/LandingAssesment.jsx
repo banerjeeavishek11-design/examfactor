@@ -1,24 +1,26 @@
 import { StyleSheet, Text, View, StatusBar, Image, ScrollView, TouchableOpacity } from 'react-native'
 import React, { useState } from 'react'
-import { Divider, Badge, Provider } from 'react-native-paper';
+import { Badge, Provider } from 'react-native-paper';
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
-import { Header, Bottomsheet, ChangeYourCategoryBottomSheet, ReferandearnBottomsheet } from '../../components'
+import { ChangeYourCategoryBottomSheet, ReferandearnBottomsheet } from '../../components'
 import { assessmentType } from './AssessmentType';
-import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
-import Rightarrow from 'react-native-vector-icons/FontAwesome5';
-import { CommonButton } from '../../theme';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+import { useSelector } from 'react-redux';
 
 const LandingAssesment = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
+    const getAssessmentDataFromRedux = useSelector((state) => state.assessmentData.assessmentsDataContainer)
+    // console.log('getDataFromRedux',getAssessmentDataFromRedux)
     const [isHorizontal, setIsHorizontal] = useState(true);
     const [isHorizontalProduct, setIsHorizontalProduct] = useState(true);
     const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] = React.useState(false);
     const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
     const [coinCount, setCoinCount] = useState(200);
+    const [assesmentsData, setAssessmentsData] = useState([])
+
 
     const [buttons, setButtons] = useState([
         { id: 1, text: 'All', active: true },
@@ -88,13 +90,9 @@ const LandingAssesment = () => {
     const handleButtonClick = (image, title) => {
         navigation.navigate('ProductInfositeBeforeEnroll', { image, title });
     };
-
-
-
     const goToReportScreen = () => {
         navigation.navigate('ReportScreen')
     }
-
 
     return (
         <Provider>
@@ -124,7 +122,7 @@ const LandingAssesment = () => {
                                                 resizeMode={'contain'}
                                             />
                                             <Badge
-                                                style={{ position: 'absolute', top: -10, height: '20',width:'auto', right: 3, backgroundColor: '#E53777', fontSize: 12, fontWeight: '600', }}
+                                                style={{ position: 'absolute', top: -10, height: '20', width: 'auto', right: 3, backgroundColor: '#E53777', fontSize: 12, fontWeight: '600', }}
                                                 visible={coinCount > 0}
                                                 size={18}
                                             >
@@ -237,10 +235,11 @@ const LandingAssesment = () => {
                                     </View>
                                 </TouchableOpacity>
                             </View>
+
                             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                                {assessmentType.RECOMMENDED.card.map((item, index) => (
-                                    <TouchableOpacity key={index} onPress={() => handleButtonClick(item.image, item.content)}>
-                                        <View style={[styles.card, { height: '135' }]}>
+                                {getAssessmentDataFromRedux.map((item, index) => (
+                                    <TouchableOpacity key={index} onPress={() => handleButtonClick(item.image, item.assessmentName)}>
+                                        <View style={[styles.card, { height: '135', marginRight: -16 }]}>
                                             {item.id === 6 ? (
                                                 <View style={styles.getRewardView}>
                                                     <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.white }]}>MOST POPULAR</Text>
@@ -248,18 +247,10 @@ const LandingAssesment = () => {
                                             ) : null}
                                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                                 <View style={{ width: '60%' }}>
-                                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.content}</Text>
+                                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.assessmentName}</Text>
                                                     <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>{item.duration}</Text>
                                                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
                                                         <View style={[Layout.row, Layout.alignItemsCenter]}>
-                                                            {/* <Image
-                                                                style={{ width: 14, height: 14, marginRight: '6%', marginLeft: '4%' }}
-                                                                source={Images.header.coin}
-                                                                resizeMode="contain"
-                                                            />
-                                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, textDecorationLine: 'line-through', marginRight: '4%', marginLeft: '-2%' }]}>
-                                                                120
-                                                            </Text> */}
                                                             <Image
                                                                 style={{ width: 14, height: 14, marginRight: '6%', marginLeft: '4%' }}
                                                                 source={Images.header.coin}
@@ -278,12 +269,36 @@ const LandingAssesment = () => {
                                                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%', marginLeft: '' }]}>₹90</Text>
                                                     </View>
                                                 </View>
-                                                <Image source={{ uri: item.image }} style={styles.image} />
+                                                {/* <Image source={{ uri: item.image }} style={styles.image} /> */}
                                             </View>
                                         </View>
                                     </TouchableOpacity>
                                 ))}
                             </ScrollView>
+
+
+                            {/* <View style={{ flexDirection: 'row', marginHorizontal: 8 }}>
+                                <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                                    {assesmesntsData.map((item, index) => (
+                                        <TouchableOpacity key={index} onPress={() => handleButtonClick(item.image, item.content)}>
+                                            <View style={[styles.card, { marginRight: 8 }]}>
+                                                {item.id === "1126214962906939392" ? (
+                                                    <View style={styles.getRewardView}>
+                                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.white }]}>MOST POPULAR</Text>
+                                                    </View>
+                                                ) : null}
+                                                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
+                                                    <View style={{ width: '60%' }}>
+                                                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.assessmentName}</Text>
+                                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>{item.duration}</Text>
+                                                    </View>
+                                                </View>
+                                            </View>
+                                        </TouchableOpacity>
+                                    ))}
+                                </ScrollView>
+                            </View> */}
+
                         </View>
                         <View style={{ marginTop: '3%' }}>
                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>

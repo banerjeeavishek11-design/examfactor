@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, StatusBar,} from 'react-native';
+import { StyleSheet, Text, View, Image, StatusBar, } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
 import { Colors, Opacity } from '../../theme/Variables'
@@ -75,7 +75,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     <TouchableOpacity onPress={backToLandingAssessmentScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
-                                style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1%' }}
+                                style={{ width: 7, height: 11, tintColor: Colors.streakTextColor, top: '-1%' }}
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />
@@ -103,14 +103,14 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
 
                     <View style={{ marginTop: 10 }}>
                         <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{title}</Text>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%',opacity:Opacity.opacity }]}>90 Days Course • English</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%', opacity: Opacity.opacity }]}>90 Days Course • English</Text>
                         <View style={[Layout.row, Layout.alignItemsCenter]}>
-                            <Star name="star" color={'#FFAB48'} size={10}/>
+                            <Star name="star" color={'#FFAB48'} size={10} />
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> 4.5 •</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48', marginTop: '1%' }]}> 224 students </Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> bought this pack</Text>
                         </View>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, Fonts.poppinsItalic, { color: Colors.white, marginTop: '1%',opacity:Opacity.opacity }]}>Launching on May 20, 2022</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, Fonts.poppinsItalic, { color: Colors.white, marginTop: '1%', opacity: Opacity.opacity }]}>Launching on May 20, 2022</Text>
                     </View>
                     <View>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '5%' }]}>The Questions in pack umbrella all the Topics & concepts of Physics as per the CUET syllabus.
@@ -134,7 +134,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                                 <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, }]}>All</Text>
                             </View>
                             <View>
-                                <Downarrow name="angle-down" color={'white'} size={20} style={{top:'-1'}} />
+                                <Downarrow name="angle-down" color={'white'} size={20} style={{ top: '-1' }} />
                             </View>
                         </View>
                     </View>

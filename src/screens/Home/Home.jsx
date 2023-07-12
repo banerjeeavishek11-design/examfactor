@@ -85,6 +85,12 @@ const Home = () => {
     //     navigation.navigate('Story', { selectedImage: image });
     // };
 
+
+
+
+
+
+
     const openCategoryBottomSheet = () => {
         setchangeYourCategoryBottomsheetVisible(true)
     }

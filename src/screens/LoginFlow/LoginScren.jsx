@@ -1,191 +1,3 @@
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-// import { Colors } from '../../theme/Variables';
-// import { useTheme } from '../../hooks';
-// import { useNavigation } from '@react-navigation/native';
-// import { TouchableOpacity } from 'react-native-gesture-handler';
-// const LoginScren = () => {
-//     const { Layout, Images, Fonts } = useTheme();
-//     const navigation = useNavigation();
-
-
-//     const gotohomescreen = () => {
-//         navigation.navigate('AuthorizecStack')
-//     }
-
-//     return (
-//         <View style={[Layout.container]}>
-//             <Text style={{ color: 'white' }}>LoginScren new</Text>
-//             <TouchableOpacity onPress={gotohomescreen}>
-//                 <Text style={{ color: 'white' }}>GoToHomeScreen</Text>
-//             </TouchableOpacity>
-//         </View>
-//     )
-// }
-
-// export default LoginScren
-
-// const styles = StyleSheet.create({})
-
-
-// import { StyleSheet, Text, View, Image, TextInput } from 'react-native'
-// import React, { useState } from 'react'
-// import { Colors, FontWeight } from '../../theme/Variables'
-// import { useTheme } from '../../hooks';
-// import { TouchableOpacity } from 'react-native-gesture-handler';
-// import { CheckBox } from 'react-native-elements';
-// import AntDesign from 'react-native-vector-icons/AntDesign';
-// import { Formik } from 'formik';
-// import * as Yup from 'yup';
-
-// const Loginscreen = () => {
-//     const { Layout, Images, Fonts } = useTheme();
-//     const [checked, setChecked] = useState(false);
-//     const [loginMode, setLoginMode] = useState('Mobile')
-
-//     return (
-//         <View style={[Layout.container]}>
-//             <View style={[{ padding: '6%' }]}>
-//                 {loginMode === "Mobile" ? (
-//                     <View>
-//                         <View style={{ marginTop: "6%" }}>
-//                             <View style={styles.content}>
-//                                 <View style={styles.prefixContainer}>
-//                                     <Text style={styles.flag}>🇮🇳</Text>
-//                                     <Text style={styles.code}>+91</Text>
-//                                 </View>
-//                                 <TextInput style={[styles.input,
-//                                 Layout.fullWidth,
-//                                 Layout.justifyContentCenter,
-//                                 Fonts.textCenter,
-//                                 {
-//                                     color: Colors.textGray, textAlign: 'left',
-//                                     paddingLeft: '0%'
-//                                 }]}
-//                                     keyboardType="phone-pad"
-//                                     placeholder='Mobile Number'
-//                                     placeholderTextColor="#94939B" >
-//                                 </TextInput>
-//                             </View>
-//                             <View style={{ marginTop: '5%' }}>
-//                                 <TextInput style={[styles.inputField,
-//                                 Layout.justifyContentCenter,
-//                                 Fonts.textCenter, {
-//                                     color: Colors.textGray,
-//                                     textAlign: 'left',
-//                                     paddingLeft: '3%'
-//                                 }]}
-//                                     keyboardType="phone-pad"
-//                                     placeholder='Enter referral code (optional)'
-//                                     placeholderTextColor="#94939B" >
-//                                 </TextInput>
-//                             </View>
-//                         </View>
-//                     </View>
-//                 ) : (
-//                     <View>
-//                         <View style={{ marginTop: "6%" }}>
-//                             <TextInput
-//                                 style={[styles.inputField,
-//                                 Layout.fullWidth,
-//                                 Layout.justifyContentCenter,
-//                                 Fonts.textCenter,
-//                                 {
-//                                     color: Colors.textGray, textAlign: 'left',
-//                                     paddingLeft: '3%'
-//                                 }]}
-//                                 placeholder='Username'
-//                                 placeholderTextColor="#94939B" >
-//                             </TextInput>
-//                             <View style={{ marginTop: '5%' }}>
-//                                 <TextInput style={[styles.inputField,
-//                                 Layout.justifyContentCenter,
-//                                 Fonts.textCenter,
-//                                 {
-//                                     color: Colors.textGray, textAlign: 'left',
-//                                     paddingLeft: '3%'
-//                                 }]}
-//                                     placeholder='Password'
-//                                     placeholderTextColor="#94939B"
-//                                     secureTextEntry={true}>
-//                                 </TextInput>
-//                             </View>
-//                         </View>
-//                         <View style={{ marginTop: '6%' }}>
-//                             <TouchableOpacity>
-//                                 <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>Forgot password?</Text>
-//                             </TouchableOpacity>
-//                         </View>
-//                     </View>
-//                 )}
-
-//                 <View style={{ marginTop: '6%' }}>
-//                     <TouchableOpacity onPress={() => setLoginMode(loginMode === "Mobile" ? 'UserName and Password' : "Mobile")}>
-//                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>{loginMode === "Mobile" ? "Login with Username & Password" : "Login with phone number"}</Text>
-//                     </TouchableOpacity>
-//                 </View>
-//                 <View>
-//                     <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { height: 48, borderRadius: 12, marginTop: '10%' }]}>
-//                         <View style={[Layout.display, Layout.row]}>
-//                             <Text style={[Layout.textAlignCenter, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>LOGIN</Text>
-//                             <AntDesign name="arrowright" size={20} style={{ marginLeft: '2%' }} />
-//                         </View>
-//                     </TouchableOpacity>
-//                 </View>
-//             </View>
-//         </View>
-//     )
-// }
-// export default Loginscreen
-
-// const styles = StyleSheet.create({
-//     inputField: {
-//         height: 48,
-//         borderWidth: 1,
-//         borderColor: 'rgba(255, 255, 255, 0.3)',
-//         borderRadius: 12,
-//     },
-//     content: {
-//         flexDirection: 'row',
-//         alignItems: 'center',
-//         borderWidth: 1,
-//         borderColor: 'rgba(255, 255, 255, 0.3)',
-//         height: 48,
-//         borderRadius: 12,
-//         paddingHorizontal: 10,
-//     },
-//     prefixContainer: {
-//         flexDirection: 'row',
-//         alignItems: 'center',
-//         marginRight: 10,
-//     },
-//     flag: {
-//         marginRight: 5,
-//         fontSize: 18,
-//     },
-//     code: {
-//         fontWeight: 'bold',
-//         fontSize: 18,
-//         color: 'white'
-//     },
-//     checkboxContainer: {
-//         backgroundColor: 'transparent',
-//         borderWidth: 0,
-//         paddingHorizontal: 0,
-//         paddingVertical: 0,
-//         marginLeft: 0,
-//     },
-//     smallBtn: {
-//         height: 32,
-//         borderRadius: 9,
-//         backgroundColor: Colors.buttonBackgroundColor,
-//         paddingLeft: 20,
-//         paddingRight: 20,
-//         alignItems: 'center',
-//         justifyContent: 'center',
-//     },
-// })
-
 import { StyleSheet, Text, View, Image, } from 'react-native';
 import React, { useState } from 'react';
 import { Colors, FontWeight } from '../../theme/Variables';
@@ -199,6 +11,8 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import { TextInput } from 'react-native-gesture-handler';
 import { authorize } from 'react-native-app-auth';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 
 const Loginscreen = () => {
     const { Layout, Images, Fonts } = useTheme();
@@ -208,50 +22,51 @@ const Loginscreen = () => {
 
     const mobileValidationSchema = Yup.object().shape({
         // mobileNumber: Yup.string().required('Mobile Number is required'),
-        mobileNumber: Yup.string()
-            .min(10, 'Must be exactly 10 digits')
-            .max(10, 'Must be exactly 10 digits')
-            .matches(/^[0-9]+$/, 'Must be only digits')
-            .required('Mobile is Required'),
-        referralCode: Yup.string(),
+        // mobileNumber: Yup.string()
+        //     .min(10, 'Must be exactly 10 digits')
+        //     .max(10, 'Must be exactly 10 digits')
+        //     .matches(/^[0-9]+$/, 'Must be only digits')
+        //     .required('Mobile is Required'),
+        // referralCode: Yup.string(),
     });
 
     const usernamePasswordValidationSchema = Yup.object().shape({
         // username: Yup.string().required('Username is required'),
         // password: Yup.string().required('Password is required'),
-        username: Yup.string().email('Invalid username').required('Username is required'),
-        password: Yup.string()
-            .min(6, 'Password must be at least 6 characters')
-            .required('Password is required')
+        // username: Yup.string().email('Invalid username').required('Username is required'),
+        // password: Yup.string()
+        //     .min(6, 'Password must be at least 6 characters')
+        //     .required('Password is required')
     });
 
     const handleToggle = () => {
         setIsChecked(!isChecked);
     };
 
-    // const handleSubmit = async (values, { resetForm }) => {
-    //     const authState = await authorize(config);
-    //     console.log('Form values:', values);
-    //     resetForm({ values: '' });
-    //     navigation.navigate('Category');
-    //     // Perform additional actions with the form values
-    // };
-
     const config = {
-        issuer: 'http://43.204.250.113:8080/auth/realms/exam-factor',
+        issuer: 'http://43.204.250.113:8080/realms/exam-factor',
         clientId: 'ef-mobile-client',
-        redirectUrl: '<examfactor://home>:/callback',
-        scopes: ['openid', 'profile']
+        redirectUrl: 'com.examfactor://home',
+        scopes: ['openid', 'profile'],
+        dangerouslyAllowInsecureHttpRequests: true
     };
 
     const handleSubmit = async (values, { resetForm }) => {
+        console.log('Form values:', values);
         try {
-            const authState = await authorize(config);
-            console.log(authState);
+            const result = await authorize(config);
+            // console.log('Authorization result:', result);
+            await AsyncStorage.setItem('accessToken', result.accessToken).then(() => {
+                // console.log('Login token stored successfully.', result.accessToken);
+            }).catch((error) => {
+                console.log('Error storing login token: ', error);
+            });
             resetForm({ values: '' });
             navigation.navigate('Category');
         } catch (error) {
-            console.error('Authentication error:', error);
+            console.log('Authorization error:', error);
+        } finally {
+            console.log('Authorization process completed');
         }
     };
 
@@ -285,12 +100,6 @@ const Loginscreen = () => {
                                 ? mobileValidationSchema
                                 : usernamePasswordValidationSchema
                         }
-                        // onSubmit={(values, { resetForm }) => {
-                        //     console.log('Form values:', values);
-                        //     resetForm({ values: '' });
-                        //     navigation.navigate('BottomTabNavigator')
-                        //     // Perform additional actions with the form values
-                        // }}
                         onSubmit={handleSubmit}
                     >
                         {({ handleChange, handleBlur, handleSubmit, values, errors, touched }) => (
@@ -530,8 +339,6 @@ const styles = StyleSheet.create({
         width: 22,
         height: 22,
         borderRadius: 6,
-        // borderWidth: 2,
-        // borderColor: 'gray',
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: Colors.white

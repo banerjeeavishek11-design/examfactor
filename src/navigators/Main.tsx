@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { Alert } from 'react-native';
 import {
   Category, LandingAssessment, ProductInfositeBeforeEnroll,
   ProductInfositeAfterEnroll, Instructions, CountdownScreen,
@@ -11,10 +12,32 @@ import { Assessment, NewStory, ReferandearnBottomsheet } from '../components';
 import LandingPractice from '../screens/PracticeJourney/LandingPractice';
 import BottomTabNavigator from './TabNavigator/BottomTabNavigator';
 import AuthorizecStack from './AuthorizecStack';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getAssessmentsData } from '../services/assessmentService';
+import { useDispatch } from 'react-redux';
+import { showAssessmentsData } from '../store/assessmentData';
+
 const Stack = createStackNavigator();
 
-// @refresh reset
 const MainNavigator = () => {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    getAssessmentsDataByToken()
+  }, [])
+
+  const getAssessmentsDataByToken = async () => {
+    try {
+      const accessToken = await AsyncStorage.getItem('accessToken');
+      let assessmentData = await getAssessmentsData(accessToken);
+      let data = assessmentData.data.content
+      dispatch(showAssessmentsData(data))
+      // console.log('getData',data)
+    } catch (error) {
+      console.log('consolefrommain', error)
+    }
+  }
+
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       {/* <Stack.Screen name="UnauthorizedStack" component={UnauthorizedStack} /> */}
