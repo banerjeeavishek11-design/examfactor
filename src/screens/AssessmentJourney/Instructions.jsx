@@ -1,11 +1,9 @@
-import { StyleSheet, Text, View, StatusBar, TouchableOpacity, Image } from 'react-native'
+import { StyleSheet, Text, View, StatusBar,Image } from 'react-native'
 import React from 'react'
 import { Colors, Opacity } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { useRoute } from '@react-navigation/native';
-import { ScrollView } from 'react-native-gesture-handler';
-
-
+import { ScrollView,TouchableOpacity } from 'react-native-gesture-handler';
 
 const data = [
     { id: 1, text: 'This assessment consists of 50 questions and 5 sections.' },
@@ -144,9 +142,9 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.screenBackgroundColor,
     },
     enrollBtn: {
-        width: '100%',
-        height: 45,
-        borderRadius: 8
+        width: '355',
+        height: 48,
+        borderRadius: 10
     },
     footerContainer: {
         position: 'absolute',

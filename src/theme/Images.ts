@@ -81,6 +81,14 @@ export default function ({ }: ThemeVariables) {
       cardBackground: require('./assets/images/carouselbackground.png'),
       referUnion: require('./assets/images/referUnion.png')
     },
+    story: {
+      story1: require('./assets/images/story1.png'),
+      story2: require('./assets/images/story2.png'),
+      story3: require('./assets/images/story3.png'),
+      story4: require('./assets/images/story4.png'),
+      story5: require('./assets/images/story5.png'),
+      story6: require('./assets/images/story6.png'),
+    },
     profile: {
       profileIcon: require('./assets/images/profileicon.png'),
       ratingUs: require('./assets/images/rateus.png'),

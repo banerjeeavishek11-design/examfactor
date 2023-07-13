@@ -117,31 +117,103 @@
 // export default NewStory;
 
 
+
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, Image, Text, TouchableOpacity, Button } from 'react-native';
+import { View, StyleSheet, Image, Text, TouchableOpacity } from 'react-native';
 import InstaStory from 'react-native-insta-story';
-import { Colors } from '../../theme/Variables';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { storyList } from '../../services/storyService';
+
+const data = [
+    {
+        user_id: 1,
+        user_image:
+            'https://pbs.twimg.com/profile_images/1222140802475773952/61OmyINj.jpg',
+        user_name: 'Ahmet Çağlar Durmuş',
+        stories: [
+            {
+                story_id: 1,
+                story_image:
+                    'https://image.freepik.com/free-vector/universe-mobile-wallpaper-with-planets_79603-600.jpg',
+                swipeText: 'Custom swipe text for this story',
+                onPress: () => console.log('story 1 swiped'),
+            },
+            {
+                story_id: 2,
+                story_image:
+                    'https://image.freepik.com/free-vector/mobile-wallpaper-with-fluid-shapes_79603-601.jpg',
+            },
+        ],
+    },
+    {
+        user_id: 2,
+        user_image:
+            'https://images.unsplash.com/photo-1511367461989-f85a21fda167?ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8cHJvZmlsZXxlbnwwfHwwfHw%3D&ixlib=rb-1.2.1&w=1000&q=80',
+        user_name: 'Test User',
+        stories: [
+            {
+                story_id: 1,
+                story_image:
+                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjORKvjcbMRGYPR3QIs3MofoWkD4wHzRd_eg&usqp=CAU',
+                    // require('../../theme/assets/images/story1.png'),
+                swipeText: 'Custom swipe text for this story',
+                onPress: () => console.log('story 1 swiped'),
+            },
+            {
+                story_id: 2,
+                story_image:
+                    'https://files.oyebesmartest.com/uploads/preview/vivo-u20-mobile-wallpaper-full-hd-(1)qm6qyz9v60.jpg',
+                swipeText: 'Custom swipe text for this story',
+                onPress: () => console.log('story 2 swiped'),
+            },
+        ],
+    },
+    {
+        user_id: 3,
+        user_image:
+            'https://images.unsplash.com/photo-1511367461989-f85a21fda167?ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8cHJvZmlsZXxlbnwwfHwwfHw%3D&ixlib=rb-1.2.1&w=1000&q=80',
+        user_name: 'Test User',
+        stories: [
+            {
+                story_id: 1,
+                story_image:
+                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjORKvjcbMRGYPR3QIs3MofoWkD4wHzRd_eg&usqp=CAU',
+                swipeText: 'Custom swipe text for this story',
+                onPress: () => console.log('story 1 swiped'),
+            },
+            {
+                story_id: 2,
+                story_image:
+                    'https://files.oyebesmartest.com/uploads/preview/vivo-u20-mobile-wallpaper-full-hd-(1)qm6qyz9v60.jpg',
+                swipeText: 'Custom swipe text for this story',
+                onPress: () => console.log('story 2 swiped'),
+            },
+        ],
+    },
+    {
+        user_id: 4,
+        user_image:
+            'https://images.unsplash.com/photo-1511367461989-f85a21fda167?ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8cHJvZmlsZXxlbnwwfHwwfHw%3D&ixlib=rb-1.2.1&w=1000&q=80',
+        user_name: 'Test User',
+        stories: [
+            {
+                story_id: 1,
+                story_image:
+                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjORKvjcbMRGYPR3QIs3MofoWkD4wHzRd_eg&usqp=CAU',
+                swipeText: 'Custom swipe text for this story',
+                onPress: () => console.log('story 1 swiped'),
+            },
+            {
+                story_id: 2,
+                story_image:
+                    'https://files.oyebesmartest.com/uploads/preview/vivo-u20-mobile-wallpaper-full-hd-(1)qm6qyz9v60.jpg',
+                swipeText: 'Custom swipe text for this story',
+                onPress: () => console.log('story 2 swiped'),
+            },
+        ],
+    },
+];
 
 const NewStory = () => {
     const [seenStories, setSeenStories] = useState(new Set());
-    const [storiesData, setStoriesData] = useState([]);
-
-    useEffect(() => {
-        getStoryList()
-    }, [])
-
-    const getStoryList = async () => {
-        const accessToken = await AsyncStorage.getItem('accessToken');
-        await storyList(accessToken).then((res) => {
-            setStoriesData(res.data.content)
-        }).catch((error) => {
-            console.log('fromstory', error)
-        })
-    }
-    // console.log('storydata',storiesData)
-
 
     const updateSeenStories = ({ story: { story_id } }) => {
         setSeenStories((prevSet) => {
@@ -167,27 +239,25 @@ const NewStory = () => {
 
     return (
         <View>
-            <Text>NewStory</Text>
             <InstaStory
-                data={storiesData}
+                data={data}
                 duration={10}
                 onStart={(item) => console.log(item)}
                 onClose={handleSeenStories}
                 onStorySeen={updateSeenStories}
-                renderCloseComponent={({ item, onPress, }) => (
+                renderCloseComponent={({ item, onPress }) => (
                     <View style={{ flexDirection: 'row' }}>
-                        <TouchableOpacity onPress={onPress}>
-                            <Text>x</Text>
-                        </TouchableOpacity>
+                        <Button onPress={shareStory}>Share</Button>
+                        <Button onPress={onPress}>X</Button>
                     </View>
                 )}
-                renderTextComponent={({item}) => (
+                renderTextComponent={({ item, profileName }) => (
                     <View>
-                        <Text>{profilename}</Text>
+                        <Text>{profileName}</Text>
                         <Text>{item.customProps?.yourCustomProp}</Text>
                     </View>
                 )}
-                style={{ marginTop: -15, marginLeft: -10 }}
+                style={{ marginTop: -10 }}
             />
         </View>
     )
@@ -196,3 +266,8 @@ const NewStory = () => {
 export default NewStory
 
 const styles = StyleSheet.create({})
+
+
+
+
+

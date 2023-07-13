@@ -8,7 +8,6 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { offersDetails } from './OffersCardDetails';
 import { useNavigation } from '@react-navigation/native';
 
-
 const Home = () => {
 
     const progressPercentage = 50;
@@ -83,13 +82,7 @@ const Home = () => {
     // const goToStoryScreen = (image) => {
     //     setSelectedImage(image);
     //     navigation.navigate('Story', { selectedImage: image });
-    // };
-
-
-
-
-
-
+    // }
 
     const openCategoryBottomSheet = () => {
         setchangeYourCategoryBottomsheetVisible(true)
