@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.screenBackgroundColor,
     },
     enrollBtn: {
-        width: '355',
+        width: '370',
         height: 48,
         borderRadius: 10
     },

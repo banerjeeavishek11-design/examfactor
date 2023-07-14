@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { View, FlatList, StyleSheet, Image } from 'react-native';
+import { View, FlatList, StyleSheet, Image, } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { carouselList } from '../../services/carouselService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
+import Video from 'react-native-video';
+import VideoPlayer from 'react-native-video-player';
 
 const itemWidth = 280;
 
@@ -18,11 +19,6 @@ export default function App() {
         getCarouselList()
     }, [])
 
-    const handleIndexSelect = (index) => {
-        setSelectedIndex(index);
-        flatListRef.current.scrollToIndex({ animated: true, index });
-    };
-
     const handleFlatListScroll = (event) => {
         const { contentOffset } = event.nativeEvent;
         const index = Math.round(contentOffset.x / itemWidth);
@@ -33,26 +29,43 @@ export default function App() {
         const accessToken = await AsyncStorage.getItem('accessToken');
         try {
             let carouselData = await carouselList(accessToken)
-            let data = carouselData.data.content.filter((ele) => ele.imgMobile !== null)
+            let data = carouselData.data.content.filter((ele) => ele.carouselUrl !== null)
             setSubjecCarouselData(data)
         } catch (error) {
             console.log('carousel', error)
         }
     }
-
     const renderItem = ({ item }) => {
-        return (
-            <View>
-                <TouchableOpacity>
-                    <View style={[styles.item, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
-                        <Image source={{ uri: item.imgMobile }} style={{ height: 140, width: itemWidth, borderRadius: 16 }} />
-                    </View>
-                </TouchableOpacity>
-
-            </View>
-
-        );
+        if (item.carouselType === 'VIDEO') {
+            return (
+                <View>
+                    <TouchableOpacity>
+                        <View style={[styles.item, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
+                            {/* <Video source={{ uri: item.carouselUrl }}
+                                    style={{ height: 140, width: itemWidth, borderRadius: 16 }} /> */}
+                            <VideoPlayer
+                                video={{ uri: item.carouselUrl }}
+                                videoWidth={itemWidth}
+                                videoHeight={170}
+                            // thumbnail={{ uri: 'https://i.picsum.photos/id/866/1600/900.jpg' }}
+                            />
+                        </View>
+                    </TouchableOpacity>
+                </View>
+            );
+        } else {
+            return (
+                <View>
+                    <TouchableOpacity>
+                        <View style={[styles.item, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
+                            <Image source={{ uri: item.carouselUrl }} style={{ height: 140, width: itemWidth, borderRadius: 16 }} />
+                        </View>
+                    </TouchableOpacity>
+                </View>
+            );
+        }
     };
+
 
     const flatListRef = React.useRef(null);
 
@@ -64,24 +77,12 @@ export default function App() {
                 data={subjectCarouselData}
                 renderItem={renderItem}
                 pagingEnabled
-                // keyExtractor={(item) => item.name.toString()}
                 showsHorizontalScrollIndicator={false}
                 onScroll={handleFlatListScroll}
                 snapToInterval={itemWidth}
                 decelerationRate={'fast'}
             />
-            {/* <View style={styles.dotContainer}>
-                {carouselData.map((_, index) => (
-                    <TouchableOpacity
-                        key={index}
-                        style={[
-                            styles.dot,
-                            index === selectedIndex && styles.activeDot,
-                        ]}
-                        onPress={() => handleIndexSelect(index)}
-                    />
-                ))}
-            </View> */}
+
             <View
                 style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentCenter, {}]}>
                 {subjectCarouselData.map((item, index) => {
@@ -128,4 +129,9 @@ const styles = StyleSheet.create({
         backgroundColor: '#F26D0C',
     },
 });
+
+
+
+
+
 
