@@ -7,6 +7,7 @@ import { carouselList } from '../../services/carouselService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Video from 'react-native-video';
 import VideoPlayer from 'react-native-video-player';
+import YouTube from 'react-native-youtube';
 
 const itemWidth = 280;
 
@@ -42,12 +43,18 @@ export default function App() {
                     <TouchableOpacity>
                         <View style={[styles.item, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
                             {/* <Video source={{ uri: item.carouselUrl }}
-                                    style={{ height: 140, width: itemWidth, borderRadius: 16 }} /> */}
-                            <VideoPlayer
-                                video={{ uri: item.carouselUrl }}
-                                videoWidth={itemWidth}
-                                videoHeight={170}
-                            // thumbnail={{ uri: 'https://i.picsum.photos/id/866/1600/900.jpg' }}
+                                style={{ height: 140, width: itemWidth, borderRadius: 16 }} /> */}
+                            <YouTube
+                                videoId="YOUR_VIDEO_ID"
+                                apiKey="YOUR_API_KEY"
+                                play={true}
+                                fullscreen={true}
+                                loop={true}
+                                onReady={e => console.log('onReady', e)}
+                                onChangeState={e => console.log('onChangeState', e)}
+                                onChangeQuality={e => console.log('onChangeQuality', e)}
+                                onError={e => console.log('onError', e)}
+                                style={{ alignSelf: 'stretch', height: 300 }}
                             />
                         </View>
                     </TouchableOpacity>
