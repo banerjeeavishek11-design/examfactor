@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, StatusBar,} from 'react-native';
+import { StyleSheet, Text, View, Image, StatusBar, } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
 import { Colors, Opacity } from '../../theme/Variables'
@@ -41,8 +41,8 @@ const buttons = {
 const ProductInfositeAfterEnrolling = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
     const route = useRoute();
-    const { image, title } = route.params;
-
+    const { image, title, rating, launchDate } = route.params;
+    // console.log(rating)
     const [tabButtons, setTabButtons] = useState([
         { id: 1, text: 'To do', active: true },
         { id: 2, text: 'Completed', active: false },
@@ -52,16 +52,16 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     // const backToLandingAssessmentScreen = () => {
     //     navigation.navigate('ProductInfositeBeforeEnroll')
     // }
-    const backToLandingAssessmentScreen = (image, title) => {
-        navigation.navigate('ProductInfositeBeforeEnroll', { image, title });
+    const backToProductInfositeBeforeEnrollScreen = (image, title, rating, launchDate) => {
+        navigation.navigate('ProductInfositeBeforeEnroll', { image, title, rating, launchDate });
     }
 
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     }
 
-    const goToInstructionsScreen = (image, title) => {
-        navigation.navigate('Instructions',{ image, title })
+    const goToInstructionsScreen = (image, title, rating, launchDate) => {
+        navigation.navigate('Instructions', { image, title, rating, launchDate })
     }
 
     const handleClick = (buttonId) => {
@@ -93,17 +93,17 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     // };
 
 
-   
+
 
     return (
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
             <View style={[Layout.paddingForFullScreen, { paddingBottom: '10%' }]}>
                 <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,]}>
-                    <TouchableOpacity onPress={()=>backToLandingAssessmentScreen(image, title)}>
+                    <TouchableOpacity onPress={() => backToProductInfositeBeforeEnrollScreen(image, title, rating, launchDate)}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
-                                style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1%' }}
+                                style={{ width: 7, height: 11, tintColor: Colors.streakTextColor, top: '-1%' }}
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />
@@ -129,19 +129,19 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                     ) : null} */}
                     <Image
                         style={{ width: '100%', height: '140', borderRadius: 6, marginTop: '5%' }}
-                        source={Images.assessment.physics}
+                        source={{ uri: image }}
                         resizeMode={'cover'}
                     />
                     <View style={{ marginTop: 10 }}>
-                        {/* <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{title}</Text> */}
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%',opacity:Opacity.opacity }]}>90 Days Course • English</Text>
+                        <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{title}</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%', opacity: Opacity.opacity }]}>90 Days Course • English</Text>
                         <View style={[Layout.row, Layout.alignItemsCenter]}>
-                            <Star name="star" color={'#FFAB48'} size={10}/>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> 4.5 •</Text>
+                            <Star name="star" color={'#FFAB48'} size={10} />
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> {rating} •</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48', marginTop: '1%' }]}> 224 students </Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> bought this pack</Text>
                         </View>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white, marginTop: '1%',opacity:Opacity.opacity }]}>Launching on May 20, 2022</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, Fonts.poppinsItalic, { color: Colors.white, marginTop: '1%', opacity: Opacity.opacity }]}>Launching on {launchDate}</Text>
                     </View>
 
                     <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%' }]}>
@@ -155,7 +155,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                                 <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>All</Text>
                             </View>
                             <View>
-                                <Downarrow name="angle-down" color={Colors.downArrowColor} size={20} style={{top:'-3'}} />
+                                <Downarrow name="angle-down" color={Colors.downArrowColor} size={20} style={{ top: '-3' }} />
                             </View>
                         </View>
                     </View>
@@ -196,7 +196,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                                             icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={25} />}
                                             titleColor={Colors.white}
                                             subTitleColor={Colors.white}
-                                            onPress={()=>goToInstructionsScreen(image, title)}
+                                            onPress={() => goToInstructionsScreen(image, title, launchDate)}
                                         />
                                         <View style={styles.progressBar}>
                                         </View>

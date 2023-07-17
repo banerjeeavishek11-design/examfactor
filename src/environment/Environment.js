@@ -3,3 +3,4 @@ const rootApiUrl = "http://ac875750291f44ed08afbbace93f5a7d-36990a83063b1bb4.elb
 export const storyService = `${rootApiUrl}/story-service`;
 export const carouselService = `${rootApiUrl}/carousel-service`;
 export const assessmentService = `${rootApiUrl}/assessment-service`;
+export const productService = `${rootApiUrl}/product-service`;

@@ -16,10 +16,11 @@ import { MMKV } from 'react-native-mmkv';
 import { api } from '../services/api';
 import theme from './theme';
 import assessmentData from './assessmentData';
-
+import productData from './productData';
 const reducers = combineReducers({
   theme,
   assessmentData,
+  productData,
   [api.reducerPath]: api.reducer,
 });
 

@@ -8,18 +8,24 @@ import { assessmentType } from './AssessmentType';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { useSelector } from 'react-redux';
+import moment from 'moment';
 
 const LandingAssesment = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
-    const getAssessmentDataFromRedux = useSelector((state) => state.assessmentData.assessmentsDataContainer)
-    // console.log('getDataFromRedux',getAssessmentDataFromRedux)
+    // const getAssessmentDataFromReduxForAssessment = useSelector((state) => state.assessmentData.assessmentsDataContainer)
+    const getProductDataFromReduxForProduct = useSelector((state) => state.productData.productsDataContainer)
     const [isHorizontal, setIsHorizontal] = useState(true);
     const [isHorizontalProduct, setIsHorizontalProduct] = useState(true);
     const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] = React.useState(false);
     const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
     const [coinCount, setCoinCount] = useState(200);
     const [assesmentsData, setAssessmentsData] = useState([])
+
+
+    // const productsData = getProductDataFromReduxForProduct.map((ele) => ele.prodctRating)
+    // console.log('rating', productsData)
+    // const queryString = productsData.join(',');
 
 
     const [buttons, setButtons] = useState([
@@ -40,7 +46,6 @@ const LandingAssesment = () => {
     const handleOpenDrawer = () => {
         navigation.dispatch(DrawerActions.openDrawer());
     };
-
 
     const toggleScrollDirection = () => {
         setIsHorizontal(!isHorizontal);
@@ -87,8 +92,8 @@ const LandingAssesment = () => {
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     };
-    const handleButtonClick = (image, title) => {
-        navigation.navigate('ProductInfositeBeforeEnroll', { image, title });
+    const handleButtonClick = (image, title, rating, launchDate) => {
+        navigation.navigate('ProductInfositeBeforeEnroll', { image, title, rating, launchDate });
     };
     const goToReportScreen = () => {
         navigation.navigate('ReportScreen')
@@ -236,68 +241,62 @@ const LandingAssesment = () => {
                                 </TouchableOpacity>
                             </View>
 
-                            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                                {getAssessmentDataFromRedux.map((item, index) => (
-                                    <TouchableOpacity key={index} onPress={() => handleButtonClick(item.image, item.assessmentName)}>
-                                        <View style={[styles.card, { height: '135', marginRight: -16 }]}>
-                                            {item.id === 6 ? (
-                                                <View style={styles.getRewardView}>
-                                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.white }]}>MOST POPULAR</Text>
-                                                </View>
-                                            ) : null}
-                                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
-                                                <View style={{ width: '60%' }}>
-                                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.assessmentName}</Text>
-                                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>{item.duration}</Text>
-                                                    <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                                                        <View style={[Layout.row, Layout.alignItemsCenter]}>
-                                                            <Image
-                                                                style={{ width: 14, height: 14, marginRight: '6%', marginLeft: '4%' }}
-                                                                source={Images.header.coin}
-                                                                resizeMode="contain"
-                                                            />
-                                                            <View style={styles.overlay} />
-                                                            <Text style={[styles.text, styles.lineThrough]}>120</Text>
-                                                        </View>
-                                                        <Image
-                                                            style={{ width: 14, height: 14, marginRight: '6%', marginLeft: '4%' }}
-                                                            source={Images.header.coin}
-                                                            resizeMode={'contain'}
-                                                        />
-                                                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.coinTextColor, marginRight: '4%', marginLeft: '-2%' }]}>90</Text>
-                                                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%' }]}>or</Text>
-                                                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%', marginLeft: '' }]}>₹90</Text>
-                                                    </View>
-                                                </View>
-                                                {/* <Image source={{ uri: item.image }} style={styles.image} /> */}
-                                            </View>
-                                        </View>
-                                    </TouchableOpacity>
-                                ))}
-                            </ScrollView>
-
-
-                            {/* <View style={{ flexDirection: 'row', marginHorizontal: 8 }}>
+                            <View style={{ flexDirection: 'row', marginHorizontal: 0 }}>
                                 <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                                    {assesmesntsData.map((item, index) => (
-                                        <TouchableOpacity key={index} onPress={() => handleButtonClick(item.image, item.content)}>
-                                            <View style={[styles.card, { marginRight: 8 }]}>
-                                                {item.id === "1126214962906939392" ? (
-                                                    <View style={styles.getRewardView}>
-                                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.white }]}>MOST POPULAR</Text>
-                                                    </View>
-                                                ) : null}
-                                                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
-                                                    <View style={{ width: '60%' }}>
-                                                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.assessmentName}</Text>
-                                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>{item.duration}</Text>
+                                    {getProductDataFromReduxForProduct.map((item, index) => {
+                                        const launchDate = moment(item.launchDate).format('LL');
+                                        const startDate = moment(item.startDate);
+                                        const endDate = moment(item.endDate);
+                                        const durationInMonths = endDate.diff(startDate, 'months');
+                                        const durationInDays = endDate.diff(startDate, 'days') % 30;
+                                        let durationText = '';
+                                        if (durationInMonths > 0) {
+                                            durationText += `${durationInMonths} month${durationInMonths > 1 ? 's' : ''}`;
+                                        }
+                                        if (durationInDays > 0) {
+                                            durationText += `${durationText.length > 0 ? ' ' : ''}${durationInDays} day${durationInDays > 1 ? 's' : ''}`;
+                                        }
+                                        return (
+                                            <TouchableOpacity key={index} onPress={() => handleButtonClick(item.imageUrl, item.productName, item.prodctRating, launchDate)}>
+                                                <View style={[styles.card, { marginRight: 10 }]}>
+                                                    {item.id === "1124940175080177664" ? (
+                                                        <View style={styles.getRewardView}>
+                                                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.white }]}>MOST POPULAR</Text>
+                                                        </View>
+                                                    ) : null}
+                                                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
+                                                        <View style={{ width: '60%' }}>
+                                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.productName}</Text>
+                                                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>{durationText}</Text>
+                                                            {/* <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>{durationInMonths} months {durationInDays} days</Text> */}
+                                                            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                                                                <View style={[Layout.row, Layout.alignItemsCenter]}>
+                                                                    <Image
+                                                                        style={{ width: 14, height: 14, marginRight: '6%', marginLeft: '4%' }}
+                                                                        source={Images.header.coin}
+                                                                        resizeMode="contain"
+                                                                    />
+                                                                    <View style={styles.overlay} />
+                                                                    <Text style={[styles.text, styles.lineThrough]}>120</Text>
+                                                                </View>
+                                                                <Image
+                                                                    style={{ width: 14, height: 14, marginRight: '6%', marginLeft: '4%' }}
+                                                                    source={Images.header.coin}
+                                                                    resizeMode={'contain'}
+                                                                />
+                                                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.coinTextColor, marginRight: '4%', marginLeft: '-2%' }]}>90</Text>
+                                                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%' }]}>or</Text>
+                                                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%', marginLeft: '' }]}>₹90</Text>
+                                                            </View>
+                                                        </View>
+                                                        <Image source={{ uri: item.imageUrl }} style={styles.image} />
                                                     </View>
                                                 </View>
-                                            </View>
-                                        </TouchableOpacity>
-                                    ))}
+                                            </TouchableOpacity>
+                                        )
+                                    })}
                                 </ScrollView>
-                            </View> */}
+                            </View>
 
                         </View>
                         <View style={{ marginTop: '3%' }}>
@@ -394,9 +393,9 @@ const styles = StyleSheet.create({
     },
     card: {
         backgroundColor: Colors.CardBackgroundColor,
-        width: 271,
+        width: '271',
         borderRadius: 16,
-        height: 100,
+        height: '124',
         margin: 12,
         marginLeft: 0,
         padding: '6%'

@@ -8,14 +8,16 @@ import {
 } from '../screens';
 import { createStackNavigator } from '@react-navigation/stack';
 // import UnauthorizedStack from './UnauthorizedStack';
-import { Assessment, NewStory, ReferandearnBottomsheet,} from '../components';
+import { Assessment, NewStory, ReferandearnBottomsheet, } from '../components';
 import LandingPractice from '../screens/PracticeJourney/LandingPractice';
 import BottomTabNavigator from './TabNavigator/BottomTabNavigator';
 import AuthorizecStack from './AuthorizecStack';
+import { useDispatch } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAssessmentsData } from '../services/assessmentService';
-import { useDispatch } from 'react-redux';
 import { showAssessmentsData } from '../store/assessmentData';
+import { getProductsData } from '../services/productService';
+import { showProductsData } from '../store/productData';
 
 const Stack = createStackNavigator();
 
@@ -24,19 +26,39 @@ const MainNavigator = () => {
 
   useEffect(() => {
     getAssessmentsDataByToken()
+    getProductsDataByToken()
   }, [])
+
+  let obj = {
+    active: true,
+    state: "PUBLISHED"
+  }
 
   const getAssessmentsDataByToken = async () => {
     try {
       const accessToken = await AsyncStorage.getItem('accessToken');
       let assessmentData = await getAssessmentsData(accessToken);
-      let data = assessmentData.data.content
-      dispatch(showAssessmentsData(data))
-      // console.log('getData',data)
+      let storeAssessmentsDataInRedux = assessmentData.data.content
+      dispatch(showAssessmentsData(storeAssessmentsDataInRedux))
+      // console.log('assessmentSections', storeAssessmentsDataInRedux)
     } catch (error) {
       console.log('consolefrommain', error)
     }
   }
+
+  const getProductsDataByToken = async () => {
+    try {
+      const accessToken = await AsyncStorage.getItem('accessToken');
+      let productData = await getProductsData(accessToken, obj)
+      let storeProductsDataInRedux = productData.data.content
+      dispatch(showProductsData(storeProductsDataInRedux))
+      // console.log('productsData', storeProductsDataInRedux)
+    } catch (error) {
+      console.log('consolefrommain', error)
+    }
+  }
+
+
 
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>

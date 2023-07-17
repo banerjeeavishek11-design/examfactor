@@ -9,7 +9,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 import Lock from 'react-native-vector-icons/MaterialIcons';
 import Star from 'react-native-vector-icons/FontAwesome';
-import { assessmentType } from './AssessmentType';
+import { useSelector } from 'react-redux';
 
 
 const data = [
@@ -48,8 +48,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     const { Layout, Images, Fonts, Common } = useTheme();
     const route = useRoute();
     const [expanded, setExpanded] = useState(false);
-    const { image, title } = route.params;
-
+    const { image, title, rating,launchDate } = route.params;
+    // const getProductDataFromReduxForProduct = useSelector((state) => state.productData.productsDataContainer)
+    // console.log(productsData)
 
     const backToLandingAssessmentScreen = () => {
         navigation.goBack()
@@ -59,18 +60,22 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
         buttonId = id
         console.log(id)
     };
-    const goToProductInfositeAfterEnrollScreen = (image, title) => {
-        navigation.navigate('ProductInfositeAfterEnroll', { image, title });
+    const goToProductInfositeAfterEnrollScreen = (image, title,rating,launchDate) => {
+        navigation.navigate('ProductInfositeAfterEnroll', { image, title,rating,launchDate });
     }
 
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     }
 
+    // const productsData = getProductDataFromReduxForProduct.map((ele) => ele.prodctRating)
+    // console.log(productsData)
+
+
     return (
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-            <View style={[Layout.paddingForFullScreen]}>
+            <View style={[Layout.paddingForFullScreen,]}>
                 <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,]}>
                     <TouchableOpacity onPress={backToLandingAssessmentScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
@@ -95,7 +100,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
                     {image ? (
                         <Image
-                            style={{ width: '100%', height: '140', borderRadius: 6, marginTop: '5%' }}
+                            style={{ width: '100%', height: '140', borderRadius: 6, marginTop: '0%' }}
                             source={{ uri: image }}
                             resizeMode={'cover'}
                         />
@@ -106,11 +111,11 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%', opacity: Opacity.opacity }]}>90 Days Course • English</Text>
                         <View style={[Layout.row, Layout.alignItemsCenter]}>
                             <Star name="star" color={'#FFAB48'} size={10} />
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> 4.5 •</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> {rating} •</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48', marginTop: '1%' }]}> 224 students </Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> bought this pack</Text>
                         </View>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, Fonts.poppinsItalic, { color: Colors.white, marginTop: '1%', opacity: Opacity.opacity }]}>Launching on May 20, 2022</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, Fonts.poppinsItalic, { color: Colors.white, marginTop: '1%', opacity: Opacity.opacity }]}>Launching on {launchDate}</Text>
                     </View>
                     <View>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '5%' }]}>The Questions in pack umbrella all the Topics & concepts of Physics as per the CUET syllabus.
@@ -205,7 +210,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     />
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '8%' }]}>120</Text>
                 </View>
-                <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} onPress={() => goToProductInfositeAfterEnrollScreen(image, title)}>
+                <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} onPress={() => goToProductInfositeAfterEnrollScreen(image, title,rating,launchDate)}>
                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>Enroll Now</Text>
                 </TouchableOpacity>
             </View>

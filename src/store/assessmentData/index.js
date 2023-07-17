@@ -5,12 +5,12 @@ const initialState = {
 };
 
 const assessmentsDataSlice = createSlice({
-    name: 'assessmentsData',
+    name: 'assessmentData',
     initialState,
     reducers: {
         showAssessmentsData(state, action) {
             state.assessmentsDataContainer = action.payload
-            // console.log( 'reduxdata',state.assessmentsDataContainer)
+            // console.log( 'reduxdatafromassessment',state.assessmentsDataContainer)
         }
     }
 })
@@ -18,3 +18,4 @@ const assessmentsDataSlice = createSlice({
 export const { showAssessmentsData } = assessmentsDataSlice.actions;
 
 export default assessmentsDataSlice.reducer;
+

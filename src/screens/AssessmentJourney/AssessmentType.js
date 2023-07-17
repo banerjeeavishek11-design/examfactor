@@ -112,7 +112,7 @@ export const assessmentType = {
             {
                 "id": 14,
                 "image": "https://www.askiitians.com/blog/wp-content/uploads/2019/09/Untitled-design-5.jpg",
-                "content": "Phasellus non finibus nibh, at mattis nulla. In mollis bibendum est a pharetra.",
+                "content": "Phasellus non finibus nibh, at mattis nulla.",
                 "duration": "2 months 15 days",
                 "price": '29,000',
             },
