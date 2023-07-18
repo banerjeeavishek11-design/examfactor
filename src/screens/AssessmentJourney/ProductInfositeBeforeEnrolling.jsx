@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, Image, StatusBar, } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Colors, Opacity } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { useRoute } from '@react-navigation/native';
@@ -9,8 +9,8 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 import Lock from 'react-native-vector-icons/MaterialIcons';
 import Star from 'react-native-vector-icons/FontAwesome';
-import { useSelector } from 'react-redux';
-
+import { getProductsByProductId } from '../../services/productService';
+import moment from 'moment';
 
 const data = [
     { id: 1, text: 'Complete CUET Syllabus will be covered.' },
@@ -48,28 +48,36 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     const { Layout, Images, Fonts, Common } = useTheme();
     const route = useRoute();
     const [expanded, setExpanded] = useState(false);
-    const { image, title, rating,launchDate } = route.params;
-    // const getProductDataFromReduxForProduct = useSelector((state) => state.productData.productsDataContainer)
-    // console.log(productsData)
+    const [productInfo, setProductInfo] = useState({})
+    const { productId } = route.params;
+    const launchDate = moment(productInfo.launchDate).format('LL');
+
+    useEffect(() => {
+        getProductById();
+    }, [])
 
     const backToLandingAssessmentScreen = () => {
-        navigation.goBack()
+        navigation.goBack(productId)
     }
     const toggleExpanded = (id) => {
         setExpanded(!expanded);
         buttonId = id
         console.log(id)
     };
-    const goToProductInfositeAfterEnrollScreen = (image, title,rating,launchDate) => {
-        navigation.navigate('ProductInfositeAfterEnroll', { image, title,rating,launchDate });
-    }
-
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     }
-
-    // const productsData = getProductDataFromReduxForProduct.map((ele) => ele.prodctRating)
-    // console.log(productsData)
+    const getProductById = async () => {
+        try {
+            let getProductData = await getProductsByProductId(productId)
+            setProductInfo(getProductData.data)
+        } catch (error) {
+            console.log('productError', error)
+        }
+    }
+    const goToProductInfositeAfterEnrollScreen = () => {
+        navigation.navigate('ProductInfositeAfterEnroll', { productId });
+    }
 
 
     return (
@@ -98,30 +106,27 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             </View>
             <ScrollView showsVerticalScrollIndicator={false}>
                 <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
-                    {image ? (
+                    {productInfo.imageUrl ? (
                         <Image
                             style={{ width: '100%', height: '140', borderRadius: 6, marginTop: '0%' }}
-                            source={{ uri: image }}
+                            source={{ uri: productInfo.imageUrl }}
                             resizeMode={'cover'}
                         />
                     ) : null}
 
                     <View style={{ marginTop: 10 }}>
-                        <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{title}</Text>
+                        <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{productInfo.productName}</Text>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%', opacity: Opacity.opacity }]}>90 Days Course • English</Text>
                         <View style={[Layout.row, Layout.alignItemsCenter]}>
                             <Star name="star" color={'#FFAB48'} size={10} />
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> {rating} •</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> {productInfo.prodctRating} •</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48', marginTop: '1%' }]}> 224 students </Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> bought this pack</Text>
                         </View>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, Fonts.poppinsItalic, { color: Colors.white, marginTop: '1%', opacity: Opacity.opacity }]}>Launching on {launchDate}</Text>
                     </View>
                     <View>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '5%' }]}>The Questions in pack umbrella all the Topics & concepts of Physics as per the CUET syllabus.
-                            The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online.
-                            These tests will be available till 3 months from unlocking the test.
-                            1 Mock & 1 Diagnostic is already Live</Text>
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '2%' }]}>{productInfo.productDescription}</Text>
                     </View>
                     <View style={[styles.card, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor, padding: 15, borderRadius: 12 }]}>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Highlights</Text>
@@ -143,7 +148,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                             </View>
                         </View>
                     </View>
-                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '1%' }]}>2 Diagnostic ∙ 2 Mocks ∙ 1 Live </Text>
+                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '1%' }]}>{productInfo.tableofContents}</Text>
                     <View>
                         <View style={{ marginTop: '5%' }}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.DIAGNOSTIC.name}</Text>
@@ -210,7 +215,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     />
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '8%' }]}>120</Text>
                 </View>
-                <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} onPress={() => goToProductInfositeAfterEnrollScreen(image, title,rating,launchDate)}>
+                <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} onPress={() => goToProductInfositeAfterEnrollScreen()}>
                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>Enroll Now</Text>
                 </TouchableOpacity>
             </View>
@@ -232,7 +237,7 @@ const styles = StyleSheet.create({
         height: 'auto',
         borderWidth: 1,
         elevation: 2,
-        marginTop: 15
+        marginTop: '3%'
     },
     arrowView: {
         borderRadius: 16,

@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, Modal, TouchableOpacity, Image } from 'react-native'
-import React from 'react'
+import React, { useState } from 'react'
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -16,10 +16,9 @@ const FinishAssessmentBottomSheet = (props) => {
         setbookmarkAndReportBottomSheet(false)
     };
 
-    const goToFinishTestSuccessScreen = () => {
-        navigation.navigate('FinishTestSuccess')
-    }
-
+    const openToaster = () => {
+        setbookmarkAndReportBottomSheet(false);
+    };
     return (
         <View style={styles.container}>
             <Modal
@@ -51,7 +50,7 @@ const FinishAssessmentBottomSheet = (props) => {
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white }]}>View instructions</Text>
                             </View>
                         </TouchableOpacity>
-                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '3%' }]}>
+                        <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '3%' }]} onPress={openToaster}>
                             <View style={[Layout.row, Layout.alignItemsCenter]}>
                                 <FontAwesome name="bookmark-o" size={24} color="white" style={{ marginRight: '5%' }} />
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white }]}>Bookmark this question</Text>
@@ -67,6 +66,7 @@ const FinishAssessmentBottomSheet = (props) => {
                 </View>
             </Modal>
         </View>
+
     );
 }
 

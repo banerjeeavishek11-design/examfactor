@@ -23,11 +23,6 @@ const LandingAssesment = () => {
     const [assesmentsData, setAssessmentsData] = useState([])
 
 
-    // const productsData = getProductDataFromReduxForProduct.map((ele) => ele.prodctRating)
-    // console.log('rating', productsData)
-    // const queryString = productsData.join(',');
-
-
     const [buttons, setButtons] = useState([
         { id: 1, text: 'All', active: true },
         { id: 2, text: 'Bundle', active: false },
@@ -92,8 +87,8 @@ const LandingAssesment = () => {
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     };
-    const handleButtonClick = (image, title, rating, launchDate) => {
-        navigation.navigate('ProductInfositeBeforeEnroll', { image, title, rating, launchDate });
+    const handleButtonClick = (productId) => {
+        navigation.navigate('ProductInfositeBeforeEnroll', {productId });
     };
     const goToReportScreen = () => {
         navigation.navigate('ReportScreen')
@@ -244,7 +239,6 @@ const LandingAssesment = () => {
                             <View style={{ flexDirection: 'row', marginHorizontal: 0 }}>
                                 <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                                     {getProductDataFromReduxForProduct.map((item, index) => {
-                                        const launchDate = moment(item.launchDate).format('LL');
                                         const startDate = moment(item.startDate);
                                         const endDate = moment(item.endDate);
                                         const durationInMonths = endDate.diff(startDate, 'months');
@@ -257,7 +251,7 @@ const LandingAssesment = () => {
                                             durationText += `${durationText.length > 0 ? ' ' : ''}${durationInDays} day${durationInDays > 1 ? 's' : ''}`;
                                         }
                                         return (
-                                            <TouchableOpacity key={index} onPress={() => handleButtonClick(item.imageUrl, item.productName, item.prodctRating, launchDate)}>
+                                            <TouchableOpacity key={index} onPress={() => handleButtonClick(item.id)}>
                                                 <View style={[styles.card, { marginRight: 10 }]}>
                                                     {item.id === "1124940175080177664" ? (
                                                         <View style={styles.getRewardView}>

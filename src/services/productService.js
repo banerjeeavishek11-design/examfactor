@@ -11,3 +11,7 @@ export const getProductsData = async (token, params) => {
             }
         })
 }
+
+export const getProductsByProductId = async (productId) => {
+    return await axios.get(`${productService}/v1/products/${productId}`)
+}

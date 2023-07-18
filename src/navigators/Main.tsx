@@ -39,8 +39,8 @@ const MainNavigator = () => {
       const accessToken = await AsyncStorage.getItem('accessToken');
       let assessmentData = await getAssessmentsData(accessToken);
       let storeAssessmentsDataInRedux = assessmentData.data.content
+      //  console.log('assessmentSections', storeAssessmentsDataInRedux)
       dispatch(showAssessmentsData(storeAssessmentsDataInRedux))
-      // console.log('assessmentSections', storeAssessmentsDataInRedux)
     } catch (error) {
       console.log('consolefrommain', error)
     }

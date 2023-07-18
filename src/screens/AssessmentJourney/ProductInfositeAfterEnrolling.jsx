@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, Image, StatusBar, } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Colors, Opacity } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { useRoute } from '@react-navigation/native';
@@ -10,7 +10,8 @@ import Arrow from 'react-native-vector-icons/AntDesign';
 import Star from 'react-native-vector-icons/FontAwesome';
 import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
-
+import { getProductsByProductId } from '../../services/productService';
+import moment from 'moment';
 
 const buttons = {
     DIAGNOSTIC: {
@@ -41,27 +42,30 @@ const buttons = {
 const ProductInfositeAfterEnrolling = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
     const route = useRoute();
-    const { image, title, rating, launchDate } = route.params;
-    // console.log(rating)
+    const [productInfo, setProductInfo] = useState({})
+    const { productId } = route.params;
+    const launchDate = moment(productInfo.launchDate).format('LL');
+
     const [tabButtons, setTabButtons] = useState([
         { id: 1, text: 'To do', active: true },
         { id: 2, text: 'Completed', active: false },
         { id: 3, text: 'In evaluation', active: false },
     ]);
 
-    // const backToLandingAssessmentScreen = () => {
-    //     navigation.navigate('ProductInfositeBeforeEnroll')
-    // }
-    const backToProductInfositeBeforeEnrollScreen = (image, title, rating, launchDate) => {
-        navigation.navigate('ProductInfositeBeforeEnroll', { image, title, rating, launchDate });
+    useEffect(() => {
+        getProductById();
+    }, [])
+
+    const backToProductInfositeBeforeEnrollScreen = () => {
+        navigation.navigate('ProductInfositeBeforeEnroll', {productId});
     }
 
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     }
 
-    const goToInstructionsScreen = (image, title, rating, launchDate) => {
-        navigation.navigate('Instructions', { image, title, rating, launchDate })
+    const goToInstructionsScreen = () => {
+        navigation.navigate('Instructions', {productId})
     }
 
     const handleClick = (buttonId) => {
@@ -92,15 +96,21 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     //     }
     // };
 
-
-
+    const getProductById = async () => {
+        try {
+            let getProductData = await getProductsByProductId(productId)
+            setProductInfo(getProductData.data)
+        } catch (error) {
+            console.log('productError', error)
+        }
+    }
 
     return (
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
             <View style={[Layout.paddingForFullScreen, { paddingBottom: '10%' }]}>
-                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,]}>
-                    <TouchableOpacity onPress={() => backToProductInfositeBeforeEnrollScreen(image, title, rating, launchDate)}>
+                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,{paddingBottom:'3%'}]}>
+                    <TouchableOpacity onPress={() => backToProductInfositeBeforeEnrollScreen()}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
                                 style={{ width: 7, height: 11, tintColor: Colors.streakTextColor, top: '-1%' }}
@@ -120,24 +130,19 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
 
                 </View>
                 <ScrollView showsVerticalScrollIndicator={false}>
-                    {/* {image ? (
+                     {productInfo.imageUrl ? (
                         <Image
-                            style={{ width: '100%', height: '140', borderRadius: 6, marginTop: '5%' }}
-                            source={{ uri: image }}
+                            style={{ width: '100%', height: '140', borderRadius: 6, marginTop: '0%' }}
+                            source={{ uri: productInfo.imageUrl }}
                             resizeMode={'cover'}
                         />
-                    ) : null} */}
-                    <Image
-                        style={{ width: '100%', height: '140', borderRadius: 6, marginTop: '5%' }}
-                        source={{ uri: image }}
-                        resizeMode={'cover'}
-                    />
+                    ) : null}
                     <View style={{ marginTop: 10 }}>
-                        <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{title}</Text>
+                        <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{productInfo.productName}</Text>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%', opacity: Opacity.opacity }]}>90 Days Course • English</Text>
                         <View style={[Layout.row, Layout.alignItemsCenter]}>
                             <Star name="star" color={'#FFAB48'} size={10} />
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> {rating} •</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> {productInfo.prodctRating} •</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48', marginTop: '1%' }]}> 224 students </Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> bought this pack</Text>
                         </View>
@@ -146,7 +151,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
 
                     <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%' }]}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>View Details</Text>
-                        <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '2%' }} />
+                        <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '1%',top:'-2' }} />
                     </View>
                     <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex', marginTop: '5%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Contents</Text>
@@ -159,7 +164,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                             </View>
                         </View>
                     </View>
-                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>2 Diagnostic ∙ 2 Mocks ∙ 1 Live </Text>
+                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>{productInfo.tableofContents}</Text>
                     <View style={[Layout.row, { marginTop: '4%' }]}>
                         {tabButtons.map((button) => (
                             <TouchableOpacity
@@ -196,7 +201,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                                             icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={25} />}
                                             titleColor={Colors.white}
                                             subTitleColor={Colors.white}
-                                            onPress={() => goToInstructionsScreen(image, title, launchDate)}
+                                            onPress={() => goToInstructionsScreen()}
                                         />
                                         <View style={styles.progressBar}>
                                         </View>
