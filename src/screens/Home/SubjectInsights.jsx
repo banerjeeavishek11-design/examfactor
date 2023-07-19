@@ -106,26 +106,26 @@ const SubjectInsights = () => {
                     </View>
                     <View style={[styles.totalNoOfChaptersCard, Layout.fullWidth, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, padding: '4%' }]}>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, {}]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white,opacity:Opacity.tinyOpacity }]}>Number of chapters covered</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.tinyOpacity }]}>Number of chapters covered</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>24</Text>
                         </View>
                         <View style={styles.horizontalLine} />
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '3%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white,opacity:Opacity.tinyOpacity }]}>Strong areas</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.tinyOpacity }]}>Strong areas</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>18</Text>
                         </View>
                         <View style={styles.horizontalLine} />
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '3%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white,opacity:Opacity.tinyOpacity }]}>Weak areas</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.tinyOpacity }]}>Weak areas</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>06</Text>
                         </View>
                     </View>
                     <View style={[styles.timeSpentCard, Layout.fullWidth, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, height: 200, }]}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Time spent</Text>
 
-                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}>
-                         <Feather name="arrow-down" color={'#FFAB48'} size={18} />
-                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.lastWeekProgressBarColor,top:'2',marginLeft:"1%" }]}>44% down from previous week</Text>
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}>
+                            <Feather name="arrow-down" color={'#FFAB48'} size={18} />
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.lastWeekProgressBarColor, top: '2', marginLeft: "1%" }]}>44% down from previous week</Text>
                         </View>
                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>This week</Text>
@@ -153,12 +153,12 @@ const SubjectInsights = () => {
                     </View>
                     <View style={[styles.assessmentInsightCard, Layout.fullWidth, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, padding: '4%' }]}>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '3%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white,opacity:Opacity.tinyOpacity }]}>Number of test taken</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.tinyOpacity }]}>Number of test taken</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, }]}>24</Text>
                         </View>
                         <View style={styles.horizontalLine} />
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '3%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white,opacity:Opacity.tinyOpacity }]}>Accuracy percentage</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.tinyOpacity }]}>Accuracy percentage</Text>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>55%</Text>
                         </View>
                     </View>
@@ -166,6 +166,7 @@ const SubjectInsights = () => {
                         // subTitle={ele.subTitle}
                         icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
                         titleColor={Colors.white}
+                        onPress={() => navigation.navigate('BookmarkedQuestions')}
                     // subTitleColor={Colors.buttonTextColor}
 
                     />

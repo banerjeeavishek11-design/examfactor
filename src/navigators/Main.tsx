@@ -4,7 +4,7 @@ import {
   Category, LandingAssessment, ProductInfositeBeforeEnroll,
   ProductInfositeAfterEnroll, Instructions, CountdownScreen,
   PracticeStartDiagnosticNudge, Story, Coins, Home,
-  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights, Login, LogoScreen, SplashScreen, ProductPurchased, Recommended, FinishTestSuccess, ProfileDetails, ReportScreen, LeaderboardScreen, ChapterwisePreparationScreen, SolutionScreen, SuppportScreen, AppGuideScreen, ApiScreen,
+  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights, Login, LogoScreen, SplashScreen, ProductPurchased, Recommended, FinishTestSuccess, ProfileDetails, ReportScreen, LeaderboardScreen, ChapterwisePreparationScreen, SolutionScreen, SuppportScreen, AppGuideScreen, ApiScreen, BookmarkedQuestions,
 } from '../screens';
 import { createStackNavigator } from '@react-navigation/stack';
 // import UnauthorizedStack from './UnauthorizedStack';
@@ -59,7 +59,6 @@ const MainNavigator = () => {
   }
 
 
-
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       {/* <Stack.Screen name="UnauthorizedStack" component={UnauthorizedStack} /> */}
@@ -85,6 +84,7 @@ const MainNavigator = () => {
       <Stack.Screen name="Coins" component={Coins} />
       <Stack.Screen name="CouponsDetails" component={CouponsDetails} />
       <Stack.Screen name="SubjectInsights" component={SubjectInsights} />
+      <Stack.Screen name="BookmarkedQuestions" component={BookmarkedQuestions} />
       <Stack.Screen name="NEOInsights" component={NEOInsights} />
       <Stack.Screen name="AssessmentInsights" component={AssessmentInsights} />
       <Stack.Screen name="NewStory" component={NewStory} />

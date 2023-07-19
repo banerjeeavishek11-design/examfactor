@@ -1,69 +1,69 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React, { useEffect, useState } from 'react'
-import axios from 'axios'
+// import { StyleSheet, Text, View } from 'react-native'
+// import React from 'react'
 
-let getApiData = []
-const ApiScreen = () => {
+// const ApiScreen = () => {
+//   return (
+//     <View>
+//       <Text>ApiScreen</Text>
+//     </View>
+//   )
+// }
 
-    useEffect(() => {
-        // getData()
-        // addProduct()
-        updateData()
-    }, [])
+// export default ApiScreen
 
-    // const getData = async () => {
-    //     try {
-    //         const data = await axios.get('https://fakestoreapi.com/products/categories')
-    //         getApiData = data.data
-    //         console.log(data)
-    //     } catch (error) {
-    //         console.log(error.status)
-    //     }
-    // }
+// const styles = StyleSheet.create({})
 
-    // const getData = async () => {
-    //     await axios.get('https://fakestoreapi.com/products/categories')
-    //         .then((res) => {
-    //             getApiData = res.data
-    //             console.log(getApiData)
-    //         }).catch((error) => {
-    //             console.log(error)
-    //         })
-    // }
 
-    // let data = {
-    //     title: 'test product',
-    //     price: 13.5,
-    //     description: 'lorem ipsum set',
-    //     image: 'https://i.pravatar.cc',
-    //     category: 'electronic',
-    // }
+import { Text, View, TextInput, Button, Alert } from "react-native";
+import { useForm, Controller } from "react-hook-form";
 
-    // const addProduct = async () => {
-    //     const res = await axios.post('https://fakestoreapi.com/products', data)
-    //     console.log(res.data)
-    // }
+export default function App() {
+    const { control, handleSubmit, formState: { errors } } = useForm({
+        defaultValues: {
+            firstName: '',
+            lastName: ''
+        }
+    });
 
-    const data = {
-        title: 'test product 7',
-        price: 13.5,
-        description: 'lorem ipsum set',
-        image: 'https://i.pravatar.cc',
-        category: 'electronic'
-    }
-
-    const updateData = async () => {
-        const res = await axios.delete(`https://fakestoreapi.com/products/6`);
-        console.log(res.data)
-    }
+    const onSubmit = data => console.log(data);
 
     return (
         <View>
-            <Text>Apidata</Text>
+            <Controller
+                control={control}
+                rules={{
+                    required: true,
+                }}
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <TextInput
+                        placeholder="First name"
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        value={value}
+                    />
+                )}
+                name="firstName"
+            />
+            {errors.firstName && <Text style={{ color: 'red', fontSize: 15 }}>This is required.</Text>}
+
+            <Controller
+                control={control}
+                rules={{
+                    maxLength: 100,
+                    required: true,
+                }}
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <TextInput
+                        placeholder="Last name"
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        value={value}
+                    />
+                )}
+                name="lastName"
+            />
+            {errors.lastName && <Text>This is required.</Text>}
+            <Button title="Submit" onPress={handleSubmit(onSubmit)} />
         </View>
-    )
+    );
 }
-
-export default ApiScreen
-
-const styles = StyleSheet.create({})

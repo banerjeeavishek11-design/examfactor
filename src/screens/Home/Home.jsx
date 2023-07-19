@@ -193,7 +193,7 @@ const Home = () => {
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.earnAdisCountCOuponText, marginTop: '1%' }]}>earn a discount coupon</Text>
                             </View>
                             <View style={[{ width: '25%' }]}>
-                                <TouchableOpacity style={[styles.button,]}>
+                                <TouchableOpacity style={[styles.button,]} onPress={() => navigation.navigate('ApiScreen')}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>START</Text>
                                 </TouchableOpacity>
                             </View>
@@ -362,6 +362,9 @@ const Home = () => {
                         <Blogscarousel />
                     </View>
                 </View>
+                {/* <View style={{ marginTop: '0%' }}>
+                    <TestimonialsCarousel rating={rating} />
+                </View> */}
             </ScrollView>
             <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
             <ChangeYourCategoryBottomSheet setchangeYourCategoryBottomsheetVisible={setchangeYourCategoryBottomsheetVisible} changeYourCategoryBottomsheetVisible={changeYourCategoryBottomsheetVisible} text={"Change your goal"} />

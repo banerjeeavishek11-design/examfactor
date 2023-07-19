@@ -32,7 +32,6 @@ const Questions = (props) => {
     const [clearResponse, setClearResponse] = useState(false);
     const [saveNext, setSaveNext] = useState(false);
 
-
     const getAssessMentData = getAssessmentDataFromReduxForAssessment.map((ele) => ele.assessmentName)
 
     const goToInstructionsScreen = () => {
@@ -101,7 +100,6 @@ const Questions = (props) => {
             setCurrentQuestionIndex(currentQuestionIndex + 1);
         }
     };
-
 
     return (
         <Modal visible={modalVisible}>

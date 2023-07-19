@@ -11,6 +11,7 @@ import Lock from 'react-native-vector-icons/MaterialIcons';
 import Star from 'react-native-vector-icons/FontAwesome';
 import { getProductsByProductId } from '../../services/productService';
 import moment from 'moment';
+import HTMLView from 'react-native-htmlview';
 
 const data = [
     { id: 1, text: 'Complete CUET Syllabus will be covered.' },
@@ -43,6 +44,20 @@ const buttons = {
         ]
     },
 };
+const htmlContent = `
+<ul>
+  <li>Complete CUET Syllabus will be covered</li>
+  <li>We will cover Physics</li>
+  <li>Scheduled tests will be held.</li>
+  <li>The complete course will be accessible to all the students until the CUET 2024 exams.</li>
+</ul>
+`;
+
+const htmlstyle = {
+    ul: { marginBottom: 10, color: 'white', marginTop: -25, },
+    li: { fontSize: 16, fontWeight: 'bold', color: 'white', }
+};
+
 var buttonId;
 const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     const { Layout, Images, Fonts, Common } = useTheme();
@@ -116,26 +131,27 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
 
                     <View style={{ marginTop: 10 }}>
                         <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>{productInfo.productName}</Text>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%', opacity: Opacity.opacity }]}>90 Days Course • English</Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%', opacity: Opacity.opacity }]}>{productInfo.studentTenure} months Course • English</Text>
                         <View style={[Layout.row, Layout.alignItemsCenter]}>
                             <Star name="star" color={'#FFAB48'} size={10} />
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> {productInfo.prodctRating} •</Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48', marginTop: '1%' }]}> 224 students </Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}> bought this pack</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: '#FFAB48', marginTop: '1%' }]}> {productInfo.noOfReview} students </Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '1%' }]}>{productInfo.reviewComment}</Text>
                         </View>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, Fonts.poppinsItalic, { color: Colors.white, marginTop: '1%', opacity: Opacity.opacity }]}>Launching on {launchDate}</Text>
                     </View>
                     <View>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '2%' }]}>{productInfo.productDescription}</Text>
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '2%' }]}>{productInfo.summary}</Text>
                     </View>
-                    <View style={[styles.card, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor, padding: 15, borderRadius: 12 }]}>
+                    <View style={[styles.card, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor, padding: 15, borderRadius: 12, }]}>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Highlights</Text>
-                        {data.map((ele) =>
+                        {/* {data.map((ele) =>
                             <View key={ele.id}>
                                 <Text numberOfLines={0} style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall,
                                 { color: Colors.white, marginLeft: '2%', marginTop: '2%', textAlign: 'justify' }]}>• {ele.text}</Text>
                             </View>
-                        )}
+                        )} */}
+                        <HTMLView value={htmlContent} stylesheet={htmlstyle} />
                     </View>
                     <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex', marginTop: '5%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Contents</Text>
@@ -213,7 +229,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                         source={Images.header.coin}
                         resizeMode={'contain'}
                     />
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '8%' }]}>120</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '8%' }]}>{Math.floor(productInfo.totalPrice)}</Text>
                 </View>
                 <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} onPress={() => goToProductInfositeAfterEnrollScreen()}>
                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>Enroll Now</Text>
@@ -234,7 +250,7 @@ const styles = StyleSheet.create({
     card: {
         borderRadius: 6,
         width: '100%',
-        height: 'auto',
+        height: '220',
         borderWidth: 1,
         elevation: 2,
         marginTop: '3%'
@@ -263,5 +279,7 @@ const styles = StyleSheet.create({
         paddingRight: 20,
         alignItems: 'center',
         justifyContent: 'center',
+
     },
+
 })

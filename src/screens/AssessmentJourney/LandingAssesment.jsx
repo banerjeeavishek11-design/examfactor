@@ -88,7 +88,7 @@ const LandingAssesment = () => {
         navigation.navigate('Coins');
     };
     const handleButtonClick = (productId) => {
-        navigation.navigate('ProductInfositeBeforeEnroll', {productId });
+        navigation.navigate('ProductInfositeBeforeEnroll', { productId });
     };
     const goToReportScreen = () => {
         navigation.navigate('ReportScreen')
@@ -239,17 +239,17 @@ const LandingAssesment = () => {
                             <View style={{ flexDirection: 'row', marginHorizontal: 0 }}>
                                 <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                                     {getProductDataFromReduxForProduct.map((item, index) => {
-                                        const startDate = moment(item.startDate);
-                                        const endDate = moment(item.endDate);
-                                        const durationInMonths = endDate.diff(startDate, 'months');
-                                        const durationInDays = endDate.diff(startDate, 'days') % 30;
-                                        let durationText = '';
-                                        if (durationInMonths > 0) {
-                                            durationText += `${durationInMonths} month${durationInMonths > 1 ? 's' : ''}`;
-                                        }
-                                        if (durationInDays > 0) {
-                                            durationText += `${durationText.length > 0 ? ' ' : ''}${durationInDays} day${durationInDays > 1 ? 's' : ''}`;
-                                        }
+                                        // const startDate = moment(item.startDate);
+                                        // const endDate = moment(item.endDate);
+                                        // const durationInMonths = endDate.diff(startDate, 'months');
+                                        // const durationInDays = endDate.diff(startDate, 'days') % 30;
+                                        // let durationText = '';
+                                        // if (durationInMonths > 0) {
+                                        //     durationText += `${durationInMonths} month${durationInMonths > 1 ? 's' : ''}`;
+                                        // }
+                                        // if (durationInDays > 0) {
+                                        //     durationText += `${durationText.length > 0 ? ' ' : ''}${durationInDays} day${durationInDays > 1 ? 's' : ''}`;
+                                        // }
                                         return (
                                             <TouchableOpacity key={index} onPress={() => handleButtonClick(item.id)}>
                                                 <View style={[styles.card, { marginRight: 10 }]}>
@@ -261,10 +261,9 @@ const LandingAssesment = () => {
                                                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                                         <View style={{ width: '60%' }}>
                                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.productName}</Text>
-                                                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>{durationText}</Text>
-                                                            {/* <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>{durationInMonths} months {durationInDays} days</Text> */}
+                                                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>{item.studentTenure} months</Text>
                                                             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                                                                <View style={[Layout.row, Layout.alignItemsCenter]}>
+                                                                <View style={[Layout.row, Layout.alignItemsCenter,{marginTop:'10%'}]}>
                                                                     <Image
                                                                         style={{ width: 14, height: 14, marginRight: '6%', marginLeft: '4%' }}
                                                                         source={Images.header.coin}
@@ -274,13 +273,13 @@ const LandingAssesment = () => {
                                                                     <Text style={[styles.text, styles.lineThrough]}>120</Text>
                                                                 </View>
                                                                 <Image
-                                                                    style={{ width: 14, height: 14, marginRight: '6%', marginLeft: '4%' }}
+                                                                    style={{ width: 14, height: 14, marginRight: '6%', marginLeft: '4%',marginTop:'10%' }}
                                                                     source={Images.header.coin}
                                                                     resizeMode={'contain'}
                                                                 />
-                                                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.coinTextColor, marginRight: '4%', marginLeft: '-2%' }]}>90</Text>
-                                                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%' }]}>or</Text>
-                                                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%', marginLeft: '' }]}>₹90</Text>
+                                                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.coinTextColor, marginRight: '4%', marginLeft: '-2%',marginTop:'10%' }]}>{Math.floor(item.totalPrice)}</Text>
+                                                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%',marginTop:'10%' }]}>or</Text>
+                                                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%', marginTop:'10%' }]}>₹ {Math.floor(item.totalPrice)}</Text>
                                                             </View>
                                                         </View>
                                                         <Image source={{ uri: item.imageUrl }} style={styles.image} />

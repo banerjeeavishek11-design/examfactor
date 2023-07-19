@@ -23,4 +23,5 @@ export { default as NewStory } from './NewStory/NewStory';
 export { default as TermsAndConditions } from './Modal/TermsAndConditions';
 export { default as CallOut } from './callOut/callOut';
 export { default as Reportcharts } from './Charts/ReportsChart';
+export { default as BookmarkQuestionsFilterBottomsheet } from './CustomBottomSheet/BookmarkQuestionsFilterBottomsheet';
 

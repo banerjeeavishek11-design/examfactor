@@ -263,9 +263,7 @@ const Loginscreen = () => {
                                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '4%' }]}>Get updates on WhatsApp</Text>
                                     </View>
                                     <View style={{ marginTop: '10%' }}>
-
                                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>By logging in, you agree to <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}> T&C</Text>  and <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}> Privacy policy</Text></Text>
-
                                     </View>
                                 </View>
                                 <View>

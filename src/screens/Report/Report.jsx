@@ -193,7 +193,7 @@ const Report = () => {
                     <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '3%' }]}>
                         <View style={[Layout.row,]}>
                             <AntDesign name="star" color={'#FFAB48'} size={19} />
-                            <View style={{ width: '70%' }}>
+                            <View style={{ width: '80%' }}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '4%' }]}>We have identified <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.progresJourneyCardBorderColor }]}>2 Chapters that you should definitely practice</Text></Text>
                                 <TouchableOpacity style={{ marginLeft: '4%', marginTop: '3%' }} onPress={goToChapterwisePreparationScreen}>
                                     <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>PRACTISE CHAPTER WISE</Text>
@@ -253,8 +253,6 @@ const Report = () => {
                             </View>
                         ))}
                     </View>
-
-
                 </View>
             </ScrollView>
         </View >

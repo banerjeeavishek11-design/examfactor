@@ -6,7 +6,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 const carouselData = [
     {
         id: 1,
-        image: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+        image: 'https://imgd.aeplcdn.com/1056x594/n/cw/ec/44686/activa-6g-right-front-three-quarter.jpeg?q=75',
         type: 'image',
     },
     {

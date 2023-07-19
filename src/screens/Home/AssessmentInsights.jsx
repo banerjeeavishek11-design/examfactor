@@ -50,7 +50,7 @@ const AssessmentInsights = () => {
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white, }]}>{ele.scorepercentage}</Text>
                                 </View>
                             </View>
-                            <TouchableOpacity >
+                            <TouchableOpacity onPress={()=>navigation.navigate('ReportScreen')}>
                                 <View style={[Layout.row, Layout.alignItemsCenter, { marginTop: '4%', }]}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.seeAllTextColor, }]}>View Complete Report </Text>
                                     <Image
@@ -80,7 +80,7 @@ const AssessmentInsights = () => {
                                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white,}]}>{ele.scorepercentage}</Text>
                                     </View>
                                 </View>
-                                <TouchableOpacity >
+                                <TouchableOpacity onPress={()=>navigation.navigate('ReportScreen')}>
                                     <View style={[Layout.row, Layout.alignItemsCenter, { marginTop: '4%', }]}>
                                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.seeAllTextColor, }]}>View Complete Report </Text>
                                         <Image
