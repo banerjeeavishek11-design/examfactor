@@ -64,7 +64,7 @@ const Report = () => {
     }
 
     const goToSolutionScreen = () => {
-        // navigation.navigate('SolutionScreen')
+        navigation.navigate('SolutionScreen')
     }
 
 

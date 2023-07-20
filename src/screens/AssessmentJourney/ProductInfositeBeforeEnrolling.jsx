@@ -12,6 +12,7 @@ import Star from 'react-native-vector-icons/FontAwesome';
 import { getProductsByProductId } from '../../services/productService';
 import moment from 'moment';
 import HTMLView from 'react-native-htmlview';
+import { Badge, Provider } from 'react-native-paper';
 
 const data = [
     { id: 1, text: 'Complete CUET Syllabus will be covered.' },
@@ -52,10 +53,9 @@ const htmlContent = `
   <li>The complete course will be accessible to all the students until the CUET 2024 exams.</li>
 </ul>
 `;
-
 const htmlstyle = {
     ul: { marginBottom: 10, color: 'white', marginTop: -25, },
-    li: { fontSize: 16, fontWeight: 'bold', color: 'white', }
+    li: { fontSize: 12, fontWeight: 'bold', color: 'white', }
 };
 
 var buttonId;
@@ -64,6 +64,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     const route = useRoute();
     const [expanded, setExpanded] = useState(false);
     const [productInfo, setProductInfo] = useState({})
+    const [coinCount, setCoinCount] = useState(100);
     const { productId } = route.params;
     const launchDate = moment(productInfo.launchDate).format('LL');
 
@@ -99,7 +100,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
             <View style={[Layout.paddingForFullScreen,]}>
-                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,]}>
+                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, {marginTop:'2%'}]}>
                     <TouchableOpacity onPress={backToLandingAssessmentScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
@@ -110,12 +111,28 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                             <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>Back</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity onPress={goToCoinScreen}>
+                    {/* <TouchableOpacity onPress={goToCoinScreen}>
                         <Image
                             style={{ width: 28, height: 28, }}
                             source={Images.header.coin}
                             resizeMode={'contain'}
                         />
+                    </TouchableOpacity> */}
+                    <TouchableOpacity onPress={goToCoinScreen}>
+                        <View>
+                            <Image
+                                style={{ width: 28, height: 28,  marginTop: '20%' }}
+                                source={Images.header.coin}
+                                resizeMode={'contain'}
+                            />
+                            <Badge
+                                style={{ position: 'absolute', top: -0, height: '18', width: '27', right: 0, backgroundColor: '#E53777', fontSize: 12, fontWeight: '600', textAlign: 'center' }}
+                                visible={coinCount > 0}
+                                size={15}
+                            >
+                                {coinCount}
+                            </Badge>
+                        </View>
                     </TouchableOpacity>
                 </View>
             </View>

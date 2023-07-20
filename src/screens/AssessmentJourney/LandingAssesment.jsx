@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import { Badge, Provider } from 'react-native-paper';
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
-import { ChangeYourCategoryBottomSheet, ReferandearnBottomsheet } from '../../components'
+import { ChangeYourCategoryBottomSheet, ReferandearnBottomsheet,Header } from '../../components'
 import { assessmentType } from './AssessmentType';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
@@ -38,9 +38,6 @@ const LandingAssesment = () => {
     //     { id: 5, text: 'Chemistry', active: false },
 
     // ];
-    const handleOpenDrawer = () => {
-        navigation.dispatch(DrawerActions.openDrawer());
-    };
 
     const toggleScrollDirection = () => {
         setIsHorizontal(!isHorizontal);
@@ -77,7 +74,7 @@ const LandingAssesment = () => {
     //     navigation.navigate('ProductInfositeBeforeEnroll');
     // }
 
-    const goToProductPurchasedScreen = () => {
+    const goToRecommendeddScreen = () => {
         navigation.navigate('ProductPurchased')
     }
     const goToRecommendedScreen = () => {
@@ -94,67 +91,18 @@ const LandingAssesment = () => {
         navigation.navigate('ReportScreen')
     }
 
+    const openCategoryBottomSheet = () => {
+        setchangeYourCategoryBottomsheetVisible(true)
+    }
+
     return (
         <Provider>
             <View style={styles.container}>
                 <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
                 <View style={{ backgroundColor: '#0D0D1B', paddingBottom: '1%' }}>
-                    {/* <Header /> */}
-                    <View>
-                        <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '5%' }}>
-                            <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display,]}>
-                                <TouchableOpacity onPress={() => setchangeYourCategoryBottomsheetVisible(true)}>
-                                    <View style={[Layout.row]}>
-                                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.white }]}>CUET Science</Text>
-                                        <Image
-                                            style={{ width: 12, height: 8, marginTop: '6%', marginLeft: '6%' }}
-                                            source={Images.loginScreenImage.dropdown}
-                                            resizeMode={'contain'}
-                                        />
-                                    </View>
-                                </TouchableOpacity>
-                                <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
-                                    <TouchableOpacity onPress={goToCoinScreen}>
-                                        <View>
-                                            <Image
-                                                style={{ width: 28, height: 28, marginRight: '5%', marginTop: '20%' }}
-                                                source={Images.header.coin}
-                                                resizeMode={'contain'}
-                                            />
-                                            <Badge
-                                                style={{ position: 'absolute', top: -10, height: '20', width: 'auto', right: 3, backgroundColor: '#E53777', fontSize: 12, fontWeight: '600', }}
-                                                visible={coinCount > 0}
-                                                size={18}
-                                            >
-                                                {coinCount}
-                                            </Badge>
-                                        </View>
-                                    </TouchableOpacity>
-                                    <TouchableOpacity onPress={handleOpenDrawer}>
-                                        <Image
-                                            style={{ width: 23, height: 23, }}
-                                            source={Images.header.user}
-                                            resizeMode={'contain'}
-                                        />
-                                    </TouchableOpacity>
-                                </View>
-                            </View>
-                        </View>
-                    </View>
-
+                    <Header goToCoinScreen={goToCoinScreen} openCategoryBottomSheet={openCategoryBottomSheet}/>
                     <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-                        <View style={[Layout.row, { paddingLeft: '2%', marginTop: '4%', }]}>
-                            {/* {buttonsData.map((button) => (
-                            <TouchableOpacity
-                                key={button.id}
-                                style={[styles.button, button.active && styles.activeButton]}
-                                onPress={() => handleButtonPress(button.id)}
-                            >
-                                <Text style={[styles.buttonText, button.active && styles.activeButtonText]}>
-                                    {button.text}
-                                </Text>
-                            </TouchableOpacity>
-                        ))} */}
+                        <View style={[Layout.row, { paddingLeft: '2%', marginTop: '0%', }]}>
                             {buttons.map((button) => (
                                 <TouchableOpacity
                                     key={button.id}
@@ -167,7 +115,6 @@ const LandingAssesment = () => {
                                         handleButtonPress(button.id);
                                         // handleAnotherFunction(button.id); // Add your second function here
                                     }}
-
                                 >
                                     <Text
                                         style={[
@@ -181,12 +128,13 @@ const LandingAssesment = () => {
                             ))}
                         </View>
                     </ScrollView>
+                    
                 </View>
                 <ScrollView>
                     <View style={[Layout.paddingForFullScreen, { paddingBottom: '30%' }]}>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.textGray }]}>{assessmentType.PRODUCT_PURCHASED.name}</Text>
-                            <TouchableOpacity onPress={goToProductPurchasedScreen}>
+                            <TouchableOpacity onPress={goToRecommendeddScreen}>
                                 <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                     <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                     <Image
@@ -469,7 +417,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'transparent',
     },
     button: {
-        height: 42,
+        height: 52,
         borderRadius: 12,
         backgroundColor: '#22222F',
         paddingLeft: 20,

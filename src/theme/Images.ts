@@ -60,7 +60,9 @@ export default function ({ }: ThemeVariables) {
       search: require('./assets/images/search.png'),
       roadStepper: require('./assets/images/roadstepper.png'),
       menuStepper: require('./assets/images/menustepper.png'),
-      stepperAnimatedIcon: require('./assets/images/stepperanimation.png')
+      stepperAnimatedIcon: require('./assets/images/stepperanimation.png'),
+      chapterWise: require('../theme/assets/images/chapterwise.png'),
+      neoJourney:require('../theme/assets/images/neojourney.png')
     },
     homeScreen: {
       group: require('./assets/images/Group.png'),

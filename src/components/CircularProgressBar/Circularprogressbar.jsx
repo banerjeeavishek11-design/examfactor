@@ -32,7 +32,7 @@ const ProgressBar = ({ progress, fontColor, alignment }) => {
                 />
                 <SvgText
                     x="50%"
-                    y="24%"
+                    y="45%"
                     fontSize="18"
                     fill={'#3DD598'}
                     textAnchor={getAlignment()}

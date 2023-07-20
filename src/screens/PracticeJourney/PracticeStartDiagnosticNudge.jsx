@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, StatusBar,Image, ScrollView } from 'react-native';
+import { StyleSheet, Text, View, StatusBar, Image, ScrollView } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
 import { useTheme } from '../../hooks';
@@ -8,7 +8,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Divider } from 'react-native-paper';
 
 const PracticeStartDiagnosticNudge = ({ navigation }) => {
-    const progress = 15;
+    const progress = 10;
     const { Layout, Images, Fonts } = useTheme();
     const [buttons, setButtons] = useState([
         { id: 1, text: 'All', active: true },
@@ -38,14 +38,14 @@ const PracticeStartDiagnosticNudge = ({ navigation }) => {
             <View style={{ backgroundColor: '#0D0D1B' }}>
                 <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '5%', paddingBottom: "5%" }}>
                     <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display,]}>
-                        <TouchableOpacity  onPress={() => navigation.goBack()}>
+                        <TouchableOpacity onPress={() => navigation.goBack()}>
                             <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
                                 <Image
-                                    style={{ width: 7, height: 11, }}
+                                    style={{ width: 7, height: 11, top: -1, tintColor: Colors.streakTextColor }}
                                     source={Images.header.backArrow}
                                     resizeMode={'contain'}
                                 />
-                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '7%' }]}>Practice Journey</Text>
+                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '7%' }]}>NEO Journey</Text>
                             </View>
                         </TouchableOpacity>
                         <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
@@ -88,12 +88,12 @@ const PracticeStartDiagnosticNudge = ({ navigation }) => {
                             ))}
                         </View>
                     </ScrollView>
-                    <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentAround]}>
+                    <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween]}>
                         <TouchableOpacity style={{ flex: 1 }}>
                             <AntDesign name="arrowleft" color={'#27D4FA'} size={20} />
                         </TouchableOpacity>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Unit 1: Electrostatics</Text>
-                        <TouchableOpacity style={{ marginLeft: '20%' }}>
+                        <TouchableOpacity style={{}}>
                             <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
                         </TouchableOpacity>
                     </View>
@@ -108,14 +108,14 @@ const PracticeStartDiagnosticNudge = ({ navigation }) => {
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontSizeSmall, { color: Colors.textGray, marginTop: '3%' }]}>Heating effect of electric current and its applications</Text>
                             </View>
                             <View>
-                                <Circularprogressbar progress={progress} alignment="center" />
+                                <Circularprogressbar progress={progress} />
                             </View>
                         </View>
                         <View style={styles.divider} />
                         <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, { padding: '4%' }]}>
                             <View>
                                 <TouchableOpacity>
-                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>START PRACTICE </Text>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>START YOUR JOURNEY</Text>
                                 </TouchableOpacity>
                             </View>
                             <View>
@@ -131,8 +131,6 @@ const PracticeStartDiagnosticNudge = ({ navigation }) => {
                                 {activeButton === 'button1' ? (
                                     <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>Journey View</Text>
                                 ) : (<Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>List View</Text>)}
-
-
                             </View>
                             <View style={[Layout.row]}>
                                 <TouchableOpacity

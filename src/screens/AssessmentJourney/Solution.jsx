@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image, ScrollView } from 'react-native'
 import React, { useState } from 'react'
-import { Colors } from '../../theme/Variables'
+import { Colors, Opacity } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { useNavigation, } from '@react-navigation/native';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -48,16 +48,15 @@ const Solution = () => {
         );
     };
 
-
     return (
         <View style={[Layout.container]}>
             <ScrollView>
                 <View style={[Layout.paddingForFullScreen]}>
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,]}>
-                        <TouchableOpacity onPress={() => navigation.navigate('Instructions')}>
+                        <TouchableOpacity onPress={() => navigation.goBack()}>
                             <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                                 <Image
-                                    style={{ width: 7, height: 11,tintColor:Colors.streakTextColor,top:'-1' }}
+                                    style={{ width: 7, height: 11, tintColor: Colors.streakTextColor, top: '-1' }}
                                     source={Images.header.backArrow}
                                     resizeMode={'contain'}
                                 />
@@ -119,18 +118,18 @@ const Solution = () => {
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white, paddingLeft: '5%' }]}>D</Text>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white, marginLeft: '3%' }]}>None of the above</Text>
                             </View>
-                            <TouchableOpacity >
+                            {/* <TouchableOpacity >
                                 <Image
                                     style={{ width: 22, height: 25, color: Colors.progressbarBackgroundColor }}
                                     source={Images.report.cross}
                                     resizeMode={'contain'}
                                 />
-                            </TouchableOpacity>
+                            </TouchableOpacity> */}
                         </View>
                     </TouchableOpacity>
                     <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%' }]}>
                         <Text style={[{ color: Colors.progressbarBackgroundColor }]}>Your answer is incorrect</Text>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white, textAlign: 'left', marginTop: '2%' }]}>Unit of electric charge in the metre-kilogram-second-ampere system, the basis of the SI system of physical units. </Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white, textAlign: 'left', marginTop: '2%', opacity: Opacity.opacity }]}>Unit of electric charge in the metre-kilogram-second-ampere system, the basis of the SI system of physical units. </Text>
                     </View>
                     <TouchableOpacity>
                         <View style={[Layout.display, Layout.fullWidth, Layout.row, Layout.alignItemsCenter, styles.SectionStyle, { marginTop: '5%', borderColor: Colors.memberTookTestTextColor }]}>
@@ -138,16 +137,16 @@ const Solution = () => {
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white, paddingLeft: '5%' }]}>B</Text>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white, marginLeft: '3%' }]}>Electric dipole</Text>
                             </View>
-                            <TouchableOpacity>
+                            {/* <TouchableOpacity>
                                 <Image
                                     style={{ width: 22, height: 25, color: Colors.progressbarBackgroundColor }}
                                     source={Images.report.tick}
                                     resizeMode={'contain'}
                                 />
-                            </TouchableOpacity>
+                            </TouchableOpacity> */}
                         </View>
                     </TouchableOpacity>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%' }]}>INSIGHTS</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity }]}>INSIGHTS</Text>
                     <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%', }]}>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Difficulty Level</Text>
@@ -169,7 +168,7 @@ const Solution = () => {
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>1 min 10 secs</Text>
                         </View>
                     </View>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%' }]}>SOLUTION</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity }]}>SOLUTION</Text>
                     <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '3%' }]}>
                         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
                             <View style={[Layout.row, { marginTop: '1%' }]}>
@@ -208,7 +207,7 @@ const Solution = () => {
                         <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor, marginLeft: '6%' }]}>Previous</Text>
                     </TouchableOpacity>
                     <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.row, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} >
-                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>Save & Next</Text>
+                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>Next</Text>
                         <AntDesign name="arrowright" color={'#27D4FA'} size={20} style={{ marginLeft: '6%' }} />
                     </TouchableOpacity>
                 </View>
@@ -223,7 +222,7 @@ export default Solution
 
 const styles = StyleSheet.create({
     button: {
-        height: 42,
+        height: 52,
         borderRadius: 12,
         backgroundColor: '#22222F',
         paddingLeft: 20,
@@ -253,7 +252,7 @@ const styles = StyleSheet.create({
     },
     SectionStyle: {
         borderWidth: 1,
-        height: 50,
+        height: 57,
         borderRadius: 10,
         margin: 6,
         marginLeft: 0

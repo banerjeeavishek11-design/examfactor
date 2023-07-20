@@ -12,6 +12,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 import { getProductsByProductId } from '../../services/productService';
 import moment from 'moment';
+import { Badge, Provider } from 'react-native-paper';
 
 const buttons = {
     DIAGNOSTIC: {
@@ -43,6 +44,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
     const route = useRoute();
     const [productInfo, setProductInfo] = useState({})
+    const [coinCount, setCoinCount] = useState(100);
     const { productId } = route.params;
     const launchDate = moment(productInfo.launchDate).format('LL');
 
@@ -57,7 +59,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     }, [])
 
     const backToProductInfositeBeforeEnrollScreen = () => {
-        navigation.navigate('ProductInfositeBeforeEnroll', {productId});
+        navigation.navigate('ProductInfositeBeforeEnroll', { productId });
     }
 
     const goToCoinScreen = () => {
@@ -65,7 +67,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     }
 
     const goToInstructionsScreen = () => {
-        navigation.navigate('Instructions', {productId})
+        navigation.navigate('Instructions', { productId })
     }
 
     const handleClick = (buttonId) => {
@@ -109,7 +111,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
             <View style={[Layout.paddingForFullScreen, { paddingBottom: '10%' }]}>
-                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,{paddingBottom:'3%'}]}>
+                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { paddingBottom: '3%' }]}>
                     <TouchableOpacity onPress={() => backToProductInfositeBeforeEnrollScreen()}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
@@ -120,17 +122,34 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                             <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>Back</Text>
                         </View>
                     </TouchableOpacity>
-                    <TouchableOpacity onPress={goToCoinScreen}>
+                    {/* <TouchableOpacity onPress={goToCoinScreen}>
                         <Image
                             style={{ width: 28, height: 28, }}
                             source={Images.header.coin}
                             resizeMode={'contain'}
                         />
+                    </TouchableOpacity> */}
+
+                    <TouchableOpacity onPress={goToCoinScreen}>
+                        <View>
+                            <Image
+                                style={{ width: 28, height: 28, marginTop: '20%' }}
+                                source={Images.header.coin}
+                                resizeMode={'contain'}
+                            />
+                            <Badge
+                                style={{ position: 'absolute', top: -0, height: '18', width: '27', right: 0, backgroundColor: '#E53777', fontSize: 12, fontWeight: '600', textAlign: 'center' }}
+                                visible={coinCount > 0}
+                                size={15}
+                            >
+                                {coinCount}
+                            </Badge>
+                        </View>
                     </TouchableOpacity>
 
                 </View>
                 <ScrollView showsVerticalScrollIndicator={false}>
-                     {productInfo.imageUrl ? (
+                    {productInfo.imageUrl ? (
                         <Image
                             style={{ width: '100%', height: '140', borderRadius: 6, marginTop: '0%' }}
                             source={{ uri: productInfo.imageUrl }}
@@ -151,7 +170,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
 
                     <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%' }]}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>View Details</Text>
-                        <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '1%',top:'-2' }} />
+                        <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '1%', top: '-2' }} />
                     </View>
                     <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex', marginTop: '5%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Contents</Text>
@@ -235,16 +254,20 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Science  -  Thermodynamics</Text>
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '3%' }]}>Completed on May 5, 2023</Text>
                                 <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%' }]}>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: '#27D4FA' }]}>View Details</Text>
-                                    <Arrow name="right" color={'#27D4FA'} size={10} style={{ marginLeft: '2%', }} />
+                                    <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter]} onPress={() => navigation.navigate('ReportScreen')}>
+                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: '#27D4FA' }]}>View Reports</Text>
+                                        <Arrow name="right" color={'#27D4FA'} size={10} style={{ marginLeft: '2%', }} />
+                                    </TouchableOpacity>
                                 </View>
                             </View>
                             <View style={{ backgroundColor: '#22222D', width: '100%', height: 'auto', padding: 20, paddingTop: 10, borderRadius: 16, marginTop: 10 }}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Conductors and insulators</Text>
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, marginTop: '3%' }]}>Completed on May 10, 2023</Text>
                                 <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', marginTop: '3%' }]}>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: '#27D4FA' }]}>View Details</Text>
-                                    <Arrow name="right" color={'#27D4FA'} size={10} style={{ marginLeft: '2%', }} />
+                                    <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter]} onPress={() => navigation.navigate('ReportScreen')}>
+                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: '#27D4FA' }]}>View Reports</Text>
+                                        <Arrow name="right" color={'#27D4FA'} size={10} style={{ marginLeft: '2%', }} />
+                                    </TouchableOpacity>
                                 </View>
                             </View>
                         </View>

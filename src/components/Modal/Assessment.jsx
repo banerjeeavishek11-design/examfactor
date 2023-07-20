@@ -65,21 +65,6 @@ const Questions = (props) => {
     // };
     const currentQuestion = sampleQuestion.questionsData[currentQuestionIndex];
 
-
-    const handleSaveMarkReview = () => {
-        setSaveMarkReview(true);
-        setMarkReviewNext(false);
-        setClearResponse(false);
-        setSaveNext(false);
-    };
-
-    const handleMarkReviewNext = () => {
-        setSaveMarkReview(false);
-        setMarkReviewNext(true);
-        setClearResponse(false);
-        setSaveNext(false);
-    };
-
     // const handleClearResponse = () => {
     //     setSaveMarkReview(false);
     //     setMarkReviewNext(false);
@@ -116,7 +101,7 @@ const Questions = (props) => {
                     </View>
                 </View>
                 <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, Layout.paddingForFullScreen, { color: Colors.white, marginTop: '8%', paddingTop: 0, paddingBottom: 0 }]}>Mathematics Mock Test</Text>
-                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, Layout.paddingForFullScreen, { marginTop: '5%', paddingTop: 0, paddingBottom: 0 }]}>
+                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, Layout.paddingForFullScreen, { marginTop: '2%', paddingTop: 0, paddingBottom: 0 }]}>
                     <TouchableOpacity onPress={() => setQuestionGridBottomSheet(true)}>
                         <View style={[Layout.row]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Section 1 - Question 7/50</Text>
@@ -136,11 +121,20 @@ const Questions = (props) => {
                     </View>
                 </View>
                 <ScrollView style={[Layout.paddingForFullScreen, { paddingTop: 0, paddingBottom: 10 }]}>
-                    {currentQuestion.questionContents.map((ele) => (
-                        <Text key={ele} style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '2%', marginBottom: '3%' }]}>{ele.data}</Text>
-                    ))}
+                    {currentQuestion.questionContents.map((ele, index) => {
+                        if (ele.contentType === "Text") {
+                            return (
+                                <Text key={index} style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '2%', marginBottom: '3%' }]}>{ele.data}</Text>
+                            )
+                        }
+                        else if (ele.contentType === "Image") {
+                            return (
+                                <Image key={index} source={{ uri: ele.data }} style={{ width: '100%', height: 215,borderRadius:12 }} />
+                            )
+                        }
+                    })}
                     {currentQuestion.answerChoices.map((item, index) => (
-                        <TouchableOpacity key={item.id} onPress={() => handleClick(item.answerChoiceContents[0].data)}>
+                        <TouchableOpacity key={item.id} onPress={() => handleClick(item.answerChoiceContents[0].data)} style={{marginTop:'3%'}}>
                             <View style={[styles.SectionStyle,
                             { borderColor: isRadioSelected(item.answerChoiceContents[0].data) ? '#27D4FA' : "1px solid rgba(255, 255, 255, 0.2);" },]}>
                                 <View style={[Layout.row]}>
@@ -192,7 +186,7 @@ const Questions = (props) => {
                     </View>
                 </View> */}
 
-                <View style={{ backgroundColor: '#100C17', padding: '2%', paddingLeft: '1%', paddingRight: '1%', height: 160 }}>
+                <View style={{ backgroundColor: '#100C17', padding: '2%', paddingLeft: '1%', paddingRight: '1%', height: 150 }}>
                     <View style={[Layout.row, Layout.justifyContentBetween]}>
                         <TouchableOpacity
                             style={[
@@ -200,11 +194,11 @@ const Questions = (props) => {
                                 Layout.alignItemsCenter,
                                 Layout.row,
                                 Layout.justifyContentCenter,
-                                { backgroundColor: saveMarkReview ? Colors.buttonBackgroundColor : Colors.CardBackgroundColor }
+                                { backgroundColor: Colors.CardBackgroundColor }
                             ]}
-                            onPress={handleSaveMarkReview}
+                        // onPress={handleSaveMarkReview}
                         >
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: saveMarkReview ? Colors.black : Colors.white, marginLeft: '6%' }]}>Save & mark for review</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white, marginLeft: '6%' }]}>Save & mark for review</Text>
                         </TouchableOpacity>
                         <TouchableOpacity
                             style={[
@@ -212,11 +206,11 @@ const Questions = (props) => {
                                 Layout.alignItemsCenter,
                                 Layout.row,
                                 Layout.justifyContentCenter,
-                                { backgroundColor: markReviewNext ? Colors.buttonBackgroundColor : Colors.CardBackgroundColor }
+                                { backgroundColor: Colors.CardBackgroundColor }
                             ]}
-                            onPress={handleMarkReviewNext}
+                        // onPress={handleMarkReviewNext}
                         >
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: markReviewNext ? Colors.black : Colors.white }]}>Mark for review & next</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white }]}>Mark for review & next</Text>
                         </TouchableOpacity>
                     </View>
                     <View style={[Layout.row, Layout.justifyContentBetween]}>
@@ -226,11 +220,11 @@ const Questions = (props) => {
                                 Layout.alignItemsCenter,
                                 Layout.row,
                                 Layout.justifyContentCenter,
-                                { backgroundColor: clearResponse ? Colors.buttonBackgroundColor : Colors.CardBackgroundColor }
+                                { backgroundColor: Colors.CardBackgroundColor }
                             ]}
                             onPress={() => handleClick('')}
                         >
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { marginLeft: '6%', color: clearResponse ? Colors.black : Colors.white }]}>Clear Response</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { marginLeft: '6%', color: Colors.white }]}>Clear Response</Text>
                         </TouchableOpacity>
                         <TouchableOpacity
                             style={[
@@ -238,11 +232,11 @@ const Questions = (props) => {
                                 Layout.alignItemsCenter,
                                 Layout.row,
                                 Layout.justifyContentCenter,
-                                { backgroundColor: saveNext ? Colors.buttonBackgroundColor : Colors.CardBackgroundColor }
+                                { backgroundColor: Colors.buttonBackgroundColor }
                             ]}
                             onPress={goToNextQuestion}
                         >
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: saveNext ? Colors.black : Colors.white }]}>Save & Next</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.black }]}>Save & Next</Text>
                         </TouchableOpacity>
                     </View>
                 </View>

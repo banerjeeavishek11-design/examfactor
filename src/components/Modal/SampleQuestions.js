@@ -8,11 +8,18 @@ export const sampleQuestion = {
         "questionCategoryCode": "M",
         "classStandardType": "CLS-10",
         "marks": 1,
-        "questionContents": [{
-            "data": "Who is called ‘the father of endocrinology’?",
-            "contentType": "Text",
-            "order": 1
-        }],
+        "questionContents": [
+            {
+                "data": "Who is called ‘the father of endocrinology’?",
+                "contentType": "Text",
+                "order": 1
+            },
+            {
+                "data": "https://www.shutterstock.com/shutterstock/photos/1988419205/display_1500/stock-vector-physics-chalkboard-background-in-hand-drawn-style-round-composition-with-lettering-and-physical-1988419205.jpg",
+                "contentType": "Image",
+                "order": 2
+            }
+        ],
         "answerChoices": [
             {
                 "id": 1,
@@ -203,6 +210,7 @@ export const sampleQuestion = {
         "private": false,
         "published": true
     },
+
     {
         "id": 5,
         "subjectChapterCode": "LSC_CCLO",
@@ -212,11 +220,18 @@ export const sampleQuestion = {
         "questionCategoryCode": "M",
         "classStandardType": "CLS-10",
         "marks": 1,
-        "questionContents": [{
-            "data": "Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________",
-            "contentType": "Text",
-            "order": 1
-        }],
+        "questionContents": [
+            {
+                "data": "Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________Hormones released by nerve cells of the ___________ regulate hormones secreted by the _________",
+                "contentType": "Text",
+                "order": 1
+            },
+            {
+                "data": "https://media.istockphoto.com/id/1146517111/photo/taj-mahal-mausoleum-in-agra.jpg?s=612x612&w=0&k=20&c=vcIjhwUrNyjoKbGbAQ5sOcEzDUgOfCsm9ySmJ8gNeRk=",
+                "contentType": "Image",
+                "order": 2
+            }
+        ],
         "answerChoices": [{
             "id": 17,
             "correct": null,
@@ -253,6 +268,7 @@ export const sampleQuestion = {
         "private": false,
         "published": true
     },
+
     {
         "id": 6,
         "subjectChapterCode": "LSC_CCLO",
@@ -352,7 +368,11 @@ export const sampleQuestion = {
         "private": false,
         "published": true
     }
-        // }, {
+
+    ]
+}
+
+// }, {
         //     "id": 8,
         //     "subjectChapterCode": "LSC_CCLO",
         //     "languageCode": "en",
@@ -2951,6 +2971,3 @@ export const sampleQuestion = {
         //     "private": false,
         //     "published": true
         // }
-    ]
-}
-
