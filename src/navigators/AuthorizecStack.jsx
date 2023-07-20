@@ -6,7 +6,7 @@ import BottomTabNavigator from './TabNavigator/BottomTabNavigator';
 import { AssessmentInsights, Coins, CountdownScreen, CouponsDetails, Home, Instructions, LandingAssessment, NEOInsights, ProductInfosite, ProductInfositeAfterEnroll, ProductInfositeBeforeEnroll, ProductPurchased, Recommended, SideBarAuthedScreen, SubjectInsights } from '../screens';
 import { NewStory } from '../components';
 import ProductInfositeBeforeEnrolling from '../screens/AssessmentJourney/ProductInfositeBeforeEnrolling';
-import LandingPractice from '../screens/PracticeJourney/LandingPractice';
+import LandingPractice from '../screens/NEOJourney/LandingPractice';
 
 
 const Stack = createStackNavigator();

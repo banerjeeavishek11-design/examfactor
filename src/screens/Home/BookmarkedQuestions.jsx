@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useRoute, useNavigation } from '@react-navigation/native';
-import AntDesign from 'react-native-vector-icons/AntDesign';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Tripledot from 'react-native-vector-icons/Entypo';
 import { ScrollView } from 'react-native-gesture-handler';
 import { BookmarkQuestionsFilterBottomsheet } from '../../components';
@@ -33,7 +33,7 @@ const BookmarkedQuestions = () => {
                             source={Images.header.backArrow}
                             resizeMode={'contain'}
                         /> */}
-                        <AntDesign name="filter" color={'#fff'} size={20} />
+                        <FontAwesome name="sliders" color={'#fff'} size={20} />
                     </TouchableOpacity>
                 </View>
                 <ScrollView>

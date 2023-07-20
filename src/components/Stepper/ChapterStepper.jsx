@@ -40,8 +40,6 @@ const ChapterStepper = () => {
                                             ]}
                                         />
                                     ) : null}
-
-
                                 </View>
                             </View>
                             <View>

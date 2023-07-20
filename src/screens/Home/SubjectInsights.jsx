@@ -10,7 +10,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import Feather from 'react-native-vector-icons/Feather';
 
 const SubjectInsights = () => {
-    const progressPercentage = 50;
+    const progressPercentage = 60;
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
 

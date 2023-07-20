@@ -34,7 +34,7 @@ export default function ({ }: ThemeVariables) {
     rowCenter: {
       flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'center',
+      // justifyContent: 'center',
     },
     rowVCenter: {
       flexDirection: 'row',

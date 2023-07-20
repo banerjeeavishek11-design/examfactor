@@ -148,56 +148,57 @@ const ProfileDetails = () => {
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>9876543210</Text>
                         </View>
                     </View>
-                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '3%' }]}>Please contact our customer support to change your registered mobile number</Text>
+                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '3%' }]}>To update your mobile number, please give a missed call to our customer support at <Text style={{ color: Colors.buttonBorderColor }}>+91 931-356-2823</Text> </Text>
 
-                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, opacity: Opacity.opacity }]}>PERSONAL </Text>
-                        <TouchableOpacity onPress={() => setEditProfileDetailsBottomSheet(true)}>
-                            <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>EDIT</Text>
-                        </TouchableOpacity>
-                    </View>
-
-                    <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '3%', }]}>
-                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Full Name</Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Viney Dua</Text>
+                    <View>
+                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, opacity: Opacity.opacity }]}>PERSONAL </Text>
+                            <TouchableOpacity onPress={() => setEditProfileDetailsBottomSheet(true)}>
+                                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>EDIT</Text>
+                            </TouchableOpacity>
                         </View>
-                        <Divider style={{ marginTop: '4%' }} />
-                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>DOB</Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>11.12.1996</Text>
-                        </View>
-                        <Divider style={{ marginTop: '4%' }} />
-                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Gender</Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Male</Text>
-                        </View>
-                        <Divider style={{ marginTop: '4%' }} />
-                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>City</Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>New Delhi</Text>
-                        </View>
-                        <Divider style={{ marginTop: '4%' }} />
-                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                            <View style={{ width: '57%' }}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Email address</Text>
+                        <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '3%', }]}>
+                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Full Name</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Viney Dua</Text>
                             </View>
-                            <View style={{ width: '43%' }}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>vin****a@gmail.com</Text>
+                            <Divider style={{ marginTop: '4%' }} />
+                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>DOB</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>11.12.1996</Text>
                             </View>
-                        </View>
-                        <Divider style={{ marginTop: '4%' }} />
-                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Parents/Guardian number</Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>9*****3210</Text>
-                        </View>
-                        <Divider style={{ marginTop: '4%' }} />
-                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { marginTop: '4%' }]}>
-                            <View style={{ width: '35%' }}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Address</Text>
+                            <Divider style={{ marginTop: '4%' }} />
+                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Gender</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Male</Text>
                             </View>
-                            <View style={{ width: '65%' }}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'right' }]}>DAV Centenary Public School, Rohtak</Text>
+                            <Divider style={{ marginTop: '4%' }} />
+                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>City</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>New Delhi</Text>
+                            </View>
+                            <Divider style={{ marginTop: '4%' }} />
+                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
+                                <View style={{ width: '57%' }}>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Email address</Text>
+                                </View>
+                                <View style={{ width: '43%' }}>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>vin****a@gmail.com</Text>
+                                </View>
+                            </View>
+                            <Divider style={{ marginTop: '4%' }} />
+                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Parents/Guardian number</Text>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>9*****3210</Text>
+                            </View>
+                            <Divider style={{ marginTop: '4%' }} />
+                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { marginTop: '4%' }]}>
+                                <View style={{ width: '35%' }}>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Address</Text>
+                                </View>
+                                <View style={{ width: '65%' }}>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'right' }]}>DAV Centenary Public School, Rohtak</Text>
+                                </View>
                             </View>
                         </View>
                     </View>

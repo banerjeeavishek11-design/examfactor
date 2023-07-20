@@ -1,11 +1,11 @@
 import { StyleSheet, Text, View, StatusBar, Image, Dimensions } from 'react-native'
-import React from 'react'
+import React,{useState} from 'react'
 import { Colors, Opacity } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { useRoute } from '@react-navigation/native';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import { useSelector } from 'react-redux';
-import LinearGradient from 'react-native-linear-gradient';
+import { Badge, Provider } from 'react-native-paper';
 
 
 const data = [
@@ -15,18 +15,6 @@ const data = [
     { id: 4, text: 'No Negative marking' },
     { id: 5, text: 'All questions are of different type' },
     { id: 6, text: 'All answers will be autosaved' },
-    // { id: 6, text: 'All answers will be autosaved' },
-    // { id: 6, text: 'All answers will be autosaved' },
-    // { id: 6, text: 'All answers will be autosaved' },
-    // { id: 6, text: 'All answers will be autosaved' },
-    // { id: 6, text: 'All answers will be autosaved' },
-    // { id: 6, text: 'All answers will be autosaved' },
-    // { id: 6, text: 'All answers will be autosaved' },
-    // { id: 6, text: 'All answers will be autosaved' },
-    // { id: 6, text: 'All answers will be autosaved' },
-    // { id: 6, text: 'All answers will be autosaved' },
-    // { id: 6, text: 'All answers will be autosaved' },
-    // { id: 6, text: 'All answers will be autosaved' },
 ];
 
 const windowWidth = Dimensions.get('window').width;
@@ -37,6 +25,7 @@ const Instructions = ({ navigation }) => {
     const route = useRoute();
     const { productId } = route.params;
     const getAssessmentDataFromReduxForAssessment = useSelector((state) => state.assessmentData.assessmentsDataContainer)
+    const [coinCount, setCoinCount] = useState(200);
 
     const backToProductInfositeAfterEnrollmentScreen = () => {
         navigation.navigate('ProductInfositeAfterEnroll', { productId });
@@ -53,24 +42,35 @@ const Instructions = ({ navigation }) => {
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
             <View style={[{ display: 'flex', flex: 1 }]}>
                 <View style={[Layout.paddingForFullScreen]}>
-                    <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex', paddingBottom: '3%' }]}>
-                        <TouchableOpacity onPress={() => backToProductInfositeAfterEnrollmentScreen()}>
-                            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
+                <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display,]}>
+                        <TouchableOpacity onPress={() => navigation.goBack()}>
+                            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
                                 <Image
-                                    style={{ width: 7, height: 11, tintColor: Colors.streakTextColor, top: '-1%' }}
+                                    style={{ width: 7, height: 11, top: -1, tintColor: Colors.streakTextColor }}
                                     source={Images.header.backArrow}
                                     resizeMode={'contain'}
                                 />
-                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>Back</Text>
+                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '7%' }]}>Back</Text>
                             </View>
                         </TouchableOpacity>
-                        <TouchableOpacity onPress={goToCoinScreen}>
-                            <Image
-                                style={{ width: 28, height: 28, }}
-                                source={Images.header.coin}
-                                resizeMode={'contain'}
-                            />
-                        </TouchableOpacity>
+                        <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
+                            <TouchableOpacity onPress={goToCoinScreen}>
+                                <View>
+                                    <Image
+                                        style={{ width: 28, height: 28, marginTop: '20%' }}
+                                        source={Images.header.coin}
+                                        resizeMode={'contain'}
+                                    />
+                                    <Badge
+                                        style={{ position: 'absolute', top: -1, height: '17', width: '27', right: 0, backgroundColor: '#E53777', fontSize: 12, fontWeight: '600', }}
+                                        visible={coinCount > 0}
+                                        size={17}
+                                    >
+                                        {coinCount}
+                                    </Badge>
+                                </View>
+                            </TouchableOpacity>
+                        </View>
                     </View>
                     <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>2.1 Science  -  Thermodynamics</Text>
                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity }]}>GENERAL INSTRUCTIONS</Text>
@@ -164,7 +164,7 @@ const Instructions = ({ navigation }) => {
                         ]}
                         onPress={openModal}
                     >
-                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>START ASSESSMENT</Text>
+                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge,{color:Colors.homeScreenSmallBtnText}]}>START ASSESSMENT</Text>
                     </TouchableOpacity>
                     {/* <TouchableOpacity
                         style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { width: windowWidth - 32 }]}

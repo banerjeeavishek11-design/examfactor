@@ -44,7 +44,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
     const route = useRoute();
     const [productInfo, setProductInfo] = useState({})
-    const [coinCount, setCoinCount] = useState(100);
+    const [coinCount, setCoinCount] = useState(200);
     const { productId } = route.params;
     const launchDate = moment(productInfo.launchDate).format('LL');
 
@@ -110,48 +110,41 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     return (
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-            <View style={[Layout.paddingForFullScreen, { paddingBottom: '10%' }]}>
-                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { paddingBottom: '3%' }]}>
-                    <TouchableOpacity onPress={() => backToProductInfositeBeforeEnrollScreen()}>
-                        <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
+            <View style={[Layout.paddingForFullScreen, { paddingBottom: '15%' }]}>
+                <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display,{paddingBottom:'4%'}]}>
+                    <TouchableOpacity onPress={() => navigation.goBack()}>
+                        <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
                             <Image
-                                style={{ width: 7, height: 11, tintColor: Colors.streakTextColor, top: '-1%' }}
+                                style={{ width: 7, height: 11, top: -1, tintColor: Colors.streakTextColor }}
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />
-                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>Back</Text>
+                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '7%' }]}>Back</Text>
                         </View>
                     </TouchableOpacity>
-                    {/* <TouchableOpacity onPress={goToCoinScreen}>
-                        <Image
-                            style={{ width: 28, height: 28, }}
-                            source={Images.header.coin}
-                            resizeMode={'contain'}
-                        />
-                    </TouchableOpacity> */}
-
-                    <TouchableOpacity onPress={goToCoinScreen}>
-                        <View>
-                            <Image
-                                style={{ width: 28, height: 28, marginTop: '20%' }}
-                                source={Images.header.coin}
-                                resizeMode={'contain'}
-                            />
-                            <Badge
-                                style={{ position: 'absolute', top: -0, height: '18', width: '27', right: 0, backgroundColor: '#E53777', fontSize: 12, fontWeight: '600', textAlign: 'center' }}
-                                visible={coinCount > 0}
-                                size={15}
-                            >
-                                {coinCount}
-                            </Badge>
-                        </View>
-                    </TouchableOpacity>
-
+                    <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
+                        <TouchableOpacity onPress={goToCoinScreen}>
+                            <View>
+                                <Image
+                                    style={{ width: 28, height: 28, marginTop: '20%' }}
+                                    source={Images.header.coin}
+                                    resizeMode={'contain'}
+                                />
+                                <Badge
+                                    style={{ position: 'absolute', top: -1, height: '17', width: '27', right: 0, backgroundColor: '#E53777', fontSize: 12, fontWeight: '600', }}
+                                    visible={coinCount > 0}
+                                    size={17}
+                                >
+                                    {coinCount}
+                                </Badge>
+                            </View>
+                        </TouchableOpacity>
+                    </View>
                 </View>
                 <ScrollView showsVerticalScrollIndicator={false}>
                     {productInfo.imageUrl ? (
                         <Image
-                            style={{ width: '100%', height: '140', borderRadius: 6, marginTop: '0%' }}
+                            style={{ width: '100%', height: '140', borderRadius: 6,}}
                             source={{ uri: productInfo.imageUrl }}
                             resizeMode={'cover'}
                         />

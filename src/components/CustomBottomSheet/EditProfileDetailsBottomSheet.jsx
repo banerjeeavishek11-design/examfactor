@@ -7,14 +7,6 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import { colors } from 'react-native-elements';
 
-const validationSchema = Yup.object().shape({
-    fullName: Yup.string().required('Full Name is required'),
-    // dateOfBirth: Yup.date().required('Date of Birth is required'),
-    // gender: Yup.string().required('Gender is required'),
-});
-
-
-
 const EditProfileDetailsBottomSheet = (props) => {
 
     const { setEditProfileDetailsBottomSheet, editProfileDetailsBottomSheet } = props;
@@ -57,7 +49,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                             <Formik
                                 initialValues={{ fullName: '', dateOfBirth: '', email: '', city: '', phoneNumber: '', gurdianPhoneNumber: '' }}
                                 onSubmit={handleSubmit}
-                                validationSchema={validationSchema}
+                                // validationSchema={validationSchema}
                             >
                                 {({ handleChange, handleSubmit, values, errors }) => (
                                     <View>
@@ -81,7 +73,6 @@ const EditProfileDetailsBottomSheet = (props) => {
                                                 onChangeText={handleChange('fullName')}
                                                 value={values.fullName}
                                             />
-                                            {errors.fullName && <Text style={styles.errorText}>{errors.fullName}</Text>}
                                         </View>
 
                                         <View style={styles.inputContainer}>
@@ -105,7 +96,6 @@ const EditProfileDetailsBottomSheet = (props) => {
                                                 onChangeText={handleChange('dateOfBirth')}
                                                 value={values.dateOfBirth}
                                             />
-                                            {errors.dateOfBirth && <Text style={styles.errorText}>{errors.dateOfBirth}</Text>}
                                         </View>
                                         <View style={styles.footerContainer}>
                                             <Text style={styles.label}>Gender</Text>
@@ -164,7 +154,6 @@ const EditProfileDetailsBottomSheet = (props) => {
                                                 onChangeText={handleChange('city')}
                                                 value={values.city}
                                             />
-                                            {errors.city && <Text style={styles.errorText}>{errors.city}</Text>}
                                         </View>
 
                                         <View style={styles.inputContainer}>
@@ -187,33 +176,9 @@ const EditProfileDetailsBottomSheet = (props) => {
                                                 onChangeText={handleChange('email')}
                                                 value={values.email}
                                             />
-                                            {errors.email && <Text style={styles.errorText}>{errors.email}</Text>}
                                         </View>
 
-                                        <View style={styles.inputContainer}>
-                                            <Text style={styles.label}>Phone Number</Text>
-                                            <TextInput
-                                                style={[
-                                                    styles.inputField,
-                                                    Layout.fullWidth,
-                                                    Layout.justifyContentCenter,
-                                                    Fonts.textCenter,
-                                                    Fonts.fontSizeExtraSmall,
-                                                    {
-                                                        color: Colors.textGray,
-                                                        textAlign: 'left',
-                                                        paddingLeft: '3%',
-                                                    },
-                                                ]}
-                                                keyboardType="phone-pad"
-                                                placeholder="Phone Number"
-                                                placeholderTextColor="#94939B"
-                                                onChangeText={handleChange('phoneNumber')}
-                                                value={values.phoneNumber}
-                                            />
-                                            {errors.phoneNumber && <Text style={styles.errorText}>{errors.phoneNumber}</Text>}
-                                        </View>
-
+                                        
                                         <View style={styles.inputContainer}>
                                             <Text style={styles.label}>Parents/Guardian number</Text>
                                             <TextInput
@@ -235,7 +200,6 @@ const EditProfileDetailsBottomSheet = (props) => {
                                                 onChangeText={handleChange('gurdianPhoneNumber')}
                                                 value={values.gurdianPhoneNumber}
                                             />
-                                            {errors.gurdianPhoneNumber && <Text style={styles.errorText}>{errors.gurdianPhoneNumber}</Text>}
                                         </View>
                                         <View>
                                             <TouchableOpacity

@@ -2,18 +2,19 @@ import { StyleSheet, Text, View, StatusBar, Image, ScrollView } from 'react-nati
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
 import { useTheme } from '../../hooks';
+import { useNavigation } from '@react-navigation/native';
 import { Circularprogressbar, ChapterStepper } from '../../components';
-import { Colors } from '../../theme/Variables'
+import { Colors, Opacity } from '../../theme/Variables'
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import { Divider } from 'react-native-paper';
+import { Badge, Provider } from 'react-native-paper';
 
-const PracticeStartDiagnosticNudge = ({ navigation }) => {
-    const progress = 10;
+const NeoJourney = () => {
     const { Layout, Images, Fonts } = useTheme();
+    const navigation = useNavigation();
+    const [coinCount, setCoinCount] = useState(200);
+    const progress = 10;
     const [buttons, setButtons] = useState([
-        { id: 1, text: 'All', active: true },
-        { id: 2, text: 'Bundle', active: false },
-        { id: 3, text: 'Physics', active: false },
+        { id: 3, text: 'Physics', active: true },
         { id: 4, text: 'Mathematics', active: false },
         { id: 5, text: 'Chemistry', active: false },
     ]);
@@ -31,12 +32,15 @@ const PracticeStartDiagnosticNudge = ({ navigation }) => {
     const handleButtonClick = (buttonName) => {
         setActiveButton(buttonName);
     };
+    const goToCoinScreen = () => {
+        navigation.navigate('Coins');
+    };
+
 
     return (
-        <View>
-            <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
+        <View style={[Layout.container]}>
             <View style={{ backgroundColor: '#0D0D1B' }}>
-                <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '5%', paddingBottom: "5%" }}>
+                <View style={[Layout.paddingForFullScreen]}>
                     <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display,]}>
                         <TouchableOpacity onPress={() => navigation.goBack()}>
                             <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
@@ -49,17 +53,21 @@ const PracticeStartDiagnosticNudge = ({ navigation }) => {
                             </View>
                         </TouchableOpacity>
                         <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
-                            <Image
-                                style={{ width: 28, height: 28, marginRight: '5%' }}
-                                source={Images.header.coin}
-                                resizeMode={'contain'}
-                            />
-                            <TouchableOpacity>
-                                <Image
-                                    style={{ width: 23, height: 23, }}
-                                    source={Images.header.user}
-                                    resizeMode={'contain'}
-                                />
+                            <TouchableOpacity onPress={goToCoinScreen}>
+                                <View>
+                                    <Image
+                                        style={{ width: 28, height: 28, marginTop: '20%' }}
+                                        source={Images.header.coin}
+                                        resizeMode={'contain'}
+                                    />
+                                    <Badge
+                                        style={{ position: 'absolute', top: -1, height: '17', width: '27', right: 0, backgroundColor: '#E53777', fontSize: 12, fontWeight: '600', }}
+                                        visible={coinCount > 0}
+                                        size={17}
+                                    >
+                                        {coinCount}
+                                    </Badge>
+                                </View>
                             </TouchableOpacity>
                         </View>
                     </View>
@@ -99,13 +107,13 @@ const PracticeStartDiagnosticNudge = ({ navigation }) => {
                     </View>
                 </View>
             </View>
-            <ScrollView style={{ backgroundColor: '#000312FF', }}>
-                <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '5%', paddingBottom: "50%", }}>
-                    <View style={styles.subjectCard}>
+            <ScrollView>
+                <View style={[Layout.paddingForFullScreen]}>
+                    <View style={[Layout.fullWidth, styles.subjectCard, { height: 160, backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, paddingBottom: '20%' }]}>
                         <View style={[Layout.row, Layout.justifyContentBetween, { padding: '4%' }]}>
                             <View style={{ width: '65%' }}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontSizeLarge, { color: Colors.white }]}>Ch 1: Electric Flux</Text>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontSizeSmall, { color: Colors.textGray, marginTop: '3%' }]}>Heating effect of electric current and its applications</Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontSizeSmall, { color: Colors.white, marginTop: '3%', opacity: Opacity.opacity }]}>Heating effect of electric current and its applications</Text>
                             </View>
                             <View>
                                 <Circularprogressbar progress={progress} />
@@ -114,13 +122,13 @@ const PracticeStartDiagnosticNudge = ({ navigation }) => {
                         <View style={styles.divider} />
                         <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, { padding: '4%' }]}>
                             <View>
-                                <TouchableOpacity>
+                                <TouchableOpacity onPress={()=>navigation.navigate('NEOJourneyInstructions')}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>START YOUR JOURNEY</Text>
                                 </TouchableOpacity>
                             </View>
                             <View>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightTiny, { color: Colors.white, textAlign: 'right' }]}>10/10</Text>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray, textAlign: 'right', }]}>attempts remaining</Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightTiny, { color: Colors.white, textAlign: 'right', opacity: Opacity.opacity }]}>10/10</Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'right', opacity: Opacity.opacity }]}>attempts remaining</Text>
                             </View>
                         </View>
                     </View>
@@ -128,9 +136,8 @@ const PracticeStartDiagnosticNudge = ({ navigation }) => {
                         <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween,]}>
                             <View>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Unit Progress</Text>
-                                {activeButton === 'button1' ? (
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>Journey View</Text>
-                                ) : (<Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>List View</Text>)}
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>Estimated time: </Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>10-30 mins per chapter </Text>
                             </View>
                             <View style={[Layout.row]}>
                                 <TouchableOpacity
@@ -168,7 +175,7 @@ const PracticeStartDiagnosticNudge = ({ navigation }) => {
                             </View>
                         </View>
                         <View>
-                            {activeButton === 'button1' && <Text style={{ color: 'white' }}>Content 1</Text>}
+                            {activeButton === 'button1' && <Text style={{ color: 'white' }}>Map</Text>}
                             {activeButton === 'button2' &&
                                 <View>
                                     <ChapterStepper />
@@ -176,23 +183,68 @@ const PracticeStartDiagnosticNudge = ({ navigation }) => {
                             }
                         </View>
                     </View>
-                    <View style={styles.unitProgressCard}>
-
+                    <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, height: "auto", borderRadius: 14, marginTop: '4%', paddingLeft: 0, paddingRight: 0 }]}>
+                        <View style={{ paddingLeft: '4%', paddingRight: '4%', }}>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Complete the Unit and unlock our custom Unit test feature:</Text>
+                        </View>
+                        <View style={[styles.divider, { marginTop: '3%', marginBottom: '3%' }]} />
+                        <TouchableOpacity style={[Layout.row, Layout.justifyContentBetween, { paddingLeft: '4%', paddingRight: '4%', }]}>
+                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>Spot weak areas</Text>
+                            <AntDesign name="arrowright" color={'#27D4FA'} size={20} style={{ marginLeft: '6%' }} />
+                        </TouchableOpacity>
+                        <View style={[styles.divider, { marginTop: '3%', marginBottom: '3%' }]} />
+                        <TouchableOpacity style={[Layout.row, Layout.justifyContentBetween, { paddingLeft: '4%', paddingRight: '4%', }]}>
+                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>Enhance strong areas</Text>
+                            <AntDesign name="arrowright" color={'#27D4FA'} size={20} style={{ marginLeft: '6%' }} />
+                        </TouchableOpacity>
                     </View>
+
+                    <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, height: 100, borderRadius: 14, marginTop: '4%' }]}>
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>You will earn</Text>
+                        <View style={[Layout.row, Layout.alignItemsCenter,{marginTop:'2%'}]}>
+                            <Image
+                                style={{ width: 16, height: 16, }}
+                                source={Images.header.coin}
+                                resizeMode={'contain'}
+                            />
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white,marginLeft:'2%' }]}>20 coins on chapter completion</Text>
+                        </View>
+                        <View style={[Layout.row, Layout.alignItemsCenter,{marginTop:'2%'}]}>
+                            <Image
+                                style={{ width: 16, height: 16, }}
+                                source={Images.header.coin}
+                                resizeMode={'contain'}
+                            />
+                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white,marginLeft:'2%' }]}>50 coins on unit completion</Text>
+                        </View>
+                    </View>
+
 
                 </View>
             </ScrollView>
-        </View >
+            <View style={[styles.buttomView, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, { backgroundColor: Colors.bottomTabBackgroundColor, }]}>
+                <View style={[Layout.col, Layout.alignItemsCenter, Layout.justifyContentCenter,]}>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, }]}>Get unlimited access</Text>
+                    <View style={[Layout.rowCenter]}>
+                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, }]}>₹ 2,199</Text>
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>  for 3 months</Text>
+                    </View>
+                </View>
+                <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} >
+                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>BUY NOW</Text>
+                </TouchableOpacity>
+            </View>
+        </View>
     )
 }
 
-export default PracticeStartDiagnosticNudge
+export default NeoJourney
 
 const styles = StyleSheet.create({
     button: {
         height: 42,
         borderRadius: 12,
-        backgroundColor: '#22222F',
+        backgroundColor: Colors.CardBackgroundColor,
         paddingLeft: 22,
         paddingRight: 22,
         alignItems: 'center',
@@ -200,23 +252,17 @@ const styles = StyleSheet.create({
         margin: 6,
         marginLeft: 0,
         borderWidth: 1,
-        borderColor: '#22222F',
+        borderColor: Colors.CardBackgroundColor,
     },
     activeButton: {
-        borderColor: '#27D4FA',
+        borderColor: Colors.buttonBorderColor,
     },
     buttonText: {
-        color: '#96A7AF',
+        color: Colors.white,
+        opacity: Opacity.opacity
     },
     activeButtonText: {
-        color: '#27D4FA',
-    },
-    subjectCard: {
-        width: '100%',
-        height: '185',
-        backgroundColor: Colors.CardBackgroundColor,
-        borderRadius: 14,
-        paddingBottom: '20%'
+        color: Colors.buttonBorderColor,
     },
     divider: {
         height: 1,
@@ -244,5 +290,21 @@ const styles = StyleSheet.create({
     activeButton1: {
         borderColor: '#27D4FA',
     },
+    buttomView: {
+        height: 90,
+        borderTopRightRadius: 14,
+        borderTopLeftRadius: 14,
+        borderTopWidth: 1,
+        padding: '5%'
+    },
+    enrollBtn: {
+        height: 42,
+        borderRadius: 7,
+        backgroundColor: Colors.buttonBackgroundColor,
+        paddingLeft: 20,
+        paddingRight: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
 
+    },
 })

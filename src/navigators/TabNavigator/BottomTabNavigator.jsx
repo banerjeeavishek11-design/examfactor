@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, Image } from 'react-native';
 import React from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { LandingAssessment, Home, Practice, Coins } from '../../screens';
+import { LandingAssessment, Home, LandingPractice, } from '../../screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Octicons from 'react-native-vector-icons/Octicons';
@@ -41,7 +41,7 @@ const BottomTabNavigator = () => {
                     ),
                 }}
             />
-            <Tab.Screen name="Practice" component={Practice}
+            <Tab.Screen name="LandingPractice" component={LandingPractice}
                 options={{
                     tabBarLabel: 'Practice',
                     tabBarIcon: ({ color, size }) => (
