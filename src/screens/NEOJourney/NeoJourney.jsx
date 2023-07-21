@@ -109,7 +109,7 @@ const NeoJourney = () => {
             </View>
             <ScrollView>
                 <View style={[Layout.paddingForFullScreen]}>
-                    <View style={[Layout.fullWidth, styles.subjectCard, { height: 160, backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, paddingBottom: '20%' }]}>
+                    <View style={[Layout.fullWidth, styles.subjectCard, { height: 175, backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, paddingBottom: '20%' }]}>
                         <View style={[Layout.row, Layout.justifyContentBetween, { padding: '4%' }]}>
                             <View style={{ width: '65%' }}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontSizeLarge, { color: Colors.white }]}>Ch 1: Electric Flux</Text>

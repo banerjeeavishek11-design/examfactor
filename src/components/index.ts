@@ -24,4 +24,4 @@ export { default as TermsAndConditions } from './Modal/TermsAndConditions';
 export { default as CallOut } from './callOut/callOut';
 export { default as Reportcharts } from './Charts/ReportsChart';
 export { default as BookmarkQuestionsFilterBottomsheet } from './CustomBottomSheet/BookmarkQuestionsFilterBottomsheet';
-
+export { default as ResendOTPBotomSheet } from './CustomBottomSheet/ResendOTPBottomSheet';

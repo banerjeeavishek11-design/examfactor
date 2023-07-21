@@ -62,8 +62,10 @@ export default function ({ }: ThemeVariables) {
       menuStepper: require('./assets/images/menustepper.png'),
       stepperAnimatedIcon: require('./assets/images/stepperanimation.png'),
       chapterWise: require('../theme/assets/images/chapterwise.png'),
-      neoJourney:require('../theme/assets/images/neojourney.png'),
-      neoInstructions:require('../theme/assets/images/neoinstructions.png')
+      neoJourney: require('../theme/assets/images/neojourney.png'),
+      neoInstructions: require('../theme/assets/images/neoinstructions.png'),
+      practiceActive: require('../theme/assets/images/practiceactive.png'),
+      practiceInActive: require('../theme/assets/images/practiceinactive.png')
     },
     homeScreen: {
       group: require('./assets/images/Group.png'),
