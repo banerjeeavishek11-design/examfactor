@@ -6,22 +6,27 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { sampleQuestion } from '../Modal/SampleQuestions';
 import { useSelector, useDispatch } from 'react-redux';
 
+
+
 const QuestionGridBottmsheet = (props) => {
 
     const { setQuestionGridBottomSheet, questionGridBottomSheet } = props;
     const { Layout, Images, Fonts } = useTheme();
-
-    const getQuestionGridDataFromRedux = useSelector((state) => state.questionGridBottomSheetData.saveAndNextContainer)
+    const getQuestionGridDataFromRedux = useSelector((state) => state.questionGridBottomSheetData.allQuestionsGridContainer)
+    const getCurrentIndex = useSelector((state) => state.questionGridBottomSheetData.currentQuestionIndex)
+    const getMarkedForReviewData = useSelector((state) => state.questionGridBottomSheetData.markedForReviewData)
+    // console.log("getMarkedForReviewData", getMarkedForReviewData)
     // const saveAndNextContainerValue = getQuestionGridDataFromRedux.questionGridBottomSheetData.saveAndNextContainer
-    // console.log('getIdForQuestionGrid', saveAndNextContainerValue);
-    console.log('getIdForQuestionGrid', getQuestionGridDataFromRedux);
+
+
+
 
     const handleSlideDown = () => {
         setQuestionGridBottomSheet(false)
     };
 
 
-    // const allQuestions = sampleQuestion.questionsData;
+
 
     return (
         <View style={styles.container}>
@@ -107,15 +112,10 @@ const QuestionGridBottmsheet = (props) => {
                             <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
                                 {getQuestionGridDataFromRedux.map((ele, index) => (
                                     <View key={index} style={{ flexDirection: 'row', marginRight: '2%', marginBottom: '3%', marginTop: '5%' }}>
-                                        <TouchableOpacity style={{
-                                            width: 46,
-                                            height: 45,
-                                            borderWidth: 1,
-                                            borderColor: '#fff',
-                                            borderRadius: 8,
-                                            justifyContent: 'center',
-                                            alignItems: 'center',
-                                        }}>
+                                        <TouchableOpacity style={[styles.questionsGridBox,
+                                        // { borderColor: getCurrentIndex === index ? '#6696E0' : '#69788C', }
+                                        { borderColor: getCurrentIndex === index ? '#6696E0' : (getCurrentIndex > index ? '#007A4B' : '#69788C') },
+                                        ]}>
                                             <Text style={{
                                                 color: '#fff',
                                                 fontSize: 14,
@@ -124,26 +124,37 @@ const QuestionGridBottmsheet = (props) => {
                                             }}>
                                                 {index + 1}
                                             </Text>
-                                            {ele.isVisiTed ? (
+                                            {getCurrentIndex === index ?
                                                 <Image
-                                                    style={{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28' }}
-                                                    source={Images.instructions.attempted}
+                                                    style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
+                                                    source={Images.instructions.current}
                                                     resizeMode={'contain'}
                                                 />
-                                            ) : (
-                                                <Image
-                                                    style={{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28' }}
-                                                    source={Images.instructions.notVisited}
-                                                    resizeMode={'contain'}
-                                                />
-                                            )}
+                                                :
+                                                getCurrentIndex != 0 && getCurrentIndex > index ?
+                                                    <Image
+                                                        style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
+                                                        source={Images.instructions.attempted}
+                                                        resizeMode={'contain'}
+                                                    />
+                                                    :
+                                                    // getMarkedForReviewData.find((ele) => (ele === index)) ?
+                                                    //     <Image
+                                                    //         style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
+                                                    //         source={Images.instructions.marked}
+                                                    //         resizeMode={'contain'}
+                                                    //     />
+                                                    //     :
+                                                        <Image
+                                                            style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
+                                                            source={Images.instructions.notVisited}
+                                                            resizeMode={'contain'}
+                                                        />
+                                            }
                                         </TouchableOpacity>
                                     </View>
                                 ))}
                             </View>
-
-
-
                         </ScrollView>
                     </View>
                 </View>
@@ -184,6 +195,15 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         alignSelf: 'center',
     },
+    questionsGridBox: {
+        width: 46,
+        height: 45,
+        borderWidth: 1,
+        borderColor: '#fff',
+        borderRadius: 8,
+        justifyContent: 'center',
+        alignItems: 'center',
+    }
 });
 
 export default QuestionGridBottmsheet;

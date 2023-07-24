@@ -15,8 +15,7 @@ import FinishAssessmentBottomSheet from '../CustomBottomSheet/FinishAssessmentBo
 import QuestionGridBottomSheet from '../CustomBottomSheet/QuestionGridBottomSheet';
 import BookmarkAndReportBottomSheet from '../CustomBottomSheet/BookmarkAndReportBottomSheet';
 import { useSelector, useDispatch } from 'react-redux';
-import questionGridBottomSheetData from '../../store/questionGridBottomSheetData';
-import { showCategoriesList } from '../../store/questionGridBottomSheetData';
+import { storeQuestionGridData, storeCurrentQuestionIndex, storeMarkedForReviewData } from '../../store/questionGridBottomSheetData';
 
 
 const Questions = (props) => {
@@ -25,28 +24,27 @@ const Questions = (props) => {
     const dispatch = useDispatch();
     const { modalVisible } = props;
     const getAssessmentDataFromReduxForAssessment = useSelector((state) => state.assessmentData.assessmentsDataContainer)
-    const [selected, setSelected] = React.useState();
+    let getQuestionData = sampleQuestion.questionsData
+
+    const [selected, setSelected] = useState({});
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
     const [finishAssessmentBottomSheet, setFinishAssessmentBottomSheet] = useState(false);
     const [questionGridBottomSheet, setQuestionGridBottomSheet] = useState(false);
     const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] = useState(false);
-
-    // const getAssessMentData = getAssessmentDataFromReduxForAssessment.map((ele) => ele.assessmentName)
+    const [markedReviewquestion, setMarkedReviewQuestion] = useState([]);
 
     const goToInstructionsScreen = () => {
         navigation.goBack()
+        dispatch(storeCurrentQuestionIndex(0))
     }
 
-    const handleClick = (value) => {
-        setSelected(value);
-        console.log('radiovalue', value)
-        // dispatch(showCategoriesList(value))
+    const handleClick = (id) => {
+        setSelected(id);
     };
 
     const isRadioSelected = (value) => {
         return selected === value;
     };
-
     // const goToPreviousQuestion = () => {
     //     if (currentQuestionIndex == 0) {
     //         setCurrentQuestionIndex(currentQuestionIndex);
@@ -55,26 +53,65 @@ const Questions = (props) => {
     //         setCurrentQuestionIndex(currentQuestionIndex - 1);
     //     }
     // };
-    let getQuestionData = sampleQuestion.questionsData.map((ele) => {
-        let allQuestions = { ...ele, isVisiTed: false }
-        return allQuestions
-    })
+
+
+
+    const openQuestionGridBottomSheet = () => {
+        setQuestionGridBottomSheet(true)
+        dispatch((storeQuestionGridData(getQuestionData)))
+    }
+
 
     const currentQuestion = getQuestionData[currentQuestionIndex];
-  
+
+   
+
+    // const markForReviewAndNext = () => {
+    //     if (lastQuestionIndex == currentQuestionIndex) {
+    //         setCurrentQuestionIndex(currentQuestionIndex)
+    //     }
+    //     else {
+    //         setCurrentQuestionIndex(currentQuestionIndex + 1);
+    //     }
+    //     dispatch(storeMarkedForReviewData(markedReviewquestion))
+    // }
+
+    // const markForReviewAndNext = () => {
+    //     let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
+    
+    //     if (!markedReviewquestion.includes(currentQuestionIndex)) {
+    //         markedReviewquestion.push(currentQuestionIndex)
+    //     //   setMarkedReviewQuestion([...markedReviewquestion, currentQuestionIndex]);
+    //     }
+    
+    //     if (lastQuestionIndex === currentQuestionIndex) {
+
+    //       setCurrentQuestionIndex(currentQuestionIndex);
+    //     } else {
+    //       setCurrentQuestionIndex(currentQuestionIndex + 1);
+    //     }
+    
+    //     dispatch(storeMarkedForReviewData(markedReviewquestion));
+    //   };
+    
+
+    
+
+
+
     const saveAndNextQuestion = () => {
         let lastQuestionIndex = sampleQuestion.questionsData.length - 1
         if (lastQuestionIndex == currentQuestionIndex) {
-            // currentQuestion.isVisiTed = true
-            getQuestionData[currentQuestionIndex].isVisiTed = true
             setCurrentQuestionIndex(currentQuestionIndex);
         }
         else {
             setCurrentQuestionIndex(currentQuestionIndex + 1);
-            getQuestionData[currentQuestionIndex].isVisiTed = true
         }
-        dispatch(showCategoriesList(getQuestionData))
+        dispatch(storeCurrentQuestionIndex(currentQuestionIndex + 1))
     };
+
+
+
 
     return (
         <Modal visible={modalVisible}>
@@ -92,10 +129,10 @@ const Questions = (props) => {
                 </View>
                 <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, Layout.paddingForFullScreen, { color: Colors.white, marginTop: '8%', paddingTop: 0, paddingBottom: 0 }]}>Mathematics Mock Test</Text>
                 <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, Layout.paddingForFullScreen, { marginTop: '2%', paddingTop: 0, paddingBottom: 0 }]}>
-                    <TouchableOpacity onPress={() => setQuestionGridBottomSheet(true)}>
+                    <TouchableOpacity onPress={openQuestionGridBottomSheet}>
                         <View style={[Layout.row]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Section 1 - Question 7/50</Text>
-                            <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '3%', top: '0%' }} />
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: '#27D4FA' }]}>Section 1 - Question {currentQuestionIndex + 1}/{getQuestionData.length}</Text>
+                            <Downarrow name="angle-down" color={'#27D4FA'} size={20} style={{ marginLeft: '3%', top: '-3' }} />
                         </View>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={() => setbookmarkAndReportBottomSheet(true)}>
@@ -110,6 +147,7 @@ const Questions = (props) => {
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, }]}>- 1 mark</Text>
                     </View>
                 </View>
+
                 <ScrollView style={[Layout.paddingForFullScreen, { paddingTop: 0, paddingBottom: 10 }]}>
                     {currentQuestion.questionContents.map((ele, index) => {
                         if (ele.contentType === "Text") {
@@ -124,9 +162,9 @@ const Questions = (props) => {
                         }
                     })}
                     {currentQuestion.answerChoices.map((item, index) => (
-                        <TouchableOpacity key={item.id} onPress={() => handleClick(item.answerChoiceContents[0].data)} style={{ marginTop: '3%' }}>
+                        <TouchableOpacity key={item.id} onPress={() => handleClick(item.id)} style={{ marginTop: '3%' }}>
                             <View style={[styles.SectionStyle,
-                            { borderColor: isRadioSelected(item.answerChoiceContents[0].data) ? '#27D4FA' : "1px solid rgba(255, 255, 255, 0.2);" },]}>
+                            { borderColor: isRadioSelected(item.id) ? '#27D4FA' : "1px solid rgba(255, 255, 255, 0.2);" },]}>
                                 <View style={[Layout.row]}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, flex: 1, marginLeft: '5%' }]}>{index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'} </Text>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, flex: 10 }]}>{item.answerChoiceContents[0].data}</Text>
@@ -138,6 +176,9 @@ const Questions = (props) => {
                     <QuestionGridBottomSheet questionGridBottomSheet={questionGridBottomSheet} setQuestionGridBottomSheet={setQuestionGridBottomSheet} />
                     <BookmarkAndReportBottomSheet bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet} setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet} />
                 </ScrollView>
+
+
+
                 <View style={{ backgroundColor: '#100C17', padding: '2%', paddingLeft: '1%', paddingRight: '1%', height: 150 }}>
                     <View style={[Layout.row, Layout.justifyContentBetween]}>
                         <TouchableOpacity
@@ -159,6 +200,7 @@ const Questions = (props) => {
                                 Layout.justifyContentCenter,
                                 { backgroundColor: Colors.CardBackgroundColor }
                             ]}
+                            // onPress={markForReviewAndNext}
                         >
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white }]}>Mark for review & next</Text>
                         </TouchableOpacity>
