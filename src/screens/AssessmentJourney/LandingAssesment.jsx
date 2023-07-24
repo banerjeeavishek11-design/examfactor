@@ -15,6 +15,7 @@ const LandingAssesment = () => {
     const navigation = useNavigation();
     // const getAssessmentDataFromReduxForAssessment = useSelector((state) => state.assessmentData.assessmentsDataContainer)
     const getProductDataFromReduxForProduct = useSelector((state) => state.productData.productsDataContainer)
+    //  console.log('getProductData', getProductDataFromReduxForProduct)
     const [isHorizontal, setIsHorizontal] = useState(true);
     const [isHorizontalProduct, setIsHorizontalProduct] = useState(true);
     const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] = React.useState(false);

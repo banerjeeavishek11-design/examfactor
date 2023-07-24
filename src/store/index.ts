@@ -17,10 +17,12 @@ import { api } from '../services/api';
 import theme from './theme';
 import assessmentData from './assessmentData';
 import productData from './productData';
+import questionGridBottomSheetData from './questionGridBottomSheetData';
 const reducers = combineReducers({
   theme,
   assessmentData,
   productData,
+  questionGridBottomSheetData,
   [api.reducerPath]: api.reducer,
 });
 

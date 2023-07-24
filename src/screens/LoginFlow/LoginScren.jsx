@@ -10,7 +10,7 @@ import { TextInput } from 'react-native-gesture-handler';
 import { authorize } from 'react-native-app-auth';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useForm, Controller } from "react-hook-form";
-import { ReferandearnBottomsheet, ResendOTPBotomSheet } from '../../components';
+// import { ReferandearnBottomsheet, ResendOTPBotomSheet } from '../../components';
 
 const Loginscreen = () => {
     const { Layout, Images, Fonts } = useTheme();
@@ -36,40 +36,30 @@ const Loginscreen = () => {
         dangerouslyAllowInsecureHttpRequests: true
     };
 
-    const loginSubmit = async (values) => {
-        console.log('Form values:', values);
+    const loginSubmit = async (data) => {
         if (loginMode === 'Mobile') {
-            setResendOTPBottomSheetVisible(true)
+            console.log({ mobileNumber: data.mobileNumber, referralCode: data.referralCode ? data.referralCode : "" })
         }
         else {
-            navigation.navigate('Category');
+            console.log({ username: data.username, password: data.password })
         }
-        try {
-            const result = await authorize(config);
-            // console.log('Authorization result:', result);
-            await AsyncStorage.setItem('accessToken', result.accessToken).then(() => {
-                // console.log('Login token stored successfully.', result.accessToken);
-            }).catch((error) => {
-                console.log('Error storing login token: ', error);
-            });
-        } catch (error) {
-            console.log('Authorization error:', error);
-        } finally {
-            console.log('Authorization process completed');
-        }
+        navigation.navigate('Category');
+        // try {
+        //     const result = await authorize(config);
+        //     // console.log('Authorization result:', result);
+        //     await AsyncStorage.setItem('accessToken', result.accessToken).then(() => {
+        //         // console.log('Login token stored successfully.', result.accessToken);
+        //         navigation.navigate('Category');
+        //     }).catch((error) => {
+        //         console.log('Error storing login token: ', error);
+        //     });
+        // } catch (error) {
+        //     console.log('Authorization error:', error);
+        // } finally {
+        //     console.log('Authorization process completed');
+        // }
         reset()
     };
-
-    // const loginSubmit = (data) => {
-    //     if (loginMode === 'Mobile') {
-    //         console.log({ mobileNumber: data.mobileNumber, referralCode: data.referralCode })
-    //     }
-    //     else {
-    //         console.log({ username: data.username, password: data.password })
-    //     }
-    //     navigation.navigate('Category');
-    //     reset()
-    // }
 
     return (
         <View style={[Layout.container]}>
@@ -124,7 +114,7 @@ const Loginscreen = () => {
                                             placeholderTextColor="#94939B"
                                             onChangeText={onChange}
                                             onBlur={onBlur}
-                                            value={value}
+                                            // value={value}
                                         />
                                     </View>
                                 )}
@@ -140,9 +130,6 @@ const Loginscreen = () => {
                             {/* Referral Code */}
                             <Controller
                                 control={control}
-                                // rules={{
-                                //     required: true,
-                                // }}
                                 render={({ field: { onChange, onBlur, value } }) => (
                                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, styles.inputField, { paddingHorizontal: 10, marginTop: '5%' }]}>
                                         <TextInput
@@ -158,18 +145,15 @@ const Loginscreen = () => {
                                                     top: '.6%'
                                                 },
                                             ]}
-                                            keyboardType="phone-pad"
                                             placeholder="Enter referral code (optional)"
                                             placeholderTextColor="#94939B"
                                             onChangeText={onChange}
                                             onBlur={onBlur}
-                                            value={value}
                                         />
                                     </View>
                                 )}
                                 name="referralCode"
                             />
-                            {/* {errors.referralCode && <Text style={{ color: 'red', marginTop: '2%', marginLeft: '1%' }}>This is required.</Text>} */}
                         </View>
                     ) : (
                         <View style={{ marginTop: '4%' }}>
@@ -199,7 +183,7 @@ const Loginscreen = () => {
                                             placeholderTextColor="#94939B"
                                             onBlur={onBlur}
                                             onChangeText={onChange}
-                                            value={value}
+                                            // value={value}
                                         />
                                     </View>
                                 )}
@@ -239,7 +223,7 @@ const Loginscreen = () => {
                                             secureTextEntry={true}
                                             onBlur={onBlur}
                                             onChangeText={onChange}
-                                            value={value}
+                                            // value={value}
                                         />
                                     </View>
                                 )}
@@ -321,8 +305,8 @@ const Loginscreen = () => {
                     </View>
                 </View>
             </ScrollView>
-            <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
-            <ResendOTPBotomSheet setResendOTPBottomSheetVisible={setResendOTPBottomSheetVisible} resendOTPBottomSheetVisible={resendOTPBottomSheetVisible} />
+            {/* <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
+            <ResendOTPBotomSheet setResendOTPBottomSheetVisible={setResendOTPBottomSheetVisible} resendOTPBottomSheetVisible={resendOTPBottomSheetVisible} /> */}
         </View>
     );
 };

@@ -3,15 +3,25 @@ import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image, ScrollV
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import { sampleQuestion } from '../Modal/SampleQuestions';
+import { useSelector, useDispatch } from 'react-redux';
 
-const ChangeYourCategoryBottmsheet = (props) => {
+const QuestionGridBottmsheet = (props) => {
 
     const { setQuestionGridBottomSheet, questionGridBottomSheet } = props;
     const { Layout, Images, Fonts } = useTheme();
 
+    const getQuestionGridDataFromRedux = useSelector((state) => state.questionGridBottomSheetData.saveAndNextContainer)
+    // const saveAndNextContainerValue = getQuestionGridDataFromRedux.questionGridBottomSheetData.saveAndNextContainer
+    // console.log('getIdForQuestionGrid', saveAndNextContainerValue);
+    console.log('getIdForQuestionGrid', getQuestionGridDataFromRedux);
+
     const handleSlideDown = () => {
         setQuestionGridBottomSheet(false)
     };
+
+
+    // const allQuestions = sampleQuestion.questionsData;
 
     return (
         <View style={styles.container}>
@@ -89,9 +99,51 @@ const ChangeYourCategoryBottmsheet = (props) => {
                                     </View>
                                 </View>
                             </View>
+
+
                             <View>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '6%' }]}>SECTION 1 - COMMON MATHEMATICS</Text>
                             </View>
+                            <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+                                {getQuestionGridDataFromRedux.map((ele, index) => (
+                                    <View key={index} style={{ flexDirection: 'row', marginRight: '2%', marginBottom: '3%', marginTop: '5%' }}>
+                                        <TouchableOpacity style={{
+                                            width: 46,
+                                            height: 45,
+                                            borderWidth: 1,
+                                            borderColor: '#fff',
+                                            borderRadius: 8,
+                                            justifyContent: 'center',
+                                            alignItems: 'center',
+                                        }}>
+                                            <Text style={{
+                                                color: '#fff',
+                                                fontSize: 14,
+                                                fontWeight: '700',
+                                                textAlign: 'center',
+                                            }}>
+                                                {index + 1}
+                                            </Text>
+                                            {ele.isVisiTed ? (
+                                                <Image
+                                                    style={{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28' }}
+                                                    source={Images.instructions.attempted}
+                                                    resizeMode={'contain'}
+                                                />
+                                            ) : (
+                                                <Image
+                                                    style={{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28' }}
+                                                    source={Images.instructions.notVisited}
+                                                    resizeMode={'contain'}
+                                                />
+                                            )}
+                                        </TouchableOpacity>
+                                    </View>
+                                ))}
+                            </View>
+
+
+
                         </ScrollView>
                     </View>
                 </View>
@@ -134,4 +186,4 @@ const styles = StyleSheet.create({
     },
 });
 
-export default ChangeYourCategoryBottmsheet;
+export default QuestionGridBottmsheet;
