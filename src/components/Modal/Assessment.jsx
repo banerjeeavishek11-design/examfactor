@@ -15,7 +15,7 @@ import FinishAssessmentBottomSheet from '../CustomBottomSheet/FinishAssessmentBo
 import QuestionGridBottomSheet from '../CustomBottomSheet/QuestionGridBottomSheet';
 import BookmarkAndReportBottomSheet from '../CustomBottomSheet/BookmarkAndReportBottomSheet';
 import { useSelector, useDispatch } from 'react-redux';
-import { storeQuestionGridData, storeCurrentQuestionIndex, storeMarkedForReviewData, storeSaveAndMarkedForReviewData } from '../../store/questionGridBottomSheetData';
+import { storeQuestionGridData, storeCurrentQuestionIndex, storeSaveAndMarkedForReviewData, storeMarkedForReviewData, storeSaveAndNextData } from '../../store/questionGridBottomSheetData';
 
 
 const Questions = (props) => {
@@ -57,6 +57,7 @@ const Questions = (props) => {
     }
 
     const handleClick = (id) => {
+        // console.log("questionid",id)
         setSelected(id);
     };
 
@@ -92,7 +93,7 @@ const Questions = (props) => {
 
     //     dispatch(storeMarkedForReviewData(markedReviewquestion));
     //   };
-
+    console.log("selected", selected)
 
     const saveAndMarkForReview = (questionId, answerId, currentIndex) => {
         let obj = { questionId: questionId, answerId: answerId, questionIndex: currentIndex, state: 'REVIEW' }
@@ -105,15 +106,15 @@ const Questions = (props) => {
         }
         dispatch(storeSaveAndMarkedForReviewData(obj))
         dispatch(storeCurrentQuestionIndex(currentQuestionIndex + 1))
+        setSelected(null)
     }
-
-
 
     const markForReviewAndNext = () => {
         console.log('data2')
     }
 
-    const saveAndNextQuestion = () => {
+    const saveAndNextQuestion = (questionId, answerId, currentIndex) => {
+        let obj = { questionId: questionId, answerId: answerId, questionIndex: currentIndex, state: 'SELECTANDSAVE' }
         let lastQuestionIndex = sampleQuestion.questionsData.length - 1
         if (lastQuestionIndex == currentQuestionIndex) {
             setCurrentQuestionIndex(currentQuestionIndex);
@@ -121,7 +122,9 @@ const Questions = (props) => {
         else {
             setCurrentQuestionIndex(currentQuestionIndex + 1);
         }
+        dispatch(storeSaveAndMarkedForReviewData(obj))
         dispatch(storeCurrentQuestionIndex(currentQuestionIndex + 1))
+        setSelected(null)
     };
 
 
@@ -244,7 +247,7 @@ const Questions = (props) => {
                                 Layout.justifyContentCenter,
                                 { backgroundColor: Colors.buttonBackgroundColor }
                             ]}
-                            onPress={saveAndNextQuestion}
+                            onPress={() => saveAndNextQuestion(currentQuestion.id, selected, currentQuestionIndex)}
                         >
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.black }]}>Save & Next</Text>
                         </TouchableOpacity>

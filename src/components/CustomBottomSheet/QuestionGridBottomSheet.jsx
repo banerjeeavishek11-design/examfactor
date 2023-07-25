@@ -108,8 +108,10 @@ const QuestionGridBottmsheet = (props) => {
                             <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
                                 {getQuestionGridDataFromRedux.map((ele, index) => (
                                     <View key={index} style={{ flexDirection: 'row', marginRight: '2%', marginBottom: '3%', marginTop: '5%' }}>
+                                        {/* <TouchableOpacity style={[styles.questionsGridBox,
+                                        { borderColor: getCurrentIndex === index ? '#6696E0' : (getCurrentIndex > index ? '#007A4B' : '#69788C') },
+                                        ]}> */}
                                         <TouchableOpacity style={[styles.questionsGridBox,
-                                        // { borderColor: getCurrentIndex === index ? '#6696E0' : '#69788C', }
                                         { borderColor: getCurrentIndex === index ? '#6696E0' : (getCurrentIndex > index ? '#007A4B' : '#69788C') },
                                         ]}>
                                             <Text style={{
@@ -127,26 +129,67 @@ const QuestionGridBottmsheet = (props) => {
                                                     resizeMode={'contain'}
                                                 />
                                                 :
-                                                getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index) && getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).state === "REVIEW" && getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).questionId ? (
-                                                    <Image
-                                                        style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
-                                                        source={Images.instructions.markedAndAnswered}
-                                                        resizeMode={'contain'}
-                                                    />
-                                                )
-                                                    :
-                                                    getCurrentIndex != 0 && getCurrentIndex > index ?
+                                                getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index) &&
+                                                    getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).state === "REVIEW" &&
+                                                    getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).questionId ?
+                                                    (
                                                         <Image
+                                                            style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
+                                                            source={Images.instructions.markedAndAnswered}
+                                                            resizeMode={'contain'}
+                                                        />
+                                                    )
+                                                    :
+
+                                                    getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index) &&
+                                                        getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).state === "SELECTANDSAVE" &&
+                                                        getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).questionId &&
+                                                        getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).answerId !== null
+                                                        ?
+                                                        (<Image
                                                             style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
                                                             source={Images.instructions.attempted}
                                                             resizeMode={'contain'}
-                                                        />
+                                                        />)
                                                         :
-                                                        <Image
-                                                            style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
-                                                            source={Images.instructions.notVisited}
-                                                            resizeMode={'contain'}
-                                                        />
+                                                        getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index) &&
+                                                            getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).state === "SELECTANDSAVE" &&
+                                                            getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).questionId &&
+                                                            getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex == index).answerId == null
+                                                            ?
+                                                            (<Image
+                                                                style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
+                                                                source={Images.instructions.notAnswered}
+                                                                resizeMode={'contain'}
+                                                            />)
+
+                                                            // getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index) &&
+                                                            // getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).state === "SELECTANDSAVE" &&
+                                                            // getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).questionId &&
+                                                            // getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.answerId == null)
+                                                            // ?
+                                                            // (<Image
+                                                            //     style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
+                                                            //     source={Images.instructions.notAnswered}
+                                                            //     resizeMode={'contain'}
+                                                            // />)
+                                                            // :
+                                                            // getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index) &&
+                                                            //     getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).state === "SELECTANDSAVE" &&
+                                                            //     getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).questionId &&
+                                                            //     getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.answerId !== null) ?
+                                                            //     (<Image
+                                                            //         style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
+                                                            //         source={Images.instructions.attempted}
+                                                            //         resizeMode={'contain'}
+                                                            //     />)
+
+                                                            :
+                                                            <Image
+                                                                style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
+                                                                source={Images.instructions.notVisited}
+                                                                resizeMode={'contain'}
+                                                            />
                                             }
                                         </TouchableOpacity>
                                     </View>
