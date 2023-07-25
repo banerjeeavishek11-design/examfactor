@@ -11,6 +11,7 @@ export default function ({ }: ThemeVariables) {
       bottomRight: require('./assets/images/sparkles-bottom-right.png'),
       bottom: require('./assets/images/sparkles-bottom.png'),
       bottomLeft: require('./assets/images/sparkles-bottom-left.png'),
+
     },
     icons: {
       colors: require('./assets/images/colorswatch.png'),
@@ -20,7 +21,8 @@ export default function ({ }: ThemeVariables) {
     //TabBarIcon\\
     tabBar: {
       home: require('./assets/images/home.png'),
-      assessment: require('./assets/images/assessmenttick.png')
+      assessment: require('./assets/images/assessmenttick.png'),
+      tabBarBackground: require('./assets/images/tabbarbackground.png')
     },
     loginScreenImage: {
       logoScreenLogo: require('./assets/images/logoscreenlogo.png'),

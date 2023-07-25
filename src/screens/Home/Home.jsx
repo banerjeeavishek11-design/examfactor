@@ -8,6 +8,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { offersDetails } from './OffersCardDetails';
 import { useNavigation } from '@react-navigation/native';
 
+
 const Home = () => {
 
     const progressPercentage = 50;
@@ -109,7 +110,7 @@ const Home = () => {
                 <Header goToCoinScreen={goToCoinScreen} openCategoryBottomSheet={openCategoryBottomSheet} />
             </View>
             <ScrollView>
-                <View style={[Layout.paddingForFullScreen, { paddingBottom: '30%' }]}>
+                <View style={[Layout.paddingForFullScreen, { paddingBottom: '5%' }]}>
                     <View>
                         <NewStory />
                     </View>
@@ -366,6 +367,7 @@ const Home = () => {
                     <TestimonialsCarousel rating={rating} />
                 </View> */}
             </ScrollView>
+
             <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
             <ChangeYourCategoryBottomSheet setchangeYourCategoryBottomsheetVisible={setchangeYourCategoryBottomsheetVisible} changeYourCategoryBottomsheetVisible={changeYourCategoryBottomsheetVisible} text={"Change your goal"} />
         </View >

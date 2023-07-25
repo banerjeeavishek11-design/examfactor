@@ -15,7 +15,7 @@ import FinishAssessmentBottomSheet from '../CustomBottomSheet/FinishAssessmentBo
 import QuestionGridBottomSheet from '../CustomBottomSheet/QuestionGridBottomSheet';
 import BookmarkAndReportBottomSheet from '../CustomBottomSheet/BookmarkAndReportBottomSheet';
 import { useSelector, useDispatch } from 'react-redux';
-import { storeQuestionGridData, storeCurrentQuestionIndex, storeMarkedForReviewData } from '../../store/questionGridBottomSheetData';
+import { storeQuestionGridData, storeCurrentQuestionIndex, storeMarkedForReviewData, storeSaveAndMarkedForReviewData } from '../../store/questionGridBottomSheetData';
 
 
 const Questions = (props) => {
@@ -23,28 +23,17 @@ const Questions = (props) => {
     const navigation = useNavigation();
     const dispatch = useDispatch();
     const { modalVisible } = props;
-    const getAssessmentDataFromReduxForAssessment = useSelector((state) => state.assessmentData.assessmentsDataContainer)
+    // const getAssessmentDataFromReduxForAssessment = useSelector((state) => state.assessmentData.assessmentsDataContainer)
+
     let getQuestionData = sampleQuestion.questionsData
 
-    const [selected, setSelected] = useState({});
+    const [selected, setSelected] = useState(null);
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
     const [finishAssessmentBottomSheet, setFinishAssessmentBottomSheet] = useState(false);
     const [questionGridBottomSheet, setQuestionGridBottomSheet] = useState(false);
     const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] = useState(false);
     const [markedReviewquestion, setMarkedReviewQuestion] = useState([]);
 
-    const goToInstructionsScreen = () => {
-        navigation.goBack()
-        dispatch(storeCurrentQuestionIndex(0))
-    }
-
-    const handleClick = (id) => {
-        setSelected(id);
-    };
-
-    const isRadioSelected = (value) => {
-        return selected === value;
-    };
     // const goToPreviousQuestion = () => {
     //     if (currentQuestionIndex == 0) {
     //         setCurrentQuestionIndex(currentQuestionIndex);
@@ -54,17 +43,27 @@ const Questions = (props) => {
     //     }
     // };
 
+    const currentQuestion = getQuestionData[currentQuestionIndex];
+    const allSubmittedQuestion = [];
 
+    const goToInstructionsScreen = () => {
+        navigation.goBack()
+        dispatch(storeCurrentQuestionIndex(0))
+    }
 
     const openQuestionGridBottomSheet = () => {
         setQuestionGridBottomSheet(true)
         dispatch((storeQuestionGridData(getQuestionData)))
     }
 
+    const handleClick = (id) => {
+        setSelected(id);
+    };
 
-    const currentQuestion = getQuestionData[currentQuestionIndex];
+    const isRadioSelected = (value) => {
+        return selected === value;
+    };
 
-   
 
     // const markForReviewAndNext = () => {
     //     if (lastQuestionIndex == currentQuestionIndex) {
@@ -78,26 +77,41 @@ const Questions = (props) => {
 
     // const markForReviewAndNext = () => {
     //     let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
-    
+
     //     if (!markedReviewquestion.includes(currentQuestionIndex)) {
     //         markedReviewquestion.push(currentQuestionIndex)
     //     //   setMarkedReviewQuestion([...markedReviewquestion, currentQuestionIndex]);
     //     }
-    
+
     //     if (lastQuestionIndex === currentQuestionIndex) {
 
     //       setCurrentQuestionIndex(currentQuestionIndex);
     //     } else {
     //       setCurrentQuestionIndex(currentQuestionIndex + 1);
     //     }
-    
+
     //     dispatch(storeMarkedForReviewData(markedReviewquestion));
     //   };
-    
-
-    
 
 
+    const saveAndMarkForReview = (questionId, answerId, currentIndex) => {
+        let obj = { questionId: questionId, answerId: answerId, questionIndex: currentIndex, state: 'REVIEW' }
+        let lastQuestionIndex = sampleQuestion.questionsData.length - 1
+        if (lastQuestionIndex == currentQuestionIndex) {
+            setCurrentQuestionIndex(currentQuestionIndex);
+        }
+        else {
+            setCurrentQuestionIndex(currentQuestionIndex + 1);
+        }
+        dispatch(storeSaveAndMarkedForReviewData(obj))
+        dispatch(storeCurrentQuestionIndex(currentQuestionIndex + 1))
+    }
+
+
+
+    const markForReviewAndNext = () => {
+        console.log('data2')
+    }
 
     const saveAndNextQuestion = () => {
         let lastQuestionIndex = sampleQuestion.questionsData.length - 1
@@ -109,6 +123,9 @@ const Questions = (props) => {
         }
         dispatch(storeCurrentQuestionIndex(currentQuestionIndex + 1))
     };
+
+
+
 
 
 
@@ -189,6 +206,7 @@ const Questions = (props) => {
                                 Layout.justifyContentCenter,
                                 { backgroundColor: Colors.CardBackgroundColor }
                             ]}
+                            onPress={() => saveAndMarkForReview(currentQuestion.id, selected, currentQuestionIndex)}
                         >
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white, marginLeft: '6%' }]}>Save & mark for review</Text>
                         </TouchableOpacity>
@@ -200,7 +218,7 @@ const Questions = (props) => {
                                 Layout.justifyContentCenter,
                                 { backgroundColor: Colors.CardBackgroundColor }
                             ]}
-                            // onPress={markForReviewAndNext}
+                            onPress={markForReviewAndNext}
                         >
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white }]}>Mark for review & next</Text>
                         </TouchableOpacity>

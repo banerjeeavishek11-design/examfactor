@@ -25,7 +25,9 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
     allQuestionsGridContainer: [],
     currentQuestionIndex: 0,
-    markedForReviewData: []
+    // saveAndNextAnswerData: [],
+    saveAndnextMarkedForreviewData: [],
+    markedForReviewData: [],
 };
 
 const masterDataSlice = createSlice({
@@ -40,14 +42,18 @@ const masterDataSlice = createSlice({
             state.currentQuestionIndex = action.payload;
             // console.log('reduxStorecurrentQuestionIndexData', state.currentQuestionIndex)
         },
-        storeMarkedForReviewData(state, action) {
+        storeSaveAndMarkedForReviewData(state, action) {
+            state.saveAndnextMarkedForreviewData.push(action.payload)
+            // console.log('reduxStoresaveAndnextMarkedForreviewData', state.saveAndnextMarkedForreviewData)
+        },
+        storeMarkedForReviewAndNextData(state, action) {
             state.markedForReviewData = action.payload
-            console.log('reduxStorecurrentQuestionIndexData', state.markedForReviewData)
-        }
+            // console.log('reduxStorecurrentQuestionIndexData', state.markedForReviewData)
+        },
 
     },
 });
 
-export const { storeQuestionGridData, storeCurrentQuestionIndex,storeMarkedForReviewData } = masterDataSlice.actions;
+export const { storeQuestionGridData, storeCurrentQuestionIndex, storeSaveAndMarkedForReviewData, storeMarkedForReviewAndNextData, } = masterDataSlice.actions;
 
 export default masterDataSlice.reducer;

@@ -132,7 +132,7 @@ const LandingAssesment = () => {
                     
                 </View>
                 <ScrollView>
-                    <View style={[Layout.paddingForFullScreen, { paddingBottom: '30%' }]}>
+                    <View style={[Layout.paddingForFullScreen, { paddingBottom: '5%' }]}>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Fonts.textUppercase, { color: Colors.textGray }]}>{assessmentType.PRODUCT_PURCHASED.name}</Text>
                             <TouchableOpacity onPress={goToRecommendeddScreen}>

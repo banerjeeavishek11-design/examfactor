@@ -12,21 +12,17 @@ const QuestionGridBottmsheet = (props) => {
 
     const { setQuestionGridBottomSheet, questionGridBottomSheet } = props;
     const { Layout, Images, Fonts } = useTheme();
-    const getQuestionGridDataFromRedux = useSelector((state) => state.questionGridBottomSheetData.allQuestionsGridContainer)
-    const getCurrentIndex = useSelector((state) => state.questionGridBottomSheetData.currentQuestionIndex)
-    const getMarkedForReviewData = useSelector((state) => state.questionGridBottomSheetData.markedForReviewData)
-    // console.log("getMarkedForReviewData", getMarkedForReviewData)
-    // const saveAndNextContainerValue = getQuestionGridDataFromRedux.questionGridBottomSheetData.saveAndNextContainer
+    const getQuestionGridDataFromRedux = useSelector((state) => state.questionGridBottomSheetData.allQuestionsGridContainer);
+    const getCurrentIndex = useSelector((state) => state.questionGridBottomSheetData.currentQuestionIndex);
+    // const getMarkedForReviewData = useSelector((state) => state.questionGridBottomSheetData.markedForReviewData);
+    const getSaveAndMarkedForReviewDataFromRedux = useSelector((state) => state.questionGridBottomSheetData.saveAndnextMarkedForreviewData)
 
-
+    // console.log("getSaveAndMarkedForReviewDataFromRedux", getSaveAndMarkedForReviewDataFromRedux)
 
 
     const handleSlideDown = () => {
         setQuestionGridBottomSheet(false)
     };
-
-
-
 
     return (
         <View style={styles.container}>
@@ -124,27 +120,28 @@ const QuestionGridBottmsheet = (props) => {
                                             }}>
                                                 {index + 1}
                                             </Text>
-                                            {getCurrentIndex === index ?
+                                            {(getCurrentIndex === index) && (getSaveAndMarkedForReviewDataFromRedux?.find((ele) => ele.questionIndex === index)?.state != "REVIEW") ?
                                                 <Image
                                                     style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
                                                     source={Images.instructions.current}
                                                     resizeMode={'contain'}
                                                 />
                                                 :
-                                                getCurrentIndex != 0 && getCurrentIndex > index ?
+                                                getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index) && getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).state === "REVIEW" && getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).questionId ? (
                                                     <Image
                                                         style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
-                                                        source={Images.instructions.attempted}
+                                                        source={Images.instructions.markedAndAnswered}
                                                         resizeMode={'contain'}
                                                     />
+                                                )
                                                     :
-                                                    // getMarkedForReviewData.find((ele) => (ele === index)) ?
-                                                    //     <Image
-                                                    //         style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
-                                                    //         source={Images.instructions.marked}
-                                                    //         resizeMode={'contain'}
-                                                    //     />
-                                                    //     :
+                                                    getCurrentIndex != 0 && getCurrentIndex > index ?
+                                                        <Image
+                                                            style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
+                                                            source={Images.instructions.attempted}
+                                                            resizeMode={'contain'}
+                                                        />
+                                                        :
                                                         <Image
                                                             style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
                                                             source={Images.instructions.notVisited}
