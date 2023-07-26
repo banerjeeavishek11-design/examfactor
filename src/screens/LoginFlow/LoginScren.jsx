@@ -43,21 +43,21 @@ const Loginscreen = () => {
         else {
             console.log({ username: data.username, password: data.password })
         }
-        navigation.navigate('Category');
-        // try {
-        //     const result = await authorize(config);
-        //     // console.log('Authorization result:', result);
-        //     await AsyncStorage.setItem('accessToken', result.accessToken).then(() => {
-        //         // console.log('Login token stored successfully.', result.accessToken);
-        //         navigation.navigate('Category');
-        //     }).catch((error) => {
-        //         console.log('Error storing login token: ', error);
-        //     });
-        // } catch (error) {
-        //     console.log('Authorization error:', error);
-        // } finally {
-        //     console.log('Authorization process completed');
-        // }
+        // navigation.navigate('Category');
+        try {
+            const result = await authorize(config);
+            // console.log('Authorization result:', result);
+            await AsyncStorage.setItem('accessToken', result.accessToken).then(() => {
+                // console.log('Login token stored successfully.', result.accessToken);
+                navigation.navigate('Category');
+            }).catch((error) => {
+                console.log('Error storing login token: ', error);
+            });
+        } catch (error) {
+            console.log('Authorization error:', error);
+        } finally {
+            console.log('Authorization process completed');
+        }
         reset()
     };
 
@@ -114,7 +114,7 @@ const Loginscreen = () => {
                                             placeholderTextColor="#94939B"
                                             onChangeText={onChange}
                                             onBlur={onBlur}
-                                            // value={value}
+                                        // value={value}
                                         />
                                     </View>
                                 )}
@@ -183,7 +183,7 @@ const Loginscreen = () => {
                                             placeholderTextColor="#94939B"
                                             onBlur={onBlur}
                                             onChangeText={onChange}
-                                            // value={value}
+                                        // value={value}
                                         />
                                     </View>
                                 )}
@@ -223,7 +223,7 @@ const Loginscreen = () => {
                                             secureTextEntry={true}
                                             onBlur={onBlur}
                                             onChangeText={onChange}
-                                            // value={value}
+                                        // value={value}
                                         />
                                     </View>
                                 )}

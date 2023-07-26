@@ -162,28 +162,6 @@ const QuestionGridBottmsheet = (props) => {
                                                                 source={Images.instructions.notAnswered}
                                                                 resizeMode={'contain'}
                                                             />)
-
-                                                            // getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index) &&
-                                                            // getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).state === "SELECTANDSAVE" &&
-                                                            // getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).questionId &&
-                                                            // getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.answerId == null)
-                                                            // ?
-                                                            // (<Image
-                                                            //     style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
-                                                            //     source={Images.instructions.notAnswered}
-                                                            //     resizeMode={'contain'}
-                                                            // />)
-                                                            // :
-                                                            // getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index) &&
-                                                            //     getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).state === "SELECTANDSAVE" &&
-                                                            //     getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.questionIndex === index).questionId &&
-                                                            //     getSaveAndMarkedForReviewDataFromRedux.find((ele) => ele.answerId !== null) ?
-                                                            //     (<Image
-                                                            //         style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}
-                                                            //         source={Images.instructions.attempted}
-                                                            //         resizeMode={'contain'}
-                                                            //     />)
-
                                                             :
                                                             <Image
                                                                 style={[{ width: 20, height: 20, position: 'absolute', top: '-9', left: '28', }]}

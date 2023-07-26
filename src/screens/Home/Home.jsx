@@ -367,7 +367,6 @@ const Home = () => {
                     <TestimonialsCarousel rating={rating} />
                 </View> */}
             </ScrollView>
-
             <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
             <ChangeYourCategoryBottomSheet setchangeYourCategoryBottomsheetVisible={setchangeYourCategoryBottomsheetVisible} changeYourCategoryBottomsheetVisible={changeYourCategoryBottomsheetVisible} text={"Change your goal"} />
         </View >

@@ -3,7 +3,7 @@ import {
   Category, LandingAssessment, ProductInfositeBeforeEnroll,
   ProductInfositeAfterEnroll, Instructions, CountdownScreen,
   Story, Coins, Home,
-  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights, Login, LogoScreen, SplashScreen, ProductPurchased, Recommended, FinishTestSuccess, ProfileDetails, ReportScreen, LeaderboardScreen, ChapterwisePreparationScreen, SolutionScreen, SuppportScreen, AppGuideScreen, ApiScreen, BookmarkedQuestions,  NEOJourneyInstructions, NEOJourney, LandingPractice,
+  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights, Login, LogoScreen, SplashScreen, ProductPurchased, Recommended, FinishTestSuccess, ProfileDetails, ReportScreen, LeaderboardScreen, ChapterwisePreparationScreen, SolutionScreen, SuppportScreen, AppGuideScreen, ApiScreen, BookmarkedQuestions, NEOJourneyInstructions, NEOJourney, LandingPractice,
 } from '../screens';
 import { createStackNavigator } from '@react-navigation/stack';
 // import UnauthorizedStack from './UnauthorizedStack';

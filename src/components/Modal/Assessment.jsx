@@ -57,7 +57,6 @@ const Questions = (props) => {
     }
 
     const handleClick = (id) => {
-        // console.log("questionid",id)
         setSelected(id);
     };
 
@@ -65,35 +64,6 @@ const Questions = (props) => {
         return selected === value;
     };
 
-
-    // const markForReviewAndNext = () => {
-    //     if (lastQuestionIndex == currentQuestionIndex) {
-    //         setCurrentQuestionIndex(currentQuestionIndex)
-    //     }
-    //     else {
-    //         setCurrentQuestionIndex(currentQuestionIndex + 1);
-    //     }
-    //     dispatch(storeMarkedForReviewData(markedReviewquestion))
-    // }
-
-    // const markForReviewAndNext = () => {
-    //     let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
-
-    //     if (!markedReviewquestion.includes(currentQuestionIndex)) {
-    //         markedReviewquestion.push(currentQuestionIndex)
-    //     //   setMarkedReviewQuestion([...markedReviewquestion, currentQuestionIndex]);
-    //     }
-
-    //     if (lastQuestionIndex === currentQuestionIndex) {
-
-    //       setCurrentQuestionIndex(currentQuestionIndex);
-    //     } else {
-    //       setCurrentQuestionIndex(currentQuestionIndex + 1);
-    //     }
-
-    //     dispatch(storeMarkedForReviewData(markedReviewquestion));
-    //   };
-    console.log("selected", selected)
 
     const saveAndMarkForReview = (questionId, answerId, currentIndex) => {
         let obj = { questionId: questionId, answerId: answerId, questionIndex: currentIndex, state: 'REVIEW' }

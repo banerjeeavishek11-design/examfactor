@@ -3,12 +3,14 @@ import React, { useState } from 'react'
 import { Badge, Provider } from 'react-native-paper';
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
-import { ChangeYourCategoryBottomSheet, ReferandearnBottomsheet,Header } from '../../components'
+import { ChangeYourCategoryBottomSheet, ReferandearnBottomsheet, Header } from '../../components'
 import { assessmentType } from './AssessmentType';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { useSelector } from 'react-redux';
 import moment from 'moment';
+import BottomTabNavigator from '../../navigators/TabNavigator/BottomTabNavigator';
+
 
 const LandingAssesment = () => {
     const { Layout, Images, Fonts } = useTheme();
@@ -101,7 +103,7 @@ const LandingAssesment = () => {
             <View style={styles.container}>
                 <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
                 <View style={{ backgroundColor: '#0D0D1B', paddingBottom: '1%' }}>
-                    <Header goToCoinScreen={goToCoinScreen} openCategoryBottomSheet={openCategoryBottomSheet}/>
+                    <Header goToCoinScreen={goToCoinScreen} openCategoryBottomSheet={openCategoryBottomSheet} />
                     <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
                         <View style={[Layout.row, { paddingLeft: '2%', marginTop: '0%', }]}>
                             {buttons.map((button) => (
@@ -129,7 +131,7 @@ const LandingAssesment = () => {
                             ))}
                         </View>
                     </ScrollView>
-                    
+
                 </View>
                 <ScrollView>
                     <View style={[Layout.paddingForFullScreen, { paddingBottom: '5%' }]}>
@@ -212,7 +214,7 @@ const LandingAssesment = () => {
                                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.productName}</Text>
                                                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>{item.studentTenure} months</Text>
                                                             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                                                                <View style={[Layout.row, Layout.alignItemsCenter,{marginTop:'10%'}]}>
+                                                                <View style={[Layout.row, Layout.alignItemsCenter, { marginTop: '10%' }]}>
                                                                     <Image
                                                                         style={{ width: 14, height: 14, marginRight: '6%', marginLeft: '4%' }}
                                                                         source={Images.header.coin}
@@ -222,13 +224,13 @@ const LandingAssesment = () => {
                                                                     <Text style={[styles.text, styles.lineThrough]}>120</Text>
                                                                 </View>
                                                                 <Image
-                                                                    style={{ width: 14, height: 14, marginRight: '6%', marginLeft: '4%',marginTop:'10%' }}
+                                                                    style={{ width: 14, height: 14, marginRight: '6%', marginLeft: '4%', marginTop: '10%' }}
                                                                     source={Images.header.coin}
                                                                     resizeMode={'contain'}
                                                                 />
-                                                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.coinTextColor, marginRight: '4%', marginLeft: '-2%',marginTop:'10%' }]}>{Math.floor(item.totalPrice)}</Text>
-                                                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%',marginTop:'10%' }]}>or</Text>
-                                                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%', marginTop:'10%' }]}>₹ {Math.floor(item.totalPrice)}</Text>
+                                                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.coinTextColor, marginRight: '4%', marginLeft: '-2%', marginTop: '10%' }]}>{Math.floor(item.totalPrice)}</Text>
+                                                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%', marginTop: '10%' }]}>or</Text>
+                                                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginRight: '4%', marginTop: '10%' }]}>₹ {Math.floor(item.totalPrice)}</Text>
                                                             </View>
                                                         </View>
                                                         <Image source={{ uri: item.imageUrl }} style={styles.image} />

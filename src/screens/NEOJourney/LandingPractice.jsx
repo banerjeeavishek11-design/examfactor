@@ -4,9 +4,9 @@ import React, { useState } from 'react'
 import { Header } from '../../components';
 import { Colors, Opacity } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
-import { useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-
+import BottomTabNavigator from '../../navigators/TabNavigator/BottomTabNavigator';
 
 const LandingPractice = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -38,7 +38,7 @@ const LandingPractice = () => {
               <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>NEO - Your preparation buddy!</Text>
               <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Knowledge tracing AI tool to access your exam preparedness</Text>
             </View>
-            <TouchableOpacity style={[styles.enrollBtn, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]} onPress={()=>navigation.navigate('NEOJourney')}>
+            <TouchableOpacity style={[styles.enrollBtn, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]} onPress={() => navigation.navigate('NEOJourney')}>
               <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonBackgroundColor }]}>START YOUR NEO JOURNEY</Text>
               <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
             </TouchableOpacity>
@@ -63,6 +63,7 @@ const LandingPractice = () => {
           </View>
         </ScrollView>
       </View>
+      {/* <BottomTabNavigator /> */}
     </View>
   )
 }
