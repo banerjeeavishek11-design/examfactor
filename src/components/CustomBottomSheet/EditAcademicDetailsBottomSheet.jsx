@@ -1,36 +1,28 @@
 import React, { useState } from 'react';
-import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image, ScrollView, TextInput } from 'react-native';
+import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image, ScrollView, TextInput, Picker } from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Formik } from 'formik';
-import * as Yup from 'yup';
-import { colors } from 'react-native-elements';
-
-const validationSchema = Yup.object().shape({
-    fullName: Yup.string().required('Full Name is required'),
-    // dateOfBirth: Yup.date().required('Date of Birth is required'),
-    // gender: Yup.string().required('Gender is required'),
-});
-
 
 
 const EditProfileDetailsBottomSheet = (props) => {
-
-
     const { setEditAcademicDetailsBottomSheet, editAcademicDetailsBottomSheet } = props;
     const { Layout, Images, Fonts } = useTheme();
+    const [showDropdown, setShowDropdown] = useState(false);
+    const [selectedTargetYear, setSelectedTargetYear] = useState('');
+    const targetYearOptions = ['2023', '2024', '2025', '2026'];
+
+    console.log('selectedTargetYear', selectedTargetYear)
+
 
     const handleSlideDown = () => {
         setEditAcademicDetailsBottomSheet(false)
     };
 
     const handleSubmit = (values) => {
-        console.log(values);
-        // Perform your form submission logic here
+        console.log(values,);
     };
-
-
 
     return (
         <View style={styles.container}>
@@ -38,10 +30,8 @@ const EditProfileDetailsBottomSheet = (props) => {
                 visible={editAcademicDetailsBottomSheet}
                 animationType="slide"
                 transparent={true}
-            // onRequestClose={closeBottomSheet}
             >
                 <View style={styles.modalContainer}>
-                    {/* Content of the bottom sheet */}
                     <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor }]}>
                         <TouchableOpacity onPress={handleSlideDown} style={{ position: 'absolute', top: '-35', left: "98%" }}>
                             <AntDesign name="close" size={24} color="white" />
@@ -54,13 +44,12 @@ const EditProfileDetailsBottomSheet = (props) => {
                         <View style={{ marginTop: '5%', paddingBottom: '4%' }}>
                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>Edit academic details</Text>
                         </View>
-                        <ScrollView contentContainerStyle={styles.scrollContentContainer} showsVerticalScrollIndicator={false}>
+                        <ScrollView contentContainerStyle={styles.scrollContentContainer} showsVerticalScrollIndicator={false} >
                             <Formik
-                                initialValues={{ fullName: '', coachingClass: '', targetYear: '', currentGrade: '' }}
+                                initialValues={{ fullName: '', coachingClass: '', selectedTargetYear: '', currentGrade: '' }}
                                 onSubmit={handleSubmit}
-                                validationSchema={validationSchema}
                             >
-                                {({ handleChange, handleSubmit, values, errors }) => (
+                                {({ handleChange, handleSubmit, values, }) => (
                                     <View>
                                         <View style={styles.inputContainer}>
                                             <Text style={styles.label}>School Name</Text>
@@ -82,7 +71,6 @@ const EditProfileDetailsBottomSheet = (props) => {
                                                 onChangeText={handleChange('fullName')}
                                                 value={values.fullName}
                                             />
-                                            {errors.fullName && <Text style={styles.errorText}>{errors.fullName}</Text>}
                                         </View>
                                         <View style={styles.inputContainer}>
                                             <Text style={styles.label}>Coaching class</Text>
@@ -104,9 +92,8 @@ const EditProfileDetailsBottomSheet = (props) => {
                                                 onChangeText={handleChange('coachingClass')}
                                                 value={values.coachingClass}
                                             />
-                                            {errors.coachingClass && <Text style={styles.errorText}>{errors.coachingClass}</Text>}
                                         </View>
-                                        <View style={styles.inputContainer}>
+                                        {/* <View style={styles.inputContainer}>
                                             <Text style={styles.label}>Target year</Text>
                                             <TextInput
                                                 style={[
@@ -127,8 +114,50 @@ const EditProfileDetailsBottomSheet = (props) => {
                                                 onChangeText={handleChange('targetYear')}
                                                 value={values.targetYear}
                                             />
-                                            {errors.targetYear && <Text style={styles.errorText}>{errors.targetYear}</Text>}
+                                        </View> */}
+
+
+                                        <View style={styles.inputContainer}>
+                                            <Text style={styles.label}>Target year</Text>
+                                            <TextInput
+                                                style={[
+                                                    styles.inputField,
+                                                    Layout.fullWidth,
+                                                    Layout.justifyContentCenter,
+                                                    Fonts.textCenter,
+                                                    Fonts.fontSizeExtraSmall,
+                                                    {
+                                                        color: Colors.textGray,
+                                                        textAlign: 'left',
+                                                        paddingLeft: '3%',
+                                                    },
+                                                ]}
+                                                keyboardType="phone-pad"
+                                                placeholder="Target year"
+                                                placeholderTextColor="#94939B"
+                                                onChangeText={handleChange('targetYear')}
+                                                value={selectedTargetYear}
+                                                onFocus={() => setShowDropdown(true)}
+                                            />
                                         </View>
+                                        {showDropdown && (
+                                            <View style={styles.dropdownContainer}>
+                                                {targetYearOptions.map((option) => (
+                                                    <TouchableOpacity
+                                                        key={option}
+                                                        style={styles.dropdownOption}
+                                                        onPress={() => {
+                                                            setSelectedTargetYear(option);
+                                                            setShowDropdown(false);
+                                                        }}
+                                                    >
+                                                        <Text style={styles.dropdownOptionText}>{option}</Text>
+                                                    </TouchableOpacity>
+                                                ))}
+                                            </View>
+                                        )}
+
+
                                         <View style={styles.inputContainer}>
                                             <Text style={styles.label}>Current grade</Text>
                                             <TextInput
@@ -149,10 +178,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                                                 onChangeText={handleChange('currentGrade')}
                                                 value={values.currentGrade}
                                             />
-                                            {errors.currentGrade && <Text style={styles.errorText}>{errors.currentGrade}</Text>}
                                         </View>
-
-
                                         <View>
                                             <TouchableOpacity
                                                 style={[
@@ -209,7 +235,7 @@ const styles = StyleSheet.create({
         borderTopRightRadius: 10,
     },
     scrollContentContainer: {
-        flexGrow: 1,
+        flexGrow: 2,
         paddingBottom: '5%',
     },
     center: {
@@ -293,6 +319,28 @@ const styles = StyleSheet.create({
     },
     selectedOptionText: {
         color: 'blue',
+    },
+
+
+    dropdownContainer: {
+        position: 'absolute',
+        top: 80, // Adjust this value to position the dropdown properly
+        left: 0,
+        right: 0,
+        backgroundColor: '#FFF',
+        borderWidth: 1,
+        borderColor: '#E5E5E5',
+        borderRadius: 4,
+        elevation: 2,
+        zIndex: 1,
+    },
+    dropdownOption: {
+        paddingVertical: 10,
+        paddingHorizontal: 16,
+    },
+    dropdownOptionText: {
+        fontSize: 16,
+        color: Colors.textGray,
     },
 });
 

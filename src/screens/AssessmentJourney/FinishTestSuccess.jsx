@@ -1,9 +1,10 @@
-import { StyleSheet, Text, View, Image, Dimensions, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, Image, Dimensions,TouchableOpacity} from 'react-native';
 import React from 'react';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useNavigation } from '@react-navigation/native';
 import { Divider } from 'react-native-paper';
+// import { TouchableOpacity } from 'react-native-gesture-handler';
 
 const FinishTestSuccess = () => {
     const { Images, Fonts, Layout } = useTheme();

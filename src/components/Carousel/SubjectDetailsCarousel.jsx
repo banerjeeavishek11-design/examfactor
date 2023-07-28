@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { View, FlatList, StyleSheet, Image, } from 'react-native';
+import { View, FlatList, StyleSheet, Image,Animated  } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { carouselList } from '../../services/carouselService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Video from 'react-native-video';
-import VideoPlayer from 'react-native-video-player';
-import YouTube from 'react-native-youtube';
+import YouTube from 'react-native-youtube-iframe';
+import Modal from 'react-native-modal';
 
 const itemWidth = 280;
 
@@ -15,6 +14,11 @@ export default function App() {
     const { Layout, Images, Fonts } = useTheme();
     const [selectedIndex, setSelectedIndex] = useState(0);
     const [subjectCarouselData, setSubjecCarouselData] = useState([])
+    const [isModalVisible, setModalVisible] = useState(false);
+    const [videoId, setVideoId] = useState('');
+    // const fadeOutOpacity = new Animated.Value(1);
+
+
 
     useEffect(() => {
         getCarouselList()
@@ -36,31 +40,60 @@ export default function App() {
             console.log('carousel', error)
         }
     }
+
+    // const toggleModal = (videoId) => {
+    //     setModalVisible(!isModalVisible);
+    //     if (videoId) {
+    //         setVideoId(videoId);
+    //     }
+    // };
+
+    // const closeModal = () => {
+    //     Animated.timing(fadeOutOpacity, {
+    //         toValue: 0,
+    //         duration: 400, // Adjust the duration as per your preference
+    //         useNativeDriver: true, // Add this line for better performance on native platforms
+    //     }).start(() => {
+    //         setModalVisible(false);
+    //         setVideoId('');
+    //     });
+    // };
+    
+
+    // const toggleModal = (videoId) => {
+    //     if (isModalVisible) {
+    //         closeModal.start();
+    //     } else {
+    //         setModalVisible(true);
+    //         setVideoId(videoId);
+    //     }
+    // };
+
     const renderItem = ({ item }) => {
         if (item.carouselType === 'VIDEO') {
             return (
-                <View>
-                    <TouchableOpacity>
-                        <View style={[styles.item, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
-                            {/* <Video source={{ uri: item.carouselUrl }}
-                                style={{ height: 140, width: itemWidth, borderRadius: 16 }} /> */}
-                            <YouTube
-                                videoId="YOUR_VIDEO_ID"
-                                apiKey="YOUR_API_KEY"
-                                play={true}
-                                fullscreen={true}
-                                loop={true}
-                                onReady={e => console.log('onReady', e)}
-                                onChangeState={e => console.log('onChangeState', e)}
-                                onChangeQuality={e => console.log('onChangeQuality', e)}
-                                onError={e => console.log('onError', e)}
-                                style={{ alignSelf: 'stretch', height: 300 }}
-                            />
-                        </View>
-                    </TouchableOpacity>
+                <View style={styles.item}>
+                    <YouTube
+                        videoId={"iee2TATGMyI"}
+                        height={140}
+                        width={itemWidth}
+                    />
                 </View>
             );
-        } else {
+        } 
+        // if (item.carouselType === 'VIDEO') {
+        //     return (
+        //         <View style={styles.item}>
+        //             <TouchableOpacity onPress={() => toggleModal("iee2TATGMyI")}>
+        //                 <View style={[styles.videoContainer, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
+        //                     {/* Render   a custom play icon here */}
+        //                     <Image source={{ uri: 'https://static.vecteezy.com/system/resources/previews/000/630/395/original/play-button-icon-design-illustration-vector.jpg' }} style={styles.playButton} />
+        //                 </View>
+        //             </TouchableOpacity>
+        //         </View>
+        //     );
+        // }
+        else {
             return (
                 <View>
                     <TouchableOpacity>
@@ -107,6 +140,17 @@ export default function App() {
                     );
                 })}
             </View>
+
+            {/* <Modal isVisible={isModalVisible} onBackdropPress={closeModal}  style={{ opacity: fadeOutOpacity }}>
+                <View style={styles.modalContainer}>
+                    <YouTube
+                        videoId={videoId}
+                        height={'60%'}
+                        width={'100%'}
+                    />
+                </View>
+            </Modal> */}
+
         </View>
     );
 }
@@ -134,6 +178,24 @@ const styles = StyleSheet.create({
     },
     activeDot: {
         backgroundColor: '#F26D0C',
+    },
+    videoContainer: {
+        width: itemWidth,
+        height: 140,
+        backgroundColor: Colors.white,
+        marginHorizontal: 10,
+        borderRadius: 16,
+    },
+
+    playIcon: {
+        width: 40,
+        height: 40,
+    },
+
+    modalContainer: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 });
 
