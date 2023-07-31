@@ -458,3 +458,72 @@ const styles = StyleSheet.create({})
 // export default ApiScreen
 
 // const styles = StyleSheet.create({})
+
+
+// import React, { useState } from 'react';
+// import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+// import { useNavigation } from '@react-navigation/native';
+// import { useTheme } from '../../hooks';
+
+
+// const ApiScreen = () => {
+//   const navigation = useNavigation();
+//   const { Layout, Images, Fonts } = useTheme();
+//   const [coinCount, setCoinCount] = useState(200);
+//   const progress = (coinCount / 200) * 100;
+
+//   return (
+//     <View style={styles.container}>
+//       <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginTop: '5%', marginLeft: '5%' }}>
+//         <Text>back</Text>
+//       </TouchableOpacity>
+//       <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: '15%' }}>
+//         <Image
+//           style={{ width: 31, height: 31, marginLeft: "5%", }}
+//           source={Images.homeScreen.beginnermember}
+//           resizeMode={'contain'}
+//         />
+//         <View style={styles.progressBarContainer}>
+//           <View style={styles.progressBarBackground}>
+//             <View style={[styles.progressBar, { width: `${progress}%` }]} />
+//           </View>
+//         </View>
+//         <Image
+//           style={{ width: 31, height: 31, marginRight: "5%" }}
+//           source={Images.homeScreen.beginnermember}
+//           resizeMode={'contain'}
+//         />
+//       </View>
+
+//     </View>
+//   )
+// }
+
+// export default ApiScreen
+
+// const styles = StyleSheet.create({
+//   container: {
+//     alignItems: 'center',
+//     justifyContent: 'center',
+//   },
+//   progressBarContainer: {
+//     width: '90%',
+//     height: 13,
+//     backgroundColor: '#474752',
+//     borderRadius: 5,
+//   },
+//   progressBarBackground: {
+//     flex: 1,
+//     borderRadius: 5,
+//     overflow: 'hidden',
+//   },
+//   progressBar: {
+//     height: '100%',
+//     backgroundColor: 'red',
+//     borderRadius: 5,
+//   },
+// })
+
+
+
+

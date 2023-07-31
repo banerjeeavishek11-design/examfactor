@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, Animated } from 'react-native';
+import { StyleSheet, Text, View, Image, Pressable } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { Colors } from '../../theme/Variables';
 import { TouchableOpacity } from 'react-native-gesture-handler';
@@ -7,26 +7,20 @@ import { useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { ScrollView } from 'react-native-gesture-handler';
-import { ReferandearnBottomsheet, CallOut } from '../../components';
+import { ReferandearnBottomsheet, } from '../../components';
+
 
 const Coins = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
-    const [coinCount, setCoinCount] = useState(90);
-    const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
-    // const progress = (coinCount > 200 ? 100 : (coinCount / 200) * 100);
+    const [coinCount, setCoinCount] = useState(100);
     const progress = (coinCount / 200) * 100;
+    const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
+
 
     const backToHomeScreen = () => {
-        // navigation.navigate('Home')
-        // navigation.navigate('BottomTabNavigator');
         navigation.goBack()
     }
-
-
-    // const openButtomSheet = () => {
-    //     navigation.navigate('ReferandearnBottomsheet')
-    // }
 
     return (
         // <ScrollView>
@@ -66,6 +60,7 @@ const Coins = () => {
                     <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 12 }]}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Earn <Text style={{ color: Colors.buttonTextColor }}>200</Text> Coins to Become a Star Member</Text>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>And you can even use them along the way!!</Text>
+
                         <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '12%' }]}>
                             <Image
                                 style={{ width: 31, height: 31 }}
@@ -73,35 +68,39 @@ const Coins = () => {
                                 resizeMode={'contain'}
                             />
                             <View style={styles.progressBarContainer}>
-                                <View style={[styles.progressBarFill, { width: `${progress}%` }]} />
-                                <View style={styles.progressBar} />
-                                <View style={{ marginRight: '15%', top: -10 }}>
-                                    <View style={[styles.calloutContainer, { left: `${progress}%`, }]}>
-                                        <View style={styles.calloutArrow} />
-                                        <View style={styles.calloutArrow2} />
-                                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-                                            <Image
-                                                style={{ width: 18, height: 18, }}
-                                                source={Images.header.coin}
-                                                resizeMode={'contain'}
-                                            />
-                                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { marginLeft: '5%' }]}>{coinCount}</Text>
-                                        </View>
-                                    </View>
+                                <View style={styles.progressBarBackground}>
+                                    <View style={[styles.progressBar, { width: `${progress}%` }]} />
                                 </View>
                             </View>
+
+                            <View style={[styles.calloutContainer, { left: `${progress}%`, }]}>
+                                <View style={styles.calloutArrow} />
+                                <View style={styles.calloutArrow2} />
+                                <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+                                    <Image
+                                        style={{ width: 18, height: 18, }}
+                                        source={Images.header.coin}
+                                        resizeMode={'contain'}
+                                    />
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { marginLeft: '5%' }]}>{coinCount}</Text>
+                                </View>
+                            </View>
+
                             <Image
                                 style={{ width: 31, height: 31, position: 'absolute', right: 0 }}
                                 source={Images.homeScreen.starmember}
                                 resizeMode={'contain'}
                             />
                         </View>
-
-
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { marginTop: '3%' }]}>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>Beginner</Text>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginRight: '2%' }]}>Star</Text>
                         </View>
+                        {coinCount >= 200 ? (
+                            <TouchableOpacity onPress={() => setreferAndEarnBottomsheetVisible(true)}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.buttonBackgroundColor, }]}>CLAIM REWARD</Text>
+                            </TouchableOpacity >
+                        ) : null}
                     </View>
 
                     <View style={[Layout.display, Layout.row, { marginTop: '5%' }]}>
@@ -196,43 +195,25 @@ const Coins = () => {
 export default Coins
 
 const styles = StyleSheet.create({
+
     progressBarContainer: {
-        flex: 1,
+        width: '90%',
+        height: 13,
         backgroundColor: 'white',
-        borderRadius: 32,
+        borderRadius: 5,
+        // position:'absolute'
     },
-    progressBarFill: {
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        height: 10,
-        backgroundColor: '#27D4FA',
+    progressBarBackground: {
+        flex: 1,
+        borderRadius: 5,
+        overflow: 'hidden',
     },
     progressBar: {
-        height: 10,
-        backgroundColor: 'transparent',
-        width: '100%',
+        height: '100%',
+        backgroundColor: Colors.buttonBackgroundColor,
+        borderRadius: 5,
     },
-    badgeContainer: {
-        position: 'absolute',
-        paddingHorizontal: 8,
-        paddingVertical: 2,
-        backgroundColor: '#fff',
-        borderRadius: 15,
-    },
-    badgeText: {
-        color: 'black',
-        fontSize: 14,
-        fontWeight: '500',
-        marginLeft: '6%',
-        fontFamily: 'Poppins-Bold'
-    },
-    line: {
-        width: 1,
-        height: 60,
-        backgroundColor: 'rgba(255, 255, 255, 0.5)',
-        marginTop: '3%'
-    },
+
     calloutContainer: {
         position: 'absolute',
         top: -41,
@@ -244,6 +225,7 @@ const styles = StyleSheet.create({
         borderRadius: 25,
         paddingHorizontal: 4,
         paddingVertical: 2,
+        marginVertical: 8
     },
     calloutArrow: {
         width: 0,
@@ -281,10 +263,12 @@ const styles = StyleSheet.create({
         bottom: -9,
         left: 10,
     },
-    calloutText: {
-        color: 'black',
-        fontSize: 10,
-        fontWeight: 'bold'
+
+    line: {
+        width: 1,
+        height: 60,
+        backgroundColor: 'rgba(255, 255, 255, 0.5)',
+        marginTop: '3%'
     },
     button: {
         backgroundColor: Colors.buttonBackgroundColor,

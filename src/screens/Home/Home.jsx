@@ -11,7 +11,7 @@ import { useNavigation } from '@react-navigation/native';
 
 const Home = () => {
 
-    const progressPercentage = 50;
+    const progressPercentage = 90;
     const scoreCredit = 10;
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
