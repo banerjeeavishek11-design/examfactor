@@ -17,13 +17,13 @@ const Logoscreen = ({ navigation }) => {
 
   return (
     <View style={[Layout.container]}>
-      <Text>Logoscreen</Text>
-      <View style={{ alignItems: 'center', justifyContent: 'center', top: '20%' }}>
-        <Image
+      <View style={{ alignItems: 'center', justifyContent: 'center', flex:1 }}>
+        {/* <Image
           style={{ width: 223, height: 280 }}
           source={Images.loginScreenImage.logoScreenLogo}
           resizeMode={'contain'}
-        />
+        /> */}
+        <Text style={[Fonts.fontSizeExtraRegular,Fonts.fontWeightLarge,Layout.textAlignCenter,{color:Colors.white}]}>Exam Factor</Text>
       </View>
 
     </View>

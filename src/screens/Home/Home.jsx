@@ -12,7 +12,7 @@ import { useNavigation } from '@react-navigation/native';
 const Home = () => {
 
     const progressPercentage = 90;
-    const scoreCredit = 10;
+    const scorePercentage = 10;
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
     const [selectedImage, setSelectedImage] = useState(null);
@@ -152,12 +152,18 @@ const Home = () => {
                     <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, { height: '300' }]}>
                         <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white, marginTop: '5%' }]}>Physics</Text>
                         <View style={{ marginTop: '3%' }}>
-                            <Concentrix />
+                            <Concentrix scorePercentage={scorePercentage} />
                         </View>
                         <Progressbar percentage={progressPercentage} />
-                        <TouchableOpacity style={{ top: '-12%' }}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>CHECK YOUR SCORE</Text>
-                        </TouchableOpacity>
+                        {scorePercentage > 0 ? (
+                            <TouchableOpacity style={{ top: '-12%' }}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>IMPROVE YOUR SCORE</Text>
+                            </TouchableOpacity>
+                        ) : (
+                            <TouchableOpacity style={{ top: '-12%' }}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>CHECK YOUR SCORE</Text>
+                            </TouchableOpacity>
+                        )}
                     </View>
                     <View style={[styles.progresJourneyView, Layout.justifyContentCenter, Layout.fullWidth, Layout.paddingForCard,]}>
                         <View style={styles.calloutArrow2} />

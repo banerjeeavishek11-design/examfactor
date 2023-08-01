@@ -2,9 +2,9 @@ import { StyleSheet, Text, View, StatusBar, Image, Dimensions } from 'react-nati
 import React, { useState } from 'react'
 import { Colors, Opacity } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
-import { useRoute } from '@react-navigation/native';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
-import { Badge, Provider } from 'react-native-paper';
+import { Badge} from 'react-native-paper';
+import { useNavigation } from '@react-navigation/native';
 
 const data = [
     { id: 1, text: 'This assessment consists of 50 questions and 5 sections.' },
@@ -18,9 +18,11 @@ const data = [
 const windowWidth = Dimensions.get('window').width;
 
 
-const Instructions = ({ navigation }) => {
+const Instructions = () => {
     const { Layout, Images, Fonts } = useTheme();
     const [coinCount, setCoinCount] = useState(200);
+    const navigation = useNavigation();
+
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     }
@@ -60,12 +62,12 @@ const Instructions = ({ navigation }) => {
                         </View>
                     </View>
                     <Image
-                        style={{ width: '100%', height: 210,marginTop:'3%'}}
+                        style={{ width: '100%', height: 210, marginTop: '3%' }}
                         source={Images.practiceJourney.neoInstructions}
                         resizeMode={'contain'}
                     />
 
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%',  }]}>Ch 1: Electric Flux</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%', }]}>Ch 1: Electric Flux</Text>
                     <ScrollView>
                         <View style={[Layout.fullWidth, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, padding: 20, paddingTop: 10, borderRadius: 16, marginTop: 10, }]}>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Read the instruction carefully before attempting the questions</Text>
@@ -89,6 +91,7 @@ const Instructions = ({ navigation }) => {
 
                 <View style={[styles.footerContainer,]}>
                     <TouchableOpacity
+                        onPress={()=>navigation.navigate('DiagnosticAssessment')}
                         style={[
                             styles.enrollBtn,
                             Layout.alignItemsCenter,
@@ -97,7 +100,7 @@ const Instructions = ({ navigation }) => {
                             { width: windowWidth - 32 }
                         ]}
                     >
-                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge,{color:Colors.homeScreenSmallBtnText}]}>START JOURNEY</Text>
+                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>START JOURNEY</Text>
                     </TouchableOpacity>
                 </View>
             </View>

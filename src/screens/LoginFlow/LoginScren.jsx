@@ -233,7 +233,21 @@ const Loginscreen = () => {
                             {errors.password && <Text style={{ color: 'red', marginTop: '2%', marginLeft: '1%' }}>This is required.</Text>}
                         </View>
                     )}
-                    <View style={{ marginTop: '6%' }}>
+                    <View style={{ marginTop: '5%' }}>
+                        {loginMode === 'UserName and Password' ? (
+                            <TouchableOpacity onPress={() => navigation.navigate('Forgot')}>
+                                <Text
+                                    style={[
+                                        Fonts.fontSizeExtraSmall,
+                                        Fonts.fontWeightRegular,
+                                        { color: Colors.buttonTextColor },
+                                    ]}
+                                >Forgot password?</Text>
+                            </TouchableOpacity>
+                        ) : null}
+                    </View>
+
+                    <View style={{ marginTop: '1%' }}>
                         <TouchableOpacity
                             onPress={() =>
                                 setLoginMode(
@@ -255,16 +269,21 @@ const Loginscreen = () => {
                         </TouchableOpacity>
                     </View>
                     <View>
-                        <View style={[Layout.row, Layout.alignItemsCenter, { marginTop: '6%' }]}>
-                            <TouchableOpacity onPress={handleToggle} activeOpacity={0.8}>
-                                <View style={[styles.checkbox, isChecked && styles.checkboxChecked]}>
-                                    {isChecked && (
-                                        <Ionicons name="checkmark-outline" size={18} color="black" />
-                                    )}
-                                </View>
-                            </TouchableOpacity>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '4%' }]}>Get updates on WhatsApp</Text>
+                        <View>
+
+                            <View style={[Layout.row, Layout.alignItemsCenter, { marginTop: '6%' }]}>
+                                <TouchableOpacity onPress={handleToggle} activeOpacity={0.8}>
+                                    <View style={[styles.checkbox, isChecked && styles.checkboxChecked]}>
+                                        {isChecked && (
+                                            <Ionicons name="checkmark-outline" size={18} color="black" />
+                                        )}
+                                    </View>
+                                </TouchableOpacity>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginLeft: '4%' }]}>Get updates on WhatsApp</Text>
+                            </View>
                         </View>
+
+
                         <View style={{ marginTop: '10%' }}>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center' }]}>By logging in, you agree to <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}> T&C</Text>  and <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}> Privacy policy</Text></Text>
                         </View>

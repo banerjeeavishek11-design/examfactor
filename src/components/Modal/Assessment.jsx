@@ -97,12 +97,6 @@ const Questions = (props) => {
         setSelected(null)
     };
 
-
-
-
-
-
-
     return (
         <Modal visible={modalVisible}>
             <View style={styles.container}>
@@ -268,12 +262,12 @@ const styles = StyleSheet.create({
         resizeMode: 'stretch',
         alignItems: 'center',
     },
-    button: {
-        backgroundColor: '#F26D0C',
-        padding: "10%",
-        borderRadius: 5,
-        left: '10%'
-    },
+    // button: {
+    //     backgroundColor: '#F26D0C',
+    //     padding: "10%",
+    //     borderRadius: 5,
+    //     left: '10%'
+    // },
     touchablebutton: {
         alignItems: 'center',
         backgroundColor: '#DDDDDD',
