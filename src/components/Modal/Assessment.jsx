@@ -44,7 +44,7 @@ const Questions = (props) => {
     // };
 
     const currentQuestion = getQuestionData[currentQuestionIndex];
-    const allSubmittedQuestion = [];
+
 
     const goToInstructionsScreen = () => {
         navigation.goBack()
@@ -290,10 +290,6 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-
-
-
-
 })
 
 

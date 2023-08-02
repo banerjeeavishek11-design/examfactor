@@ -25,4 +25,6 @@ export { default as CallOut } from './callOut/callOut';
 export { default as Reportcharts } from './Charts/ReportsChart';
 export { default as BookmarkQuestionsFilterBottomsheet } from './CustomBottomSheet/BookmarkQuestionsFilterBottomsheet';
 export { default as ResendOTPBotomSheet } from './CustomBottomSheet/ResendOTPBottomSheet';
+export { default as GetVoucherBottomSheet } from './CustomBottomSheet/GatVoucherBottomSheet';
+export { default as FinishNEOJourneyBottomSheet } from './CustomBottomSheet/FinishNEOJourneyBottomSheet';
 export { default as Bellshape } from './BottomTab/Bellshape';

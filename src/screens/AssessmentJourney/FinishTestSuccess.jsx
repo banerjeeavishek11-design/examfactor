@@ -63,7 +63,7 @@ const FinishTestSuccess = () => {
                 </View>
                 <View style={{ flex: 1, justifyContent: 'flex-end' }}>
                     <View style={[Layout.row, Layout.justifyContentBetween, styles.footerContainer]}>
-                        <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.row, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} onPress={() => navigation.navigate('BottomTabNavigator')}>
+                        <TouchableOpacity style={[styles.previousAndNextBtn, Layout.alignItemsCenter, Layout.row, Layout.justifyContentCenter, { backgroundColor: Colors.categoryScreenbuttonBackgroundColor }]} onPress={() => navigation.navigate('HomeTab')}>
                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor, marginLeft: '6%' }]}>Go to home</Text>
                         </TouchableOpacity>
                         <View style={{ width: 10 }}>

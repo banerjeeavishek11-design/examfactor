@@ -7,16 +7,16 @@ import { useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { ScrollView } from 'react-native-gesture-handler';
-import { ReferandearnBottomsheet, } from '../../components';
+import { ReferandearnBottomsheet, GetVoucherBottomSheet } from '../../components';
 
 
 const Coins = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
-    const [coinCount, setCoinCount] = useState(100);
+    const [coinCount, setCoinCount] = useState(200);
     const progress = (coinCount / 200) * 100;
     const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
-
+    const [getVoucherBottomSheetVisible, setGetVoucherBottomSheetVisible] = useState(false)
 
     const backToHomeScreen = () => {
         navigation.goBack()
@@ -57,11 +57,11 @@ const Coins = () => {
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>Member since 6th June, 2023</Text>
                     </View>
 
-                    <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 12 }]}>
+                    <View style={[Layout.fullWidth, Layout.autoHeight, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 12, padding: '4%' }]}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Earn <Text style={{ color: Colors.buttonTextColor }}>200</Text> Coins to Become a Star Member</Text>
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '2%' }]}>And you can even use them along the way!!</Text>
 
-                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '12%' }]}>
+                        <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '12%', }]}>
                             <Image
                                 style={{ width: 31, height: 31 }}
                                 source={Images.homeScreen.beginnermember}
@@ -73,7 +73,7 @@ const Coins = () => {
                                 </View>
                             </View>
 
-                            <View style={[styles.calloutContainer, { left: `${progress}%`, }]}>
+                            <View style={[styles.calloutContainer, { center: `${progress}%`, }]}>
                                 <View style={styles.calloutArrow} />
                                 <View style={styles.calloutArrow2} />
                                 <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
@@ -87,17 +87,18 @@ const Coins = () => {
                             </View>
 
                             <Image
-                                style={{ width: 31, height: 31, position: 'absolute', right: 0 }}
+                                style={{ width: 31, height: 31, position: 'absolute', right: -6 }}
                                 source={Images.homeScreen.starmember}
                                 resizeMode={'contain'}
                             />
                         </View>
+
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { marginTop: '3%' }]}>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>Beginner</Text>
                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginRight: '2%' }]}>Star</Text>
                         </View>
                         {coinCount >= 200 ? (
-                            <TouchableOpacity onPress={() => setreferAndEarnBottomsheetVisible(true)}>
+                            <TouchableOpacity onPress={() => setGetVoucherBottomSheetVisible(true)}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.buttonBackgroundColor, }]}>CLAIM REWARD</Text>
                             </TouchableOpacity >
                         ) : null}
@@ -167,7 +168,7 @@ const Coins = () => {
                             <View style={{ width: '60%' }}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Redeem your coins to buy assessment tests!</Text>
                             </View>
-                            <TouchableOpacity style={[styles.button,]} onPress={() => navigation.navigate('BottomTabNavigator')}>
+                            <TouchableOpacity style={[styles.button,]} onPress={() => navigation.navigate('AssessmentTab')}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
                             </TouchableOpacity>
                         </View>
@@ -187,6 +188,7 @@ const Coins = () => {
                 </View>
             </ScrollView>
             <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
+            <GetVoucherBottomSheet setGetVoucherBottomSheetVisible={setGetVoucherBottomSheetVisible} getVoucherBottomSheetVisible={getVoucherBottomSheetVisible} />
         </View >
         // </ScrollView >
     )
@@ -217,15 +219,15 @@ const styles = StyleSheet.create({
     calloutContainer: {
         position: 'absolute',
         top: -41,
-        width: 60,
-        height: 30,
+        width: '70',
+        height: 25,
         backgroundColor: '#fff',
         borderWidth: 1,
         borderColor: '#fff',
         borderRadius: 25,
         paddingHorizontal: 4,
         paddingVertical: 2,
-        marginVertical: 8
+        marginVertical: 8,
     },
     calloutArrow: {
         width: 0,

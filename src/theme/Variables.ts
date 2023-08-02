@@ -77,7 +77,9 @@ export const Colors = {
   inputFieldTextColor: '#94939B',
   leaderBoardCellBackgroundColor: '#2C2C39',
   coinsScreenMembersText: '#69788C',
-  shareText:'#8F8F94'
+  shareText: '#8F8F94',
+  /////NEO/////
+  correctAnswerColor: '#3DD598'
 };
 
 export const NavigationColors: Partial<ThemeNavigationColors> = {
@@ -128,7 +130,7 @@ export const FontWeight = {
 // ]
 export const Opacity = {
   opacity: 0.6,
-  tinyOpacity:0.6
+  tinyOpacity: 0.6
 }
 
 export default {

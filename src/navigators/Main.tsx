@@ -3,7 +3,7 @@ import {
   Category, LandingAssessment, ProductInfositeBeforeEnroll,
   ProductInfositeAfterEnroll, Instructions, CountdownScreen,
   Story, Coins, Home,
-  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights, Login, LogoScreen, SplashScreen, ProductPurchased, Recommended, FinishTestSuccess, ProfileDetails, ReportScreen, LeaderboardScreen, ChapterwisePreparationScreen, SolutionScreen, SuppportScreen, AppGuideScreen, ApiScreen, BookmarkedQuestions, NEOJourneyInstructions, NEOJourney, LandingPractice, Forgot, DiagnosticAssessment,
+  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights, Login, LogoScreen, SplashScreen, ProductPurchased, Recommended, FinishTestSuccess, ProfileDetails, ReportScreen, LeaderboardScreen, ChapterwisePreparationScreen, SolutionScreen, SuppportScreen, AppGuideScreen, ApiScreen, BookmarkedQuestions, NEOJourneyInstructions, NEOJourney, LandingPractice, Forgot, DiagnosticAssessment, FinishNEOTestSuccess,
 } from '../screens';
 import { createStackNavigator } from '@react-navigation/stack';
 // import UnauthorizedStack from './UnauthorizedStack';
@@ -89,6 +89,7 @@ const MainNavigator = () => {
       <Stack.Screen name="NEOJourney" component={NEOJourney} />
       <Stack.Screen name="NEOJourneyInstructions" component={NEOJourneyInstructions} />
       <Stack.Screen name="DiagnosticAssessment" component={DiagnosticAssessment} />
+      <Stack.Screen name="FinishNEOTestSuccess" component={FinishNEOTestSuccess} />
       <Stack.Screen name="ReportScreen" component={ReportScreen} />
       <Stack.Screen name="LeaderboardScreen" component={LeaderboardScreen} />
       <Stack.Screen name="ChapterwisePreparationScreen" component={ChapterwisePreparationScreen} />

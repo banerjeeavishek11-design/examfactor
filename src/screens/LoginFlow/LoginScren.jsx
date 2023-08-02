@@ -143,7 +143,7 @@ const Loginscreen = () => {
                                                     color: Colors.inputFieldTextColor,
                                                     textAlign: 'left',
                                                     paddingLeft: '0%',
-                                                    top: '.6%'
+                                                    top: '.6%',
                                                 },
                                             ]}
                                             placeholder="Enter referral code (optional)"

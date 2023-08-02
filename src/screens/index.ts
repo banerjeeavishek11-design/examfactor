@@ -27,6 +27,7 @@ export { default as LandingPractice } from './NEOJourney/LandingPractice';
 export { default as NEOJourney } from './NEOJourney/NeoJourney';
 export { default as NEOJourneyInstructions } from './NEOJourney/NEOJourneyInstructions';
 export { default as DiagnosticAssessment } from './NEOJourney/DiagnosticAssessment';
+export { default as FinishNEOTestSuccess } from './NEOJourney/FinishNEOTestSuccess';
 export { default as ProfileDetails } from './Profile/ProfileDetails';
 export { default as SuppportScreen } from './Profile/SupportScreen';
 export { default as AppGuideScreen } from './Profile/AppGuideScreen';

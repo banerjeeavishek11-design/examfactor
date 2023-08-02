@@ -12,7 +12,7 @@ import { useNavigation } from '@react-navigation/native';
 const Home = () => {
 
     const progressPercentage = 90;
-    const scorePercentage = 10;
+    const scorePercentage = 20;
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
     const [selectedImage, setSelectedImage] = useState(null);
@@ -338,7 +338,7 @@ const Home = () => {
                                     <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, }]}>Redeem your coins to buy assessment tests!</Text>
                                 </View>
                                 <View style={{ width: '42%' }}>
-                                    <TouchableOpacity style={[styles.button,]} onPress={() => navigation.navigate('LandingAssessment')}>
+                                    <TouchableOpacity style={[styles.button,]} onPress={() => navigation.navigate('AssessmentTab')}>
                                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>REDEEM</Text>
                                     </TouchableOpacity>
                                 </View>
