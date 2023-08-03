@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, StatusBar, Dimensions, TouchableOpacity, ScrollView, Image, ImageBackground } from 'react-native'
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { Header, SubjectDetailsCarousel, TestimonialsCarousel, Blogscarousel, Concentrix, Progressbar, NewStory, ReferandearnBottomsheet, ChangeYourCategoryBottomSheet } from '../../components'
@@ -7,10 +7,11 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { offersDetails } from './OffersCardDetails';
 import { useNavigation } from '@react-navigation/native';
+import { getCouponDetails } from '../../services/couponService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 const Home = () => {
-
     const progressPercentage = 90;
     const scorePercentage = 20;
     const { Layout, Images, Fonts } = useTheme();
@@ -19,6 +20,9 @@ const Home = () => {
     const [rating, setRating] = useState(5);
     const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
     const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] = React.useState(false);
+    const [couponsDetails, setCouponsDetails] = useState([])
+
+
     const content = [
         {
             id: 1,
@@ -84,23 +88,37 @@ const Home = () => {
     //     setSelectedImage(image);
     //     navigation.navigate('Story', { selectedImage: image });
     // }
+    useEffect(() => {
+        getCouponDetailsByToken()
+    }, [])
+
+    // let obj = {
+    //     active: true,
+    //     state: "PUBLISHED"
+    //   }
+
 
     const openCategoryBottomSheet = () => {
         setchangeYourCategoryBottomsheetVisible(true)
     }
-
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     };
-    const goToCouponsDetailsScreen = (source1, source2, data1, data2) => {
-        navigation.navigate('CouponsDetails', { image1: source1, image2: source2, data1: data1, data2: data2 });
+    const goToCouponsDetailsScreen = (couponCode) => {
+        navigation.navigate('CouponsDetails', {couponCode});
     }
     const goToSubjectInsightsScreen = () => {
         navigation.navigate('SubjectInsights')
     }
 
-    const gotoapiscreen = () => {
-        navigation.navigate('ApiScreen')
+    const getCouponDetailsByToken = async () => {
+        try {
+            const accessToken = await AsyncStorage.getItem('accessToken');
+            let couponDetails = await getCouponDetails(accessToken)
+            setCouponsDetails(couponDetails.data.content)
+        } catch (error) {
+            console.log('consolefromHomeForCoupons', error)
+        }
     }
 
     return (
@@ -293,23 +311,24 @@ const Home = () => {
                             </View>
                         </View>
                     </View>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '10%', opacity: Opacity.opacity }]}>{offersDetails.PRODUCT_PURCHASED.name}</Text>
+
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '10%', opacity: Opacity.opacity }]}>OFFERS</Text>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                        {offersDetails.PRODUCT_PURCHASED.card.map((item) => (
-                            <View style={styles.offersCard} key={item.id}>
-                                <TouchableOpacity onPress={() => goToCouponsDetailsScreen(item.source1, item.source2, item.title, item.offers)}>
+                        {couponsDetails.map((item,i) => (
+                            <View style={styles.offersCard} key={i}>
+                                <TouchableOpacity onPress={() => goToCouponsDetailsScreen(item.code)}>
                                     <View style={[styles.offersSmallCard, Layout.autoWidth]}>
-                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.offersSmallCardTextColor }]}>{item.journeyType}</Text>
+                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.offersSmallCardTextColor }]}>{item.couponType}</Text>
                                     </View>
                                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { padding: '4%', marginTop: '3%' }]}>
-                                        <Image source={item.source1} style={{ width: 20, height: 20, marginLeft: '2%' }} />
+                                        <Image source={require('../../theme/assets/images/percentage.png')} style={{ width: 20, height: 20, marginLeft: '2%' }} />
                                         <View style={{ width: '85%', }}>
                                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
-                                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, }]}>{item.title}</Text>
-                                                <Image source={item.source2} style={{ width: 20, height: 20, marginRight: '2%' }} />
+                                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, }]}>{item.code}</Text>
+                                                <Image source={require('../../theme/assets/images/copy.png')} style={{ width: 20, height: 20, marginRight: '2%' }} />
                                             </View>
                                             <View style={{ width: '85%', marginTop: '2%' }}>
-                                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.offers}</Text>
+                                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Get {item.discountValue.discountValue}% on total payable bill up to Rs. {item.discountValue.minimumCartValue}</Text>
                                             </View>
                                         </View>
                                     </View>

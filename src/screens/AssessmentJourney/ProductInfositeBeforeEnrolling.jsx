@@ -66,6 +66,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     const [productInfo, setProductInfo] = useState({})
     const [coinCount, setCoinCount] = useState(200);
     const { productId } = route.params;
+    console.log(productId)
     const launchDate = moment(productInfo.launchDate).format('LL');
 
     useEffect(() => {
@@ -78,11 +79,11 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     const toggleExpanded = (id) => {
         setExpanded(!expanded);
         buttonId = id
-        console.log(id)
     };
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     }
+
     const getProductById = async () => {
         try {
             let getProductData = await getProductsByProductId(productId)
@@ -91,6 +92,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             console.log('productError', error)
         }
     }
+    
     const goToProductInfositeAfterEnrollScreen = () => {
         navigation.navigate('ProductInfositeAfterEnroll', { productId });
     }

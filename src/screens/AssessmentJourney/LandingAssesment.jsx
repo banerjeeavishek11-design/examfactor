@@ -87,7 +87,7 @@ const LandingAssesment = () => {
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     };
-    const handleButtonClick = (productId) => {
+    const gotoProductInfositeBeforeEnrollScreen = (productId) => {
         navigation.navigate('ProductInfositeBeforeEnroll', { productId });
     };
     const goToReportScreen = () => {
@@ -202,7 +202,7 @@ const LandingAssesment = () => {
                                         //     durationText += `${durationText.length > 0 ? ' ' : ''}${durationInDays} day${durationInDays > 1 ? 's' : ''}`;
                                         // }
                                         return (
-                                            <TouchableOpacity key={index} onPress={() => handleButtonClick(item.id)}>
+                                            <TouchableOpacity key={index} onPress={() => gotoProductInfositeBeforeEnrollScreen(item.id)}>
                                                 <View style={[styles.card, { marginRight: 10 }]}>
                                                     {item.id === "1124940175080177664" ? (
                                                         <View style={styles.getRewardView}>

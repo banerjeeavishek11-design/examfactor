@@ -48,7 +48,7 @@ const Loginscreen = () => {
             const result = await authorize(config);
             // console.log('Authorization result:', result);
             await AsyncStorage.setItem('accessToken', result.accessToken).then(() => {
-                // console.log('Login token stored successfully.', result.accessToken);
+                console.log('Login token stored successfully.', result.accessToken);
                 navigation.navigate('Category');
             }).catch((error) => {
                 console.log('Error storing login token: ', error);

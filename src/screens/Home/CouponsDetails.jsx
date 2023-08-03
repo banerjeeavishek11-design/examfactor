@@ -1,37 +1,58 @@
-import { StyleSheet, Text, View, Image,} from 'react-native';
+import { StyleSheet, Text, View, Image, } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { subjectType } from './SubjectDetails';
+import { getCouponByCouponCode } from '../../services/couponService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 const CouponsDetails = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
     const route = useRoute();
-    const { image1, image2, data1, data2 } = route.params;
+    const { couponCode } = route.params;
+    const [showCouponDetails, setShowCouponDetails] = useState({})
+
+    useEffect(() => {
+        getCouponByCode()
+    }, [])
+
+    useEffect(() => {
+        // console.log("showCouponDetails", showCouponDetails);
+        // console.log("Discount Value:", showCouponDetails.discountValue?.discountValue);
+        // console.log("Minimum Cart Value:", showCouponDetails.discountValue?.minimumCartValue);
+      }, [showCouponDetails]);
 
     const backToHomeScreen = () => {
         navigation.goBack()
     }
 
-
-
+    const getCouponByCode = async () => {
+        try {
+            const accessToken = await AsyncStorage.getItem('accessToken');
+            let getCouponDetails = await getCouponByCouponCode(accessToken, couponCode)
+            setShowCouponDetails(getCouponDetails.data)
+        } catch (error) {
+            console.log('couponErrorFromCouponDetails', error)
+        }
+    }
+// console.log("showCouponDetails",showCouponDetails.discountValue.discountValue)
     return (
         <View style={[Layout.container]}>
-            <View style={[Layout.paddingForFullScreen,{paddingBottom:'1%'}]}>
+            <View style={[Layout.paddingForFullScreen, { paddingBottom: '1%' }]}>
                 <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex' }]}>
                     <TouchableOpacity onPress={backToHomeScreen}>
                         <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                             <Image
-                                style={{ width: 7, height: 11,top:'-1%' }}
+                                style={{ width: 7, height: 11, top: '-1%' }}
                                 source={Images.header.backArrow}
                                 resizeMode={'contain'}
                             />
-                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>{data1}</Text>
+                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '10%' }]}>{showCouponDetails.code}</Text>
                         </View>
                     </TouchableOpacity>
                 </View>
@@ -40,14 +61,14 @@ const CouponsDetails = () => {
                 <View style={[Layout.paddingForFullScreen]}>
                     <View style={styles.offersCard}>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
-                            <Image source={image1} style={{ width: 20, height: 20 }} />
+                            <Image source={require('../../theme/assets/images/percentage.png')} style={{ width: 20, height: 20 }} />
                             <View style={{ width: '85%' }}>
                                 <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
-                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, }]}>{data1}</Text>
-                                    <Image source={image2} style={{ width: 20, height: 20 }} />
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, }]}>{showCouponDetails.code}</Text>
+                                    <Image source={require('../../theme/assets/images/copy.png')} style={{ width: 20, height: 20 }} />
                                 </View>
                                 <View style={{ width: '85%', marginTop: '2%' }}>
-                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{data2}</Text>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Get {showCouponDetails.discountValue?.discountValue}% on total payable bill up to Rs. {showCouponDetails.discountValue?.minimumCartValue}</Text>
                                 </View>
                             </View>
                         </View>
