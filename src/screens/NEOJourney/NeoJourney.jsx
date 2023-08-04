@@ -127,7 +127,7 @@ const NeoJourney = () => {
                                 </TouchableOpacity>
                             </View>
                             <View>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightTiny, { color: Colors.white, textAlign: 'right', opacity: Opacity.opacity }]}>10/10</Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightTiny, { color: Colors.white, textAlign: 'right', opacity: Opacity.opacity }]}>3/3</Text>
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'right', opacity: Opacity.opacity }]}>attempts remaining</Text>
                             </View>
                         </View>

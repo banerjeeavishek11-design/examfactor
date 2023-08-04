@@ -4,44 +4,13 @@ import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { CommonButton } from '../../theme';
-
-const buttons = {
-    CUET: {
-        name: 'CUET',
-        buttonDetails: [
-            { id: 1, title: 'Science' },
-            { id: 2, title: 'Commerce' },
-            { id: 3, title: 'Humanities' },
-            { id: 4, title: 'Compulsary' },
-        ]
-    },
-    CBSE: {
-        name: 'CBSE',
-        buttonDetails: [
-            { id: 5, title: 'Class IX' },
-            { id: 6, title: 'Class X' },
-        ]
-    },
-    ICSE: {
-        name: 'ICSE',
-        buttonDetails: [
-            { id: 7, title: 'Class IX' },
-            { id: 8, title: 'Class X' },
-        ]
-    },
-    ICSE: {
-        name: 'ICSE',
-        buttonDetails: [
-            { id: 7, title: 'Class IX' },
-            { id: 8, title: 'Class X' },
-        ]
-    },
-}
+import { useSelector } from 'react-redux';
 
 const ChangeYourCategoryBottmsheet = (props) => {
 
     const { setchangeYourCategoryBottomsheetVisible, changeYourCategoryBottomsheetVisible, text } = props;
     const { Layout, Images, Fonts } = useTheme();
+    const getChooseYourGoalDataFromRedux = useSelector((state) => state.chooseYourGoalData.chooseYourGoalDataContainer)
 
     const handleSlideDown = () => {
         setchangeYourCategoryBottomsheetVisible(false)
@@ -53,10 +22,8 @@ const ChangeYourCategoryBottmsheet = (props) => {
                 visible={changeYourCategoryBottomsheetVisible}
                 animationType="slide"
                 transparent={true}
-            // onRequestClose={closeBottomSheet}
             >
                 <View style={styles.modalContainer}>
-                    {/* Content of the bottom sheet */}
                     <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor }]}>
                         <TouchableOpacity onPress={handleSlideDown} style={{ position: 'absolute', top: '-35', left: "98%" }}>
                             <AntDesign name="close" size={24} color="white" />
@@ -69,9 +36,9 @@ const ChangeYourCategoryBottmsheet = (props) => {
                         <View style={{ marginTop: '5%', paddingBottom: '4%' }}>
                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>{text ? text : 'Change your category'}</Text>
                         </View>
-                        <ScrollView contentContainerStyle={styles.scrollContentContainer} showsVerticalScrollIndicator={false}>
+                        {/* <ScrollView contentContainerStyle={styles.scrollContentContainer} showsVerticalScrollIndicator={false}>
                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>{buttons.CUET.name}</Text>
-                            {buttons.CUET.buttonDetails.map((ele) =>
+                            {getChooseYourGoalDataFromRedux.map((ele) =>
                                 <View key={ele.id}>
                                     <CommonButton title={ele.title}
                                         // onPress={gotoDropdown}
@@ -80,34 +47,23 @@ const ChangeYourCategoryBottmsheet = (props) => {
                                     />
                                 </View>
                             )}
-                            <View style={{ marginTop: '5%' }}>
-                                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>{buttons.CBSE.name}</Text>
-                            </View>
-                            {buttons.CBSE.buttonDetails.map((ele) =>
-                                <View key={ele.id}>
-                                    <CommonButton title={ele.title}
-                                        subTitle={ele.subtitle}
-                                        onPress={() => console.log('category')}
-                                        icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
-                                        titleColor={Colors.white}
-                                    />
+                        </ScrollView> */}
+                        <ScrollView contentContainerStyle={{ paddingBottom: '10%' }}>
+                            {getChooseYourGoalDataFromRedux.map((ele, i) => (
+                                <View key={i} style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '3%' }}>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{ele.displayValue}</Text>
+                                    {ele.exams.map((item, i) =>
+                                        <View key={i}>
+                                            <CommonButton
+                                                title={item.displayValue}
+                                                // onPress={gotoHomeScreen}
+                                                icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
+                                                titleColor={Colors.white}
+                                            />
+                                        </View>
+                                    )}
                                 </View>
-                            )}
-                            <View style={{ marginTop: '5%' }}>
-                                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>{buttons.ICSE.name}</Text>
-                            </View>
-                            <View style={{ paddingBottom: '5%' }}>
-                                {buttons.ICSE.buttonDetails.map((ele) =>
-                                    <View key={ele.id}>
-                                        <CommonButton title={ele.title}
-                                            subTitle={ele.subtitle}
-                                            onPress={() => console.log('category')}
-                                            icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
-                                            titleColor={Colors.white}
-                                        />
-                                    </View>
-                                )}
-                            </View>
+                            ))}
                         </ScrollView>
                     </View>
                 </View>

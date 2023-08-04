@@ -14,9 +14,10 @@ import { ScrollView } from 'react-native-gesture-handler';
 import FinishAssessmentBottomSheet from '../CustomBottomSheet/FinishAssessmentBottomSheet';
 import QuestionGridBottomSheet from '../CustomBottomSheet/QuestionGridBottomSheet';
 import BookmarkAndReportBottomSheet from '../CustomBottomSheet/BookmarkAndReportBottomSheet';
+import AssessmentGeneralInstructions from '../CustomBottomSheet/AssessmentGeneralInstructionsBottomSheet';
 import { useSelector, useDispatch } from 'react-redux';
 import { storeQuestionGridData, storeCurrentQuestionIndex, storeSaveAndMarkedForReviewData, storeMarkedForReviewData, storeSaveAndNextData } from '../../store/questionGridBottomSheetData';
-
+import Toast from 'react-native-toast-message';
 
 const Questions = (props) => {
     const { Images, Fonts, Layout } = useTheme();
@@ -131,7 +132,6 @@ const Questions = (props) => {
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, }]}>- 1 mark</Text>
                     </View>
                 </View>
-
                 <ScrollView style={[Layout.paddingForFullScreen, { paddingTop: 0, paddingBottom: 10 }]}>
                     {currentQuestion.questionContents.map((ele, index) => {
                         if (ele.contentType === "Text") {
@@ -156,12 +156,13 @@ const Questions = (props) => {
                             </View>
                         </TouchableOpacity>
                     ))}
+                     {/* <Toast ref={(ref) => { Toast.setRef(ref) }} /> */}
                     <FinishAssessmentBottomSheet finishAssessmentBottomSheet={finishAssessmentBottomSheet} setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet} />
                     <QuestionGridBottomSheet questionGridBottomSheet={questionGridBottomSheet} setQuestionGridBottomSheet={setQuestionGridBottomSheet} />
                     <BookmarkAndReportBottomSheet bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet} setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet} />
                 </ScrollView>
 
-
+                <Toast ref={(ref) => { Toast.setRef(ref) }} />
 
                 <View style={{ backgroundColor: '#100C17', padding: '2%', paddingLeft: '1%', paddingRight: '1%', height: 150 }}>
                     <View style={[Layout.row, Layout.justifyContentBetween]}>

@@ -66,7 +66,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     const [productInfo, setProductInfo] = useState({})
     const [coinCount, setCoinCount] = useState(200);
     const { productId } = route.params;
-    console.log(productId)
     const launchDate = moment(productInfo.launchDate).format('LL');
 
     useEffect(() => {

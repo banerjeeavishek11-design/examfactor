@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet,Text, Image,} from 'react-native';
+import { View, FlatList, StyleSheet, Text, Image, } from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import { useNavigation } from '@react-navigation/native';
+
 const carouselData = [
     {
         id: 1,
@@ -60,9 +62,9 @@ const itemWidth = 345;
 
 
 export default function App() {
-
     const { Layout, Images, Fonts } = useTheme();
     const [selectedIndex, setSelectedIndex] = useState(0);
+    const navigation = useNavigation();
 
     const handleIndexSelect = (index) => {
         setSelectedIndex(index);
@@ -78,7 +80,7 @@ export default function App() {
     const renderItem = ({ item }) => {
         return (
             <View>
-                <TouchableOpacity>
+                <TouchableOpacity onPress={() => navigation.navigate('BlogsScreen')}>
                     <View style={[styles.item, Layout.autoHeight]}>
                         <View style={[Layout.display, Layout.row]}>
                             <Image source={{ uri: item.image }} style={{ height: 120, width: itemWidth, borderRadius: 14, borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }} />
@@ -91,7 +93,6 @@ export default function App() {
                         </View>
                     </View>
                 </TouchableOpacity>
-
             </View>
 
         );

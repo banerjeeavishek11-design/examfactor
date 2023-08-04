@@ -68,8 +68,6 @@ const DiagnosticAssessment = () => {
         isCheckAnswerEnabled()
     }
 
-
-
     return (
         <View style={[Layout.container]}>
             <View style={[Layout.paddingForFullScreen,]}>
@@ -93,7 +91,7 @@ const DiagnosticAssessment = () => {
                         <Tripledot name="dots-three-vertical" color={'#FFFFFF'} size={20} />
                     </TouchableOpacity>
                 </View>
-                <ScrollView>
+                <ScrollView contentContainerStyle={{}}>
                     {currentQuestion.questionContents.map((ele, index) => {
                         if (ele.contentType === "Text") {
                             return (
@@ -152,55 +150,57 @@ const DiagnosticAssessment = () => {
                         <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightTiny, { color: Colors.white, marginLeft: '8%' }]}>Clear response</Text>
                     </TouchableOpacity>
                 </View>
-                {checkEdAnswer ? (
-                    <View>
-                        <TouchableOpacity
-                            style={[
-                                styles.nextBtn,
-                                Layout.alignItemsCenter,
-                                Layout.row,
-                                Layout.justifyContentCenter,
-                                {
-                                    backgroundColor: Colors.CardBackgroundColor,
-                                },
-                            ]}
-                            onPress={() => nextQuestion()}
-                        >
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { marginLeft: '6%', color: Colors.buttonBackgroundColor }]}>Next Question</Text>
-                        </TouchableOpacity>
-                    </View>
-                ) : (
-                    <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween,]}>
-                        <TouchableOpacity
-                            style={[
-                                styles.previousAndNextBtn,
-                                Layout.alignItemsCenter,
-                                Layout.row,
-                                Layout.justifyContentCenter,
-                                { backgroundColor: Colors.CardBackgroundColor }
-                            ]}
-                            onPress={() => saveAndNextQuestion()}
-                        >
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { marginLeft: '6%', color: Colors.buttonBackgroundColor }]}>Skip</Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity
-                            style={[
-                                styles.previousAndNextBtn,
-                                Layout.alignItemsCenter,
-                                Layout.row,
-                                Layout.justifyContentCenter,
-                                {
-                                    backgroundColor: Colors.CardBackgroundColor,
-                                    opacity: isCheckAnswerEnabled() ? 1 : 0.5,
-                                },
-                            ]}
-                            disabled={!isCheckAnswerEnabled()}
-                            onPress={() => handleCheckAnswer(selected)}
-                        >
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { marginLeft: '6%', color: Colors.buttonBackgroundColor }]}>Check Answer</Text>
-                        </TouchableOpacity>
-                    </View>
-                )}
+                <View style={styles.footerContainer}>
+                    {checkEdAnswer ? (
+                        <View>
+                            <TouchableOpacity
+                                style={[
+                                    styles.nextBtn,
+                                    Layout.alignItemsCenter,
+                                    Layout.row,
+                                    Layout.justifyContentCenter,
+                                    {
+                                        backgroundColor: Colors.CardBackgroundColor,
+                                    },
+                                ]}
+                                onPress={() => nextQuestion()}
+                            >
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { marginLeft: '6%', color: Colors.buttonBackgroundColor }]}>Next Question</Text>
+                            </TouchableOpacity>
+                        </View>
+                    ) : (
+                        <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween,]}>
+                            <TouchableOpacity
+                                style={[
+                                    styles.previousAndNextBtn,
+                                    Layout.alignItemsCenter,
+                                    Layout.row,
+                                    Layout.justifyContentCenter,
+                                    { backgroundColor: Colors.CardBackgroundColor }
+                                ]}
+                                onPress={() => saveAndNextQuestion()}
+                            >
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { marginLeft: '6%', color: Colors.buttonBackgroundColor }]}>Skip</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity
+                                style={[
+                                    styles.previousAndNextBtn,
+                                    Layout.alignItemsCenter,
+                                    Layout.row,
+                                    Layout.justifyContentCenter,
+                                    {
+                                        backgroundColor: Colors.CardBackgroundColor,
+                                        opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                                    },
+                                ]}
+                                disabled={!isCheckAnswerEnabled()}
+                                onPress={() => handleCheckAnswer(selected)}
+                            >
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { marginLeft: '6%', color: Colors.buttonBackgroundColor }]}>Check Answer</Text>
+                            </TouchableOpacity>
+                        </View>
+                    )}
+                </View>
                 <FinishNEOJourneyBottomSheet setfinishNEOJourneyBottomSheetVisible={setfinishNEOJourneyBottomSheetVisible} finishNEOJourneyBottomSheetVisible={finishNEOJourneyBottomSheetVisible} />
             </View>
         </View>
@@ -246,5 +246,12 @@ const styles = StyleSheet.create({
         marginTop: '2%',
         justifyContent: 'center',
         alignItems: 'center',
+    },
+    footerContainer: {
+        // position: 'absolute',
+        bottom: 0,
+        width: '100%',
+        paddingBottom: 8,
+        
     },
 })

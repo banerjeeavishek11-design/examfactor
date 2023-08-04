@@ -20,12 +20,9 @@ const Category = ({ navigation }) => {
         getChooseYourGoalDataByToken()
     }, [])
 
-
     const gotoHomeScreen = () => {
         navigation.navigate('AuthorizecStack')
     }
-
-
     const getChooseYourGoalDataByToken = async () => {
         try {
             const accessToken = await AsyncStorage.getItem('accessToken');
@@ -37,19 +34,12 @@ const Category = ({ navigation }) => {
         }
     }
 
-
-    
-
-
-    // let getChooseExamFromGoal = getChooseYourGoalDataFromRedux.map((ele) => ele.exams)
-    // console.log('getChooseExamFromGoal', getChooseExamFromGoal)
-
     return (
         <View style={styles.container}>
+            <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '10%' }}>
+                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, fontFamily: 'Poppins-Bold' }]}>Choose your goal</Text>
+            </View>
             <ScrollView>
-                <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '10%' }}>
-                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, fontFamily: 'Poppins-Bold' }]}>Choose your goal</Text>
-                </View>
                 {getChooseYourGoalDataFromRedux.map((ele, i) => (
                     <View key={i} style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{ele.displayValue}</Text>
