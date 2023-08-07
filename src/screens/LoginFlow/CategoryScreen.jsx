@@ -1,38 +1,66 @@
 import { StyleSheet, Text, View, } from 'react-native'
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useTheme } from '../../hooks';
 import { Colors } from '../../theme/Variables';
 import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 import Rightarrow from 'react-native-vector-icons/AntDesign';
 import { useDispatch } from 'react-redux';
-import { useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getChooseYourGoalData } from '../../services/chooseYourGoalService';
 import { showChooseYourGoalData } from '../../store/chooseYourGoalData';
+import { getStudentSelectedGoalByToken } from '../../services/myGoalsService';
+import { showMyGoalData } from '../../store/myGoalData';
+import { saveGoals } from '../../services/myGoalsService';
+
 
 const Category = ({ navigation }) => {
     const { Layout, Images, Fonts, Common } = useTheme();
     const dispatch = useDispatch();
-    const getChooseYourGoalDataFromRedux = useSelector((state) => state.chooseYourGoalData.chooseYourGoalDataContainer)
+    const [chooseYourGoal, setChooseYourGoal] = useState([])
 
     useEffect(() => {
-        getChooseYourGoalDataByToken()
+        getGoalDataFromService()
     }, [])
 
-    const gotoHomeScreen = () => {
-        navigation.navigate('AuthorizecStack')
-    }
     const getChooseYourGoalDataByToken = async () => {
         try {
             const accessToken = await AsyncStorage.getItem('accessToken');
             let chooseYourGoalData = await getChooseYourGoalData(accessToken);
-            let storeChooseYourGoalDataInRedux = chooseYourGoalData.data
-            dispatch(showChooseYourGoalData(storeChooseYourGoalDataInRedux))
+            setChooseYourGoal(chooseYourGoalData.data)
         } catch (error) {
             console.log('consolefromCategory', error)
         }
     }
+
+    const getGoalDataFromService = async () => {
+        try {
+            const accessToken = await AsyncStorage.getItem('accessToken');
+            let selectedGoalsByStudent = await getStudentSelectedGoalByToken(accessToken)
+            storeStudentSelectedGoalInRedux = selectedGoalsByStudent.data.selectedGoals
+            if (storeStudentSelectedGoalInRedux.length > 0) {
+                dispatch(showMyGoalData(storeStudentSelectedGoalInRedux))
+                navigation.navigate('AuthorizecStack')
+            }
+            else {
+                getChooseYourGoalDataByToken()
+            }
+        } catch (error) {
+            console.log('consolefromCategory', error)
+        }
+    }
+
+    // const goToChooseYourGoal = async (chooseGoal) => {
+    //     try {
+    //         const accessToken = await AsyncStorage.getItem('accessToken');
+    //         let chooseGoalByStudent = await saveGoals(accessToken, chooseGoal)
+    //         console.log('chooseGoalByStudent', chooseGoalByStudent)
+    //         navigation.navigate('AuthorizecStack')
+    //     } catch (error) {
+    //         console.log('consolefromCategoryForGoalPost', error)
+    //     }
+    // }
+
 
     return (
         <View style={styles.container}>
@@ -40,14 +68,26 @@ const Category = ({ navigation }) => {
                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, fontFamily: 'Poppins-Bold' }]}>Choose your goal</Text>
             </View>
             <ScrollView>
-                {getChooseYourGoalDataFromRedux.map((ele, i) => (
+                {chooseYourGoal.map((ele, i) => (
                     <View key={i} style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{ele.displayValue}</Text>
                         {ele.exams.map((item, i) =>
                             <View key={i}>
                                 <CommonButton
                                     title={item.displayValue}
-                                    onPress={gotoHomeScreen}
+                                    onPress={() => goToChooseYourGoal(
+                                        {
+                                            categoryId: ele.categoryId,
+                                            categoryName: ele.displayValue,
+                                            exams: [
+                                                {
+                                                    examId: item.examId,
+                                                    exam: item.displayValue,
+                                                    subjects: item.subjects
+                                                }
+                                            ]
+                                        }
+                                    )}
                                     icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} />}
                                     titleColor={Colors.white}
                                 />

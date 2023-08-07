@@ -1,20 +1,52 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image, ScrollView } from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { CommonButton } from '../../theme';
-import { useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getChooseYourGoalData } from '../../services/chooseYourGoalService';
+import { saveGoals } from '../../services/myGoalsService';
+import { showMyGoalData } from '../../store/myGoalData';
+
 
 const ChangeYourCategoryBottmsheet = (props) => {
 
     const { setchangeYourCategoryBottomsheetVisible, changeYourCategoryBottomsheetVisible, text } = props;
     const { Layout, Images, Fonts } = useTheme();
-    const getChooseYourGoalDataFromRedux = useSelector((state) => state.chooseYourGoalData.chooseYourGoalDataContainer)
+    const dispatch = useDispatch();
+    const navigation = useNavigation();
+    const [chooseYourGoal, setChooseYourGoal] = useState([])
+
+    useEffect(() => {
+        getChooseYourGoalDataByToken()
+    }, [])
 
     const handleSlideDown = () => {
         setchangeYourCategoryBottomsheetVisible(false)
     };
+
+    const getChooseYourGoalDataByToken = async () => {
+        try {
+            const accessToken = await AsyncStorage.getItem('accessToken');
+            let chooseYourGoalData = await getChooseYourGoalData(accessToken);
+            setChooseYourGoal(chooseYourGoalData.data)
+        } catch (error) {
+            console.log('consolefromCategory', error)
+        }
+    }
+
+    const setChangesGoal = async (changeGoalsByStudent) => {
+        try {
+            const accessToken = await AsyncStorage.getItem('accessToken');
+            let chooseGoalByStudent = await saveGoals(accessToken, changeGoalsByStudent)
+            console.log('chooseGoalByStudent', chooseGoalByStudent.data)
+        } catch (error) {
+            console.log('consolefromCategoryForGoalPost', error)
+        }
+    }
 
     return (
         <View style={styles.container}>
@@ -36,27 +68,25 @@ const ChangeYourCategoryBottmsheet = (props) => {
                         <View style={{ marginTop: '5%', paddingBottom: '4%' }}>
                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>{text ? text : 'Change your category'}</Text>
                         </View>
-                        {/* <ScrollView contentContainerStyle={styles.scrollContentContainer} showsVerticalScrollIndicator={false}>
-                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>{buttons.CUET.name}</Text>
-                            {getChooseYourGoalDataFromRedux.map((ele) =>
-                                <View key={ele.id}>
-                                    <CommonButton title={ele.title}
-                                        // onPress={gotoDropdown}
-                                        icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
-                                        titleColor={Colors.white}
-                                    />
-                                </View>
-                            )}
-                        </ScrollView> */}
                         <ScrollView contentContainerStyle={{ paddingBottom: '10%' }}>
-                            {getChooseYourGoalDataFromRedux.map((ele, i) => (
+                            {chooseYourGoal.map((ele, i) => (
                                 <View key={i} style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '3%' }}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{ele.displayValue}</Text>
                                     {ele.exams.map((item, i) =>
                                         <View key={i}>
                                             <CommonButton
                                                 title={item.displayValue}
-                                                // onPress={gotoHomeScreen}
+                                                onPress={() => setChangesGoal({
+                                                    categoryId: ele.categoryId,
+                                                    categoryName: ele.displayValue,
+                                                    exams: [
+                                                        {
+                                                            examId: item.examId,
+                                                            exam: item.displayValue,
+                                                            subjects: item.subjects
+                                                        }
+                                                    ]
+                                                })}
                                                 icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
                                                 titleColor={Colors.white}
                                             />

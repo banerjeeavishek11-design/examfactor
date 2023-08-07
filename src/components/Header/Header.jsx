@@ -4,11 +4,14 @@ import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
 import { Badge } from 'react-native-paper';
+import { useSelector } from 'react-redux';
 
 const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
     const [coinCount, setCoinCount] = useState(200);
+    const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer)
+
 
     const handleOpenDrawer = () => {
         navigation.dispatch(DrawerActions.openDrawer());
@@ -18,9 +21,9 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
             <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display,]}>
                 <TouchableOpacity onPress={openCategoryBottomSheet}>
                     <View style={[Layout.row]}>
-                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.white }]}>CUET Science</Text>
+                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.white }]}>{selectedGoals[0].categoryName}  {selectedGoals[0].exams[0].exam}</Text>
                         <Image
-                            style={{ width: 12, height: 8, marginTop: '6%', marginLeft: '6%' }}
+                            style={{ width: 12, height: 8, marginTop: '4%', marginLeft: '3%' }}
                             source={Images.loginScreenImage.dropdown}
                             resizeMode={'contain'}
                         />

@@ -5,4 +5,5 @@ export const carouselService = `${rootApiUrl}/carousel-service`;
 export const assessmentService = `${rootApiUrl}/assessment-service`;
 export const productService = `${rootApiUrl}/product-service`;
 export const chooseYourGoalServive = `${rootApiUrl}/master-data-service`;
+export const myGoalsService = `${rootApiUrl}/student-service`;
 export const couponService = `${rootApiUrl}/coupon-service`;

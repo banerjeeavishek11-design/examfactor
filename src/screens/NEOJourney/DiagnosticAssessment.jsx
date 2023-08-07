@@ -252,6 +252,6 @@ const styles = StyleSheet.create({
         bottom: 0,
         width: '100%',
         paddingBottom: 8,
-        
+
     },
 })

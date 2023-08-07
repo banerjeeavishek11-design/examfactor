@@ -218,8 +218,6 @@ const Questions = (props) => {
                         </TouchableOpacity>
                     </View>
                 </View>
-
-
             </View>
         </Modal>
     )
