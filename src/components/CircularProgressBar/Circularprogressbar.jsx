@@ -1,23 +1,8 @@
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-
-// const Circularprogressbar = () => {
-//   return (
-//     <View>
-//       <Text>Circularprogressbar</Text>
-//     </View>
-//   )
-// }
-
-// export default Circularprogressbar
-
-// const styles = StyleSheet.create({})
-
-
 import React from 'react';
 import { View, Text } from 'react-native';
 import { CircularProgress } from 'react-native-circular-progress';
 import Svg, { Text as SvgText } from 'react-native-svg';
+
 
 const ProgressBar = ({ progress, fontColor, alignment }) => {
 
@@ -47,7 +32,7 @@ const ProgressBar = ({ progress, fontColor, alignment }) => {
                 />
                 <SvgText
                     x="50%"
-                    y="24%"
+                    y="45%"
                     fontSize="18"
                     fill={'#3DD598'}
                     textAnchor={getAlignment()}

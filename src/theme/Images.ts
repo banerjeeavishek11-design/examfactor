@@ -2,7 +2,6 @@ import { ThemeVariables } from '../../@types/theme';
 
 export default function ({ }: ThemeVariables) {
   return {
-    // logo: require('./assets/images/tom_light.png'),
     logo: require('./assets/images/ExamFactor-logo.png'),
     sparkles: {
       topLeft: require('./assets/images/sparkles-top-left.png'),
@@ -12,6 +11,7 @@ export default function ({ }: ThemeVariables) {
       bottomRight: require('./assets/images/sparkles-bottom-right.png'),
       bottom: require('./assets/images/sparkles-bottom.png'),
       bottomLeft: require('./assets/images/sparkles-bottom-left.png'),
+
     },
     icons: {
       colors: require('./assets/images/colorswatch.png'),
@@ -21,10 +21,12 @@ export default function ({ }: ThemeVariables) {
     //TabBarIcon\\
     tabBar: {
       home: require('./assets/images/home.png'),
-      assessment: require('./assets/images/assessmenttick.png')
+      assessment: require('./assets/images/assessmenttick.png'),
+      tabBarBackground: require('./assets/images/tabbarbackground.png')
     },
     loginScreenImage: {
       logoScreenLogo: require('./assets/images/logoscreenlogo.png'),
+      splashScreenLogo: require('./assets/images/splashscreenlogo.png'),
       rightArrow: require('./assets/images/rightarrow.png'),
       dropdown: require('./assets/images/dropdownarrow.png'),
     },
@@ -41,7 +43,9 @@ export default function ({ }: ThemeVariables) {
       physics: require('./assets/images/physicsimage.png'),
       downarrow: require('./assets/images/downarrow.png'),
       lock: require('./assets/images/lock.png'),
-      clearResponse: require('./assets/images/clearresponse.png')
+      clearResponse: require('./assets/images/clearresponse.png'),
+      finishTestTick: require('./assets/images/finishTest.png'),
+      viewInstructions: require('./assets/images/viewinstructions.png')
     },
     instructions: {
       attempted: require('./assets/images/attempted.png'),
@@ -58,7 +62,12 @@ export default function ({ }: ThemeVariables) {
       search: require('./assets/images/search.png'),
       roadStepper: require('./assets/images/roadstepper.png'),
       menuStepper: require('./assets/images/menustepper.png'),
-      stepperAnimatedIcon: require('./assets/images/stepperanimation.png')
+      stepperAnimatedIcon: require('./assets/images/stepperanimation.png'),
+      chapterWise: require('../theme/assets/images/chapterwise.png'),
+      neoJourney: require('../theme/assets/images/neojourney.png'),
+      neoInstructions: require('../theme/assets/images/neoinstructions.png'),
+      practiceActive: require('../theme/assets/images/practiceactive.png'),
+      practiceInActive: require('../theme/assets/images/practiceinactive.png')
     },
     homeScreen: {
       group: require('./assets/images/Group.png'),
@@ -78,6 +87,35 @@ export default function ({ }: ThemeVariables) {
       cap: require('./assets/images/cap.png'),
       cardBackground: require('./assets/images/carouselbackground.png'),
       referUnion: require('./assets/images/referUnion.png')
+    },
+    story: {
+      story1: require('./assets/images/story1.png'),
+      story2: require('./assets/images/story2.png'),
+      story3: require('./assets/images/story3.png'),
+      story4: require('./assets/images/story4.png'),
+      story5: require('./assets/images/story5.png'),
+      story6: require('./assets/images/story6.png'),
+    },
+    profile: {
+      profileIcon: require('./assets/images/profileicon.png'),
+      ratingUs: require('./assets/images/rateus.png'),
+      supportUs: require('./assets/images/supportus.png'),
+      appGuide: require('./assets/images/appguide.png'),
+      profileDetails: require('./assets/images/profiledetails.png'),
+      youtubeScreen: require('./assets/images/mask.png'),
+      adduserImage: require('./assets/images/adduserprofile.png'),
+      rateUsStar: require('./assets/images/rateusstar.png'),
+      smileEmoji: require('./assets/images/smileemoji.png'),
+      sadEmoji: require('./assets/images/sademoji.png')
+    },
+    report: {
+      score: require('./assets/images/score.png'),
+      accuracy: require('./assets/images/accuracy.png'),
+      rank: require('./assets/images/rank.png'),
+      percentage: require('./assets/images/percentage.png'),
+      percentile: require('./assets/images/Percentile.png'),
+      cross: require('./assets/images/cross.png'),
+      tick: require('./assets/images/rightmark.png')
     }
   };
 }

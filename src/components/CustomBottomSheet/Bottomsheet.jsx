@@ -1,12 +1,11 @@
-import { StyleSheet, Text, View, Button, TouchableOpacity, Animated, ScrollView, Dimensions } from 'react-native'
+import {Text, View, TouchableOpacity, Animated, ScrollView, Dimensions } from 'react-native'
 import React, { useEffect, useRef, useState } from 'react'
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 import { CommonButton } from '../../theme';
 import Rightarrow from 'react-native-vector-icons/AntDesign';
-import { Portal } from 'react-native-paper';
-import { PanGestureHandler } from 'react-native-gesture-handler';
+
 
 
 const buttons = {
@@ -44,12 +43,7 @@ const buttons = {
 
 const Bottomsheet = ({ isBottomSheetVisible, onDismiss, children, height }) => {
     const [open, setOpen] = useState(isBottomSheetVisible)
-
     const bottom = useRef(new Animated.Value(-bottomSheetHeight)).current;
-
-
-
-
     const { Layout, Images, Fonts } = useTheme();
     const bottomSheetHeight = React.useMemo(() => new Animated.Value(0), []);
     const overlayOpacity = React.useMemo(() => new Animated.Value(0), []);
@@ -210,8 +204,8 @@ const styles = {
         // minheight: '30%',
         borderTopRightRadius: 10,
         borderTopLeftRadius: 10,
-        borderTopWidth: 1,
-        borderTopColor: '#FFFFFF',
+        // borderTopWidth: 1,
+        // borderTopColor: '#FFFFFF',
     },
     center: {
         display: 'flex',

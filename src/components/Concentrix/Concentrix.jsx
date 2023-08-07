@@ -1,163 +1,221 @@
 // import React from 'react';
-// import { View, Text } from 'react-native';
-// import Svg, { Path } from 'react-native-svg';
-// import { Colors } from '../../theme/Variables';
+// import { View, Text, Image } from 'react-native';
+// import { Svg, Path, Circle } from 'react-native-svg';
 // import { useTheme } from '../../hooks';
 
-// const ConcentricArcs = () => {
-//     const { Layout, Images, Fonts } = useTheme();
-//     const radius = 80;
-//     const strokeWidth = 6;
-//     const startAngle = 0;
-//     const endAngle = 180;
+// export  const scorePercentage = 10;
 
-//     // Calculating start and end angles in radians
-//     const startRadians = startAngle * (Math.PI / 180);
-//     const endRadians = endAngle * (Math.PI / 180);
+// class ArcComponent extends React.Component {
+//     render() {
+//         const strokeWidth = 5;
+//         const radius = 100;
+//         const targetRadius = 5;
+//         const buffer = 4
+//         const canvasSize = radius * 2 + strokeWidth + 28 + targetRadius + buffer;
 
-//     // Calculating the end point coordinates of the arcs
-//     const endX = radius + radius * Math.cos(endRadians);
-//     const endY = radius + radius * Math.sin(endRadians);
+//         const centerX = canvasSize / 2;
+//         const centerY = canvasSize / 2;
 
-//     return (
-//         <View style={{ marginLeft: '20%', top: -30 }}>
-//             <Svg height={2 * radius + strokeWidth * 2} width={2 * radius + strokeWidth * 2}>
-//                 {/* Orange Semi-Circle */}
-//                 <Path
-//                     d={`M ${radius} ${radius + strokeWidth / 1} A ${radius} ${radius} 0 0 1 ${endX} ${endY}`}
-//                     stroke={'#F26D0C'}
-//                     fill="none"
-//                     strokeWidth={strokeWidth}
-//                     strokeLinecap="round"
-//                 />
-//                 {/* Blue Semi-Circle */}
-//                 <Path
-//                     d={`M ${radius} ${radius + strokeWidth / 2} A ${radius} ${radius} 0 0 0 ${endX} ${endY}`}
-//                     stroke={'#FDD649'}
-//                     fill="none"
-//                     strokeWidth={strokeWidth}
-//                     strokeLinecap="round"
-//                 />
+//         const targetAngle = (100 - scorePercentage) * 1.80
+//         const targetX = centerX + radius * Math.cos((targetAngle * Math.PI) / 180);
+//         const targetY = centerY - radius * Math.sin((targetAngle * Math.PI) / 180);
 
-//                 {/* Green Semi-Circle */}
-//                 <Path
-//                     d={`M ${radius} ${radius + strokeWidth / 2} A ${radius} ${radius} 0 1 1 ${endX} ${endY}`}
-//                     stroke={'#3DD598'}
-//                     fill="none"
-//                     strokeWidth={strokeWidth}
-//                     strokeLinecap="round"
-//                 />
-//             </Svg>
-//             <Text style={[{ color: Colors.white }]}>Achievable Score</Text>
-//         </View>
-//     );
-// };
+//         const getPathData = (_startAngle, _endAngle) => {
+//             const startAngleRad = (_startAngle * Math.PI) / 180;
+//             const endAngleRad = (_endAngle * Math.PI) / 180;
+//             const startX = centerX + radius * Math.cos(startAngleRad);
+//             const startY = centerY + radius * Math.sin(startAngleRad);
+//             const endX = centerX + radius * Math.cos(endAngleRad);
+//             const endY = centerY + radius * Math.sin(endAngleRad);
+//             const largeArcFlag = _endAngle - _startAngle <= 180 ? 0 : 1;
 
-// export default ConcentricArcs;
+//             return `M ${startX} ${startY} 
+//               A ${radius} ${radius} 0 ${largeArcFlag} 1 ${endX} ${endY}
+//             `;
+//         };
+//         const showCircles = scorePercentage > 0;
+//         return (
+//             <View>
+//                 <Svg width={canvasSize} height={canvasSize}>
+//                     <Path
+//                         d={getPathData(-180, -125)}
+//                         fill="none"
+//                         stroke="#F26D0C"
+//                         strokeWidth={strokeWidth}
+//                         strokeLinecap="round"
+//                     />
+//                     <Path
+//                         d={getPathData(-115, -65)}
+//                         fill="none"
+//                         stroke="#FDD649"
+//                         strokeWidth={strokeWidth}
+//                         strokeLinecap="round"
+//                     />
+//                     <Path
+//                         d={getPathData(-55, 0)}
+//                         fill="none"
+//                         stroke="#3DD598"
+//                         strokeWidth={strokeWidth}
+//                         strokeLinecap="round"
+//                     />
+//                     {showCircles && (
+//                         <>
+//                             <Circle
+//                                 cx={targetX}
+//                                 cy={targetY}
+//                                 r={targetRadius}
+//                                 fill="none"
+//                                 stroke="gray"
+//                                 strokeWidth={28}
+//                             />
+//                             <Circle
+//                                 cx={targetX}
+//                                 cy={targetY}
+//                                 r={targetRadius}
+//                                 fill="none"
+//                                 stroke="#fff"
+//                                 strokeWidth={18}
+//                             />
+//                             <Circle
+//                                 cx={targetX}
+//                                 cy={targetY}
+//                                 r={targetRadius}
+//                                 fill="none"
+//                                 stroke="orange"
+//                                 strokeWidth={8}
+//                             />
+//                         </>
+//                     )}
+//                     <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+//                         {scorePercentage ? (
+//                             <Text style={{ color: 'white', textAlign: 'center', marginTop: '25%', fontSize: 20, fontWeight: 700, fontFamily: 'Poppins-Bold' }}>{scorePercentage}/<Text style={[{ fontSize: 12, fontWeight: 400, fontFamily: 'Poppins-Regular' }]}>100</Text></Text>
+//                         ) : (
+//                             <Text style={{ color: 'white', textAlign: 'center', marginTop: '25%', fontSize: 20, fontWeight: 700, fontFamily: 'Poppins-Bold' }}>0</Text>
+//                         )}
+//                         <Text style={{ color: 'white', textAlign: 'center', marginTop: '2%', fontSize: 12, fontWeight: 400, fontFamily: 'Poppins-Regular' }}>Achievable Score</Text>
+//                         <Text style={[{ color: 'white', textAlign: 'center', width: '60%', fontSize: 10, fontWeight: 400, fontFamily: 'Poppins-Regular' }]}>based on chapters <Text>covered till date</Text></Text>
+//                     </View>
 
-
-
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-
-// const Concentrix = () => {
-//     return (
-//         <View>
-//             <Text>Concentrix</Text>
-//         </View>
-//     )
+//                 </Svg>
+//             </View>
+//         );
+//     }
 // }
 
-// export default Concentrix
-
-// const styles = StyleSheet.create({})
+// export default ArcComponent;
 
 
 
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, Image } from 'react-native';
 import { Svg, Path, Circle } from 'react-native-svg';
 
+const ArcComponent = (props) => {
+    // const [scorePercentage, setScorePercentage] = useState(10);
+    const { scorePercentage } = props;
+    const strokeWidth = 5;
+    const radius = 100;
+    const targetRadius = 5;
+    const lastCircleStrokeWidth = 8;
+    const buffer = 4;
+    const canvasSize = radius * 2 + strokeWidth + 28 + targetRadius + buffer;
 
-class ArcComponent extends React.Component {
-    render() {
-        const scorePercentage = 50;
-        const strokeWidth = 5;
-        const radius = 100;
-        const targetRadius = 5;
-        const buffer = 4
-        const canvasSize = radius * 2 + strokeWidth + targetRadius + buffer; // Adjusted canvas size
+    const centerX = canvasSize / 2;
+    const centerY = canvasSize / 2;
 
-        const centerX = canvasSize / 2;
-        const centerY = canvasSize / 2;
+    const targetAngle = (100 - scorePercentage) * 1.8;
+    const targetX = centerX + radius * Math.cos((targetAngle * Math.PI) / 180);
+    const targetY = centerY - radius * Math.sin((targetAngle * Math.PI) / 180);
 
-        const targetAngle = (100 - scorePercentage) * 1.80
-        const targetX = centerX + radius * Math.cos((targetAngle * Math.PI) / 180);
-        const targetY = centerY - radius * Math.sin((targetAngle * Math.PI) / 180);
 
-        const getPathData = (_startAngle, _endAngle) => {
-            const startAngleRad = (_startAngle * Math.PI) / 180;
-            const endAngleRad = (_endAngle * Math.PI) / 180;
-            const startX = centerX + radius * Math.cos(startAngleRad);
-            const startY = centerY + radius * Math.sin(startAngleRad);
-            const endX = centerX + radius * Math.cos(endAngleRad);
-            const endY = centerY + radius * Math.sin(endAngleRad);
-            const largeArcFlag = _endAngle - _startAngle <= 180 ? 0 : 1;
 
-            return `M ${startX} ${startY} 
-              A ${radius} ${radius} 0 ${largeArcFlag} 1 ${endX} ${endY}
-            `;
-        };
+    const getPathData = (_startAngle, _endAngle) => {
+        const startAngleRad = (_startAngle * Math.PI) / 180;
+        const endAngleRad = (_endAngle * Math.PI) / 180;
+        const startX = centerX + radius * Math.cos(startAngleRad);
+        const startY = centerY + radius * Math.sin(startAngleRad);
+        const endX = centerX + radius * Math.cos(endAngleRad);
+        const endY = centerY + radius * Math.sin(endAngleRad);
+        const largeArcFlag = _endAngle - _startAngle <= 180 ? 0 : 1;
 
-        return (
-            <View>
-                <Svg width={canvasSize} height={canvasSize}>
+        return `M ${startX} ${startY} 
+          A ${radius} ${radius} 0 ${largeArcFlag} 1 ${endX} ${endY}
+        `;
+    };
 
-                    <Path
-                        d={getPathData(-180, -125)}
-                        fill="none"
-                        stroke="#F26D0C"
-                        strokeWidth={strokeWidth}
-                        strokeLinecap="round"
-                    />
-                    <Path
-                        d={getPathData(-115, -65)}
-                        fill="none"
-                        stroke="#FDD649"
-                        strokeWidth={strokeWidth}
-                        strokeLinecap="round"
-                    />
-                    <Path
-                        d={getPathData(-55, 0)}
-                        fill="none"
-                        stroke="#3DD598"
-                        strokeWidth={strokeWidth}
-                        strokeLinecap="round"
-                    />
-                    <Circle
-                        cx={targetX}
-                        cy={targetY}
-                        r={targetRadius}
-                        fill="none"
-                        stroke="black"
-                        strokeWidth={2}
-                    />
-                    <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-                        <Text style={{ color: 'white', textAlign: 'center', marginTop: '25%', fontSize: 20, fontWeight: 700 }}>75/<Text style={{ fontSize: 14, fontWeight: 400 }}>100</Text></Text>
-                        <Text style={{ color: 'white', textAlign: 'center', marginTop: '2%' }}>Achievable Score</Text>
-                        <Text style={{ color: 'white', textAlign: 'center', marginTop: '2%', width: '60%' }}>based on chapters <Text>covered till date</Text></Text>
-                    </View>
+    const showCircles = scorePercentage > 0;
 
-                </Svg>
-            </View>
-        );
-    }
-}
+    return (
+        <View>
+            <Svg width={canvasSize} height={canvasSize}>
+                <Path
+                    d={getPathData(-180, -125)}
+                    fill="none"
+                    stroke="#F26D0C"
+                    strokeWidth={strokeWidth}
+                    strokeLinecap="round"
+                />
+                <Path
+                    d={getPathData(-115, -65)}
+                    fill="none"
+                    stroke="#FDD649"
+                    strokeWidth={strokeWidth}
+                    strokeLinecap="round"
+                />
+                <Path
+                    d={getPathData(-55, 0)}
+                    fill="none"
+                    stroke="#3DD598"
+                    strokeWidth={strokeWidth}
+                    strokeLinecap="round"
+                />
+                {showCircles && (
+                    <>
+                        <Circle
+                            cx={targetX}
+                            cy={targetY}
+                            r={targetRadius}
+                            fill="none"
+                            stroke="gray"
+                            strokeWidth={28}
+                        />
+                        <Circle
+                            cx={targetX}
+                            cy={targetY}
+                            r={targetRadius}
+                            fill="none"
+                            stroke="#fff"
+                            strokeWidth={18}
+                        />
+
+                        <Circle
+                            cx={targetX}
+                            cy={targetY}
+                            r={targetRadius}
+                            fill="none"
+                            // stroke="orange"
+                            // strokeWidth={8}
+                            stroke={scorePercentage >= 0 && scorePercentage <= 33.5 ? "#F26D0C" : scorePercentage > 33.5 && scorePercentage <= 66.5 ? "#FDD649" : "#3DD598"}
+                            strokeWidth={scorePercentage >= 0 && scorePercentage <= 33.5 ? 8 : scorePercentage > 33.5 && scorePercentage <= 66.5 ? 8 : 8}
+                        />
+                    </>
+                )}
+                <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+                    {scorePercentage ? (
+                        <Text style={{ color: 'white', textAlign: 'center', marginTop: '25%', fontSize: 20, fontWeight: 700, fontFamily: 'Poppins-Bold' }}>{scorePercentage}/<Text style={[{ fontSize: 12, fontWeight: 400, fontFamily: 'Poppins-Regular' }]}>100</Text></Text>
+                    ) : (
+                        <Text style={{ color: 'white', textAlign: 'center', marginTop: '25%', fontSize: 20, fontWeight: 700, fontFamily: 'Poppins-Bold' }}>0</Text>
+                    )}
+                    <Text style={{ color: 'white', textAlign: 'center', marginTop: '2%', fontSize: 12, fontWeight: 400, fontFamily: 'Poppins-Regular' }}>Achievable Score</Text>
+                    <Text style={[{ color: 'white', textAlign: 'center', width: '60%', fontSize: 10, fontWeight: 400, fontFamily: 'Poppins-Regular' }]}>based on chapters <Text>covered till date</Text></Text>
+                </View>
+
+            </Svg>
+        </View>
+    );
+};
 
 export default ArcComponent;
-
-
-
 
 
 

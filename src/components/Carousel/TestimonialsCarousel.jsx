@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, TouchableOpacity, Text, Image, ImageBackground } from 'react-native';
+import { View, FlatList, StyleSheet,Text, Image, ImageBackground } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import Icon from 'react-native-vector-icons/FontAwesome';
@@ -25,36 +26,6 @@ const carouselData = [
         image: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
         type: 'image',
     },
-    // {
-    //     id: 5,
-    //     image: 'https://www.shutterstock.com/image-illustration/atomic-structure-scientific-breakthrough-modern-260nw-1140894395.jpg',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 6,
-    //     image: 'https://www.shutterstock.com/image-illustration/atomic-structure-scientific-breakthrough-modern-260nw-1140894395.jpg',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 7,
-    //     image: 'https://d2r55xnwy6nx47.cloudfront.net/uploads/2021/12/Physics_Galaxy_Lede_2560-1720x968.jpg',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 8,
-    //     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJsc2BLdyDrpUrsADeSVBLEDlmnTBsvqyQoKYpxJom0w&usqp=CAU&ec=48665701',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 9,
-    //     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBcZlK9qmlIi6qoxci7wxxFA5FXxKpEY3-yfE1LC4y8g&usqp=CAU&ec=48665701',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 10,
-    //     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBcZlK9qmlIi6qoxci7wxxFA5FXxKpEY3-yfE1LC4y8g&usqp=CAU&ec=48665701',
-    //     type: 'image',
-    // },
 ]
 
 const itemWidth = 345;
@@ -94,9 +65,6 @@ export default function App({ rating }) {
         }
         return stars;
     };
-
-
-
 
     const renderItem = ({ item }) => {
         return (
@@ -212,4 +180,41 @@ const styles = StyleSheet.create({
         resizeMode: 'cover',
     },
 });
+
+// import { StyleSheet, Text, View } from 'react-native'
+// import React from 'react'
+// import { SliderBox } from "react-native-image-slider-box";
+
+// const TestimonialsCarousel = () => {
+
+//     const images = [
+//         "https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg",
+//         "https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg",
+//         "https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg"
+//     ];
+
+//     return (
+//         <View>
+//             <SliderBox
+//                 images={images}
+//                 // sliderBoxHeight={200}
+//                 dotColor="#FFEE58"
+//                 inactiveDotColor="#90A4AE"
+//                 ImageComponentStyle={styles.customImageStyle}
+
+//             />
+//         </View>
+//     )
+// }
+
+// export default TestimonialsCarousel
+
+// const styles = StyleSheet.create({
+//     customImageStyle: {
+//         width: '90%',
+//         // height: '100%',
+//         borderRadius: 10,
+//     },
+// })
+
 

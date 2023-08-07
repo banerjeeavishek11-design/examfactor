@@ -35,12 +35,13 @@ export default function <C>({ Colors, Gutters, Layout }: CommonParams<C>) {
     ...Layout.row,
     ...Layout.fullWidth,
     ...Layout.autoHeight,
+    // height: 60,
     // ...Layout.justifyContentBetween,
     ...Layout.alignItemsCenter,
     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
     borderWidth: 1,
     padding: '5%',
-    // paddingTop:'4%',
+    paddingTop: '3%',
     marginTop: '3%'
   }
 

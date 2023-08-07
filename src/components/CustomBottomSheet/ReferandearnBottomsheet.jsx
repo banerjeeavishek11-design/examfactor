@@ -3,8 +3,8 @@ import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image } from '
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-const ReferandearnBottomsheet = (props) => {
 
+const ReferandearnBottomsheet = (props) => {
     const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } = props;
     const { Layout, Images, Fonts } = useTheme();
 
@@ -22,9 +22,12 @@ const ReferandearnBottomsheet = (props) => {
             >
                 <View style={styles.modalContainer}>
                     {/* Content of the bottom sheet */}
-                    <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor }]}>
+                    <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor, }]}>
                         {/* Add your bottom sheet content here */}
                         {/* For example: */}
+                        <TouchableOpacity onPress={handleSlideDown} style={{ position: 'absolute', top: '-35', left: "98%" }}>
+                            <AntDesign name="close" size={24} color="white" />
+                        </TouchableOpacity>
                         <View style={styles.center}>
                             <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
                                 <AntDesign name="minus" size={24} color="#2F2B3A" />
@@ -34,13 +37,13 @@ const ReferandearnBottomsheet = (props) => {
                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>Get more out of your friends</Text>
                         </View>
                         <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%' }]}>
-                            <View style={[Layout.display, Layout.row]}>
+                            <View style={[Layout.display, Layout.row,Layout.alignItemsCenter]}>
                                 <Image
                                     style={{ width: 14, height: 14, marginRight: '5%' }}
                                     source={Images.header.coin}
                                     resizeMode={'contain'}
                                 />
-                                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '90%' }]}>
+                                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Coins earned</Text>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>300</Text>
                                 </View>
@@ -52,7 +55,7 @@ const ReferandearnBottomsheet = (props) => {
                                     source={Images.homeScreen.referUnion}
                                     resizeMode={'contain'}
                                 />
-                                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '90%' }]}>
+                                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { width: '88%' }]}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>Referrals</Text>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}>3</Text>
                                 </View>
@@ -61,14 +64,19 @@ const ReferandearnBottomsheet = (props) => {
                         <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.coinScreenCardColor, marginTop: '5%', borderRadius: 14 }]}>
                             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, {}]}>
                                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white }]}>VIN2424</Text>
-                                <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter,]}>
-                                    <Text style={[Layout.textAlignCenter, Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>COPY CODE</Text>
+                                <TouchableOpacity style={[styles.button,]}>
+                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>COPY CODE</Text>
                                 </TouchableOpacity>
                             </View>
                         </View>
-                        <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { height: 48, borderRadius: 12, marginTop: '10%' }]}>
+                        <View style={{ marginTop: '10%', marginBottom: '10%' }}>
+                            {/* <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { height: 48, borderRadius: 12, marginTop: '10%' }]}>
                             <Text style={[Layout.textAlignCenter, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>INVITE</Text>
-                        </TouchableOpacity>
+                        </TouchableOpacity> */}
+                            <TouchableOpacity style={[styles.button]}>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>INVITE</Text>
+                            </TouchableOpacity>
+                        </View>
                     </View>
                 </View>
             </Modal>
@@ -88,9 +96,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(0, 0, 0, 0.5)',
     },
     bottomSheetContent: {
-        height: 400,
-        borderTopWidth: 1,
-        borderTopColor: Colors.white,
+        height: 450,
         borderTopLeftRadius: 10,
         borderTopRightRadius: 10,
     },
@@ -105,13 +111,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#2F2B3A',
         borderRadius: 20,
         alignSelf: 'center',
-        // marginTop: '3%'
     },
-    // line: {
-    //     borderBottomWidth: 1,
-    //     borderBottomColor: '#fff',
-    //     marginVertical: 10,
-    //   },
     line: {
         position: 'absolute',
         top: '70%',
@@ -120,14 +120,12 @@ const styles = StyleSheet.create({
         borderBottomWidth: 1,
         borderBottomColor: 'white',
     },
-    smallBtn: {
-        height: 32,
-        borderRadius: 9,
+    button: {
         backgroundColor: Colors.buttonBackgroundColor,
-        paddingLeft: 20,
-        paddingRight: 20,
+        padding: 10,
+        paddingTop: '11',
+        borderRadius: 9,
         alignItems: 'center',
-        justifyContent: 'center',
     },
 });
 

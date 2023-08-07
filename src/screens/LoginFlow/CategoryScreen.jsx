@@ -1,118 +1,60 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native'
-import React from 'react'
+import { StyleSheet, Text, View, } from 'react-native'
+import React, { useEffect } from 'react'
 import { useTheme } from '../../hooks';
 import { Colors } from '../../theme/Variables';
 import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 import Rightarrow from 'react-native-vector-icons/AntDesign';
-
-const buttons = {
-    CUET: {
-        name: 'CUET',
-        buttonDetails: [
-            { id: 1, title: 'Science' },
-            { id: 2, title: 'Commerce' },
-            { id: 3, title: 'Humanities' },
-            { id: 4, title: 'Compulsary' },
-        ]
-    },
-    CBSE: {
-        name: 'CBSE',
-        buttonDetails: [
-            { id: 5, title: 'Class IX' },
-            { id: 6, title: 'Class X' },
-        ]
-    },
-    ICSE: {
-        name: 'ICSE',
-        buttonDetails: [
-            { id: 7, title: 'Class IX' },
-            { id: 8, title: 'Class X' },
-        ]
-    },
-    ICSE: {
-        name: 'ICSE',
-        buttonDetails: [
-            { id: 7, title: 'Class IX' },
-            { id: 8, title: 'Class X' },
-        ]
-    },
-}
+import { useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getChooseYourGoalData } from '../../services/chooseYourGoalService';
+import { showChooseYourGoalData } from '../../store/chooseYourGoalData';
 
 const Category = ({ navigation }) => {
     const { Layout, Images, Fonts, Common } = useTheme();
+    const dispatch = useDispatch();
+    const getChooseYourGoalDataFromRedux = useSelector((state) => state.chooseYourGoalData.chooseYourGoalDataContainer)
 
-    const gotoDropdown = () => {
-        navigation.navigate('LandingAssessment')
+    useEffect(() => {
+        getChooseYourGoalDataByToken()
+    }, [])
+
+    const gotoHomeScreen = () => {
+        navigation.navigate('AuthorizecStack')
+    }
+    const getChooseYourGoalDataByToken = async () => {
+        try {
+            const accessToken = await AsyncStorage.getItem('accessToken');
+            let chooseYourGoalData = await getChooseYourGoalData(accessToken);
+            let storeChooseYourGoalDataInRedux = chooseYourGoalData.data
+            dispatch(showChooseYourGoalData(storeChooseYourGoalDataInRedux))
+        } catch (error) {
+            console.log('consolefromCategory', error)
+        }
     }
 
     return (
         <View style={styles.container}>
+            <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '10%' }}>
+                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, fontFamily: 'Poppins-Bold' }]}>Choose your goal</Text>
+            </View>
             <ScrollView>
-                <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '10%' }}>
-                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>Choose your category</Text>
-                </View>
-                <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.CUET.name}</Text>
-                </View>
-                <View style={{ paddingRight: '5%', paddingLeft: '5%', }}>
-                    {buttons.CUET.buttonDetails.map((ele) =>
-                        <View key={ele.id}>
-                            <CommonButton title={ele.title}
-                                subTitle={ele.subtitle}
-                                onPress={gotoDropdown}
-                                icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20}/>}
-                                titleColor={Colors.white}
-                            // subTitleColor={Colors.buttonTextColor}
-                            />
-                        </View>
-                    )}
-                </View>
-                <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.CBSE.name}</Text>
-                </View>
-                <View style={{ paddingRight: '5%', paddingLeft: '5%', }}>
-                    {buttons.CBSE.buttonDetails.map((ele) =>
-                        <View key={ele.id}>
-                            <CommonButton title={ele.title}
-                                subTitle={ele.subtitle}
-                                onPress={() => console.log('category')}
-                                icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
-                                titleColor={Colors.white}
-                            />
-                        </View>
-                    )}
-                </View>
-                <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.ICSE.name}</Text>
-                </View>
-                <View style={{ paddingRight: '5%', paddingLeft: '5%', paddingBottom: '5%' }}>
-                    {buttons.ICSE.buttonDetails.map((ele) =>
-                        <View key={ele.id}>
-                            <CommonButton title={ele.title}
-                                subTitle={ele.subtitle}
-                                onPress={() => console.log('category')}
-                                icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
-                                titleColor={Colors.white}
-                            />
-                        </View>
-                    )}
-                </View>
-                <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{buttons.ICSE.name}</Text>
-                </View>
-                <View style={{ paddingRight: '5%', paddingLeft: '5%', paddingBottom: '5%' }}>
-                    {buttons.ICSE.buttonDetails.map((ele) =>
-                        <View key={ele.id}>
-                            <CommonButton title={ele.title}
-                                subTitle={ele.subtitle}
-                                onPress={() => console.log('category')}
-                                icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} style={{ marginTop: '2%' }} />}
-                                titleColor={Colors.white}
-                            />
-                        </View>
-                    )}
-                </View>
+                {getChooseYourGoalDataFromRedux.map((ele, i) => (
+                    <View key={i} style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{ele.displayValue}</Text>
+                        {ele.exams.map((item, i) =>
+                            <View key={i}>
+                                <CommonButton
+                                    title={item.displayValue}
+                                    onPress={gotoHomeScreen}
+                                    icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} />}
+                                    titleColor={Colors.white}
+                                />
+                            </View>
+                        )}
+                    </View>
+                ))}
             </ScrollView>
         </View>
     )

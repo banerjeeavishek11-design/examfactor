@@ -1,70 +1,28 @@
-import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, TouchableOpacity, Text, Image } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, FlatList, StyleSheet, Image,Animated  } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-const carouselData = [
-    {
-        id: 1,
-        image: 'https://www.sydney.edu.au/content/dam/corporate/images/faculty-of-science/schools/school-of-chemistry/molecules.jpg',
-        type: 'image',
-    },
-    {
-        id: 2,
-        image: 'https://t4.ftcdn.net/jpg/05/52/90/05/360_F_552900530_D4WF1c3zGsvIGfLgKaRBrEmbvPlk6O6E.jpg',
-        type: 'image',
-    },
-    {
-        id: 3,
-        image: 'https://www.shutterstock.com/image-illustration/atom-structure-research-artificial-intelligence-260nw-1875654826.jpg',
-        type: 'image',
-    },
-    {
-        id: 4,
-        image: 'https://t3.ftcdn.net/jpg/05/64/64/56/360_F_564645692_M04oH6vrCvKclPpl2kSLWbyotulQhewr.jpg',
-        type: 'image',
-    },
-    {
-        id: 5,
-        image: 'https://www.shutterstock.com/image-illustration/atomic-structure-scientific-breakthrough-modern-260nw-1140894395.jpg',
-        type: 'image',
-    },
-    // {
-    //     id: 6,
-    //     image: 'https://www.shutterstock.com/image-illustration/atomic-structure-scientific-breakthrough-modern-260nw-1140894395.jpg',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 7,
-    //     image: 'https://d2r55xnwy6nx47.cloudfront.net/uploads/2021/12/Physics_Galaxy_Lede_2560-1720x968.jpg',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 8,
-    //     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJsc2BLdyDrpUrsADeSVBLEDlmnTBsvqyQoKYpxJom0w&usqp=CAU&ec=48665701',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 9,
-    //     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBcZlK9qmlIi6qoxci7wxxFA5FXxKpEY3-yfE1LC4y8g&usqp=CAU&ec=48665701',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 10,
-    //     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBcZlK9qmlIi6qoxci7wxxFA5FXxKpEY3-yfE1LC4y8g&usqp=CAU&ec=48665701',
-    //     type: 'image',
-    // },
-]
+import { carouselList } from '../../services/carouselService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import YouTube from 'react-native-youtube-iframe';
+import Modal from 'react-native-modal';
 
 const itemWidth = 280;
 
 export default function App() {
     const { Layout, Images, Fonts } = useTheme();
     const [selectedIndex, setSelectedIndex] = useState(0);
+    const [subjectCarouselData, setSubjecCarouselData] = useState([])
+    const [isModalVisible, setModalVisible] = useState(false);
+    const [videoId, setVideoId] = useState('');
+    // const fadeOutOpacity = new Animated.Value(1);
 
-    const handleIndexSelect = (index) => {
-        setSelectedIndex(index);
-        flatListRef.current.scrollToIndex({ animated: true, index });
-    };
+
+
+    useEffect(() => {
+        getCarouselList()
+    }, [])
 
     const handleFlatListScroll = (event) => {
         const { contentOffset } = event.nativeEvent;
@@ -72,19 +30,82 @@ export default function App() {
         setSelectedIndex(index);
     };
 
+    const getCarouselList = async () => {
+        const accessToken = await AsyncStorage.getItem('accessToken');
+        try {
+            let carouselData = await carouselList(accessToken)
+            let data = carouselData.data.content.filter((ele) => ele.carouselUrl !== null)
+            setSubjecCarouselData(data)
+        } catch (error) {
+            console.log('carousel', error)
+        }
+    }
+
+    // const toggleModal = (videoId) => {
+    //     setModalVisible(!isModalVisible);
+    //     if (videoId) {
+    //         setVideoId(videoId);
+    //     }
+    // };
+
+    // const closeModal = () => {
+    //     Animated.timing(fadeOutOpacity, {
+    //         toValue: 0,
+    //         duration: 400, // Adjust the duration as per your preference
+    //         useNativeDriver: true, // Add this line for better performance on native platforms
+    //     }).start(() => {
+    //         setModalVisible(false);
+    //         setVideoId('');
+    //     });
+    // };
+    
+
+    // const toggleModal = (videoId) => {
+    //     if (isModalVisible) {
+    //         closeModal.start();
+    //     } else {
+    //         setModalVisible(true);
+    //         setVideoId(videoId);
+    //     }
+    // };
+
     const renderItem = ({ item }) => {
-        return (
-            <View>
-                <TouchableOpacity>
-                    <View style={[styles.item, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
-                        <Image source={{ uri: item.image }} style={{ height: 140, width: itemWidth, borderRadius: 16 }} />
-                    </View>
-                </TouchableOpacity>
-
-            </View>
-
-        );
+        if (item.carouselType === 'VIDEO') {
+            return (
+                <View style={styles.item}>
+                    <YouTube
+                        videoId={"iee2TATGMyI"}
+                        height={140}
+                        width={itemWidth}
+                    />
+                </View>
+            );
+        } 
+        // if (item.carouselType === 'VIDEO') {
+        //     return (
+        //         <View style={styles.item}>
+        //             <TouchableOpacity onPress={() => toggleModal("iee2TATGMyI")}>
+        //                 <View style={[styles.videoContainer, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
+        //                     {/* Render   a custom play icon here */}
+        //                     <Image source={{ uri: 'https://static.vecteezy.com/system/resources/previews/000/630/395/original/play-button-icon-design-illustration-vector.jpg' }} style={styles.playButton} />
+        //                 </View>
+        //             </TouchableOpacity>
+        //         </View>
+        //     );
+        // }
+        else {
+            return (
+                <View>
+                    <TouchableOpacity>
+                        <View style={[styles.item, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
+                            <Image source={{ uri: item.carouselUrl }} style={{ height: 140, width: itemWidth, borderRadius: 16 }} />
+                        </View>
+                    </TouchableOpacity>
+                </View>
+            );
+        }
     };
+
 
     const flatListRef = React.useRef(null);
 
@@ -93,30 +114,18 @@ export default function App() {
             <FlatList
                 ref={flatListRef}
                 horizontal={true}
-                data={carouselData}
+                data={subjectCarouselData}
                 renderItem={renderItem}
                 pagingEnabled
-                // keyExtractor={(item) => item.name.toString()}
                 showsHorizontalScrollIndicator={false}
                 onScroll={handleFlatListScroll}
                 snapToInterval={itemWidth}
                 decelerationRate={'fast'}
             />
-            {/* <View style={styles.dotContainer}>
-                {carouselData.map((_, index) => (
-                    <TouchableOpacity
-                        key={index}
-                        style={[
-                            styles.dot,
-                            index === selectedIndex && styles.activeDot,
-                        ]}
-                        onPress={() => handleIndexSelect(index)}
-                    />
-                ))}
-            </View> */}
+
             <View
                 style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentCenter, {}]}>
-                {carouselData.map((item, index) => {
+                {subjectCarouselData.map((item, index) => {
                     return (
                         <View
                             key={index}
@@ -131,6 +140,17 @@ export default function App() {
                     );
                 })}
             </View>
+
+            {/* <Modal isVisible={isModalVisible} onBackdropPress={closeModal}  style={{ opacity: fadeOutOpacity }}>
+                <View style={styles.modalContainer}>
+                    <YouTube
+                        videoId={videoId}
+                        height={'60%'}
+                        width={'100%'}
+                    />
+                </View>
+            </Modal> */}
+
         </View>
     );
 }
@@ -159,5 +179,27 @@ const styles = StyleSheet.create({
     activeDot: {
         backgroundColor: '#F26D0C',
     },
+    videoContainer: {
+        width: itemWidth,
+        height: 140,
+        backgroundColor: Colors.white,
+        marginHorizontal: 10,
+        borderRadius: 16,
+    },
+
+    playIcon: {
+        width: 40,
+        height: 40,
+    },
+
+    modalContainer: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
 });
+
+
+
+
 

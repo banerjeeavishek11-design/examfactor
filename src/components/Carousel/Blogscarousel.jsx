@@ -1,28 +1,14 @@
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-
-// const Blogscarousel = () => {
-//   return (
-//     <View>
-//       <Text>Blogscarousel</Text>
-//     </View>
-//   )
-// }
-
-// export default Blogscarousel
-
-// const styles = StyleSheet.create({})
-
-
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, TouchableOpacity, Text, Image, ImageBackground } from 'react-native';
+import { View, FlatList, StyleSheet, Text, Image, } from 'react-native';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { color } from 'react-native-elements/dist/helpers';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { useNavigation } from '@react-navigation/native';
+
 const carouselData = [
     {
         id: 1,
-        image: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
+        image: 'https://imgd.aeplcdn.com/1056x594/n/cw/ec/44686/activa-6g-right-front-three-quarter.jpeg?q=75',
         type: 'image',
     },
     {
@@ -76,9 +62,9 @@ const itemWidth = 345;
 
 
 export default function App() {
-
     const { Layout, Images, Fonts } = useTheme();
     const [selectedIndex, setSelectedIndex] = useState(0);
+    const navigation = useNavigation();
 
     const handleIndexSelect = (index) => {
         setSelectedIndex(index);
@@ -94,7 +80,7 @@ export default function App() {
     const renderItem = ({ item }) => {
         return (
             <View>
-                <TouchableOpacity>
+                <TouchableOpacity onPress={() => navigation.navigate('BlogsScreen')}>
                     <View style={[styles.item, Layout.autoHeight]}>
                         <View style={[Layout.display, Layout.row]}>
                             <Image source={{ uri: item.image }} style={{ height: 120, width: itemWidth, borderRadius: 14, borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }} />
@@ -107,7 +93,6 @@ export default function App() {
                         </View>
                     </View>
                 </TouchableOpacity>
-
             </View>
 
         );

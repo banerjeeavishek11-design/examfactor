@@ -5,7 +5,13 @@ export { default as Assessment } from './Modal/Assessment';
 export { default as Timer } from './Timer/Timer';
 export { default as Bottomsheet } from './CustomBottomSheet/Bottomsheet';
 export { default as ReferandearnBottomsheet } from './CustomBottomSheet/ReferandearnBottomsheet';
-export { default as ChangeYourCategoryBottomSheet } from './CustomBottomSheet/ChangeYourCategoryBottmsheet';
+export { default as ChangeYourCategoryBottomSheet } from './CustomBottomSheet/ChangeYourGoalBottmsheet';
+export { default as FinishAssessmentBottomSheet } from './CustomBottomSheet/FinishAssessmentBottomSheet';
+export { default as QuestionGridBottomSheet } from './CustomBottomSheet/QuestionGridBottomSheet';
+export { default as BookmarkAndReportBottomSheet } from './CustomBottomSheet/BookmarkAndReportBottomSheet';
+export { default as EditProfileDetailsBottomSheet } from './CustomBottomSheet/EditProfileDetailsBottomSheet';
+export { default as EditAcademicDetailsBottomSheet } from './CustomBottomSheet/EditAcademicDetailsBottomSheet';
+export { default as RateUsBotttomSheet } from './CustomBottomSheet/RateUsBottomSheet'
 export { default as Circularprogressbar } from './CircularProgressBar/Circularprogressbar';
 export { default as ChapterStepper } from './Stepper/ChapterStepper';
 export { default as SubjectDetailsCarousel } from './Carousel/SubjectDetailsCarousel';
@@ -15,4 +21,11 @@ export { default as Concentrix } from './Concentrix/Concentrix';
 export { default as Progressbar } from './Progressbar/Progressbar';
 export { default as NewStory } from './NewStory/NewStory';
 export { default as TermsAndConditions } from './Modal/TermsAndConditions';
-
+export { default as CallOut } from './callOut/callOut';
+export { default as Reportcharts } from './Charts/ReportsChart';
+export { default as BookmarkQuestionsFilterBottomsheet } from './CustomBottomSheet/BookmarkQuestionsFilterBottomsheet';
+export { default as ResendOTPBotomSheet } from './CustomBottomSheet/ResendOTPBottomSheet';
+export { default as GetVoucherBottomSheet } from './CustomBottomSheet/GetVoucherBottomSheet';
+export { default as FinishNEOJourneyBottomSheet } from './CustomBottomSheet/FinishNEOJourneyBottomSheet';
+export { default as AssessmentGeneralInstructionsBottomSheet } from './CustomBottomSheet/AssessmentGeneralInstructionsBottomSheet';
+export { default as Bellshape } from './BottomTab/Bellshape';

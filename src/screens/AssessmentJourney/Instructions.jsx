@@ -1,124 +1,187 @@
-import { StyleSheet, Text, View, StatusBar, TouchableOpacity, Image } from 'react-native'
-import React from 'react'
-import { Colors } from '../../theme/Variables'
+import { StyleSheet, Text, View, StatusBar, Image, Dimensions } from 'react-native'
+import React, { useState } from 'react'
+import { Colors, Opacity } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
-
+import { useRoute } from '@react-navigation/native';
+import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
+import { useSelector } from 'react-redux';
+import { Badge, Provider } from 'react-native-paper';
+import HTMLView from 'react-native-htmlview';
 
 const data = [
     { id: 1, text: 'This assessment consists of 50 questions and 5 sections.' },
     { id: 2, text: 'Each of 4 section consists of total of questions reSpectively. ' },
     { id: 3, text: 'Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.' },
-    { id: 4, text: 'No egative marking' },
+    { id: 4, text: 'No Negative marking' },
     { id: 5, text: 'All questions are of different type' },
     { id: 6, text: 'All answers will be autosaved' },
 ];
+
+const htmlContent = `
+<span class=\"ui-provider fz b c d e f g h i j k l m n o p q r s t u v w x y z ab ac ae af ag ah ai aj ak\" dir=\"ltr\">Read the instruction carefully before attempting the questions<br>&#10;This assessment consists of 12 questions and 2 sections.<br>&#10;Each of 2 section consists of total of questions respectively.<br>&#10;Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.&#160;<br>&#10;No negative marking.<br>&#10;All questions are of different type.<br>&#10;All answers will be autosaved.</span>
+`;
+
+const customStyles = {
+    span: { // Add your custom styles for the span tag here
+        fontSize: 12,
+        fontWeight: '400',
+        color: 'white',
+    },
+};
+
+
+const windowWidth = Dimensions.get('window').width;
+
+
 const Instructions = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
+    const route = useRoute();
+    const { productId } = route.params;
+    const getAssessmentDataFromReduxForAssessment = useSelector((state) => state.assessmentData.assessmentsDataContainer)
+    const [coinCount, setCoinCount] = useState(200);
 
     const backToProductInfositeAfterEnrollmentScreen = () => {
-        navigation.navigate('ProductInfositeAfterEnroll')
+        navigation.navigate('ProductInfositeAfterEnroll', { productId });
+    }
+    const goToCoinScreen = () => {
+        navigation.navigate('Coins');
     }
     const openModal = () => {
         navigation.navigate('CountdownScreen')
     }
+
     return (
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
             <View style={[{ display: 'flex', flex: 1 }]}>
-                <View style={{ paddingLeft: '4%', paddingRight: '4%', marginTop: '4%', }}>
-                    <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex', paddingBottom: '3%' }]}>
-                        <TouchableOpacity onPress={backToProductInfositeAfterEnrollmentScreen}>
-                            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
+
+                <View style={[Layout.paddingForFullScreen]}>
+                    <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display,]}>
+                        <TouchableOpacity onPress={() => navigation.goBack()}>
+                            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex', }]}>
                                 <Image
-                                    style={{ width: 7, height: 11, }}
+                                    style={{ width: 7, height: 11, top: -1, tintColor: Colors.streakTextColor }}
                                     source={Images.header.backArrow}
                                     resizeMode={'contain'}
                                 />
-                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.textGray, marginLeft: '10%' }]}>Back</Text>
+                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '7%' }]}>Back</Text>
                             </View>
                         </TouchableOpacity>
-                        <Image
-                            style={{ width: 28, height: 28, }}
-                            source={Images.header.coin}
-                            resizeMode={'contain'}
-                        />
+                        <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
+                            <TouchableOpacity onPress={goToCoinScreen}>
+                                <View>
+                                    <Image
+                                        style={{ width: 28, height: 28, marginTop: '20%' }}
+                                        source={Images.header.coin}
+                                        resizeMode={'contain'}
+                                    />
+                                    <Badge
+                                        style={{ position: 'absolute', top: -1, height: '17', width: '27', right: 0, backgroundColor: '#E53777', fontSize: 12, fontWeight: '600', }}
+                                        visible={coinCount > 0}
+                                        size={17}
+                                    >
+                                        {coinCount}
+                                    </Badge>
+                                </View>
+                            </TouchableOpacity>
+                        </View>
                     </View>
+
                     <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>2.1 Science  -  Thermodynamics</Text>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray, marginTop: '10%' }]}>GENERAL INSTRUCTIONS</Text>
-                    <View style={{ backgroundColor: '#22222D', width: '100%', height: 'auto', padding: 20, paddingTop: 10, borderRadius: 16, marginTop: 10 }}>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Read the instruction carefully before attempting the questions</Text>
-                        <View style={{ marginLeft: '2%', marginTop: '4%' }}>
-                            {data.map((ele) =>
-                                <View key={ele.id}>
-                                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall,
-                                    { color: Colors.white, marginLeft: '2%', marginTop: '2%', }]}> {ele.id}. {ele.text}</Text>
-                                </View>
-                            )}
-                            <View style={[Layout.row, { paddingTop: '10%' }]}>
-                                <View style={{ flex: 2 }}>
-                                    <View style={[Layout.row, Layout.alignItemsCenter,]}>
-                                        <Image
-                                            style={{ width: 28, height: 28, }}
-                                            source={Images.instructions.notAnswered}
-                                            resizeMode={'contain'}
-                                        />
-                                        <Text style={{ color: Colors.white, marginLeft: '5%' }}>Not answered</Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity }]}>GENERAL INSTRUCTIONS</Text>
+                    <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 12, height: '450', marginTop: '3%', paddingTop: '0%' }]}>
+                        <ScrollView showsVerticalScrollIndicator={false}>
+                            {/* <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Read the instruction carefully before attempting the questions</Text> */}
+                            <View style={{ marginLeft: '2%', }}>
+                                {/* {data.map((ele, index) => (
+                                    <View key={index}>
+                                        <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
+                                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginRight: '2%' }]}>
+                                                {index}.
+                                            </Text>
+                                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>
+                                                {ele.text}
+                                            </Text>
+                                        </View>
                                     </View>
-                                    <View style={[Layout.row, Layout.alignItemsCenter]}>
-                                        <Image
-                                            style={{ width: 28, height: 28, marginTop: '6%' }}
-                                            source={Images.instructions.notVisited}
-                                            resizeMode={'contain'}
-                                        />
-                                        <Text style={{ color: Colors.white, marginLeft: '5%' }}>Not visited</Text>
+                                ))} */}
+                                <HTMLView value={htmlContent} stylesheet={customStyles} />
+                                <View style={[Layout.row, { paddingTop: '0%' }]}>
+                                    <View style={{ flex: 2 }}>
+                                        <View style={[Layout.row, Layout.alignItemsCenter,]}>
+                                            <Image
+                                                style={{ width: 28, height: 28, }}
+                                                source={Images.instructions.notAnswered}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={{ color: Colors.white, marginLeft: '5%', opacity: Opacity.opacity }}>Not answered</Text>
+                                        </View>
+                                        <View style={[Layout.row, Layout.alignItemsCenter]}>
+                                            <Image
+                                                style={{ width: 28, height: 28, marginTop: '6%' }}
+                                                source={Images.instructions.notVisited}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={{ color: Colors.white, marginLeft: '5%', opacity: Opacity.opacity }}>Not visited</Text>
+                                        </View>
+                                        <View style={[Layout.row, Layout.alignItemsCenter]}>
+                                            <Image
+                                                style={{ width: 28, height: 28, marginTop: '6%' }}
+                                                source={Images.instructions.current}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={{ color: Colors.white, marginLeft: '5%', opacity: Opacity.opacity }}>Current</Text>
+                                        </View>
                                     </View>
-                                    <View style={[Layout.row, Layout.alignItemsCenter]}>
-                                        <Image
-                                            style={{ width: 28, height: 28, marginTop: '6%' }}
-                                            source={Images.instructions.current}
-                                            resizeMode={'contain'}
-                                        />
-                                        <Text style={{ color: Colors.white, marginLeft: '5%' }}>Current</Text>
-                                    </View>
-                                </View>
-                                <View style={{ flex: 2 }}>
-                                    <View style={[Layout.row, Layout.alignItemsCenter]}>
-                                        <Image
-                                            style={{ width: 28, height: 28, }}
-                                            source={Images.instructions.attempted}
-                                            resizeMode={'contain'}
-                                        />
-                                        <Text style={{ color: Colors.white, marginLeft: '5%' }}>Attempted</Text>
-                                    </View>
-                                    <View style={[Layout.row, Layout.alignItemsCenter]}>
-                                        <Image
-                                            style={{ width: 28, height: 28, marginTop: '6%' }}
-                                            source={Images.instructions.markedAndAnswered}
-                                            resizeMode={'contain'}
-                                        />
-                                        <Text style={{ color: Colors.white, marginLeft: '5%' }}>Marked & answered</Text>
-                                    </View>
-                                    <View style={[Layout.row, Layout.alignItemsCenter]}>
-                                        <Image
-                                            style={{ width: 28, height: 28, marginTop: '6%' }}
-                                            source={Images.instructions.marked}
-                                            resizeMode={'contain'}
-                                        />
-                                        <Text style={{ color: Colors.white, marginLeft: '5%' }}>Marked</Text>
+                                    <View style={{ flex: 2 }}>
+                                        <View style={[Layout.row, Layout.alignItemsCenter]}>
+                                            <Image
+                                                style={{ width: 28, height: 28, }}
+                                                source={Images.instructions.attempted}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={{ color: Colors.white, marginLeft: '5%', opacity: Opacity.opacity }}>Attempted</Text>
+                                        </View>
+                                        <View style={[Layout.row, Layout.alignItemsCenter]}>
+                                            <Image
+                                                style={{ width: 28, height: 28, marginTop: '6%' }}
+                                                source={Images.instructions.markedAndAnswered}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={{ color: Colors.white, marginLeft: '5%', opacity: Opacity.opacity }}>Marked & answered</Text>
+                                        </View>
+                                        <View style={[Layout.row, Layout.alignItemsCenter]}>
+                                            <Image
+                                                style={{ width: 28, height: 28, marginTop: '6%' }}
+                                                source={Images.instructions.marked}
+                                                resizeMode={'contain'}
+                                            />
+                                            <Text style={{ color: Colors.white, marginLeft: '5%', opacity: Opacity.opacity }}>Marked</Text>
+                                        </View>
                                     </View>
                                 </View>
                             </View>
-
-                        </View>
+                        </ScrollView>
                     </View>
+
                 </View>
+
                 <View style={[styles.footerContainer,]}>
-                    <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} onPress={openModal}>
-                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>START ASSESSMENT</Text>
+                    <TouchableOpacity
+                        style={[
+                            styles.enrollBtn,
+                            Layout.alignItemsCenter,
+                            Layout.justifyContentCenter,
+                            { backgroundColor: Colors.buttonBackgroundColor },
+                            { width: windowWidth - 32 }
+                        ]}
+                        onPress={openModal}
+                    >
+                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>START ASSESSMENT</Text>
                     </TouchableOpacity>
                 </View>
             </View>
-        </View>
+        </View >
     )
 }
 
@@ -130,9 +193,9 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.screenBackgroundColor,
     },
     enrollBtn: {
-        width: '100%',
-        height: 45,
-        borderRadius: 8
+        // width: '100%',
+        height: 48,
+        borderRadius: 10
     },
     footerContainer: {
         position: 'absolute',
@@ -143,6 +206,13 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         paddingLeft: '4%',
         paddingRight: '4%',
-        paddingBottom: '8%'
+        paddingBottom: '3%',
+    },
+    gradientBackground: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderRadius: 10,
+        overflow: 'hidden',
     },
 })
