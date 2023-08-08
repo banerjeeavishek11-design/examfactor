@@ -10,7 +10,8 @@ import Tripledot from 'react-native-vector-icons/Entypo';
 import { sampleQuestion } from './SampleQuestion';
 import { ScrollView } from 'react-native-gesture-handler';
 import MathJax from 'react-native-mathjax'
-import { FinishNEOJourneyBottomSheet } from '../../components';
+import { FinishNEOJourneyBottomSheet, ViewSolutionBottomSheet } from '../../components';
+
 
 const DiagnosticAssessment = () => {
     const { Layout, Images, Fonts } = useTheme();
@@ -23,6 +24,7 @@ const DiagnosticAssessment = () => {
     const [selectedBorderColor, setSelectedBorderColor] = useState('#27D4FA');
     const [checkEdAnswer, setCheckedAnswer] = useState()
     const [finishNEOJourneyBottomSheetVisible, setfinishNEOJourneyBottomSheetVisible] = useState(false);
+    const [viewSolution, setViewSolution] = useState(false);
 
     const currentQuestion = getQuestionData[currentQuestionIndex];
 
@@ -66,6 +68,10 @@ const DiagnosticAssessment = () => {
         setCheckedAnswer(false)
         setSelected(null)
         isCheckAnswerEnabled()
+    }
+
+    const handleViewSolution=() =>{
+        setViewSolution(true);
     }
 
     return (
@@ -133,7 +139,7 @@ const DiagnosticAssessment = () => {
                     ))}
                 </ScrollView>
                 <View style={[Layout.row, { margin: 12, marginLeft: 0, paddingTop: 0, paddingBottom: 0 }]}>
-                    <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter]}>
+                    <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter]} onPress={handleViewSolution}>
                         <Image
                             style={{ width: 15, height: 15, top: -1, tintColor: Colors.streakTextColor }}
                             source={Images.assessment.viewInstructions}
@@ -203,6 +209,7 @@ const DiagnosticAssessment = () => {
                 </View>
                 <FinishNEOJourneyBottomSheet setfinishNEOJourneyBottomSheetVisible={setfinishNEOJourneyBottomSheetVisible} finishNEOJourneyBottomSheetVisible={finishNEOJourneyBottomSheetVisible} />
             </View>
+            <ViewSolutionBottomSheet visible={viewSolution} setVisible={setViewSolution}/>
         </View>
     )
 }
