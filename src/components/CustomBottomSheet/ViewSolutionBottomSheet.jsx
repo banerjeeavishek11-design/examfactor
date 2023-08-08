@@ -149,10 +149,10 @@ const ViewSolutionBottomSheet = ({ visible, setVisible }) => {
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightLarge,
-                      { color: Colors.white, textTransform: "uppercase" },
+                      { color: Colors.white },
                     ]}
                   >
-                    Insight
+                    {'Insights'.toLocaleUpperCase()}
                   </Text>
                 </View>
                 <View style={[styles.cardContainer, styles.insightContainer]}>
@@ -186,7 +186,7 @@ const ViewSolutionBottomSheet = ({ visible, setVisible }) => {
                         { color: Colors.white, textTransform: "uppercase" },
                       ]}
                     >
-                      Solution
+                      {'Solution'.toLocaleUpperCase()}
                     </Text>
                   </View>
                   <View
