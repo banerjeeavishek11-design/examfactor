@@ -19,7 +19,6 @@ export default function App() {
     // const fadeOutOpacity = new Animated.Value(1);
 
 
-
     useEffect(() => {
         getCarouselList()
     }, [])

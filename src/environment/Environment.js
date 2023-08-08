@@ -7,3 +7,4 @@ export const productService = `${rootApiUrl}/product-service`;
 export const chooseYourGoalServive = `${rootApiUrl}/master-data-service`;
 export const myGoalsService = `${rootApiUrl}/student-service`;
 export const couponService = `${rootApiUrl}/coupon-service`;
+export const testimonialService = `${rootApiUrl}/testimonial-service`;

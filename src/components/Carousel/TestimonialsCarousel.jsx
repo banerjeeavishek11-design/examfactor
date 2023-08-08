@@ -1,47 +1,34 @@
-import React, { useState } from 'react';
-import { View, FlatList, StyleSheet,Text, Image, ImageBackground } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, FlatList, StyleSheet, Text, Image, ImageBackground } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import Icon from 'react-native-vector-icons/FontAwesome';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { testimonialList } from '../../services/testimonialService';
 
-const carouselData = [
-    {
-        id: 1,
-        image: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-        type: 'image',
-    },
-    {
-        id: 2,
-        image: 'https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg',
-        type: 'image',
-    },
-    {
-        id: 3,
-        image: 'https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg',
-        type: 'image',
-    },
-    {
-        id: 4,
-        image: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-        type: 'image',
-    },
-]
 
 const itemWidth = 345;
 const filledStar = 'star';
 const emptyStar = 'star-o';
 const starSize = 15;
 const starColor = '#FFAB48';
+// const rating = 2.5
 
-export default function App({ rating }) {
+export default function App() {
     const { Layout, Images, Fonts } = useTheme();
     const [selectedIndex, setSelectedIndex] = useState(0);
+    const [testimonialDetails, setTestimonialDetails] = useState([])
 
-    const handleIndexSelect = (index) => {
-        setSelectedIndex(index);
-        flatListRef.current.scrollToIndex({ animated: true, index });
-    };
+    useEffect(() => {
+        getCarouselList()
+    }, [])
+
+
+    // const handleIndexSelect = (index) => {
+    //     setSelectedIndex(index);
+    //     flatListRef.current.scrollToIndex({ animated: true, index });
+    // };
 
     const handleFlatListScroll = (event) => {
         const { contentOffset } = event.nativeEvent;
@@ -49,7 +36,18 @@ export default function App({ rating }) {
         setSelectedIndex(index);
     };
 
-    const renderStars = () => {
+    const getCarouselList = async () => {
+        const accessToken = await AsyncStorage.getItem('accessToken');
+        try {
+            let carouselData = await testimonialList(accessToken)
+            let testimonialData = carouselData.data.content
+            setTestimonialDetails(testimonialData)
+        } catch (error) {
+            console.log('testimonial', error)
+        }
+    }
+
+    const renderStars = (rating) => {
         const stars = [];
         for (let i = 1; i <= 5; i++) {
             const starIconName = i <= rating ? filledStar : emptyStar;
@@ -79,21 +77,18 @@ export default function App({ rating }) {
                             </ImageBackground>
                         </View>
                         <View style={[Layout.display, Layout.row]}>
-                            <Image source={{ uri: item.image }} style={{ height: 56, width: 56, borderRadius: 100 }} />
+                            <Image source={{ uri: item.imageUrl }} style={{ height: 56, width: 56, borderRadius: 100 }} />
                             <View style={{ marginLeft: '3%' }}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Sarthak Chadha</Text>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor,marginTop:'4%' }]}>Student</Text>
-                                <View style={{ flexDirection: 'row',marginTop:'4%' }}>{renderStars()}</View>
+                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.name}</Text>
+                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '4%' }]}>{item.testimonialType}</Text>
+                                <View style={{ flexDirection: 'row', marginTop: '4%' }}>{renderStars(item.rating)}</View>
                             </View>
                         </View>
                         <View style={{ width: '100%', marginTop: '7%' }}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Super smooth process. I am very thankful that I came across you on Google.
-                                I was stressed about the Assignment, and the deadline was also very close.
-                                Thank you very very much! :)</Text>
+                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>{item.summary}</Text>
                         </View>
                     </View>
                 </TouchableOpacity>
-
             </View>
 
         );
@@ -106,7 +101,7 @@ export default function App({ rating }) {
             <FlatList
                 ref={flatListRef}
                 horizontal={true}
-                data={carouselData}
+                data={testimonialDetails}
                 renderItem={renderItem}
                 pagingEnabled
                 showsHorizontalScrollIndicator={false}
@@ -128,7 +123,7 @@ export default function App({ rating }) {
             </View> */}
             <View
                 style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentCenter, {}]}>
-                {carouselData.map((item, index) => {
+                {testimonialDetails.map((item, index) => {
                     return (
                         <View
                             key={index}

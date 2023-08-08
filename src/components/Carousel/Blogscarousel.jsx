@@ -80,7 +80,7 @@ export default function App() {
     const renderItem = ({ item }) => {
         return (
             <View>
-                <TouchableOpacity onPress={() => navigation.navigate('BlogsScreen')}>
+                <TouchableOpacity>
                     <View style={[styles.item, Layout.autoHeight]}>
                         <View style={[Layout.display, Layout.row]}>
                             <Image source={{ uri: item.image }} style={{ height: 120, width: itemWidth, borderRadius: 14, borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }} />

@@ -213,7 +213,7 @@ const LandingAssesment = () => {
                                                         <View style={{ width: '60%' }}>
                                                             <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{item.productName}</Text>
                                                             <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor, marginTop: '5%' }]}>{item.studentTenure} months</Text>
-                                                            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '5%' }]}>
+                                                            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '0%' }]}>
                                                                 <View style={[Layout.row, Layout.alignItemsCenter, { marginTop: '10%' }]}>
                                                                     <Image
                                                                         style={{ width: 14, height: 14, marginRight: '6%', marginLeft: '4%' }}
@@ -339,10 +339,10 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.CardBackgroundColor,
         width: '271',
         borderRadius: 16,
-        height: '124',
+        height: '130',
         margin: 12,
         marginLeft: 0,
-        padding: '6%'
+        padding: '4%'
     },
     getRewardView: {
         width: 'auto',

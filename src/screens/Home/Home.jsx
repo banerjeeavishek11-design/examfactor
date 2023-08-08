@@ -319,7 +319,7 @@ const Home = () => {
 
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '8%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, opacity: Opacity.opacity }]}>BLOGS</Text>
-                        <TouchableOpacity >
+                        <TouchableOpacity onPress={() => navigation.navigate('BlogsScreen')}>
                             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                 <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                 <Image

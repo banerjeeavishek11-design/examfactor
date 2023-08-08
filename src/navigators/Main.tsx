@@ -3,7 +3,7 @@ import {
   Category, LandingAssessment, ProductInfositeBeforeEnroll,
   ProductInfositeAfterEnroll, Instructions, CountdownScreen,
   Story, Coins, Home,
-  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights, Login, LogoScreen, SplashScreen, ProductPurchased, Recommended, FinishTestSuccess, ProfileDetails, ReportScreen, LeaderboardScreen, ChapterwisePreparationScreen, SolutionScreen, SuppportScreen, AppGuideScreen, ApiScreen, BookmarkedQuestions, NEOJourneyInstructions, NEOJourney, LandingPractice, Forgot, DiagnosticAssessment, FinishNEOTestSuccess, BlogsScreen,
+  CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights, Login, LogoScreen, SplashScreen, ProductPurchased, Recommended, FinishTestSuccess, ProfileDetails, ReportScreen, LeaderboardScreen, ChapterwisePreparationScreen, SolutionScreen, SuppportScreen, AppGuideScreen, ApiScreen, BookmarkedQuestions, NEOJourneyInstructions, NEOJourney, LandingPractice, Forgot, DiagnosticAssessment, FinishNEOTestSuccess, BlogsScreen, ChapterwisePreparation, CurrentChapters,
 } from '../screens';
 import { createStackNavigator } from '@react-navigation/stack';
 // import UnauthorizedStack from './UnauthorizedStack';
@@ -91,9 +91,11 @@ const MainNavigator = () => {
       <Stack.Screen name="NEOJourneyInstructions" component={NEOJourneyInstructions} />
       <Stack.Screen name="DiagnosticAssessment" component={DiagnosticAssessment} />
       <Stack.Screen name="FinishNEOTestSuccess" component={FinishNEOTestSuccess} />
+      <Stack.Screen name="ChapterwisePreparation" component={ChapterwisePreparation} />
       <Stack.Screen name="ReportScreen" component={ReportScreen} />
       <Stack.Screen name="LeaderboardScreen" component={LeaderboardScreen} />
       <Stack.Screen name="ChapterwisePreparationScreen" component={ChapterwisePreparationScreen} />
+      <Stack.Screen name="CurrentChapters" component={CurrentChapters} />
       <Stack.Screen name="ProfileDetails" component={ProfileDetails} />
       <Stack.Screen name="AppGuideScreen" component={AppGuideScreen} />
       <Stack.Screen name="SuppportScreen" component={SuppportScreen} />

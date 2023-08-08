@@ -159,7 +159,7 @@ const data = [
             {
                 story_id: 1,
                 story_image:
-                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjORKvjcbMRGYPR3QIs3MofoWkD4wHzRd_eg&usqp=CAU',
+                    'https://upload.wikimedia.org/wikipedia/commons/b/b6/Image_created_with_a_mobile_phone.png',
                 swipeText: 'Custom swipe text for this story',
                 onPress: () => console.log('story 1 swiped'),
             },
@@ -270,16 +270,16 @@ const NewStory = () => {
     // };
 
     const updateSeenStories = ({ story: { story_id } }) => {
-    setSeenStories((prevSet) => {
-      prevSet.add(story_id);
-      if (prevSet.size === 4) {
-        setAllStoriesSeen(true);
-      } else {
-        setAllStoriesSeen(false);
-      }
-      return prevSet;
-    });
-  };
+        setSeenStories((prevSet) => {
+            prevSet.add(story_id);
+            if (prevSet.size === 4) {
+                setAllStoriesSeen(true);
+            } else {
+                setAllStoriesSeen(false);
+            }
+            return prevSet;
+        });
+    };
 
 
 

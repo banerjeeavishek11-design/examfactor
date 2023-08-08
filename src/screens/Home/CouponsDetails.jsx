@@ -22,10 +22,7 @@ const CouponsDetails = () => {
     }, [])
 
     useEffect(() => {
-        // console.log("showCouponDetails", showCouponDetails);
-        // console.log("Discount Value:", showCouponDetails.discountValue?.discountValue);
-        // console.log("Minimum Cart Value:", showCouponDetails.discountValue?.minimumCartValue);
-      }, [showCouponDetails]);
+    }, [showCouponDetails]);
 
     const backToHomeScreen = () => {
         navigation.goBack()
@@ -40,7 +37,13 @@ const CouponsDetails = () => {
             console.log('couponErrorFromCouponDetails', error)
         }
     }
-// console.log("showCouponDetails",showCouponDetails.discountValue.discountValue)
+
+    
+    const copyCoupunCode = (copyCode) => {
+        console.log("copyCode", copyCode)
+    }
+
+
     return (
         <View style={[Layout.container]}>
             <View style={[Layout.paddingForFullScreen, { paddingBottom: '1%' }]}>
@@ -62,12 +65,14 @@ const CouponsDetails = () => {
                     <View style={styles.offersCard}>
                         <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                             <Image source={require('../../theme/assets/images/percentage.png')} style={{ width: 20, height: 20 }} />
-                            <View style={{ width: '85%' }}>
+                            <View style={{ width: '90%' }}>
                                 <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, }]}>{showCouponDetails.code}</Text>
-                                    <Image source={require('../../theme/assets/images/copy.png')} style={{ width: 20, height: 20 }} />
+                                    <TouchableOpacity onPress={() => copyCoupunCode(showCouponDetails.code)}>
+                                        <Image source={require('../../theme/assets/images/copy.png')} style={{ width: 20, height: 20 }} />
+                                    </TouchableOpacity>
                                 </View>
-                                <View style={{ width: '85%', marginTop: '2%' }}>
+                                <View style={{ width: '70%', marginTop: '0%' }}>
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Get {showCouponDetails.discountValue?.discountValue}% on total payable bill up to Rs. {showCouponDetails.discountValue?.minimumCartValue}</Text>
                                 </View>
                             </View>

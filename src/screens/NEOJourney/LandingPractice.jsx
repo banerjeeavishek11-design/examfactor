@@ -56,7 +56,7 @@ const LandingPractice = () => {
               <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>Chapter-wise preparation</Text>
               <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Work on all or just your weak chapters identified in the NEO journey</Text>
             </View>
-            <TouchableOpacity style={[styles.enrollBtn, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]}>
+            <TouchableOpacity style={[styles.enrollBtn, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]} onPress={()=>navigation.navigate('ChapterwisePreparation')}>
               <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonBackgroundColor }]}>START CHAPTER-WISE</Text>
               <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
             </TouchableOpacity>
