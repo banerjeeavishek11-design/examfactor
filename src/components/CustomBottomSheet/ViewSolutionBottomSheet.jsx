@@ -36,6 +36,12 @@ const ViewSolutionBottomSheet = ({ visible, setVisible }) => {
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
+            <TouchableOpacity
+              onPress={handleSlideDown}
+              style={{ position: "absolute", top: "-35", left: "98%" }}
+            >
+              <AntDesign name="close" size={24} color="white" />
+            </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
                 style={styles.slideIndicator}
@@ -152,7 +158,7 @@ const ViewSolutionBottomSheet = ({ visible, setVisible }) => {
                       { color: Colors.white },
                     ]}
                   >
-                    {'Insights'.toLocaleUpperCase()}
+                    {"Insights".toLocaleUpperCase()}
                   </Text>
                 </View>
                 <View style={[styles.cardContainer, styles.insightContainer]}>
@@ -186,7 +192,7 @@ const ViewSolutionBottomSheet = ({ visible, setVisible }) => {
                         { color: Colors.white, textTransform: "uppercase" },
                       ]}
                     >
-                      {'Solution'.toLocaleUpperCase()}
+                      {"Solution".toLocaleUpperCase()}
                     </Text>
                   </View>
                   <View
