@@ -5,7 +5,7 @@ import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { Badge } from 'react-native-paper';
 import { ScrollView } from 'react-native-gesture-handler';
-import { ChapterStepper } from '../../components';
+import { UnitProgressChapterStepper, CurrentChapterWiseStepper } from '../../components';
 
 
 const CurrentChapters = () => {
@@ -65,8 +65,8 @@ const CurrentChapters = () => {
                         </TouchableOpacity>
                     </View>
                 </View>
-                <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-                    <View style={[Layout.row, { marginTop: '2%', marginBottom: '2%', paddingBottom: '6%' }]}>
+                <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} >
+                    <View style={[Layout.row, { marginTop: '2%', marginBottom: '0%', paddingBottom: '1%' }]}>
                         {buttons.map((button) => (
                             <TouchableOpacity
                                 key={button.id}
@@ -90,44 +90,20 @@ const CurrentChapters = () => {
                         ))}
                     </View>
                 </ScrollView>
-                <ScrollView>
-                    <View style={{ paddingBottom: '30%', marginTop: '2%' }}>
-                        <View style={[Layout.fullWidth, Layout.paddingForCard,Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor,borderRadius: 14 }]}>
-                            <ChapterStepper />
-                        </View>
-                        <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, height: '300', borderRadius: 14,marginTop:'4%' }]}>
-
-                        </View>
-                    </View>
-
-                </ScrollView>
             </View>
-            {/* <View style={{ backgroundColor: '#100C17', padding: '2%', paddingLeft: '1%', paddingRight: '1%', height: 150 }}>
-                <View style={[Layout.row, Layout.justifyContentBetween]}>
-                    <TouchableOpacity
-                        style={[
-                            styles.previousAndNextBtn,
-                            Layout.alignItemsCenter,
-                            Layout.row,
-                            Layout.justifyContentCenter,
-                            { backgroundColor: Colors.CardBackgroundColor }
-                        ]}
-                    >
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white, marginLeft: '6%' }]}>Save & mark for review</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        style={[
-                            styles.previousAndNextBtn,
-                            Layout.alignItemsCenter,
-                            Layout.row,
-                            Layout.justifyContentCenter,
-                            { backgroundColor: Colors.CardBackgroundColor }
-                        ]}
-                    >
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { color: Colors.white }]}>Mark for review & next</Text>
-                    </TouchableOpacity>
-                </View>
-            </View> */}
+
+            <ScrollView contentContainerStyle={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
+                {/* <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, paddingTop: 0, borderRadius: 14 }]}> */}
+                    <CurrentChapterWiseStepper />
+                {/* </View> */}
+            </ScrollView>
+
+            <View style={[styles.buttomView, { backgroundColor: Colors.bottomTabBackgroundColor, }]}>
+                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Estimated test time: 45 mins 30 secs</Text>
+                <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} >
+                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>START JOURNEY</Text>
+                </TouchableOpacity>
+            </View>
         </View>
     )
 }
@@ -163,12 +139,21 @@ const styles = StyleSheet.create({
         height: 1,
         backgroundColor: '#0B0B18',
     },
-    previousAndNextBtn: {
-        width: '49%',
+    buttomView: {
+        height: 110,
+        borderTopWidth: 1,
+        padding: '4%',
+    },
+    enrollBtn: {
         height: 48,
-        borderRadius: 9,
-        marginTop: '2%',
-        justifyContent: 'center',
+        borderRadius: 7,
+        backgroundColor: Colors.buttonBackgroundColor,
+        paddingLeft: 20,
+        paddingRight: 20,
+        marginTop: 10,
         alignItems: 'center',
+        justifyContent: 'center',
+        width: '100%'
+
     },
 })

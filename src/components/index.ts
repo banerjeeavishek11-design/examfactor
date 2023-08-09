@@ -13,7 +13,8 @@ export { default as EditProfileDetailsBottomSheet } from './CustomBottomSheet/Ed
 export { default as EditAcademicDetailsBottomSheet } from './CustomBottomSheet/EditAcademicDetailsBottomSheet';
 export { default as RateUsBotttomSheet } from './CustomBottomSheet/RateUsBottomSheet'
 export { default as Circularprogressbar } from './CircularProgressBar/Circularprogressbar';
-export { default as ChapterStepper } from './Stepper/ChapterStepper';
+export { default as UnitProgressChapterStepper } from './Stepper/UnitProgressChapterStepper';
+export { default as CurrentChapterWiseStepper } from './Stepper/CurrentChapterWiseStepper';
 export { default as SubjectDetailsCarousel } from './Carousel/SubjectDetailsCarousel';
 export { default as TestimonialsCarousel } from './Carousel/TestimonialsCarousel';
 export { default as Blogscarousel } from './Carousel/Blogscarousel';

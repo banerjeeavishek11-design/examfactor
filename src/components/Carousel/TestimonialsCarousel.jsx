@@ -13,7 +13,7 @@ const filledStar = 'star';
 const emptyStar = 'star-o';
 const starSize = 15;
 const starColor = '#FFAB48';
-// const rating = 2.5
+
 
 export default function App() {
     const { Layout, Images, Fonts } = useTheme();
