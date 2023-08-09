@@ -10,6 +10,9 @@ import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { ScrollView } from "react-native-gesture-handler";
+import OptionCard from "../OptionCard/OptionCard";
+import { color } from "react-native-elements/dist/helpers";
+import { useState } from "react";
 
 const insightData = [
   { id: 1, title: "Difficulty Level", value: "Easy" },
@@ -20,6 +23,32 @@ const insightData = [
 
 const ViewSolutionBottomSheet = ({ visible, setVisible }) => {
   const { Layout, Images, Fonts } = useTheme();
+  const [solutions, setSolutions] = useState([
+    {
+      title: "Hint 1",
+      isActive: true,
+      solution: `Coulomb, unit of electric charge in the metre-kilogram-second-ampere system, the basis of the SI system of physical units. It is abbreviated as C.`,
+    },
+    {
+      title: "Step 1",
+      isActive: false,
+      solution: `It is abbreviated as C. The coulomb is defined as the quantity of electricity transported in one second by a current of one ampere.`,
+    },
+  ]);
+  const [solutionVal, setSolutionVal] = useState(solutions[0].solution);
+
+  const handleSolutionBtn = (title) => {
+    let activeSolution = "";
+    const temp = solutions.map((val) => {
+      if (val.title === title) {
+        activeSolution = val.solution;
+        val.isActive = true;
+      } else val.isActive = false;
+      return val;
+    });
+    setSolutions(temp);
+    setSolutionVal(activeSolution);
+  };
 
   const handleSlideDown = () => {
     setVisible(false);
@@ -66,87 +95,43 @@ const ViewSolutionBottomSheet = ({ visible, setVisible }) => {
                 </Text>
               </View>
               <View>
-                <TouchableOpacity style={{ marginTop: "3%" }}>
+                <View>
+                  <TouchableOpacity style={{ marginTop: "3%" }}>
+                    <OptionCard
+                      optionNum={"D"}
+                      optionValue={"None of the above"}
+                      type={"incorrect"}
+                    />
+                  </TouchableOpacity>
                   <View
                     style={[
-                      styles.SectionStyle,
-                      {
-                        borderColor: Colors.othersProgressbarColor,
-                      },
+                      styles.cardContainer,
+                      { padding: 15, marginBottom: 15, marginTop: 5 },
                     ]}
                   >
-                    <View style={[Layout.row]}>
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.white, flex: 1, marginLeft: "8%" },
-                        ]}
-                      >
-                        D
-                      </Text>
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.white, flex: 10 },
-                        ]}
-                      >
-                        None of the above
-                      </Text>
-                    </View>
-                    <Image
-                      style={[
-                        styles.imageStyle,
-                        {
-                          tintColor: Colors.othersProgressbarColor,
-                        },
-                      ]}
-                      source={Images.report.cross}
-                      resizeMode={"contain"}
-                    />
+                    <Text
+                      style={{
+                        color: Colors.othersProgressbarColor,
+                        paddingBottom: 8,
+                      }}
+                    >
+                      Incorrect Answer
+                    </Text>
+                    <Text
+                      style={[Fonts.fontSizeSmall, { color: Colors.white }]}
+                    >
+                      Unit of electric charge in the
+                      metre-kilogram-second-ampere system, the basis of the SI
+                      system of physical units.
+                    </Text>
                   </View>
-                </TouchableOpacity>
+                </View>
                 <TouchableOpacity>
-                  <View
-                    style={[
-                      styles.SectionStyle,
-                      {
-                        borderColor: Colors.correctAnswerColor,
-                      },
-                    ]}
-                  >
-                    <View style={[Layout.row]}>
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.white, flex: 1, marginLeft: "8%" },
-                        ]}
-                      >
-                        A
-                      </Text>
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.white, flex: 10 },
-                        ]}
-                      >
-                        Electric Dipole
-                      </Text>
-                    </View>
-                    <Image
-                      style={[
-                        styles.imageStyle,
-                        {
-                          tintColor: Colors.correctAnswerColor,
-                        },
-                      ]}
-                      source={Images.report.tick}
-                      resizeMode={"contain"}
-                    />
-                  </View>
+                  <OptionCard
+                    optionNum={"A"}
+                    optionValue={"Electric Dipole"}
+                    type={"correct"}
+                  />
                 </TouchableOpacity>
               </View>
               <View style={{ marginTop: 31 }}>
@@ -158,7 +143,7 @@ const ViewSolutionBottomSheet = ({ visible, setVisible }) => {
                       { color: Colors.white },
                     ]}
                   >
-                    {"Insights".toLocaleUpperCase()}
+                    INSIGHTS
                   </Text>
                 </View>
                 <View style={[styles.cardContainer, styles.insightContainer]}>
@@ -189,23 +174,57 @@ const ViewSolutionBottomSheet = ({ visible, setVisible }) => {
                       style={[
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightLarge,
-                        { color: Colors.white, textTransform: "uppercase" },
+                        { color: Colors.white },
                       ]}
                     >
-                      {"Solution".toLocaleUpperCase()}
+                      SOLUTION
                     </Text>
                   </View>
                   <View
                     style={[styles.cardContainer, styles.solutionContainer]}
                   >
+                    <ScrollView
+                      horizontal={true}
+                      style={{
+                        flexDirection: "row",
+                        marginBottom: 15,
+                      }}
+                    >
+                      {solutions.map((val) => (
+                        <TouchableOpacity
+                          onPress={() => handleSolutionBtn(val.title)}
+                          key={val.title}
+                          style={[
+                            styles.TabButton,
+                            Layout.alignItemsCenter,
+                            Layout.justifyContentCenter,
+                            {
+                              padding: 10,
+                              borderWidth: 1,
+                              borderColor: val.isActive
+                                ? Colors.buttonTextColor
+                                : "1px solid rgba(255, 255, 255, 0.40);",
+                              backgroundColor:
+                                Colors.categoryScreenbuttonBackgroundColor,
+                            },
+                          ]}
+                        >
+                          <Text
+                            style={{
+                              color: val.isActive
+                                ? Colors.buttonTextColor
+                                : Colors.textGray,
+                            }}
+                          >
+                            {val.title}
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </ScrollView>
                     <Text
                       style={[Fonts.fontSizeSmall, { color: Colors.white }]}
                     >
-                      Coulomb, unit of electric charge in the
-                      metre-kilogram-second-ampere system, the basis of the SI
-                      system of physical units. It is abbreviated as C. The
-                      coulomb is defined as the quantity of electricity
-                      transported in one second by a current of one ampere.
+                      {solutionVal}
                     </Text>
                   </View>
                 </View>
@@ -267,18 +286,6 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignSelf: "center",
   },
-  SectionStyle: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    borderWidth: 1,
-    width: "100%",
-    height: 50,
-    borderRadius: 10,
-    margin: 6,
-    marginLeft: 0,
-    paddingRight: "6%",
-  },
   imageStyle: {
     width: 25,
     height: 25,
@@ -315,5 +322,13 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     flexDirection: "row",
     justifyContent: "center",
+  },
+  TabButton: {
+    width: 73,
+    height: 42,
+    borderRadius: 12,
+    paddingHorizontal: 15,
+    marginRight: 15,
+    borderWidth: 1,
   },
 });
