@@ -1,15 +1,13 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image } from "react-native";
 import React, { useState } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
+import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
 import { OptionCard, Timer } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
-import Downarrow from "react-native-vector-icons/FontAwesome";
 import Tripledot from "react-native-vector-icons/Entypo";
 import { sampleQuestion } from "./SampleQuestion";
 import { ScrollView } from "react-native-gesture-handler";
-import MathJax from "react-native-mathjax";
 import {
   FinishNEOJourneyBottomSheet,
   ViewSolutionBottomSheet,
@@ -92,6 +90,56 @@ const DiagnosticAssessment = () => {
 
   const getOptionNum = (index) => {
     return index === 0 ? "A" : index === 1 ? "B" : index === 2 ? "C" : "D";
+  };
+
+  const getInsights = () => {
+    return [
+      {
+        id: 1,
+        title: "Difficulty Level",
+        value: currentQuestion.difficultyLevel,
+      },
+      {
+        id: 2,
+        title: "Total user attempts",
+        value: currentQuestion.totalUserAttempts,
+      },
+      { id: 3, title: "Got it right", value: currentQuestion.gotRight },
+      { id: 4, title: "Time spent", value: "1 min 10 secs" },
+    ];
+  };
+
+  const getIncorrectOption = () => {
+    if (optionType === "incorrect") {
+      let idx = 0;
+      const ans = currentQuestion.answerChoices.filter((val, index) => {
+        if (val.id === checkEdAnswer) {
+          idx = index;
+          return val;
+        }
+      })[0];
+      return {
+        type: optionType,
+        optionNum: getOptionNum(idx),
+        optionValue: ans.answerChoiceContents[0].data,
+      };
+    }
+    return null;
+  };
+
+  const getCorrectOption = () => {
+    let idx = 0;
+    const ans = currentQuestion.answerChoices.filter((val, index) => {
+      if (val.correct) {
+        idx = index;
+        return val;
+      }
+    })[0];
+    return {
+      type: 'correct',
+      optionNum: getOptionNum(idx),
+      optionValue: ans.answerChoiceContents[0].data,
+    };
   };
 
   return (
@@ -387,6 +435,12 @@ const DiagnosticAssessment = () => {
       <ViewSolutionBottomSheet
         visible={viewSolution}
         setVisible={setViewSolution}
+        type={optionType}
+        reason={currentQuestion.incorrectReason}
+        insights={getInsights()}
+        solutionData={currentQuestion.solutions}
+        correctOption={getCorrectOption()}
+        incorrectOption={getIncorrectOption()}
       />
     </View>
   );

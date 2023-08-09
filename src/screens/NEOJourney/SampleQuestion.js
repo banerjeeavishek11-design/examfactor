@@ -9,6 +9,19 @@ export const sampleQuestion = {
       questionCategoryCode: "M",
       classStandardType: "CLS-10",
       marks: 1,
+      difficultyLevel: "Easy",
+      totalUserAttempts: "45",
+      gotRight: "67%",
+      incorrectReason: `Unit of electric charge in the
+      metre-kilogram-second-ampere system, the basis of the SI
+      system of physical units.`,
+      solutions: [
+        {
+          title: "Hint 1",
+          content:
+            "Coulomb, unit of electric charge in the metre-kilogram-second-ampere system, the basis of the SI system of physical units. It is abbreviated as C.",
+        },
+      ],
       questionContents: [
         {
           data: "Who is called ‘the father of endocrinology’?",

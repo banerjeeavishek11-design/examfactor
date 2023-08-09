@@ -11,7 +11,6 @@ import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { ScrollView } from "react-native-gesture-handler";
 import OptionCard from "../OptionCard/OptionCard";
-import { color } from "react-native-elements/dist/helpers";
 import { useState } from "react";
 
 const insightData = [
@@ -21,27 +20,36 @@ const insightData = [
   { id: 4, title: "Time spent", value: "1 min 10 secs" },
 ];
 
-const ViewSolutionBottomSheet = ({ visible, setVisible }) => {
+const ViewSolutionBottomSheet = ({
+  visible,
+  setVisible,
+  type,
+  reason,
+  insights,
+  solutionData,
+  correctOption,
+  incorrectOption,
+}) => {
   const { Layout, Images, Fonts } = useTheme();
   const [solutions, setSolutions] = useState([
     {
       title: "Hint 1",
       isActive: true,
-      solution: `Coulomb, unit of electric charge in the metre-kilogram-second-ampere system, the basis of the SI system of physical units. It is abbreviated as C.`,
+      content: `Coulomb, unit of electric charge in the metre-kilogram-second-ampere system, the basis of the SI system of physical units. It is abbreviated as C.`,
     },
     {
       title: "Step 1",
       isActive: false,
-      solution: `It is abbreviated as C. The coulomb is defined as the quantity of electricity transported in one second by a current of one ampere.`,
+      content: `It is abbreviated as C. The coulomb is defined as the quantity of electricity transported in one second by a current of one ampere.`,
     },
   ]);
-  const [solutionVal, setSolutionVal] = useState(solutions[0].solution);
+  const [solutionVal, setSolutionVal] = useState(solutions[0].content);
 
   const handleSolutionBtn = (title) => {
     let activeSolution = "";
     const temp = solutions.map((val) => {
       if (val.title === title) {
-        activeSolution = val.solution;
+        activeSolution = val.content;
         val.isActive = true;
       } else val.isActive = false;
       return val;
