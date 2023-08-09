@@ -290,7 +290,9 @@ const DiagnosticAssessment = () => {
           style={[
             Layout.row,
             { margin: 12, marginLeft: 0, paddingTop: 0, paddingBottom: 0 },
+            { opacity: checkEdAnswer ? 1 : 0.4 },
           ]}
+          pointerEvents={checkEdAnswer ? "view" : "none"}
         >
           <TouchableOpacity
             style={[Layout.row, Layout.alignItemsCenter]}
