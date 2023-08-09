@@ -216,55 +216,6 @@ const DiagnosticAssessment = () => {
                   optionNum={getOptionNum(index)}
                   optionValue={item.answerChoiceContents[0].data}
                 />
-                {/* <View
-                  style={[
-                    styles.SectionStyle,
-                    {
-                      borderColor: isRadioSelected(item.id)
-                        ? selectedBorderColor
-                        : "1px solid rgba(255, 255, 255, 0.2);",
-                    },
-                  ]}
-                >
-                  <View style={[Layout.row]}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white, flex: 1, marginLeft: "5%" },
-                      ]}
-                    >
-                      {index === 0
-                        ? "A"
-                        : index === 1
-                        ? "B"
-                        : index === 2
-                        ? "C"
-                        : "D"}{" "}
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white, flex: 10 },
-                      ]}
-                    >
-                      {item.answerChoiceContents[0].data}
-                    </Text>
-                  </View>
-                  {checkEdAnswer === item.id ? (
-                    <Image
-                      style={{
-                        width: 15,
-                        height: 15,
-                        top: -1,
-                        tintColor: Colors.correctAnswerColor,
-                      }}
-                      source={Images.assessment.viewInstructions}
-                      resizeMode={"contain"}
-                    />
-                  ) : null}
-                </View> */}
               </TouchableOpacity>
               {checkEdAnswer === item.id ? (
                 <Text
@@ -292,7 +243,7 @@ const DiagnosticAssessment = () => {
             { margin: 12, marginLeft: 0, paddingTop: 0, paddingBottom: 0 },
             { opacity: checkEdAnswer ? 1 : 0.4 },
           ]}
-          pointerEvents={checkEdAnswer ? "view" : "none"}
+          pointerEvents={checkEdAnswer ? "auto" : "none"}
         >
           <TouchableOpacity
             style={[Layout.row, Layout.alignItemsCenter]}
