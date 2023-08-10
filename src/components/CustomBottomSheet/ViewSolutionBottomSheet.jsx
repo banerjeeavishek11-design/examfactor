@@ -29,21 +29,17 @@ const ViewSolutionBottomSheet = ({
   solutionData,
   correctOption,
   incorrectOption,
+  nextQuestion,
 }) => {
   const { Layout, Images, Fonts } = useTheme();
-  const [solutions, setSolutions] = useState([
-    {
-      title: "Hint 1",
-      isActive: true,
-      content: `Coulomb, unit of electric charge in the metre-kilogram-second-ampere system, the basis of the SI system of physical units. It is abbreviated as C.`,
-    },
-    {
-      title: "Step 1",
-      isActive: false,
-      content: `It is abbreviated as C. The coulomb is defined as the quantity of electricity transported in one second by a current of one ampere.`,
-    },
-  ]);
-  const [solutionVal, setSolutionVal] = useState(solutions[0].content);
+  const [solutions, setSolutions] = useState(() =>
+    solutionData.map((val, index) => {
+      if (index == 0) val.isActive = true;
+      else val.isActive = false;
+      return val;
+    })
+  );
+  const [solutionVal, setSolutionVal] = useState(solutionData[0].content);
 
   const handleSolutionBtn = (title) => {
     let activeSolution = "";
@@ -96,48 +92,57 @@ const ViewSolutionBottomSheet = ({
                   style={[
                     Fonts.fontSizeRegular,
                     Fonts.fontWeightLarge,
-                    { color: Colors.othersProgressbarColor },
+                    {
+                      color:
+                        type === "correct"
+                          ? Colors.correctAnswerColor
+                          : Colors.othersProgressbarColor,
+                    },
                   ]}
                 >
-                  Your answer is incorrect!
+                  Your answer is {type === "correct" ? "correct" : "incorrect"}!
                 </Text>
               </View>
               <View>
-                <View>
-                  <TouchableOpacity style={{ marginTop: "3%" }}>
-                    <OptionCard
-                      optionNum={"D"}
-                      optionValue={"None of the above"}
-                      type={"incorrect"}
-                    />
-                  </TouchableOpacity>
-                  <View
-                    style={[
-                      styles.cardContainer,
-                      { padding: 15, marginBottom: 15, marginTop: 5 },
-                    ]}
-                  >
-                    <Text
-                      style={{
-                        color: Colors.othersProgressbarColor,
-                        paddingBottom: 8,
-                      }}
-                    >
-                      Incorrect Answer
-                    </Text>
-                    <Text
-                      style={[Fonts.fontSizeSmall, { color: Colors.white }]}
-                    >
-                      Unit of electric charge in the
-                      metre-kilogram-second-ampere system, the basis of the SI
-                      system of physical units.
-                    </Text>
+                {type === "incorrect" && (
+                  <View>
+                    <TouchableOpacity style={{ marginTop: "3%" }}>
+                      <OptionCard
+                        optionNum={incorrectOption.optionNum}
+                        optionValue={incorrectOption.optionValue}
+                        type={"incorrect"}
+                      />
+                    </TouchableOpacity>
+                    {reason && (
+                      <View
+                        style={[
+                          styles.cardContainer,
+                          { padding: 15, marginBottom: 15, marginTop: 5 },
+                        ]}
+                      >
+                        <Text
+                          style={{
+                            color: Colors.othersProgressbarColor,
+                            paddingBottom: 8,
+                          }}
+                        >
+                          Incorrect Answer
+                        </Text>
+                        <Text
+                          style={[Fonts.fontSizeSmall, { color: Colors.white }]}
+                        >
+                          {reason}
+                        </Text>
+                      </View>
+                    )}
                   </View>
-                </View>
-                <TouchableOpacity>
+                )}
+                <TouchableOpacity
+                  style={{ marginTop: type === "correct" ? "3%" : 0 }}
+                >
                   <OptionCard
-                    optionNum={"A"}
-                    optionValue={"Electric Dipole"}
+                    optionNum={correctOption.optionNum}
+                    optionValue={correctOption.optionValue}
                     type={"correct"}
                   />
                 </TouchableOpacity>
@@ -155,7 +160,7 @@ const ViewSolutionBottomSheet = ({
                   </Text>
                 </View>
                 <View style={[styles.cardContainer, styles.insightContainer]}>
-                  {insightData.map((val, index) => (
+                  {insights.map((val, index) => (
                     <View
                       key={val.id}
                       style={[
@@ -191,44 +196,46 @@ const ViewSolutionBottomSheet = ({
                   <View
                     style={[styles.cardContainer, styles.solutionContainer]}
                   >
-                    <ScrollView
-                      horizontal={true}
-                      style={{
-                        flexDirection: "row",
-                        marginBottom: 15,
-                      }}
-                    >
-                      {solutions.map((val) => (
-                        <TouchableOpacity
-                          onPress={() => handleSolutionBtn(val.title)}
-                          key={val.title}
-                          style={[
-                            styles.TabButton,
-                            Layout.alignItemsCenter,
-                            Layout.justifyContentCenter,
-                            {
-                              padding: 10,
-                              borderWidth: 1,
-                              borderColor: val.isActive
-                                ? Colors.buttonTextColor
-                                : "1px solid rgba(255, 255, 255, 0.40);",
-                              backgroundColor:
-                                Colors.categoryScreenbuttonBackgroundColor,
-                            },
-                          ]}
-                        >
-                          <Text
-                            style={{
-                              color: val.isActive
-                                ? Colors.buttonTextColor
-                                : Colors.textGray,
-                            }}
+                    {solutions.length > 1 && (
+                      <ScrollView
+                        horizontal={true}
+                        style={{
+                          flexDirection: "row",
+                          marginBottom: 15,
+                        }}
+                      >
+                        {solutions.map((val) => (
+                          <TouchableOpacity
+                            onPress={() => handleSolutionBtn(val.title)}
+                            key={val.title}
+                            style={[
+                              styles.TabButton,
+                              Layout.alignItemsCenter,
+                              Layout.justifyContentCenter,
+                              {
+                                padding: 10,
+                                borderWidth: 1,
+                                borderColor: val.isActive
+                                  ? Colors.buttonTextColor
+                                  : "1px solid rgba(255, 255, 255, 0.40);",
+                                backgroundColor:
+                                  Colors.categoryScreenbuttonBackgroundColor,
+                              },
+                            ]}
                           >
-                            {val.title}
-                          </Text>
-                        </TouchableOpacity>
-                      ))}
-                    </ScrollView>
+                            <Text
+                              style={{
+                                color: val.isActive
+                                  ? Colors.buttonTextColor
+                                  : Colors.textGray,
+                              }}
+                            >
+                              {val.title}
+                            </Text>
+                          </TouchableOpacity>
+                        ))}
+                      </ScrollView>
+                    )}
                     <Text
                       style={[Fonts.fontSizeSmall, { color: Colors.white }]}
                     >
@@ -243,7 +250,10 @@ const ViewSolutionBottomSheet = ({
                 paddingTop: 20,
               }}
             >
-              <TouchableOpacity style={styles.nextQuesBtn}>
+              <TouchableOpacity
+                style={styles.nextQuesBtn}
+                onPress={nextQuestion}
+              >
                 <Text
                   style={[
                     Fonts.fontSizeTiny,

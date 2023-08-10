@@ -82,6 +82,7 @@ const DiagnosticAssessment = () => {
     setCheckedAnswer(false);
     setSelected(null);
     isCheckAnswerEnabled();
+    setOptionType("normal");
   };
 
   const handleViewSolution = () => {
@@ -441,6 +442,7 @@ const DiagnosticAssessment = () => {
         solutionData={currentQuestion.solutions}
         correctOption={getCorrectOption()}
         incorrectOption={getIncorrectOption()}
+        nextQuestion={nextQuestion}
       />
     </View>
   );

@@ -12,14 +12,17 @@ export const sampleQuestion = {
       difficultyLevel: "Easy",
       totalUserAttempts: "45",
       gotRight: "67%",
-      incorrectReason: `Unit of electric charge in the
-      metre-kilogram-second-ampere system, the basis of the SI
-      system of physical units.`,
+      incorrectReason: `Unit of electric charge in the metre-kilogram-second-ampere system, the basis of the SI system of physical units.`,
       solutions: [
         {
           title: "Hint 1",
           content:
             "Coulomb, unit of electric charge in the metre-kilogram-second-ampere system, the basis of the SI system of physical units. It is abbreviated as C.",
+        },
+        {
+          title: "Hint 2",
+          content:
+            "It is abbreviated as C. The coulomb is defined as the quantity of electricity transported in one second by a current of one ampere.",
         },
       ],
       questionContents: [
