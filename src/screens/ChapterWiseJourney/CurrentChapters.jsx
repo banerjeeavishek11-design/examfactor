@@ -1,37 +1,66 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native'
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { Badge } from 'react-native-paper';
 import { ScrollView } from 'react-native-gesture-handler';
-import { UnitProgressChapterStepper, CurrentChapterWiseStepper } from '../../components';
+import {CurrentChapterWiseStepper } from '../../components';
 
+let buttonId;
 
 const CurrentChapters = () => {
     const { Layout, Images, Fonts, Common } = useTheme();
     const navigation = useNavigation();
     const [coinCount, setCoinCount] = useState(200);
+    const [chapteData, setChapterData] = useState([])
+
+
     const [buttons, setButtons] = useState([
-        { id: 3, text: 'All Areas', active: true },
-        { id: 4, text: 'Weak Areas', active: false },
-        { id: 5, text: 'Strong Areas', active: false },
-        { id: 6, text: 'Chemistry', active: false },
-        { id: 7, text: 'Chemistry', active: false },
+        { id: 1, text: 'All Areas', active: true },
+        { id: 2, text: 'Weak Areas', active: false },
+        { id: 3, text: 'Strong Areas', active: false },
+        { id: 4, text: 'Chemistry', active: false },
+        { id: 5, text: 'Chemistry', active: false },
     ]);
+
+    const data = [
+        { id: 1, chapterName: 'Introduction to Electric Field', completedStatus: 1 },
+        { id: 2, chapterName: 'Drift of electrons & origin of resistance', observation: 'strong', completedStatus: 1 },
+        { id: 3, chapterName: 'Electric current and voltage', observation: 'strong', completedStatus: 1 },
+        { id: 4, chapterName: 'Resistivity, and Ohms law', completedStatus: 1, observation: 'weak' },
+        { id: 5, chapterName: 'Electric power and DC circuits', completedStatus: 1, observation: 'weak' },
+        { id: 6, chapterName: 'Combination of cells', completedStatus: 0, observation: 'weak' },
+        { id: 7, chapterName: 'Resistivity, and Ohms law', completedStatus: 0, observation: 'strong' },
+        { id: 8, chapterName: 'Combination of cells', completedStatus: 0, observation: 'strong', },
+    ]
+
+    useEffect(() => {
+        handleButtonPress(1)
+    }, [])
 
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     };
 
     const handleButtonPress = (id) => {
-        setButtons((prevButtons) =>
-            prevButtons.map((button) => ({
-                ...button,
-                active: button.id === id,
-            }))
-        );
+        setButtons(buttons.map((item) => ({
+            ...item,
+            active: item.id === id,
+        })))
+        if (id == 1) {
+            setChapterData(data)
+        }
+        else if (id == 2) {
+            setChapterData(data.filter((ele) => ele.observation === 'weak'))
+        }
+        else if (id == 3) {
+            setChapterData(data.filter((ele) => ele.observation === 'strong'))
+        }
+        buttonId = id
+        console.log(buttonId)
     };
+
     return (
         <View style={[Layout.container]}>
             <View style={[Layout.paddingForFullScreen]}>
@@ -93,15 +122,12 @@ const CurrentChapters = () => {
             </View>
 
             <ScrollView contentContainerStyle={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
-                {/* <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, paddingTop: 0, borderRadius: 14 }]}> */}
-                    <CurrentChapterWiseStepper />
-                {/* </View> */}
+                <CurrentChapterWiseStepper data={chapteData} />
             </ScrollView>
-
             <View style={[styles.buttomView, { backgroundColor: Colors.bottomTabBackgroundColor, }]}>
                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Estimated test time: 45 mins 30 secs</Text>
-                <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} >
-                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>START JOURNEY</Text>
+                <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} onPress={() => navigation.navigate('ChapterWiseJourneyInstructions')}>
+                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>START PRACTICE</Text>
                 </TouchableOpacity>
             </View>
         </View>

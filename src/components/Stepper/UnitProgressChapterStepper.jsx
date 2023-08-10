@@ -91,3 +91,5 @@ const styles = StyleSheet.create({
 
 
 
+{/* <View style={[styles.stepperBoxVerticalLine, { backgroundColor: ele.completedStatus === 1 && arr.filter((ele) => (ele.completedStatus === 1)).length - 1 ? "#3DD598" : "#4E4E58" }]}>
+</View> */}

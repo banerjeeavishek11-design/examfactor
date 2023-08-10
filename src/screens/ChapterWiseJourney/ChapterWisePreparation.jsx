@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native'
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
@@ -8,7 +8,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Fontisto from 'react-native-vector-icons/Fontisto';
-import FontAwesome5Icon from 'react-native-vector-icons/FontAwesome5';
+import { MakePaymentBottomSheet } from '../../components'
 
 
 const ChapterWiseJourney = () => {
@@ -16,6 +16,8 @@ const ChapterWiseJourney = () => {
     const navigation = useNavigation();
     const [coinCount, setCoinCount] = useState(200);
     const [searchQuery, setSearchQuery] = React.useState('');
+    const [showSearchItem, setShowSearchItem] = useState(true)
+    const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false)
 
     const [buttons, setButtons] = useState([
         { id: 3, text: 'Physics', active: true },
@@ -30,7 +32,7 @@ const ChapterWiseJourney = () => {
             name: 'MOCKS',
             buttonDetails: [
                 { id: 1, title: 'C1: Electric Current', timeSubTitle: 'Estimated time: 12 hours', subTitle: '4 strong & 5 weak areas identified with NEO' },
-                { id: 2, title: 'C2: Electric Field', timeSubTitle: 'Estimated time: 10 hours', subTitle: '4 strong & 5 weak areas identified with NEO' },
+                // { id: 2, title: 'C2: Electric Field', timeSubTitle: 'Estimated time: 10 hours', subTitle: '4 strong & 5 weak areas identified with NEO' },
                 // { id: 3, title: 'C2: Electric Field', timeSubTitle: 'Estimated time: 10 hours', subTitle: '4 strong & 5 weak areas identified with NEO' },
                 // { id: 4, title: 'C2: Electric Field', timeSubTitle: 'Estimated time: 10 hours', subTitle: '4 strong & 5 weak areas identified with NEO' },
                 // { id: 5, title: 'C2: Electric Field', timeSubTitle: 'Estimated time: 10 hours', subTitle: '4 strong & 5 weak areas identified with NEO' },
@@ -44,7 +46,10 @@ const ChapterWiseJourney = () => {
             name: 'Physics',
             buttonDetails: [
                 { id: 1, title: 'C1: Electric Current', timeSubTitle: 'Estimated time: 12 hours', subTitle: '4 strong & 5 weak areas identified with NEO' },
+                { id: 2, title: 'C2: Electric Field', timeSubTitle: 'Estimated time: 10 hours', subTitle: '4 strong & 5 weak areas identified with NEO' },
+                { id: 2, title: 'C2: Electric Field', timeSubTitle: 'Estimated time: 10 hours', subTitle: '4 strong & 5 weak areas identified with NEO' },
                 { id: 2, title: 'C2: Electric Field', timeSubTitle: 'Estimated time: 10 hours', subTitle: '4 strong & 5 weak areas identified with NEO' }
+
             ]
         },
     }
@@ -62,10 +67,11 @@ const ChapterWiseJourney = () => {
         );
     };
 
-    const onSearchChapters = (query) => {
-        setSearchQuery(query)
+    const onSearchChapters = (searchData) => {
+        setSearchQuery(searchData)
+        setShowSearchItem(searchData)
+        console.log(searchData)
     }
-    console.log(searchQuery)
 
     return (
         <View style={[Layout.container]}>
@@ -138,26 +144,32 @@ const ChapterWiseJourney = () => {
                 </View>
                 <ScrollView>
                     <View style={{ paddingBottom: '50%' }}>
-                        <View style={[{ paddingTop: '0%', }]}>
-                            {commonButtons.MOCKS.buttonDetails.map((ele) =>
-                                <View key={ele.id}>
-                                    <CommonButton
-                                        title={ele.title}
-                                        subTitle={ele.subTitle}
-                                        timeSubTitle={ele.timeSubTitle}
-                                        icon={<AntDesign name="arrowright" color={'#27D4FA'} size={25} style={{ top: "-14" }} />}
-                                        titleColor={Colors.white}
-                                        timeSubTitleColor={Colors.streakTextColor}
-                                        subTitleColor={Colors.mocksSubTitleColor}
-                                        onPress={() => navigation.navigate('CurrentChapters')}
-                                    />
-                                </View>
-                            )}
-                        </View>
-                        <View >
+                        {searchQuery === showSearchItem ? (
+                            null
+                        ) : (
+                            <View style={[{ paddingTop: '0%', }]}>
+                                {commonButtons.MOCKS.buttonDetails.map((ele) =>
+                                    <View key={ele.id}>
+                                        <CommonButton
+                                            title={ele.title}
+                                            subTitle={ele.subTitle}
+                                            timeSubTitle={ele.timeSubTitle}
+                                            icon={<AntDesign name="arrowright" color={'#27D4FA'} size={25} style={{ top: "-14" }} />}
+                                            titleColor={Colors.white}
+                                            timeSubTitleColor={Colors.streakTextColor}
+                                            subTitleColor={Colors.mocksSubTitleColor}
+                                            onPress={() => navigation.navigate('CurrentChapters')}
+                                        />
+                                    </View>
+                                )}
+                            </View>
+                        )}
+
+
+                        <View>
                             <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '5%' }]}>
                                 <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, opacity: Opacity.opacity }]}>GET UNLIMITED ACCESS</Text>
-                                <TouchableOpacity>
+                                <TouchableOpacity onPress={() => setmakePaymentBottomSheetVisible(true)}>
                                     <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>UPGRADE NOW</Text>
                                 </TouchableOpacity>
                             </View>
@@ -177,6 +189,7 @@ const ChapterWiseJourney = () => {
                     </View>
                 </ScrollView>
             </View>
+            <MakePaymentBottomSheet setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible} makePaymentBottomSheetVisible={makePaymentBottomSheetVisible} />
         </View>
     )
 }

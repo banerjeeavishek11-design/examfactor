@@ -65,7 +65,6 @@ const Questions = (props) => {
         return selected === value;
     };
 
-
     const saveAndMarkForReview = (questionId, answerId, currentIndex) => {
         let obj = { questionId: questionId, answerId: answerId, questionIndex: currentIndex, state: 'REVIEW' }
         let lastQuestionIndex = sampleQuestion.questionsData.length - 1
@@ -83,6 +82,8 @@ const Questions = (props) => {
     const markForReviewAndNext = () => {
         console.log('data2')
     }
+
+    console.log(selected)
 
     const saveAndNextQuestion = (questionId, answerId, currentIndex) => {
         let obj = { questionId: questionId, answerId: answerId, questionIndex: currentIndex, state: 'SELECTANDSAVE' }
@@ -156,7 +157,7 @@ const Questions = (props) => {
                             </View>
                         </TouchableOpacity>
                     ))}
-                     {/* <Toast ref={(ref) => { Toast.setRef(ref) }} /> */}
+                    {/* <Toast ref={(ref) => { Toast.setRef(ref) }} /> */}
                     <FinishAssessmentBottomSheet finishAssessmentBottomSheet={finishAssessmentBottomSheet} setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet} />
                     <QuestionGridBottomSheet questionGridBottomSheet={questionGridBottomSheet} setQuestionGridBottomSheet={setQuestionGridBottomSheet} />
                     <BookmarkAndReportBottomSheet bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet} setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet} />

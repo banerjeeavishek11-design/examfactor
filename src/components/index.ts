@@ -27,6 +27,7 @@ export { default as Reportcharts } from './Charts/ReportsChart';
 export { default as BookmarkQuestionsFilterBottomsheet } from './CustomBottomSheet/BookmarkQuestionsFilterBottomsheet';
 export { default as ResendOTPBotomSheet } from './CustomBottomSheet/ResendOTPBottomSheet';
 export { default as GetVoucherBottomSheet } from './CustomBottomSheet/GetVoucherBottomSheet';
+export { default as MakePaymentBottomSheet } from './CustomBottomSheet/MakePaymentBottomSheet';
 export { default as FinishNEOJourneyBottomSheet } from './CustomBottomSheet/FinishNEOJourneyBottomSheet';
 export { default as AssessmentGeneralInstructionsBottomSheet } from './CustomBottomSheet/AssessmentGeneralInstructionsBottomSheet';
 export { default as Bellshape } from './BottomTab/Bellshape';

@@ -6,19 +6,20 @@ import { useTheme } from '../../hooks';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { Colors, Opacity } from '../../theme/Variables';
 
-const data = [
-    { id: 1, chapterName: 'Introduction to Electric Field', completedStatus: 1 },
-    { id: 2, chapterName: 'Drift of electrons & origin of resistance', observation: 'strong', completedStatus: 1 },
-    { id: 3, chapterName: 'Electric current and voltage', observation: 'strong', completedStatus: 1 },
-    { id: 4, chapterName: 'Resistivity, and Ohms law', completedStatus: 1 },
-    { id: 5, chapterName: 'Electric power and DC circuits', completedStatus: 0 },
-    { id: 6, chapterName: 'Combination of cells', completedStatus: 0 },
-    { id: 7, chapterName: 'Resistivity, and Ohms law', completedStatus: 0 },
-    { id: 8, chapterName: 'Combination of cells', completedStatus: 0 },
-]
+// const data = [
+//     { id: 1, chapterName: 'Introduction to Electric Field', completedStatus: 1 },
+//     { id: 2, chapterName: 'Drift of electrons & origin of resistance', observation: 'strong', completedStatus: 1 },
+//     { id: 3, chapterName: 'Electric current and voltage', observation: 'strong', completedStatus: 1 },
+//     { id: 4, chapterName: 'Resistivity, and Ohms law', completedStatus: 1 },
+//     { id: 5, chapterName: 'Electric power and DC circuits', completedStatus: 1 },
+//     { id: 6, chapterName: 'Combination of cells', completedStatus: 0 },
+//     { id: 7, chapterName: 'Resistivity, and Ohms law', completedStatus: 0 },
+//     { id: 8, chapterName: 'Combination of cells', completedStatus: 0 },
+// ]
 
-const ChapterWiseStepper = () => {
+const ChapterWiseStepper = (props) => {
     const { Layout, Images, Fonts } = useTheme();
+    const { data } = props
 
     return (
         <View>
@@ -33,7 +34,7 @@ const ChapterWiseStepper = () => {
                                             <AntDesign name="check" color={'black'} size={15} />
                                         </View>
                                     ) : (
-                                        <View style={[styles.stepperBox, { borderColor: ele.completedStatus === 0 ? '#4E4E58' : '#3DD598', backgroundColor: ele.completedStatus === 1 ? '#3DD598' : '', }]}>
+                                        <View style={[styles.stepperBox, { borderColor: ele.completedStatus === 0 ? '#4E4E58' : '#3DD598', backgroundColor: ele.completedStatus === 0 ? '#222230' : '#3DD598', }]}>
                                         </View>
                                     )}
                                     <View>
@@ -68,7 +69,7 @@ const ChapterWiseStepper = () => {
                     )}
                 </View>
             </View>
-
+            {/* 
             <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%' }]}>
                 <View style={[{ display: 'flex', marginTop: '3%' }, Layout.col]} >
                     {data.map((ele, index, arr) =>
@@ -89,6 +90,7 @@ const ChapterWiseStepper = () => {
                                             </View>
                                         ) : null}
                                     </View>
+
                                 </View>
                                 {index == 0 ? (
                                     <View style={[Layout.row, Layout.justifyContentBetween, { width: '100%' }]}>
@@ -109,7 +111,7 @@ const ChapterWiseStepper = () => {
                         </View>
                     )}
                 </View>
-            </View>
+            </View> */}
 
         </View>
     )
@@ -131,9 +133,8 @@ const styles = StyleSheet.create({
         height: 40,
         backgroundColor: '#3DD598',
     },
-    stepperText: {
-        textAlign: 'justify'
-    },
+
+
     checkBox: {
         width: 16,
         height: 16,

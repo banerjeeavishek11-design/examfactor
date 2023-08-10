@@ -110,7 +110,7 @@ const DiagnosticAssessment = () => {
                     })}
                     {currentQuestion.answerChoices.map((item, index) => (
                         <View key={item.id}>
-                            <TouchableOpacity onPress={() => handleClick(item.id)} style={{ marginTop: '3%' }}>
+                            <TouchableOpacity onPress={() => handleClick(item.id)} style={{ marginTop: '3%' }} >
                                 <View style={[styles.SectionStyle,
                                 { borderColor: isRadioSelected(item.id) ? selectedBorderColor : "1px solid rgba(255, 255, 255, 0.2);" },]}>
                                     <View style={[Layout.row]}>
@@ -132,14 +132,14 @@ const DiagnosticAssessment = () => {
                         </View>
                     ))}
                 </ScrollView>
-                <View style={[Layout.row, { margin: 12, marginLeft: 0, paddingTop: 0, paddingBottom: 0 }]}>
-                    <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter]}>
+                <View style={[Layout.row, { margin: 12, marginLeft: 0, paddingTop: 0, paddingBottom: 0, }]} >
+                    <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter]} disabled={!isCheckAnswerEnabled()}>
                         <Image
                             style={{ width: 15, height: 15, top: -1, tintColor: Colors.streakTextColor }}
                             source={Images.assessment.viewInstructions}
                             resizeMode={'contain'}
                         />
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightTiny, { color: Colors.white, marginLeft: '8%' }]}>View Solution</Text>
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightTiny, { color: Colors.white, marginLeft: '8%', opacity: isCheckAnswerEnabled() ? 1 : 0.5, }]}>View Solution</Text>
                     </TouchableOpacity>
                     <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter, { marginLeft: '6%' }]} onPress={() => handleClick('')}>
                         <Image

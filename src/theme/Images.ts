@@ -116,6 +116,9 @@ export default function ({ }: ThemeVariables) {
       percentile: require('./assets/images/Percentile.png'),
       cross: require('./assets/images/cross.png'),
       tick: require('./assets/images/rightmark.png')
+    },
+    chapterWiseJourney:{
+      instructions:require('./assets/images/chapterwiseinstructions.png')
     }
   };
 }

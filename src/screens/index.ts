@@ -31,6 +31,7 @@ export { default as DiagnosticAssessment } from './NEOJourney/DiagnosticAssessme
 export { default as FinishNEOTestSuccess } from './NEOJourney/FinishNEOTestSuccess';
 export { default as ChapterwisePreparation } from './ChapterWiseJourney/ChapterWisePreparation';
 export { default as CurrentChapters } from './ChapterWiseJourney/CurrentChapters';
+export { default as ChapterWiseJourneyInstructions } from './ChapterWiseJourney/ChapterWiseJourneyInstruction';
 export { default as ProfileDetails } from './Profile/ProfileDetails';
 export { default as SuppportScreen } from './Profile/SupportScreen';
 export { default as AppGuideScreen } from './Profile/AppGuideScreen';
