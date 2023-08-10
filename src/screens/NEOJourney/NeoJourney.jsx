@@ -3,7 +3,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
-import { Circularprogressbar, ChapterStepper } from '../../components';
+import { Circularprogressbar, ChapterStepper, ProgressGamify } from '../../components';
 import { Colors, Opacity } from '../../theme/Variables'
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Badge, Provider } from 'react-native-paper';
@@ -175,7 +175,9 @@ const NeoJourney = () => {
                             </View>
                         </View>
                         <View>
-                            {activeButton === 'button1' && <Text style={{ color: 'white' }}>Map</Text>}
+                            {activeButton === 'button1' && <Text style={{ color: 'white' }}>
+                                <ProgressGamify />
+                                </Text>}
                             {activeButton === 'button2' &&
                                 <View>
                                     <ChapterStepper />

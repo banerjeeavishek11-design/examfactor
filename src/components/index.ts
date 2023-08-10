@@ -29,3 +29,4 @@ export { default as GetVoucherBottomSheet } from './CustomBottomSheet/GetVoucher
 export { default as FinishNEOJourneyBottomSheet } from './CustomBottomSheet/FinishNEOJourneyBottomSheet';
 export { default as AssessmentGeneralInstructionsBottomSheet } from './CustomBottomSheet/AssessmentGeneralInstructionsBottomSheet';
 export { default as Bellshape } from './BottomTab/Bellshape';
+export { default as ProgressGamify } from './Stepper/ProgressGamify';
