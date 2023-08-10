@@ -73,6 +73,7 @@ export const calculateProgressArea = (progress, pathSegment) => {
   const backwardArray = [];
 
   let point = pathSegment[0];
+
   forwardArray.push(point.outer);
   backwardArray.push(point.inner);
 
