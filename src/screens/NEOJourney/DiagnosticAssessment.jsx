@@ -110,7 +110,7 @@ const DiagnosticAssessment = () => {
                     })}
                     {currentQuestion.answerChoices.map((item, index) => (
                         <View key={item.id}>
-                            <TouchableOpacity onPress={() => handleClick(item.id)} style={{ marginTop: '3%' }} >
+                            <TouchableOpacity onPress={() => handleClick(item.id)} style={{ marginTop: '3%' }}>
                                 <View style={[styles.SectionStyle,
                                 { borderColor: isRadioSelected(item.id) ? selectedBorderColor : "1px solid rgba(255, 255, 255, 0.2);" },]}>
                                     <View style={[Layout.row]}>

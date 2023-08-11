@@ -3,9 +3,11 @@ import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image } from '
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 
 const MakePaymentBottomSheet = (props) => {
+    const navigation = useNavigation();
     const { setmakePaymentBottomSheetVisible, makePaymentBottomSheetVisible } = props;
     const { Layout, Images, Fonts } = useTheme();
     const [selectedPlan, setSelectedPlan] = useState(null);
@@ -59,7 +61,7 @@ const MakePaymentBottomSheet = (props) => {
                         </View>
 
                         <View style={{ justifyContent: 'flex-end', marginTop: '10%' }}>
-                            <TouchableOpacity style={[styles.button]}>
+                            <TouchableOpacity style={[styles.button]} onPress={() => navigation.navigate('PayNowScreen')}>
                                 <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>MAKE PAYMENT</Text>
                             </TouchableOpacity>
                         </View>

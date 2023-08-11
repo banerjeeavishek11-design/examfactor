@@ -19,12 +19,8 @@ const windowWidth = Dimensions.get('window').width;
 
 const ChapterWiseJourneyInstruction = () => {
     const { Layout, Images, Fonts } = useTheme();
-    const [coinCount, setCoinCount] = useState(200);
     const navigation = useNavigation();
 
-    const goToCoinScreen = () => {
-        navigation.navigate('Coins');
-    }
     return (
         <View style={styles.container}>
             <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />

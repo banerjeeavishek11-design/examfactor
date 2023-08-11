@@ -58,7 +58,6 @@ const CurrentChapters = () => {
             setChapterData(data.filter((ele) => ele.observation === 'strong'))
         }
         buttonId = id
-        console.log(buttonId)
     };
 
     return (

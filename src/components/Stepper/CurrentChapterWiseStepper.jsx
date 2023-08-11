@@ -56,11 +56,11 @@ const ChapterWiseStepper = (props) => {
 
                                 ) : (
                                     <View style={[Layout.row,]}>
-                                        <View style={{ marginLeft: '5%', top: '-3' }}>
+                                        <View style={{ marginLeft: '5%', }}>
                                             <Text style={[styles.stepperText, Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: ele.completedStatus === 1 ? '#3DD598' : '#96A7AF' }]}>{ele.chapterName}</Text>
                                         </View>
                                         {ele.observation === 'strong' ? (
-                                            <AntDesign name="star" color={'#FFAB48'} size={16} style={{ top: '-3', marginLeft: '2%' }} />
+                                            <AntDesign name="star" color={'#FFAB48'} size={16} style={{ marginLeft: '2%' }} />
                                         ) : null}
                                     </View>
                                 )}
