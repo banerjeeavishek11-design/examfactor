@@ -1,72 +1,147 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native'
-import React, { useState } from 'react'
-import { Colors, Opacity } from '../../theme/Variables'
-import { useTheme } from '../../hooks';
-import { useNavigation } from '@react-navigation/native';
-import { Timer } from '../../components';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import Downarrow from 'react-native-vector-icons/FontAwesome';
-import Tripledot from 'react-native-vector-icons/Entypo';
-import { sampleQuestion } from './SampleQuestion';
-import { ScrollView } from 'react-native-gesture-handler';
-import MathJax from 'react-native-mathjax'
-import { FinishNEOJourneyBottomSheet } from '../../components';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from "react-native";
+import React, { useState } from "react";
+import { Colors } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useNavigation } from "@react-navigation/native";
+import { OptionCard, Timer } from "../../components";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import Tripledot from "react-native-vector-icons/Entypo";
+import { sampleQuestion } from "./SampleQuestion";
+import { ScrollView } from "react-native-gesture-handler";
+import {
+  FinishNEOJourneyBottomSheet,
+  ViewSolutionBottomSheet,
+} from "../../components";
 
 const DiagnosticAssessment = () => {
-    const { Layout, Images, Fonts } = useTheme();
-    const navigation = useNavigation();
+  const { Layout, Images, Fonts } = useTheme();
+  const navigation = useNavigation();
 
-    let getQuestionData = sampleQuestion.questionsData
+  let getQuestionData = sampleQuestion.questionsData;
 
-    const [selected, setSelected] = useState(null);
-    const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-    const [selectedBorderColor, setSelectedBorderColor] = useState('#27D4FA');
-    const [checkEdAnswer, setCheckedAnswer] = useState()
-    const [finishNEOJourneyBottomSheetVisible, setfinishNEOJourneyBottomSheetVisible] = useState(false);
+  const [selected, setSelected] = useState(null);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [optionType, setOptionType] = useState("normal");
+  const [checkEdAnswer, setCheckedAnswer] = useState();
+  const [
+    finishNEOJourneyBottomSheetVisible,
+    setfinishNEOJourneyBottomSheetVisible,
+  ] = useState(false);
+  const [viewSolution, setViewSolution] = useState(false);
 
-    const currentQuestion = getQuestionData[currentQuestionIndex];
+  const currentQuestion = getQuestionData[currentQuestionIndex];
 
-    const handleClick = (id) => {
-        setSelected(id);
-        setSelectedBorderColor('#27D4FA');
-    };
+  const handleClick = (id) => {
+    if (selected) return;
+    setSelected(id);
+    setOptionType("selected");
+  };
 
-    const isRadioSelected = (value) => {
-        return selected === value;
-    };
+  const handleClearResponse = () => {
+    setSelected("");
+    setCheckedAnswer("");
+    setOptionType("selected");
+  };
 
-    const saveAndNextQuestion = () => {
-        let lastQuestionIndex = sampleQuestion.questionsData.length - 1
-        if (lastQuestionIndex == currentQuestionIndex) {
-            setCurrentQuestionIndex(currentQuestionIndex);
-        }
-        else {
-            setCurrentQuestionIndex(currentQuestionIndex + 1);
-        }
-    };
+  const isRadioSelected = (value) => {
+    return selected === value;
+  };
 
-    const isCheckAnswerEnabled = () => {
-        return selected !== null;
-    };
-
-    const handleCheckAnswer = (ansId) => {
-        setSelectedBorderColor('#3DD598');
-        // console.log("dataId", ansId)
-        setCheckedAnswer(ansId)
-    };
-
-    const nextQuestion = () => {
-        let lastQuestionIndex = sampleQuestion.questionsData.length - 1
-        if (lastQuestionIndex == currentQuestionIndex) {
-            setCurrentQuestionIndex(currentQuestionIndex);
-        }
-        else {
-            setCurrentQuestionIndex(currentQuestionIndex + 1);
-        }
-        setCheckedAnswer(false)
-        setSelected(null)
-        isCheckAnswerEnabled()
+  const saveAndNextQuestion = () => {
+    let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
+    if (lastQuestionIndex == currentQuestionIndex) {
+      setCurrentQuestionIndex(currentQuestionIndex);
+    } else {
+      setCurrentQuestionIndex(currentQuestionIndex + 1);
     }
+  };
+
+  const isCheckAnswerEnabled = () => {
+    return selected !== null;
+  };
+
+  const handleCheckAnswer = (ansId) => {
+    const selectedAns = currentQuestion.answerChoices.filter(
+      (ans) => ans.id === ansId
+    );
+    if (selectedAns[0].correct) {
+      setOptionType("correct");
+    } else {
+      setOptionType("incorrect");
+    }
+    setCheckedAnswer(ansId);
+  };
+
+  const nextQuestion = () => {
+    let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
+    if (lastQuestionIndex == currentQuestionIndex) {
+      setCurrentQuestionIndex(currentQuestionIndex);
+    } else {
+      setCurrentQuestionIndex(currentQuestionIndex + 1);
+    }
+    setCheckedAnswer(false);
+    setSelected(null);
+    isCheckAnswerEnabled();
+    setOptionType("normal");
+  };
+
+  const handleViewSolution = () => {
+    setViewSolution(true);
+  };
+
+  const getOptionNum = (index) => {
+    return index === 0 ? "A" : index === 1 ? "B" : index === 2 ? "C" : "D";
+  };
+
+  const getInsights = () => {
+    return [
+      {
+        id: 1,
+        title: "Difficulty Level",
+        value: currentQuestion.difficultyLevel,
+      },
+      {
+        id: 2,
+        title: "Total user attempts",
+        value: currentQuestion.totalUserAttempts,
+      },
+      { id: 3, title: "Got it right", value: currentQuestion.gotRight },
+      { id: 4, title: "Time spent", value: "1 min 10 secs" },
+    ];
+  };
+
+  const getIncorrectOption = () => {
+    if (optionType === "incorrect") {
+      let idx = 0;
+      const ans = currentQuestion.answerChoices.filter((val, index) => {
+        if (val.id === checkEdAnswer) {
+          idx = index;
+          return val;
+        }
+      })[0];
+      return {
+        type: optionType,
+        optionNum: getOptionNum(idx),
+        optionValue: ans.answerChoiceContents[0].data,
+      };
+    }
+    return null;
+  };
+
+  const getCorrectOption = () => {
+    let idx = 0;
+    const ans = currentQuestion.answerChoices.filter((val, index) => {
+      if (val.correct) {
+        idx = index;
+        return val;
+      }
+    })[0];
+    return {
+      type: 'correct',
+      optionNum: getOptionNum(idx),
+      optionValue: ans.answerChoiceContents[0].data,
+    };
+  };
 
     return (
         <View style={[Layout.container]}>
@@ -132,14 +207,14 @@ const DiagnosticAssessment = () => {
                         </View>
                     ))}
                 </ScrollView>
-                <View style={[Layout.row, { margin: 12, marginLeft: 0, paddingTop: 0, paddingBottom: 0, }]} >
-                    <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter]} disabled={!isCheckAnswerEnabled()}>
+                <View style={[Layout.row, { margin: 12, marginLeft: 0, paddingTop: 0, paddingBottom: 0 }]}>
+                    <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter]}>
                         <Image
                             style={{ width: 15, height: 15, top: -1, tintColor: Colors.streakTextColor }}
                             source={Images.assessment.viewInstructions}
                             resizeMode={'contain'}
                         />
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightTiny, { color: Colors.white, marginLeft: '8%', opacity: isCheckAnswerEnabled() ? 1 : 0.5, }]}>View Solution</Text>
+                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightTiny, { color: Colors.white, marginLeft: '8%' }]}>View Solution</Text>
                     </TouchableOpacity>
                     <TouchableOpacity style={[Layout.row, Layout.alignItemsCenter, { marginLeft: '6%' }]} onPress={() => handleClick('')}>
                         <Image
@@ -207,7 +282,7 @@ const DiagnosticAssessment = () => {
     )
 }
 
-export default DiagnosticAssessment
+export default DiagnosticAssessment;
 
 const styles = StyleSheet.create({
     button: {
@@ -252,6 +327,6 @@ const styles = StyleSheet.create({
         bottom: 0,
         width: '100%',
         paddingBottom: 8,
-
+        
     },
 })
