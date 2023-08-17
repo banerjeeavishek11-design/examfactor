@@ -35,8 +35,13 @@ const ProgressGamify = ({ chaptersList }) => {
   const { Images } = useTheme();
   const [chapters, setChapters] = React.useState(chaptersList);
   const [arrowPosition, setArrowPosition] = React.useState({
-    top: 30,
-    left: 175,
+    top: -10,
+    left: 165,
+    transform: [{ rotate: "-20deg" }],
+  });
+  const [flagPosition, setFlagPosition] = React.useState({
+    top: 55,
+    left: 180,
   });
   const initialPosition = {
     top: 55,
@@ -45,6 +50,10 @@ const ProgressGamify = ({ chaptersList }) => {
   const secondPosition = {
     top: 110,
     left: 120,
+  };
+  const flagInitialPosition = {
+    top: 55,
+    left: 180,
   };
   const [area, setArea] = React.useState("");
 
@@ -89,16 +98,68 @@ const ProgressGamify = ({ chaptersList }) => {
   };
 
   const calculateArrowPosition = () => {
-    if (!chapters[0].completed) return;
-    for (let i = 0; i < chapters.length; i++) {
-      if (i > 0 && !chapters[i].completed) {
-        setArrowPosition({
-          top: chapters[i].top - 25,
-          left: chapters[i].left - 30,
-        });
-        break;
+    if (chapters[chapters.length - 1].completed) return;
+    if (chapters[0].isStarted && !chapters[0].completed) {
+      setArrowPosition({
+        top: 30,
+        left: 175,
+      });
+    } else {
+      for (let i = 1; i < chapters.length; i++) {
+        if (chapters[i].isStarted && !chapters[i].completed) {
+          setArrowPosition({
+            top: chapters[i].top - 25,
+            left: chapters[i].left - 30,
+          });
+          break;
+        }
       }
     }
+  };
+
+  const calculateLastPosition = () => {
+    const deltaVertical = 70;
+    const deltaHorizontal = 20;
+    const len = chapters.length - 1;
+    let top = flagInitialPosition.top;
+    let left = 0;
+    let left1 = flagInitialPosition.left;
+    let left2 = flagInitialPosition.left - 10;
+    if (chapters.length == 1) {
+      left = left1;
+    } else if (chapters.length == 2) {
+      left = left2;
+    } else {
+      for (let i = 0; i < chapters.length - 2; i++) {
+        if (i % 2 != 0) {
+          left = left2 + deltaHorizontal;
+          left2 = left;
+        } else {
+          left = left1 - deltaHorizontal;
+          left1 = left;
+        }
+      }
+    }
+    top = top + len * deltaVertical;
+    if (chapters[chapters.length - 1].completed) {
+      if (chapters.length % 2 == 0) {
+        setArrowPosition({
+          top: top - 15,
+          left: left - 50,
+          transform: [{ rotate: "-90deg" }],
+        });
+      } else {
+        setArrowPosition({
+          top: top - 15,
+          left: left,
+          transform: [{ rotate: "90deg" }],
+        });
+      }
+    }
+    setFlagPosition({
+      top,
+      left,
+    });
   };
 
   React.useEffect(() => {
@@ -109,6 +170,7 @@ const ProgressGamify = ({ chaptersList }) => {
 
   React.useEffect(() => {
     calculateArrowPosition();
+    calculateLastPosition();
   }, [chapters]);
 
   return (
@@ -136,10 +198,12 @@ const ProgressGamify = ({ chaptersList }) => {
                 position: "absolute",
                 top: val.top,
                 left: val.left,
+                zIndex: 5,
               },
             ]}
           >
             <ChapterSelect
+              isStarted={val.isStarted}
               isCompleted={val.completed}
               reverse={index % 2 !== 0}
               name={val.name}
@@ -170,6 +234,15 @@ const ProgressGamify = ({ chaptersList }) => {
             strokeDasharray="7 7"
           />
         </Svg>
+        <Image
+          style={[
+            styles.finishLine,
+            {
+              ...flagPosition,
+            },
+          ]}
+          source={Images.practiceJourney.finishFlag}
+        />
       </View>
     </>
   );
@@ -195,5 +268,11 @@ const styles = StyleSheet.create({
     height: 70,
     position: "absolute",
     zIndex: 10,
+  },
+  finishLine: {
+    width: 28,
+    height: 28,
+    position: "absolute",
+    zIndex: 5,
   },
 });

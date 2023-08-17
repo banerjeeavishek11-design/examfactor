@@ -71,6 +71,7 @@ export default function ({ }: ThemeVariables) {
       lockedIcon: require('../theme/assets/images/locked_icon.png'),
       completedIcon: require('../theme/assets/images/completed_icon.png'),
       startLine: require('../theme/assets/images/start_line.png'),
+      finishFlag: require('../theme/assets/images/finish_flag.png'),
     },
     homeScreen: {
       group: require('./assets/images/Group.png'),

@@ -2,25 +2,47 @@ import { StyleSheet, Text, View, Image } from "react-native";
 import React from "react";
 import { useTheme } from "../../hooks";
 import { Colors } from "../../theme/Variables";
+import { TouchableOpacity } from "react-native-gesture-handler";
 
-const ChapterSelect = ({ isCompleted, reverse, name }) => {
+const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
   const { Images } = useTheme();
+
+  const getColor = () => {
+    if (isStarted) return Colors.buttonTextColor;
+    else if (isCompleted) return Colors.thisWeekProgressbarColor;
+    else return Colors.white;
+  };
+
+  const buttonClick = () => {};
+
   if (reverse) {
     return (
       <View
         style={[
           styles.chapter,
           {
-            transform: [{ translateX: -100 }],
+            transform: [{ translateX: -75 }],
           },
         ]}
       >
-        <Text
-          style={[styles.chapterText, { paddingRight: 10 }]}
-          numberOfLines={3}
+        <TouchableOpacity
+          style={{
+            flexDirection: "row",
+            justifyContent: "flex-start",
+            alignItems: "flex-end",
+          }}
+          onPress={() => buttonClick()}
         >
-          {name}
-        </Text>
+          <Text
+            style={[
+              styles.chapterText,
+              { width: 70, paddingRight: 10, color: getColor() },
+            ]}
+            numberOfLines={3}
+          >
+            {name}
+          </Text>
+        </TouchableOpacity>
         <Image
           style={[styles.image]}
           source={
@@ -43,12 +65,7 @@ const ChapterSelect = ({ isCompleted, reverse, name }) => {
         ]}
       >
         <Image
-          style={[
-            styles.image,
-            {
-              paddingRight: 10,
-            },
-          ]}
+          style={[styles.image]}
           source={
             isCompleted
               ? Images.practiceJourney.completedIcon
@@ -60,7 +77,9 @@ const ChapterSelect = ({ isCompleted, reverse, name }) => {
           style={[
             styles.chapterText,
             {
-              paddingLeft: 10,
+              width: 70,
+              paddingLeft: 15,
+              color: getColor(),
             },
           ]}
           numberOfLines={3}
@@ -79,12 +98,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
   },
   chapterText: {
-    color: Colors.white,
     fontSize: 12,
   },
   image: {
     width: 20,
     height: 20,
-    zIndex: 5,
   },
 });
