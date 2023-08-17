@@ -40,9 +40,6 @@ const Instructions = ({ navigation }) => {
     const getAssessmentDataFromReduxForAssessment = useSelector((state) => state.assessmentData.assessmentsDataContainer)
     const [coinCount, setCoinCount] = useState(200);
 
-    const backToProductInfositeAfterEnrollmentScreen = () => {
-        navigation.navigate('ProductInfositeAfterEnroll', { productId });
-    }
     const goToCoinScreen = () => {
         navigation.navigate('Coins');
     }

@@ -64,7 +64,6 @@ const PayNowScreen = () => {
                         </TouchableOpacity>
                     </View> */}
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, opacity: Opacity.opacity }]}>₹ 2,199</Text>
                         <TouchableOpacity onPress={() => navigation.goBack()}>
                             <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>Switch Plan</Text>
@@ -125,7 +124,7 @@ const PayNowScreen = () => {
             <View style={{ justifyContent: 'flex-end', flex: 1 }}>
                 <View style={[styles.buttomView, { backgroundColor: '#1C1827', }]}>
                     <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} >
-                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>BUY NOW</Text>
+                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>BUY NOW</Text>
                     </TouchableOpacity>
                 </View>
             </View>

@@ -12,9 +12,9 @@ export { default as BookmarkAndReportBottomSheet } from "./CustomBottomSheet/Boo
 export { default as EditProfileDetailsBottomSheet } from "./CustomBottomSheet/EditProfileDetailsBottomSheet";
 export { default as EditAcademicDetailsBottomSheet } from "./CustomBottomSheet/EditAcademicDetailsBottomSheet";
 export { default as RateUsBotttomSheet } from "./CustomBottomSheet/RateUsBottomSheet";
+export { default as MakepaymentBottomSheet } from "./CustomBottomSheet/MakePaymentBottomSheet";
 export { default as Circularprogressbar } from "./CircularProgressBar/Circularprogressbar";
-// export { default as ChapterStepper } from "./Stepper/ChapterStepper";
-export { default as CurrentchapterStepper } from "./Stepper/CurrentChapterWiseStepper";
+export { default as CurrentChapterWiseStepper } from "./Stepper/CurrentChapterWiseStepper";
 export { default as UnitProgressChapterStepper } from "./Stepper/UnitProgressChapterStepper";
 export { default as SubjectDetailsCarousel } from "./Carousel/SubjectDetailsCarousel";
 export { default as TestimonialsCarousel } from "./Carousel/TestimonialsCarousel";
