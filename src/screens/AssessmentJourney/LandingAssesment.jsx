@@ -449,7 +449,10 @@ const LandingAssesment = () => {
 
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               {getProductDataFromReduxForProduct.map((item, index) => (
-                <TouchableOpacity key={index}>
+                <TouchableOpacity
+                  key={index}
+                  onPress={() => gotoProductInfositeBeforeEnrollScreen(item.id)}
+                >
                   <View style={[styles.card, Layout.paddingForCard]}>
                     {item.id === "1137011564733198336" ? (
                       <View style={styles.getRewardView}>
@@ -500,15 +503,10 @@ const LandingAssesment = () => {
                         Layout.display,
                         Layout.row,
                         Layout.alignItemsCenter,
-                        {marginTop:'6%'}
+                        { marginTop: "6%" },
                       ]}
                     >
-                      <View
-                        style={[
-                          Layout.row,
-                          Layout.alignItemsCenter,
-                        ]}
-                      >
+                      <View style={[Layout.row, Layout.alignItemsCenter]}>
                         <Image
                           style={{
                             width: 14,
@@ -730,7 +728,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 12,
-    marginLeft:'8%'
+    marginLeft: "8%",
   },
   content: {
     padding: 20,
