@@ -3,39 +3,38 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState } from 'react'
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
-import { Circularprogressbar, UnitProgressChapterStepper } from '../../components';
+import { Circularprogressbar, ChapterStepper } from '../../components';
 import { Colors, Opacity } from '../../theme/Variables'
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Badge, Provider } from 'react-native-paper';
 
 const NeoJourney = () => {
-    const { Layout, Images, Fonts } = useTheme();
-    const navigation = useNavigation();
-    const [coinCount, setCoinCount] = useState(200);
-    const progress = 10;
-    const [buttons, setButtons] = useState([
-        { id: 3, text: 'Physics', active: true },
-        { id: 4, text: 'Mathematics', active: false },
-        { id: 5, text: 'Chemistry', active: false },
-    ]);
-    const [activeButton, setActiveButton] = useState("button1");
+  const { Layout, Images, Fonts } = useTheme();
+  const navigation = useNavigation();
+  const [coinCount, setCoinCount] = useState(200);
+  const progress = 10;
+  const [buttons, setButtons] = useState([
+    { id: 3, text: "Physics", active: true },
+    { id: 4, text: "Mathematics", active: false },
+    { id: 5, text: "Chemistry", active: false },
+  ]);
+  const [activeButton, setActiveButton] = useState("button1");
 
-    const handleButtonPress = (id) => {
-        setButtons((prevButtons) =>
-            prevButtons.map((button) => ({
-                ...button,
-                active: button.id === id,
-            }))
-        );
-    };
+  const handleButtonPress = (id) => {
+    setButtons((prevButtons) =>
+      prevButtons.map((button) => ({
+        ...button,
+        active: button.id === id,
+      }))
+    );
+  };
 
-    const handleButtonClick = (buttonName) => {
-        setActiveButton(buttonName);
-    };
-    const goToCoinScreen = () => {
-        navigation.navigate('Coins');
-    };
-
+  const handleButtonClick = (buttonName) => {
+    setActiveButton(buttonName);
+  };
+  const goToCoinScreen = () => {
+    navigation.navigate("Coins");
+  };
 
     return (
         <View style={[Layout.container]}>
@@ -178,7 +177,7 @@ const NeoJourney = () => {
                             {activeButton === 'button1' && <Text style={{ color: 'white' }}>Map</Text>}
                             {activeButton === 'button2' &&
                                 <View>
-                                    <UnitProgressChapterStepper />
+                                    <ChapterStepper />
                                 </View>
                             }
                         </View>
@@ -199,112 +198,251 @@ const NeoJourney = () => {
                         </TouchableOpacity>
                     </View>
 
-                    <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, height: 100, borderRadius: 14, marginTop: '4%' }]}>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>You will earn</Text>
-                        <View style={[Layout.row, Layout.alignItemsCenter,{marginTop:'2%'}]}>
-                            <Image
-                                style={{ width: 16, height: 16, }}
-                                source={Images.header.coin}
-                                resizeMode={'contain'}
-                            />
-                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white,marginLeft:'2%' }]}>20 coins on chapter completion</Text>
-                        </View>
-                        <View style={[Layout.row, Layout.alignItemsCenter,{marginTop:'2%'}]}>
-                            <Image
-                                style={{ width: 16, height: 16, }}
-                                source={Images.header.coin}
-                                resizeMode={'contain'}
-                            />
-                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white,marginLeft:'2%' }]}>50 coins on unit completion</Text>
-                        </View>
-                    </View>
-
-
-                </View>
-            </ScrollView>
-            <View style={[styles.buttomView, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, { backgroundColor: Colors.bottomTabBackgroundColor, }]}>
-                <View style={[Layout.col, Layout.alignItemsCenter, Layout.justifyContentCenter,]}>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, }]}>Get unlimited access</Text>
-                    <View style={[Layout.rowCenter]}>
-                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, }]}>₹ 2,199</Text>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>  for 3 months</Text>
-                    </View>
-                </View>
-                <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} >
-                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>BUY NOW</Text>
-                </TouchableOpacity>
+          <View
+            style={[
+              Layout.fullWidth,
+              Layout.paddingForCard,
+              {
+                backgroundColor: Colors.CardBackgroundColor,
+                height: 100,
+                borderRadius: 14,
+                marginTop: "4%",
+              },
+            ]}
+          >
+            <Text
+              style={[
+                Fonts.fontSizeSmall,
+                Fonts.fontWeightSmall,
+                { color: Colors.white, opacity: Opacity.opacity },
+              ]}
+            >
+              You will earn
+            </Text>
+            <View
+              style={[Layout.row, Layout.alignItemsCenter, { marginTop: "2%" }]}
+            >
+              <Image
+                style={{ width: 16, height: 16 }}
+                source={Images.header.coin}
+                resizeMode={"contain"}
+              />
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, marginLeft: "2%" },
+                ]}
+              >
+                20 coins on chapter completion
+              </Text>
             </View>
+            <View
+              style={[Layout.row, Layout.alignItemsCenter, { marginTop: "2%" }]}
+            >
+              <Image
+                style={{ width: 16, height: 16 }}
+                source={Images.header.coin}
+                resizeMode={"contain"}
+              />
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, marginLeft: "2%" },
+                ]}
+              >
+                50 coins on unit completion
+              </Text>
+            </View>
+          </View>
         </View>
-    )
-}
+      </ScrollView>
+      <View
+        style={[
+          styles.buttomView,
+          Layout.row,
+          Layout.alignItemsCenter,
+          Layout.justifyContentBetween,
+          { backgroundColor: Colors.bottomTabBackgroundColor },
+        ]}
+      >
+        <View
+          style={[
+            Layout.col,
+            Layout.alignItemsCenter,
+            Layout.justifyContentCenter,
+          ]}
+        >
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightSmall,
+              { color: Colors.white },
+            ]}
+          >
+            Get unlimited access
+          </Text>
+          <View style={[Layout.rowCenter]}>
+            <Text
+              style={[
+                Fonts.fontSizeRegular,
+                Fonts.fontWeightLarge,
+                { color: Colors.white },
+              ]}
+            >
+              ₹ 2,199
+            </Text>
+            <Text
+              style={[
+                Fonts.fontSizeSmall,
+                Fonts.fontWeightSmall,
+                { color: Colors.white, opacity: Opacity.opacity },
+              ]}
+            >
+              {" "}
+              for 3 months
+            </Text>
+          </View>
+        </View>
+        <TouchableOpacity
+          style={[
+            styles.enrollBtn,
+            Layout.alignItemsCenter,
+            Layout.justifyContentCenter,
+            { backgroundColor: Colors.buttonBackgroundColor },
+          ]}
+        >
+          <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>
+            BUY NOW
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+};
 
-export default NeoJourney
+export default NeoJourney;
 
 const styles = StyleSheet.create({
-    button: {
-        height: 42,
-        borderRadius: 12,
-        backgroundColor: Colors.CardBackgroundColor,
-        paddingLeft: 22,
-        paddingRight: 22,
-        alignItems: 'center',
-        justifyContent: 'center',
-        margin: 6,
-        marginLeft: 0,
-        borderWidth: 1,
-        borderColor: Colors.CardBackgroundColor,
-    },
-    activeButton: {
-        borderColor: Colors.buttonBorderColor,
-    },
-    buttonText: {
-        color: Colors.white,
-        opacity: Opacity.opacity
-    },
-    activeButtonText: {
-        color: Colors.buttonBorderColor,
-    },
-    divider: {
-        height: 1,
-        backgroundColor: '#0B0B18',
-    },
-    unitProgressCard: {
-        width: '100%',
-        height: 'auto',
-        backgroundColor: Colors.CardBackgroundColor,
-        borderRadius: 14,
-        marginTop: '3%',
-        padding: '4%'
-    },
+  button: {
+    height: 42,
+    borderRadius: 12,
+    backgroundColor: Colors.CardBackgroundColor,
+    paddingLeft: 22,
+    paddingRight: 22,
+    alignItems: "center",
+    justifyContent: "center",
+    margin: 6,
+    marginLeft: 0,
+    borderWidth: 1,
+    borderColor: Colors.CardBackgroundColor,
+  },
+  activeButton: {
+    borderColor: Colors.buttonBorderColor,
+  },
+  buttonText: {
+    color: Colors.white,
+    opacity: Opacity.opacity,
+  },
+  activeButtonText: {
+    color: Colors.buttonBorderColor,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: "#0B0B18",
+  },
+  unitProgressCard: {
+    width: "100%",
+    height: "auto",
+    backgroundColor: Colors.CardBackgroundColor,
+    borderRadius: 14,
+    marginTop: "3%",
+    padding: "4%",
+  },
 
-    button1: {
-        borderColor: 'lightgray',
-        width: 50,
-        height: 50,
-        borderWidth: 1,
-        borderRadius: 15,
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginLeft: 10,
-    },
-    activeButton1: {
-        borderColor: '#27D4FA',
-    },
-    buttomView: {
-        height: 90,
-        borderTopRightRadius: 14,
-        borderTopLeftRadius: 14,
-        borderTopWidth: 1,
-        padding: '5%'
-    },
-    enrollBtn: {
-        height: 42,
-        borderRadius: 7,
-        backgroundColor: Colors.buttonBackgroundColor,
-        paddingLeft: 20,
-        paddingRight: 20,
-        alignItems: 'center',
-        justifyContent: 'center',
+  button1: {
+    borderColor: "lightgray",
+    width: 50,
+    height: 50,
+    borderWidth: 1,
+    borderRadius: 15,
+    alignItems: "center",
+    justifyContent: "center",
+    marginLeft: 10,
+  },
+  activeButton1: {
+    borderColor: "#27D4FA",
+  },
+  buttomView: {
+    height: 90,
+    borderTopRightRadius: 14,
+    borderTopLeftRadius: 14,
+    borderTopWidth: 1,
+    padding: "5%",
+  },
+  enrollBtn: {
+    height: 42,
+    borderRadius: 7,
+    backgroundColor: Colors.buttonBackgroundColor,
+    paddingLeft: 20,
+    paddingRight: 20,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+});
 
-    },
-})
+const chaptersList = [
+  {
+    id: 1,
+    name: "Electric flux",
+    completed: false,
+    isStarted: false,
+  },
+  {
+    id: 2,
+    name: "Electric field",
+    completed: false,
+    isStarted: false,
+  },
+  {
+    id: 3,
+    name: "Electric charges and their conservation",
+    completed: false,
+    isStarted: false,
+  },
+  {
+    id: 4,
+    name: "Electric potential",
+    completed: false,
+    isStarted: false,
+  },
+  // {
+  //   id: 5,
+  //   name: "something cool",
+  //   completed: true,
+  //   isStarted: false,
+  // },
+  // {
+  //   id: 6,
+  //   name: "something cool",
+  //   completed: true,
+  //   isStarted: false,
+  // },
+  // {
+  //   id: 7,
+  //   name: "something cool",
+  //   completed: true,
+  //   isStarted: false,
+  // },
+  // {
+  //   id: 8,
+  //   name: "something cool",
+  //   completed: false,
+  // },
+  // {
+  //   id: 9,
+  //   name: "something cool",
+  //   completed: false,
+  // },
+];
