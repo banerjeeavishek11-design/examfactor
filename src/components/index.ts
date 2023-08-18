@@ -31,3 +31,4 @@ export { default as AssessmentGeneralInstructionsBottomSheet } from "./CustomBot
 export { default as Bellshape } from "./BottomTab/Bellshape";
 export { default as ViewSolutionBottomSheet } from "./CustomBottomSheet/ViewSolutionBottomSheet";
 export { default as OptionCard } from "./OptionCard/OptionCard";
+export { default as ProgressGamify } from './Stepper/ProgressGamify';

@@ -67,7 +67,11 @@ export default function ({ }: ThemeVariables) {
       neoJourney: require('../theme/assets/images/neojourney.png'),
       neoInstructions: require('../theme/assets/images/neoinstructions.png'),
       practiceActive: require('../theme/assets/images/practiceactive.png'),
-      practiceInActive: require('../theme/assets/images/practiceinactive.png')
+      practiceInActive: require('../theme/assets/images/practiceinactive.png'),
+      lockedIcon: require('../theme/assets/images/locked_icon.png'),
+      completedIcon: require('../theme/assets/images/completed_icon.png'),
+      startLine: require('../theme/assets/images/start_line.png'),
+      finishFlag: require('../theme/assets/images/finish_flag.png'),
     },
     homeScreen: {
       group: require('./assets/images/Group.png'),
