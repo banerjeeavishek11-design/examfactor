@@ -32,9 +32,16 @@ const NeoJourney = () => {
   ]);
   const [activeButton, setActiveButton] = useState("button1");
 
-  const chapterList = [chaptersList1, chaptersList2, chaptersList3];
+  const chapterList = [
+    chaptersList1,
+    chaptersList2,
+    chaptersList3,
+    chaptersList4,
+  ];
   const [chapListIndex, setChapListIndex] = useState(0);
-  const [currentChapList, setCurrentChapList] = useState(chapterList[0]);
+  const [currentChapList, setCurrentChapList] = useState(
+    chapterList[chapListIndex]
+  );
 
   const handleButtonPress = (id) => {
     setButtons((prevButtons) =>
@@ -735,6 +742,20 @@ const chaptersList3 = [
   {
     id: 4,
     name: "Electric potential",
+    completed: true,
+    isStarted: false,
+  },
+];
+const chaptersList4 = [
+  {
+    id: 1,
+    name: "Electric flux",
+    completed: true,
+    isStarted: false,
+  },
+  {
+    id: 2,
+    name: "Electric field",
     completed: true,
     isStarted: false,
   },

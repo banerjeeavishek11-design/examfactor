@@ -180,12 +180,10 @@ const ProgressGamify = ({ chaptersList }) => {
     });
   };
 
-  // console.log("chap---", chaptersList);
   React.useEffect(() => {
-    const path = getPath(chapters.length, LeaderPathProperty);
+    const path = getPath(chaptersList.length, LeaderPathProperty);
     setArea(path);
     calculatePosition();
-    // console.log("chap>>>", chapters);
   }, [chaptersList]);
 
   React.useEffect(() => {
