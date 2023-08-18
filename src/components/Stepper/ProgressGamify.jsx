@@ -71,7 +71,7 @@ const ProgressGamify = ({ chaptersList }) => {
     let top = secondPosition.top;
     let left = 0;
     let right = 0;
-    const temp = chapters.map((val, index) => {
+    const temp = chaptersList.map((val, index) => {
       if (index == 0) {
         val.top = initialPosition.top;
         val.left = initialPosition.left;
@@ -93,7 +93,20 @@ const ProgressGamify = ({ chaptersList }) => {
       }
       return val;
     });
-
+    let isStart = false;
+    if (!chaptersList[0].completed && !chaptersList[0].isStarted)
+      isStart = true;
+    setArrowPosition({
+      top: -10,
+      left: 165,
+      transform: [{ rotate: "-20deg" }],
+      opacity: isStart ? 1 : 0,
+    });
+    setFlagPosition({
+      top: 55,
+      left: 180,
+      opacity: isStart ? 1 : 0,
+    });
     setChapters([...temp]);
   };
 
@@ -103,6 +116,7 @@ const ProgressGamify = ({ chaptersList }) => {
       setArrowPosition({
         top: 30,
         left: 175,
+        opacity: 1,
       });
     } else {
       for (let i = 1; i < chapters.length; i++) {
@@ -110,6 +124,7 @@ const ProgressGamify = ({ chaptersList }) => {
           setArrowPosition({
             top: chapters[i].top - 25,
             left: chapters[i].left - 30,
+            opacity: 1,
           });
           break;
         }
@@ -147,26 +162,31 @@ const ProgressGamify = ({ chaptersList }) => {
           top: top - 15,
           left: left - 50,
           transform: [{ rotate: "-90deg" }],
+          opacity: 1,
         });
       } else {
         setArrowPosition({
           top: top - 15,
           left: left,
           transform: [{ rotate: "90deg" }],
+          opacity: 1,
         });
       }
     }
     setFlagPosition({
       top,
       left,
+      opacity: 1,
     });
   };
 
+  // console.log("chap---", chaptersList);
   React.useEffect(() => {
     const path = getPath(chapters.length, LeaderPathProperty);
     setArea(path);
     calculatePosition();
-  }, []);
+    // console.log("chap>>>", chapters);
+  }, [chaptersList]);
 
   React.useEffect(() => {
     calculateArrowPosition();
