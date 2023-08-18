@@ -1,4 +1,3 @@
-<<<<<<<<< Temporary merge branch 1
 import {
   StyleSheet,
   Text,
@@ -8,28 +7,18 @@ import {
   ScrollView,
 } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
 import {
   Circularprogressbar,
-  ChapterStepper,
+  UnitProgressChapterStepper,
   ProgressGamify,
 } from "../../components";
 import { Colors, Opacity } from "../../theme/Variables";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Badge, Provider } from "react-native-paper";
-=========
-import { StyleSheet, Text, View, StatusBar, Image, ScrollView } from 'react-native';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState } from 'react'
-import { useTheme } from '../../hooks';
-import { useNavigation } from '@react-navigation/native';
-import { Circularprogressbar, UnitProgressChapterStepper } from '../../components';
-import { Colors, Opacity } from '../../theme/Variables'
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { Badge, Provider } from 'react-native-paper';
->>>>>>>>> Temporary merge branch 2
+import { use } from "i18next";
 
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -164,7 +153,6 @@ const NeoJourney = () => {
                 </View>
               </TouchableOpacity>
             </View>
-<<<<<<<<< Temporary merge branch 1
           </View>
           <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
             <View style={[Layout.row, { marginTop: "2%", marginBottom: "2%" }]}>
@@ -184,133 +172,6 @@ const NeoJourney = () => {
                   >
                     {button.text}
                   </Text>
-=========
-            <ScrollView>
-                <View style={[Layout.paddingForFullScreen]}>
-                    <View style={[Layout.fullWidth, styles.subjectCard, { height: 175, backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, paddingBottom: '20%' }]}>
-                        <View style={[Layout.row, Layout.justifyContentBetween, { padding: '4%' }]}>
-                            <View style={{ width: '65%' }}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontSizeLarge, { color: Colors.white }]}>Ch 1: Electric Flux</Text>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontSizeSmall, { color: Colors.white, marginTop: '3%', opacity: Opacity.opacity }]}>Heating effect of electric current and its applications</Text>
-                            </View>
-                            <View>
-                                <Circularprogressbar progress={progress} />
-                            </View>
-                        </View>
-                        <View style={styles.divider} />
-                        <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, { padding: '4%' }]}>
-                            <View>
-                                <TouchableOpacity onPress={()=>navigation.navigate('NEOJourneyInstructions')}>
-                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}>START YOUR JOURNEY</Text>
-                                </TouchableOpacity>
-                            </View>
-                            <View>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightTiny, { color: Colors.white, textAlign: 'right', opacity: Opacity.opacity }]}>3/3</Text>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'right', opacity: Opacity.opacity }]}>attempts remaining</Text>
-                            </View>
-                        </View>
-                    </View>
-                    <View style={styles.unitProgressCard}>
-                        <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween,]}>
-                            <View>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Unit Progress</Text>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>Estimated time: </Text>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.textGray }]}>10-30 mins per chapter </Text>
-                            </View>
-                            <View style={[Layout.row]}>
-                                <TouchableOpacity
-                                    onPress={() => handleButtonClick('button1')}
-                                    style={[
-                                        styles.button1,
-                                        activeButton === 'button1' && styles.activeButton1,
-                                    ]}
-                                >
-                                    <Image
-                                        source={Images.practiceJourney.roadStepper}
-                                        style={[
-                                            styles.buttonImage,
-                                            { width: 25, height: 25, },
-                                            activeButton === 'button1' && { tintColor: '#27D4FA' },
-                                        ]}
-                                    />
-                                </TouchableOpacity>
-                                <TouchableOpacity
-                                    onPress={() => handleButtonClick('button2')}
-                                    style={[
-                                        styles.button1,
-                                        activeButton === 'button2' && styles.activeButton1,
-                                    ]}
-                                >
-                                    <Image
-                                        source={Images.practiceJourney.menuStepper}
-                                        style={[
-                                            styles.buttonImage,
-                                            { width: 25, height: 25, },
-                                            activeButton === 'button2' && { tintColor: '#27D4FA' },
-                                        ]}
-                                    />
-                                </TouchableOpacity>
-                            </View>
-                        </View>
-                        <View>
-                            {activeButton === 'button1' && <Text style={{ color: 'white' }}>Map</Text>}
-                            {activeButton === 'button2' &&
-                                <View>
-                                    <UnitProgressChapterStepper />
-                                </View>
-                            }
-                        </View>
-                    </View>
-                    <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, height: "auto", borderRadius: 14, marginTop: '4%', paddingLeft: 0, paddingRight: 0 }]}>
-                        <View style={{ paddingLeft: '4%', paddingRight: '4%', }}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Complete the Unit and unlock our custom Unit test feature:</Text>
-                        </View>
-                        <View style={[styles.divider, { marginTop: '3%', marginBottom: '3%' }]} />
-                        <TouchableOpacity style={[Layout.row, Layout.justifyContentBetween, { paddingLeft: '4%', paddingRight: '4%', }]}>
-                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>Spot weak areas</Text>
-                            <AntDesign name="arrowright" color={'#27D4FA'} size={20} style={{ marginLeft: '6%' }} />
-                        </TouchableOpacity>
-                        <View style={[styles.divider, { marginTop: '3%', marginBottom: '3%' }]} />
-                        <TouchableOpacity style={[Layout.row, Layout.justifyContentBetween, { paddingLeft: '4%', paddingRight: '4%', }]}>
-                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.buttonTextColor }]}>Enhance strong areas</Text>
-                            <AntDesign name="arrowright" color={'#27D4FA'} size={20} style={{ marginLeft: '6%' }} />
-                        </TouchableOpacity>
-                    </View>
-
-                    <View style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, height: 100, borderRadius: 14, marginTop: '4%' }]}>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>You will earn</Text>
-                        <View style={[Layout.row, Layout.alignItemsCenter,{marginTop:'2%'}]}>
-                            <Image
-                                style={{ width: 16, height: 16, }}
-                                source={Images.header.coin}
-                                resizeMode={'contain'}
-                            />
-                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white,marginLeft:'2%' }]}>20 coins on chapter completion</Text>
-                        </View>
-                        <View style={[Layout.row, Layout.alignItemsCenter,{marginTop:'2%'}]}>
-                            <Image
-                                style={{ width: 16, height: 16, }}
-                                source={Images.header.coin}
-                                resizeMode={'contain'}
-                            />
-                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white,marginLeft:'2%' }]}>50 coins on unit completion</Text>
-                        </View>
-                    </View>
-
-
-                </View>
-            </ScrollView>
-            <View style={[styles.buttomView, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, { backgroundColor: Colors.bottomTabBackgroundColor, }]}>
-                <View style={[Layout.col, Layout.alignItemsCenter, Layout.justifyContentCenter,]}>
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, }]}>Get unlimited access</Text>
-                    <View style={[Layout.rowCenter]}>
-                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, }]}>₹ 2,199</Text>
-                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>  for 3 months</Text>
-                    </View>
-                </View>
-                <TouchableOpacity style={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter, { backgroundColor: Colors.buttonBackgroundColor }]} >
-                    <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>BUY NOW</Text>
->>>>>>>>> Temporary merge branch 2
                 </TouchableOpacity>
               ))}
             </View>
@@ -322,7 +183,10 @@ const NeoJourney = () => {
               Layout.justifyContentBetween,
             ]}
           >
-            <TouchableOpacity style={{ flex: 1 }}>
+            <TouchableOpacity
+              onPress={() => handleChapterChangePress("left")}
+              style={{ flex: 1 }}
+            >
               <AntDesign name="arrowleft" color={"#27D4FA"} size={20} />
             </TouchableOpacity>
             <Text
@@ -334,7 +198,10 @@ const NeoJourney = () => {
             >
               Unit 1: Electrostatics
             </Text>
-            <TouchableOpacity style={{}}>
+            <TouchableOpacity
+              onPress={() => handleChapterChangePress("right")}
+              style={{}}
+            >
               <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
             </TouchableOpacity>
           </View>
@@ -518,12 +385,12 @@ const NeoJourney = () => {
             <View>
               {activeButton === "button1" && (
                 <Text style={{ color: "white" }}>
-                  <ProgressGamify chaptersList={chaptersList} />
+                  <ProgressGamify chaptersList={currentChapList} />
                 </Text>
               )}
               {activeButton === "button2" && (
                 <View>
-                  <ChapterStepper />
+                  <UnitProgressChapterStepper />
                 </View>
               )}
             </View>
