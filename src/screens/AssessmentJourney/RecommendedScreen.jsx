@@ -69,7 +69,7 @@ const Assessments = ({ navigation }) => {
                 <ScrollView style={{ marginTop: '5%' }}>
                     {getProductDataFromReduxForProduct.map((ele, index) => (
                         <TouchableOpacity key={index}>
-                            <View style={[styles.card, Layout.fullWidth, Layout.paddingForCard, { height: '124' }]}>
+                            <View style={[styles.card, Layout.fullWidth, Layout.paddingForCard, { height: '120' }]}>
                                 <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
                                     <View style={{ width: '60%' }}>
                                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>{ele.productName}</Text>
@@ -127,7 +127,6 @@ const styles = StyleSheet.create({
     card: {
         backgroundColor: Colors.CardBackgroundColor,
         borderRadius: 16,
-        height: 100,
         margin: 6,
         marginLeft: 0,
         padding: '6%'

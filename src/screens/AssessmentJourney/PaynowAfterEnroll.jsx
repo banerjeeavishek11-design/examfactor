@@ -48,7 +48,7 @@ const PaynowAfterEnroll = () => {
     await saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
         savePurchasedProductAfterPay(accessToken,res.data.id);
-        // navigation.navigate("ProductInfositeAfterEnroll", { productId });
+        console.log('51',res.data.id)
       })
       .catch((error) => {
         console.log('saveOrdersAfterPay',error);
@@ -58,6 +58,7 @@ const PaynowAfterEnroll = () => {
   const savePurchasedProductAfterPay = async (token,id) => {
     await savePurchaseProduct(token,id)
       .then((response) => {
+        // console.log('response',response)
         navigation.navigate("ProductInfositeAfterEnroll", { productId });
       })
       .catch((error) => {
@@ -376,7 +377,8 @@ const PaynowAfterEnroll = () => {
               { backgroundColor: Colors.buttonBackgroundColor },
             ]}
             onPress={() =>
-              goToProductInfositeAfterEnrollment({
+              goToProductInfositeAfterEnrollment(
+                {
                 couponId: "",
                 orderItems: [
                   {
@@ -385,7 +387,8 @@ const PaynowAfterEnroll = () => {
                     quantity: 1,
                   },
                 ],
-              })
+              }
+              )
             }
           >
             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
