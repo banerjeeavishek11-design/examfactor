@@ -7,7 +7,7 @@ import {
   ScrollView,
 } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
 import {
@@ -18,6 +18,7 @@ import {
 import { Colors, Opacity } from "../../theme/Variables";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Badge, Provider } from "react-native-paper";
+import { use } from "i18next";
 
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -30,6 +31,17 @@ const NeoJourney = () => {
     { id: 5, text: "Chemistry", active: false },
   ]);
   const [activeButton, setActiveButton] = useState("button1");
+
+  const chapterList = [
+    chaptersList1,
+    chaptersList2,
+    chaptersList3,
+    chaptersList4,
+  ];
+  const [chapListIndex, setChapListIndex] = useState(0);
+  const [currentChapList, setCurrentChapList] = useState(
+    chapterList[chapListIndex]
+  );
 
   const handleButtonPress = (id) => {
     setButtons((prevButtons) =>
@@ -46,6 +58,27 @@ const NeoJourney = () => {
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
   };
+
+  const handleChapterChangePress = (type) => {
+    const index = chapListIndex;
+    if (type === "right") {
+      if (index + 1 >= chapterList.length) {
+        setChapListIndex(0);
+      } else {
+        setChapListIndex((prev) => prev + 1);
+      }
+    } else {
+      if (index - 1 < 0) {
+        setChapListIndex(chapterList.length - 1);
+      } else {
+        setChapListIndex((prev) => prev - 1);
+      }
+    }
+  };
+
+  useEffect(() => {
+    setCurrentChapList([...chapterList[chapListIndex]]);
+  }, [chapListIndex]);
 
   return (
     <View style={[Layout.container]}>
@@ -150,7 +183,10 @@ const NeoJourney = () => {
               Layout.justifyContentBetween,
             ]}
           >
-            <TouchableOpacity style={{ flex: 1 }}>
+            <TouchableOpacity
+              onPress={() => handleChapterChangePress("left")}
+              style={{ flex: 1 }}
+            >
               <AntDesign name="arrowleft" color={"#27D4FA"} size={20} />
             </TouchableOpacity>
             <Text
@@ -162,7 +198,10 @@ const NeoJourney = () => {
             >
               Unit 1: Electrostatics
             </Text>
-            <TouchableOpacity style={{}}>
+            <TouchableOpacity
+              onPress={() => handleChapterChangePress("right")}
+              style={{}}
+            >
               <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
             </TouchableOpacity>
           </View>
@@ -346,7 +385,7 @@ const NeoJourney = () => {
             <View>
               {activeButton === "button1" && (
                 <Text style={{ color: "white" }}>
-                  <ProgressGamify chaptersList={chaptersList} />
+                  <ProgressGamify chaptersList={currentChapList} />
                 </Text>
               )}
               {activeButton === "button2" && (
@@ -629,7 +668,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const chaptersList = [
+const chaptersList1 = [
   {
     id: 1,
     name: "Electric flux",
@@ -654,32 +693,70 @@ const chaptersList = [
     completed: false,
     isStarted: false,
   },
-  // {
-  //   id: 5,
-  //   name: "something cool",
-  //   completed: true,
-  //   isStarted: false,
-  // },
-  // {
-  //   id: 6,
-  //   name: "something cool",
-  //   completed: true,
-  //   isStarted: false,
-  // },
-  // {
-  //   id: 7,
-  //   name: "something cool",
-  //   completed: true,
-  //   isStarted: false,
-  // },
-  // {
-  //   id: 8,
-  //   name: "something cool",
-  //   completed: false,
-  // },
-  // {
-  //   id: 9,
-  //   name: "something cool",
-  //   completed: false,
-  // },
+];
+const chaptersList2 = [
+  {
+    id: 1,
+    name: "Electric flux",
+    completed: true,
+    isStarted: false,
+  },
+  {
+    id: 2,
+    name: "Electric field",
+    completed: true,
+    isStarted: false,
+  },
+  {
+    id: 3,
+    name: "Electric charges and their conservation",
+    completed: false,
+    isStarted: true,
+  },
+  {
+    id: 4,
+    name: "Electric potential",
+    completed: false,
+    isStarted: false,
+  },
+];
+const chaptersList3 = [
+  {
+    id: 1,
+    name: "Electric flux",
+    completed: true,
+    isStarted: false,
+  },
+  {
+    id: 2,
+    name: "Electric field",
+    completed: true,
+    isStarted: false,
+  },
+  {
+    id: 3,
+    name: "Electric charges and their conservation",
+    completed: true,
+    isStarted: false,
+  },
+  {
+    id: 4,
+    name: "Electric potential",
+    completed: true,
+    isStarted: false,
+  },
+];
+const chaptersList4 = [
+  {
+    id: 1,
+    name: "Electric flux",
+    completed: true,
+    isStarted: false,
+  },
+  {
+    id: 2,
+    name: "Electric field",
+    completed: true,
+    isStarted: false,
+  },
 ];
