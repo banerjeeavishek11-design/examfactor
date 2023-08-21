@@ -25,18 +25,16 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
           },
         ]}
       >
-        <TouchableOpacity
-          style={{
-            flexDirection: "row",
-            justifyContent: "flex-start",
-            alignItems: "flex-end",
-          }}
-          onPress={() => buttonClick()}
-        >
+        <TouchableOpacity style={{}} onPress={() => buttonClick()}>
           <Text
             style={[
               styles.chapterText,
-              { width: 70, paddingRight: 10, color: getColor() },
+              {
+                width: 70,
+                paddingRight: 15,
+                color: getColor(),
+                textAlign: "right",
+              },
             ]}
             numberOfLines={3}
           >
@@ -73,19 +71,21 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
           }
           resizeMode={"contain"}
         />
-        <Text
-          style={[
-            styles.chapterText,
-            {
-              width: 70,
-              paddingLeft: 15,
-              color: getColor(),
-            },
-          ]}
-          numberOfLines={3}
-        >
-          {name}
-        </Text>
+        <TouchableOpacity onPress={() => buttonClick()}>
+          <Text
+            style={[
+              styles.chapterText,
+              {
+                width: 70,
+                paddingLeft: 15,
+                color: getColor(),
+              },
+            ]}
+            numberOfLines={3}
+          >
+            {name}
+          </Text>
+        </TouchableOpacity>
       </View>
     );
   }

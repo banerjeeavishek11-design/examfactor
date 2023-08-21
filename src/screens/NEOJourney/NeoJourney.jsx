@@ -384,9 +384,13 @@ const NeoJourney = () => {
             </View>
             <View>
               {activeButton === "button1" && (
-                <Text style={{ color: "white" }}>
+                <View
+                  style={{
+                    color: "white",
+                  }}
+                >
                   <ProgressGamify chaptersList={currentChapList} />
-                </Text>
+                </View>
               )}
               {activeButton === "button2" && (
                 <View>
