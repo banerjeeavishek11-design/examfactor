@@ -165,7 +165,7 @@ const Home = () => {
                                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.earnAdisCountCOuponText, marginTop: '1%' }]}>earn a discount coupon</Text>
                             </View>
                             <View style={[{ width: '25%' }]}>
-                                <TouchableOpacity style={[styles.button,]} onPress={() => navigation.navigate('ApiScreen')}>
+                                <TouchableOpacity style={[styles.button,]} >
                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>START</Text>
                                 </TouchableOpacity>
                             </View>
@@ -319,7 +319,7 @@ const Home = () => {
 
                     <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '8%' }]}>
                         <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white, opacity: Opacity.opacity }]}>BLOGS</Text>
-                        <TouchableOpacity onPress={() => navigation.navigate('BlogsScreen')}>
+                        {/* <TouchableOpacity onPress={() => navigation.navigate('BlogsScreen')}>
                             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                                 <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, marginRight: 5 }]}>SEE ALL</Text>
                                 <Image
@@ -328,7 +328,7 @@ const Home = () => {
                                     resizeMode="contain"
                                 />
                             </View>
-                        </TouchableOpacity>
+                        </TouchableOpacity> */}
                     </View>
 
                     <View style={{ marginTop: '5%' }}>

@@ -10,7 +10,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getChooseYourGoalData } from '../../services/chooseYourGoalService';
 import { showChooseYourGoalData } from '../../store/chooseYourGoalData';
 import { getStudentSelectedGoalByToken } from '../../services/myGoalsService';
-import { showMyGoalData } from '../../store/myGoalData';
+// import { showMyGoalData } from '../../store/myGoalData';
+import { showStudentSelectedGoalData } from '../../store/studentSelectedGoalData';
 import { saveGoals } from '../../services/myGoalsService';
 
 
@@ -39,7 +40,7 @@ const Category = ({ navigation }) => {
             let selectedGoalsByStudent = await getStudentSelectedGoalByToken(accessToken)
             storeStudentSelectedGoalInRedux = selectedGoalsByStudent.data.selectedGoals
             if (storeStudentSelectedGoalInRedux.length > 0) {
-                dispatch(showMyGoalData(storeStudentSelectedGoalInRedux))
+                dispatch(showStudentSelectedGoalData(storeStudentSelectedGoalInRedux))
                 navigation.navigate('AuthorizecStack')
             }
             else {

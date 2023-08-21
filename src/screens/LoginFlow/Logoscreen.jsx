@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, Image } from 'react-native'
 import React, { useEffect } from 'react'
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Logoscreen = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
@@ -13,6 +13,31 @@ const Logoscreen = ({ navigation }) => {
     }, 3000);
     return () => clearTimeout(timer);
   }, [navigation]);
+
+//   useEffect(() => {
+//     checkTokenValidity();
+// }, []);
+
+//   const checkTokenValidity = async () => {
+//     try {
+//         // Check if the accessToken exists in AsyncStorage
+//         const accessToken = await AsyncStorage.getItem('accessToken');
+        
+//         if (accessToken) {
+//             // You may need to decode and validate the JWT token here
+//             // For example, you can decode the token to get the expiration date
+//             // and compare it with the current date to check if it's expired.
+
+//             // If the token is valid, navigate to the home page
+//             navigation.navigate('AuthorizecStack');
+//         } else {
+//             // If there's no accessToken, navigate to the login screen
+//             navigation.navigate('Login');
+//         }
+//     } catch (error) {
+//         console.log('Error checking token validity:', error);
+//     }
+// };
 
 
   return (

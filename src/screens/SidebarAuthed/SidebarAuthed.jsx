@@ -283,6 +283,7 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ReferandearnBottomsheet, RateUsBotttomSheet } from '../../components';
 
 const SidebarUnAuthed = (props) => {
@@ -307,6 +308,18 @@ const SidebarUnAuthed = (props) => {
         // navigation.navigate('AppGuideScreen')
     }
 
+    const logout = async () => {
+        try {
+            // Remove the accessToken from AsyncStorage
+            await AsyncStorage.removeItem('accessToken');
+            console.log('Logged out successfully.');
+            // You can also navigate the user to the login screen or any other appropriate screen.
+            navigation.navigate('Login')
+        } catch (error) {
+            console.log('Error logging out:', error);
+        }
+    };
+    
 
     return (
         <View style={[Layout.container]}>
@@ -477,7 +490,7 @@ const SidebarUnAuthed = (props) => {
                         </View>
                     </View>
                 </TouchableOpacity>
-                <TouchableOpacity style={{ marginTop: '10%' }} onPress={() => navigation.navigate('Login')}>
+                <TouchableOpacity style={{ marginTop: '10%' }} onPress={logout}>
                     <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightRegular, { color: Colors.buttonTextColor, textAlign: 'center' }]}>LOGOUT</Text>
                 </TouchableOpacity>
                 <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.buttonTextColor, marginTop: '5%' }]}>Terms of use    Privacy policy </Text>

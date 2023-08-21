@@ -4,6 +4,7 @@
 
 export default function () {
   return {
-    logo: require('../../assets/images/tom_dark.png'),
+    // logo: require('../../assets/images/tom_dark.png'),
+    logo:require('../../assets/images/ExamFactor-logo.png')
   };
 }

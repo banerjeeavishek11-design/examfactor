@@ -11,17 +11,18 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
     const navigation = useNavigation();
     const [coinCount, setCoinCount] = useState(200);
     const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer)
-
+// console.log("selectedGoals",selectedGoals)
 
     const handleOpenDrawer = () => {
         navigation.dispatch(DrawerActions.openDrawer());
     };
+
     return (
         <View style={[Layout.paddingForFullScreen]}>
             <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display,]}>
                 <TouchableOpacity onPress={openCategoryBottomSheet}>
                     <View style={[Layout.row]}>
-                        <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.white }]}>{selectedGoals[0].categoryName}  {selectedGoals[0].exams[0].exam}</Text>
+                        {/* <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular, { color: Colors.white }]}>{selectedGoals[0].categoryName}  {selectedGoals[0].exams[0].exam}</Text> */}
                         <Image
                             style={{ width: 12, height: 8, marginTop: '4%', marginLeft: '3%' }}
                             source={Images.loginScreenImage.dropdown}
@@ -56,8 +57,6 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
                 </View>
             </View>
         </View>
-
-
     )
 }
 

@@ -54,7 +54,7 @@ const LandingAssesment = () => {
   let params = {
     active: true,
     mode: "LMS",
-    catagoryCode: selectedGoals[0].categoryName,
+    // catagoryCode: selectedGoals[0].categoryName,
     keyFeature: "ASSESSMENT",
     state: "PUBLISHED",
   };
@@ -116,7 +116,7 @@ const LandingAssesment = () => {
           />
           <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
             <View style={[Layout.row, { paddingLeft: "2%", marginTop: "0%" }]}>
-              {selectedGoals[0].exams[0].subjects.map((ele, i) => (
+              {/* {selectedGoals[0].exams[0].subjects.map((ele, i) => (
                 <TouchableOpacity
                   key={i}
                   style={[styles.button]}
@@ -126,7 +126,7 @@ const LandingAssesment = () => {
                 >
                   <Text style={[styles.buttonText]}>{ele.subject}</Text>
                 </TouchableOpacity>
-              ))}
+              ))} */}
             </View>
           </ScrollView>
         </View>

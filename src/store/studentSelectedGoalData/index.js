@@ -8,12 +8,13 @@ const myGoalDataSlice = createSlice({
     name: 'myGoalData',
     initialState,
     reducers: {
-        showMyGoalData(state, action) {
+        showStudentSelectedGoalData(state, action) {
             state.chooseMyGoalDataContainer = action.payload
+            // console.log('chooseMyGoalDataContainer',state.chooseMyGoalDataContainer)
         }
     }
 })
 
-export const { showMyGoalData } = myGoalDataSlice.actions;
-
+export const { showStudentSelectedGoalData } = myGoalDataSlice.actions;
+ 
 export default myGoalDataSlice.reducer;

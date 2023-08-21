@@ -6,6 +6,8 @@ import {
   CouponsDetails, SubjectInsights, NEOInsights, AssessmentInsights, Login, LogoScreen, SplashScreen, ProductPurchased, Recommended, FinishTestSuccess, ProfileDetails, ReportScreen, LeaderboardScreen, SolutionScreen, SuppportScreen, AppGuideScreen, ApiScreen, BookmarkedQuestions, NEOJourneyInstructions, NEOJourney, LandingPractice, Forgot, DiagnosticAssessment, FinishNEOTestSuccess, BlogsScreen,CurrentChapters, ChapterWiseJourneyInstructions, PayNowScreen, ChapterWisePreparation, ChapterwiseReport, PaynowAfterEnroll,
 } from '../screens';
 import { createStackNavigator } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 // import UnauthorizedStack from './UnauthorizedStack';
 import { Assessment, NewStory, } from '../components';
 import BottomTabNavigator from './TabNavigator/BottomTabNavigator';
@@ -14,6 +16,8 @@ import AuthorizecStack from './AuthorizecStack';
 const Stack = createStackNavigator();
 
 const MainNavigator = () => {
+  const navigation = useNavigation();
+
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       {/* <Stack.Screen name="UnauthorizedStack" component={UnauthorizedStack} /> */}

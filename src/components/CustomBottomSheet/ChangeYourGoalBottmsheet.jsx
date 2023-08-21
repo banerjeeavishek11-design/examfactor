@@ -7,9 +7,8 @@ import { CommonButton } from '../../theme';
 import { useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getChooseYourGoalData } from '../../services/chooseYourGoalService';
+import { getChooseYourGoalDataByToken } from '../../services/chooseYourGoalService';
 import { saveGoals } from '../../services/myGoalsService';
-import { showMyGoalData } from '../../store/myGoalData';
 
 
 const ChangeYourCategoryBottmsheet = (props) => {
@@ -21,17 +20,17 @@ const ChangeYourCategoryBottmsheet = (props) => {
     const [chooseYourGoal, setChooseYourGoal] = useState([])
 
     useEffect(() => {
-        getChooseYourGoalDataByToken()
+        getChooseYourGoalData()
     }, [])
 
     const handleSlideDown = () => {
         setchangeYourCategoryBottomsheetVisible(false)
     };
 
-    const getChooseYourGoalDataByToken = async () => {
+    const getChooseYourGoalData = async () => {
         try {
             const accessToken = await AsyncStorage.getItem('accessToken');
-            let chooseYourGoalData = await getChooseYourGoalData(accessToken);
+            let chooseYourGoalData = await getChooseYourGoalDataByToken(accessToken);
             setChooseYourGoal(chooseYourGoalData.data)
         } catch (error) {
             console.log('consolefromCategory', error)
@@ -44,7 +43,7 @@ const ChangeYourCategoryBottmsheet = (props) => {
             let chooseGoalByStudent = await saveGoals(accessToken, changeGoalsByStudent)
             console.log('chooseGoalByStudent', chooseGoalByStudent.data)
         } catch (error) {
-            console.log('consolefromCategoryForGoalPost', error)
+            console.log('consolefromChangeYourGoalBottomSheetForGoalPost', error)
         }
     }
 
@@ -76,7 +75,8 @@ const ChangeYourCategoryBottmsheet = (props) => {
                                         <View key={i}>
                                             <CommonButton
                                                 title={item.displayValue}
-                                                onPress={() => setChangesGoal({
+                                                onPress={() => setChangesGoal(
+                                                    {
                                                     categoryId: ele.categoryId,
                                                     categoryName: ele.displayValue,
                                                     exams: [
@@ -86,7 +86,8 @@ const ChangeYourCategoryBottmsheet = (props) => {
                                                             subjects: item.subjects
                                                         }
                                                     ]
-                                                })}
+                                                }
+                                                )}
                                                 icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
                                                 titleColor={Colors.white}
                                             />
