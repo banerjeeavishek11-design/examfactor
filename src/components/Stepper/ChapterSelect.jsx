@@ -5,7 +5,7 @@ import { Colors } from "../../theme/Variables";
 import { TouchableOpacity } from "react-native-gesture-handler";
 
 const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
-  const { Images } = useTheme();
+  const { Images, Fonts } = useTheme();
 
   const getColor = () => {
     if (isStarted) return Colors.buttonTextColor;
@@ -28,7 +28,7 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
         <TouchableOpacity style={{}} onPress={() => buttonClick()}>
           <Text
             style={[
-              styles.chapterText,
+              Fonts.fontSizeSmall,
               {
                 width: 70,
                 paddingRight: 15,
@@ -74,7 +74,7 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
         <TouchableOpacity onPress={() => buttonClick()}>
           <Text
             style={[
-              styles.chapterText,
+              Fonts.fontSizeSmall,
               {
                 width: 70,
                 paddingLeft: 15,
@@ -96,9 +96,6 @@ export default ChapterSelect;
 const styles = StyleSheet.create({
   chapter: {
     flexDirection: "row",
-  },
-  chapterText: {
-    fontSize: 12,
   },
   image: {
     width: 20,
