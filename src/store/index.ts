@@ -18,14 +18,14 @@ import theme from './theme';
 import assessmentData from './assessmentData';
 import productData from './productData';
 import questionGridBottomSheetData from './questionGridBottomSheetData';
-// import chooseYourGoalData from './chooseYourGoalData';
+import chooseYourGoalData from './chooseYourGoalData';
 import myGoalData from './studentSelectedGoalData';
 const reducers = combineReducers({
   theme,
   assessmentData,
   productData,
   questionGridBottomSheetData,
-  // chooseYourGoalData,
+  chooseYourGoalData,
   myGoalData,
   [api.reducerPath]: api.reducer,
 });

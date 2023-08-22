@@ -10,17 +10,17 @@ import { TextInput } from 'react-native-gesture-handler';
 import { authorize } from 'react-native-app-auth';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useForm, Controller } from "react-hook-form";
+import { useSelector } from 'react-redux';
 // import { ReferandearnBottomsheet, ResendOTPBotomSheet } from '../../components';
 
 const Loginscreen = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
+    const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer)
     const [isChecked, setIsChecked] = useState(false);
     const [loginMode, setLoginMode] = useState('Mobile');
     const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
     const [resendOTPBottomSheetVisible, setResendOTPBottomSheetVisible] = React.useState(false)
-
-
     const { control, handleSubmit, reset, formState: { errors } } = useForm({
     });
 
@@ -43,13 +43,15 @@ const Loginscreen = () => {
         else {
             console.log({ username: data.username, password: data.password })
         }
-        // navigation.navigate('Category');
         try {
             const result = await authorize(config);
-            // console.log('Authorization result:', result);
             await AsyncStorage.setItem('accessToken', result.accessToken).then(() => {
                 console.log('Login token stored successfully.', result.accessToken);
-                navigation.navigate('Category');
+                    if(selectedGoals.length > 0){
+                        navigation.navigate('AuthorizecStack');
+                    }else {
+                        navigation.navigate('Category');
+                    }
             }).catch((error) => {
                 console.log('Error storing login token: ', error);
             });

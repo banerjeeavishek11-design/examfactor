@@ -54,7 +54,7 @@ const LandingAssesment = () => {
   let params = {
     active: true,
     mode: "LMS",
-    // catagoryCode: selectedGoals[0].categoryName,
+    catagoryCode: selectedGoals[0].categoryName,
     keyFeature: "ASSESSMENT",
     state: "PUBLISHED",
   };

@@ -24,6 +24,10 @@ const SubjectInsights = () => {
 
     const backToHomeScreen = () => {
         navigation.goBack()
+        // navigation.reset({
+        //     index: 0,
+        //     routes: [{ name: 'UnauthorizedStack' }],
+        //   });
     }
 
     const handleButtonPress = (id) => {

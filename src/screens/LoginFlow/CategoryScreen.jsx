@@ -1,138 +1,257 @@
-import { StyleSheet, Text, View, } from 'react-native'
-import React, { useEffect, useState } from 'react'
-import { useTheme } from '../../hooks';
-import { Colors } from '../../theme/Variables';
-import { ScrollView } from 'react-native-gesture-handler';
-import { CommonButton } from '../../theme';
-import Rightarrow from 'react-native-vector-icons/AntDesign';
-import { useDispatch } from 'react-redux';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getChooseYourGoalData } from '../../services/chooseYourGoalService';
-import { showChooseYourGoalData } from '../../store/chooseYourGoalData';
-import { getStudentSelectedGoalByToken } from '../../services/myGoalsService';
-// import { showMyGoalData } from '../../store/myGoalData';
-import { showStudentSelectedGoalData } from '../../store/studentSelectedGoalData';
-import { saveGoals } from '../../services/myGoalsService';
+// import { StyleSheet, Text, View, } from 'react-native'
+// import React, { useEffect, useState } from 'react'
+// import { useTheme } from '../../hooks';
+// import { Colors } from '../../theme/Variables';
+// import { ScrollView } from 'react-native-gesture-handler';
+// import { CommonButton } from '../../theme';
+// import Rightarrow from 'react-native-vector-icons/AntDesign';
+// import { useDispatch } from 'react-redux';
+// import AsyncStorage from '@react-native-async-storage/async-storage';
+// import { getChooseYourGoalData } from '../../services/chooseYourGoalService';
+// import { showChooseYourGoalData } from '../../store/chooseYourGoalData';
+// import { getStudentSelectedGoalByToken } from '../../services/myGoalsService';
+// // import { showMyGoalData } from '../../store/myGoalData';
+// import { showStudentSelectedGoalData } from '../../store/studentSelectedGoalData';
+// import { saveGoals } from '../../services/myGoalsService';
 
+// const Category = ({ navigation }) => {
+//     const { Layout, Images, Fonts, Common } = useTheme();
+//     const dispatch = useDispatch();
+//     const [chooseYourGoal, setChooseYourGoal] = useState([])
 
-const Category = ({ navigation }) => {
-    const { Layout, Images, Fonts, Common } = useTheme();
-    const dispatch = useDispatch();
-    const [chooseYourGoal, setChooseYourGoal] = useState([])
+//     useEffect(() => {
+//         getGoalDataFromService()
+//     }, [])
 
-    useEffect(() => {
-        getGoalDataFromService()
-    }, [])
+//     const getChooseYourGoalDataByToken = async () => {
+//         try {
+//             const accessToken = await AsyncStorage.getItem('accessToken');
+//             let chooseYourGoalData = await getChooseYourGoalData(accessToken);
+//             setChooseYourGoal(chooseYourGoalData.data)
+//         } catch (error) {
+//             console.log('consolefromCategory', error)
+//         }
+//     }
 
-    const getChooseYourGoalDataByToken = async () => {
-        try {
-            const accessToken = await AsyncStorage.getItem('accessToken');
-            let chooseYourGoalData = await getChooseYourGoalData(accessToken);
-            setChooseYourGoal(chooseYourGoalData.data)
-        } catch (error) {
-            console.log('consolefromCategory', error)
-        }
+//     const getGoalDataFromService = async () => {
+//         try {
+//             const accessToken = await AsyncStorage.getItem('accessToken');
+//             let selectedGoalsByStudent = await getStudentSelectedGoalByToken(accessToken)
+//             storeStudentSelectedGoalInRedux = selectedGoalsByStudent.data.selectedGoals
+//             if (storeStudentSelectedGoalInRedux.length > 0) {
+//                 dispatch(showStudentSelectedGoalData(storeStudentSelectedGoalInRedux))
+//                 navigation.navigate('AuthorizecStack')
+//             }
+//             else {
+//                 getChooseYourGoalDataByToken()
+//             }
+//         } catch (error) {
+//             console.log('consolefromCategory', error)
+//         }
+//     }
+
+//     // const goToChooseYourGoal = async (chooseGoal) => {
+//     //     try {
+//     //         const accessToken = await AsyncStorage.getItem('accessToken');
+//     //         let chooseGoalByStudent = await saveGoals(accessToken, chooseGoal)
+//     //         console.log('chooseGoalByStudent', chooseGoalByStudent)
+//     //         navigation.navigate('AuthorizecStack')
+//     //     } catch (error) {
+//     //         console.log('consolefromCategoryForGoalPost', error)
+//     //     }
+//     // }
+
+//     return (
+//         <View style={styles.container}>
+//             <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '10%' }}>
+//                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, fontFamily: 'Poppins-Bold' }]}>Choose your goal</Text>
+//             </View>
+//             <ScrollView>
+//                 {chooseYourGoal.map((ele, i) => (
+//                     <View key={i} style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
+//                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{ele.displayValue}</Text>
+//                         {ele.exams.map((item, i) =>
+//                             <View key={i}>
+//                                 <CommonButton
+//                                     title={item.displayValue}
+//                                     onPress={() => goToChooseYourGoal(
+//                                         {
+//                                             categoryId: ele.categoryId,
+//                                             categoryName: ele.displayValue,
+//                                             exams: [
+//                                                 {
+//                                                     examId: item.examId,
+//                                                     exam: item.displayValue,
+//                                                     subjects: item.subjects
+//                                                 }
+//                                             ]
+//                                         }
+//                                     )}
+//                                     icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} />}
+//                                     titleColor={Colors.white}
+//                                 />
+//                             </View>
+//                         )}
+//                     </View>
+//                 ))}
+//             </ScrollView>
+//         </View>
+//     )
+// }
+
+// export default Category;
+
+// const styles = StyleSheet.create({
+//     container: {
+//         flex: 1,
+//         backgroundColor: Colors.screenBackgroundColor,
+//     },
+//     button: {
+//         borderRadius: 16,
+//         overflow: 'hidden',
+//         alignItems: 'center',
+//         justifyContent: 'center',
+//         backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+//         width: '100%',
+//         height: 50,
+//         borderWidth: 1,
+//         paddingLeft: '4%',
+//         paddingRight: '4%',
+//         marginTop: '3%'
+//     },
+//     btnText: {
+//         color: 'white',
+//     },
+//     image: {
+//         width: 25,
+//         height: 12,
+//         marginLeft: '4%',
+//     },
+//     textstyle: {
+//         fontSize: 14,
+//         fontWeight: 700,
+//         color: Colors.white
+//     }
+
+// })
+
+import { StyleSheet, Text, View } from "react-native";
+import React, { useEffect, useState } from "react";
+import { useTheme } from "../../hooks";
+import { Colors } from "../../theme/Variables";
+import { ScrollView } from "react-native-gesture-handler";
+import { CommonButton } from "../../theme";
+import Rightarrow from "react-native-vector-icons/AntDesign";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigation } from "@react-navigation/native";
+import { getChooseYourGoalDataByToken } from "../../services/chooseYourGoalService";
+import { showChooseYourGoalData } from "../../store/chooseYourGoalData";
+import { getStudentSelectedGoalByToken } from "../../services/studentSelectedGoalService";
+import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
+
+const CategoryScreen = () => {
+  const { Layout, Images, Fonts, Common } = useTheme();
+  const navigation = useNavigation();
+  const dispatch = useDispatch();
+  const chooseYourGoal = useSelector(
+    (state) => state.chooseYourGoalData.chooseYourGoalDataContainer
+  );
+
+  useEffect(() => {
+    // getChooseYourGoal();
+    getStudentSelectedGoal();
+  }, []);
+
+  const getChooseYourGoal = async () => {
+    try {
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      let chooseYourGoalData = await getChooseYourGoalDataByToken(accessToken);
+      dispatch(showChooseYourGoalData(chooseYourGoalData.data));
+    } catch (error) {
+      console.log("consolefromCategoryforallgoal", error);
     }
+  };
 
-    const getGoalDataFromService = async () => {
-        try {
-            const accessToken = await AsyncStorage.getItem('accessToken');
-            let selectedGoalsByStudent = await getStudentSelectedGoalByToken(accessToken)
-            storeStudentSelectedGoalInRedux = selectedGoalsByStudent.data.selectedGoals
-            if (storeStudentSelectedGoalInRedux.length > 0) {
-                dispatch(showStudentSelectedGoalData(storeStudentSelectedGoalInRedux))
-                navigation.navigate('AuthorizecStack')
-            }
-            else {
-                getChooseYourGoalDataByToken()
-            }
-        } catch (error) {
-            console.log('consolefromCategory', error)
-        }
+  const getStudentSelectedGoal = async () => {
+    try {
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      let selectedGoalsByStudent = await getStudentSelectedGoalByToken( accessToken );
+      if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
+        await AsyncStorage.setItem("selectedGoals", JSON.stringify(selectedGoalsByStudent.data.selectedGoals));
+        navigation.navigate("AuthorizecStack");
+      } else {
+        getChooseYourGoal();
+      }
+    } catch (error) {
+      console.log("consolefromCategoryforselectedgoal", error);
     }
+  };
 
-    // const goToChooseYourGoal = async (chooseGoal) => {
-    //     try {
-    //         const accessToken = await AsyncStorage.getItem('accessToken');
-    //         let chooseGoalByStudent = await saveGoals(accessToken, chooseGoal)
-    //         console.log('chooseGoalByStudent', chooseGoalByStudent)
-    //         navigation.navigate('AuthorizecStack')
-    //     } catch (error) {
-    //         console.log('consolefromCategoryForGoalPost', error)
-    //     }
-    // }
+  
+  const goToChooseYourGoal = async (chooseGoal) => {
+    navigation.navigate("AuthorizecStack");
+  };
 
-
-    return (
-        <View style={styles.container}>
-            <View style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '10%' }}>
-                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white, fontFamily: 'Poppins-Bold' }]}>Choose your goal</Text>
-            </View>
-            <ScrollView>
-                {chooseYourGoal.map((ele, i) => (
-                    <View key={i} style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{ele.displayValue}</Text>
-                        {ele.exams.map((item, i) =>
-                            <View key={i}>
-                                <CommonButton
-                                    title={item.displayValue}
-                                    onPress={() => goToChooseYourGoal(
-                                        {
-                                            categoryId: ele.categoryId,
-                                            categoryName: ele.displayValue,
-                                            exams: [
-                                                {
-                                                    examId: item.examId,
-                                                    exam: item.displayValue,
-                                                    subjects: item.subjects
-                                                }
-                                            ]
-                                        }
-                                    )}
-                                    icon={<Rightarrow name="arrowright" color={'#27D4FA'} size={20} />}
-                                    titleColor={Colors.white}
-                                />
-                            </View>
-                        )}
-                    </View>
-                ))}
-            </ScrollView>
+  return (
+    <View style={[Layout.container]}>
+        <View style={[Layout.paddingForFullScreen, { marginTop: "5%" }]}>
+          <Text
+            style={[
+              Fonts.fontSizeRegular,
+              Fonts.fontWeightLarge,
+              { color: Colors.white, fontFamily: "Poppins-Bold" },
+            ]}
+          >
+            Choose your goal
+          </Text>
         </View>
-    )
-}
+      <ScrollView>
+        {chooseYourGoal.map((ele, i) => (
+          <View
+            key={i}
+            style={{ paddingRight: "4%", paddingLeft: "4%", marginTop: "5%" }}
+          >
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                { color: Colors.textGray },
+              ]}
+            >
+              {ele.displayValue}
+            </Text>
+            {ele.exams.map((item, i) => (
+              <View key={i}>
+                <CommonButton
+                  title={item.displayValue}
+                  onPress={() =>
+                    goToChooseYourGoal({
+                      categoryId: ele.categoryId,
+                      categoryName: ele.displayValue,
+                      exams: [
+                        {
+                          examId: item.examId,
+                          exam: item.displayValue,
+                          subjects: item.subjects,
+                        },
+                      ],
+                    })
+                  }
+                  icon={
+                    <Rightarrow name="arrowright" color={"#27D4FA"} size={20} />
+                  }
+                  titleColor={Colors.white}
+                />
+              </View>
+            ))}
+          </View>
+        ))}
+      </ScrollView>
+    </View>
+  );
+};
 
-export default Category;
+export default CategoryScreen;
 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: Colors.screenBackgroundColor,
-    },
-    button: {
-        borderRadius: 16,
-        overflow: 'hidden',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-        width: '100%',
-        height: 50,
-        borderWidth: 1,
-        paddingLeft: '4%',
-        paddingRight: '4%',
-        marginTop: '3%'
-    },
-    btnText: {
-        color: 'white',
-    },
-    image: {
-        width: 25,
-        height: 12,
-        marginLeft: '4%',
-    },
-    textstyle: {
-        fontSize: 14,
-        fontWeight: 700,
-        color: Colors.white
-    }
-
-})
+const styles = StyleSheet.create({});
