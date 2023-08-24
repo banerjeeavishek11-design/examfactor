@@ -58,7 +58,7 @@
 
 //                 <TouchableOpacity style={[Layout.fullWidth, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, height: 75, marginTop: '5%', }]} onPress={goToProfileDetailsScreen}>
 //                     <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-//                         <View style={{ height: '50', width: 50, borderRadius: 100, backgroundColor: 'gray', justifyContent: 'center', alignItems: 'center' }}>
+//                         <View style={{ height: 50, width: 50, borderRadius: 100, backgroundColor: 'gray', justifyContent: 'center', alignItems: 'center' }}>
 //                             <AntDesign
 //                                 name="user"
 //                                 size={30}
@@ -332,7 +332,7 @@ const SidebarUnAuthed = (props) => {
             style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
           >
             <Image
-              style={{ width: 7, height: 11, top: "-1" }}
+              style={{ width: 7, height: 11, top: -1 }}
               source={Images.header.backArrow}
               resizeMode={"contain"}
             />
@@ -372,7 +372,7 @@ const SidebarUnAuthed = (props) => {
           <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
             <View
               style={{
-                height: "50",
+                height: 50,
                 width: 50,
                 borderRadius: 100,
                 backgroundColor: "gray",
@@ -851,7 +851,7 @@ const styles = StyleSheet.create({
   backgroundContainerStar: {
     position: "absolute",
     width: "95",
-    height: "93",
+    height: 93,
   },
   backgroundImage: {
     resizeMode: "cover",

@@ -348,7 +348,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   name="angle-down"
                   color={"white"}
                   size={20}
-                  style={{ top: "-1" }}
+                  style={{ top: -1 }}
                 />
               </View>
             </View>
