@@ -211,7 +211,7 @@ const Questions = (props) => {
                 name="angle-down"
                 color={"#27D4FA"}
                 size={20}
-                style={{ marginLeft: "3%", top: "-3" }}
+                style={{ marginLeft: "3%", top: -3 }}
               />
             </View>
           </TouchableOpacity>

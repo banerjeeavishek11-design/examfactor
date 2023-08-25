@@ -42,7 +42,7 @@ const ReferandearnBottomsheet = (props) => {
             {/* For example: */}
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: "-35", left: "98%" }}
+              style={{ position: "absolute", top: -35, left: "98%" }}
             >
               <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
