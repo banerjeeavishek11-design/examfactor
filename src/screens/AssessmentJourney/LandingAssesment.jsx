@@ -164,7 +164,7 @@ const LandingAssesment = () => {
                       SEE ALL
                     </Text>
                     <Image
-                      style={{ width: 7, height: 11, top: "-1" }}
+                      style={{ width: 7, height: 11, top: -1 }}
                       source={Images.assessment.seeAllArrow}
                       resizeMode="contain"
                     />
@@ -178,7 +178,7 @@ const LandingAssesment = () => {
             >
               {studentPurchasedProduct.map((item, i) => (
                 <TouchableOpacity key={i}>
-                  <View style={[styles.card, { height: "95" }]}>
+                  <View style={[styles.card, { height: 95 }]}>
                     <View
                       style={[
                         Layout.display,
@@ -287,7 +287,7 @@ const LandingAssesment = () => {
                       SEE ALL
                     </Text>
                     <Image
-                      style={{ width: 7, height: 11, top: "-1" }}
+                      style={{ width: 7, height: 11, top: -1 }}
                       source={Images.assessment.seeAllArrow}
                       resizeMode="contain"
                     />
@@ -611,7 +611,7 @@ const LandingAssesment = () => {
                       SEE ALL
                     </Text>
                     <Image
-                      style={{ width: 7, height: 11, top: "-1" }}
+                      style={{ width: 7, height: 11, top: -1 }}
                       source={Images.assessment.seeAllArrow}
                       resizeMode="contain"
                     />
@@ -680,7 +680,6 @@ const LandingAssesment = () => {
     </Provider>
   );
 };
-
 export default LandingAssesment;
 
 const styles = StyleSheet.create({
@@ -705,16 +704,16 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: Colors.CardBackgroundColor,
-    width: "241",
+    width: 271,
     borderRadius: 16,
-    height: "124",
+    height: 124,
     margin: 12,
     marginLeft: 0,
-    padding: "4%",
+    padding: "6%",
   },
   getRewardView: {
     width: "auto",
-    height: "20",
+    height: 20,
     borderRadius: 3,
     justifyContent: "center",
     padding: "1%",
@@ -725,10 +724,9 @@ const styles = StyleSheet.create({
     left: 12,
   },
   image: {
-    width: 60,
-    height: 60,
+    width: 69,
+    height: 62,
     borderRadius: 12,
-    marginLeft: "8%",
   },
   content: {
     padding: 20,
@@ -752,7 +750,7 @@ const styles = StyleSheet.create({
   description: {
     fontFamily: "Poppins-Regular",
     marginTop: "0%",
-    height: "90",
+    height: 90,
     width: "60%",
     flexWrap: "wrap",
   },
@@ -765,6 +763,15 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     elevation: 2,
   },
+  // referAndearnButton: {
+  //     width: '95%',
+  //     height: 67,
+  //     borderRadius: 16,
+  //     backgroundColor: '#F0C654',
+  //     marginTop: '2%',
+  //     marginLeft: '1%',
+  //     marginRight: '4%'
+  // },
   linearGradient: {
     flex: 1,
     paddingLeft: 15,
@@ -780,7 +787,7 @@ const styles = StyleSheet.create({
     backgroundColor: "transparent",
   },
   button: {
-    height: 42,
+    height: 52,
     borderRadius: 12,
     backgroundColor: "#22222F",
     paddingLeft: 20,
@@ -811,5 +818,8 @@ const styles = StyleSheet.create({
     color: "white",
     marginLeft: "-2%",
     fontWeight: "700",
+  },
+  lineThrough: {
+    // textDecorationLine: 'line-through',
   },
 });

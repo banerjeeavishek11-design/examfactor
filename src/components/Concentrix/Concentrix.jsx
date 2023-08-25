@@ -106,6 +106,7 @@
 
 
 
+import { Opacity } from 'mobile-app-rn/src/theme/Variables';
 import React, { useState } from 'react';
 import { View, Text, Image } from 'react-native';
 import { Svg, Path, Circle } from 'react-native-svg';
@@ -207,7 +208,7 @@ const ArcComponent = (props) => {
                         <Text style={{ color: 'white', textAlign: 'center', marginTop: '25%', fontSize: 20, fontWeight: 700, fontFamily: 'Poppins-Bold' }}>0</Text>
                     )}
                     <Text style={{ color: 'white', textAlign: 'center', marginTop: '2%', fontSize: 12, fontWeight: 400, fontFamily: 'Poppins-Regular' }}>Achievable Score</Text>
-                    <Text style={[{ color: 'white', textAlign: 'center', width: '60%', fontSize: 10, fontWeight: 400, fontFamily: 'Poppins-Regular' }]}>based on chapters <Text>covered till date</Text></Text>
+                    <Text style={[{ color: 'white', textAlign: 'center', width: '45%', fontSize: 10, fontWeight: 400, fontFamily: 'Poppins-Regular',opacity: 0.5 }]}>based on chapters covered till date</Text>
                 </View>
 
             </Svg>

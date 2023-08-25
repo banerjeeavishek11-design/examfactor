@@ -348,4 +348,7 @@ google-services.json
 # Android Profiling
 *.hprof
 
+# IOS generated files and folder
+Pods/
+
 # End of https://www.toptal.com/developers/gitignore/api/node,react,reactnative

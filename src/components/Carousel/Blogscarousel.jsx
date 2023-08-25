@@ -147,35 +147,34 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-    item: {
-        width: itemWidth,
-        backgroundColor: Colors.CardBackgroundColor,
-        marginHorizontal: 10,
-        borderRadius: 16,
-    },
-    dotContainer: {
-        flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    dot: {
-        width: 10,
-        height: 10,
-        borderRadius: 5,
-        backgroundColor: '#ccc',
-        marginHorizontal: 5,
-        marginTop: '3%'
-    },
-    activeDot: {
-        backgroundColor: '#F26D0C',
-    },
-    backgroundContainerStar: {
-        position: 'absolute',
-        width: '104',
-        height: '87',
-    },
-    backgroundImage: {
-        resizeMode: 'cover',
-    },
+  item: {
+    width: itemWidth,
+    backgroundColor: Colors.CardBackgroundColor,
+    marginHorizontal: 10,
+    borderRadius: 16,
+  },
+  dotContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  dot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: "#ccc",
+    marginHorizontal: 5,
+    marginTop: "3%",
+  },
+  activeDot: {
+    backgroundColor: "#F26D0C",
+  },
+  backgroundContainerStar: {
+    position: "absolute",
+    width: 104,
+    height: 87,
+  },
+  backgroundImage: {
+    resizeMode: "cover",
+  },
 });
-

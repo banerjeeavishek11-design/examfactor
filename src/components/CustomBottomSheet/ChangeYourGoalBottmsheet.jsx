@@ -54,15 +54,15 @@ const ReferandearnBottomsheet = (props) => {
     
 
   const setChangesGoal = async (chooseGoal) => {
-    // try {
-    //     const accessToken = await AsyncStorage.getItem('accessToken');
-    //     // let chooseGoalByStudent = await saveGoals(accessToken, changeGoalsByStudent)
-    //     let saveGoals = await saveGoalsByStudent(accessToken,chooseGoal)
-    //     console.log('chooseGoalByStudent', saveGoals)
-    //     setchangeYourCategoryBottomsheetVisible(false);
-    // } catch (error) {
-    //     console.log('consolefromChangeYourGoalBottomSheetForGoalPost', error)
-    // }
+    try {
+        const accessToken = await AsyncStorage.getItem('accessToken');
+        // let chooseGoalByStudent = await saveGoals(accessToken, changeGoalsByStudent)
+        await saveGoalsByStudent(accessToken,chooseGoal)
+        console.log('chooseGoalByStudent', saveGoals)
+        setchangeYourCategoryBottomsheetVisible(false);
+    } catch (error) {
+        console.log('consolefromChangeYourGoalBottomSheetForGoalPost', error)
+    }
     setchangeYourCategoryBottomsheetVisible(false);
   };
 

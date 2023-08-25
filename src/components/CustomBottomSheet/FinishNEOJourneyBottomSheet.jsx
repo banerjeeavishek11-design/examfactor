@@ -13,257 +13,405 @@
 
 // const styles = StyleSheet.create({})
 
-
-import React, { useState } from 'react';
-import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image } from 'react-native';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { Divider } from 'react-native-paper';
-import { useNavigation } from '@react-navigation/native';
+import React, { useState } from "react";
+import {
+  View,
+  Button,
+  Modal,
+  StyleSheet,
+  TouchableOpacity,
+  Text,
+  Image,
+} from "react-native";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import { Divider } from "react-native-paper";
+import { useNavigation } from "@react-navigation/native";
 
 const ReferandearnBottomsheet = (props) => {
-    const { setfinishNEOJourneyBottomSheetVisible, finishNEOJourneyBottomSheetVisible } = props;
-    const { Layout, Images, Fonts } = useTheme();
-    const navigation = useNavigation();
-    
-    const handleSlideDown = () => {
-        setfinishNEOJourneyBottomSheetVisible(false)
-    };
+  const {
+    setfinishNEOJourneyBottomSheetVisible,
+    finishNEOJourneyBottomSheetVisible,
+  } = props;
+  const { Layout, Images, Fonts } = useTheme();
+  const navigation = useNavigation();
 
-    return (
-        <View style={styles.container}>
-            <Modal
-                visible={finishNEOJourneyBottomSheetVisible}
-                animationType="slide"
-                transparent={true}
-            // onRequestClose={closeBottomSheet}
+  const handleSlideDown = () => {
+    setfinishNEOJourneyBottomSheetVisible(false);
+  };
+
+  return (
+    <View style={styles.container}>
+      <Modal
+        visible={finishNEOJourneyBottomSheetVisible}
+        animationType="slide"
+        transparent={true}
+        // onRequestClose={closeBottomSheet}
+      >
+        <View style={styles.modalContainer}>
+          {/* Content of the bottom sheet */}
+          <View
+            style={[
+              styles.bottomSheetContent,
+              Layout.paddingForCard,
+              { backgroundColor: Colors.bottomTabBackgroundColor },
+            ]}
+          >
+            {/* Add your bottom sheet content here */}
+            {/* For example: */}
+            <TouchableOpacity
+              onPress={handleSlideDown}
+              style={{ position: "absolute", top: -35, left: "98%" }}
             >
-                <View style={styles.modalContainer}>
-                    {/* Content of the bottom sheet */}
-                    <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor, }]}>
-                        {/* Add your bottom sheet content here */}
-                        {/* For example: */}
-                        <TouchableOpacity onPress={handleSlideDown} style={{ position: 'absolute', top: '-35', left: "98%" }}>
-                            <AntDesign name="close" size={24} color="white" />
-                        </TouchableOpacity>
-                        <View style={styles.center}>
-                            <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
-                                <AntDesign name="minus" size={24} color="#2F2B3A" />
-                            </TouchableOpacity>
-                        </View>
-                        <View style={{ marginTop: '5%' }}>
-                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>Finish this journey?</Text>
-                        </View>
+              <AntDesign name="close" size={24} color="white" />
+            </TouchableOpacity>
+            <View style={styles.center}>
+              <TouchableOpacity
+                style={styles.slideIndicator}
+                onPress={handleSlideDown}
+              >
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
+              </TouchableOpacity>
+            </View>
+            <View style={{ marginTop: "5%" }}>
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
+                ]}
+              >
+                Finish this journey?
+              </Text>
+            </View>
 
-                        <View style={[styles.progresJourneyView, Layout.justifyContentCenter, Layout.fullWidth, Layout.paddingForCard,]}>
-                            <View style={styles.calloutArrow2} />
-                            <View style={styles.calloutArrow} />
-                            <View style={[Layout.row]}>
-                                <Image
-                                    style={{ width: 40, height: 40, }}
-                                    source={Images.homeScreen.smile}
-                                    resizeMode={'contain'}
-                                />
-                                <View style={{ width: '80%', marginLeft: '4%' }}>
-                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
-                                        Hey Viney! Only few questions left to complete a topic / subtopic / chapter.
-                                    </Text>
-                                </View>
-                            </View>
-                        </View>
-
-                        <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%', }]}>
-                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Answered</Text>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>45</Text>
-                            </View>
-                            <Divider style={{ marginTop: '4%' }} />
-                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Correct</Text>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>30</Text>
-                            </View>
-                            <Divider style={{ marginTop: '4%' }} />
-                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Incorrect</Text>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>15</Text>
-                            </View>
-                        </View>
-                        <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, { marginTop: '10%' }]}>
-                            <TouchableOpacity
-                                style={[
-                                    styles.previousAndNextBtn,
-                                    Layout.alignItemsCenter,
-                                    Layout.row,
-                                    Layout.justifyContentCenter,
-                                    { backgroundColor: Colors.CardBackgroundColor }
-                                ]}
-                            >
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { marginLeft: '6%', color: Colors.buttonBackgroundColor }]}>RESUME</Text>
-                            </TouchableOpacity>
-                            <TouchableOpacity
-                                style={[
-                                    styles.previousAndNextBtn,
-                                    Layout.alignItemsCenter,
-                                    Layout.row,
-                                    Layout.justifyContentCenter,
-                                    {
-                                        backgroundColor: Colors.buttonBackgroundColor,
-                                    },
-                                ]}
-                                onPress={() => navigation.navigate('FinishNEOTestSuccess')}
-                            >
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightRegular, { marginLeft: '6%', color: Colors.black, }]}>FINISH</Text>
-                            </TouchableOpacity>
-                        </View>
-
-                    </View>
+            <View
+              style={[
+                styles.progresJourneyView,
+                Layout.justifyContentCenter,
+                Layout.fullWidth,
+                Layout.paddingForCard,
+              ]}
+            >
+              <View style={styles.calloutArrow2} />
+              <View style={styles.calloutArrow} />
+              <View style={[Layout.row]}>
+                <Image
+                  style={{ width: 40, height: 40 }}
+                  source={Images.homeScreen.smile}
+                  resizeMode={"contain"}
+                />
+                <View style={{ width: "80%", marginLeft: "4%" }}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    Hey Viney! Only few questions left to complete a topic /
+                    subtopic / chapter.
+                  </Text>
                 </View>
-            </Modal>
+              </View>
+            </View>
+
+            <View
+              style={[
+                Layout.fullWidth,
+                Layout.paddingForCard,
+                Layout.autoHeight,
+                {
+                  backgroundColor: Colors.CardBackgroundColor,
+                  borderRadius: 14,
+                  marginTop: "5%",
+                },
+              ]}
+            >
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: "4%" },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Answered
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  45
+                </Text>
+              </View>
+              <Divider style={{ marginTop: "4%" }} />
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: "4%" },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Correct
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  30
+                </Text>
+              </View>
+              <Divider style={{ marginTop: "4%" }} />
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: "4%" },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Incorrect
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  15
+                </Text>
+              </View>
+            </View>
+            <View
+              style={[
+                Layout.row,
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                { marginTop: "10%" },
+              ]}
+            >
+              <TouchableOpacity
+                style={[
+                  styles.previousAndNextBtn,
+                  Layout.alignItemsCenter,
+                  Layout.row,
+                  Layout.justifyContentCenter,
+                  { backgroundColor: Colors.CardBackgroundColor },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightRegular,
+                    { marginLeft: "6%", color: Colors.buttonBackgroundColor },
+                  ]}
+                >
+                  RESUME
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[
+                  styles.previousAndNextBtn,
+                  Layout.alignItemsCenter,
+                  Layout.row,
+                  Layout.justifyContentCenter,
+                  {
+                    backgroundColor: Colors.buttonBackgroundColor,
+                  },
+                ]}
+                onPress={() => navigation.navigate("FinishNEOTestSuccess")}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightRegular,
+                    { marginLeft: "6%", color: Colors.black },
+                  ]}
+                >
+                  FINISH
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
         </View>
-    );
+      </Modal>
+    </View>
+  );
 };
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    modalContainer: {
-        flex: 1,
-        justifyContent: 'flex-end',
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    },
-    bottomSheetContent: {
-        height: 'auto',
-        borderTopLeftRadius: 10,
-        borderTopRightRadius: 10,
-        paddingBottom: '10%'
-    },
-    center: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    slideIndicator: {
-        width: 88,
-        height: 8,
-        backgroundColor: '#2F2B3A',
-        borderRadius: 20,
-        alignSelf: 'center',
-    },
-    line: {
-        position: 'absolute',
-        top: '70%',
-        left: 18,
-        right: 18,
-        borderBottomWidth: 1,
-        borderBottomColor: 'white',
-    },
-    previousAndNextBtn: {
-        width: '49%',
-        height: 48,
-        borderRadius: 9,
-        marginTop: '2%',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    // progresJourneyView: {
-    //     marginTop: '8%',
-    //     borderWidth: 2,
-    //     borderColor: Colors.earnAdisCountCOuponText,
-    //     borderRadius: 16,
-    //     backgroundColor: 'rgba(255, 171, 72, 0.2)',
-    //     position: 'relative',
-    // },
-    // calloutArrow: {
-    //     width: 0,
-    //     height: 0,
-    //     backgroundColor: 'transparent',
-    //     borderStyle: 'solid',
-    //     borderTopWidth: 0,
-    //     borderRightWidth: 10,
-    //     borderBottomWidth: 10,
-    //     borderLeftWidth: 10,
-    //     borderTopColor: 'transparent',
-    //     borderRightColor: 'transparent',
-    //     borderBottomColor: '#3E2906',
-    //     borderLeftColor: 'transparent',
-    //     position: 'absolute',
-    //     top: -10,
-    //     left: '55%',
-    //     transform: [{ translateX: -5 }],
-    // },
-    // calloutArrow2: {
-    //     width: 0,
-    //     height: 0,
-    //     backgroundColor: 'transparent',
-    //     borderStyle: 'solid',
-    //     borderTopWidth: 0,
-    //     borderRightWidth: 10,
-    //     borderBottomWidth: 10,
-    //     borderLeftWidth: 10,
-    //     borderTopColor: 'transparent',
-    //     borderRightColor: 'transparent',
-    //     borderBottomColor: Colors.earnAdisCountCOuponText,
-    //     borderLeftColor: 'transparent',
-    //     position: 'absolute',
-    //     top: -12,
-    //     left: '55%',
-    //     transform: [{ translateX: -5 }],
-    // },
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContainer: {
+    flex: 1,
+    justifyContent: "flex-end",
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+  },
+  bottomSheetContent: {
+    height: "auto",
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+    paddingBottom: "10%",
+  },
+  center: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  slideIndicator: {
+    width: 88,
+    height: 8,
+    backgroundColor: "#2F2B3A",
+    borderRadius: 20,
+    alignSelf: "center",
+  },
+  line: {
+    position: "absolute",
+    top: "70%",
+    left: 18,
+    right: 18,
+    borderBottomWidth: 1,
+    borderBottomColor: "white",
+  },
+  previousAndNextBtn: {
+    width: "49%",
+    height: 48,
+    borderRadius: 9,
+    marginTop: "2%",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  // progresJourneyView: {
+  //     marginTop: '8%',
+  //     borderWidth: 2,
+  //     borderColor: Colors.earnAdisCountCOuponText,
+  //     borderRadius: 16,
+  //     backgroundColor: 'rgba(255, 171, 72, 0.2)',
+  //     position: 'relative',
+  // },
+  // calloutArrow: {
+  //     width: 0,
+  //     height: 0,
+  //     backgroundColor: 'transparent',
+  //     borderStyle: 'solid',
+  //     borderTopWidth: 0,
+  //     borderRightWidth: 10,
+  //     borderBottomWidth: 10,
+  //     borderLeftWidth: 10,
+  //     borderTopColor: 'transparent',
+  //     borderRightColor: 'transparent',
+  //     borderBottomColor: '#3E2906',
+  //     borderLeftColor: 'transparent',
+  //     position: 'absolute',
+  //     top: -10,
+  //     left: '55%',
+  //     transform: [{ translateX: -5 }],
+  // },
+  // calloutArrow2: {
+  //     width: 0,
+  //     height: 0,
+  //     backgroundColor: 'transparent',
+  //     borderStyle: 'solid',
+  //     borderTopWidth: 0,
+  //     borderRightWidth: 10,
+  //     borderBottomWidth: 10,
+  //     borderLeftWidth: 10,
+  //     borderTopColor: 'transparent',
+  //     borderRightColor: 'transparent',
+  //     borderBottomColor: Colors.earnAdisCountCOuponText,
+  //     borderLeftColor: 'transparent',
+  //     position: 'absolute',
+  //     top: -12,
+  //     left: '55%',
+  //     transform: [{ translateX: -5 }],
+  // },
 
-    progresJourneyView: {
-        marginTop: '8%',
-        borderWidth: 2,
-        borderColor: Colors.earnAdisCountCOuponText,
-        borderRadius: 16,
-        backgroundColor: 'rgba(255, 171, 72, 0.2)',
-        position: 'relative',
-    },
-    calloutArrow: {
-        width: 0,
-        height: 0,
-        backgroundColor: 'transparent',
-        borderStyle: 'solid',
-        borderTopWidth: 10, // Change to 10
-        borderRightWidth: 10,
-        borderBottomWidth: 0, // Change to 0
-        borderLeftWidth: 10,
-        borderTopColor: '#3E2906', // Change to '#3E2906'
-        borderRightColor: 'transparent',
-        borderBottomColor: 'transparent', // Change to 'transparent'
-        borderLeftColor: 'transparent',
-        position: 'absolute',
-        bottom: -10, // Change to negative value
-        left: '55%',
-        transform: [{ translateX: -5 }],
-    },
-    calloutArrow2: {
-        width: 0,
-        height: 0,
-        backgroundColor: 'transparent',
-        borderStyle: 'solid',
-        borderTopWidth: 10,
-        borderRightWidth: 10,
-        borderBottomWidth: 0,
-        borderLeftWidth: 10,
-        borderTopColor: Colors.earnAdisCountCOuponText,
-        borderRightColor: 'transparent',
-        borderBottomColor: 'transparent',
-        borderLeftColor: 'transparent',
-        position: 'absolute',
-        bottom: -12, // Change to negative value
-        left: '55%',
-        transform: [{ translateX: -5 }],
-    },
+  progresJourneyView: {
+    marginTop: "8%",
+    borderWidth: 2,
+    borderColor: Colors.earnAdisCountCOuponText,
+    borderRadius: 16,
+    backgroundColor: "rgba(255, 171, 72, 0.2)",
+    position: "relative",
+  },
+  calloutArrow: {
+    width: 0,
+    height: 0,
+    backgroundColor: "transparent",
+    borderStyle: "solid",
+    borderTopWidth: 10, // Change to 10
+    borderRightWidth: 10,
+    borderBottomWidth: 0, // Change to 0
+    borderLeftWidth: 10,
+    borderTopColor: "#3E2906", // Change to '#3E2906'
+    borderRightColor: "transparent",
+    borderBottomColor: "transparent", // Change to 'transparent'
+    borderLeftColor: "transparent",
+    position: "absolute",
+    bottom: -10, // Change to negative value
+    left: "55%",
+    transform: [{ translateX: -5 }],
+  },
+  calloutArrow2: {
+    width: 0,
+    height: 0,
+    backgroundColor: "transparent",
+    borderStyle: "solid",
+    borderTopWidth: 10,
+    borderRightWidth: 10,
+    borderBottomWidth: 0,
+    borderLeftWidth: 10,
+    borderTopColor: Colors.earnAdisCountCOuponText,
+    borderRightColor: "transparent",
+    borderBottomColor: "transparent",
+    borderLeftColor: "transparent",
+    position: "absolute",
+    bottom: -12, // Change to negative value
+    left: "55%",
+    transform: [{ translateX: -5 }],
+  },
 
-
-    calloutText: {
-        color: 'white',
-        fontSize: 16,
-    },
+  calloutText: {
+    color: "white",
+    fontSize: 16,
+  },
 });
 
 export default ReferandearnBottomsheet;

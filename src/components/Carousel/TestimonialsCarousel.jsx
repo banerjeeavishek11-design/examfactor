@@ -143,73 +143,37 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-    item: {
-        width: itemWidth,
-        height: 209,
-        backgroundColor: Colors.CardBackgroundColor,
-        marginHorizontal: 10,
-        borderRadius: 16,
-    },
-    dotContainer: {
-        flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    dot: {
-        width: 10,
-        height: 10,
-        borderRadius: 5,
-        backgroundColor: '#ccc',
-        marginHorizontal: 5,
-        marginTop: '3%'
-    },
-    activeDot: {
-        backgroundColor: '#F26D0C',
-    },
-    backgroundContainerStar: {
-        position: 'absolute',
-        width: '104',
-        height: '87',
-    },
-    backgroundImage: {
-        resizeMode: 'cover',
-    },
+  item: {
+    width: itemWidth,
+    height: 209,
+    backgroundColor: Colors.CardBackgroundColor,
+    marginHorizontal: 10,
+    borderRadius: 16,
+  },
+  dotContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  dot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: "#ccc",
+    marginHorizontal: 5,
+    marginTop: "3%",
+  },
+  activeDot: {
+    backgroundColor: "#F26D0C",
+  },
+  backgroundContainerStar: {
+    position: "absolute",
+    width: 104,
+    height: 87,
+  },
+  backgroundImage: {
+    resizeMode: "cover",
+  },
 });
-
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-// import { SliderBox } from "react-native-image-slider-box";
-
-// const TestimonialsCarousel = () => {
-
-//     const images = [
-//         "https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg",
-//         "https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg",
-//         "https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg"
-//     ];
-
-//     return (
-//         <View>
-//             <SliderBox
-//                 images={images}
-//                 // sliderBoxHeight={200}
-//                 dotColor="#FFEE58"
-//                 inactiveDotColor="#90A4AE"
-//                 ImageComponentStyle={styles.customImageStyle}
-
-//             />
-//         </View>
-//     )
-// }
-
-// export default TestimonialsCarousel
-
-// const styles = StyleSheet.create({
-//     customImageStyle: {
-//         width: '90%',
-//         // height: '100%',
-//         borderRadius: 10,
-//     },
-// })
 
 

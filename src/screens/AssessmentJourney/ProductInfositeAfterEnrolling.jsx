@@ -12,7 +12,7 @@ import { ScrollView } from "react-native-gesture-handler";
 import { CommonButton } from "../../theme";
 import { getProductsByProductId } from "../../services/productService";
 import moment from "moment";
-import { Badge } from "react-native-paper";
+import { Badge, Provider } from "react-native-paper";
 
 const buttons = {
   DIAGNOSTIC: {
@@ -79,6 +79,10 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     getProductById();
   }, []);
 
+  const backToProductInfositeBeforeEnrollScreen = () => {
+    navigation.navigate("ProductInfositeBeforeEnroll", { productId });
+  };
+
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
   };
@@ -88,6 +92,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
   };
 
   const handleClick = (buttonId) => {
+    // Update the active state of buttons
     const updatedButtons = tabButtons.map((button) => {
       if (button.id === buttonId) {
         return { ...button, active: true };
@@ -97,6 +102,20 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     });
     setTabButtons(updatedButtons);
   };
+
+  // const handleButtonClick = (id) => {
+  //     // Handle navigation to different screens based on the button clicked
+  //     if (id === 1) {
+  //         // Handle navigation for "To do" button
+  //         console.log('button1 click')
+  //     } else if (id === 2) {
+  //         // Handle navigation for "Completed" button
+  //         console.log('button2 click')
+  //     } else if (id === 3) {
+  //         // Handle navigation for "In evaluation" button
+  //         console.log('button3 click')
+  //     }
+  // };
 
   const getProductById = async () => {
     try {
@@ -162,8 +181,8 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                   style={{
                     position: "absolute",
                     top: -1,
-                    height: "17",
-                    width: "27",
+                    height: 17,
+                    width: 27,
                     right: 0,
                     backgroundColor: "#E53777",
                     fontSize: 12,
@@ -181,7 +200,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
         <ScrollView showsVerticalScrollIndicator={false}>
           {productInfo.imageUrl ? (
             <Image
-              style={{ width: "100%", height: "140", borderRadius: 6 }}
+              style={{ width: "100%", height: 140, borderRadius: 6 }}
               source={{ uri: productInfo.imageUrl }}
               resizeMode={"cover"}
             />
@@ -326,7 +345,15 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
               </View>
             </View>
           </View>
-
+          <Text
+            style={[
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
+              { color: Colors.streakTextColor, marginTop: "2%" },
+            ]}
+          >
+            {productInfo.tableofContents}
+          </Text>
           <View style={[Layout.row, { marginTop: "4%" }]}>
             {tabButtons.map((button) => (
               <TouchableOpacity
@@ -362,7 +389,6 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
               </TouchableOpacity>
             ))}
           </View>
-          
           {tabButtons[0].active ? (
             <View>
               <View style={{ marginTop: "5%" }}>
