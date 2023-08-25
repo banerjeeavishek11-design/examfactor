@@ -54,7 +54,7 @@ const QuestionGridBottmsheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: "-35", left: "98%" }}
+              style={{ position: "absolute", top: -35, left: "98%" }}
             >
               <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
@@ -250,7 +250,7 @@ const QuestionGridBottmsheet = (props) => {
                               width: 20,
                               height: 20,
                               position: "absolute",
-                              top: "-9",
+                              top: -9,
                               left: 28,
                             },
                           ]}
@@ -272,7 +272,7 @@ const QuestionGridBottmsheet = (props) => {
                               width: 20,
                               height: 20,
                               position: "absolute",
-                              top: "-9",
+                              top: -9,
                               left: 28,
                             },
                           ]}
@@ -297,7 +297,7 @@ const QuestionGridBottmsheet = (props) => {
                               width: 20,
                               height: 20,
                               position: "absolute",
-                              top: "-9",
+                              top: -9,
                               left: 28,
                             },
                           ]}
@@ -322,7 +322,7 @@ const QuestionGridBottmsheet = (props) => {
                               width: 20,
                               height: 20,
                               position: "absolute",
-                              top: "-9",
+                              top: -9,
                               left: 28,
                             },
                           ]}
@@ -336,7 +336,7 @@ const QuestionGridBottmsheet = (props) => {
                               width: 20,
                               height: 20,
                               position: "absolute",
-                              top: "-9",
+                              top: -9,
                               left: 28,
                             },
                           ]}

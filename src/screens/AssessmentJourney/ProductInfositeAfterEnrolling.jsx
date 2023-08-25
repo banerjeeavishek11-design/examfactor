@@ -297,7 +297,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
               name="angle-down"
               color={"#27D4FA"}
               size={20}
-              style={{ marginLeft: "1%", top: "-2" }}
+              style={{ marginLeft: "1%", top: -2 }}
             />
           </View>
           <View
@@ -340,7 +340,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                   name="angle-down"
                   color={Colors.downArrowColor}
                   size={20}
-                  style={{ top: "-3" }}
+                  style={{ top: -3 }}
                 />
               </View>
             </View>

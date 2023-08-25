@@ -148,8 +148,8 @@ const CurrentChapters = () => {
                   style={{
                     position: "absolute",
                     top: -1,
-                    height: "17",
-                    width: "27",
+                    height: 17,
+                    width: 27,
                     right: 0,
                     backgroundColor: "#E53777",
                     fontSize: 12,
