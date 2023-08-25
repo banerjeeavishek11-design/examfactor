@@ -12,17 +12,8 @@ import Star from "react-native-vector-icons/FontAwesome";
 import { getProductsByProductId } from "../../services/productService";
 import moment from "moment";
 import HTMLView from "react-native-htmlview";
-import { Badge, Provider } from "react-native-paper";
+import { Badge } from "react-native-paper";
 
-const data = [
-  { id: 1, text: "Complete CUET Syllabus will be covered." },
-  { id: 2, text: "We will cover Physics" },
-  { id: 3, text: "Scheduled tests will be held." },
-  {
-    id: 4,
-    text: "The complete course will be accessible to all the students until the CUET 2024 exams.",
-  },
-];
 const buttons = {
   DIAGNOSTIC: {
     name: "DIAGNOSTIC",
@@ -69,17 +60,9 @@ const buttons = {
     ],
   },
 };
-const htmlContent = `
-<ul>
-  <li>Complete CUET Syllabus will be covered</li>
-  <li>We will cover Physics</li>
-  <li>Scheduled tests will be held.</li>
-  <li>The complete course will be accessible to all the students until the CUET 2024 exams.</li>
-</ul>
-`;
+
 const htmlstyle = {
-  ul: { marginBottom: 10, color: "white", marginTop: -25 },
-  li: { fontSize: 12, fontWeight: "bold", color: "white" },
+  p: { color: "white" },
 };
 
 var buttonId;
@@ -96,9 +79,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     getProductById();
   }, []);
 
-  const backToLandingAssessmentScreen = () => {
-    navigation.goBack(productId);
-  };
   const toggleExpanded = (id) => {
     setExpanded(!expanded);
     buttonId = id;
@@ -117,7 +97,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   };
 
   const goToProductInfositeAfterEnrollScreen = () => {
-    navigation.navigate("ProductInfositeAfterEnroll", { productId });
+    navigation.navigate("PaynowAfterEnroll", { productId });
   };
 
   return (
@@ -174,8 +154,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   style={{
                     position: "absolute",
                     top: -1,
-                    height: 17,
-                    width: 27,
+                    height: "17",
+                    width: "27",
                     right: 0,
                     backgroundColor: "#E53777",
                     fontSize: 12,
@@ -197,7 +177,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             <Image
               style={{
                 width: "100%",
-                height: 140,
+                height: "140",
                 borderRadius: 6,
                 marginTop: "0%",
               }}
@@ -290,6 +270,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
           <View
             style={[
               styles.card,
+              Layout.fullWidth,
+              Layout.autoHeight,
               {
                 backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                 padding: 15,
@@ -297,22 +279,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               },
             ]}
           >
-            <Text
-              style={[
-                Fonts.fontSizeSmall,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              Highlights
-            </Text>
-            {/* {data.map((ele) =>
-                            <View key={ele.id}>
-                                <Text numberOfLines={0} style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall,
-                                { color: Colors.white, marginLeft: '2%', marginTop: '2%', textAlign: 'justify' }]}>• {ele.text}</Text>
-                            </View>
-                        )} */}
-            <HTMLView value={htmlContent} stylesheet={htmlstyle} />
+            <HTMLView
+              value={productInfo.tableofContents}
+              stylesheet={htmlstyle}
+            />
           </View>
           <View
             style={[
@@ -348,20 +318,12 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   name="angle-down"
                   color={"white"}
                   size={20}
-                  style={{ top: -1 }}
+                  style={{ top: "-1" }}
                 />
               </View>
             </View>
           </View>
-          <Text
-            style={[
-              Fonts.fontSizeSmall,
-              Fonts.fontWeightSmall,
-              { color: Colors.streakTextColor, marginTop: "1%" },
-            ]}
-          >
-            {productInfo.tableofContents}
-          </Text>
+
           <View>
             <View style={{ marginTop: "5%" }}>
               <Text
@@ -488,15 +450,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
           { backgroundColor: Colors.bottomTabBackgroundColor },
         ]}
       >
-        <View
-          style={[
-            Layout.row,
-            Layout.alignItemsCenter,
-            Layout.justifyContentCenter,
-          ]}
-        >
+        <View style={[Layout.rowCenter]}>
           <Image
-            style={{ width: 28, height: 28 }}
+            style={{ width: 14, height: 14 }}
             source={Images.header.coin}
             resizeMode={"contain"}
           />
@@ -504,10 +460,35 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             style={[
               Fonts.fontSizeTiny,
               Fonts.fontWeightSmall,
-              { color: Colors.white, marginLeft: "8%" },
+              { color: Colors.white, marginLeft: "4%" },
             ]}
           >
             {Math.floor(productInfo.totalPrice)}
+          </Text>
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              {
+                color: Colors.white,
+                marginRight: "4%",
+                marginLeft: "6%",
+              },
+            ]}
+          >
+            or
+          </Text>
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              {
+                color: Colors.white,
+                marginRight: "4%",
+              },
+            ]}
+          >
+            ₹ {Math.floor(productInfo.totalPrice)}
           </Text>
         </View>
         <TouchableOpacity
@@ -519,7 +500,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
           ]}
           onPress={() => goToProductInfositeAfterEnrollScreen()}
         >
-          <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>
+          <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
             Enroll Now
           </Text>
         </TouchableOpacity>
@@ -538,8 +519,6 @@ const styles = StyleSheet.create({
   },
   card: {
     borderRadius: 6,
-    width: "100%",
-    height: 220,
     borderWidth: 1,
     elevation: 2,
     marginTop: "3%",

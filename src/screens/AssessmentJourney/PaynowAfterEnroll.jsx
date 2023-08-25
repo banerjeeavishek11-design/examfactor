@@ -47,22 +47,22 @@ const PaynowAfterEnroll = () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
-        savePurchasedProductAfterPay(accessToken,res.data.id);
-        console.log('51',res.data.id)
+        savePurchasedProductAfterPay(accessToken, res.data.id);
+        console.log("51", res.data.id);
       })
       .catch((error) => {
-        console.log('saveOrdersAfterPay',error);
+        console.log("saveOrdersAfterPay", error);
       });
   };
 
-  const savePurchasedProductAfterPay = async (token,id) => {
-    await savePurchaseProduct(token,id)
+  const savePurchasedProductAfterPay = async (token, id) => {
+    await savePurchaseProduct(token, id)
       .then((response) => {
         // console.log('response',response)
         navigation.navigate("ProductInfositeAfterEnroll", { productId });
       })
       .catch((error) => {
-        console.log('savePurchasedProductAfterPay',error);
+        console.log("savePurchasedProductAfterPay", error);
       });
   };
 
@@ -119,8 +119,8 @@ const PaynowAfterEnroll = () => {
                   style={{
                     position: "absolute",
                     top: -1,
-                    height: "17",
-                    width: "27",
+                    height: 17,
+                    width: 27,
                     right: 0,
                     backgroundColor: "#E53777",
                     fontSize: 12,
@@ -377,8 +377,7 @@ const PaynowAfterEnroll = () => {
               { backgroundColor: Colors.buttonBackgroundColor },
             ]}
             onPress={() =>
-              goToProductInfositeAfterEnrollment(
-                {
+              goToProductInfositeAfterEnrollment({
                 couponId: "",
                 orderItems: [
                   {
@@ -387,8 +386,7 @@ const PaynowAfterEnroll = () => {
                     quantity: 1,
                   },
                 ],
-              }
-              )
+              })
             }
           >
             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>

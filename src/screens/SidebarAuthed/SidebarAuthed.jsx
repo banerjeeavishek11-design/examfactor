@@ -118,7 +118,7 @@ const SidebarUnAuthed = (props) => {
           <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
             <View
               style={{
-                height: "50",
+                height: 50,
                 width: 50,
                 borderRadius: 100,
                 backgroundColor: "gray",

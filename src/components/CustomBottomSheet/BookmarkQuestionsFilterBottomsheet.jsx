@@ -117,142 +117,212 @@
 //         borderColor: Colors.white
 //     },
 
-
 // });
 
 // export default BookmarkQuestionsFilterBottomsheet;
 
-
-
-import React, { useState } from 'react';
-import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image } from 'react-native';
-import { Colors } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { ScrollView } from 'react-native-gesture-handler';
-import Ionicons from 'react-native-vector-icons/Ionicons';
+import React, { useState } from "react";
+import {
+  View,
+  Button,
+  Modal,
+  StyleSheet,
+  TouchableOpacity,
+  Text,
+  Image,
+} from "react-native";
+import { Colors } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import { ScrollView } from "react-native-gesture-handler";
+import Ionicons from "react-native-vector-icons/Ionicons";
 
 const BookmarkQuestionsFilterBottomsheet = (props) => {
-    const { setBookmarkQuestionsFilterBottomsheetVisible, bookmarkQuestionsFilterBottomsheetVisible } = props;
-    const { Layout, Images, Fonts } = useTheme();
-    const [checkedItems, setCheckedItems] = useState([]);
+  const {
+    setBookmarkQuestionsFilterBottomsheetVisible,
+    bookmarkQuestionsFilterBottomsheetVisible,
+  } = props;
+  const { Layout, Images, Fonts } = useTheme();
+  const [checkedItems, setCheckedItems] = useState([]);
 
-    const handleSlideDown = () => {
-        setBookmarkQuestionsFilterBottomsheetVisible(false)
-    };
+  const handleSlideDown = () => {
+    setBookmarkQuestionsFilterBottomsheetVisible(false);
+  };
 
-    const handleToggle = (index) => {
-        const updatedCheckedItems = [...checkedItems];
-        updatedCheckedItems[index] = !updatedCheckedItems[index];
-        setCheckedItems(updatedCheckedItems);
-        const selectedTopic = topics[index].title;
-        console.log(selectedTopic);
-    };
+  const handleToggle = (index) => {
+    const updatedCheckedItems = [...checkedItems];
+    updatedCheckedItems[index] = !updatedCheckedItems[index];
+    setCheckedItems(updatedCheckedItems);
+    const selectedTopic = topics[index].title;
+    console.log(selectedTopic);
+  };
 
-    const topics = [
-        {
-            title: 'Drift of electrons & origin of resistance',
-            checked: checkedItems[0],
-        },
-        {
-            title: 'Electric current and voltage',
-            checked: checkedItems[1],
-        },
-        {
-            title: "Resistivity, and Ohm's law",
-            checked: checkedItems[2],
-        },
-        {
-            title: "Electric power and DC circuits",
-            checked: checkedItems[3],
-        },
-        {
-            title: "Combination of cells",
-            checked: checkedItems[4],
-        },
-    ];
+  const topics = [
+    {
+      title: "Drift of electrons & origin of resistance",
+      checked: checkedItems[0],
+    },
+    {
+      title: "Electric current and voltage",
+      checked: checkedItems[1],
+    },
+    {
+      title: "Resistivity, and Ohm's law",
+      checked: checkedItems[2],
+    },
+    {
+      title: "Electric power and DC circuits",
+      checked: checkedItems[3],
+    },
+    {
+      title: "Combination of cells",
+      checked: checkedItems[4],
+    },
+  ];
 
-    return (
-        <View style={styles.container}>
-            <Modal
-                visible={bookmarkQuestionsFilterBottomsheetVisible}
-                animationType="slide"
-                transparent={true}
+  return (
+    <View style={styles.container}>
+      <Modal
+        visible={bookmarkQuestionsFilterBottomsheetVisible}
+        animationType="slide"
+        transparent={true}
+      >
+        <View style={styles.modalContainer}>
+          <View
+            style={[
+              styles.bottomSheetContent,
+              Layout.paddingForCard,
+              {
+                backgroundColor: Colors.bottomTabBackgroundColor,
+                paddingBottom: "10%",
+              },
+            ]}
+          >
+            <TouchableOpacity
+              onPress={handleSlideDown}
+              style={{ position: "absolute", top: -35, left: "98%" }}
             >
-                <View style={styles.modalContainer}>
-                    <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor, paddingBottom: '10%' }]}>
-                        <TouchableOpacity onPress={handleSlideDown} style={{ position: 'absolute', top: '-35', left: "98%" }}>
-                            <AntDesign name="close" size={24} color="white" />
-                        </TouchableOpacity>
-                        <View style={styles.center}>
-                            <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
-                                <AntDesign name="minus" size={24} color="#2F2B3A" />
-                            </TouchableOpacity>
-                        </View>
-                        <View style={{ marginTop: '5%' }}>
-                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>Filter by Chapter / Topic</Text>
-                        </View>
-                        <ScrollView showsVerticalScrollIndicator={false}>
-                            <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%', }]}>
-                                {topics.map((topic, index) => (
-                                    <View key={index} style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, { width: '99%' }]}>
-                                        <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>{topic.title}</Text>
-                                        <TouchableOpacity onPress={() => handleToggle(index)} activeOpacity={0.8}>
-                                            <View style={[styles.checkbox, topic.checked && styles.checkboxChecked]}>
-                                                {topic.checked && (
-                                                    <Ionicons name="checkmark-outline" size={18} color="white" />
-                                                )}
-                                            </View>
-                                        </TouchableOpacity>
-                                    </View>
-                                ))}
-                            </View>
-                        </ScrollView>
-                    </View>
-                </View>
-            </Modal>
+              <AntDesign name="close" size={24} color="white" />
+            </TouchableOpacity>
+            <View style={styles.center}>
+              <TouchableOpacity
+                style={styles.slideIndicator}
+                onPress={handleSlideDown}
+              >
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
+              </TouchableOpacity>
+            </View>
+            <View style={{ marginTop: "5%" }}>
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
+                ]}
+              >
+                Filter by Chapter / Topic
+              </Text>
+            </View>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              <View
+                style={[
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  Layout.autoHeight,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    borderRadius: 14,
+                    marginTop: "5%",
+                  },
+                ]}
+              >
+                {topics.map((topic, index) => (
+                  <View
+                    key={index}
+                    style={[
+                      Layout.row,
+                      Layout.alignItemsCenter,
+                      Layout.justifyContentBetween,
+                      { width: "99%" },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.streakTextColor },
+                      ]}
+                    >
+                      {topic.title}
+                    </Text>
+                    <TouchableOpacity
+                      onPress={() => handleToggle(index)}
+                      activeOpacity={0.8}
+                    >
+                      <View
+                        style={[
+                          styles.checkbox,
+                          topic.checked && styles.checkboxChecked,
+                        ]}
+                      >
+                        {topic.checked && (
+                          <Ionicons
+                            name="checkmark-outline"
+                            size={18}
+                            color="white"
+                          />
+                        )}
+                      </View>
+                    </TouchableOpacity>
+                  </View>
+                ))}
+              </View>
+            </ScrollView>
+          </View>
         </View>
-    );
+      </Modal>
+    </View>
+  );
 };
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    modalContainer: {
-        flex: 1,
-        justifyContent: 'flex-end',
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    },
-    bottomSheetContent: {
-        height: 500,
-        borderTopLeftRadius: 10,
-        borderTopRightRadius: 10,
-    },
-    center: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    slideIndicator: {
-        width: 88,
-        height: 8,
-        backgroundColor: '#2F2B3A',
-        borderRadius: 20,
-        alignSelf: 'center',
-    },
-    checkbox: {
-        width: 20,
-        height: 20,
-        borderRadius: 4,
-        justifyContent: 'center',
-        alignItems: 'center',
-        borderWidth: 1,
-        borderColor: Colors.white,
-        marginTop: '10'
-    },
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContainer: {
+    flex: 1,
+    justifyContent: "flex-end",
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+  },
+  bottomSheetContent: {
+    height: 500,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  center: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  slideIndicator: {
+    width: 88,
+    height: 8,
+    backgroundColor: "#2F2B3A",
+    borderRadius: 20,
+    alignSelf: "center",
+  },
+  checkbox: {
+    width: 20,
+    height: 20,
+    borderRadius: 4,
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: Colors.white,
+    marginTop: 10,
+  },
 });
 
 export default BookmarkQuestionsFilterBottomsheet;

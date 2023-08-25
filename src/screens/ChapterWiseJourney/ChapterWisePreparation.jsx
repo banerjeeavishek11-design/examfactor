@@ -151,8 +151,8 @@ const ChapterWisePreparation = () => {
                   style={{
                     position: "absolute",
                     top: -1,
-                    height: "17",
-                    width: "27",
+                    height: 17,
+                    width: 27,
                     right: 0,
                     backgroundColor: "#E53777",
                     fontSize: 12,
@@ -221,7 +221,7 @@ const ChapterWisePreparation = () => {
                           name="arrowright"
                           color={"#27D4FA"}
                           size={25}
-                          style={{ top: "-14" }}
+                          style={{ top: -14 }}
                         />
                       }
                       titleColor={Colors.white}
@@ -312,7 +312,7 @@ const ChapterWisePreparation = () => {
                       name="locked"
                       color={"#27D4FA"}
                       size={20}
-                      style={{ top: "-14" }}
+                      style={{ top: -14 }}
                     />
                   </View>
                 </TouchableOpacity>

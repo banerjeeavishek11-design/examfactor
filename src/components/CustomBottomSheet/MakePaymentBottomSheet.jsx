@@ -37,13 +37,13 @@ const MakePaymentBottomSheet = (props) => {
   </ul>
   `;
   const htmlstyle = {
-    ul: { color: "white", top: "-10%" },
+    ul: { marginBottom: 10, color: "white", marginTop: "-10%" },
     li: { fontSize: 12, fontWeight: "bold", color: "white" },
   };
 
+
   const handleSlideDown = () => {
     setmakePaymentBottomSheetVisible(false);
-    setShowPlanDetails(false)
   };
 
   const selectPlan = (price, months, index) => {
@@ -70,7 +70,7 @@ const MakePaymentBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: "-35", left: "98%" }}
+              style={{ position: "absolute", top: -35, left: "98%" }}
             >
               <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
-    paddingTop: "11",
+    paddingTop: 11,
     borderRadius: 9,
     alignItems: "center",
   },
@@ -255,3 +255,4 @@ const styles = StyleSheet.create({
 });
 
 export default MakePaymentBottomSheet;
+

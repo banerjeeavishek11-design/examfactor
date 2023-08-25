@@ -20,7 +20,6 @@ import { getChooseYourGoalDataByToken } from "../../services/chooseYourGoalServi
 import { showChooseYourGoalData } from "../../store/chooseYourGoalData";
 import { saveGoalsByStudent } from "../../services/studentSelectedGoalService";
 
-
 const ReferandearnBottomsheet = (props) => {
   const {
     setchangeYourCategoryBottomsheetVisible,
@@ -45,23 +44,22 @@ const ReferandearnBottomsheet = (props) => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
       let chooseYourGoalData = await getChooseYourGoalDataByToken(accessToken);
-    //   console.log('chooseYourGoalData',chooseYourGoalData.data[0].exams[0].subjects)
+      //   console.log('chooseYourGoalData',chooseYourGoalData.data[0].exams[0].subjects)
       dispatch(showChooseYourGoalData(chooseYourGoalData.data));
     } catch (error) {
       console.log("consolefromCategoryforallgoal", error);
     }
   };
-    
 
   const setChangesGoal = async (chooseGoal) => {
     try {
-        const accessToken = await AsyncStorage.getItem('accessToken');
-        // let chooseGoalByStudent = await saveGoals(accessToken, changeGoalsByStudent)
-        await saveGoalsByStudent(accessToken,chooseGoal)
-        console.log('chooseGoalByStudent', saveGoals)
-        setchangeYourCategoryBottomsheetVisible(false);
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      // let chooseGoalByStudent = await saveGoals(accessToken, changeGoalsByStudent)
+      await saveGoalsByStudent(accessToken, chooseGoal);
+      console.log("chooseGoalByStudent", saveGoals);
+      setchangeYourCategoryBottomsheetVisible(false);
     } catch (error) {
-        console.log('consolefromChangeYourGoalBottomSheetForGoalPost', error)
+      console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
     }
     setchangeYourCategoryBottomsheetVisible(false);
   };
@@ -84,7 +82,7 @@ const ReferandearnBottomsheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: "-35", left: "98%" }}
+              style={{ position: "absolute", top: -35, left: "98%" }}
             >
               <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
@@ -134,19 +132,17 @@ const ReferandearnBottomsheet = (props) => {
                       <CommonButton
                         title={item.displayValue}
                         onPress={() =>
-                          setChangesGoal(
-                            {
+                          setChangesGoal({
                             categoryId: ele.categoryId,
                             categoryName: ele.displayValue,
                             exams: [
                               {
                                 examId: item.examId,
                                 exam: item.displayValue,
-                                subjects: [...item.subjects]
+                                subjects: [...item.subjects],
                               },
                             ],
-                          }
-                          )
+                          })
                         }
                         icon={
                           <AntDesign
@@ -208,7 +204,7 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
-    paddingTop: "11",
+    paddingTop: 11,
     borderRadius: 9,
     alignItems: "center",
   },
