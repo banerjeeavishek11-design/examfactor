@@ -200,7 +200,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
         <ScrollView showsVerticalScrollIndicator={false}>
           {productInfo.imageUrl ? (
             <Image
-              style={{ width: "100%", height: "140", borderRadius: 6 }}
+              style={{ width: "100%", height: 140, borderRadius: 6 }}
               source={{ uri: productInfo.imageUrl }}
               resizeMode={"cover"}
             />

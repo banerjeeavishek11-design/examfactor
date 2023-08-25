@@ -88,7 +88,7 @@ const Assessments = ({ navigation }) => {
                   styles.card,
                   Layout.fullWidth,
                   Layout.paddingForCard,
-                  { height: "124" },
+                  { height: 124 },
                 ]}
               >
                 <View

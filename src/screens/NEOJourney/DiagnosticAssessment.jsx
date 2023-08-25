@@ -137,7 +137,7 @@ const DiagnosticAssessment = () => {
       }
     })[0];
     return {
-      type: 'correct',
+      type: "correct",
       optionNum: getOptionNum(idx),
       optionValue: ans.answerChoiceContents[0].data,
     };
@@ -454,7 +454,7 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 5,
-    paddingTop: "7",
+    paddingTop: 7,
     borderRadius: 9,
     paddingLeft: 25,
     paddingRight: 25,

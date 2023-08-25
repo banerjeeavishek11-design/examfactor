@@ -234,7 +234,7 @@ const Home = () => {
               </View>
             </TouchableOpacity>
           </View>
-          {/* <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, { height: '300' }]}>
+          {/* <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, { height: 300 }]}>
                         <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white, marginTop: '5%' }]}>Physics</Text>
                         <View style={{ marginTop: '2%' }}>
                             <Concentrix score={scoreCredit} />

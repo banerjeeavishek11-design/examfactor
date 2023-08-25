@@ -79,7 +79,7 @@ const Assessments = ({ navigation }) => {
         </ScrollView>
         <ScrollView style={{ marginTop: "5%" }}>
           <TouchableOpacity>
-            <View style={[styles.card, Layout.fullWidth, { height: "125" }]}>
+            <View style={[styles.card, Layout.fullWidth, { height: 125 }]}>
               <View
                 style={[
                   Layout.display,
@@ -166,7 +166,7 @@ const Assessments = ({ navigation }) => {
             </View>
           </TouchableOpacity>
           <TouchableOpacity>
-            <View style={[styles.card, Layout.fullWidth, { height: "125" }]}>
+            <View style={[styles.card, Layout.fullWidth, { height: 125 }]}>
               <View
                 style={[
                   Layout.display,
@@ -253,7 +253,7 @@ const Assessments = ({ navigation }) => {
             </View>
           </TouchableOpacity>
           <TouchableOpacity>
-            <View style={[styles.card, Layout.fullWidth, { height: "125" }]}>
+            <View style={[styles.card, Layout.fullWidth, { height: 125 }]}>
               <View
                 style={[
                   Layout.display,
@@ -285,7 +285,7 @@ const Assessments = ({ navigation }) => {
                       Layout.display,
                       Layout.row,
                       Layout.alignItemsCenter,
-                      { marginTop: "1" },
+                      { marginTop: 1 },
                     ]}
                   >
                     <Image
@@ -340,7 +340,7 @@ const Assessments = ({ navigation }) => {
             </View>
           </TouchableOpacity>
           <TouchableOpacity>
-            <View style={[styles.card, Layout.fullWidth, { height: "125" }]}>
+            <View style={[styles.card, Layout.fullWidth, { height: 125 }]}>
               <View
                 style={[
                   Layout.display,
@@ -428,7 +428,7 @@ const Assessments = ({ navigation }) => {
           </TouchableOpacity>
 
           <TouchableOpacity>
-            <View style={[styles.card, Layout.fullWidth, { height: "125" }]}>
+            <View style={[styles.card, Layout.fullWidth, { height: 125 }]}>
               <View
                 style={[
                   Layout.display,
@@ -515,7 +515,7 @@ const Assessments = ({ navigation }) => {
             </View>
           </TouchableOpacity>
           <TouchableOpacity>
-            <View style={[styles.card, Layout.fullWidth, { height: "125" }]}>
+            <View style={[styles.card, Layout.fullWidth, { height: 125 }]}>
               <View
                 style={[
                   Layout.display,

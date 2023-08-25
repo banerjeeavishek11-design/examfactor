@@ -1,47 +1,47 @@
-import { StyleSheet, Text, View, Image } from 'react-native'
-import React, { useEffect } from 'react'
-import { Colors } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-
+import { StyleSheet, Text, View, Image } from "react-native";
+import React, { useEffect } from "react";
+import { Colors } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
 
 const Logoscreen = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigation.navigate('SplashScreen');
+      navigation.navigate("SplashScreen");
     }, 3000);
     return () => clearTimeout(timer);
   }, [navigation]);
 
-
   return (
     <View style={[Layout.container]}>
-      <View style={{ alignItems: 'center', justifyContent: 'center', flex:1 }}>
+      <View style={{ alignItems: "center", justifyContent: "center", flex: 1 }}>
         {/* <Image
           style={{ width: 223, height: 280 }}
           source={Images.loginScreenImage.logoScreenLogo}
           resizeMode={'contain'}
         /> */}
-        <Text style={[Fonts.fontSizeExtraRegular,Fonts.fontWeightLarge,Layout.textAlignCenter,{color:Colors.white}]}>Exam Factor</Text>
+        <Text
+          style={[
+            Fonts.fontSizeExtraRegular,
+            Fonts.fontWeightLarge,
+            Layout.textAlignCenter,
+            { color: Colors.white },
+          ]}
+        >
+          Exam Factor
+        </Text>
       </View>
-
     </View>
-  )
-}
+  );
+};
 
-export default Logoscreen
+export default Logoscreen;
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({});
 
-
-
-
-
-
-
-
-{/* <Formik
+{
+  /* <Formik
           initialValues={{ mobile: '', otp: '' }}
           onSubmit={(values, { resetForm }) => {
             console.log(values);
@@ -116,7 +116,8 @@ const styles = StyleSheet.create({})
               </TouchableOpacity>
             </View>
           )}
-        </Formik> */}
+        </Formik> */
+}
 
 // const emailPasswordSchema = Yup.object().shape({
 //     email: Yup.string().email('Invalid email').required('Email is required'),
@@ -124,8 +125,6 @@ const styles = StyleSheet.create({})
 //         .min(6, 'Password must be at least 6 characters')
 //         .required('Password is required')
 // });
-
-
 
 // const mobileOtpSchema = Yup.object().shape({
 //     mobile: Yup.string()
@@ -139,9 +138,6 @@ const styles = StyleSheet.create({})
 //         .matches(/^[0-9]+$/, 'Must be only digits')
 //         .required('Otp is Required')
 // });
-
-
-
 
 // formContainer: {
 //     backgroundColor: '#fff',
@@ -162,28 +158,10 @@ const styles = StyleSheet.create({})
 //     backgroundColor: '#F26D0C',
 //     marginTop: '10%',
 //     borderRadius: 5,
-//     paddingBottom: '5',
+//     paddingBottom: 5,
 //     justifyContent: 'center',
 //     height: 45
 // },
 // inputError: {
 //     borderColor: 'red'
 // },
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

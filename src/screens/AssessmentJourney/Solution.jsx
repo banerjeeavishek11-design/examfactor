@@ -163,7 +163,7 @@ const Solution = () => {
                 Layout.alignItemsCenter,
                 {
                   width: "22%",
-                  height: "25",
+                  height: 25,
                   backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                   borderRadius: 8,
                   padding: 5,
@@ -185,7 +185,7 @@ const Solution = () => {
                 Layout.alignItemsCenter,
                 {
                   width: "22%",
-                  height: "25",
+                  height: 25,
                   backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                   borderRadius: 8,
                   padding: 3,

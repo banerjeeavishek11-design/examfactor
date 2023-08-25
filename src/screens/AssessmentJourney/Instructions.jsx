@@ -169,9 +169,9 @@ const Instructions = ({ navigation }) => {
               {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 12,
-                height: "450",
+                height: 450,
                 marginTop: "3%",
-                paddingTop: "0%",
+                paddingTop: 0,
               },
             ]}
           >

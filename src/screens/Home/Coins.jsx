@@ -92,8 +92,8 @@ const Coins = () => {
                 Layout.alignItemsCenter,
                 Layout.justifyContentCenter,
                 {
-                  width: "61",
-                  height: "61",
+                  width: 61,
+                  height: 61,
                   marginTop: "1%",
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 50,
@@ -556,7 +556,7 @@ const styles = StyleSheet.create({
   calloutContainer: {
     position: "absolute",
     top: -41,
-    width: "70",
+    width: 70,
     height: 25,
     backgroundColor: "#fff",
     borderWidth: 1,
@@ -612,7 +612,7 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
-    paddingTop: "11",
+    paddingTop: 11,
     borderRadius: 9,
     alignItems: "center",
   },

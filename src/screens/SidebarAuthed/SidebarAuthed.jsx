@@ -843,14 +843,14 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   planCard: {
-    height: "110",
+    height: 110,
     borderRadius: 14,
     marginTop: "3%",
     elevation: 5,
   },
   backgroundContainerStar: {
     position: "absolute",
-    width: "95",
+    width: 95,
     height: 93,
   },
   backgroundImage: {
@@ -859,19 +859,19 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
-    paddingTop: "11",
+    paddingTop: 11,
     borderRadius: 9,
     alignItems: "center",
   },
   reedemCard: {
-    height: "85",
+    height: 85,
     borderRadius: 14,
     marginTop: "3%",
     elevation: 5,
   },
   backgroundContainerCoin: {
     position: "absolute",
-    width: "80",
-    height: "77",
+    width: 80,
+    height: 77,
   },
 });

@@ -112,7 +112,7 @@ const SubjectInsights = () => {
             style={[
               styles.subjectAchiveScoreView,
               Layout.fullWidth,
-              { height: "272" },
+              { height: 272 },
             ]}
           >
             <View style={{ marginTop: "3%" }}>
@@ -289,7 +289,7 @@ const SubjectInsights = () => {
                   Fonts.fontWeightSmall,
                   {
                     color: Colors.lastWeekProgressBarColor,
-                    top: "2",
+                    top: 2,
                     marginLeft: "1%",
                   },
                 ]}

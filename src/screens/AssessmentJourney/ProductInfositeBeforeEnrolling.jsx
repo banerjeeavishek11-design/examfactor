@@ -197,7 +197,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             <Image
               style={{
                 width: "100%",
-                height: "140",
+                height: 140,
                 borderRadius: 6,
                 marginTop: "0%",
               }}
@@ -539,7 +539,7 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: 6,
     width: "100%",
-    height: "220",
+    height: 220,
     borderWidth: 1,
     elevation: 2,
     marginTop: "3%",
