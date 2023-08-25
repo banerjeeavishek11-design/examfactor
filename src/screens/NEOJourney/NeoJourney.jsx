@@ -14,11 +14,11 @@ import {
   Circularprogressbar,
   UnitProgressChapterStepper,
   ProgressGamify,
+  MakepaymentBottomSheet,
 } from "../../components";
 import { Colors, Opacity } from "../../theme/Variables";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Badge, Provider } from "react-native-paper";
-import { use } from "i18next";
 
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -31,6 +31,8 @@ const NeoJourney = () => {
     { id: 5, text: "Chemistry", active: false },
   ]);
   const [activeButton, setActiveButton] = useState("button1");
+  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
+    useState(false);
 
   const chapterList = [
     chaptersList1,
@@ -592,12 +594,17 @@ const NeoJourney = () => {
             Layout.justifyContentCenter,
             { backgroundColor: Colors.buttonBackgroundColor },
           ]}
+          onPress={()=>setmakePaymentBottomSheetVisible(true)}
         >
           <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>
             BUY NOW
           </Text>
         </TouchableOpacity>
       </View>
+      <MakepaymentBottomSheet
+        setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
+        makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
+      />
     </View>
   );
 };

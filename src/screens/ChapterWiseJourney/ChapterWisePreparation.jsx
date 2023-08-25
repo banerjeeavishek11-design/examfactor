@@ -81,13 +81,15 @@ const ChapterWisePreparation = () => {
     navigation.navigate("Coins");
   };
 
+  
   const handleButtonPress = (id) => {
-    setButtons((prevButtons) =>
-      prevButtons.map((button) => ({
-        ...button,
-        active: button.id === id,
+    setButtons(
+      buttons.map((item) => ({
+        ...item,
+        active: item.id === id,
       }))
     );
+    console.log(id)
   };
 
   const onSearchChapters = (searchData) => {

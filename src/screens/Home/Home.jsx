@@ -600,7 +600,7 @@ const Home = () => {
                       style={[
                         Fonts.fontSizeSmall,
                         Fonts.fontWeightSmall,
-                        { color: Colors.white,opacity:Opacity.opacity },
+                        { color: Colors.white, opacity: Opacity.opacity },
                       ]}
                     >
                       starting{" "}
