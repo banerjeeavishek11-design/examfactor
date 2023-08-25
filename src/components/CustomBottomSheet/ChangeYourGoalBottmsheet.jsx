@@ -1,182 +1,217 @@
-// import React, { useState, useEffect } from 'react';
-// import { View, Button, Modal, StyleSheet, TouchableOpacity, Text, Image, ScrollView } from 'react-native';
-// import { Colors } from '../../theme/Variables';
-// import { useTheme } from '../../hooks';
-// import AntDesign from 'react-native-vector-icons/AntDesign';
-// import { CommonButton } from '../../theme';
-// import { useDispatch } from 'react-redux';
-// import { useNavigation } from '@react-navigation/native';
-// import AsyncStorage from '@react-native-async-storage/async-storage';
-// import { getChooseYourGoalDataByToken } from '../../services/chooseYourGoalService';
-// import { saveGoals } from '../../services/myGoalsService';
+import React, { useState, useEffect } from "react";
+import {
+  View,
+  Button,
+  Modal,
+  StyleSheet,
+  TouchableOpacity,
+  Text,
+  Image,
+  ScrollView,
+} from "react-native";
+import { Colors } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import { CommonButton } from "../../theme";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigation } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getChooseYourGoalDataByToken } from "../../services/chooseYourGoalService";
+import { showChooseYourGoalData } from "../../store/chooseYourGoalData";
+import { saveGoalsByStudent } from "../../services/studentSelectedGoalService";
 
 
-// const ChangeYourCategoryBottmsheet = (props) => {
+const ReferandearnBottomsheet = (props) => {
+  const {
+    setchangeYourCategoryBottomsheetVisible,
+    changeYourCategoryBottomsheetVisible,
+  } = props;
+  const { Layout, Images, Fonts } = useTheme();
+  const dispatch = useDispatch();
+  const navigation = useNavigation();
+  const chooseYourGoal = useSelector(
+    (state) => state.chooseYourGoalData.chooseYourGoalDataContainer
+  );
 
-//     const { setchangeYourCategoryBottomsheetVisible, changeYourCategoryBottomsheetVisible, text } = props;
-//     const { Layout, Images, Fonts } = useTheme();
-//     const dispatch = useDispatch();
-//     const navigation = useNavigation();
-//     const [chooseYourGoal, setChooseYourGoal] = useState([])
+  useEffect(() => {
+    getChooseYourGoal();
+  }, []);
 
-//     useEffect(() => {
-//         getChooseYourGoalData()
-//     }, [])
+  const handleSlideDown = () => {
+    setchangeYourCategoryBottomsheetVisible(false);
+  };
 
-//     const handleSlideDown = () => {
-//         setchangeYourCategoryBottomsheetVisible(false)
-//     };
+  const getChooseYourGoal = async () => {
+    try {
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      let chooseYourGoalData = await getChooseYourGoalDataByToken(accessToken);
+    //   console.log('chooseYourGoalData',chooseYourGoalData.data[0].exams[0].subjects)
+      dispatch(showChooseYourGoalData(chooseYourGoalData.data));
+    } catch (error) {
+      console.log("consolefromCategoryforallgoal", error);
+    }
+  };
+    
 
-//     const getChooseYourGoalData = async () => {
-//         try {
-//             const accessToken = await AsyncStorage.getItem('accessToken');
-//             let chooseYourGoalData = await getChooseYourGoalDataByToken(accessToken);
-//             setChooseYourGoal(chooseYourGoalData.data)
-//         } catch (error) {
-//             console.log('consolefromCategory', error)
-//         }
-//     }
+  const setChangesGoal = async (chooseGoal) => {
+    // try {
+    //     const accessToken = await AsyncStorage.getItem('accessToken');
+    //     // let chooseGoalByStudent = await saveGoals(accessToken, changeGoalsByStudent)
+    //     let saveGoals = await saveGoalsByStudent(accessToken,chooseGoal)
+    //     console.log('chooseGoalByStudent', saveGoals)
+    //     setchangeYourCategoryBottomsheetVisible(false);
+    // } catch (error) {
+    //     console.log('consolefromChangeYourGoalBottomSheetForGoalPost', error)
+    // }
+    setchangeYourCategoryBottomsheetVisible(false);
+  };
 
-//     const setChangesGoal = async (changeGoalsByStudent) => {
-//         try {
-//             const accessToken = await AsyncStorage.getItem('accessToken');
-//             let chooseGoalByStudent = await saveGoals(accessToken, changeGoalsByStudent)
-//             console.log('chooseGoalByStudent', chooseGoalByStudent.data)
-//         } catch (error) {
-//             console.log('consolefromChangeYourGoalBottomSheetForGoalPost', error)
-//         }
-//     }
-
-//     return (
-//         <View style={styles.container}>
-//             <Modal
-//                 visible={changeYourCategoryBottomsheetVisible}
-//                 animationType="slide"
-//                 transparent={true}
-//             >
-//                 <View style={styles.modalContainer}>
-//                     <View style={[styles.bottomSheetContent, Layout.paddingForCard, { backgroundColor: Colors.bottomTabBackgroundColor }]}>
-//                         <TouchableOpacity onPress={handleSlideDown} style={{ position: 'absolute', top: '-35', left: "98%" }}>
-//                             <AntDesign name="close" size={24} color="white" />
-//                         </TouchableOpacity>
-//                         <View style={styles.center}>
-//                             <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
-//                                 <AntDesign name="minus" size={24} color="#2F2B3A" />
-//                             </TouchableOpacity>
-//                         </View>
-//                         <View style={{ marginTop: '5%', paddingBottom: '4%' }}>
-//                             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>{text ? text : 'Change your category'}</Text>
-//                         </View>
-//                         <ScrollView contentContainerStyle={{ paddingBottom: '10%' }}>
-//                             {chooseYourGoal.map((ele, i) => (
-//                                 <View key={i} style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '3%' }}>
-//                                     <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.textGray }]}>{ele.displayValue}</Text>
-//                                     {ele.exams.map((item, i) =>
-//                                         <View key={i}>
-//                                             <CommonButton
-//                                                 title={item.displayValue}
-//                                                 onPress={() => setChangesGoal(
-//                                                     {
-//                                                     categoryId: ele.categoryId,
-//                                                     categoryName: ele.displayValue,
-//                                                     exams: [
-//                                                         {
-//                                                             examId: item.examId,
-//                                                             exam: item.displayValue,
-//                                                             subjects: item.subjects
-//                                                         }
-//                                                     ]
-//                                                 }
-//                                                 )}
-//                                                 icon={<AntDesign name="arrowright" color={'#27D4FA'} size={20} />}
-//                                                 titleColor={Colors.white}
-//                                             />
-//                                         </View>
-//                                     )}
-//                                 </View>
-//                             ))}
-//                         </ScrollView>
-//                     </View>
-//                 </View>
-//             </Modal>
-//         </View>
-//     );
-// };
-
-// const styles = StyleSheet.create({
-//     container: {
-//         flex: 1,
-//         justifyContent: 'center',
-//         alignItems: 'center',
-//     },
-//     modalContainer: {
-//         flex: 1,
-//         justifyContent: 'flex-end',
-//         backgroundColor: 'rgba(0, 0, 0, 0.5)',
-//     },
-//     bottomSheetContent: {
-//         height: '600',
-//         // borderTopWidth: 1,
-//         // borderTopColor: Colors.white,
-//         borderTopLeftRadius: 10,
-//         borderTopRightRadius: 10,
-//     },
-//     scrollContentContainer: {
-//         flexGrow: 1,
-//         paddingBottom: '5%',
-//         // backgroundColor: Colors.white
-//     },
-//     center: {
-//         display: 'flex',
-//         alignItems: 'center',
-//         justifyContent: 'center',
-//     },
-//     slideIndicator: {
-//         width: 88,
-//         height: 8,
-//         backgroundColor: '#2F2B3A',
-//         borderRadius: 20,
-//         alignSelf: 'center',
-//         // marginTop: '3%'
-//     },
-//     // line: {
-//     //     borderBottomWidth: 1,
-//     //     borderBottomColor: '#fff',
-//     //     marginVertical: 10,
-//     //   },
-//     line: {
-//         position: 'absolute',
-//         top: '70%',
-//         left: 18,
-//         right: 18,
-//         borderBottomWidth: 1,
-//         borderBottomColor: 'white',
-//     },
-//     smallBtn: {
-//         height: 32,
-//         borderRadius: 9,
-//         backgroundColor: Colors.buttonBackgroundColor,
-//         paddingLeft: 20,
-//         paddingRight: 20,
-//         alignItems: 'center',
-//         justifyContent: 'center',
-//     },
-// });
-
-// export default ChangeYourCategoryBottmsheet;
-
-
-import { StyleSheet, Text, View } from 'react-native'
-import React from 'react'
-
-const ChangeYourGoalBottmsheet = () => {
   return (
-    <View>
-      <Text>ChangeYourGoalBottmsheet</Text>
+    <View style={styles.container}>
+      <Modal
+        visible={changeYourCategoryBottomsheetVisible}
+        animationType="slide"
+        transparent={true}
+        // onRequestClose={closeBottomSheet}
+      >
+        <View style={styles.modalContainer}>
+          <View
+            style={[
+              styles.bottomSheetContent,
+              Layout.paddingForCard,
+              { backgroundColor: Colors.bottomTabBackgroundColor },
+            ]}
+          >
+            <TouchableOpacity
+              onPress={handleSlideDown}
+              style={{ position: "absolute", top: "-35", left: "98%" }}
+            >
+              <AntDesign name="close" size={24} color="white" />
+            </TouchableOpacity>
+            <View style={styles.center}>
+              <TouchableOpacity
+                style={styles.slideIndicator}
+                onPress={handleSlideDown}
+              >
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
+              </TouchableOpacity>
+            </View>
+            <View style={{ marginTop: "5%" }}>
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
+                ]}
+              >
+                Change your Goal
+              </Text>
+            </View>
+            {/* <ScrollView>
+
+                        </ScrollView> */}
+            <ScrollView contentContainerStyle={{ paddingBottom: "10%" }}>
+              {chooseYourGoal.map((ele, i) => (
+                <View
+                  key={i}
+                  style={{
+                    paddingRight: "4%",
+                    paddingLeft: "4%",
+                    marginTop: "3%",
+                  }}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.textGray },
+                    ]}
+                  >
+                    {ele.displayValue}
+                  </Text>
+                  {ele.exams.map((item, i) => (
+                    <View key={i}>
+                      <CommonButton
+                        title={item.displayValue}
+                        onPress={() =>
+                          setChangesGoal(
+                            {
+                            categoryId: ele.categoryId,
+                            categoryName: ele.displayValue,
+                            exams: [
+                              {
+                                examId: item.examId,
+                                exam: item.displayValue,
+                                subjects: [...item.subjects]
+                              },
+                            ],
+                          }
+                          )
+                        }
+                        icon={
+                          <AntDesign
+                            name="arrowright"
+                            color={"#27D4FA"}
+                            size={20}
+                          />
+                        }
+                        titleColor={Colors.white}
+                      />
+                    </View>
+                  ))}
+                </View>
+              ))}
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
     </View>
-  )
-}
+  );
+};
 
-export default ChangeYourGoalBottmsheet
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContainer: {
+    flex: 1,
+    justifyContent: "flex-end",
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+  },
+  bottomSheetContent: {
+    height: 500,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  center: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  slideIndicator: {
+    width: 88,
+    height: 8,
+    backgroundColor: "#2F2B3A",
+    borderRadius: 20,
+    alignSelf: "center",
+  },
+  line: {
+    position: "absolute",
+    top: "70%",
+    left: 18,
+    right: 18,
+    borderBottomWidth: 1,
+    borderBottomColor: "white",
+  },
+  button: {
+    backgroundColor: Colors.buttonBackgroundColor,
+    padding: 10,
+    paddingTop: "11",
+    borderRadius: 9,
+    alignItems: "center",
+  },
+});
 
-const styles = StyleSheet.create({})
+export default ReferandearnBottomsheet;

@@ -18,10 +18,11 @@ const Coins = () => {
     const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
     const [getVoucherBottomSheetVisible, setGetVoucherBottomSheetVisible] = useState(false)
 
+
     const backToHomeScreen = () => {
         navigation.goBack()
     }
-
+    
     return (
         // <ScrollView>
         <View style={[Layout.container]}>

@@ -19,7 +19,6 @@ const UnauthorizedStack = () => {
                     // width: Dimensions.get('window').width
                 }
             }}
-            // drawerContent={(props) => <SidebarUnAuthed {...props} />}
             >
             <Stack.Screen name="LogoScreen"
                 component={LogoScreen}

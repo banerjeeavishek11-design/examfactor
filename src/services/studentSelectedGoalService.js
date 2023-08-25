@@ -13,7 +13,7 @@ export const getStudentSelectedGoalByToken = async (token) => {
     )
 }
 
-export const saveGoals = async (token, selectedGoals) => {
+export const saveGoalsByStudent = async (token, selectedGoals) => {
     return await axios.post(`${myGoalsService}/v1/my-goals`, selectedGoals,
         {
             headers: {

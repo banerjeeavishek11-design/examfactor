@@ -47,10 +47,16 @@ const Loginscreen = () => {
             const result = await authorize(config);
             await AsyncStorage.setItem('accessToken', result.accessToken).then(() => {
                 console.log('Login token stored successfully.', result.accessToken);
-                    if(selectedGoals.length > 0){
-                        navigation.navigate('AuthorizecStack');
+                    if(selectedGoals.length > 0 && selectedGoals[0].categoryId){
+                        navigation.reset({
+                            index: 0,
+                            routes: [{ name: 'AuthorizecStack' }],
+                          });
                     }else {
-                        navigation.navigate('Category');
+                        navigation.reset({
+                            index: 0,
+                            routes: [{ name: 'Category' }],
+                          });
                     }
             }).catch((error) => {
                 console.log('Error storing login token: ', error);
@@ -60,8 +66,9 @@ const Loginscreen = () => {
         } finally {
             console.log('Authorization process completed');
         }
-        reset()
     };
+
+    
 
     return (
         <View style={[Layout.container, { justifyContent: 'flex-end', }]}>
@@ -112,7 +119,8 @@ const Loginscreen = () => {
                                                     top: '.6%'
                                                 },
                                             ]}
-                                            keyboardType="phone-pad"
+                                            // keyboardType="phone-pad"
+                                            keyboardType="numeric"
                                             placeholder="Mobile Number"
                                             placeholderTextColor="#94939B"
                                             onChangeText={onChange}

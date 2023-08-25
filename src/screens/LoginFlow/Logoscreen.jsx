@@ -10,47 +10,16 @@ const Logoscreen = ({ navigation }) => {
   useEffect(() => {
     const timer = setTimeout(() => {
       navigation.navigate('SplashScreen');
-    }, 3000);
+    },3000);
     return () => clearTimeout(timer);
   }, [navigation]);
-
-//   useEffect(() => {
-//     checkTokenValidity();
-// }, []);
-
-//   const checkTokenValidity = async () => {
-//     try {
-//         // Check if the accessToken exists in AsyncStorage
-//         const accessToken = await AsyncStorage.getItem('accessToken');
-        
-//         if (accessToken) {
-//             // You may need to decode and validate the JWT token here
-//             // For example, you can decode the token to get the expiration date
-//             // and compare it with the current date to check if it's expired.
-
-//             // If the token is valid, navigate to the home page
-//             navigation.navigate('AuthorizecStack');
-//         } else {
-//             // If there's no accessToken, navigate to the login screen
-//             navigation.navigate('Login');
-//         }
-//     } catch (error) {
-//         console.log('Error checking token validity:', error);
-//     }
-// };
 
 
   return (
     <View style={[Layout.container]}>
       <View style={{ alignItems: 'center', justifyContent: 'center', flex:1 }}>
-        {/* <Image
-          style={{ width: 223, height: 280 }}
-          source={Images.loginScreenImage.logoScreenLogo}
-          resizeMode={'contain'}
-        /> */}
         <Text style={[Fonts.fontSizeExtraRegular,Fonts.fontWeightLarge,Layout.textAlignCenter,{color:Colors.white}]}>Exam Factor</Text>
       </View>
-
     </View>
   )
 }

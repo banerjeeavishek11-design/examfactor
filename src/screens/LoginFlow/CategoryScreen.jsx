@@ -167,6 +167,7 @@ const CategoryScreen = () => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
       let chooseYourGoalData = await getChooseYourGoalDataByToken(accessToken);
+      console.log(chooseYourGoalData)
       dispatch(showChooseYourGoalData(chooseYourGoalData.data));
     } catch (error) {
       console.log("consolefromCategoryforallgoal", error);
@@ -177,6 +178,7 @@ const CategoryScreen = () => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
       let selectedGoalsByStudent = await getStudentSelectedGoalByToken( accessToken );
+      console.log("selectedGoalsByStudentddsd",selectedGoalsByStudent.data)
       if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
         await AsyncStorage.setItem("selectedGoals", JSON.stringify(selectedGoalsByStudent.data.selectedGoals));
         navigation.navigate("AuthorizecStack");
@@ -188,9 +190,15 @@ const CategoryScreen = () => {
     }
   };
 
-  
-  const goToChooseYourGoal = async (chooseGoal) => {
-    navigation.navigate("AuthorizecStack");
+  const storeStudentSelectedGoals = async (chooseGoal) => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await saveGoalsByStudent(accessToken, chooseGoal)
+      .then((res) => {
+        getStudentSelectedGoal();
+      })
+      .catch((error) => {
+        console.log("consolefromcategoryscreenforgoalpost", error);
+      });
   };
 
   return (
@@ -226,7 +234,7 @@ const CategoryScreen = () => {
                 <CommonButton
                   title={item.displayValue}
                   onPress={() =>
-                    goToChooseYourGoal({
+                    storeStudentSelectedGoals({
                       categoryId: ele.categoryId,
                       categoryName: ele.displayValue,
                       exams: [

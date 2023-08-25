@@ -17,19 +17,19 @@ const S = StyleSheet.create({
 const TabBar = (props) => {
     const { Layout, Images, Fonts } = useTheme();
 
-    useEffect(() => {
-        const backHandler = BackHandler.addEventListener(
-          'hardwareBackPress',
-          handleBackPress
-        );
+    // useEffect(() => {
+    //     const backHandler = BackHandler.addEventListener(
+    //       'hardwareBackPress',
+    //       handleBackPress
+    //     );
     
-        return () => backHandler.remove();
-      }, []);
+    //     return () => backHandler.remove();
+    //   }, []);
     
-      const handleBackPress = () => {
-        BackHandler.exitApp();
-        return true;
-      };
+    //   const handleBackPress = () => {
+    //     BackHandler.exitApp();
+    //     return true;
+    //   };
 
     return (
         <View style={S.container}>

@@ -313,8 +313,10 @@ const SidebarUnAuthed = (props) => {
             // Remove the accessToken from AsyncStorage
             await AsyncStorage.removeItem('accessToken');
             console.log('Logged out successfully.');
-            // You can also navigate the user to the login screen or any other appropriate screen.
-            navigation.navigate('Login')
+            navigation.reset({
+                index: 0,
+                routes: [{ name: 'Login' }],
+              });
         } catch (error) {
             console.log('Error logging out:', error);
         }
