@@ -196,7 +196,7 @@ const CouponsDetails = () => {
                           {
                             color: Colors.white,
                             marginRight: "4%",
-                            marginLeft: "",
+                            marginLeft: 0,
                           },
                         ]}
                       >
