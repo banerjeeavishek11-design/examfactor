@@ -22,6 +22,7 @@ import {
   NewStory,
   ReferandearnBottomsheet,
   ChangeYourCategoryBottomSheet,
+  PrimaryGradient,
 } from "../../components";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -377,18 +378,20 @@ const Home = () => {
               </View>
               <View style={[{ width: "25%" }]}>
                 <TouchableOpacity
-                  style={[styles.button]}
+                  // style={[styles.button]}
                   onPress={() => navigation.navigate("ApiScreen")}
                 >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.homeScreenSmallBtnText },
-                    ]}
-                  >
-                    START
-                  </Text>
+                  <PrimaryGradient styleProp={[styles.button]}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.homeScreenSmallBtnText },
+                      ]}
+                    >
+                      START
+                    </Text>
+                  </PrimaryGradient>
                 </TouchableOpacity>
               </View>
             </View>
@@ -618,16 +621,18 @@ const Home = () => {
                   </View>
                 </View>
                 <View style={{ width: "40%", marginTop: "5%" }}>
-                  <TouchableOpacity style={[styles.button]}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.homeScreenSmallBtnText },
-                      ]}
-                    >
-                      SELECT PLAN
-                    </Text>
+                  <TouchableOpacity>
+                    <PrimaryGradient styleProp={[styles.button]}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                        SELECT PLAN
+                      </Text>
+                    </PrimaryGradient>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -774,18 +779,19 @@ const Home = () => {
                 </View>
                 <View style={{ width: "42%" }}>
                   <TouchableOpacity
-                    style={[styles.button]}
                     onPress={() => navigation.navigate("AssessmentTab")}
                   >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.homeScreenSmallBtnText },
-                      ]}
-                    >
-                      REDEEM
-                    </Text>
+                    <PrimaryGradient styleProp={[styles.button]}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                        REDEEM
+                      </Text>
+                    </PrimaryGradient>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -958,7 +964,7 @@ const styles = StyleSheet.create({
     left: 12,
   },
   button: {
-    backgroundColor: Colors.buttonBackgroundColor,
+    // backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
