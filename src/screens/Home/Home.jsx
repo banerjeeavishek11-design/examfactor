@@ -30,6 +30,7 @@ import { offersDetails } from "./OffersCardDetails";
 import { useNavigation } from "@react-navigation/native";
 import { getCouponDetails } from "../../services/couponService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import LinearGradient from "react-native-linear-gradient";
 
 const Home = () => {
   const progressPercentage = 90;
@@ -670,55 +671,62 @@ const Home = () => {
                       {item.couponType}
                     </Text>
                   </View>
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.justifyContentBetween,
-                      { padding: "4%", marginTop: "3%" },
-                    ]}
+                  <LinearGradient
+                    start={{ x: 0.0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    colors={["#FF575F", "#D63BB3", "#954BCF"]}
+                    style={{ borderRadius: 16 }}
                   >
-                    <Image
-                      source={require("../../theme/assets/images/percentage.png")}
-                      style={{ width: 20, height: 20, marginLeft: "2%" }}
-                    />
-                    <View style={{ width: "85%" }}>
-                      <View
-                        style={[
-                          Layout.display,
-                          Layout.row,
-                          Layout.justifyContentBetween,
-                        ]}
-                      >
-                        <Text
+                    <View
+                      style={[
+                        Layout.display,
+                        Layout.row,
+                        Layout.justifyContentBetween,
+                        { padding: "4%", marginTop: "3%" },
+                      ]}
+                    >
+                      <Image
+                        source={require("../../theme/assets/images/percentage.png")}
+                        style={{ width: 20, height: 20, marginLeft: "2%" }}
+                      />
+                      <View style={{ width: "85%" }}>
+                        <View
                           style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            { color: Colors.white },
+                            Layout.display,
+                            Layout.row,
+                            Layout.justifyContentBetween,
                           ]}
                         >
-                          {item.code}
-                        </Text>
-                        <Image
-                          source={require("../../theme/assets/images/copy.png")}
-                          style={{ width: 20, height: 20, marginRight: "2%" }}
-                        />
-                      </View>
-                      <View style={{ width: "85%", marginTop: "2%" }}>
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            { color: Colors.white },
-                          ]}
-                        >
-                          Get {item.discountValue.discountValue}% on total
-                          payable bill up to Rs.{" "}
-                          {item.discountValue.minimumCartValue}
-                        </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.white },
+                            ]}
+                          >
+                            {item.code}
+                          </Text>
+                          <Image
+                            source={require("../../theme/assets/images/copy.png")}
+                            style={{ width: 20, height: 20, marginRight: "2%" }}
+                          />
+                        </View>
+                        <View style={{ width: "85%", marginTop: "2%" }}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.white },
+                            ]}
+                          >
+                            Get {item.discountValue.discountValue}% on total
+                            payable bill up to Rs.{" "}
+                            {item.discountValue.minimumCartValue}
+                          </Text>
+                        </View>
                       </View>
                     </View>
-                  </View>
+                  </LinearGradient>
                 </TouchableOpacity>
               </View>
             ))}
@@ -1023,7 +1031,6 @@ const styles = StyleSheet.create({
     width: 270,
     height: "auto",
     borderRadius: 16,
-    backgroundColor: "#D63BB3",
     marginHorizontal: 15,
     marginLeft: 0,
     marginTop: 20,
@@ -1039,6 +1046,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: -10,
     left: 15,
+    zIndex: 5,
   },
   reedemCard: {
     height: 85,
