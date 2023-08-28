@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
-import { OptionCard, Timer } from "../../components";
+import { OptionCard, PrimaryGradient, Timer } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Tripledot from "react-native-vector-icons/Entypo";
 import { sampleQuestion } from "./SampleQuestion";
@@ -177,18 +177,19 @@ const DiagnosticAssessment = () => {
             <Timer />
             <View>
               <TouchableOpacity
-                style={[styles.button]}
                 onPress={() => setfinishNEOJourneyBottomSheetVisible(true)}
               >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText },
-                  ]}
-                >
-                  FINISH
-                </Text>
+                <PrimaryGradient styleProp={[styles.button]}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.homeScreenSmallBtnText },
+                    ]}
+                  >
+                    FINISH
+                  </Text>
+                </PrimaryGradient>
               </TouchableOpacity>
             </View>
           </View>

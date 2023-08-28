@@ -5,7 +5,7 @@ import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
 import { Badge } from "react-native-paper";
 import { ScrollView } from "react-native-gesture-handler";
-import { CurrentChapterWiseStepper } from "../../components";
+import { CurrentChapterWiseStepper, PrimaryGradient } from "../../components";
 
 const CurrentChapters = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
@@ -217,17 +217,19 @@ const CurrentChapters = () => {
           Estimated test time: 45 mins 30 secs
         </Text>
         <TouchableOpacity
-          style={[
-            styles.enrollBtn,
-            Layout.alignItemsCenter,
-            Layout.justifyContentCenter,
-            { backgroundColor: Colors.buttonBackgroundColor },
-          ]}
           onPress={() => navigation.navigate("ChapterWiseJourneyInstructions")}
         >
-          <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-            START PRACTICE
-          </Text>
+          <PrimaryGradient
+            styleProp={[
+              styles.enrollBtn,
+              Layout.alignItemsCenter,
+              Layout.justifyContentCenter,
+            ]}
+          >
+            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
+              START PRACTICE
+            </Text>
+          </PrimaryGradient>
         </TouchableOpacity>
       </View>
     </View>

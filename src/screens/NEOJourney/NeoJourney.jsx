@@ -15,6 +15,7 @@ import {
   UnitProgressChapterStepper,
   ProgressGamify,
   MakepaymentBottomSheet,
+  PrimaryGradient,
 } from "../../components";
 import { Colors, Opacity } from "../../theme/Variables";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -588,17 +589,19 @@ const NeoJourney = () => {
           </View>
         </View>
         <TouchableOpacity
-          style={[
-            styles.enrollBtn,
-            Layout.alignItemsCenter,
-            Layout.justifyContentCenter,
-            { backgroundColor: Colors.buttonBackgroundColor },
-          ]}
-          onPress={()=>setmakePaymentBottomSheetVisible(true)}
+          onPress={() => setmakePaymentBottomSheetVisible(true)}
         >
-          <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>
-            BUY NOW
-          </Text>
+          <PrimaryGradient
+            styleProp={[
+              styles.enrollBtn,
+              Layout.alignItemsCenter,
+              Layout.justifyContentCenter,
+            ]}
+          >
+            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>
+              BUY NOW
+            </Text>
+          </PrimaryGradient>
         </TouchableOpacity>
       </View>
       <MakepaymentBottomSheet
