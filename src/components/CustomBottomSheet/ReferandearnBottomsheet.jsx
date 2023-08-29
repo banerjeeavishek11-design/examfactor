@@ -192,16 +192,13 @@ const ReferandearnBottomsheet = (props) => {
                 </TouchableOpacity>
               </View>
             </View>
-            <View style={{ marginTop: "10%", marginBottom: "10%" }}>
-              {/* <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { height: 48, borderRadius: 12, marginTop: '10%' }]}>
-                            <Text style={[Layout.textAlignCenter, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>INVITE</Text>
-                        </TouchableOpacity> */}
+            <View style={{ marginTop: "20%",}}>
               <TouchableOpacity style={[styles.button]}>
                 <Text
                   style={[
-                    Fonts.fontSizeTiny,
+                    Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText },
+                    { color: Colors.homeScreenSmallBtnText, },
                   ]}
                 >
                   INVITE

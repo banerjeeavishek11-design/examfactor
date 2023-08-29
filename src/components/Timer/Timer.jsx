@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
 const Timer = () => {
-    const [hours, setHours] = useState(1);
-    const [minutes, setMinutes] = useState(1);
+    const [hours, setHours] = useState(0);
+    const [minutes, setMinutes] = useState(29);
     const [seconds, setSeconds] = useState(59);
 
     useEffect(() => {

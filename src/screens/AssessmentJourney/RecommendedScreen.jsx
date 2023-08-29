@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View, Image, ScrollView } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState } from "react";
-import { Colors } from "../../theme/Variables";
+import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useSelector } from "react-redux";
 
@@ -42,7 +42,7 @@ const Assessments = ({ navigation }) => {
                 width: 7,
                 height: 11,
                 tintColor: Colors.streakTextColor,
-                top: -1,
+                // top: -1,
               }}
               source={Images.header.backArrow}
               resizeMode={"contain"}
@@ -63,13 +63,16 @@ const Assessments = ({ navigation }) => {
             {buttons.map((button) => (
               <TouchableOpacity
                 key={button.id}
-                style={[styles.button, button.active && styles.activeButton]}
+                style={[
+                  styles.button,
+                  button.active && { borderColor: Colors.buttonTextColor },
+                ]}
                 onPress={() => handleButtonPress(button.id)}
               >
                 <Text
                   style={[
-                    styles.buttonText,
-                    button.active && styles.activeButtonText,
+                    { color: Colors.streakTextColor },
+                    button.active && { color: Colors.buttonTextColor },
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightLarge,
                   ]}
@@ -82,72 +85,88 @@ const Assessments = ({ navigation }) => {
         </ScrollView>
         <ScrollView style={{ marginTop: "5%" }}>
           {getProductDataFromReduxForProduct.map((ele, index) => (
-            <TouchableOpacity key={index}>
+            <View
+              key={index}
+              style={[styles.card, Layout.fullWidth, Layout.paddingForCard]}
+            >
               <View
                 style={[
-                  styles.card,
-                  Layout.fullWidth,
-                  Layout.paddingForCard,
-                  { height: 124 },
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
                 ]}
               >
-                <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.justifyContentBetween,
-                  ]}
-                >
-                  <View style={{ width: "60%" }}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      {ele.productName}
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.streakTextColor, marginTop: "2%" },
-                      ]}
-                    >
-                      {ele.studentTenure} months
-                    </Text>
-                    <View
-                      style={[
-                        Layout.display,
-                        Layout.row,
-                        Layout.alignItemsCenter,
-                        { marginTop: "1%" },
-                      ]}
-                    >
+                <View style={{ width: "60%" }}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {ele.productName}
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.streakTextColor, marginTop: "4%" },
+                    ]}
+                  >
+                    {ele.studentTenure} months
+                  </Text>
+                  <View style={[Layout.rowHCenter, { marginTop: "6%" }]}>
+                    <View style={[Layout.rowHCenter]}>
                       <Image
-                        style={{ width: 14, height: 14, marginRight: "5%" }}
+                        style={{
+                          width: 11,
+                          height: 11,
+                          marginRight: "0%",
+                          marginLeft: "4%",
+                        }}
                         source={Images.header.coin}
-                        resizeMode={"contain"}
+                        resizeMode="contain"
+                      />
+                      <View style={styles.overlay} />
+                      <Text
+                        style={[styles.text, { left: 3, color: "#FEE98D" }]}
+                      >
+                        120
+                      </Text>
+                    </View>
+
+                    <View style={[Layout.rowHCenter]}>
+                      <Image
+                        style={{
+                          width: 15,
+                          height: 15,
+                          left: 10,
+                        }}
+                        source={Images.header.coin}
+                        resizeMode="contain"
                       />
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightLarge,
-                          {
-                            color: Colors.coinTextColor,
-                            marginRight: "4%",
-                            marginLeft: "-2%",
-                          },
+                          { left: 15, color: Colors.white },
                         ]}
                       >
                         {Math.floor(ele.totalPrice)}
                       </Text>
+                    </View>
+
+                    <View style={[Layout.rowHCenter]}>
                       <Text
                         style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.white, marginRight: "4%" },
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          {
+                            color: Colors.white,
+                            opacity: Opacity.opacity,
+                            top: 2,
+                            left: 20,
+                          },
                         ]}
                       >
                         or
@@ -156,21 +175,17 @@ const Assessments = ({ navigation }) => {
                         style={[
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightLarge,
-                          {
-                            color: Colors.white,
-                            marginRight: "4%",
-                            marginLeft: "",
-                          },
+                          { left: 25, color: Colors.white },
                         ]}
                       >
-                        ₹ {Math.floor(ele.totalPrice)}
+                        ₹{Math.floor(ele.totalPrice)}
                       </Text>
                     </View>
                   </View>
-                  <Image source={{ uri: ele.imageUrl }} style={styles.image} />
                 </View>
+                <Image source={{ uri: ele.imageUrl }} style={styles.image} />
               </View>
-            </TouchableOpacity>
+            </View>
           ))}
         </ScrollView>
       </View>
@@ -188,36 +203,27 @@ const styles = StyleSheet.create({
   button: {
     height: 52,
     borderRadius: 12,
-    backgroundColor: "#22222F",
+    backgroundColor: Colors.coinScreenCardColor,
     paddingLeft: 20,
     paddingRight: 20,
     alignItems: "center",
     justifyContent: "center",
     margin: 6,
     borderWidth: 1,
-    borderColor: "#22222F",
-  },
-  activeButton: {
-    borderColor: "#27D4FA",
-  },
-  buttonText: {
-    color: "#94939B",
-  },
-  activeButtonText: {
-    color: "#27D4FA",
+    borderColor: Colors.coinScreenCardColor,
   },
   card: {
     backgroundColor: Colors.CardBackgroundColor,
     borderRadius: 16,
-    height: 100,
+    height: 124,
     margin: 6,
     marginLeft: 0,
     padding: "6%",
   },
   image: {
-    width: 76,
-    height: 66,
-    borderRadius: 12,
+    width: 60,
+    height: 60,
+    borderRadius: 10,
   },
   content: {
     padding: 20,

@@ -44,25 +44,37 @@ const ReferandearnBottomsheet = (props) => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
       let chooseYourGoalData = await getChooseYourGoalDataByToken(accessToken);
-      //   console.log('chooseYourGoalData',chooseYourGoalData.data[0].exams[0].subjects)
+      console.log('chooseYourGoalData',chooseYourGoalData.data[1].exams[0].subjects)
       dispatch(showChooseYourGoalData(chooseYourGoalData.data));
     } catch (error) {
       console.log("consolefromCategoryforallgoal", error);
     }
   };
 
+const createPayloadForSetGoal = (setGoal)=>{
+let selectedGoal = setGoal.exams[0].subjects.map((sub)=>{
+  let obj =  {
+    subjectId:sub.subjectId,
+    subject:sub.displayValue
+  }
+  return obj;
+})
+setGoal.exams[0].subjects = selectedGoal;
+return setGoal;
+}
+
   const setChangesGoal = async (chooseGoal) => {
+    console.log('xaddadad',createPayloadForSetGoal(chooseGoal).exams[0].subjects)
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
-      // let chooseGoalByStudent = await saveGoals(accessToken, changeGoalsByStudent)
-      await saveGoalsByStudent(accessToken, chooseGoal);
-      console.log("chooseGoalByStudent", saveGoals);
-      setchangeYourCategoryBottomsheetVisible(false);
+      await saveGoalsByStudent(accessToken, createPayloadForSetGoal(chooseGoal));
+      // setchangeYourCategoryBottomsheetVisible(false);
     } catch (error) {
       console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
     }
     setchangeYourCategoryBottomsheetVisible(false);
   };
+
 
   return (
     <View style={styles.container}>
@@ -105,9 +117,6 @@ const ReferandearnBottomsheet = (props) => {
                 Change your Goal
               </Text>
             </View>
-            {/* <ScrollView>
-
-                        </ScrollView> */}
             <ScrollView contentContainerStyle={{ paddingBottom: "10%" }}>
               {chooseYourGoal.map((ele, i) => (
                 <View
@@ -132,7 +141,8 @@ const ReferandearnBottomsheet = (props) => {
                       <CommonButton
                         title={item.displayValue}
                         onPress={() =>
-                          setChangesGoal({
+                          setChangesGoal(
+                            {
                             categoryId: ele.categoryId,
                             categoryName: ele.displayValue,
                             exams: [
@@ -142,7 +152,8 @@ const ReferandearnBottomsheet = (props) => {
                                 subjects: [...item.subjects],
                               },
                             ],
-                          })
+                          }
+                          )
                         }
                         icon={
                           <AntDesign

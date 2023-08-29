@@ -10,7 +10,7 @@ const myGoalDataSlice = createSlice({
     reducers: {
         showStudentSelectedGoalData(state, action) {
             state.chooseMyGoalDataContainer = action.payload
-            // console.log('chooseMyGoalDataContainer',state.chooseMyGoalDataContainer)
+            console.log('chooseMyGoalDataContainer',state.chooseMyGoalDataContainer)
         }
     }
 })
