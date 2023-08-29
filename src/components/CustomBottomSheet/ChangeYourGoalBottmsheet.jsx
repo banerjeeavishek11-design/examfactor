@@ -65,6 +65,7 @@ return setGoal;
 
   const setChangesGoal = async (chooseGoal) => {
     console.log('xaddadad',createPayloadForSetGoal(chooseGoal).exams[0].subjects)
+    // console.log('chooseGoal',chooseGoal[0].subjects)
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
       await saveGoalsByStudent(accessToken, createPayloadForSetGoal(chooseGoal));
@@ -153,6 +154,17 @@ return setGoal;
                               },
                             ],
                           }
+                          // {
+                          //   categoryId: ele.categoryId,
+                          //   categoryName: ele.displayValue,
+                          //   exams: [
+                          //     {
+                          //       examId: item.examId,
+                          //       exam: item.displayValue,
+                          //       subjects: [item.subjects],
+                          //     },
+                          //   ],
+                          // }
                           )
                         }
                         icon={
