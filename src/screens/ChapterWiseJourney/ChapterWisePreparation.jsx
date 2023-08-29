@@ -81,7 +81,6 @@ const ChapterWisePreparation = () => {
     navigation.navigate("Coins");
   };
 
-  
   const handleButtonPress = (id) => {
     setButtons(
       buttons.map((item) => ({
@@ -89,7 +88,7 @@ const ChapterWisePreparation = () => {
         active: item.id === id,
       }))
     );
-    console.log(id)
+    console.log(id);
   };
 
   const onSearchChapters = (searchData) => {
@@ -141,28 +140,15 @@ const ChapterWisePreparation = () => {
             ]}
           >
             <TouchableOpacity onPress={goToCoinScreen}>
-              <View>
+              <View style={styles.coinContainer}>
+                <View style={styles.badge}>
+                  <Text style={styles.badgeText}>{coinCount}</Text>
+                </View>
                 <Image
-                  style={{ width: 28, height: 28, marginTop: "20%" }}
+                  style={styles.icon}
                   source={Images.header.coin}
-                  resizeMode={"contain"}
+                  resizeMode="contain"
                 />
-                <Badge
-                  style={{
-                    position: "absolute",
-                    top: -1,
-                    height: 17,
-                    width: 27,
-                    right: 0,
-                    backgroundColor: "#E53777",
-                    fontSize: 12,
-                    fontWeight: "600",
-                  }}
-                  visible={coinCount > 0}
-                  size={17}
-                >
-                  {coinCount}
-                </Badge>
               </View>
             </TouchableOpacity>
           </View>
@@ -363,5 +349,29 @@ const styles = StyleSheet.create({
   divider: {
     height: 1,
     backgroundColor: "#0B0B18",
+  },
+  coinContainer: {
+    flexDirection: "column",
+    alignItems: "center",
+  },
+  icon: {
+    width: 28,
+    height: 28,
+    marginTop: "-4%",
+  },
+  badge: {
+    backgroundColor: "#E53777",
+    borderRadius: 12,
+    minWidth: 20,
+    paddingVertical: 2,
+    paddingHorizontal: 6,
+    justifyContent: "center",
+    alignItems: "center",
+    top: "-1%",
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "white",
   },
 });

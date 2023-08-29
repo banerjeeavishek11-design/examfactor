@@ -23,7 +23,7 @@ import { Badge, Provider } from "react-native-paper";
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState(200);
+  const [coinCount, setCoinCount] = useState(200000);
   const progress = 10;
   const [buttons, setButtons] = useState([
     { id: 3, text: "Physics", active: true },
@@ -129,7 +129,7 @@ const NeoJourney = () => {
                 Layout.display,
               ]}
             >
-              <TouchableOpacity onPress={goToCoinScreen}>
+              {/* <TouchableOpacity onPress={goToCoinScreen}>
                 <View>
                   <Image
                     style={{ width: 28, height: 28, marginTop: "20%" }}
@@ -152,6 +152,18 @@ const NeoJourney = () => {
                   >
                     {coinCount}
                   </Badge>
+                </View>
+              </TouchableOpacity> */}
+              <TouchableOpacity onPress={goToCoinScreen}>
+                <View style={styles.coinContainer}>
+                  <View style={styles.badge}>
+                    <Text style={styles.badgeText}>{coinCount}</Text>
+                  </View>
+                  <Image
+                    style={styles.icon}
+                    source={Images.header.coin}
+                    resizeMode="contain"
+                  />
                 </View>
               </TouchableOpacity>
             </View>
@@ -594,7 +606,7 @@ const NeoJourney = () => {
             Layout.justifyContentCenter,
             { backgroundColor: Colors.buttonBackgroundColor },
           ]}
-          onPress={()=>setmakePaymentBottomSheetVisible(true)}
+          onPress={() => setmakePaymentBottomSheetVisible(true)}
         >
           <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>
             BUY NOW
@@ -676,6 +688,30 @@ const styles = StyleSheet.create({
     paddingRight: 20,
     alignItems: "center",
     justifyContent: "center",
+  },
+  coinContainer: {
+    flexDirection: "column",
+    alignItems: "center",
+  },
+  icon: {
+    width: 28,
+    height: 28,
+    marginTop: "-4%",
+  },
+  badge: {
+    backgroundColor: "#E53777",
+    borderRadius: 12, 
+    minWidth: 20, 
+    paddingVertical: 2,
+    paddingHorizontal: 6,
+    justifyContent: "center",
+    alignItems: "center",
+    top:"-1%",
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "white",
   },
 });
 

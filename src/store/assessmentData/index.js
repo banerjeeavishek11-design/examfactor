@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
     assessmentsDataContainer: [],
 };
-
+    
 const assessmentsDataSlice = createSlice({
     name: 'assessmentData',
     initialState,

@@ -21,6 +21,7 @@ import {
   DiagnosticAssessment,
   FinishNEOTestSuccess,
   FinishTestSuccess,
+  Forgot,
   Instructions,
   LeaderboardScreen,
   Login,
@@ -38,6 +39,7 @@ import {
   SolutionScreen,
   Startup,
   SubjectInsights,
+  SuppportScreen,
 } from "../screens";
 import { useTheme } from "../hooks";
 import MainNavigator from "./Main";
@@ -45,7 +47,7 @@ import { useFlipper } from "@react-navigation/devtools";
 import { ApplicationStackParamList } from "../../@types/navigation";
 import UnauthorizedStack from "./UnauthorizedStack";
 import AuthorizecStack from "./AuthorizecStack";
-import { Assessment, NewStory } from "../components";
+import { Assessment, NewStory, SubjectDetailsCarousel } from "../components";
 
 const Stack = createStackNavigator();
 // const Stack = createStackNavigator<ApplicationStackParamList>();
@@ -71,6 +73,14 @@ const ApplicationNavigator = () => {
             component={UnauthorizedStack}
           />
           <Stack.Screen name="Login" component={Login} />
+          <Stack.Screen
+            name="Forgot"
+            component={Forgot}
+            options={{
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
           <Stack.Screen name="Category" component={Category} />
           <Stack.Screen name="AuthorizecStack" component={AuthorizecStack} />
           <Stack.Screen
@@ -84,6 +94,14 @@ const ApplicationNavigator = () => {
           <Stack.Screen
             name="NewStory"
             component={NewStory}
+            options={{
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+           <Stack.Screen
+            name="SubjectDetailsCarousel"
+            component={SubjectDetailsCarousel}
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
@@ -308,6 +326,14 @@ const ApplicationNavigator = () => {
           <Stack.Screen
             name="ProfileDetails"
             component={ProfileDetails}
+            options={{
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+           <Stack.Screen
+            name="SuppportScreen"
+            component={SuppportScreen}
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },

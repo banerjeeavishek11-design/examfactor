@@ -159,8 +159,8 @@ const CategoryScreen = () => {
   );
 
   useEffect(() => {
-    // getChooseYourGoal();
-    getStudentSelectedGoal();
+    getChooseYourGoal();
+    // getStudentSelectedGoal();
   }, []);
 
   const getChooseYourGoal = async () => {
@@ -174,21 +174,22 @@ const CategoryScreen = () => {
     }
   };
 
-  const getStudentSelectedGoal = async () => {
-    try {
-      const accessToken = await AsyncStorage.getItem("accessToken");
-      let selectedGoalsByStudent = await getStudentSelectedGoalByToken( accessToken );
-      console.log("selectedGoalsByStudentddsd",selectedGoalsByStudent.data)
-      if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
-        await AsyncStorage.setItem("selectedGoals", JSON.stringify(selectedGoalsByStudent.data.selectedGoals));
-        navigation.navigate("AuthorizecStack");
-      } else {
-        getChooseYourGoal();
-      }
-    } catch (error) {
-      console.log("consolefromCategoryforselectedgoal", error);
-    }
-  };
+  // const getStudentSelectedGoal = async () => {
+  //   try {
+  //     const accessToken = await AsyncStorage.getItem("accessToken");
+  //     let selectedGoalsByStudent = await getStudentSelectedGoalByToken( accessToken );
+  //     console.log("selectedGoalsByStudentddsd",selectedGoalsByStudent.data)
+  //     if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
+  //       dispatch(showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals))
+  //       await AsyncStorage.setItem("selectedGoals", JSON.stringify(selectedGoalsByStudent.data.selectedGoals));
+  //       navigation.navigate("AuthorizecStack");
+  //     } else {
+  //       getChooseYourGoal();
+  //     }
+  //   } catch (error) {
+  //     console.log("consolefromCategoryforselectedgoal", error);
+  //   }
+  // };
 
   const storeStudentSelectedGoals = async (chooseGoal) => {
     const accessToken = await AsyncStorage.getItem("accessToken");

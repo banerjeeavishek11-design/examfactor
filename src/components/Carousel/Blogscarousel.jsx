@@ -1,173 +1,143 @@
-import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, Text, Image, } from 'react-native';
-import { Colors } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import { useNavigation } from '@react-navigation/native';
+import React, { useEffect, useState } from "react";
+import { View } from "react-native";
+import Carousel, { Pagination } from "react-native-snap-carousel";
+import { useTheme } from "../../hooks";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const carouselData = [
-    {
-        id: 1,
-        image: 'https://imgd.aeplcdn.com/1056x594/n/cw/ec/44686/activa-6g-right-front-three-quarter.jpeg?q=75',
-        type: 'image',
-    },
-    {
-        id: 2,
-        image: 'https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg',
-        type: 'image',
-    },
-    {
-        id: 3,
-        image: 'https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg',
-        type: 'image',
-    },
-    {
-        id: 4,
-        image: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-        type: 'image',
-    },
-    // {
-    //     id: 5,
-    //     image: 'https://www.shutterstock.com/image-illustration/atomic-structure-scientific-breakthrough-modern-260nw-1140894395.jpg',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 6,
-    //     image: 'https://www.shutterstock.com/image-illustration/atomic-structure-scientific-breakthrough-modern-260nw-1140894395.jpg',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 7,
-    //     image: 'https://d2r55xnwy6nx47.cloudfront.net/uploads/2021/12/Physics_Galaxy_Lede_2560-1720x968.jpg',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 8,
-    //     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJsc2BLdyDrpUrsADeSVBLEDlmnTBsvqyQoKYpxJom0w&usqp=CAU&ec=48665701',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 9,
-    //     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBcZlK9qmlIi6qoxci7wxxFA5FXxKpEY3-yfE1LC4y8g&usqp=CAU&ec=48665701',
-    //     type: 'image',
-    // },
-    // {
-    //     id: 10,
-    //     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBcZlK9qmlIi6qoxci7wxxFA5FXxKpEY3-yfE1LC4y8g&usqp=CAU&ec=48665701',
-    //     type: 'image',
-    // },
-]
+const CarouselCards = () => {
+  const [selectedIndex, setSelectedIndex] = React.useState(0);
+  const [subjectCarouselData, setSubjecCarouselData] = useState([]);
+  const isCarousel = React.useRef(null);
+  const { Layout, Images, Fonts } = useTheme();
 
-const itemWidth = 345;
+  //   useEffect(() => {
+  //     getCarouselList();
+  //   }, []);
 
+  //   const getCarouselList = async () => {
+  //     const accessToken = await AsyncStorage.getItem("accessToken");
+  //     try {
+  //       let carouselData = await testimonialList(accessToken);
+  //       let data = carouselData.data.content.filter(
+  //         (ele) => ele.carouselUrl !== null
+  //       );
+  //       setSubjecCarouselData(data);
+  //     } catch (error) {
+  //       console.log("carousel", error);
+  //     }
+  //   };
 
-export default function App() {
-    const { Layout, Images, Fonts } = useTheme();
-    const [selectedIndex, setSelectedIndex] = useState(0);
-    const navigation = useNavigation();
+  return (
+    <View style={{}}>
+      <Carousel
+        layoutCardOffset={9}
+        ref={isCarousel}
+        data={carouselData}
+        renderItem={CarouselCardItem}
+        sliderWidth={SLIDER_WIDTH}
+        itemWidth={ITEM_WIDTH}
+        onSnapToItem={(index) => setSelectedIndex(index)}
+        useScrollView={true}
+        autoplay={true} 
+        autoplayInterval={2000} 
+        loop={true} 
+      />
+      <View
+        style={[
+          Layout.row,
+          Layout.alignItemsCenter,
+          Layout.justifyContentCenter,
+          {},
+        ]}
+      >
+        <Pagination
+          dotsLength={carouselData.length}
+          activeDotIndex={selectedIndex}
+          carouselRef={isCarousel}
+          containerStyle={{top:'-25%'}}
+          dotStyle={{
+            width: 20, 
+            height: 10,
+            borderRadius: 5, 
+            backgroundColor: "#FFFFFF", 
+            marginHorizontal: -8, 
+          }}
+          inactiveDotStyle={{
+            width: 12, 
+            height: 12, 
+            borderRadius: 10, 
+            backgroundColor: "gray", 
+            marginHorizontal: -8, 
+          }}
+          inactiveDotOpacity={0.4}
+          inactiveDotScale={0.6}
+          tappableDots={true}
+        />
+      </View>
+    </View>
+  );
+};
 
-    const handleIndexSelect = (index) => {
-        setSelectedIndex(index);
-        flatListRef.current.scrollToIndex({ animated: true, index });
-    };
+export default CarouselCards;
 
-    const handleFlatListScroll = (event) => {
-        const { contentOffset } = event.nativeEvent;
-        const index = Math.round(contentOffset.x / itemWidth);
-        setSelectedIndex(index);
-    };
+import { StyleSheet, Dimensions, Image, Text } from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
 
-    const renderItem = ({ item }) => {
-        return (
-            <View>
-                <TouchableOpacity>
-                    <View style={[styles.item, Layout.autoHeight]}>
-                        <View style={[Layout.display, Layout.row]}>
-                            <Image source={{ uri: item.image }} style={{ height: 120, width: itemWidth, borderRadius: 14, borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }} />
-                        </View>
-                        <View style={[Layout.paddingForCard, { width: '100%', }]}>
-                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor }]}>3 day ago</Text>
-                            <View style={{ width: '60%' }}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Everything you need to know about CUET 2023</Text>
-                            </View>
-                        </View>
-                    </View>
-                </TouchableOpacity>
-            </View>
+export const SLIDER_WIDTH = Dimensions.get("window").width;
+export const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
 
-        );
-    };
-
-    const flatListRef = React.useRef(null);
-
-    return (
-        <View>
-            <FlatList
-                ref={flatListRef}
-                horizontal={true}
-                data={carouselData}
-                renderItem={renderItem}
-                pagingEnabled
-                showsHorizontalScrollIndicator={false}
-                onScroll={handleFlatListScroll}
-                snapToInterval={itemWidth}
-                decelerationRate={'fast'}
-            />
-            {/* <View style={styles.dotContainer}>
-                {carouselData.map((_, index) => (
-                    <TouchableOpacity
-                        key={index}
-                        style={[
-                            styles.dot,
-                            index === selectedIndex && styles.activeDot,
-                        ]}
-                        onPress={() => handleIndexSelect(index)}
-                    />
-                ))}
-            </View> */}
-            <View
-                style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentCenter, {}]}>
-                {carouselData.map((item, index) => {
-                    return (
-                        <View
-                            key={index}
-                            style={{
-                                marginTop: '5%',
-                                width: selectedIndex == index ? 20 : 8,
-                                height: selectedIndex == index ? 10 : 8,
-                                borderRadius: selectedIndex == index ? 5 : 4,
-                                backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
-                                marginLeft: 5,
-                            }}></View>
-                    );
-                })}
-            </View>
+const CarouselCardItem = ({ item, index }) => {
+  return (
+    <TouchableOpacity style={styles.container} key={index}>
+      <View style={[{ display: "flex", flexDirection: "row" }]}>
+        <Image
+          source={{ uri: item.image }}
+          style={{
+            height: 120,
+            width: "100%",
+            borderRadius: 14,
+            borderBottomLeftRadius: 0,
+            borderBottomRightRadius: 0,
+          }}
+        />
+      </View>
+      <View style={[{ width: "100%", padding: "4%" }]}>
+        <Text style={[{ color: "#96A7AF", fontSize: 12, fontWeight: "400" }]}>
+          3 day ago
+        </Text>
+        <View style={{ width: "60%", marginTop: "3%" }}>
+          <Text style={[{ color: "white", fontSize: 14, fontWeight: "700" }]}>
+            Everything you need to know about CUET 2023
+          </Text>
         </View>
-    );
-}
+      </View>
+    </TouchableOpacity>
+  );
+};
 
 const styles = StyleSheet.create({
-  item: {
-    width: itemWidth,
-    backgroundColor: Colors.CardBackgroundColor,
-    marginHorizontal: 10,
+  container: {
+    backgroundColor: "#22222D",
     borderRadius: 16,
+    width: "92%",
+    height: 210,
+    shadowOpacity: 0.29,
+    shadowRadius: 4.65,
+    elevation: 7,
   },
-  dotContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
+  header: {
+    color: "#222",
+    fontSize: 28,
+    fontWeight: "bold",
+    paddingLeft: 20,
+    paddingTop: 10,
   },
-  dot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: "#ccc",
-    marginHorizontal: 5,
-    marginTop: "3%",
-  },
-  activeDot: {
-    backgroundColor: "#F26D0C",
+  body: {
+    color: "#222",
+    fontSize: 18,
+    paddingLeft: 20,
+    paddingLeft: 20,
+    paddingRight: 20,
   },
   backgroundContainerStar: {
     position: "absolute",
@@ -178,3 +148,66 @@ const styles = StyleSheet.create({
     resizeMode: "cover",
   },
 });
+
+const carouselData = [
+  {
+    id: 1,
+    image:
+      "https://imgd.aeplcdn.com/1056x594/n/cw/ec/44686/activa-6g-right-front-three-quarter.jpeg?q=75",
+    type: "image",
+  },
+  {
+    id: 2,
+    image:
+      "https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg",
+    type: "image",
+  },
+  {
+    id: 3,
+    image:
+      "https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg",
+    type: "image",
+  },
+  {
+    id: 4,
+    image:
+      "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    type: "image",
+  },
+  {
+    id: 5,
+    image:
+      "https://www.shutterstock.com/image-illustration/atomic-structure-scientific-breakthrough-modern-260nw-1140894395.jpg",
+    type: "image",
+  },
+  {
+    id: 6,
+    image:
+      "https://www.shutterstock.com/image-illustration/atomic-structure-scientific-breakthrough-modern-260nw-1140894395.jpg",
+    type: "image",
+  },
+  {
+    id: 7,
+    image:
+      "https://d2r55xnwy6nx47.cloudfront.net/uploads/2021/12/Physics_Galaxy_Lede_2560-1720x968.jpg",
+    type: "image",
+  },
+  {
+    id: 8,
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJsc2BLdyDrpUrsADeSVBLEDlmnTBsvqyQoKYpxJom0w&usqp=CAU&ec=48665701",
+    type: "image",
+  },
+  {
+    id: 9,
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBcZlK9qmlIi6qoxci7wxxFA5FXxKpEY3-yfE1LC4y8g&usqp=CAU&ec=48665701",
+    type: "image",
+  },
+  {
+    id: 10,
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBcZlK9qmlIi6qoxci7wxxFA5FXxKpEY3-yfE1LC4y8g&usqp=CAU&ec=48665701",
+    type: "image",
+  },
+];
