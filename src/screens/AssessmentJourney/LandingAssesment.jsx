@@ -36,6 +36,7 @@ const LandingAssesment = () => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
+  // console.log(selectedGoals[0].exams[0].examId)
   const [isHorizontal, setIsHorizontal] = useState(true);
   const [isHorizontalProduct, setIsHorizontalProduct] = useState(true);
   const [
@@ -55,6 +56,7 @@ const LandingAssesment = () => {
     active: true,
     mode: "LMS",
     catagoryCode: selectedGoals[0].categoryName,
+    examId:selectedGoals[0].exams[0].examId,
     keyFeature: "ASSESSMENT",
     state: "PUBLISHED",
   };
@@ -88,6 +90,7 @@ const LandingAssesment = () => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
       let productData = await getProductsData(accessToken, params);
+      // console.log("productData",productData.data.content)
       let storeProductsDataInRedux = productData.data.content;
       dispatch(showProductsData(storeProductsDataInRedux));
     } catch (error) {
@@ -99,6 +102,7 @@ const LandingAssesment = () => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
       let purchasedProduct = await getMyPurchasedProducts(accessToken);
+      console.log("purchasedProduct",purchasedProduct.data)
       setStudentPurchasedProduct(purchasedProduct.data);
     } catch (error) {
       console.log("purchasedProduct", error);
