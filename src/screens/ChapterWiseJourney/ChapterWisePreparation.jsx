@@ -10,15 +10,17 @@ import AntDesign from "react-native-vector-icons/AntDesign";
 import Fontisto from "react-native-vector-icons/Fontisto";
 import { MakepaymentBottomSheet } from "../../components";
 import { useSelector } from "react-redux";
+import { chaptersList } from "../../services/practiceService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const ChapterWisePreparation = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const navigation = useNavigation();
   const [coinCount, setCoinCount] = useState(200);
-  const [searchQuery, setSearchQuery] = React.useState("");
-  const [showSearchItem, setShowSearchItem] = useState(true);
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
+  const [mainChapList, setMainChapList] = useState();
+  const [chapterList, setChapterList] = useState();
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
@@ -26,30 +28,32 @@ const ChapterWisePreparation = () => {
     selectedGoals[0].exams[0].subjects[0]
   );
 
-  const [buttons, setButtons] = useState([
-    { id: 3, text: "Physics", active: true },
-    { id: 4, text: "Mathematics", active: false },
-    { id: 5, text: "Chemistry", active: false },
-    { id: 6, text: "Chemistry", active: false },
-    { id: 7, text: "Chemistry", active: false },
-  ]);
+  useEffect(() => {
+    getChapterList();
+  }, []);
 
-  const commonButtons = {
-    MOCKS: {
-      name: "MOCKS",
-      buttonDetails: [
-        {
-          id: 1,
-          title: "C1: Electric Current",
-          timeSubTitle: "Estimated time: 12 hours",
-          subTitle: "4 strong & 5 weak areas identified with NEO",
-        },
-        // { id: 2, title: 'C2: Electric Field', timeSubTitle: 'Estimated time: 10 hours', subTitle: '4 strong & 5 weak areas identified with NEO' },
-        // { id: 3, title: 'C2: Electric Field', timeSubTitle: 'Estimated time: 10 hours', subTitle: '4 strong & 5 weak areas identified with NEO' },
-        // { id: 4, title: 'C2: Electric Field', timeSubTitle: 'Estimated time: 10 hours', subTitle: '4 strong & 5 weak areas identified with NEO' },
-        // { id: 5, title: 'C2: Electric Field', timeSubTitle: 'Estimated time: 10 hours', subTitle: '4 strong & 5 weak areas identified with NEO' },
-      ],
-    },
+  useEffect(() => {
+    getChapterList();
+  }, [selectedSubject]);
+
+  const getChapterList = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const chapterData = await chaptersList(
+        accessToken,
+        selectedSubject.subjectId
+      );
+      setChapterList(chapterData.data.chapters);
+      setMainChapList(chapterData.data.chapters);
+    } catch (error) {
+      console.log("chapter list error", error);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+      }
+    }
   };
 
   const lockChapters = {
@@ -92,12 +96,16 @@ const ChapterWisePreparation = () => {
     setSelectedSubject(subject);
   };
 
-  const onSearchChapters = (searchData) => {
-    setSearchQuery(searchData);
-    setShowSearchItem(searchData);
-    console.log(searchData);
+  const onSearchChapters = (search) => {
+    const searchItem = mainChapList.filter((val) =>
+      val.chapterDesc.toLowerCase().includes(search.toLowerCase())
+    );
+    setChapterList(searchItem);
   };
 
+  const handleChapterSelect = () => {
+    navigation.navigate("CurrentChapters");
+  };
   return (
     <View style={[Layout.container]}>
       <View style={[Layout.paddingForFullScreen]}>
@@ -154,18 +162,12 @@ const ChapterWisePreparation = () => {
             </TouchableOpacity>
           </View>
         </View>
-        <ScrollView
-          horizontal={true}
-          showsHorizontalScrollIndicator={false}
-          style={{
-            paddingBottom: 2,
-          }}
-        >
+        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
           <View
             style={[
               Layout.row,
               {
-                marginTop: "2%",
+                marginVertical: "2%",
               },
             ]}
           >
@@ -210,7 +212,6 @@ const ChapterWisePreparation = () => {
             iconColor="rgba(275, 275, 275, 0.5)"
             inputStyle={[Fonts.fontSizeTiny, { color: Colors.white }]}
             onChangeText={onSearchChapters}
-            value={searchQuery}
             style={{
               backgroundColor: "#09070E",
               borderColor: "rgba(275, 275, 275, 0.5)",
@@ -222,14 +223,13 @@ const ChapterWisePreparation = () => {
         </View>
         <ScrollView>
           <View style={{ paddingBottom: "60%" }}>
-            {searchQuery === showSearchItem ? null : (
-              <View style={[{ paddingTop: "0%" }]}>
-                {commonButtons.MOCKS.buttonDetails.map((ele) => (
-                  <View key={ele.id}>
+            <View style={[{ paddingTop: "0%" }]}>
+              {chapterList &&
+                chapterList.map((ele) => (
+                  <View key={ele.chapterId}>
                     <CommonButton
-                      title={ele.title}
-                      subTitle={ele.subTitle}
-                      timeSubTitle={ele.timeSubTitle}
+                      title={`C${ele.displaySeq}: ${ele.chapterDesc}`}
+                      timeSubTitle={`Estimated time: ${ele.estimatedDuration} mins `}
                       icon={
                         <AntDesign
                           name="arrowright"
@@ -240,15 +240,13 @@ const ChapterWisePreparation = () => {
                       }
                       titleColor={Colors.white}
                       timeSubTitleColor={Colors.streakTextColor}
-                      subTitleColor={Colors.mocksSubTitleColor}
-                      onPress={() => navigation.navigate("CurrentChapters")}
+                      onPress={() => handleChapterSelect()}
                     />
                   </View>
                 ))}
-              </View>
-            )}
+            </View>
 
-            <View>
+            {/* <View>
               <View
                 style={[
                   Layout.display,
@@ -331,14 +329,10 @@ const ChapterWisePreparation = () => {
                   </View>
                 </TouchableOpacity>
               ))}
-            </View>
+            </View> */}
           </View>
         </ScrollView>
       </View>
-      {/* <MakePaymentBottomSheet
-        setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
-        makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
-      /> */}
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
