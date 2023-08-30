@@ -9,6 +9,7 @@ import { CommonButton } from "../../theme";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Fontisto from "react-native-vector-icons/Fontisto";
 import { MakepaymentBottomSheet } from "../../components";
+import { useSelector } from "react-redux";
 
 const ChapterWisePreparation = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
@@ -18,6 +19,12 @@ const ChapterWisePreparation = () => {
   const [showSearchItem, setShowSearchItem] = useState(true);
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+  const [selectedSubject, setSelectedSubject] = useState(
+    selectedGoals[0].exams[0].subjects[0]
+  );
 
   const [buttons, setButtons] = useState([
     { id: 3, text: "Physics", active: true },
@@ -81,14 +88,8 @@ const ChapterWisePreparation = () => {
     navigation.navigate("Coins");
   };
 
-  const handleButtonPress = (id) => {
-    setButtons(
-      buttons.map((item) => ({
-        ...item,
-        active: item.id === id,
-      }))
-    );
-    console.log(id);
+  const handleButtonPress = (subject) => {
+    setSelectedSubject(subject);
   };
 
   const onSearchChapters = (searchData) => {
@@ -153,29 +154,56 @@ const ChapterWisePreparation = () => {
             </TouchableOpacity>
           </View>
         </View>
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-          <View style={[Layout.row, { marginTop: "2%", marginBottom: "2%" }]}>
-            {buttons.map((button) => (
+        <ScrollView
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+          style={{
+            paddingBottom: 2,
+          }}
+        >
+          <View
+            style={[
+              Layout.row,
+              {
+                marginTop: "2%",
+              },
+            ]}
+          >
+            {selectedGoals[0].exams[0].subjects.map((ele, i) => (
               <TouchableOpacity
-                key={button.id}
-                style={[styles.button, button.active && styles.activeButton]}
-                onPress={() => handleButtonPress(button.id)}
+                key={i}
+                style={[
+                  styles.button,
+                  {
+                    borderColor: Colors.buttonBorderColor,
+                    borderWidth:
+                      ele.subjectId === selectedSubject.subjectId ? 1 : 0,
+                  },
+                ]}
+                onPress={() => {
+                  handleButtonPress(ele);
+                }}
               >
                 <Text
                   style={[
-                    styles.buttonText,
-                    button.active && styles.activeButtonText,
-                    Fonts.fontSizeTiny,
+                    ele.subjectId === selectedSubject.subjectId
+                      ? styles.activeButton
+                      : styles.buttonText,
                     Fonts.fontWeightLarge,
                   ]}
                 >
-                  {button.text}
+                  {ele.subject}
                 </Text>
               </TouchableOpacity>
             ))}
           </View>
         </ScrollView>
-        <View style={{ marginTop: "4%", paddingBottom: "4%" }}>
+        <View
+          style={{
+            marginTop: "4%",
+            paddingBottom: "4%",
+          }}
+        >
           <Searchbar
             placeholder="Search Chapters"
             placeholderTextColor="rgba(275, 275, 275, 0.5)"
@@ -337,14 +365,11 @@ const styles = StyleSheet.create({
     borderColor: Colors.CardBackgroundColor,
   },
   activeButton: {
-    borderColor: Colors.buttonBorderColor,
+    color: Colors.buttonBorderColor,
   },
   buttonText: {
     color: Colors.white,
     opacity: Opacity.opacity,
-  },
-  activeButtonText: {
-    color: Colors.buttonBorderColor,
   },
   divider: {
     height: 1,
