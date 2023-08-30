@@ -203,7 +203,7 @@ const ReferandearnBottomsheet = (props) => {
                 <PrimaryGradient styleProp={[styles.button]}>
                   <Text
                     style={[
-                      Fonts.fontSizeTiny,
+                      Fonts.fontSizeLarge,
                       Fonts.fontWeightLarge,
                       { color: Colors.homeScreenSmallBtnText },
                     ]}

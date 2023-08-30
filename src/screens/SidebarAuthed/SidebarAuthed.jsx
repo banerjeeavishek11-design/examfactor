@@ -34,9 +34,9 @@ const SidebarUnAuthed = (props) => {
     navigation.navigate("ProfileDetails");
   };
 
-  const goToSupportScreen = () => {
-    navigation.navigate("SuppportScreen");
-  };
+  // const goToSupportScreen = () => {
+  //   navigation.navigate("SuppportScreen");
+  // };
 
   const goToAppGuideScreen = () => {
     // navigation.navigate('AppGuideScreen')
@@ -74,7 +74,7 @@ const SidebarUnAuthed = (props) => {
           Layout.justifyContentBetween,
           Layout.alignItemsCenter,
           Layout.paddingForFullScreen,
-          { paddingBottom: "0%" },
+          { paddingBottom: "2%" },
         ]}
       >
         <TouchableOpacity onPress={closeDrawer}>
@@ -90,7 +90,7 @@ const SidebarUnAuthed = (props) => {
               style={[
                 Fonts.fontSizeExtraSmall,
                 Fonts.fontWeightLarge,
-                { color: Colors.streakTextColor, marginLeft: "10%" },
+                { color: Colors.streakTextColor, marginLeft: "8%" },
               ]}
             >
               Profile
@@ -104,7 +104,7 @@ const SidebarUnAuthed = (props) => {
           paddingLeft: "4%",
           paddingRight: "4%",
           paddingTop: "4%",
-          paddingBottom: "2%",
+          paddingBottom: "4%",
         }}
       >
         <TouchableOpacity
@@ -224,7 +224,7 @@ const SidebarUnAuthed = (props) => {
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white },
+                    { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
                   starting{" "}
@@ -441,7 +441,7 @@ const SidebarUnAuthed = (props) => {
               marginTop: "3%",
             },
           ]}
-          onPress={goToSupportScreen}
+          onPress={()=>navigation.navigate('SuppportScreen')}
         >
           <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
             <Image
@@ -554,22 +554,34 @@ const SidebarUnAuthed = (props) => {
             LOGOUT
           </Text>
         </TouchableOpacity>
+        <TouchableOpacity style={[Layout.rowCenter,Layout.justifyContentCenter]}>
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              Layout.textAlignCenter,
+              { color: Colors.buttonTextColor, marginTop: "5%" },
+            ]}
+          >
+            Terms of use
+          </Text>
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              Layout.textAlignCenter,
+              { color: Colors.buttonTextColor, marginTop: "5%",marginLeft:'6%' },
+            ]}
+          >
+            Privacy policy
+          </Text>
+        </TouchableOpacity>
         <Text
           style={[
             Fonts.fontSizeTiny,
             Fonts.fontWeightLarge,
             Layout.textAlignCenter,
-            { color: Colors.buttonTextColor, marginTop: "5%" },
-          ]}
-        >
-          Terms of use Privacy policy{" "}
-        </Text>
-        <Text
-          style={[
-            Fonts.fontSizeTiny,
-            Fonts.fontWeightLarge,
-            Layout.textAlignCenter,
-            { color: Colors.textGray, marginTop: "1%" },
+            { color: Colors.textGray, marginTop: "2%" },
           ]}
         >
           APP VERSION 1.2.43432{" "}

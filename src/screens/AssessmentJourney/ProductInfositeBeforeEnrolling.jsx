@@ -63,7 +63,7 @@ const buttons = {
 };
 
 const htmlstyle = {
-  p: { color: "white" },
+  p: { color: "white", },
 };
 
 var buttonId;
@@ -120,7 +120,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 style={{
                   width: 7,
                   height: 11,
-                  top: -1,
+                  // top: -1,
                   tintColor: Colors.streakTextColor,
                 }}
                 source={Images.header.backArrow}
@@ -347,7 +347,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       <Lock name="lock-outline" color={"#27D4FA"} size={18} />
                     }
                     titleColor={Colors.white}
-                    subTitleColor={Colors.buttonTextColor}
+                    subTitleColor={Colors.white}
+                    subTitleOpacity={Opacity.opacity}
                   />
                 </View>
               ))}
@@ -374,7 +375,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     <Lock name="lock-outline" color={"#27D4FA"} size={18} />
                   }
                   titleColor={Colors.white}
-                  subTitleColor={Colors.buttonTextColor}
+                  subTitleColor={Colors.white}
+                  subTitleOpacity={Opacity.opacity}
                 />
               </View>
             ))}
@@ -468,10 +470,11 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
           </Text>
           <Text
             style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
               {
                 color: Colors.white,
+                opacity:Opacity.opacity,
                 marginRight: "4%",
                 marginLeft: "6%",
               },

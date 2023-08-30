@@ -19,10 +19,6 @@ const Startup = ({ navigation }) => {
       }, 2000)
     );
     setDefaultTheme({ theme: "default", darkMode: null });
-    // navigation.reset({
-    //   index: 0,
-    //   routes: [{ name: "UnauthorizedStack" }],
-    // });
   };
 
   const checkTokenValidity = async () => {

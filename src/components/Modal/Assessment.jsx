@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import React, { useState } from "react";
 import { useTheme } from "../../hooks";
-import { Colors } from "../../theme/Variables";
+import { Colors, Opacity } from "../../theme/Variables";
 import { useNavigation } from "@react-navigation/native";
 import { sampleQuestion } from "./SampleQuestions";
 import Timer from "../Timer/Timer";
@@ -178,6 +178,7 @@ const Questions = (props) => {
             Layout.paddingForFullScreen,
             {
               color: Colors.white,
+              opacity:Opacity.opacity,
               marginTop: "8%",
               paddingTop: 0,
               paddingBottom: 0,

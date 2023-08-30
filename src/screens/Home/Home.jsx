@@ -194,7 +194,7 @@ const Home = () => {
             </View>
           </View>
 
-          <View style={{ marginTop: "5%" }}>
+          <View style={{ marginTop: "6%" }}>
             <SubjectDetailsCarousel />
           </View>
           <View
@@ -203,7 +203,7 @@ const Home = () => {
               Layout.row,
               Layout.justifyContentBetween,
               Layout.alignItemsCenter,
-              { marginTop: "8%" },
+              { marginTop: "-4%" },
             ]}
           >
             <Text
@@ -379,8 +379,8 @@ const Home = () => {
               </View>
               <View style={[{ width: "25%" }]}>
                 <TouchableOpacity
-                  // style={[styles.button]}
-                  onPress={() => navigation.navigate("ApiScreen")}
+                  style={[styles.button]}
+                  onPress={() => navigation.navigate("")}
                 >
                   <PrimaryGradient styleProp={[styles.button]}>
                     <Text
@@ -824,7 +824,7 @@ const Home = () => {
           >
             TESTIMONIALS
           </Text>
-          <View style={{ marginTop: "5%" }}>
+          <View style={{ marginTop: "2%" }}>
             <TestimonialsCarousel rating={rating} />
           </View>
 
@@ -834,7 +834,7 @@ const Home = () => {
               Layout.row,
               Layout.justifyContentBetween,
               Layout.alignItemsCenter,
-              { marginTop: "8%" },
+              { marginTop: "-3%" },
             ]}
           >
             <Text
@@ -846,7 +846,7 @@ const Home = () => {
             >
               BLOGS
             </Text>
-            <TouchableOpacity>
+            {/* <TouchableOpacity>
               <View
                 style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
               >
@@ -865,10 +865,10 @@ const Home = () => {
                   resizeMode="contain"
                 />
               </View>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
 
-          <View style={{ marginTop: "5%" }}>
+          <View style={{ marginTop: "2%" }}>
             <Blogscarousel />
           </View>
         </View>

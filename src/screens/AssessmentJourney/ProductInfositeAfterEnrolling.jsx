@@ -13,6 +13,7 @@ import { CommonButton } from "../../theme";
 import { getProductsByProductId } from "../../services/productService";
 import moment from "moment";
 import { Badge, Provider } from "react-native-paper";
+import HTMLView from "react-native-htmlview";
 
 const buttons = {
   DIAGNOSTIC: {
@@ -59,6 +60,10 @@ const buttons = {
       { id: 4, title: "How long is this course?" },
     ],
   },
+};
+
+const htmlstyle = {
+  p: { color: "white" },
 };
 
 const ProductInfositeAfterEnrolling = ({ navigation }) => {
@@ -146,7 +151,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                 style={{
                   width: 7,
                   height: 11,
-                  top: -1,
+                  // top: -1,
                   tintColor: Colors.streakTextColor,
                 }}
                 source={Images.header.backArrow}
@@ -345,7 +350,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
               </View>
             </View>
           </View>
-          <Text
+          {/* <Text
             style={[
               Fonts.fontSizeSmall,
               Fonts.fontWeightSmall,
@@ -353,7 +358,11 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
             ]}
           >
             {productInfo.tableofContents}
-          </Text>
+          </Text> */}
+          {/* <HTMLView
+            value={productInfo.tableofContents}
+            stylesheet={htmlstyle}
+          /> */}
           <View style={[Layout.row, { marginTop: "4%" }]}>
             {tabButtons.map((button) => (
               <TouchableOpacity
@@ -368,7 +377,6 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                   Layout.alignItemsCenter,
                   Layout.justifyContentCenter,
                   {
-                    padding: 10,
                     borderWidth: 1,
                     borderColor: button.active
                       ? Colors.buttonTextColor
@@ -378,11 +386,15 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                 ]}
               >
                 <Text
-                  style={{
-                    color: button.active
-                      ? Colors.buttonTextColor
-                      : Colors.textGray,
-                  }}
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    {
+                      color: button.active
+                        ? Colors.buttonTextColor
+                        : Colors.textGray,
+                    },
+                  ]}
                 >
                   {button.text}
                 </Text>
@@ -417,6 +429,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                       }
                       titleColor={Colors.white}
                       subTitleColor={Colors.white}
+                      subTitleOpacity={Opacity.opacity}
                       onPress={() => goToInstructionsScreen()}
                     />
                     <View style={styles.progressBar}></View>
@@ -451,6 +464,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                       }
                       titleColor={Colors.white}
                       subTitleColor={Colors.lastWeekProgressBarColor}
+                      // textItalic={Fonts.poppinsItalic}
                       // subTitleFontFamily={Fonts.poppinsItalic}
                     />
                   </View>
@@ -464,7 +478,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightLarge,
-                    { color: Colors.textGray },
+                    { color: Colors.white,opacity:Opacity.opacity },
                   ]}
                 >
                   {buttons.DIAGNOSTIC.name}
@@ -492,9 +506,9 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                 </Text>
                 <Text
                   style={[
-                    Fonts.fontSizeSmall,
+                    Fonts.fontSizeTiny,
                     Fonts.fontWeightSmall,
-                    { color: Colors.textGray, marginTop: "3%" },
+                    { color: Colors.white, marginTop: "3%",opacity:Opacity.opacity,fontFamily:'Poppins-Italic' },
                   ]}
                 >
                   Completed on May 5, 2023
@@ -550,9 +564,9 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                 </Text>
                 <Text
                   style={[
-                    Fonts.fontSizeSmall,
+                    Fonts.fontSizeTiny,
                     Fonts.fontWeightSmall,
-                    { color: Colors.textGray, marginTop: "3%" },
+                    { color: Colors.white, marginTop: "3%",opacity:Opacity.opacity,fontFamily:'Poppins-Italic' },
                   ]}
                 >
                   Completed on May 10, 2023
@@ -622,8 +636,8 @@ const styles = StyleSheet.create({
   TabButton: {
     height: 42,
     borderRadius: 12,
-    paddingLeft: 23,
-    paddingRight: 23,
+    paddingLeft: 22,
+    paddingRight: 22,
     margin: 15,
     marginTop: 0,
     marginLeft: 0,

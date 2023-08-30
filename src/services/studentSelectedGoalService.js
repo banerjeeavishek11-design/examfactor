@@ -1,7 +1,6 @@
 import axios from "axios";
 import { myGoalsService } from "../environment/Environment";
 
-
 export const getStudentSelectedGoalByToken = async (token) => {
     return await axios.get(`${myGoalsService}/v1/my-goals`,
         {

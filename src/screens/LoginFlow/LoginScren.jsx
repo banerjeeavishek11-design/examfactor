@@ -10,13 +10,16 @@ import { TextInput } from "react-native-gesture-handler";
 import { authorize } from "react-native-app-auth";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useForm, Controller } from "react-hook-form";
-import { useSelector } from "react-redux";
 import { PrimaryGradient } from "../../components";
+import { useSelector, useDispatch } from "react-redux";
 // import { ReferandearnBottomsheet, ResendOTPBotomSheet } from '../../components';
+import { getStudentSelectedGoalByToken } from "../../services/studentSelectedGoalService";
+import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
 
 const Loginscreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const dispatch = useDispatch();
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
@@ -65,10 +68,11 @@ const Loginscreen = () => {
               routes: [{ name: "AuthorizecStack" }],
             });
           } else {
-            navigation.reset({
-              index: 0,
-              routes: [{ name: "Category" }],
-            });
+            // navigation.reset({
+            //   index: 0,
+            //   routes: [{ name: "Category" }],
+            // });
+            getStudentSelectedGoal();
           }
         })
         .catch((error) => {
@@ -78,6 +82,33 @@ const Loginscreen = () => {
       console.log("Authorization error:", error);
     } finally {
       console.log("Authorization process completed");
+    }
+  };
+
+  const getStudentSelectedGoal = async () => {
+    try {
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      let selectedGoalsByStudent = await getStudentSelectedGoalByToken(
+        accessToken
+      );
+      console.log("selectedGoalsByStudentddsd", selectedGoalsByStudent.data);
+      if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
+        dispatch(
+          showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals)
+        );
+        await AsyncStorage.setItem(
+          "selectedGoals",
+          JSON.stringify(selectedGoalsByStudent.data.selectedGoals)
+        );
+        navigation.navigate("AuthorizecStack");
+      } else {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Category" }],
+        });
+      }
+    } catch (error) {
+      console.log("consolefromCategoryforselectedgoal", error);
     }
   };
 
@@ -425,39 +456,41 @@ const Loginscreen = () => {
                 </Text>
               </View>
             </View>
-
-            <View style={{ marginTop: "10%" }}>
+          </View>
+          <View
+            style={[Layout.row, { marginTop: "10%", justifyContent: "center" }]}
+          >
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightSmall,
+                { color: Colors.white, textAlign: "center", marginRight: "2%" },
+              ]}
+            >
+              By logging in, you agree to
+            </Text>
+            <TouchableOpacity style={{ marginLeft: "2%" }}>
               <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, textAlign: "center" },
-                ]}
+                style={[Fonts.fontSizeTiny, { color: Colors.buttonTextColor }]}
               >
-                By logging in, you agree to{" "}
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
-                    { color: Colors.buttonTextColor },
-                  ]}
-                >
-                  {" "}
-                  T&C
-                </Text>{" "}
-                and{" "}
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
-                    { color: Colors.buttonTextColor },
-                  ]}
-                >
-                  {" "}
-                  Privacy policy
-                </Text>
+                T&C
               </Text>
-            </View>
+            </TouchableOpacity>
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                { color: Colors.white, marginRight: "2%" },
+              ]}
+            >
+              and
+            </Text>
+            <TouchableOpacity>
+              <Text
+                style={[Fonts.fontSizeTiny, { color: Colors.buttonTextColor }]}
+              >
+                Privacy policy
+              </Text>
+            </TouchableOpacity>
           </View>
           <View style={{ justifyContent: "flex-end" }}>
             <TouchableOpacity onPress={handleSubmit(loginSubmit)}>
@@ -492,9 +525,6 @@ const Loginscreen = () => {
           </View>
         </ScrollView>
       </View>
-      {/* </ScrollView> */}
-      {/* <ReferandearnBottomsheet setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible} referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible} />
-            <ResendOTPBotomSheet setResendOTPBottomSheetVisible={setResendOTPBottomSheetVisible} resendOTPBottomSheetVisible={resendOTPBottomSheetVisible} /> */}
     </View>
   );
 };

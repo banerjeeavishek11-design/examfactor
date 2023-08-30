@@ -58,7 +58,7 @@ const FinishTestSuccess = () => {
 
                 <View style={[Layout.alignItemsCenter]}>
                     <View style={[Layout.alignItemsCenter, { width: '70%', marginTop: '1%' }]}>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, Layout.textAlignCenter, { color: Colors.white, opacity: Opacity.opacity }]}>For demonstrating higher accuracy in your test submission. </Text>
+                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, Layout.textAlignCenter, { color: Colors.white, opacity: Opacity.opacity }]}>For demonstrating more than 50% accuracy in your test submission.  </Text>
                     </View>
                 </View>
                 <View style={{ flex: 1, justifyContent: 'flex-end' }}>

@@ -195,7 +195,7 @@ const Instructions = ({ navigation }) => {
                   <View style={{ flex: 2 }}>
                     <View style={[Layout.row, Layout.alignItemsCenter]}>
                       <Image
-                        style={{ width: 28, height: 28 }}
+                        style={{ width: 20, height: 20 }}
                         source={Images.instructions.notAnswered}
                         resizeMode={"contain"}
                       />
@@ -211,7 +211,7 @@ const Instructions = ({ navigation }) => {
                     </View>
                     <View style={[Layout.row, Layout.alignItemsCenter]}>
                       <Image
-                        style={{ width: 28, height: 28, marginTop: "6%" }}
+                        style={{ width: 20, height: 20, marginTop: "6%" }}
                         source={Images.instructions.notVisited}
                         resizeMode={"contain"}
                       />
@@ -219,6 +219,7 @@ const Instructions = ({ navigation }) => {
                         style={{
                           color: Colors.white,
                           marginLeft: "5%",
+                          marginTop: "6%" ,
                           opacity: Opacity.opacity,
                         }}
                       >
@@ -227,7 +228,7 @@ const Instructions = ({ navigation }) => {
                     </View>
                     <View style={[Layout.row, Layout.alignItemsCenter]}>
                       <Image
-                        style={{ width: 28, height: 28, marginTop: "6%" }}
+                        style={{  width: 20, height: 20, marginTop: "6%" }}
                         source={Images.instructions.current}
                         resizeMode={"contain"}
                       />
@@ -235,6 +236,7 @@ const Instructions = ({ navigation }) => {
                         style={{
                           color: Colors.white,
                           marginLeft: "5%",
+                          marginTop: "6%" ,
                           opacity: Opacity.opacity,
                         }}
                       >
@@ -245,7 +247,7 @@ const Instructions = ({ navigation }) => {
                   <View style={{ flex: 2 }}>
                     <View style={[Layout.row, Layout.alignItemsCenter]}>
                       <Image
-                        style={{ width: 28, height: 28 }}
+                        style={{  width: 20, height: 20 }}
                         source={Images.instructions.attempted}
                         resizeMode={"contain"}
                       />
@@ -253,6 +255,7 @@ const Instructions = ({ navigation }) => {
                         style={{
                           color: Colors.white,
                           marginLeft: "5%",
+                          // marginTop: "6%" ,
                           opacity: Opacity.opacity,
                         }}
                       >
@@ -261,7 +264,7 @@ const Instructions = ({ navigation }) => {
                     </View>
                     <View style={[Layout.row, Layout.alignItemsCenter]}>
                       <Image
-                        style={{ width: 28, height: 28, marginTop: "6%" }}
+                        style={{ width: 20, height: 20, marginTop: "6%" }}
                         source={Images.instructions.markedAndAnswered}
                         resizeMode={"contain"}
                       />
@@ -269,6 +272,7 @@ const Instructions = ({ navigation }) => {
                         style={{
                           color: Colors.white,
                           marginLeft: "5%",
+                          marginTop: "6%" ,
                           opacity: Opacity.opacity,
                         }}
                       >
@@ -277,7 +281,7 @@ const Instructions = ({ navigation }) => {
                     </View>
                     <View style={[Layout.row, Layout.alignItemsCenter]}>
                       <Image
-                        style={{ width: 28, height: 28, marginTop: "6%" }}
+                        style={{  width: 20, height: 20, marginTop: "6%" }}
                         source={Images.instructions.marked}
                         resizeMode={"contain"}
                       />
@@ -285,6 +289,7 @@ const Instructions = ({ navigation }) => {
                         style={{
                           color: Colors.white,
                           marginLeft: "5%",
+                          marginTop: "6%" ,
                           opacity: Opacity.opacity,
                         }}
                       >

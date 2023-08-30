@@ -1,38 +1,96 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native'
-import React from 'react'
-import { useTheme } from '../../hooks';
-import { Colors, FontSize } from '../Variables';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from "react-native";
+import React from "react";
+import { useTheme } from "../../hooks";
+import { Colors, FontSize } from "../Variables";
 
+const CommonButton = ({
+  title,
+  onPress,
+  icon,
+  titleColor,
+  textItalic,
+  subTitleColor,
+  subTitle,
+  subTitleOpacity,
+  timeSubTitle,
+  timeSubTitleColor,
+  concepts,
+  conceptsColor,
+  subTitleFontFamily,
+}) => {
+  // console.log(textstyle)
+  const { Layout, Images, Fonts, Common } = useTheme();
+  return (
+    <TouchableOpacity
+      style={[Common.button.commonButton, {}]}
+      onPress={onPress}
+    >
+      <View
+        style={[
+          { display: "flex", flex: 12 },
+          Layout.col,
+          Layout.justifyContentCenter,
+        ]}
+      >
+        <Text
+          style={[
+            Fonts.fontSizeTiny,
+            Fonts.fontWeightLarge,
+            { color: titleColor, marginTop: "3%" },
+          ]}
+        >
+          {title}
+        </Text>
+        {timeSubTitle ? (
+          <Text
+            style={[
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
+              { color: timeSubTitleColor, marginTop: "2%" },
+            ]}
+          >
+            {timeSubTitle}
+          </Text>
+        ) : null}
+        {subTitle ? (
+          <Text
+            style={[
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
+              {
+                color: subTitleColor,
+                marginTop: "2%",
+                opacity: subTitleOpacity,
+                fontFamily: textItalic,
+              },
+            ]}
+          >
+            {subTitle}
+          </Text>
+        ) : null}
+        {concepts ? (
+          <Text
+            style={[
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
+              { color: conceptsColor },
+            ]}
+          >
+            {concepts}
+          </Text>
+        ) : null}
+      </View>
+      <View style={{ flex: 1, marginTop: "2%" }}>{icon}</View>
+    </TouchableOpacity>
+  );
+};
 
-const CommonButton = ({ title, onPress, icon, titleColor, subTitleColor, subTitle, timeSubTitle, timeSubTitleColor, concepts, conceptsColor, subTitleFontFamily }) => {
-    // console.log(textstyle)
-    const { Layout, Images, Fonts, Common } = useTheme();
-    return (
-        <TouchableOpacity style={[Common.button.commonButton, {}]} onPress={onPress}>
-            <View style={[{ display: 'flex', flex: 12 }, Layout.col, Layout.justifyContentCenter,]}>
-                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: titleColor, marginTop: '3%' }]}>{title}</Text>
-                {timeSubTitle ? (
-                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: timeSubTitleColor, marginTop: '2%', }]}>{timeSubTitle}</Text>
-                ) : null}
-                {subTitle ? (
-                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: subTitleColor, marginTop: '2%', }]}>{subTitle}</Text>
-                ) : null}
-                {concepts ? (<Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: conceptsColor }]}>{concepts}</Text>) : null}
-            </View>
-            <View style={{ flex: 1, marginTop: "2%" }}>
-                {icon}
-            </View>
-        </TouchableOpacity>
-    )
-}
-
-
-export default CommonButton
+export default CommonButton;
 
 const styles = StyleSheet.create({
-    image: {
-        width: 25,
-        height: 12,
-        marginLeft: '4%',
-    },
-})
+  image: {
+    width: 25,
+    height: 12,
+    marginLeft: "4%",
+  },
+});

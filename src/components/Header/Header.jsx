@@ -16,7 +16,7 @@ import { useSelector } from "react-redux";
 const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState(200);
+  const [coinCount, setCoinCount] = useState(100);
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
@@ -51,8 +51,8 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
               style={{
                 width: 12,
                 height: 8,
-                marginTop: "4%",
-                marginLeft: "3%",
+                marginTop: "5%",
+                marginLeft: "5%",
               }}
               source={Images.loginScreenImage.dropdown}
               resizeMode={"contain"}
@@ -66,14 +66,14 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
             Layout.display,
           ]}
         >
-          <TouchableOpacity onPress={goToCoinScreen}>
+          {/* <TouchableOpacity onPress={goToCoinScreen}>
             <View>
               <Image
                 style={{
                   width: 28,
                   height: 28,
                   marginRight: "5%",
-                  marginTop: "20%",
+                  marginTop: "32%",
                 }}
                 source={Images.header.coin}
                 resizeMode={"contain"}
@@ -94,11 +94,26 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
               >
                 {coinCount}
               </Badge>
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>{coinCount}</Text>
+              </View>
+            </View>
+          </TouchableOpacity> */}
+          <TouchableOpacity onPress={goToCoinScreen}>
+            <View style={styles.container}>
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>{coinCount}</Text>
+              </View>
+              <Image
+                style={styles.icon}
+                source={Images.header.coin}
+                resizeMode="contain"
+              />
             </View>
           </TouchableOpacity>
-          <TouchableOpacity onPress={handleOpenDrawer}>
+          <TouchableOpacity onPress={handleOpenDrawer} style={{marginTop:'12%'}}>
             <Image
-              style={{ width: 23, height: 23 }}
+              style={{ width: 23, height: 22, }}
               source={Images.header.user}
               resizeMode={"contain"}
             />
@@ -132,5 +147,30 @@ const styles = StyleSheet.create({
   },
   activeButtonText: {
     color: "#27D4FA",
+  },
+  container: {
+    flexDirection: "column",
+    alignItems: "center",
+  },
+  icon: {
+    width: 28,
+    height: 28,
+    marginTop: "-4%",
+    marginRight: "7%",
+  },
+  badge: {
+    backgroundColor: "#E53777",
+    borderRadius: 12, 
+    minWidth: 20, 
+    paddingVertical: 2,
+    paddingHorizontal: 6,
+    justifyContent: "center",
+    alignItems: "center",
+    top:"-1%",
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "white",
   },
 });

@@ -159,34 +159,24 @@ const CategoryScreen = () => {
   );
 
   useEffect(() => {
-    // getChooseYourGoal();
-    getStudentSelectedGoal();
+    getChooseYourGoal();
+    // getStudentSelectedGoal();
   }, []);
 
   const getChooseYourGoal = async () => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
       let chooseYourGoalData = await getChooseYourGoalDataByToken(accessToken);
-      console.log(chooseYourGoalData)
+      console.log(chooseYourGoalData);
       dispatch(showChooseYourGoalData(chooseYourGoalData.data));
     } catch (error) {
       console.log("consolefromCategoryforallgoal", error);
-    }
-  };
-
-  const getStudentSelectedGoal = async () => {
-    try {
-      const accessToken = await AsyncStorage.getItem("accessToken");
-      let selectedGoalsByStudent = await getStudentSelectedGoalByToken( accessToken );
-      console.log("selectedGoalsByStudentddsd",selectedGoalsByStudent.data)
-      if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
-        await AsyncStorage.setItem("selectedGoals", JSON.stringify(selectedGoalsByStudent.data.selectedGoals));
-        navigation.navigate("AuthorizecStack");
-      } else {
-        getChooseYourGoal();
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
       }
-    } catch (error) {
-      console.log("consolefromCategoryforselectedgoal", error);
     }
   };
 
@@ -194,7 +184,10 @@ const CategoryScreen = () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await saveGoalsByStudent(accessToken, chooseGoal)
       .then((res) => {
-        getStudentSelectedGoal();
+        console.log(res)
+        dispatch(
+          showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals)
+        );
       })
       .catch((error) => {
         console.log("consolefromcategoryscreenforgoalpost", error);
@@ -203,17 +196,17 @@ const CategoryScreen = () => {
 
   return (
     <View style={[Layout.container]}>
-        <View style={[Layout.paddingForFullScreen, { marginTop: "5%" }]}>
-          <Text
-            style={[
-              Fonts.fontSizeRegular,
-              Fonts.fontWeightLarge,
-              { color: Colors.white, fontFamily: "Poppins-Bold" },
-            ]}
-          >
-            Choose your goal
-          </Text>
-        </View>
+      <View style={[Layout.paddingForFullScreen, { marginTop: "5%" }]}>
+        <Text
+          style={[
+            Fonts.fontSizeRegular,
+            Fonts.fontWeightLarge,
+            { color: Colors.white, fontFamily: "Poppins-Bold" },
+          ]}
+        >
+          Choose your goal
+        </Text>
+      </View>
       <ScrollView>
         {chooseYourGoal.map((ele, i) => (
           <View

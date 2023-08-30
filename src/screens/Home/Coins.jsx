@@ -48,7 +48,7 @@ const Coins = () => {
                   width: 7,
                   height: 11,
                   tintColor: Colors.streakTextColor,
-                  top: -1,
+                  // top:2,
                 }}
                 source={Images.header.backArrow}
                 resizeMode={"contain"}
