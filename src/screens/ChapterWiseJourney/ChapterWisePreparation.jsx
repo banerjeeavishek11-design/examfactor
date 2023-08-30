@@ -103,7 +103,7 @@ const ChapterWisePreparation = () => {
     setChapterList(searchItem);
   };
 
-  const handleChapterSelect = () => {
+  const handleChapterSelect = (chapter) => {
     navigation.navigate("CurrentChapters");
   };
   return (
@@ -225,10 +225,10 @@ const ChapterWisePreparation = () => {
           <View style={{ paddingBottom: "60%" }}>
             <View style={[{ paddingTop: "0%" }]}>
               {chapterList &&
-                chapterList.map((ele) => (
+                chapterList.map((ele, i) => (
                   <View key={ele.chapterId}>
                     <CommonButton
-                      title={`C${ele.displaySeq}: ${ele.chapterDesc}`}
+                      title={`C${i + 1}: ${ele.chapterDesc}`}
                       timeSubTitle={`Estimated time: ${ele.estimatedDuration} mins `}
                       icon={
                         <AntDesign
@@ -240,7 +240,7 @@ const ChapterWisePreparation = () => {
                       }
                       titleColor={Colors.white}
                       timeSubTitleColor={Colors.streakTextColor}
-                      onPress={() => handleChapterSelect()}
+                      onPress={() => handleChapterSelect(ele)}
                     />
                   </View>
                 ))}
