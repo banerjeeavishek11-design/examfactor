@@ -634,6 +634,8 @@ import {
 import Toast from "react-native-toast-message";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getAssessmentsByAssessmentId } from "../../services/assessmentService";
+import MathJax from "react-native-mathjax";
+import { WebView } from "react-native-webview";
 
 let getQuestionData;
 let currentQuestion;
@@ -643,17 +645,11 @@ const Questions = (props) => {
   const dispatch = useDispatch();
   const { modalVisible, assessmentId } = props;
 
-  useEffect(() => {
-    getAssessmentInstructionById();
-  }, []);
-
-  let queryParams = {
-    mode: "TEST",
-  };
-
   // let getQuestionData = sampleQuestion.questionsData;
 
   const [selected, setSelected] = useState(null);
+  const [sectionQustions, setSectionQuestions] = useState();
+  const [assessmentIndex, setAssessmentIndex] = useState(0);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [finishAssessmentBottomSheet, setFinishAssessmentBottomSheet] =
     useState(false);
@@ -663,6 +659,31 @@ const Questions = (props) => {
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
 
   // const currentQuestion = getQuestionData[currentQuestionIndex];
+
+  const mmlOptions = {
+    jax: ["input/MathML"],
+  };
+
+  useEffect(() => {
+    getAssessmentInstructionById();
+  }, []);
+  /// for setsection question index
+  useEffect(() => {
+    // console.log("getQuestionData", assessmentInstruction);
+    if (assessmentInstruction && assessmentInstruction.length) {
+      setSectionQuestions(assessmentInstruction[assessmentIndex].questions);
+    }
+  }, [assessmentInstruction]);
+
+  useEffect(() => {
+    if (assessmentIndex < assessmentInstruction.length) {
+      setSectionQuestions(assessmentInstruction[assessmentIndex].questions);
+    }
+  }, [assessmentIndex]);
+
+  let queryParams = {
+    mode: "TEST",
+  };
 
   const goToInstructionsScreen = () => {
     navigation.goBack();
@@ -692,14 +713,11 @@ const Questions = (props) => {
       })
       .catch((error) => {
         // if (error.response.status === 401) {
-    
+
         // }
         console.log("assessmentInstructionError", error);
       });
   };
-// let questionContents = assessmentInstruction[0]?.questions.map((ele)=>ele.questionContents)
-// console.log('questionContents',questionContents)
-// console.log("currentQuestion",currentQuestion)
 
   const saveAndMarkForReview = (questionId, answerId, currentIndex) => {
     let obj = {
@@ -911,7 +929,7 @@ const Questions = (props) => {
             { paddingTop: 0, paddingBottom: 10 },
           ]}
         >
-          {/* {currentQuestion.questionContents.map((ele, index) => {
+          {sectionQustions && sectionQustions[currentQuestionIndex].questionContents.map((ele, index) => {
             if (ele.contentType === "Text") {
               return (
                 <Text
@@ -938,53 +956,65 @@ const Questions = (props) => {
                 />
               );
             }
-          })} */}
+          })}
 
-          {/* {currentQuestion.answerChoices.map((item, index) => (
-            <TouchableOpacity
-              key={item.id}
-              onPress={() => handleClick(item.id)}
-              style={{ marginTop: "3%" }}
-            >
-              <View
-                style={[
-                  styles.SectionStyle,
-                  {
-                    borderColor: isRadioSelected(item.id)
-                      ? "#27D4FA"
-                      : "1px solid rgba(255, 255, 255, 0.2);",
-                  },
-                ]}
-              >
-                <View style={[Layout.row]}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white, flex: 1, marginLeft: "5%" },
-                    ]}
+          {sectionQustions &&
+            sectionQustions[currentQuestionIndex].optionChoices.map(
+              (item, index) =>
+                item.answerChoiceContents.map((ele) => (
+                  <TouchableOpacity
+                    key={index}
+                    onPress={() => handleClick(item.id)}
+                    style={{ marginTop: "3%" }}
                   >
-                    {index === 0
-                      ? "A"
-                      : index === 1
-                      ? "B"
-                      : index === 2
-                      ? "C"
-                      : "D"}{" "}
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white, flex: 10 },
-                    ]}
-                  >
-                    {item.answerChoiceContents[0].data}
-                  </Text>
-                </View>
-              </View>
-            </TouchableOpacity>
-          ))} */}
+                    <View
+                      style={[
+                        styles.SectionStyle,
+                        {
+                          borderColor: isRadioSelected(item.id)
+                            ? "#27D4FA"
+                            : "1px solid rgba(255, 255, 255, 0.2);",
+                        },
+                      ]}
+                    >
+                      <View style={[Layout.row]}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.white, flex: 1, marginLeft: "5%" },
+                          ]}
+                        >
+                          {index === 0
+                            ? "A"
+                            : index === 1
+                            ? "B"
+                            : index === 2
+                            ? "C"
+                            : "D"}
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.white, flex: 10 },
+                          ]}
+                        >
+                          {/* {ele.data} */}
+                          {/* <MathJax
+                            mathJaxOptions={mmlOptions}
+                            html={ele.contentType} 
+                          /> */}
+                          <MathJax
+                            mathJaxOptions={mmlOptions}
+                            html={ele.data}
+                          />
+                        </Text>
+                      </View>
+                    </View>
+                  </TouchableOpacity>
+                ))
+            )}
           <FinishAssessmentBottomSheet
             finishAssessmentBottomSheet={finishAssessmentBottomSheet}
             setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
@@ -1093,7 +1123,7 @@ const Questions = (props) => {
               ]}
               onPress={() =>
                 saveAndNextQuestion(
-                  currentQuestion.id,
+                  // currentQuestion.id,
                   selected,
                   currentQuestionIndex
                 )
