@@ -8,6 +8,7 @@ import { ScrollView } from "react-native-gesture-handler";
 import { subjectType } from "./SubjectDetails";
 import { getCouponByCouponCode } from "../../services/couponService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import LinearGradient from "react-native-linear-gradient";
 
 const CouponsDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -81,7 +82,12 @@ const CouponsDetails = () => {
       </View>
       <ScrollView>
         <View style={[Layout.paddingForFullScreen]}>
-          <View style={styles.offersCard}>
+          <LinearGradient
+            start={{ x: 0.0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            colors={["#FF575F", "#D63BB3", "#954BCF"]}
+            style={styles.offersCard}
+          >
             <View
               style={[Layout.display, Layout.row, Layout.justifyContentBetween]}
             >
@@ -126,7 +132,7 @@ const CouponsDetails = () => {
                 </View>
               </View>
             </View>
-          </View>
+          </LinearGradient>
 
           {subjectType.PRODUCT_PURCHASED.card.map((item, id) => (
             <TouchableOpacity key={item.id}>
@@ -199,7 +205,7 @@ const CouponsDetails = () => {
                           {
                             color: Colors.white,
                             marginRight: "4%",
-                            marginLeft: "",
+                            marginLeft: 0,
                           },
                         ]}
                       >
@@ -224,7 +230,7 @@ const styles = StyleSheet.create({
   offersCard: {
     width: "100%",
     height: 90,
-    backgroundColor: "#D63BB3",
+    // backgroundColor: "#D63BB3",
     borderRadius: 16,
     marginHorizontal: 15,
     marginLeft: 0,

@@ -12,6 +12,7 @@ import { useTheme } from "../../hooks";
 import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
 import { Badge } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
+import { PrimaryGradient } from "../../components";
 
 const data = [
   { id: 1, text: "This assessment consists of 50 questions and 5 sections." },
@@ -186,23 +187,25 @@ const Instructions = () => {
         <View style={[styles.footerContainer]}>
           <TouchableOpacity
             onPress={() => navigation.navigate("DiagnosticAssessment")}
-            style={[
-              styles.enrollBtn,
-              Layout.alignItemsCenter,
-              Layout.justifyContentCenter,
-              { backgroundColor: Colors.buttonBackgroundColor },
-              { width: windowWidth - 32 },
-            ]}
           >
-            <Text
-              style={[
-                Fonts.fontSizeRegular,
-                Fonts.fontWeightLarge,
-                { color: Colors.homeScreenSmallBtnText },
+            <PrimaryGradient
+              styleProp={[
+                styles.enrollBtn,
+                Layout.alignItemsCenter,
+                Layout.justifyContentCenter,
+                { width: windowWidth - 32 },
               ]}
             >
-              START JOURNEY
-            </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.homeScreenSmallBtnText },
+                ]}
+              >
+                START JOURNEY
+              </Text>
+            </PrimaryGradient>
           </TouchableOpacity>
         </View>
       </View>

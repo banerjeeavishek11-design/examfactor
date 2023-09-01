@@ -10,6 +10,7 @@ import { ScrollView } from "react-native-gesture-handler";
 import {
   ReferandearnBottomsheet,
   GetVoucherBottomSheet,
+  PrimaryGradient,
 } from "../../components";
 
 const Coins = () => {
@@ -175,9 +176,11 @@ const Coins = () => {
               />
               <View style={styles.progressBarContainer}>
                 <View style={styles.progressBarBackground}>
-                  <View
-                    style={[styles.progressBar, { width: `${progress}%` }]}
-                  />
+                  <PrimaryGradient>
+                    <View
+                      style={[styles.progressBar, { width: `${progress}%` }]}
+                    />
+                  </PrimaryGradient>
                 </View>
               </View>
 
@@ -470,18 +473,19 @@ const Coins = () => {
                 </Text>
               </View>
               <TouchableOpacity
-                style={[styles.button]}
                 onPress={() => navigation.navigate("AssessmentTab")}
               >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText },
-                  ]}
-                >
-                  REDEEM
-                </Text>
+                <PrimaryGradient styleProp={[styles.button]}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.homeScreenSmallBtnText },
+                    ]}
+                  >
+                    REDEEM
+                  </Text>
+                </PrimaryGradient>
               </TouchableOpacity>
             </View>
           </View>
@@ -549,7 +553,7 @@ const styles = StyleSheet.create({
   },
   progressBar: {
     height: "100%",
-    backgroundColor: Colors.buttonBackgroundColor,
+    // backgroundColor: Colors.buttonBackgroundColor,
     borderRadius: 5,
   },
 

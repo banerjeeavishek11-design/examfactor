@@ -13,7 +13,11 @@ import AntDesign from "react-native-vector-icons/AntDesign";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ReferandearnBottomsheet, RateUsBotttomSheet } from "../../components";
+import {
+  ReferandearnBottomsheet,
+  RateUsBotttomSheet,
+  PrimaryGradient,
+} from "../../components";
 
 const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();
@@ -238,16 +242,18 @@ const SidebarUnAuthed = (props) => {
               </View>
             </View>
             <View style={{ width: "40%", marginTop: "3%" }}>
-              <TouchableOpacity style={[styles.button]}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText },
-                  ]}
-                >
-                  BUY NOW
-                </Text>
+              <TouchableOpacity>
+                <PrimaryGradient styleProp={[styles.button]}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.homeScreenSmallBtnText },
+                    ]}
+                  >
+                    BUY NOW
+                  </Text>
+                </PrimaryGradient>
               </TouchableOpacity>
             </View>
           </View>
@@ -308,16 +314,18 @@ const SidebarUnAuthed = (props) => {
                 </Text>
               </View>
               <View style={{ width: "40%", marginTop: "3%" }}>
-                <TouchableOpacity style={[styles.button]}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.homeScreenSmallBtnText },
-                    ]}
-                  >
-                    REDEEM
-                  </Text>
+                <TouchableOpacity>
+                  <PrimaryGradient styleProp={[styles.button]}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.homeScreenSmallBtnText },
+                      ]}
+                    >
+                      REDEEM
+                    </Text>
+                  </PrimaryGradient>
                 </TouchableOpacity>
               </View>
             </View>

@@ -22,6 +22,7 @@ import {
   NewStory,
   ReferandearnBottomsheet,
   ChangeYourCategoryBottomSheet,
+  PrimaryGradient,
 } from "../../components";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -29,6 +30,7 @@ import { offersDetails } from "./OffersCardDetails";
 import { useNavigation } from "@react-navigation/native";
 import { getCouponDetails } from "../../services/couponService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import LinearGradient from "react-native-linear-gradient";
 
 const Home = () => {
   const progressPercentage = 90;
@@ -101,7 +103,7 @@ const Home = () => {
       <ScrollView>
         <View style={[Layout.paddingForFullScreen, { paddingBottom: "5%" }]}>
           <View>
-            <NewStory/>
+            <NewStory />
           </View>
           <View
             style={[
@@ -317,15 +319,17 @@ const Home = () => {
                   style={[styles.button]}
                   onPress={() => navigation.navigate("")}
                 >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.homeScreenSmallBtnText },
-                    ]}
-                  >
-                    START
-                  </Text>
+                  <PrimaryGradient styleProp={[styles.button]}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.homeScreenSmallBtnText },
+                      ]}
+                    >
+                      START
+                    </Text>
+                  </PrimaryGradient>
                 </TouchableOpacity>
               </View>
             </View>
@@ -333,33 +337,38 @@ const Home = () => {
 
           <View style={{ marginTop: "8%" }}>
             <TouchableOpacity
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                {
-                  backgroundColor: Colors.referAndEarnButton,
-                  borderRadius: 16,
-                  height: 67,
-                  paddingTop: "2%",
-                },
-              ]}
               onPress={() => setreferAndEarnBottomsheetVisible(true)}
             >
-              <View
+              <LinearGradient
+                start={{ x: 0.0, y: 0.0 }}
+                end={{ x: 1.0, y: 0.0 }}
+                colors={["#F0C654", "#F3D678", "#D6BDA6"]}
                 style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentBetween,
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  {
+                    borderRadius: 16,
+                    height: 67,
+                    paddingTop: "2%",
+                  },
                 ]}
               >
-                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-                  Refer & Earn 100 coins
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    Layout.justifyContentBetween,
+                  ]}
+                >
+                  <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
+                    Refer & Earn 100 coins
+                  </Text>
+                  <FontAwesome5 name="arrow-right" color={"black"} size={20} />
+                </View>
+                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
+                  Invite your friends today!
                 </Text>
-                <FontAwesome5 name="arrow-right" color={"black"} size={20} />
-              </View>
-              <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
-                Invite your friends today!
-              </Text>
+              </LinearGradient>
             </TouchableOpacity>
           </View>
 
@@ -555,16 +564,18 @@ const Home = () => {
                   </View>
                 </View>
                 <View style={{ width: "40%", marginTop: "5%" }}>
-                  <TouchableOpacity style={[styles.button]}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.homeScreenSmallBtnText },
-                      ]}
-                    >
-                      SELECT PLAN
-                    </Text>
+                  <TouchableOpacity>
+                    <PrimaryGradient styleProp={[styles.button]}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                        SELECT PLAN
+                      </Text>
+                    </PrimaryGradient>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -602,55 +613,62 @@ const Home = () => {
                       {item.couponType}
                     </Text>
                   </View>
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.justifyContentBetween,
-                      { padding: "4%", marginTop: "3%" },
-                    ]}
+                  <LinearGradient
+                    start={{ x: 0.0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    colors={["#FF575F", "#D63BB3", "#954BCF"]}
+                    style={{ borderRadius: 16 }}
                   >
-                    <Image
-                      source={require("../../theme/assets/images/percentage.png")}
-                      style={{ width: 20, height: 20, marginLeft: "2%" }}
-                    />
-                    <View style={{ width: "85%" }}>
-                      <View
-                        style={[
-                          Layout.display,
-                          Layout.row,
-                          Layout.justifyContentBetween,
-                        ]}
-                      >
-                        <Text
+                    <View
+                      style={[
+                        Layout.display,
+                        Layout.row,
+                        Layout.justifyContentBetween,
+                        { padding: "4%", marginTop: "3%" },
+                      ]}
+                    >
+                      <Image
+                        source={require("../../theme/assets/images/percentage.png")}
+                        style={{ width: 20, height: 20, marginLeft: "2%" }}
+                      />
+                      <View style={{ width: "85%" }}>
+                        <View
                           style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            { color: Colors.white },
+                            Layout.display,
+                            Layout.row,
+                            Layout.justifyContentBetween,
                           ]}
                         >
-                          {item.code}
-                        </Text>
-                        <Image
-                          source={require("../../theme/assets/images/copy.png")}
-                          style={{ width: 20, height: 20, marginRight: "2%" }}
-                        />
-                      </View>
-                      <View style={{ width: "85%", marginTop: "2%" }}>
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            { color: Colors.white },
-                          ]}
-                        >
-                          Get {item.discountValue.discountValue}% on total
-                          payable bill up to Rs.{" "}
-                          {item.discountValue.minimumCartValue}
-                        </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.white },
+                            ]}
+                          >
+                            {item.code}
+                          </Text>
+                          <Image
+                            source={require("../../theme/assets/images/copy.png")}
+                            style={{ width: 20, height: 20, marginRight: "2%" }}
+                          />
+                        </View>
+                        <View style={{ width: "85%", marginTop: "2%" }}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.white },
+                            ]}
+                          >
+                            Get {item.discountValue.discountValue}% on total
+                            payable bill up to Rs.{" "}
+                            {item.discountValue.minimumCartValue}
+                          </Text>
+                        </View>
                       </View>
                     </View>
-                  </View>
+                  </LinearGradient>
                 </TouchableOpacity>
               </View>
             ))}
@@ -711,18 +729,19 @@ const Home = () => {
                 </View>
                 <View style={{ width: "42%" }}>
                   <TouchableOpacity
-                    style={[styles.button]}
                     onPress={() => navigation.navigate("AssessmentTab")}
                   >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.homeScreenSmallBtnText },
-                      ]}
-                    >
-                      REDEEM
-                    </Text>
+                    <PrimaryGradient styleProp={[styles.button]}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                        REDEEM
+                      </Text>
+                    </PrimaryGradient>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -895,7 +914,7 @@ const styles = StyleSheet.create({
     left: 12,
   },
   button: {
-    backgroundColor: Colors.buttonBackgroundColor,
+    // backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
@@ -954,7 +973,6 @@ const styles = StyleSheet.create({
     width: 270,
     height: "auto",
     borderRadius: 16,
-    backgroundColor: "#D63BB3",
     marginHorizontal: 15,
     marginLeft: 0,
     marginTop: 20,
@@ -970,6 +988,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: -10,
     left: 15,
+    zIndex: 5,
   },
   reedemCard: {
     height: 85,

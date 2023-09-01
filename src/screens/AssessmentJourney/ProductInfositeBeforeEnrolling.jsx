@@ -14,6 +14,7 @@ import moment from "moment";
 import HTMLView from "react-native-htmlview";
 import { Badge } from "react-native-paper";
 import { object } from "yup";
+import { PrimaryGradient } from "../../components";
 
 const buttons = {
   Frequently_Asked_Question: {
@@ -142,8 +143,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   style={{
                     position: "absolute",
                     top: -1,
-                    height: "17",
-                    width: "27",
+                    height: 17,
+                    width: 27,
                     right: 0,
                     backgroundColor: "#E53777",
                     fontSize: 12,
@@ -165,7 +166,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             <Image
               style={{
                 width: "100%",
-                height: "140",
+                height: 140,
                 borderRadius: 6,
                 marginTop: "0%",
               }}
@@ -308,7 +309,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   name="angle-down"
                   color={"white"}
                   size={20}
-                  style={{ top: "-1" }}
+                  style={{ top: -1 }}
                 />
               </View>
             </View>
@@ -545,17 +546,19 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
           </Text>
         </View>
         <TouchableOpacity
-          style={[
-            styles.enrollBtn,
-            Layout.alignItemsCenter,
-            Layout.justifyContentCenter,
-            { backgroundColor: Colors.buttonBackgroundColor },
-          ]}
           onPress={() => goToProductInfositeAfterEnrollScreen()}
         >
-          <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-            Enroll Now
-          </Text>
+          <PrimaryGradient
+            styleProp={[
+              styles.enrollBtn,
+              Layout.alignItemsCenter,
+              Layout.justifyContentCenter,
+            ]}
+          >
+            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
+              Enroll Now
+            </Text>
+          </PrimaryGradient>
         </TouchableOpacity>
       </View>
     </View>

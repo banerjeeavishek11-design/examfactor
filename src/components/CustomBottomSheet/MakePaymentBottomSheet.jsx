@@ -14,6 +14,7 @@ import AntDesign from "react-native-vector-icons/AntDesign";
 import { useNavigation } from "@react-navigation/native";
 import { ScrollView } from "react-native-gesture-handler";
 import HTMLView from "react-native-htmlview";
+import PrimaryGradient from "../LinearGradient/PrimaryGradient";
 
 const MakePaymentBottomSheet = (props) => {
   const navigation = useNavigation();
@@ -41,14 +42,13 @@ const MakePaymentBottomSheet = (props) => {
     li: { fontSize: 12, fontWeight: "bold", color: "white" },
   };
 
-
   const handleSlideDown = () => {
     setmakePaymentBottomSheetVisible(false);
   };
 
   const selectPlan = (price, months, index) => {
     setSelectedPlan(index);
-    setShowPlanDetails(true)
+    setShowPlanDetails(true);
     console.log(price, months);
   };
 
@@ -174,18 +174,19 @@ const MakePaymentBottomSheet = (props) => {
 
             <View style={{ justifyContent: "flex-end", marginTop: "5%" }}>
               <TouchableOpacity
-                style={[styles.button]}
                 onPress={() => navigation.navigate("PayNowScreen")}
               >
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText },
-                  ]}
-                >
-                  MAKE PAYMENT
-                </Text>
+                <PrimaryGradient styleProp={[styles.button]}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.homeScreenSmallBtnText },
+                    ]}
+                  >
+                    MAKE PAYMENT
+                  </Text>
+                </PrimaryGradient>
               </TouchableOpacity>
             </View>
           </View>
@@ -255,4 +256,3 @@ const styles = StyleSheet.create({
 });
 
 export default MakePaymentBottomSheet;
-

@@ -12,6 +12,7 @@ import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { useNavigation } from "@react-navigation/native";
+import PrimaryGradient from "../LinearGradient/PrimaryGradient";
 
 const GatVoucherBottomSheet = (props) => {
   const { setGetVoucherBottomSheetVisible, getVoucherBottomSheetVisible } =
@@ -153,19 +154,18 @@ const GatVoucherBottomSheet = (props) => {
             </View>
 
             <View style={{ marginTop: "10%", marginBottom: "10%" }}>
-              <TouchableOpacity
-                style={[styles.button]}
-                onPress={() => navigation.navigate("Category")}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText },
-                  ]}
-                >
-                  GET VOUCHER
-                </Text>
+              <TouchableOpacity onPress={() => navigation.navigate("Category")}>
+                <PrimaryGradient styleProp={[styles.button]}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.homeScreenSmallBtnText },
+                    ]}
+                  >
+                    GET VOUCHER
+                  </Text>
+                </PrimaryGradient>
               </TouchableOpacity>
             </View>
           </View>

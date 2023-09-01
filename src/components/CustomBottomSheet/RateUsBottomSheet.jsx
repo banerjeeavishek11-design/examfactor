@@ -11,6 +11,7 @@ import {
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
+import PrimaryGradient from "../LinearGradient/PrimaryGradient";
 
 const starRatings = [
   { id: 1, selected: false },
@@ -172,20 +173,22 @@ const RateUsBottomSheet = (props) => {
                 </View>
 
                 {selectedRating > 0 && (
-                  <View style={styles.buttonContainer}>
+                  <View>
                     <TouchableOpacity
-                      style={[styles.button]}
+                      style={styles.buttonContainer}
                       onPress={() => submitRating()}
                     >
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.homeScreenSmallBtnText },
-                        ]}
-                      >
-                        SUBMIT
-                      </Text>
+                      <PrimaryGradient styleProp={[styles.button]}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.homeScreenSmallBtnText },
+                          ]}
+                        >
+                          SUBMIT
+                        </Text>
+                      </PrimaryGradient>
                     </TouchableOpacity>
                   </View>
                 )}
@@ -237,17 +240,11 @@ const styles = StyleSheet.create({
     color: "white",
   },
   buttonContainer: {
+    width: "100%",
     justifyContent: "center",
     alignItems: "center",
   },
   button: {
-    backgroundColor: "blue",
-    padding: 10,
-    borderRadius: 9,
-    marginTop: "5%",
-  },
-  button: {
-    backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
     paddingTop: 11,
     width: "85%",

@@ -15,6 +15,7 @@ import {
   UnitProgressChapterStepper,
   ProgressGamify,
   MakepaymentBottomSheet,
+  PrimaryGradient,
 } from "../../components";
 import { Colors, Opacity } from "../../theme/Variables";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -608,9 +609,17 @@ const NeoJourney = () => {
           ]}
           onPress={() => setmakePaymentBottomSheetVisible(true)}
         >
-          <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>
-            BUY NOW
-          </Text>
+          <PrimaryGradient
+            styleProp={[
+              styles.enrollBtn,
+              Layout.alignItemsCenter,
+              Layout.justifyContentCenter,
+            ]}
+          >
+            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>
+              BUY NOW
+            </Text>
+          </PrimaryGradient>
         </TouchableOpacity>
       </View>
       <MakepaymentBottomSheet
@@ -700,13 +709,13 @@ const styles = StyleSheet.create({
   },
   badge: {
     backgroundColor: "#E53777",
-    borderRadius: 12, 
-    minWidth: 20, 
+    borderRadius: 12,
+    minWidth: 20,
     paddingVertical: 2,
     paddingHorizontal: 6,
     justifyContent: "center",
     alignItems: "center",
-    top:"-1%",
+    top: "-1%",
   },
   badgeText: {
     fontSize: 12,

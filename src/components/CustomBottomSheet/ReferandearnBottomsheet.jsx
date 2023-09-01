@@ -11,6 +11,7 @@ import {
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
+import PrimaryGradient from "../LinearGradient/PrimaryGradient";
 
 const ReferandearnBottomsheet = (props) => {
   const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } =
@@ -179,30 +180,37 @@ const ReferandearnBottomsheet = (props) => {
                 >
                   VIN2424
                 </Text>
-                <TouchableOpacity style={[styles.button]}>
+                <TouchableOpacity>
+                  <PrimaryGradient styleProp={[styles.button]}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.homeScreenSmallBtnText },
+                      ]}
+                    >
+                      COPY CODE
+                    </Text>
+                  </PrimaryGradient>
+                </TouchableOpacity>
+              </View>
+            </View>
+            <View style={{ marginTop: "10%", marginBottom: "10%" }}>
+              {/* <TouchableOpacity style={[styles.smallBtn, Layout.justifyContentCenter, { height: 48, borderRadius: 12, marginTop: '10%' }]}>
+                            <Text style={[Layout.textAlignCenter, Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.homeScreenSmallBtnText }]}>INVITE</Text>
+                        </TouchableOpacity> */}
+              <TouchableOpacity>
+                <PrimaryGradient styleProp={[styles.button]}>
                   <Text
                     style={[
-                      Fonts.fontSizeTiny,
+                      Fonts.fontSizeLarge,
                       Fonts.fontWeightLarge,
                       { color: Colors.homeScreenSmallBtnText },
                     ]}
                   >
-                    COPY CODE
+                    INVITE
                   </Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-            <View style={{ marginTop: "20%",}}>
-              <TouchableOpacity style={[styles.button]}>
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText, },
-                  ]}
-                >
-                  INVITE
-                </Text>
+                </PrimaryGradient>
               </TouchableOpacity>
             </View>
           </View>
