@@ -852,7 +852,7 @@ const Questions = (props) => {
                     name="angle-down"
                     color={"#27D4FA"}
                     size={20}
-                    style={{ marginLeft: "3%", top: "-3" }}
+                    style={{ marginLeft: "3%", top: -3 }}
                   />
                 </View>
               </TouchableOpacity>
@@ -879,7 +879,7 @@ const Questions = (props) => {
                   Layout.alignItemsCenter,
                   {
                     width: "22%",
-                    height: "25",
+                    height: 25,
                     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                     borderRadius: 8,
                     padding: 5,
@@ -901,7 +901,7 @@ const Questions = (props) => {
                   Layout.alignItemsCenter,
                   {
                     width: "22%",
-                    height: "25",
+                    height: 25,
                     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                     borderRadius: 8,
                     padding: 5,
@@ -929,34 +929,37 @@ const Questions = (props) => {
             { paddingTop: 0, paddingBottom: 10 },
           ]}
         >
-          {sectionQustions && sectionQustions[currentQuestionIndex].questionContents.map((ele, index) => {
-            if (ele.contentType === "Text") {
-              return (
-                <Text
-                  key={index}
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    {
-                      color: Colors.white,
-                      marginTop: "2%",
-                      marginBottom: "3%",
-                    },
-                  ]}
-                >
-                  {ele.data}
-                </Text>
-              );
-            } else if (ele.contentType === "Image") {
-              return (
-                <Image
-                  key={index}
-                  source={{ uri: ele.data }}
-                  style={{ width: "100%", height: 215, borderRadius: 12 }}
-                />
-              );
-            }
-          })}
+          {sectionQustions &&
+            sectionQustions[currentQuestionIndex].questionContents.map(
+              (ele, index) => {
+                if (ele.contentType === "Text") {
+                  return (
+                    <Text
+                      key={index}
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        {
+                          color: Colors.white,
+                          marginTop: "2%",
+                          marginBottom: "3%",
+                        },
+                      ]}
+                    >
+                      {ele.data}
+                    </Text>
+                  );
+                } else if (ele.contentType === "Image") {
+                  return (
+                    <Image
+                      key={index}
+                      source={{ uri: ele.data }}
+                      style={{ width: "100%", height: 215, borderRadius: 12 }}
+                    />
+                  );
+                }
+              }
+            )}
 
           {sectionQustions &&
             sectionQustions[currentQuestionIndex].optionChoices.map(
@@ -993,11 +996,14 @@ const Questions = (props) => {
                             ? "C"
                             : "D"}
                         </Text>
-                        <Text
+                        <View
                           style={[
                             Fonts.fontSizeTiny,
                             Fonts.fontWeightSmall,
-                            { color: Colors.white, flex: 10 },
+                            {
+                              color: Colors.white,
+                              flex: 10,
+                            },
                           ]}
                         >
                           {/* {ele.data} */}
@@ -1007,9 +1013,9 @@ const Questions = (props) => {
                           /> */}
                           <MathJax
                             mathJaxOptions={mmlOptions}
-                            html={ele.data}
+                            html={`<math  xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mn>5</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>5</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow></mfrac></math>`}
                           />
-                        </Text>
+                        </View>
                       </View>
                     </View>
                   </TouchableOpacity>
@@ -1198,7 +1204,7 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 5,
-    paddingTop: "7",
+    paddingTop: 7,
     borderRadius: 9,
     paddingLeft: 25,
     paddingRight: 25,
