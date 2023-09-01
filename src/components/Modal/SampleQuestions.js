@@ -61,7 +61,8 @@ export const sampleQuestion = {
                 }],
             "private": false,
             "published": true
-        }, {
+        },
+         {
             "id": 2,
             "subjectChapterCode": "LSC_CCLO",
             "languageCode": "en",

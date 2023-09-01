@@ -16,16 +16,22 @@ const CarouselCards = () => {
   }, []);
 
   const getCarouselList = async () => {
+    // const accessToken = await AsyncStorage.getItem("accessToken");
+    // try {
+    //   let carouselData = await carouselList(accessToken);
+    //   let data = carouselData.data.content.filter(
+    //     (ele) => ele.carouselUrl !== null
+    //   );
+    //   setSubjecCarouselData(data);
+    // } catch (error) {
+    //   console.log("carousel", error);
+    // }
     const accessToken = await AsyncStorage.getItem("accessToken");
-    try {
-      let carouselData = await carouselList(accessToken);
-      let data = carouselData.data.content.filter(
-        (ele) => ele.carouselUrl !== null
-      );
-      setSubjecCarouselData(data);
-    } catch (error) {
+    await carouselList(accessToken).then((res) => {
+      setSubjecCarouselData(res.data.content);
+    }).catch((error)=>{
       console.log("carousel", error);
-    }
+    })
   };
 
   return (
@@ -39,9 +45,9 @@ const CarouselCards = () => {
         itemWidth={ITEM_WIDTH}
         onSnapToItem={(index) => setSelectedIndex(index)}
         useScrollView={true}
-        // autoplay={true} 
-        // autoplayInterval={2000} 
-        // loop={true} 
+        // autoplay={true}
+        // autoplayInterval={2000}
+        // loop={true}
       />
       {/* <View
         style={[
@@ -67,29 +73,29 @@ const CarouselCards = () => {
           );
         })}
       </View> */}
-       <Pagination
-          dotsLength={subjectCarouselData.length}
-          activeDotIndex={selectedIndex}
-          carouselRef={isCarousel}
-          containerStyle={{top:'-5%'}}
-          dotStyle={{
-            width: 20, 
-            height: 10,
-            borderRadius: 5, 
-            backgroundColor: "#FFFFFF", 
-            marginHorizontal: -8, 
-          }}
-          inactiveDotStyle={{
-            width: 12, 
-            height: 12, 
-            borderRadius: 10, 
-            backgroundColor: "gray", 
-            marginHorizontal: -8, 
-          }}
-          inactiveDotOpacity={0.4}
-          inactiveDotScale={0.6}
-          tappableDots={true}
-        />
+      <Pagination
+        dotsLength={subjectCarouselData.length}
+        activeDotIndex={selectedIndex}
+        carouselRef={isCarousel}
+        containerStyle={{ top: "-5%" }}
+        dotStyle={{
+          width: 20,
+          height: 10,
+          borderRadius: 5,
+          backgroundColor: "#FFFFFF",
+          marginHorizontal: -8,
+        }}
+        inactiveDotStyle={{
+          width: 12,
+          height: 12,
+          borderRadius: 10,
+          backgroundColor: "gray",
+          marginHorizontal: -8,
+        }}
+        inactiveDotOpacity={0.4}
+        inactiveDotScale={0.6}
+        tappableDots={true}
+      />
     </View>
   );
 };

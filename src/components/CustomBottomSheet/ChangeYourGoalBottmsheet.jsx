@@ -44,7 +44,7 @@ const ReferandearnBottomsheet = (props) => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
       let chooseYourGoalData = await getChooseYourGoalDataByToken(accessToken);
-      console.log('chooseYourGoalData',chooseYourGoalData.data[1].exams[0].subjects)
+      // console.log('chooseYourGoalData',chooseYourGoalData.data[1].exams[0].subjects)   
       dispatch(showChooseYourGoalData(chooseYourGoalData.data));
     } catch (error) {
       console.log("consolefromCategoryforallgoal", error);

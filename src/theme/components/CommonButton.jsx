@@ -5,6 +5,8 @@ import { Colors, FontSize } from "../Variables";
 
 const CommonButton = ({
   title,
+  time,
+  Question,
   onPress,
   icon,
   titleColor,
@@ -65,9 +67,25 @@ const CommonButton = ({
               },
             ]}
           >
-            {subTitle}
+            {subTitle} {Question}
+            {time ? (
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightSmall,
+                  {
+                    color: subTitleColor,
+                    opacity: subTitleOpacity,
+                    fontFamily: textItalic,
+                  },
+                ]}
+              >
+                {time} mins
+              </Text>
+            ) : null}
           </Text>
         ) : null}
+
         {concepts ? (
           <Text
             style={[

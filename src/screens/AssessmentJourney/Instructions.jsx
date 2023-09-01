@@ -5,15 +5,18 @@ import {
   StatusBar,
   Image,
   Dimensions,
+  ActivityIndicator,
 } from "react-native";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useRoute } from "@react-navigation/native";
 import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
 import { useSelector } from "react-redux";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Badge, Provider } from "react-native-paper";
 import HTMLView from "react-native-htmlview";
+import { getAssessmentsByAssessmentId } from "../../services/assessmentService";
 
 const data = [
   { id: 1, text: "This assessment consists of 50 questions and 5 sections." },
@@ -35,10 +38,18 @@ const htmlContent = `
 `;
 
 const customStyles = {
-  span: {
+  p: {
     // Add your custom styles for the span tag here
-    fontSize: 12,
-    fontWeight: "400",
+    // fontSize: 12,
+    // fontWeight: "400",
+    color: "white",
+    marginTop: "2%",
+    // marginLeft:'2%',
+  },
+  li: {
+    color: "white",
+  },
+  ul: {
     color: "white",
   },
 };
@@ -48,63 +59,58 @@ const windowWidth = Dimensions.get("window").width;
 const Instructions = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
-  const { productId } = route.params;
-  const getAssessmentDataFromReduxForAssessment = useSelector(
-    (state) => state.assessmentData.assessmentsDataContainer
-  );
+  const { assessmentId, assessmentName } = route.params;
   const [coinCount, setCoinCount] = useState(200);
+  const [isLoading, setIsLoading] = useState(true);
+  const [assessmentInstruction, setAssessmentInstruction] = useState([]);
 
-    const backToProductInfositeAfterEnrollmentScreen = () => {
-        navigation.navigate('ProductInfositeAfterEnroll', { productId });
-    }
-    const goToCoinScreen = () => {
-        navigation.navigate('Coins');
-    }
-    const openModal = () => {
-        navigation.navigate('CountdownScreen')
-    }
+  useEffect(() => {
+    getAssessmentInstructionById();
+  }, []);
+
+  let queryParams = {
+    mode: "INSTRUCTION",
+  };
+
+  const backToProductInfositeAfterEnrollmentScreen = () => {
+    navigation.navigate("ProductInfositeAfterEnroll", { productId });
+  };
+  const goToCoinScreen = () => {
+    navigation.navigate("Coins");
+  };
+  const openModal = () => {
+    navigation.navigate("CountdownScreen", { assessmentId });
+  };
+
+  const getAssessmentInstructionById = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
+      .then((res) => {
+        setAssessmentInstruction(res.data.instructions);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+        }
+        console.log("assessmentInstruction", error);
+      });
+  };
 
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       <View style={[{ display: "flex", flex: 1 }]}>
-        <View style={[Layout.paddingForFullScreen]}>
-          <View
-            style={[
-              Layout.rowHCenter,
-              Layout.justifyContentBetween,
-              Layout.display,
-            ]}
-          >
-            <TouchableOpacity onPress={() => navigation.goBack()}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: "flex" },
-                ]}
-              >
-                <Image
-                  style={{
-                    width: 7,
-                    height: 11,
-                    top: -1,
-                    tintColor: Colors.streakTextColor,
-                  }}
-                  source={Images.header.backArrow}
-                  resizeMode={"contain"}
-                />
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: "7%" },
-                  ]}
-                >
-                  Back
-                </Text>
-              </View>
-            </TouchableOpacity>
+        {isLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size="large" color="white" />
+            {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
+          </View>
+        ) : (
+          <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
                 Layout.rowHCenter,
@@ -112,86 +118,113 @@ const Instructions = ({ navigation }) => {
                 Layout.display,
               ]}
             >
-              <TouchableOpacity onPress={goToCoinScreen}>
-                <View>
+              <TouchableOpacity onPress={() => navigation.goBack()}>
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { display: "flex" },
+                  ]}
+                >
                   <Image
-                    style={{ width: 28, height: 28, marginTop: "20%" }}
-                    source={Images.header.coin}
+                    style={{
+                      width: 7,
+                      height: 11,
+                      top: -1,
+                      tintColor: Colors.streakTextColor,
+                    }}
+                    source={Images.header.backArrow}
                     resizeMode={"contain"}
                   />
-                  <Badge
-                    style={{
-                      position: "absolute",
-                      top: -1,
-                      height: 17,
-                      width: 27,
-                      right: 0,
-                      backgroundColor: "#E53777",
-                      fontSize: 12,
-                      fontWeight: "600",
-                    }}
-                    visible={coinCount > 0}
-                    size={17}
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.streakTextColor, marginLeft: "7%" },
+                    ]}
                   >
-                    {coinCount}
-                  </Badge>
+                    Back
+                  </Text>
                 </View>
               </TouchableOpacity>
+              <View
+                style={[
+                  Layout.rowHCenter,
+                  Layout.justifyContentBetween,
+                  Layout.display,
+                ]}
+              >
+                <TouchableOpacity onPress={goToCoinScreen}>
+                  <View>
+                    <Image
+                      style={{ width: 28, height: 28, marginTop: "20%" }}
+                      source={Images.header.coin}
+                      resizeMode={"contain"}
+                    />
+                    <Badge
+                      style={{
+                        position: "absolute",
+                        top: -1,
+                        height: 17,
+                        width: 27,
+                        right: 0,
+                        backgroundColor: "#E53777",
+                        fontSize: 12,
+                        fontWeight: "600",
+                      }}
+                      visible={coinCount > 0}
+                      size={17}
+                    >
+                      {coinCount}
+                    </Badge>
+                  </View>
+                </TouchableOpacity>
+              </View>
             </View>
-          </View>
 
-          <Text
-            style={[
-              Fonts.fontSizeExtraSmall,
-              Fonts.fontWeightLarge,
-              { color: Colors.white },
-            ]}
-          >
-            2.1 Science - Thermodynamics
-          </Text>
-          <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              {
-                color: Colors.white,
-                marginTop: "5%",
-                opacity: Opacity.opacity,
-              },
-            ]}
-          >
-            GENERAL INSTRUCTIONS
-          </Text>
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.paddingForCard,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                borderRadius: 12,
-                height: 450,
-                marginTop: "3%",
-                paddingTop: 0,
-              },
-            ]}
-          >
-            <ScrollView showsVerticalScrollIndicator={false}>
-              {/* <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}>Read the instruction carefully before attempting the questions</Text> */}
-              <View style={{ marginLeft: "2%" }}>
-                {/* {data.map((ele, index) => (
-                                    <View key={index}>
-                                        <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
-                                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginRight: '2%' }]}>
-                                                {index}.
-                                            </Text>
-                                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white }]}>
-                                                {ele.text}
-                                            </Text>
-                                        </View>
-                                    </View>
-                                ))} */}
-                <HTMLView value={htmlContent} stylesheet={customStyles} />
-                <View style={[Layout.row, { paddingTop: "0%" }]}>
+            <Text
+              style={[
+                Fonts.fontSizeExtraSmall,
+                Fonts.fontWeightLarge,
+                { color: Colors.white },
+              ]}
+            >
+              {assessmentName}
+            </Text>
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                {
+                  color: Colors.white,
+                  marginTop: "5%",
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              GENERAL INSTRUCTIONS
+            </Text>
+            <View
+              style={[
+                Layout.fullWidth,
+                // Layout.paddingForCard,
+                {
+                  backgroundColor: Colors.CardBackgroundColor,
+                  borderRadius: 12,
+                  height: 450,
+                  marginTop: "3%",
+                  paddingTop: 0,
+                },
+              ]}
+            >
+              <ScrollView showsVerticalScrollIndicator={false}>
+                <View style={{ marginLeft: "2%" }}>
+                  <HTMLView
+                    value={assessmentInstruction}
+                    stylesheet={customStyles}
+                  />
+
+                  {/* <View style={[Layout.row, { paddingTop: "0%" }]}>
                   <View style={{ flex: 2 }}>
                     <View style={[Layout.row, Layout.alignItemsCenter]}>
                       <Image
@@ -219,7 +252,7 @@ const Instructions = ({ navigation }) => {
                         style={{
                           color: Colors.white,
                           marginLeft: "5%",
-                          marginTop: "6%" ,
+                          marginTop: "6%",
                           opacity: Opacity.opacity,
                         }}
                       >
@@ -228,7 +261,7 @@ const Instructions = ({ navigation }) => {
                     </View>
                     <View style={[Layout.row, Layout.alignItemsCenter]}>
                       <Image
-                        style={{  width: 20, height: 20, marginTop: "6%" }}
+                        style={{ width: 20, height: 20, marginTop: "6%" }}
                         source={Images.instructions.current}
                         resizeMode={"contain"}
                       />
@@ -236,7 +269,7 @@ const Instructions = ({ navigation }) => {
                         style={{
                           color: Colors.white,
                           marginLeft: "5%",
-                          marginTop: "6%" ,
+                          marginTop: "6%",
                           opacity: Opacity.opacity,
                         }}
                       >
@@ -247,7 +280,7 @@ const Instructions = ({ navigation }) => {
                   <View style={{ flex: 2 }}>
                     <View style={[Layout.row, Layout.alignItemsCenter]}>
                       <Image
-                        style={{  width: 20, height: 20 }}
+                        style={{ width: 20, height: 20 }}
                         source={Images.instructions.attempted}
                         resizeMode={"contain"}
                       />
@@ -272,7 +305,7 @@ const Instructions = ({ navigation }) => {
                         style={{
                           color: Colors.white,
                           marginLeft: "5%",
-                          marginTop: "6%" ,
+                          marginTop: "6%",
                           opacity: Opacity.opacity,
                         }}
                       >
@@ -281,7 +314,7 @@ const Instructions = ({ navigation }) => {
                     </View>
                     <View style={[Layout.row, Layout.alignItemsCenter]}>
                       <Image
-                        style={{  width: 20, height: 20, marginTop: "6%" }}
+                        style={{ width: 20, height: 20, marginTop: "6%" }}
                         source={Images.instructions.marked}
                         resizeMode={"contain"}
                       />
@@ -289,7 +322,7 @@ const Instructions = ({ navigation }) => {
                         style={{
                           color: Colors.white,
                           marginLeft: "5%",
-                          marginTop: "6%" ,
+                          marginTop: "6%",
                           opacity: Opacity.opacity,
                         }}
                       >
@@ -297,34 +330,41 @@ const Instructions = ({ navigation }) => {
                       </Text>
                     </View>
                   </View>
+                </View> */}
                 </View>
-              </View>
-            </ScrollView>
+              </ScrollView>
+            </View>
           </View>
-        </View>
-
-        <View style={[styles.footerContainer]}>
-          <TouchableOpacity
-            style={[
-              styles.enrollBtn,
-              Layout.alignItemsCenter,
-              Layout.justifyContentCenter,
-              { backgroundColor: Colors.buttonBackgroundColor },
-              { width: windowWidth - 32 },
-            ]}
-            onPress={openModal}
-          >
-            <Text
+        )}
+        {isLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size="large" color="white" />
+            {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
+          </View>
+        ) : (
+          <View style={[styles.footerContainer]}>
+            <TouchableOpacity
               style={[
-                Fonts.fontSizeRegular,
-                Fonts.fontWeightLarge,
-                { color: Colors.homeScreenSmallBtnText },
+                styles.enrollBtn,
+                Layout.alignItemsCenter,
+                Layout.justifyContentCenter,
+                { backgroundColor: Colors.buttonBackgroundColor },
+                { width: windowWidth - 32 },
               ]}
+              onPress={openModal}
             >
-              START ASSESSMENT
-            </Text>
-          </TouchableOpacity>
-        </View>
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.homeScreenSmallBtnText },
+                ]}
+              >
+                START ASSESSMENT
+              </Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
     </View>
   );
@@ -336,6 +376,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.screenBackgroundColor,
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   enrollBtn: {
     // width: '100%',

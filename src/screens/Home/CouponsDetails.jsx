@@ -31,18 +31,21 @@ const CouponsDetails = () => {
   };
 
   const getCouponByCode = async () => {
-    try {
-      const accessToken = await AsyncStorage.getItem("accessToken");
-      let getCouponDetails = await getCouponByCouponCode(
-        accessToken,
-        couponCode
-      );
-      setShowCouponDetails(getCouponDetails.data);
-    } catch (error) {
-      console.log("couponErrorFromCouponDetails", error);
-    }
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getCouponByCouponCode(accessToken, couponCode)
+      .then((res) => {
+        setShowCouponDetails(res.data);
+      })
+      .catch((error) => {
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+        }
+      });
   };
-  // console.log("showCouponDetails",showCouponDetails.discountValue.discountValue)
+
   return (
     <View style={[Layout.container]}>
       <View style={[Layout.paddingForFullScreen, { paddingBottom: "1%" }]}>

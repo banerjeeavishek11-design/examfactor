@@ -11,9 +11,9 @@ export const saveOrdersAfterPay = async (token, orderDetails) => {
   });
 };
 
-export const savePurchaseProduct = async (token, productId) => {
+export const savePurchaseProduct = async (token, orderId) => {
   return await axios.patch(
-    `${orderService}/v1/orders/${productId}`,{transactionId:'985632147'},
+    `${orderService}/v1/orders/${orderId}`,{transactionId:'985632147'},
     {
       params: { action: "confirmation" },
       headers: {

@@ -20,6 +20,7 @@ import productData from './productData';
 import questionGridBottomSheetData from './questionGridBottomSheetData';
 import chooseYourGoalData from './chooseYourGoalData';
 import myGoalData from './studentSelectedGoalData';
+import purchasedProduct from './purchasedProduct';
 const reducers = combineReducers({
   theme,
   assessmentData,
@@ -27,6 +28,7 @@ const reducers = combineReducers({
   questionGridBottomSheetData,
   chooseYourGoalData,
   myGoalData,
+  purchasedProduct,
   [api.reducerPath]: api.reducer,
 });
 

@@ -19,7 +19,7 @@ const PaynowAfterEnroll = () => {
   const { productId } = route.params;
   const [coinCount, setCoinCount] = useState(200);
   const [isChecked, setIsChecked] = useState(false);
-  const [productInfo, setProductInfo] = useState({});
+  const [productInfo, setProductInfo] = useState([]);
 
   useEffect(() => {
     getProductById();
@@ -35,12 +35,19 @@ const PaynowAfterEnroll = () => {
   };
 
   const getProductById = async () => {
-    try {
-      let getProductData = await getProductsByProductId(productId);
-      setProductInfo(getProductData.data);
-    } catch (error) {
-      console.log("productError", error);
-    }
+    await getProductsByProductId(productId)
+      .then((res) => {
+        setProductInfo(res.data);
+      })
+      .catch((error) => {
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+        }
+        console.log("productError", error);
+      });
   };
 
   const goToProductInfositeAfterEnrollment = async (orderDetails) => {
@@ -55,10 +62,9 @@ const PaynowAfterEnroll = () => {
       });
   };
 
-  const savePurchasedProductAfterPay = async (token, id) => {
-    await savePurchaseProduct(token, id)
+  const savePurchasedProductAfterPay = async (token, orderId) => {
+    await savePurchaseProduct(token, orderId)
       .then((response) => {
-        // console.log('response',response)
         navigation.navigate("ProductInfositeAfterEnroll", { productId });
       })
       .catch((error) => {

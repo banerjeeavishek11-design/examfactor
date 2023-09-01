@@ -13,38 +13,9 @@ import { getProductsByProductId } from "../../services/productService";
 import moment from "moment";
 import HTMLView from "react-native-htmlview";
 import { Badge } from "react-native-paper";
+import { object } from "yup";
 
 const buttons = {
-  DIAGNOSTIC: {
-    name: "DIAGNOSTIC",
-    buttonDetails: [
-      {
-        id: 1,
-        title: "Science  -  Thermodynamics",
-        subTitle: "20 Questions •  30 mins",
-      },
-      {
-        id: 2,
-        title: "Physics  -  Magnetism",
-        subTitle: "20 Questions •  30 mins",
-      },
-    ],
-  },
-  MOCKS: {
-    name: "MOCKS",
-    buttonDetails: [
-      {
-        id: 1,
-        title: "Conductors and insulators",
-        subTitle: "20 Questions •  30 mins",
-      },
-      {
-        id: 2,
-        title: "Electric potential",
-        subTitle: "20 Questions •  30 mins",
-      },
-    ],
-  },
   Frequently_Asked_Question: {
     name: "Frequently asked questions",
     buttonDetails: [
@@ -62,7 +33,7 @@ const buttons = {
 };
 
 const htmlstyle = {
-  p: { color: "white", },
+  p: { color: "white" },
 };
 
 var buttonId;
@@ -70,7 +41,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const route = useRoute();
   const [expanded, setExpanded] = useState(false);
-  const [productInfo, setProductInfo] = useState({});
+  const [productInfo, setProductInfo] = useState([]);
+  const [linkedAssessmentData, setLinkedAssessmentData] = useState({});
   const [coinCount, setCoinCount] = useState(200);
   const { productId } = route.params;
   const launchDate = moment(productInfo.launchDate).format("LL");
@@ -91,6 +63,18 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     try {
       let getProductData = await getProductsByProductId(productId);
       setProductInfo(getProductData.data);
+      // console.log("linkedAssessment", productInfo.linkedAssessment);
+      // if (productInfo.linkedAssessment && productInfo.linkedAssessment.length) {
+      //   productInfo.linkedAssessment = productInfo.linkedAssessment.reduce(
+      //     (map, e) => ({
+      //       ...map,
+      //       [e.assessmentType]: [...(map[e.assessmentType] ?? []), e],
+      //     }),
+      //     {}
+      //   );
+      //   setLinkedAssessmentData(productInfo.linkedAssessment);
+      //   console.log(linkedAssessmentData, "PRS");
+      // }
     } catch (error) {
       console.log("productError", error);
     }
@@ -99,6 +83,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const goToProductInfositeAfterEnrollScreen = () => {
     navigation.navigate("PaynowAfterEnroll", { productId });
   };
+
+  let allIndiaMockData = productInfo.linkedAssessment?.filter(
+    (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
+  );
 
   return (
     <View style={styles.container}>
@@ -111,7 +99,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             Layout.display,
           ]}
         >
-          <TouchableOpacity onPress={() => navigation.goBack()}>
+          <TouchableOpacity onPress={() => navigation.goBack(productId)}>
             <View
               style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
             >
@@ -185,7 +173,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               resizeMode={"cover"}
             />
           ) : null}
-
           <View style={{ marginTop: 10 }}>
             <Text
               style={[
@@ -283,6 +270,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               value={productInfo.tableofContents}
               stylesheet={htmlstyle}
             />
+            {/* <Text style={{ color: "white" }}>
+              {productInfo.tableofContents}
+            </Text> */}
           </View>
           <View
             style={[
@@ -323,8 +313,35 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               </View>
             </View>
           </View>
-
-          <View>
+          <View style={{ marginTop: "2%" }}>
+            {productInfo.serviceMapping?.map((ele, i) =>
+              ele.serviceItems.map((item) => (
+                <View key={i} style={[Layout.row, { width: "92%" }]}>
+                  <View style={[Layout.rowCenter, { width: "92%" }]}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.streakTextColor },
+                      ]}
+                    >
+                      {item.itemCount}
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.streakTextColor, marginLeft: "2%" },
+                      ]}
+                    >
+                      {item.itemCode.replace(/_/g, " ")} •
+                    </Text>
+                  </View>
+                </View>
+              ))
+            )}
+          </View>
+          {/* <View>
             <View style={{ marginTop: "5%" }}>
               <Text
                 style={[
@@ -352,33 +369,66 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 </View>
               ))}
             </View>
-          </View>
-          <View style={{ marginTop: "5%" }}>
+          </View> */}
+
+          {/* {Object.keys(linkedAssessmentData).map((ele, i) => {
+            {
+              console.log(ele);
+            }
             <Text
+              key={i}
               style={[
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightLarge,
                 { color: Colors.textGray },
               ]}
             >
-              {buttons.MOCKS.name}
-            </Text>
-          </View>
+              {ele}
+            </Text>;
+            linkedAssessmentData[ele].map((item) => (
+              <CommonButton
+                title={item.assessmentName}
+                subTitle={item.totalNoOfQuestions}
+                time={item.totalTime}
+                icon={<Lock name="lock-outline" color={"#27D4FA"} size={18} />}
+                titleColor={Colors.white}
+                subTitleColor={Colors.white}
+                subTitleOpacity={Opacity.opacity}
+              />
+            ));
+          })} */}
+
           <View>
-            {buttons.MOCKS.buttonDetails.map((ele) => (
-              <View key={ele.id}>
-                <CommonButton
-                  title={ele.title}
-                  subTitle={ele.subTitle}
-                  icon={
-                    <Lock name="lock-outline" color={"#27D4FA"} size={18} />
-                  }
-                  titleColor={Colors.white}
-                  subTitleColor={Colors.white}
-                  subTitleOpacity={Opacity.opacity}
-                />
-              </View>
-            ))}
+            <View style={{ marginTop: "2%" }}>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.textGray },
+                ]}
+              >
+                {/* {allIndiaMockData[0].assessmentType.replace(/_/g, " ")} */}
+                ALL INDIA MOCK
+              </Text>
+            </View>
+            <View>
+              {allIndiaMockData?.map((ele, i) => (
+                <View key={i}>
+                  <CommonButton
+                    title={ele.assessmentName}
+                    subTitle={ele.totalNoOfQuestions}
+                    Question={<Text>Questions • </Text>}
+                    time={ele.totalTime}
+                    icon={
+                      <Lock name="lock-outline" color={"#27D4FA"} size={18} />
+                    }
+                    titleColor={Colors.white}
+                    subTitleColor={Colors.white}
+                    subTitleOpacity={Opacity.opacity}
+                  />
+                </View>
+              ))}
+            </View>
           </View>
 
           <View style={{ marginTop: "5%" }}>
@@ -473,7 +523,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               Fonts.fontWeightSmall,
               {
                 color: Colors.white,
-                opacity:Opacity.opacity,
+                opacity: Opacity.opacity,
                 marginRight: "4%",
                 marginLeft: "6%",
               },
@@ -484,7 +534,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
           <Text
             style={[
               Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
+              Fonts.fontWeightSmall,
               {
                 color: Colors.white,
                 marginRight: "4%",

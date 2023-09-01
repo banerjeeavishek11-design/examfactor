@@ -1,4 +1,11 @@
-import { StyleSheet, Text, View, Image, StatusBar } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  StatusBar,
+  ActivityIndicator,
+} from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -14,6 +21,8 @@ import { getProductsByProductId } from "../../services/productService";
 import moment from "moment";
 import { Badge, Provider } from "react-native-paper";
 import HTMLView from "react-native-htmlview";
+import { error } from "console";
+import { useSafeAreaFrame } from "react-native-safe-area-context";
 
 const buttons = {
   DIAGNOSTIC: {
@@ -62,14 +71,11 @@ const buttons = {
   },
 };
 
-const htmlstyle = {
-  p: { color: "white" },
-};
-
 const ProductInfositeAfterEnrolling = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
-  const [productInfo, setProductInfo] = useState({});
+  const [productInfo, setProductInfo] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [coinCount, setCoinCount] = useState(200);
   const { productId } = route.params;
   const launchDate = moment(productInfo.launchDate).format("LL");
@@ -92,8 +98,11 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     navigation.navigate("Coins");
   };
 
-  const goToInstructionsScreen = () => {
-    navigation.navigate("Instructions", { productId });
+  const goToInstructionsScreen = (element) => {
+    // console.log(element);
+    let assessmentId = element.assessmentId;
+    let assessmentName = element.assessmentName;
+    navigation.navigate("Instructions", { assessmentId, assessmentName });
   };
 
   const handleClick = (buttonId) => {
@@ -108,228 +117,232 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     setTabButtons(updatedButtons);
   };
 
-  // const handleButtonClick = (id) => {
-  //     // Handle navigation to different screens based on the button clicked
-  //     if (id === 1) {
-  //         // Handle navigation for "To do" button
-  //         console.log('button1 click')
-  //     } else if (id === 2) {
-  //         // Handle navigation for "Completed" button
-  //         console.log('button2 click')
-  //     } else if (id === 3) {
-  //         // Handle navigation for "In evaluation" button
-  //         console.log('button3 click')
-  //     }
-  // };
-
   const getProductById = async () => {
-    try {
-      let getProductData = await getProductsByProductId(productId);
-      setProductInfo(getProductData.data);
-    } catch (error) {
-      console.log("productError", error);
-    }
+    await getProductsByProductId(productId)
+      .then((res) => {
+        setProductInfo(res.data);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+        }
+        console.log("productError", error);
+      });
   };
 
+  let allIndiaMockData = productInfo.linkedAssessment?.filter(
+    (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
+  );
+  // style={{ transform: [{ scaleX: 2 }, { scaleY: 2 }] }}
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       <View style={[Layout.paddingForFullScreen, { paddingBottom: "15%" }]}>
-        <View
-          style={[
-            Layout.rowHCenter,
-            Layout.justifyContentBetween,
-            Layout.display,
-            { paddingBottom: "4%" },
-          ]}
-        >
-          <TouchableOpacity onPress={() => navigation.goBack()}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
-            >
-              <Image
-                style={{
-                  width: 7,
-                  height: 11,
-                  // top: -1,
-                  tintColor: Colors.streakTextColor,
-                }}
-                source={Images.header.backArrow}
-                resizeMode={"contain"}
-              />
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: "7%" },
-                ]}
-              >
-                Back
-              </Text>
-            </View>
-          </TouchableOpacity>
-          <View
-            style={[
-              Layout.rowHCenter,
-              Layout.justifyContentBetween,
-              Layout.display,
-            ]}
-          >
-            <TouchableOpacity onPress={goToCoinScreen}>
-              <View>
-                <Image
-                  style={{ width: 28, height: 28, marginTop: "20%" }}
-                  source={Images.header.coin}
-                  resizeMode={"contain"}
-                />
-                <Badge
-                  style={{
-                    position: "absolute",
-                    top: -1,
-                    height: 17,
-                    width: 27,
-                    right: 0,
-                    backgroundColor: "#E53777",
-                    fontSize: 12,
-                    fontWeight: "600",
-                  }}
-                  visible={coinCount > 0}
-                  size={17}
-                >
-                  {coinCount}
-                </Badge>
-              </View>
-            </TouchableOpacity>
+        {isLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size="large" color="white" />
+            {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
           </View>
-        </View>
-        <ScrollView showsVerticalScrollIndicator={false}>
-          {productInfo.imageUrl ? (
-            <Image
-              style={{ width: "100%", height: 140, borderRadius: 6 }}
-              source={{ uri: productInfo.imageUrl }}
-              resizeMode={"cover"}
-            />
-          ) : null}
-          <View style={{ marginTop: 10 }}>
-            <Text
-              style={[
-                Fonts.fontSizeLarge,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              {productInfo.productName}
-            </Text>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                {
-                  color: Colors.white,
-                  marginTop: "1%",
-                  opacity: Opacity.opacity,
-                },
-              ]}
-            >
-              {productInfo.studentTenure} months Course • English
-            </Text>
-            <View style={[Layout.row, Layout.alignItemsCenter]}>
-              <Star name="star" color={"#FFAB48"} size={10} />
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, marginTop: "1%" },
-                ]}
-              >
-                {" "}
-                {productInfo.prodctRating} •
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: "#FFAB48", marginTop: "1%" },
-                ]}
-              >
-                {" "}
-                {productInfo.noOfReview} students{" "}
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, marginTop: "1%" },
-                ]}
-              >
-                {" "}
-                {productInfo.reviewComment}
-              </Text>
-            </View>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightTiny,
-                Fonts.poppinsItalic,
-                {
-                  color: Colors.white,
-                  marginTop: "1%",
-                  opacity: Opacity.opacity,
-                },
-              ]}
-            >
-              Launching on {launchDate}
-            </Text>
-          </View>
-
-          <View
-            style={[
-              Layout.row,
-              Layout.alignItemsCenter,
-              { display: "flex", marginTop: "3%" },
-            ]}
-          >
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightRegular,
-                { color: "#27D4FA" },
-              ]}
-            >
-              View Details
-            </Text>
-            <Downarrow
-              name="angle-down"
-              color={"#27D4FA"}
-              size={20}
-              style={{ marginLeft: "1%", top: -2 }}
-            />
-          </View>
-          <View
-            style={[
-              Layout.row,
-              Layout.justifyContentBetween,
-              Layout.alignItemsCenter,
-              { display: "flex", marginTop: "5%" },
-            ]}
-          >
-            <Text
-              style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              Contents
-            </Text>
+        ) : (
+          <View>
             <View
               style={[
-                Layout.row,
-                Layout.alignItemsCenter,
+                Layout.rowHCenter,
                 Layout.justifyContentBetween,
+                Layout.display,
+                { paddingBottom: "4%" },
               ]}
             >
-              <View style={{ marginLeft: "2%" }}>
+              <TouchableOpacity onPress={() => navigation.goBack()}>
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { display: "flex" },
+                  ]}
+                >
+                  <Image
+                    style={{
+                      width: 7,
+                      height: 11,
+                      // top: -1,
+                      tintColor: Colors.streakTextColor,
+                    }}
+                    source={Images.header.backArrow}
+                    resizeMode={"contain"}
+                  />
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.streakTextColor, marginLeft: "7%" },
+                    ]}
+                  >
+                    Back
+                  </Text>
+                </View>
+              </TouchableOpacity>
+              <View
+                style={[
+                  Layout.rowHCenter,
+                  Layout.justifyContentBetween,
+                  Layout.display,
+                ]}
+              >
+                <TouchableOpacity onPress={goToCoinScreen}>
+                  <View>
+                    <Image
+                      style={{ width: 28, height: 28, marginTop: "20%" }}
+                      source={Images.header.coin}
+                      resizeMode={"contain"}
+                    />
+                    <Badge
+                      style={{
+                        position: "absolute",
+                        top: -1,
+                        height: 17,
+                        width: 27,
+                        right: 0,
+                        backgroundColor: "#E53777",
+                        fontSize: 12,
+                        fontWeight: "600",
+                      }}
+                      visible={coinCount > 0}
+                      size={17}
+                    >
+                      {coinCount}
+                    </Badge>
+                  </View>
+                </TouchableOpacity>
+              </View>
+            </View>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              {productInfo.imageUrl ? (
+                <Image
+                  style={{ width: "100%", height: 140, borderRadius: 6 }}
+                  source={{ uri: productInfo.imageUrl }}
+                  resizeMode={"cover"}
+                />
+              ) : null}
+              <View style={{ marginTop: 10 }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeLarge,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  {productInfo.productName}
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    {
+                      color: Colors.white,
+                      marginTop: "1%",
+                      opacity: Opacity.opacity,
+                    },
+                  ]}
+                >
+                  {productInfo.studentTenure} months Course • English
+                </Text>
+                <View style={[Layout.row, Layout.alignItemsCenter]}>
+                  <Star name="star" color={"#FFAB48"} size={10} />
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, marginTop: "1%" },
+                    ]}
+                  >
+                    {" "}
+                    {productInfo.prodctRating} •
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: "#FFAB48", marginTop: "1%" },
+                    ]}
+                  >
+                    {" "}
+                    {productInfo.noOfReview} students{" "}
+                  </Text>
+                  {productInfo.reviewComment ? (
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, marginTop: "1%" },
+                      ]}
+                    >
+                      {" "}
+                      {productInfo.reviewComment} bought this pack
+                    </Text>
+                  ) : (
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, marginTop: "1%" },
+                      ]}
+                    >
+                      bought this pack
+                    </Text>
+                  )}
+                </View>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightTiny,
+                    Fonts.poppinsItalic,
+                    {
+                      color: Colors.white,
+                      marginTop: "1%",
+                      opacity: Opacity.opacity,
+                    },
+                  ]}
+                >
+                  Launching on {launchDate}
+                </Text>
+              </View>
+
+              <View
+                style={[
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  { display: "flex", marginTop: "3%" },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightRegular,
+                    { color: "#27D4FA" },
+                  ]}
+                >
+                  View Details
+                </Text>
+                <Downarrow
+                  name="angle-down"
+                  color={"#27D4FA"}
+                  size={20}
+                  style={{ marginLeft: "1%", top: -2 }}
+                />
+              </View>
+              <View
+                style={[
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { display: "flex", marginTop: "5%" },
+                ]}
+              >
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
@@ -337,73 +350,106 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                     { color: Colors.white },
                   ]}
                 >
-                  All
+                  Contents
                 </Text>
-              </View>
-              <View>
-                <Downarrow
-                  name="angle-down"
-                  color={Colors.downArrowColor}
-                  size={20}
-                  style={{ top: -3 }}
-                />
-              </View>
-            </View>
-          </View>
-          {/* <Text
-            style={[
-              Fonts.fontSizeSmall,
-              Fonts.fontWeightSmall,
-              { color: Colors.streakTextColor, marginTop: "2%" },
-            ]}
-          >
-            {productInfo.tableofContents}
-          </Text> */}
-          {/* <HTMLView
-            value={productInfo.tableofContents}
-            stylesheet={htmlstyle}
-          /> */}
-          <View style={[Layout.row, { marginTop: "4%" }]}>
-            {tabButtons.map((button) => (
-              <TouchableOpacity
-                key={button.id}
-                // onPress={() => handleButtonClick(button.id)}
-                onPress={() => {
-                  handleClick(button.id);
-                  // handleButtonClick(button.id);
-                }}
-                style={[
-                  styles.TabButton,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentCenter,
-                  {
-                    borderWidth: 1,
-                    borderColor: button.active
-                      ? Colors.buttonTextColor
-                      : "#22222F",
-                    backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-                  },
-                ]}
-              >
-                <Text
+                <View
                   style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    {
-                      color: button.active
-                        ? Colors.buttonTextColor
-                        : Colors.textGray,
-                    },
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    Layout.justifyContentBetween,
                   ]}
                 >
-                  {button.text}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-          {tabButtons[0].active ? (
-            <View>
-              <View style={{ marginTop: "5%" }}>
+                  <View style={{ marginLeft: "2%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeExtraSmall,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      All
+                    </Text>
+                  </View>
+                  <View>
+                    <Downarrow
+                      name="angle-down"
+                      color={Colors.downArrowColor}
+                      size={20}
+                      style={{ top: -3 }}
+                    />
+                  </View>
+                </View>
+              </View>
+              <View style={{ marginTop: "2%" }}>
+                {productInfo.serviceMapping?.map((ele, i) =>
+                  ele.serviceItems?.map((item) => (
+                    <View key={i} style={[Layout.row, { width: "92%" }]}>
+                      <View style={[Layout.rowCenter, { width: "92%" }]}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.streakTextColor },
+                          ]}
+                        >
+                          {item.itemCount}
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.streakTextColor, marginLeft: "2%" },
+                          ]}
+                        >
+                          {item.itemCode.replace(/_/g, " ")} •
+                        </Text>
+                      </View>
+                    </View>
+                  ))
+                )}
+              </View>
+              <View style={[Layout.row, { marginTop: "4%" }]}>
+                {tabButtons.map((button) => (
+                  <TouchableOpacity
+                    key={button.id}
+                    // onPress={() => handleButtonClick(button.id)}
+                    onPress={() => {
+                      handleClick(button.id);
+                      // handleButtonClick(button.id);
+                    }}
+                    style={[
+                      styles.TabButton,
+                      Layout.alignItemsCenter,
+                      Layout.justifyContentCenter,
+                      {
+                        borderWidth: 1,
+                        borderColor: button.active
+                          ? Colors.buttonTextColor
+                          : "#22222F",
+                        backgroundColor:
+                          Colors.categoryScreenbuttonBackgroundColor,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        {
+                          color: button.active
+                            ? Colors.buttonTextColor
+                            : Colors.textGray,
+                        },
+                      ]}
+                    >
+                      {button.text}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+              {tabButtons[0].active ? (
+                <View>
+                  {/* <View style={{ marginTop: "5%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -413,8 +459,8 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                 >
                   {buttons.DIAGNOSTIC.name}
                 </Text>
-              </View>
-              <View>
+              </View> */}
+                  {/* <View>
                 {buttons.DIAGNOSTIC.buttonDetails.map((ele) => (
                   <View key={ele.id}>
                     <CommonButton
@@ -435,8 +481,9 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                     <View style={styles.progressBar}></View>
                   </View>
                 ))}
-              </View>
-              <View style={{ marginTop: "5%" }}>
+              </View> */}
+
+                  {/* <View style={{ marginTop: "5%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -446,9 +493,9 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                 >
                   {buttons.MOCKS.name}
                 </Text>
-              </View>
+              </View> */}
 
-              <View>
+                  {/* <View>
                 {buttons.MOCKS.buttonDetails.map((ele) => (
                   <View key={ele.id}>
                     <CommonButton
@@ -464,155 +511,202 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                       }
                       titleColor={Colors.white}
                       subTitleColor={Colors.lastWeekProgressBarColor}
-                      // textItalic={Fonts.poppinsItalic}
-                      // subTitleFontFamily={Fonts.poppinsItalic}
                     />
                   </View>
                 ))}
-              </View>
-            </View>
-          ) : tabButtons[1].active ? (
-            <View>
-              <View style={{ marginTop: "5%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white,opacity:Opacity.opacity },
-                  ]}
-                >
-                  {buttons.DIAGNOSTIC.name}
-                </Text>
-              </View>
-              <View
-                style={{
-                  backgroundColor: "#22222D",
-                  width: "100%",
-                  height: "auto",
-                  padding: 20,
-                  paddingTop: 10,
-                  borderRadius: 16,
-                  marginTop: 10,
-                }}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Science - Thermodynamics
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, marginTop: "3%",opacity:Opacity.opacity,fontFamily:'Poppins-Italic' },
-                  ]}
-                >
-                  Completed on May 5, 2023
-                </Text>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { display: "flex", marginTop: "3%" },
-                  ]}
-                >
-                  <TouchableOpacity
-                    style={[Layout.row, Layout.alignItemsCenter]}
-                    onPress={() => navigation.navigate("ReportScreen")}
+              </View> */}
+
+                  <View style={{ marginTop: "4%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.textGray },
+                      ]}
+                    >
+                      ALL INDIA MOCK
+                    </Text>
+                  </View>
+
+                  <View>
+                    {allIndiaMockData?.map((ele, i) => (
+                      <View key={i}>
+                        <CommonButton
+                          title={ele.assessmentName}
+                          subTitle={ele.totalNoOfQuestions}
+                          Question={<Text>Questions • </Text>}
+                          time={ele.totalTime}
+                          icon={
+                            <Rightarrow
+                              name="arrowright"
+                              color={"#27D4FA"}
+                              size={25}
+                              style={{ marginTop: "2%" }}
+                            />
+                          }
+                          titleColor={Colors.white}
+                          subTitleColor={Colors.white}
+                          subTitleOpacity={Opacity.opacity}
+                          onPress={() => goToInstructionsScreen(ele)}
+                        />
+                      </View>
+                    ))}
+                  </View>
+                </View>
+              ) : tabButtons[1].active ? (
+                <View>
+                  <View style={{ marginTop: "5%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      {buttons.DIAGNOSTIC.name}
+                    </Text>
+                  </View>
+                  <View
+                    style={{
+                      backgroundColor: "#22222D",
+                      width: "100%",
+                      height: "auto",
+                      padding: 20,
+                      paddingTop: 10,
+                      borderRadius: 16,
+                      marginTop: 10,
+                    }}
                   >
                     <Text
                       style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: "#27D4FA" },
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white },
                       ]}
                     >
-                      View Reports
+                      Science - Thermodynamics
                     </Text>
-                    <Arrow
-                      name="right"
-                      color={"#27D4FA"}
-                      size={10}
-                      style={{ marginLeft: "2%" }}
-                    />
-                  </TouchableOpacity>
-                </View>
-              </View>
-              <View
-                style={{
-                  backgroundColor: "#22222D",
-                  width: "100%",
-                  height: "auto",
-                  padding: 20,
-                  paddingTop: 10,
-                  borderRadius: 16,
-                  marginTop: 10,
-                }}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Conductors and insulators
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, marginTop: "3%",opacity:Opacity.opacity,fontFamily:'Poppins-Italic' },
-                  ]}
-                >
-                  Completed on May 10, 2023
-                </Text>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { display: "flex", marginTop: "3%" },
-                  ]}
-                >
-                  <TouchableOpacity
-                    style={[Layout.row, Layout.alignItemsCenter]}
-                    onPress={() => navigation.navigate("ReportScreen")}
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        {
+                          color: Colors.white,
+                          marginTop: "3%",
+                          opacity: Opacity.opacity,
+                          fontFamily: "Poppins-Italic",
+                        },
+                      ]}
+                    >
+                      Completed on May 5, 2023
+                    </Text>
+                    <View
+                      style={[
+                        Layout.row,
+                        Layout.alignItemsCenter,
+                        { display: "flex", marginTop: "3%" },
+                      ]}
+                    >
+                      <TouchableOpacity
+                        style={[Layout.row, Layout.alignItemsCenter]}
+                        onPress={() => navigation.navigate("ReportScreen")}
+                      >
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightSmall,
+                            { color: "#27D4FA" },
+                          ]}
+                        >
+                          View Reports
+                        </Text>
+                        <Arrow
+                          name="right"
+                          color={"#27D4FA"}
+                          size={10}
+                          style={{ marginLeft: "2%" }}
+                        />
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                  <View
+                    style={{
+                      backgroundColor: "#22222D",
+                      width: "100%",
+                      height: "auto",
+                      padding: 20,
+                      paddingTop: 10,
+                      borderRadius: 16,
+                      marginTop: 10,
+                    }}
                   >
                     <Text
                       style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: "#27D4FA" },
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white },
                       ]}
                     >
-                      View Reports
+                      Conductors and insulators
                     </Text>
-                    <Arrow
-                      name="right"
-                      color={"#27D4FA"}
-                      size={10}
-                      style={{ marginLeft: "2%" }}
-                    />
-                  </TouchableOpacity>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        {
+                          color: Colors.white,
+                          marginTop: "3%",
+                          opacity: Opacity.opacity,
+                          fontFamily: "Poppins-Italic",
+                        },
+                      ]}
+                    >
+                      Completed on May 10, 2023
+                    </Text>
+                    <View
+                      style={[
+                        Layout.row,
+                        Layout.alignItemsCenter,
+                        { display: "flex", marginTop: "3%" },
+                      ]}
+                    >
+                      <TouchableOpacity
+                        style={[Layout.row, Layout.alignItemsCenter]}
+                        onPress={() => navigation.navigate("ReportScreen")}
+                      >
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightSmall,
+                            { color: "#27D4FA" },
+                          ]}
+                        >
+                          View Reports
+                        </Text>
+                        <Arrow
+                          name="right"
+                          color={"#27D4FA"}
+                          size={10}
+                          style={{ marginLeft: "2%" }}
+                        />
+                      </TouchableOpacity>
+                    </View>
+                  </View>
                 </View>
-              </View>
-            </View>
-          ) : tabButtons[2].active ? (
-            <Text
-              style={{
-                textAlign: "center",
-                marginVertical: "20%",
-                color: "white",
-              }}
-            >
-              Blank Screen
-            </Text>
-          ) : null}
-        </ScrollView>
+              ) : tabButtons[2].active ? (
+                <Text
+                  style={{
+                    textAlign: "center",
+                    marginVertical: "20%",
+                    color: "white",
+                  }}
+                >
+                  Blank Screen
+                </Text>
+              ) : null}
+            </ScrollView>
+          </View>
+        )}
       </View>
     </View>
   );
@@ -624,6 +718,17 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.screenBackgroundColor,
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  indicatorText: {
+    fontSize: 18,
+    marginTop: 12,
+    color:'white',
   },
   card: {
     borderRadius: 6,

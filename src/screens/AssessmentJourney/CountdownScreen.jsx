@@ -46,6 +46,7 @@
 
 import { StyleSheet, Text, View } from 'react-native';
 import React, { useEffect, useState } from 'react';
+import { useRoute } from "@react-navigation/native";
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { Assessment } from '../../components';
@@ -53,6 +54,8 @@ import * as Animatable from 'react-native-animatable';
 
 const CountdownModal = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
+    const route = useRoute();
+    const { assessmentId, assessmentName } = route.params;
     const [time, setTime] = useState(3);
     const [modalVisible, setModalVisible] = React.useState(false);
 
@@ -88,7 +91,7 @@ const CountdownModal = ({ navigation }) => {
     return (
         <View style={styles.container}>
             {time !== null ? renderCountdown() : null}
-            <Assessment setModalVisible={setModalVisible} modalVisible={modalVisible} />
+            <Assessment setModalVisible={setModalVisible} modalVisible={modalVisible} assessmentId={assessmentId}/>
         </View>
     );
 };

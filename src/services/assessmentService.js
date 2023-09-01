@@ -10,3 +10,15 @@ export const getAssessmentsData = async (token) => {
         }
     })
 }
+
+export const getAssessmentsByAssessmentId = async (token,queryParams,assessmentId) => {
+    return await axios.get(`${assessmentService}/v1/assessments/${assessmentId}`, 
+    {
+        params: queryParams,
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+        }
+    })
+}
+
