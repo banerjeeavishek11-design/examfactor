@@ -53,27 +53,12 @@ const LandingAssesment = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // getProductsDataByToken();
-    // getPurchasedProducts();
     showRecommendedProduct();
   }, []);
 
-  // useEffect(() => {
-  //   if (isLoading) {
-  //     const timer = setTimeout(() => {
-  //       setIsLoading(false);
-  //     }, 3000); // 3000 milliseconds = 3 seconds
-
-  //     // Clear the timer if the component unmounts
-  //     return () => clearTimeout(timer);
-  //   }
-  //   showRecommendedProduct();
-  // }, [isLoading]);
-
-
   let params = {
     active: true,
-    // mode: "LMS",
+    mode: "LMS",
     catagoryCode: selectedGoals[0].categoryName,
     examId: selectedGoals[0].exams[0].examId,
     keyFeature: "ASSESSMENT",
@@ -81,7 +66,7 @@ const LandingAssesment = () => {
   };
 
   const handleButtonPress = (id) => {
-    console.log(id);
+    // console.log(id);
   };
 
   const goToRecommendeddScreen = () => {
@@ -262,7 +247,7 @@ const LandingAssesment = () => {
                   ) : null}
                 </View>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                  {studentPurchasedProduct.map((item, i) => (
+                  {studentPurchasedProduct?.map((item, i) => (
                     <TouchableOpacity
                       key={i}
                       onPress={() =>

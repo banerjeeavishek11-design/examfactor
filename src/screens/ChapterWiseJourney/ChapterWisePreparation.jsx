@@ -344,27 +344,27 @@ const ChapterWisePreparation = () => {
 export default ChapterWisePreparation;
 
 const styles = StyleSheet.create({
-  button: {
-    height: 42,
-    borderRadius: 12,
-    backgroundColor: Colors.CardBackgroundColor,
-    paddingLeft: 22,
-    paddingRight: 22,
-    alignItems: "center",
-    justifyContent: "center",
-    margin: 6,
-    marginLeft: 0,
-    marginTop: 0,
-    borderWidth: 1,
-    borderColor: Colors.CardBackgroundColor,
-  },
-  activeButton: {
-    color: Colors.buttonBorderColor,
-  },
-  buttonText: {
-    color: Colors.white,
-    opacity: Opacity.opacity,
-  },
+    button: {
+      height: 42,
+      borderRadius: 12,
+      backgroundColor: Colors.CardBackgroundColor,
+      paddingLeft: 22,
+      paddingRight: 22,
+      alignItems: "center",
+      justifyContent: "center",
+      margin: 6,
+      marginLeft: 0,
+      marginTop: 0,
+      borderWidth: 1,
+      borderColor: Colors.CardBackgroundColor,
+    },
+    activeButton: {
+      color: Colors.buttonBorderColor,
+    },
+    buttonText: {
+      color: Colors.white,
+      opacity: Opacity.opacity,
+    },
   divider: {
     height: 1,
     backgroundColor: "#0B0B18",
