@@ -17,6 +17,7 @@ const CurrentChapters = () => {
   const [duration, setDuration] = useState(0);
 
   const route = useRoute();
+  const { chapterName } = route.params;
 
   // const [buttons, setButtons] = useState([
   //   { id: 1, text: "All Areas", active: true },
@@ -159,7 +160,7 @@ const CurrentChapters = () => {
                   { color: Colors.streakTextColor, marginLeft: "3%" },
                 ]}
               >
-                C1: Electric Current
+                {chapterName}
               </Text>
             </View>
           </TouchableOpacity>

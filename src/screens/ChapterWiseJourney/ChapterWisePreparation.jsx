@@ -103,11 +103,12 @@ const ChapterWisePreparation = () => {
     setChapterList(searchItem);
   };
 
-  const handleChapterSelect = (chapter) => {
+  const handleChapterSelect = (chapter, chapterName) => {
     navigation.navigate("CurrentChapters", {
       subjectId: chapter.subjectId,
       unitId: chapter.unitId,
       chapterId: chapter.chapterId,
+      chapterName,
     });
   };
 
@@ -245,7 +246,12 @@ const ChapterWisePreparation = () => {
                       }
                       titleColor={Colors.white}
                       timeSubTitleColor={Colors.streakTextColor}
-                      onPress={() => handleChapterSelect(ele)}
+                      onPress={() =>
+                        handleChapterSelect(
+                          ele,
+                          `C${i + 1}: ${ele.chapterDesc}`
+                        )
+                      }
                     />
                   </View>
                 ))}
