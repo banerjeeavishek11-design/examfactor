@@ -6,8 +6,9 @@ import { useNavigation, useRoute } from "@react-navigation/native";
 import { Badge } from "react-native-paper";
 import { ScrollView } from "react-native-gesture-handler";
 import { CurrentChapterWiseStepper, PrimaryGradient } from "../../components";
-import { topicsList } from "../../services/practiceService";
+import { chapterProgress, topicsList } from "../../services/practiceService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useSelector } from "react-redux";
 
 const CurrentChapters = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -16,16 +17,11 @@ const CurrentChapters = () => {
   const [topicData, setTopicData] = useState([]);
   const [duration, setDuration] = useState(0);
 
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
   const route = useRoute();
   const { chapterName } = route.params;
-
-  // const [buttons, setButtons] = useState([
-  //   { id: 1, text: "All Areas", active: true },
-  //   { id: 2, text: "Weak Areas", active: false },
-  //   { id: 3, text: "Strong Areas", active: false },
-  //   { id: 4, text: "Chemistry", active: false },
-  //   { id: 5, text: "Chemistry", active: false },
-  // ]);
 
   const data = [
     {
@@ -95,6 +91,15 @@ const CurrentChapters = () => {
         unitId,
         chapterId
       );
+      const progressData = await chapterProgress(
+        accessToken,
+        selectedGoals[0].categoryId,
+        selectedGoals[0].exams[0].examId,
+        subjectId,
+        unitId,
+        chapterId
+      );
+      console.log("chapter progress", progressData.data);
       loadTopicsList(topicsData.data);
     } catch (error) {
       console.log("topic list error", error);

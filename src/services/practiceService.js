@@ -1,5 +1,8 @@
 import axios from "axios";
-import { chooseYourGoalServive } from "../environment/Environment";
+import {
+  chooseYourGoalServive,
+  studentService,
+} from "../environment/Environment";
 
 export const chaptersList = async (token, subjectId) => {
   return await axios.get(
@@ -23,4 +26,34 @@ export const topicsList = async (token, subjectId, unitId, chapterId) => {
       },
     }
   );
+};
+
+export const chapterProgress = async (
+  token,
+  categoryCode,
+  examCode,
+  subjectCode,
+  unitCode,
+  chapterCode
+) => {
+  return await axios.get(`${studentService}/v1/my-products/NA/practices`, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    params: {
+      practiceType: "ADDAPTIVE",
+      categoryCode,
+      examCode,
+      gradeCode: "CBSE_CLASS_12",
+      subjectCode,
+      unitCode,
+      chapterCode,
+      status: "",
+      active: true,
+      size: 1,
+      page: 0,
+      sort: "rowCreatedDate dsc",
+    },
+  });
 };
