@@ -104,8 +104,13 @@ const ChapterWisePreparation = () => {
   };
 
   const handleChapterSelect = (chapter) => {
-    navigation.navigate("CurrentChapters");
+    navigation.navigate("CurrentChapters", {
+      subjectId: chapter.subjectId,
+      unitId: chapter.unitId,
+      chapterId: chapter.chapterId,
+    });
   };
+
   return (
     <View style={[Layout.container]}>
       <View style={[Layout.paddingForFullScreen]}>

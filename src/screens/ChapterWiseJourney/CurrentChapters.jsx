@@ -2,24 +2,29 @@ import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import { Badge } from "react-native-paper";
 import { ScrollView } from "react-native-gesture-handler";
 import { CurrentChapterWiseStepper, PrimaryGradient } from "../../components";
+import { topicsList } from "../../services/practiceService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const CurrentChapters = () => {
-  const { Layout, Images, Fonts, Common } = useTheme();
+  const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const [coinCount, setCoinCount] = useState(200);
-  const [chapteData, setChapterData] = useState([]);
+  const [topicData, setTopicData] = useState([]);
+  const [duration, setDuration] = useState(0);
 
-  const [buttons, setButtons] = useState([
-    { id: 1, text: "All Areas", active: true },
-    { id: 2, text: "Weak Areas", active: false },
-    { id: 3, text: "Strong Areas", active: false },
-    { id: 4, text: "Chemistry", active: false },
-    { id: 5, text: "Chemistry", active: false },
-  ]);
+  const route = useRoute();
+
+  // const [buttons, setButtons] = useState([
+  //   { id: 1, text: "All Areas", active: true },
+  //   { id: 2, text: "Weak Areas", active: false },
+  //   { id: 3, text: "Strong Areas", active: false },
+  //   { id: 4, text: "Chemistry", active: false },
+  //   { id: 5, text: "Chemistry", active: false },
+  // ]);
 
   const data = [
     {
@@ -72,27 +77,55 @@ const CurrentChapters = () => {
   ];
 
   useEffect(() => {
-    handleButtonPress(1);
+    getTopicsList();
   }, []);
 
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
   };
 
-  const handleButtonPress = (id) => {
-    setButtons(
-      buttons.map((item) => ({
-        ...item,
-        active: item.id === id,
-      }))
-    );
-    if (id == 1) {
-      setChapterData(data);
-    } else if (id == 2) {
-      setChapterData(data.filter((ele) => ele.observation === "weak"));
-    } else if (id == 3) {
-      setChapterData(data.filter((ele) => ele.observation === "strong"));
+  const getTopicsList = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    const { subjectId, unitId, chapterId } = route.params;
+    try {
+      const topicsData = await topicsList(
+        accessToken,
+        subjectId,
+        unitId,
+        chapterId
+      );
+      loadTopicsList(topicsData.data);
+    } catch (error) {
+      console.log("topic list error", error);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+      }
     }
+  };
+
+  const loadTopicsList = (chap) => {
+    let time = 0;
+    const temp = chap.topics.map((topic) => {
+      let val = {
+        name: topic.displayNames[0].name,
+        id: topic.topicId,
+        completedStatus: false,
+      };
+      time += topic.topicDuration;
+      const subTemp = topic.subTopics.map((subTopic) => {
+        return {
+          name: subTopic.displayNames[0].name,
+          id: subTopic.subTopicId,
+          completedStatus: false,
+        };
+      });
+      return { id: val.id, data: [val, ...subTemp] };
+    });
+    setDuration(time);
+    setTopicData(temp);
   };
 
   return (
@@ -164,7 +197,7 @@ const CurrentChapters = () => {
             </TouchableOpacity>
           </View>
         </View>
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+        {/* <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
           <View
             style={[
               Layout.row,
@@ -190,7 +223,7 @@ const CurrentChapters = () => {
               </TouchableOpacity>
             ))}
           </View>
-        </ScrollView>
+        </ScrollView> */}
       </View>
 
       <ScrollView
@@ -199,7 +232,11 @@ const CurrentChapters = () => {
           { paddingTop: "0%" },
         ]}
       >
-        <CurrentChapterWiseStepper data={chapteData} />
+        {topicData.map((topic) => (
+          <View key={topic.id} style={{ marginBottom: 10 }}>
+            <CurrentChapterWiseStepper data={topic.data} />
+          </View>
+        ))}
       </ScrollView>
       <View
         style={[
@@ -214,7 +251,7 @@ const CurrentChapters = () => {
             { color: Colors.white, opacity: Opacity.opacity },
           ]}
         >
-          Estimated test time: 45 mins 30 secs
+          Estimated test time: {duration} mins
         </Text>
         <TouchableOpacity
           onPress={() => navigation.navigate("ChapterWiseJourneyInstructions")}
