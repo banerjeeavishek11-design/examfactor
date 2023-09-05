@@ -6,6 +6,7 @@ import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
 import AntDesign from "react-native-vector-icons/AntDesign";
+import { useRoute } from "@react-navigation/native";
 import {
   Header,
   SubjectDetailsCarousel,
@@ -22,13 +23,11 @@ import {
 const Report = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-
+  const route = useRoute();
+  const {viewReportDetails} = route.params;
   const [buttons, setButtons] = useState([
     { id: 1, text: "All", active: true },
-    { id: 2, text: "Section 1", active: false },
-    { id: 3, text: "Section 2", active: false },
-    { id: 4, text: "Section 3", active: false },
-    { id: 5, text: "Section 4", active: false },
+    { id: 2, text: "Mathematics", active: false },
   ]);
 
   const leaderboardData = [
@@ -133,7 +132,7 @@ const Report = () => {
               },
             ]}
           >
-            Report: 2.1 Science - Thermodynamics
+            Report: {viewReportDetails.assessmentName}
           </Text>
           <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
             <View style={[Layout.row, { marginTop: "2%" }]}>
@@ -170,7 +169,7 @@ const Report = () => {
               },
             ]}
           >
-            <Reportcharts />
+            <Reportcharts viewReportDetails={viewReportDetails}/>
             <Divider style={{ marginTop: "0%" }} />
             <View>
               <TouchableOpacity
@@ -248,7 +247,7 @@ const Report = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  87/100
+                  /{viewReportDetails.fullMark}
                 </Text>
               </View>
             </View>
@@ -291,7 +290,7 @@ const Report = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  67%
+                  -
                 </Text>
               </View>
             </View>
@@ -334,7 +333,7 @@ const Report = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  19/29
+                -
                 </Text>
               </View>
             </View>
@@ -377,7 +376,7 @@ const Report = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  87%
+                  {viewReportDetails.percentage}%
                 </Text>
               </View>
             </View>
@@ -419,7 +418,7 @@ const Report = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  74%
+                  {viewReportDetails.percentile}
                 </Text>
               </View>
             </View>

@@ -3,14 +3,15 @@ import { View, Text } from 'react-native';
 import { Svg, Path } from 'react-native-svg';
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
-const ReportsChart = () => {
+const ReportsChart = ({viewReportDetails}) => {
     const { Layout, Images, Fonts } = useTheme();
 
+
     const questionStatus = {
-        correct: 42,
-        incorrect: 16,
-        unattempted: 24,
-        notVisited: 18,
+        correct: viewReportDetails.correctCount,
+        incorrect: viewReportDetails.incorrectCount,
+        unattempted: viewReportDetails.unAttempted,
+        notVisited: viewReportDetails.notVisited
     };
     const totalQuestions = Object.values(questionStatus).reduce((sum, value) => sum + value, 0);
 

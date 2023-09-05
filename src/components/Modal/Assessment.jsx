@@ -23,25 +23,25 @@ import FinishAssessmentBottomSheet from "../CustomBottomSheet/FinishAssessmentBo
 import QuestionGridBottomSheet from "../CustomBottomSheet/QuestionGridBottomSheet";
 import BookmarkAndReportBottomSheet from "../CustomBottomSheet/BookmarkAndReportBottomSheet";
 import AssessmentGeneralInstructions from "../CustomBottomSheet/AssessmentGeneralInstructionsBottomSheet";
-import { useSelector, useDispatch } from "react-redux";
-import {
-  storeQuestionGridData,
-  storeCurrentQuestionIndex,
-  storeSaveAndMarkedForReviewData,
-  storeMarkedForReviewData,
-  storeSaveAndNextData,
-} from "../../store/questionGridBottomSheetData";
+import { useDispatch } from "react-redux";
+import { storeCurrentQuestionIndex } from "../../store/questionGridBottomSheetData";
 import Toast from "react-native-toast-message";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getAssessmentsByAssessmentId } from "../../services/assessmentService";
+import { assessmentSubmit } from "../../services/studentService";
+import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 import MathJax from "react-native-mathjax";
 
+let sectionId;
+let questionId;
+let answers = [];
 const Questions = (props) => {
   const { Images, Fonts, Layout } = useTheme();
   const navigation = useNavigation();
   const dispatch = useDispatch();
-  const { modalVisible, assessmentId } = props;
+  const { modalVisible, assessmentId, productId } = props;
   const [selected, setSelected] = useState(null);
+  const [getOption, setGetOption] = useState();
   const [sectionIndex, setSectionIndex] = useState(0);
   const [sectionQustions, setSectionQuestions] = useState();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -51,6 +51,7 @@ const Questions = (props) => {
   const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] =
     useState(false);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
+  const [submitId, setSubmitId] = useState();
 
   const mmlOptions = {
     styles: {
@@ -67,14 +68,22 @@ const Questions = (props) => {
       backgroundColor: Colors.screenBackgroundColor,
     },
   };
-
+  let queryParams = {
+    mode: "TEST",
+  };
+  //Back
+  const goToInstructionsScreen = () => {
+    navigation.goBack();
+  };
   useEffect(() => {
     getAssessmentInstructionById();
   }, []);
+
   /// for setsection question index
   useEffect(() => {
     if (assessmentInstruction && assessmentInstruction.length) {
       setSectionQuestions(assessmentInstruction[sectionIndex].questions);
+      sectionId = assessmentInstruction[sectionIndex].sectionName;
     }
   }, [assessmentInstruction]);
 
@@ -84,33 +93,9 @@ const Questions = (props) => {
     }
   }, [sectionIndex]);
 
-  const allQuestionsContent = () => {
-    let data = sectionQustions[currentQuestionIndex].questionContents
-      .map((ele) => ele.data)
-      .join();
-    return data;
-  };
+  useEffect(() => {}, [selected]);
 
-  let queryParams = {
-    mode: "TEST",
-  };
-
-  const goToInstructionsScreen = () => {
-    navigation.goBack();
-    // dispatch(storeCurrentQuestionIndex(0));
-  };
-
-  const handleClick = (id) => {
-    setSelected(id);
-  };
-
-  const isRadioSelected = (value) => {
-    return selected === value;
-  };
-  const isCheckAnswerEnabled = () => {
-    return selected !== null;
-  };
-
+  //getSectionQuestionsApi
   const getAssessmentInstructionById = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
@@ -124,69 +109,82 @@ const Questions = (props) => {
         console.log("assessmentInstructionError", error);
       });
   };
-
-  // const saveAndMarkForReview = (questionId, answerId, currentIndex) => {
-  //   let obj = {
-  //     questionId: questionId,
-  //     answerId: answerId,
-  //     questionIndex: currentIndex,
-  //     state: "REVIEW",
-  //   };
-  //   let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
-  //   if (lastQuestionIndex == currentQuestionIndex) {
-  //     setCurrentQuestionIndex(currentQuestionIndex);
-  //   } else {
-  //     setCurrentQuestionIndex(currentQuestionIndex + 1);
-  //   }
-  //   dispatch(storeSaveAndMarkedForReviewData(obj));
-  //   dispatch(storeCurrentQuestionIndex(currentQuestionIndex + 1));
-  //   setSelected(null);
-  // };
-
-  // const markForReviewAndNext = () => {
-  //   console.log("data2");
-  // };
-
-  // const saveAndNextQuestion = (status, currentQuestionIndex) => {
-  //   isCheckAnswerEnabled();
-  //   const updatedSectionQuestions = [...sectionQustions];
-  //   updatedSectionQuestions[currentQuestionIndex]["state"] = status;
-  //   console.log("scsczxc", updatedSectionQuestions);
-  //   dispatch(storeCurrentQuestionIndex(currentQuestionIndex + 1));
-  //   dispatch(storeQuestionGridData(updatedSectionQuestions));
-  //   setCurrentQuestionIndex(currentQuestionIndex + 1);
-  //   setSelected(null);
-  // };
-
-  // const saveAndNextQuestion = (status, currentQuestionIndex) => {
-  //   const updatedSectionQuestions = [...sectionQustions];
-  //   const questionToModify = updatedSectionQuestions[currentQuestionIndex];
-  //   questionToModify.status = status;
-  //   // setSectionQuestions(updatedSectionQuestions);
-  //   // dispatch(storeCurrentQuestionIndex(currentQuestionIndex + 1)); 
-  //   // dispatch(storeQuestionGridData(updatedSectionQuestions));
-  //   // setCurrentQuestionIndex(currentQuestionIndex + 1);
-  //   console.log(updatedSectionQuestions);
-  //   setSelected(null)
-  // };
-
- 
-  const saveAndNextQuestion = async (status,currentIndex) => {
+  //OpenQuestionGridBottomsheet
+  const openQuestionGridBottomSheet = () => {
+    setQuestionGridBottomSheet(true);
+  };
+  //RenderQuestions
+  const allQuestionsContent = () => {
+    let data = sectionQustions[currentQuestionIndex].questionContents
+      .map((ele) => ele.data)
+      .join();
+    return data;
+  };
+  //saveQuestionsButton
+  const saveAndNextQuestion = async (status, currentIndex) => {
     const updatedSectionQuestions = [...sectionQustions];
     updatedSectionQuestions[currentQuestionIndex].status = status;
     setSectionQuestions(updatedSectionQuestions);
-    setSelected(null);
+    let answerObj = {
+      questionId: sectionQustions[currentQuestionIndex].id,
+      answers: [selected],
+    };
+    answers.push(answerObj);
     setCurrentQuestionIndex(currentIndex + 1);
-    // setCurrentQuestionIndex((prevIndex) => prevIndex + 1);
-    console.log(updatedSectionQuestions);
+    setSelected(null);
   };
-
-
-
-  const openQuestionGridBottomSheet = () => {
-    setQuestionGridBottomSheet(true);
-    // dispatch(storeQuestionGridData(sectionQustions));
-    // console.log('scsczxc',sectionQustions);
+  //notAnsweredPropertyAdded
+  const getSectionIndex = (index) => {
+    if (
+      currentQuestionIndex != index &&
+      !sectionQustions[currentQuestionIndex].status
+    ) {
+      const updatedSectionQuestionsForNotAnswered = [...sectionQustions];
+      updatedSectionQuestionsForNotAnswered[currentQuestionIndex].status =
+        "NOt_Answered";
+      setSectionQuestions(updatedSectionQuestionsForNotAnswered);
+    }
+    setCurrentQuestionIndex(index);
+  };
+  //OptionSelected
+  const handleClick = (id) => {
+    setSelected(id);
+  };
+  //answerBottonBorderColor
+  const isRadioSelected = (value) => {
+    return selected === value;
+  };
+  //enableDisable
+  const isCheckAnswerEnabled = () => {
+    return selected !== null;
+  };
+  if (sectionQustions) {
+    questionId = sectionQustions[currentQuestionIndex].id;
+  }
+  //SubmitPostCall
+  const goToFinishTestSuccessScreen = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    let submitBody = {
+      sectionAnswers: [
+        {
+          sectionId: sectionId,
+          answers,
+        },
+      ],
+    };
+    await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
+      .then((res) => {
+        console.log("responseafterpost", res.data);
+        dispatch(storeAssessmentSubmitData(res.data))
+        navigation.navigate("FinishTestSuccess");
+        answers = [];
+      })
+      .catch((error) => {
+        if (error.response.status === 401) {
+          navigation.navigate("Login"); 
+        }
+        console.log("submitAssessment", error);
+      });
   };
 
   return (
@@ -226,6 +224,7 @@ const Questions = (props) => {
                 totalDuration={
                   +assessmentInstruction[sectionIndex].timeDuration
                 }
+                goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
               />
             )}
             <View>
@@ -465,12 +464,15 @@ const Questions = (props) => {
           <FinishAssessmentBottomSheet
             finishAssessmentBottomSheet={finishAssessmentBottomSheet}
             setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
+            goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
+            sectionQustions={sectionQustions}
           />
           <QuestionGridBottomSheet
             questionGridBottomSheet={questionGridBottomSheet}
             setQuestionGridBottomSheet={setQuestionGridBottomSheet}
             sectionQustions={sectionQustions}
             currentQuestionIndex={currentQuestionIndex}
+            getSectionIndex={getSectionIndex}
           />
           <BookmarkAndReportBottomSheet
             bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}

@@ -589,14 +589,14 @@ const Solution = () => {
           </TouchableOpacity>
         </View>
       </View>
-      <QuestionGridBottomSheet
+      {/* <QuestionGridBottomSheet
         questionGridBottomSheet={questionGridBottomSheet}
         setQuestionGridBottomSheet={setQuestionGridBottomSheet}
-      />
-      <BookmarkAndReportBottomSheet
+      /> */}
+      {/* <BookmarkAndReportBottomSheet
         bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
         setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
-      />
+      /> */}
     </View>
   );
 };

@@ -36,6 +36,7 @@ const DiagnosticAssessment = () => {
     setSelected(id);
     setOptionType("selected");
   };
+console.log(selected)
 
   const handleClearResponse = () => {
     setSelected("");

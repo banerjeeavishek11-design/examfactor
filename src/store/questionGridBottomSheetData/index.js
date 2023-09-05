@@ -1,25 +1,24 @@
-import { createSlice } from '@reduxjs/toolkit';
+// import { createSlice } from "@reduxjs/toolkit";
 
-const initialState = {
-    allQuestionsGridContainer: [],
-    currentQuestionIndex: 0,
-};
+// const initialState = {
+//   assessmentSubmitIdAfrerSubmit: []
+// };
 
-const masterDataSlice = createSlice({
-    name: 'questionGridData',
-    initialState,
-    reducers: {
-        storeQuestionGridData(state, action) {
-            state.allQuestionsGridContainer = action.payload;
-            console.log('reduxStoreDataFromQuestionGridData', state.allQuestionsGridContainer)
-        },
-        storeCurrentQuestionIndex(state, action) {
-            state.currentQuestionIndex = action.payload;
-            // console.log('reduxStorecurrentQuestionIndexData', state.currentQuestionIndex)
-        },
-    },
-});
+// const masterDataSlice = createSlice({
+//   name: "questionGridData",
+//   initialState,
+//   reducers: {
+//     storeCurrentQuestionIndex(state, action) {
+//       state.assessmentSubmitIdAfrerSubmit = action.payload;
+//       console.log(
+//         "reduxStorecurrentQuestionIndexData",
+//         state.assessmentSubmitIdAfrerSubmit
+//       );
+//     },
+//   },
+// });
 
-export const { storeQuestionGridData, storeCurrentQuestionIndex,} = masterDataSlice.actions;
+// export const { storeQuestionGridData, storeCurrentQuestionIndex } =
+//   masterDataSlice.actions;
 
-export default masterDataSlice.reducer;
+// export default masterDataSlice.reducer;

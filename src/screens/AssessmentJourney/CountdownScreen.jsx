@@ -55,7 +55,7 @@ import * as Animatable from 'react-native-animatable';
 const CountdownModal = ({ navigation }) => {
     const { Layout, Images, Fonts } = useTheme();
     const route = useRoute();
-    const { assessmentId, assessmentName } = route.params;
+    const { assessmentId, assessmentName,productId } = route.params;
     const [time, setTime] = useState(3);
     const [modalVisible, setModalVisible] = React.useState(false);
 
@@ -91,7 +91,7 @@ const CountdownModal = ({ navigation }) => {
     return (
         <View style={styles.container}>
             {time !== null ? renderCountdown() : null}
-            <Assessment setModalVisible={setModalVisible} modalVisible={modalVisible} assessmentId={assessmentId}/>
+            <Assessment setModalVisible={setModalVisible} modalVisible={modalVisible} assessmentId={assessmentId} productId={productId}/>
         </View>
     );
 };

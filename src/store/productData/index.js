@@ -12,6 +12,7 @@ const productsDataSlice = createSlice({
             state.productsDataContainer = action.payload
             // console.log('reduxdatafromproduct', state.productsDataContainer)
         }
+
     }
 })
 

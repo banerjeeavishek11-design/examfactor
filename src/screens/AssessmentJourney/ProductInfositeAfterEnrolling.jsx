@@ -90,9 +90,9 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     getProductById();
   }, []);
 
-  const backToProductInfositeBeforeEnrollScreen = () => {
-    navigation.navigate("ProductInfositeBeforeEnroll", { productId });
-  };
+  // const backToProductInfositeBeforeEnrollScreen = () => {
+  //   navigation.navigate("ProductInfositeBeforeEnroll", {  });
+  // };
 
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
@@ -102,7 +102,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     // console.log(element);
     let assessmentId = element.assessmentId;
     let assessmentName = element.assessmentName;
-    navigation.navigate("Instructions", { assessmentId, assessmentName });
+    navigation.navigate("Instructions", { assessmentId, assessmentName,productId });
   };
 
   const handleClick = (buttonId) => {

@@ -59,7 +59,7 @@ const windowWidth = Dimensions.get("window").width;
 const Instructions = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
-  const { assessmentId, assessmentName } = route.params;
+  const { assessmentId, assessmentName,productId } = route.params;
   const [coinCount, setCoinCount] = useState(200);
   const [isLoading, setIsLoading] = useState(true);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
@@ -79,7 +79,7 @@ const Instructions = ({ navigation }) => {
     navigation.navigate("Coins");
   };
   const openModal = () => {
-    navigation.navigate("CountdownScreen", { assessmentId });
+    navigation.navigate("CountdownScreen", { assessmentId,productId });
   };
 
   const getAssessmentInstructionById = async () => {

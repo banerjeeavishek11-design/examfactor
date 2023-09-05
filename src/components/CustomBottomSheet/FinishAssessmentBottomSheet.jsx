@@ -12,19 +12,34 @@ import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Divider } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
+import { assessmentSubmit } from "../../services/assessmentService";
 
 const FinishAssessmentBottomSheet = (props) => {
-  const { finishAssessmentBottomSheet, setFinishAssessmentBottomSheet } = props;
+  const {
+    finishAssessmentBottomSheet,
+    setFinishAssessmentBottomSheet,
+    goToFinishTestSuccessScreen,
+    sectionQustions,
+  } = props;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const handleSlideDown = () => {
     setFinishAssessmentBottomSheet(false);
   };
 
-  const goToFinishTestSuccessScreen = () => {
-    navigation.navigate("FinishTestSuccess");
-  };
-
+  let answered = sectionQustions.filter(
+    (ele) => ele.status === "SAVE_AND_NEXT"
+  );
+  let notAnswered = sectionQustions.filter(
+    (ele) => ele.status === "NOt_Answered"
+  );
+  // let notVisited = sectionQustions.filter((ele)=>ele.status === "NOt_Answered")
+  let markedForReview = sectionQustions.filter(
+    (ele) => ele.status === "MARK_FOR_REVIEW_AND_NEXT"
+  );
+  let markedAndAnswered = sectionQustions.filter(
+    (ele) => ele.status === "SAVE_AND_MARK_FOR_REVIEW"
+  );
   return (
     <View style={styles.container}>
       <Modal
@@ -121,7 +136,7 @@ const FinishAssessmentBottomSheet = (props) => {
                       { color: Colors.white },
                     ]}
                   >
-                    75
+                    {answered.length}
                   </Text>
                 </View>
               </View>
@@ -165,7 +180,7 @@ const FinishAssessmentBottomSheet = (props) => {
                       { color: Colors.white },
                     ]}
                   >
-                    12
+                    {notAnswered.length}
                   </Text>
                 </View>
               </View>
@@ -209,7 +224,7 @@ const FinishAssessmentBottomSheet = (props) => {
                       { color: Colors.white },
                     ]}
                   >
-                    10
+                    1
                   </Text>
                 </View>
               </View>
@@ -253,7 +268,49 @@ const FinishAssessmentBottomSheet = (props) => {
                       { color: Colors.white },
                     ]}
                   >
-                    8
+                    {markedForReview.length}
+                  </Text>
+                </View>
+              </View>
+              <Divider style={{ marginTop: "2%" }} />
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  { marginTop: "3%" },
+                ]}
+              >
+                <Image
+                  style={{ width: 20, height: 20, marginRight: "5%" }}
+                  source={Images.instructions.marked}
+                  resizeMode="contain"
+                />
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    { width: "88%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightTiny,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Marked & Answered
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightTiny,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {markedAndAnswered.length}
                   </Text>
                 </View>
               </View>
@@ -262,7 +319,7 @@ const FinishAssessmentBottomSheet = (props) => {
               <View style={{ marginBottom: "6%" }}>
                 <TouchableOpacity
                   style={[styles.button]}
-                  onPress={goToFinishTestSuccessScreen}
+                  onPress={() => goToFinishTestSuccessScreen()}
                 >
                   <Text
                     style={[
