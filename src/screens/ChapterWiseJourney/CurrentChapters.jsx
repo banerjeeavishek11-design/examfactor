@@ -2,24 +2,27 @@ import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import { Badge } from "react-native-paper";
 import { ScrollView } from "react-native-gesture-handler";
 import { CurrentChapterWiseStepper, PrimaryGradient } from "../../components";
+import { chapterProgress, topicsList } from "../../services/practiceService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useSelector } from "react-redux";
 
 const CurrentChapters = () => {
-  const { Layout, Images, Fonts, Common } = useTheme();
+  const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const [coinCount, setCoinCount] = useState(200);
-  const [chapteData, setChapterData] = useState([]);
+  const [topicData, setTopicData] = useState([]);
+  const [progress, setProgress] = useState([]);
+  const [btnText, setBtnText] = useState("START PRACTICE");
+  const [duration, setDuration] = useState(0);
 
-  const [buttons, setButtons] = useState([
-    { id: 1, text: "All Areas", active: true },
-    { id: 2, text: "Weak Areas", active: false },
-    { id: 3, text: "Strong Areas", active: false },
-    { id: 4, text: "Chemistry", active: false },
-    { id: 5, text: "Chemistry", active: false },
-  ]);
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+  const { chapterName, subjectId, unitId, chapterId } = useRoute().params;
 
   const data = [
     {
@@ -72,27 +75,108 @@ const CurrentChapters = () => {
   ];
 
   useEffect(() => {
-    handleButtonPress(1);
+    getTopicsList();
   }, []);
+
+  useEffect(() => {
+    if (topicData.length && progress.practiceSubTopics) {
+      updateTopicsProgress();
+      updateBtnText();
+    }
+  }, [progress]);
 
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
   };
 
-  const handleButtonPress = (id) => {
-    setButtons(
-      buttons.map((item) => ({
-        ...item,
-        active: item.id === id,
-      }))
-    );
-    if (id == 1) {
-      setChapterData(data);
-    } else if (id == 2) {
-      setChapterData(data.filter((ele) => ele.observation === "weak"));
-    } else if (id == 3) {
-      setChapterData(data.filter((ele) => ele.observation === "strong"));
+  const getTopicsList = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const topicsData = await topicsList(
+        accessToken,
+        subjectId,
+        unitId,
+        chapterId
+      );
+      const progressData = await chapterProgress(
+        accessToken,
+        selectedGoals[0].categoryId,
+        selectedGoals[0].exams[0].examId,
+        subjectId,
+        unitId,
+        chapterId
+      );
+      loadTopicsList(topicsData.data);
+      if (progressData.data.content[0]) {
+        console.log("progress: ", progressData.data.content[0]);
+        setProgress(progressData.data.content[0]);
+      }
+    } catch (error) {
+      console.log("topic list error", error);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+      }
     }
+  };
+
+  const loadTopicsList = (chap) => {
+    let time = 0;
+    const temp = chap.topics.map((topic) => {
+      let val = {
+        name: topic.displayNames[0].name,
+        id: topic.topicId,
+        completedStatus: false,
+      };
+      time += topic.topicDuration;
+      const subTemp = topic.subTopics.map((subTopic) => {
+        return {
+          name: subTopic.displayNames[0].name,
+          id: subTopic.subTopicId,
+          completedStatus: false,
+        };
+      });
+      return { id: val.id, data: [val, ...subTemp] };
+    });
+    setDuration(time);
+    setTopicData(temp);
+  };
+
+  const updateBtnText = () => {
+    if (progress.state === "INPROGRESS") setBtnText("RESUME PRACTICE");
+  };
+
+  const updateTopicsProgress = () => {
+    const temp = [...topicData];
+    const modTemp = temp.map((val) => {
+      for (let i = 0; i < progress.practiceSubTopics.length; i++) {
+        for (let j = 0; j < val.data.length; j++) {
+          const prog = progress.practiceSubTopics[i];
+          if (val.data[j].id === prog.topicId && prog.completed) {
+            val.data[j].completedStatus = true;
+          }
+          if (val.data[j].id === prog.subTopicId && prog.completed) {
+            val.data[j].completedStatus = true;
+          }
+        }
+      }
+      return val;
+    });
+    setTopicData(modTemp);
+  };
+
+  const handleStartPractice = () => {
+    navigation.navigate("DiagnosticAssessment", {
+      categoryId: selectedGoals[0].categoryId,
+      examId: selectedGoals[0].exams[0].examId,
+      subjectId,
+      unitId,
+      chapterId,
+      chapterName,
+      practiceId: progress.id ? progress.id : 0,
+    });
   };
 
   return (
@@ -126,7 +210,7 @@ const CurrentChapters = () => {
                   { color: Colors.streakTextColor, marginLeft: "3%" },
                 ]}
               >
-                C1: Electric Current
+                {chapterName}
               </Text>
             </View>
           </TouchableOpacity>
@@ -164,7 +248,7 @@ const CurrentChapters = () => {
             </TouchableOpacity>
           </View>
         </View>
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+        {/* <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
           <View
             style={[
               Layout.row,
@@ -190,7 +274,7 @@ const CurrentChapters = () => {
               </TouchableOpacity>
             ))}
           </View>
-        </ScrollView>
+        </ScrollView> */}
       </View>
 
       <ScrollView
@@ -199,7 +283,11 @@ const CurrentChapters = () => {
           { paddingTop: "0%" },
         ]}
       >
-        <CurrentChapterWiseStepper data={chapteData} />
+        {topicData.map((topic) => (
+          <View key={topic.id} style={{ marginBottom: 10 }}>
+            <CurrentChapterWiseStepper data={topic.data} />
+          </View>
+        ))}
       </ScrollView>
       <View
         style={[
@@ -214,11 +302,9 @@ const CurrentChapters = () => {
             { color: Colors.white, opacity: Opacity.opacity },
           ]}
         >
-          Estimated test time: 45 mins 30 secs
+          Estimated test time: {duration} mins
         </Text>
-        <TouchableOpacity
-          onPress={() => navigation.navigate("ChapterWiseJourneyInstructions")}
-        >
+        <TouchableOpacity onPress={handleStartPractice}>
           <PrimaryGradient
             styleProp={[
               styles.enrollBtn,
@@ -227,7 +313,7 @@ const CurrentChapters = () => {
             ]}
           >
             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-              START PRACTICE
+              {btnText}
             </Text>
           </PrimaryGradient>
         </TouchableOpacity>
