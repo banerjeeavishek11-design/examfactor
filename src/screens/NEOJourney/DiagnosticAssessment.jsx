@@ -1,8 +1,8 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image } from "react-native";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import { OptionCard, PrimaryGradient, Timer } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Tripledot from "react-native-vector-icons/Entypo";
@@ -12,6 +12,8 @@ import {
   FinishNEOJourneyBottomSheet,
   ViewSolutionBottomSheet,
 } from "../../components";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { questionList } from "../../services/practiceService";
 
 const DiagnosticAssessment = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -31,6 +33,46 @@ const DiagnosticAssessment = () => {
 
   const currentQuestion = getQuestionData[currentQuestionIndex];
 
+  const {
+    categoryId,
+    examId,
+    subjectId,
+    unitId,
+    chapterId,
+    chapterName,
+    practiceId,
+  } = useRoute().params;
+
+  const [question, setQuestion] = useState();
+  const [subtopicId, setSubtopicId] = useState("");
+
+  useEffect(() => {
+    getQuestionsList();
+  }, []);
+
+  const getQuestionsList = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const quizData = await questionList(
+        accessToken,
+        categoryId,
+        examId,
+        subjectId,
+        unitId,
+        chapterId
+      );
+      console.log(quizData.data);
+    } catch (error) {
+      console.log("question list error", error);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+      }
+    }
+  };
+
   const handleClick = (id) => {
     if (selected) return;
     setSelected(id);
@@ -48,12 +90,12 @@ const DiagnosticAssessment = () => {
   };
 
   const saveAndNextQuestion = () => {
-    let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
-    if (lastQuestionIndex == currentQuestionIndex) {
-      setCurrentQuestionIndex(currentQuestionIndex);
-    } else {
-      setCurrentQuestionIndex(currentQuestionIndex + 1);
-    }
+    // let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
+    // if (lastQuestionIndex == currentQuestionIndex) {
+    //   setCurrentQuestionIndex(currentQuestionIndex);
+    // } else {
+    //   setCurrentQuestionIndex(currentQuestionIndex + 1);
+    // }
   };
 
   const isCheckAnswerEnabled = () => {
@@ -201,7 +243,7 @@ const DiagnosticAssessment = () => {
             { color: Colors.white, marginTop: "6%" },
           ]}
         >
-          C1: Electric Flux
+          {chapterName}
         </Text>
         <View
           style={[

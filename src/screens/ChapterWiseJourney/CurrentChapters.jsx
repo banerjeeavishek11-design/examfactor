@@ -81,6 +81,7 @@ const CurrentChapters = () => {
   useEffect(() => {
     if (topicData.length && progress.practiceSubTopics) {
       updateTopicsProgress();
+      updateBtnText();
     }
   }, [progress]);
 
@@ -109,7 +110,6 @@ const CurrentChapters = () => {
       if (progressData.data.content[0]) {
         console.log("progress: ", progressData.data.content[0]);
         setProgress(progressData.data.content[0]);
-        updateBtnText();
       }
     } catch (error) {
       console.log("topic list error", error);
@@ -145,7 +145,7 @@ const CurrentChapters = () => {
   };
 
   const updateBtnText = () => {
-    if (progress.state === "INPROGRESS") setBtnText("RESUME");
+    if (progress.state === "INPROGRESS") setBtnText("RESUME PRACTICE");
   };
 
   const updateTopicsProgress = () => {
@@ -174,6 +174,7 @@ const CurrentChapters = () => {
       subjectId,
       unitId,
       chapterId,
+      chapterName,
       practiceId: progress.id ? progress.id : 0,
     });
   };
