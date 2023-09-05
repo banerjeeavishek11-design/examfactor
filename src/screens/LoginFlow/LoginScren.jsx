@@ -1,4 +1,11 @@
-import { StyleSheet, Text, View, Image, Button } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  Button,
+  ActivityIndicator,
+} from "react-native";
 import React, { useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -25,6 +32,7 @@ const Loginscreen = () => {
   );
   const [isChecked, setIsChecked] = useState(false);
   const [loginMode, setLoginMode] = useState("Mobile");
+  const [isLoading, setIsLoading] = useState(false);
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
     React.useState(false);
   const [resendOTPBottomSheetVisible, setResendOTPBottomSheetVisible] =
@@ -49,6 +57,7 @@ const Loginscreen = () => {
   };
 
   const loginSubmit = async (data) => {
+    setIsLoading(true);
     if (loginMode === "Mobile") {
       console.log({
         mobileNumber: data.mobileNumber,
@@ -68,10 +77,6 @@ const Loginscreen = () => {
               routes: [{ name: "AuthorizecStack" }],
             });
           } else {
-            // navigation.reset({
-            //   index: 0,
-            //   routes: [{ name: "Category" }],
-            // });
             getStudentSelectedGoal();
           }
         })
@@ -81,6 +86,7 @@ const Loginscreen = () => {
     } catch (error) {
       console.log("Authorization error:", error);
     } finally {
+      setIsLoading(false);
       console.log("Authorization process completed");
     }
   };
@@ -115,277 +121,311 @@ const Loginscreen = () => {
   return (
     <View style={[Layout.container, { justifyContent: "flex-end" }]}>
       {/* <ScrollView contentContainerStyle={{ flexGrow: 2, justifyContent: 'space-between',flex:1 }}> */}
-      <View style={[{ padding: "6%", paddingTop: "4%" }]}>
-        <ScrollView>
-          <Image
-            style={{ width: 171, height: 133 }}
-            source={Images.logo}
-            resizeMode={"contain"}
-          />
-          <View style={{ width: "70%" }}>
-            <Text
-              style={[
-                Fonts.fontSizeExtraLarge,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              Welcome to Exam Factor!
-            </Text>
-          </View>
-          {loginMode === "Mobile" ? (
+      {isLoading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator size="large" color="white" />
+        </View>
+      ) : (
+        <View style={[{ padding: "6%", paddingTop: "4%" }]}>
+          <ScrollView>
+            <Image
+              style={{ width: 171, height: 133 }}
+              source={Images.logo}
+              resizeMode={"contain"}
+            />
             <View style={{ width: "70%" }}>
               <Text
                 style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.shareText },
+                  Fonts.fontSizeExtraLarge,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
                 ]}
               >
-                Share your basic details for a personalised experience
+                Welcome to Exam Factor!
               </Text>
             </View>
-          ) : (
-            <View style={{ marginTop: "3%" }}>
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.textGray },
-                ]}
-              >
-                Login with username & password
-              </Text>
-            </View>
-          )}
+            {loginMode === "Mobile" ? (
+              <View style={{ width: "70%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.shareText },
+                  ]}
+                >
+                  Share your basic details for a personalised experience
+                </Text>
+              </View>
+            ) : (
+              <View style={{ marginTop: "3%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.textGray },
+                  ]}
+                >
+                  Login with username & password
+                </Text>
+              </View>
+            )}
 
-          {loginMode === "Mobile" ? (
-            <View style={{ marginTop: "4%" }}>
-              <Controller
-                control={control}
-                rules={{
-                  required: true,
-                  pattern: /^[0-9]{10}$/, // Regular expression pattern for 10-digit numeric mobile number
-                }}
-                render={({ field: { onChange, onBlur, value } }) => (
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.alignItemsCenter,
-                      styles.inputField,
-                      { paddingHorizontal: 10 },
-                    ]}
-                  >
+            {loginMode === "Mobile" ? (
+              <View style={{ marginTop: "4%" }}>
+                <Controller
+                  control={control}
+                  rules={{
+                    required: true,
+                    pattern: /^[0-9]{10}$/, // Regular expression pattern for 10-digit numeric mobile number
+                  }}
+                  render={({ field: { onChange, onBlur, value } }) => (
                     <View
                       style={[
                         Layout.display,
                         Layout.row,
                         Layout.alignItemsCenter,
-                        { marginRight: 10 },
+                        styles.inputField,
+                        { paddingHorizontal: 10 },
                       ]}
                     >
-                      <Text style={styles.flag}>🇮🇳</Text>
-                      <Text
+                      <View
                         style={[
-                          Fonts.fontSizeExtraSmall,
-                          Fonts.fontWeightRegular,
-                          { color: Colors.white, marginTop: "5%" },
+                          Layout.display,
+                          Layout.row,
+                          Layout.alignItemsCenter,
+                          { marginRight: 10 },
                         ]}
                       >
-                        +91
-                      </Text>
+                        <Text style={styles.flag}>🇮🇳</Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeExtraSmall,
+                            Fonts.fontWeightRegular,
+                            { color: Colors.white, marginTop: "5%" },
+                          ]}
+                        >
+                          +91
+                        </Text>
+                      </View>
+                      <TextInput
+                        style={[
+                          Layout.fullWidth,
+                          Layout.justifyContentCenter,
+                          Fonts.textCenter,
+                          Fonts.fontSizeExtraSmall,
+                          {
+                            color: Colors.inputFieldTextColor,
+                            textAlign: "left",
+                            paddingLeft: "0%",
+                            top: ".6%",
+                          },
+                        ]}
+                        // keyboardType="phone-pad"
+                        keyboardType="numeric"
+                        placeholder="Mobile Number"
+                        placeholderTextColor="#94939B"
+                        onChangeText={onChange}
+                        onBlur={onBlur}
+                        // value={value}
+                      />
                     </View>
-                    <TextInput
+                  )}
+                  name="mobileNumber"
+                />
+                {/* {errors.mobileNumber && <Text style={{ color: 'red', marginTop: '2%', marginLeft: '1%' }}>This is required.</Text>} */}
+                {errors.mobileNumber &&
+                  errors.mobileNumber.type === "required" && (
+                    <Text
+                      style={{
+                        color: "red",
+                        marginTop: "2%",
+                        marginLeft: "1%",
+                      }}
+                    >
+                      This is required.
+                    </Text>
+                  )}
+                {errors.mobileNumber &&
+                  errors.mobileNumber.type === "pattern" && (
+                    <Text
+                      style={{
+                        color: "red",
+                        marginTop: "2%",
+                        marginLeft: "1%",
+                      }}
+                    >
+                      Invalid mobile number. Please enter a 10-digit numeric
+                      mobile number.
+                    </Text>
+                  )}
+                {/* Referral Code */}
+                <Controller
+                  control={control}
+                  render={({ field: { onChange, onBlur, value } }) => (
+                    <View
                       style={[
-                        Layout.fullWidth,
-                        Layout.justifyContentCenter,
-                        Fonts.textCenter,
-                        Fonts.fontSizeExtraSmall,
-                        {
-                          color: Colors.inputFieldTextColor,
-                          textAlign: "left",
-                          paddingLeft: "0%",
-                          top: ".6%",
-                        },
+                        Layout.display,
+                        Layout.row,
+                        Layout.alignItemsCenter,
+                        styles.inputField,
+                        { paddingHorizontal: 10, marginTop: "5%" },
                       ]}
-                      // keyboardType="phone-pad"
-                      keyboardType="numeric"
-                      placeholder="Mobile Number"
-                      placeholderTextColor="#94939B"
-                      onChangeText={onChange}
-                      onBlur={onBlur}
-                      // value={value}
-                    />
-                  </View>
-                )}
-                name="mobileNumber"
-              />
-              {/* {errors.mobileNumber && <Text style={{ color: 'red', marginTop: '2%', marginLeft: '1%' }}>This is required.</Text>} */}
-              {errors.mobileNumber &&
-                errors.mobileNumber.type === "required" && (
+                    >
+                      <TextInput
+                        style={[
+                          Layout.fullWidth,
+                          Layout.justifyContentCenter,
+                          Fonts.textCenter,
+                          Fonts.fontSizeExtraSmall,
+                          {
+                            color: Colors.inputFieldTextColor,
+                            textAlign: "left",
+                            paddingLeft: "0%",
+                            top: ".6%",
+                          },
+                        ]}
+                        placeholder="Enter referral code (optional)"
+                        placeholderTextColor="#94939B"
+                        onChangeText={onChange}
+                        onBlur={onBlur}
+                      />
+                    </View>
+                  )}
+                  name="referralCode"
+                />
+              </View>
+            ) : (
+              <View style={{ marginTop: "4%" }}>
+                {/* Username */}
+                <Controller
+                  control={control}
+                  rules={{
+                    required: true,
+                    pattern: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i, // Regular expression pattern for username (alphanumeric characters and underscore only)
+                  }}
+                  render={({ field: { onChange, onBlur, value } }) => (
+                    <View
+                      style={[
+                        Layout.display,
+                        Layout.row,
+                        Layout.alignItemsCenter,
+                        styles.inputField,
+                        { paddingHorizontal: 10 },
+                      ]}
+                    >
+                      <TextInput
+                        style={[
+                          Layout.fullWidth,
+                          Layout.justifyContentCenter,
+                          Fonts.textCenter,
+                          Fonts.fontSizeExtraSmall,
+                          {
+                            color: Colors.inputFieldTextColor,
+                            textAlign: "left",
+                            paddingLeft: "0%",
+                            top: ".6%",
+                          },
+                        ]}
+                        placeholder="Username"
+                        placeholderTextColor="#94939B"
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        // value={value}
+                      />
+                    </View>
+                  )}
+                  name="username"
+                />
+                {/* {errors.username && <Text style={{ color: 'red', marginTop: '2%', marginLeft: '1%' }}>This is required.</Text>} */}
+                {errors.username && errors.username.type === "required" && (
                   <Text
                     style={{ color: "red", marginTop: "2%", marginLeft: "1%" }}
                   >
                     This is required.
                   </Text>
                 )}
-              {errors.mobileNumber &&
-                errors.mobileNumber.type === "pattern" && (
+                {errors.username && errors.username.type === "pattern" && (
                   <Text
                     style={{ color: "red", marginTop: "2%", marginLeft: "1%" }}
                   >
-                    Invalid mobile number. Please enter a 10-digit numeric
-                    mobile number.
+                    Invalid username. Only alphanumeric characters and
+                    underscores are allowed.
                   </Text>
                 )}
-              {/* Referral Code */}
-              <Controller
-                control={control}
-                render={({ field: { onChange, onBlur, value } }) => (
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.alignItemsCenter,
-                      styles.inputField,
-                      { paddingHorizontal: 10, marginTop: "5%" },
-                    ]}
-                  >
-                    <TextInput
-                      style={[
-                        Layout.fullWidth,
-                        Layout.justifyContentCenter,
-                        Fonts.textCenter,
-                        Fonts.fontSizeExtraSmall,
-                        {
-                          color: Colors.inputFieldTextColor,
-                          textAlign: "left",
-                          paddingLeft: "0%",
-                          top: ".6%",
-                        },
-                      ]}
-                      placeholder="Enter referral code (optional)"
-                      placeholderTextColor="#94939B"
-                      onChangeText={onChange}
-                      onBlur={onBlur}
-                    />
-                  </View>
-                )}
-                name="referralCode"
-              />
-            </View>
-          ) : (
-            <View style={{ marginTop: "4%" }}>
-              {/* Username */}
-              <Controller
-                control={control}
-                rules={{
-                  required: true,
-                  pattern: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i, // Regular expression pattern for username (alphanumeric characters and underscore only)
-                }}
-                render={({ field: { onChange, onBlur, value } }) => (
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.alignItemsCenter,
-                      styles.inputField,
-                      { paddingHorizontal: 10 },
-                    ]}
-                  >
-                    <TextInput
-                      style={[
-                        Layout.fullWidth,
-                        Layout.justifyContentCenter,
-                        Fonts.textCenter,
-                        Fonts.fontSizeExtraSmall,
-                        {
-                          color: Colors.inputFieldTextColor,
-                          textAlign: "left",
-                          paddingLeft: "0%",
-                          top: ".6%",
-                        },
-                      ]}
-                      placeholder="Username"
-                      placeholderTextColor="#94939B"
-                      onBlur={onBlur}
-                      onChangeText={onChange}
-                      // value={value}
-                    />
-                  </View>
-                )}
-                name="username"
-              />
-              {/* {errors.username && <Text style={{ color: 'red', marginTop: '2%', marginLeft: '1%' }}>This is required.</Text>} */}
-              {errors.username && errors.username.type === "required" && (
-                <Text
-                  style={{ color: "red", marginTop: "2%", marginLeft: "1%" }}
-                >
-                  This is required.
-                </Text>
-              )}
-              {errors.username && errors.username.type === "pattern" && (
-                <Text
-                  style={{ color: "red", marginTop: "2%", marginLeft: "1%" }}
-                >
-                  Invalid username. Only alphanumeric characters and underscores
-                  are allowed.
-                </Text>
-              )}
 
-              {/* Password */}
-              <Controller
-                control={control}
-                rules={{
-                  required: true,
-                }}
-                render={({ field: { onChange, onBlur, value } }) => (
-                  <View
+                {/* Password */}
+                <Controller
+                  control={control}
+                  rules={{
+                    required: true,
+                  }}
+                  render={({ field: { onChange, onBlur, value } }) => (
+                    <View
+                      style={[
+                        Layout.display,
+                        Layout.row,
+                        Layout.alignItemsCenter,
+                        styles.inputField,
+                        { paddingHorizontal: 10, marginTop: "5%" },
+                      ]}
+                    >
+                      <TextInput
+                        style={[
+                          Layout.fullWidth,
+                          Layout.justifyContentCenter,
+                          Fonts.textCenter,
+                          Fonts.fontSizeExtraSmall,
+                          {
+                            color: Colors.inputFieldTextColor,
+                            textAlign: "left",
+                            paddingLeft: "0%",
+                            top: ".6%",
+                          },
+                        ]}
+                        placeholder="Password"
+                        placeholderTextColor="#94939B"
+                        secureTextEntry={true}
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        // value={value}
+                      />
+                    </View>
+                  )}
+                  name="password"
+                />
+                {errors.password && (
+                  <Text
+                    style={{ color: "red", marginTop: "2%", marginLeft: "1%" }}
+                  >
+                    This is required.
+                  </Text>
+                )}
+              </View>
+            )}
+            <View style={{ marginTop: "5%" }}>
+              {loginMode === "UserName and Password" ? (
+                <TouchableOpacity onPress={() => navigation.navigate("Forgot")}>
+                  <Text
                     style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.alignItemsCenter,
-                      styles.inputField,
-                      { paddingHorizontal: 10, marginTop: "5%" },
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightRegular,
+                      { color: Colors.buttonTextColor },
                     ]}
                   >
-                    <TextInput
-                      style={[
-                        Layout.fullWidth,
-                        Layout.justifyContentCenter,
-                        Fonts.textCenter,
-                        Fonts.fontSizeExtraSmall,
-                        {
-                          color: Colors.inputFieldTextColor,
-                          textAlign: "left",
-                          paddingLeft: "0%",
-                          top: ".6%",
-                        },
-                      ]}
-                      placeholder="Password"
-                      placeholderTextColor="#94939B"
-                      secureTextEntry={true}
-                      onBlur={onBlur}
-                      onChangeText={onChange}
-                      // value={value}
-                    />
-                  </View>
-                )}
-                name="password"
-              />
-              {errors.password && (
-                <Text
-                  style={{ color: "red", marginTop: "2%", marginLeft: "1%" }}
-                >
-                  This is required.
-                </Text>
-              )}
+                    Forgot password?
+                  </Text>
+                </TouchableOpacity>
+              ) : null}
             </View>
-          )}
-          <View style={{ marginTop: "5%" }}>
-            {loginMode === "UserName and Password" ? (
-              <TouchableOpacity onPress={() => navigation.navigate("Forgot")}>
+
+            <View style={{ marginTop: "1%" }}>
+              <TouchableOpacity
+                onPress={() =>
+                  setLoginMode(
+                    loginMode === "Mobile" ? "UserName and Password" : "Mobile"
+                  )
+                }
+              >
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
@@ -393,138 +433,140 @@ const Loginscreen = () => {
                     { color: Colors.buttonTextColor },
                   ]}
                 >
-                  Forgot password?
+                  {loginMode === "Mobile"
+                    ? "Login with Username & Password"
+                    : "Login with phone number"}
                 </Text>
               </TouchableOpacity>
-            ) : null}
-          </View>
-
-          <View style={{ marginTop: "1%" }}>
-            <TouchableOpacity
-              onPress={() =>
-                setLoginMode(
-                  loginMode === "Mobile" ? "UserName and Password" : "Mobile"
-                )
-              }
+            </View>
+            <View>
+              <View>
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { marginTop: "6%" },
+                  ]}
+                >
+                  <TouchableOpacity onPress={handleToggle} activeOpacity={0.8}>
+                    <View
+                      style={[
+                        styles.checkbox,
+                        isChecked && styles.checkboxChecked,
+                      ]}
+                    >
+                      {isChecked && (
+                        <Ionicons
+                          name="checkmark-outline"
+                          size={18}
+                          color="black"
+                        />
+                      )}
+                    </View>
+                  </TouchableOpacity>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, marginLeft: "4%" },
+                    ]}
+                  >
+                    Get updates on WhatsApp
+                  </Text>
+                </View>
+              </View>
+            </View>
+            <View
+              style={[
+                Layout.row,
+                { marginTop: "10%", justifyContent: "center" },
+              ]}
             >
               <Text
                 style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightRegular,
-                  { color: Colors.buttonTextColor },
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  {
+                    color: Colors.white,
+                    textAlign: "center",
+                    marginRight: "2%",
+                  },
                 ]}
               >
-                {loginMode === "Mobile"
-                  ? "Login with Username & Password"
-                  : "Login with phone number"}
+                By logging in, you agree to
               </Text>
-            </TouchableOpacity>
-          </View>
-          <View>
-            <View>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { marginTop: "6%" },
-                ]}
-              >
-                <TouchableOpacity onPress={handleToggle} activeOpacity={0.8}>
-                  <View
-                    style={[
-                      styles.checkbox,
-                      isChecked && styles.checkboxChecked,
-                    ]}
-                  >
-                    {isChecked && (
-                      <Ionicons
-                        name="checkmark-outline"
-                        size={18}
-                        color="black"
-                      />
-                    )}
-                  </View>
-                </TouchableOpacity>
+              <TouchableOpacity style={{ marginLeft: "2%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, marginLeft: "4%" },
+                    { color: Colors.buttonTextColor },
                   ]}
                 >
-                  Get updates on WhatsApp
+                  T&C
                 </Text>
-              </View>
-            </View>
-          </View>
-          <View
-            style={[Layout.row, { marginTop: "10%", justifyContent: "center" }]}
-          >
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white, textAlign: "center", marginRight: "2%" },
-              ]}
-            >
-              By logging in, you agree to
-            </Text>
-            <TouchableOpacity style={{ marginLeft: "2%" }}>
+              </TouchableOpacity>
               <Text
-                style={[Fonts.fontSizeTiny, { color: Colors.buttonTextColor }]}
-              >
-                T&C
-              </Text>
-            </TouchableOpacity>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                { color: Colors.white, marginRight: "2%" },
-              ]}
-            >
-              and
-            </Text>
-            <TouchableOpacity>
-              <Text
-                style={[Fonts.fontSizeTiny, { color: Colors.buttonTextColor }]}
-              >
-                Privacy policy
-              </Text>
-            </TouchableOpacity>
-          </View>
-          <View style={{ justifyContent: "flex-end" }}>
-            <TouchableOpacity onPress={handleSubmit(loginSubmit)}>
-              <PrimaryGradient
-                styleProp={[
-                  styles.smallBtn,
-                  Layout.justifyContentCenter,
-                  { height: 48, borderRadius: 12, marginTop: "4%" },
+                style={[
+                  Fonts.fontSizeTiny,
+                  { color: Colors.white, marginRight: "2%" },
                 ]}
               >
-                <View
-                  style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
+                and
+              </Text>
+              <TouchableOpacity>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    { color: Colors.buttonTextColor },
+                  ]}
                 >
-                  <Text
+                  Privacy policy
+                </Text>
+              </TouchableOpacity>
+            </View>
+            <View style={{ justifyContent: "flex-end" }}>
+              <TouchableOpacity onPress={handleSubmit(loginSubmit)}>
+                <PrimaryGradient
+                  styleProp={[
+                    styles.smallBtn,
+                    Layout.justifyContentCenter,
+                    { height: 48, borderRadius: 12, marginTop: "4%" },
+                  ]}
+                >
+                  <View
                     style={[
-                      Layout.textAlignCenter,
-                      Fonts.fontSizeExtraSmall,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.homeScreenSmallBtnText },
+                      Layout.display,
+                      Layout.row,
+                      Layout.alignItemsCenter,
                     ]}
                   >
-                    LOGIN
-                  </Text>
-                  <AntDesign
-                    name="arrowright"
-                    size={20}
-                    style={{ marginLeft: "2%" }}
-                  />
-                </View>
-              </PrimaryGradient>
-            </TouchableOpacity>
-          </View>
-        </ScrollView>
-      </View>
+                    <Text
+                      // style={[
+                      //   Layout.textAlignCenter,
+                      //   Fonts.fontSizeExtraSmall,
+                      //   Fonts.fontWeightLarge,
+                      //   { color: Colors.homeScreenSmallBtnText },
+                      // ]}
+                      style={[
+                        Fonts.fontSizeRegular,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.homeScreenSmallBtnText },
+                      ]}
+                    >
+                      LOGIN
+                    </Text>
+                    <AntDesign
+                      name="arrowright"
+                      size={20}
+                      style={{ marginLeft: "2%",top:-1 }}
+                    />
+                  </View>
+                </PrimaryGradient>
+              </TouchableOpacity>
+            </View>
+          </ScrollView>
+        </View>
+      )}
     </View>
   );
 };
@@ -532,6 +574,12 @@ const Loginscreen = () => {
 export default Loginscreen;
 
 const styles = StyleSheet.create({
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  },
   inputField: {
     height: 48,
     borderWidth: 1,

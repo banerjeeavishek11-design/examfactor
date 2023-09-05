@@ -13,6 +13,7 @@ import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { useNavigation } from "@react-navigation/native";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
+import { ScrollView } from "react-native-gesture-handler";
 
 const GatVoucherBottomSheet = (props) => {
   const { setGetVoucherBottomSheetVisible, getVoucherBottomSheetVisible } =
@@ -64,101 +65,102 @@ const GatVoucherBottomSheet = (props) => {
                 Enter your email ID to get the Amazon Voucher worth Rs. 150
               </Text>
             </View>
-            <View>
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  styles.inputField,
-                  { paddingHorizontal: 12, marginTop: "5%" },
-                ]}
-              >
-                <TextInput
+            <ScrollView contentContainerStyle={{ paddingBottom: "10%" }}>
+              <View>
+                <View
                   style={[
-                    Layout.fullWidth,
-                    Layout.justifyContentCenter,
-                    Fonts.textCenter,
-                    Fonts.fontSizeExtraSmall,
-                    {
-                      color: Colors.inputFieldTextColor,
-                      textAlign: "left",
-                      paddingLeft: "0%",
-                      top: ".6%",
-                    },
+                    Layout.display,
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    styles.inputField,
+                    { paddingHorizontal: 12, marginTop: "5%" },
                   ]}
-                  placeholder="Email*"
-                  placeholderTextColor="#94939B"
-                  // value={email}
-                  // onChangeText={handleEmailChange}
-                />
-              </View>
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  styles.inputField,
-                  { paddingHorizontal: 12, marginTop: "5%" },
-                ]}
-              >
-                <TextInput
+                >
+                  <TextInput
+                    style={[
+                      Layout.fullWidth,
+                      Layout.justifyContentCenter,
+                      Fonts.textCenter,
+                      Fonts.fontSizeExtraSmall,
+                      {
+                        color: Colors.inputFieldTextColor,
+                        textAlign: "left",
+                        paddingLeft: "0%",
+                        top: ".6%",
+                      },
+                    ]}
+                    placeholder="Email*"
+                    placeholderTextColor="#94939B"
+                    // value={email}
+                    // onChangeText={handleEmailChange}
+                  />
+                </View>
+                <View
                   style={[
-                    Layout.fullWidth,
-                    Layout.justifyContentCenter,
-                    Fonts.textCenter,
-                    Fonts.fontSizeExtraSmall,
-                    {
-                      color: Colors.inputFieldTextColor,
-                      textAlign: "left",
-                      paddingLeft: "0%",
-                      top: ".6%",
-                    },
+                    Layout.display,
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    styles.inputField,
+                    { paddingHorizontal: 12, marginTop: "5%" },
                   ]}
-                  placeholder="Delivery address*"
-                  placeholderTextColor="#94939B"
-                  // value={email}
-                  // onChangeText={handleEmailChange}
-                />
-              </View>
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  styles.inputField,
-                  { paddingHorizontal: 12, marginTop: "5%" },
-                ]}
-              >
-                <TextInput
+                >
+                  <TextInput
+                    style={[
+                      Layout.fullWidth,
+                      Layout.justifyContentCenter,
+                      Fonts.textCenter,
+                      Fonts.fontSizeExtraSmall,
+                      {
+                        color: Colors.inputFieldTextColor,
+                        textAlign: "left",
+                        paddingLeft: "0%",
+                        top: ".6%",
+                      },
+                    ]}
+                    placeholder="Delivery address*"
+                    placeholderTextColor="#94939B"
+                    // value={email}
+                    // onChangeText={handleEmailChange}
+                  />
+                </View>
+                <View
                   style={[
-                    Layout.fullWidth,
-                    Layout.justifyContentCenter,
-                    Fonts.textCenter,
-                    Fonts.fontSizeExtraSmall,
-                    {
-                      color: Colors.inputFieldTextColor,
-                      textAlign: "left",
-                      paddingLeft: "0%",
-                      top: ".6%",
-                      height: 100,
-                    },
+                    Layout.display,
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    styles.inputField,
+                    { paddingHorizontal: 12, marginTop: "5%" },
                   ]}
-                  placeholder="Please help us with write your valuable feedback for our app*"
-                  placeholderTextColor="#94939B"
-                  multiline={true}
-                  // value={email}
-                  // onChangeText={handleEmailChange}
-                />
+                >
+                  <TextInput
+                    style={[
+                      Layout.fullWidth,
+                      Layout.justifyContentCenter,
+                      Fonts.textCenter,
+                      Fonts.fontSizeExtraSmall,
+                      {
+                        color: Colors.inputFieldTextColor,
+                        textAlign: "left",
+                        paddingLeft: "0%",
+                        top: ".6%",
+                        height: 100,
+                      },
+                    ]}
+                    placeholder="Please help us with write your valuable feedback for our app*"
+                    placeholderTextColor="#94939B"
+                    multiline={true}
+                    // value={email}
+                    // onChangeText={handleEmailChange}
+                  />
+                </View>
               </View>
-            </View>
-
+            </ScrollView>
             <View style={{ marginTop: "10%", marginBottom: "10%" }}>
-              <TouchableOpacity onPress={() => navigation.navigate("Category")}>
+              <TouchableOpacity onPress={() => navigation.navigate("")}>
                 <PrimaryGradient styleProp={[styles.button]}>
                   <Text
                     style={[
-                      Fonts.fontSizeTiny,
+                      Fonts.fontSizeRegular,
                       Fonts.fontWeightLarge,
                       { color: Colors.homeScreenSmallBtnText },
                     ]}

@@ -41,41 +41,60 @@ const ReferandearnBottomsheet = (props) => {
   };
 
   const getChooseYourGoal = async () => {
-    try {
-      const accessToken = await AsyncStorage.getItem("accessToken");
-      let chooseYourGoalData = await getChooseYourGoalDataByToken(accessToken);
-      // console.log('chooseYourGoalData',chooseYourGoalData.data[1].exams[0].subjects)   
-      dispatch(showChooseYourGoalData(chooseYourGoalData.data));
-    } catch (error) {
-      console.log("consolefromCategoryforallgoal", error);
-    }
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getChooseYourGoalDataByToken(accessToken)
+      .then((res) => {
+        dispatch(showChooseYourGoalData(res.data));
+      })
+      .catch((error) => {
+        console.log("consolefromCategoryforallgoal", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
+      });
   };
 
-const createPayloadForSetGoal = (setGoal)=>{
-let selectedGoal = setGoal.exams[0].subjects.map((sub)=>{
-  let obj =  {
-    subjectId:sub.subjectId,
-    subject:sub.displayValue
-  }
-  return obj;
-})
-setGoal.exams[0].subjects = selectedGoal;
-return setGoal;
-}
+  const createPayloadForSetGoal = (setGoal) => {
+    let selectedGoal = setGoal.exams[0].subjects.map((sub) => {
+      let obj = {
+        subjectId: sub.subjectId,
+        subject: sub.displayValue,
+      };
+      return obj;
+    });
+    setGoal.exams[0].subjects = selectedGoal;
+    return setGoal;
+  };
 
   const setChangesGoal = async (chooseGoal) => {
-    console.log('xaddadad',createPayloadForSetGoal(chooseGoal).exams[0].subjects)
+    console.log(
+      "xaddadad",
+      createPayloadForSetGoal(chooseGoal).exams[0].subjects
+    );
     // console.log('chooseGoal',chooseGoal[0].subjects)
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
-      await saveGoalsByStudent(accessToken, createPayloadForSetGoal(chooseGoal));
+      await saveGoalsByStudent(
+        accessToken,
+        createPayloadForSetGoal(chooseGoal)
+      );
       // setchangeYourCategoryBottomsheetVisible(false);
     } catch (error) {
       console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+      }
     }
     setchangeYourCategoryBottomsheetVisible(false);
   };
-
 
   return (
     <View style={styles.container}>
@@ -144,27 +163,27 @@ return setGoal;
                         onPress={() =>
                           setChangesGoal(
                             {
-                            categoryId: ele.categoryId,
-                            categoryName: ele.displayValue,
-                            exams: [
-                              {
-                                examId: item.examId,
-                                exam: item.displayValue,
-                                subjects: [...item.subjects],
-                              },
-                            ],
-                          }
-                          // {
-                          //   categoryId: ele.categoryId,
-                          //   categoryName: ele.displayValue,
-                          //   exams: [
-                          //     {
-                          //       examId: item.examId,
-                          //       exam: item.displayValue,
-                          //       subjects: [item.subjects],
-                          //     },
-                          //   ],
-                          // }
+                              categoryId: ele.categoryId,
+                              categoryName: ele.displayValue,
+                              exams: [
+                                {
+                                  examId: item.examId,
+                                  exam: item.displayValue,
+                                  subjects: [...item.subjects],
+                                },
+                              ],
+                            }
+                            // {
+                            //   categoryId: ele.categoryId,
+                            //   categoryName: ele.displayValue,
+                            //   exams: [
+                            //     {
+                            //       examId: item.examId,
+                            //       exam: item.displayValue,
+                            //       subjects: [item.subjects],
+                            //     },
+                            //   ],
+                            // }
                           )
                         }
                         icon={

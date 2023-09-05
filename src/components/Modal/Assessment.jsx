@@ -58,7 +58,8 @@ const Questions = (props) => {
       "#formula": {
         // "background-color": "#09070E",
         color: "white",
-        // padding: 8,
+        fontFamily: 'Poppins-SemiBold',
+        fontSize:24,
       },
     },
     jax: ["input/MathML"],
@@ -103,10 +104,14 @@ const Questions = (props) => {
         setAssessmentInstruction(res.data.assessmentSections);
       })
       .catch((error) => {
-        if (error.response.status === 401) {
-          navigation.navigate("Login");
-        }
         console.log("assessmentInstructionError", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
       });
   };
   //OpenQuestionGridBottomsheet
@@ -117,9 +122,11 @@ const Questions = (props) => {
   const allQuestionsContent = () => {
     let data = sectionQustions[currentQuestionIndex].questionContents
       .map((ele) => ele.data)
-      .join();
+      .join(",");
+    data = data.replace(/,/g, "");
     return data;
   };
+
   //saveQuestionsButton
   const saveAndNextQuestion = async (status, currentIndex) => {
     const updatedSectionQuestions = [...sectionQustions];
@@ -174,14 +181,17 @@ const Questions = (props) => {
     };
     await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
       .then((res) => {
-        console.log("responseafterpost", res.data);
-        dispatch(storeAssessmentSubmitData(res.data))
+        dispatch(storeAssessmentSubmitData(res.data));
         navigation.navigate("FinishTestSuccess");
         answers = [];
       })
       .catch((error) => {
         if (error.response.status === 401) {
-          navigation.navigate("Login"); 
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
         }
         console.log("submitAssessment", error);
       });
@@ -408,58 +418,66 @@ const Questions = (props) => {
           {sectionQustions &&
             sectionQustions[currentQuestionIndex].optionChoices.map(
               (item, index) =>
-                item.answerChoiceContents.map((ele) => (
-                  <TouchableOpacity
-                    key={index}
-                    onPress={() => handleClick(item.id)}
-                    style={{ marginTop: "0%" }}
-                  >
-                    <View
-                      style={[
-                        styles.SectionStyle,
-                        {
-                          borderColor: isRadioSelected(item.id)
-                            ? "#27D4FA"
-                            : "1px solid rgba(255, 255, 255, 0.2);",
-                        },
-                      ]}
+                item.answerChoiceContents.map((ele) => {
+                  // Remove commas from ele.data
+                  const dataWithoutCommas = ele.data.replace(/,/g, "");
+                  return (
+                    <TouchableOpacity
+                      key={index}
+                      onPress={() => handleClick(item.id)}
+                      style={{ marginTop: "0%" }}
                     >
-                      <View style={[Layout.rowHCenter]}>
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            { color: Colors.white, flex: 1, marginLeft: "5%" },
-                          ]}
-                        >
-                          {index === 0
-                            ? "A"
-                            : index === 1
-                            ? "B"
-                            : index === 2
-                            ? "C"
-                            : "D"}
-                        </Text>
-                        <View
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightSmall,
-                            {
-                              color: Colors.white,
-                              flex: 11,
-                            },
-                          ]}
-                        >
-                          <MathJax
-                            mathJaxOptions={mmlOptions}
-                            html={ele.data}
-                            style={[mathjaxStyles.mathjaxContainer]}
-                          />
+                      <View
+                        style={[
+                          styles.SectionStyle,
+                          {
+                            borderColor: isRadioSelected(item.id)
+                              ? "#27D4FA"
+                              : "1px solid rgba(255, 255, 255, 0.2);",
+                          },
+                        ]}
+                      >
+                        <View style={[Layout.rowHCenter]}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              {
+                                color: Colors.white,
+                                flex: 1,
+                                marginLeft: "5%",
+                              },
+                            ]}
+                          >
+                            {index === 0
+                              ? "A"
+                              : index === 1
+                              ? "B"
+                              : index === 2
+                              ? "C"
+                              : "D"}
+                          </Text>
+                          <View
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                flex: 11,
+                              },
+                            ]}
+                          >
+                            <MathJax
+                              mathJaxOptions={mmlOptions}
+                              html={dataWithoutCommas}
+                              style={[mathjaxStyles.mathjaxContainer]}
+                            />
+                          </View>
                         </View>
                       </View>
-                    </View>
-                  </TouchableOpacity>
-                ))
+                    </TouchableOpacity>
+                  );
+                })
             )}
           <FinishAssessmentBottomSheet
             finishAssessmentBottomSheet={finishAssessmentBottomSheet}
@@ -492,7 +510,7 @@ const Questions = (props) => {
             padding: "2%",
             paddingLeft: "1%",
             paddingRight: "1%",
-            height: 150,
+            height: 130,
           }}
         >
           <View style={[Layout.row, Layout.justifyContentBetween]}>
@@ -688,6 +706,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "#DDDDDD",
     padding: 10,
+    // fontFamily
+    // fontSize
   },
   button: {
     backgroundColor: Colors.buttonBackgroundColor,

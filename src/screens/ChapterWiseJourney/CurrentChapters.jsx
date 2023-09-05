@@ -118,6 +118,7 @@ const CurrentChapters = () => {
           index: 0,
           routes: [{ name: "Login" }],
         });
+        AsyncStorage.removeItem("accessToken")
       }
     }
   };

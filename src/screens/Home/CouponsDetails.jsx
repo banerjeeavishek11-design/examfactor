@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image } from "react-native";
+import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useEffect, useState } from "react";
 import { Colors } from "../../theme/Variables";
@@ -16,6 +16,7 @@ const CouponsDetails = () => {
   const route = useRoute();
   const { couponCode } = route.params;
   const [showCouponDetails, setShowCouponDetails] = useState({});
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     getCouponByCode();
@@ -36,107 +37,71 @@ const CouponsDetails = () => {
     await getCouponByCouponCode(accessToken, couponCode)
       .then((res) => {
         setShowCouponDetails(res.data);
+        setIsLoading(false);
       })
       .catch((error) => {
+        console.log("coupon details error", error);
         if (error.response.status === 401) {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
           });
+          AsyncStorage.removeItem("accessToken");
         }
       });
   };
 
   return (
     <View style={[Layout.container]}>
-      <View style={[Layout.paddingForFullScreen, { paddingBottom: "1%" }]}>
-        <View
-          style={[
-            Layout.row,
-            Layout.justifyContentBetween,
-            Layout.alignItemsCenter,
-            { display: "flex" },
-          ]}
-        >
-          <TouchableOpacity onPress={backToHomeScreen}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
-            >
-              <Image
-                style={{ width: 7, height: 11, top: "-1%" }}
-                source={Images.header.backArrow}
-                resizeMode={"contain"}
-              />
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: "10%" },
-                ]}
-              >
-                {showCouponDetails.code}
-              </Text>
-            </View>
-          </TouchableOpacity>
+      {isLoading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator size="large" color="white" />
         </View>
-      </View>
-      <ScrollView>
-        <View style={[Layout.paddingForFullScreen]}>
-          <LinearGradient
-            start={{ x: 0.0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            colors={["#FF575F", "#D63BB3", "#954BCF"]}
-            style={styles.offersCard}
-          >
+      ) : (
+        <View style={{ flex: 1 }}>
+          <View style={[Layout.paddingForFullScreen, { paddingBottom: "1%" }]}>
             <View
-              style={[Layout.display, Layout.row, Layout.justifyContentBetween]}
+              style={[
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+                { display: "flex" },
+              ]}
             >
-              <Image
-                source={require("../../theme/assets/images/percentage.png")}
-                style={{ width: 20, height: 20 }}
-              />
-              <View style={{ width: "85%" }}>
+              <TouchableOpacity onPress={backToHomeScreen}>
                 <View
                   style={[
-                    Layout.display,
                     Layout.row,
-                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { display: "flex" },
                   ]}
                 >
+                  <Image
+                    style={{ width: 7, height: 11, top: "-1%" }}
+                    source={Images.header.backArrow}
+                    resizeMode={"contain"}
+                  />
                   <Text
                     style={[
-                      Fonts.fontSizeTiny,
+                      Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.white },
+                      { color: Colors.streakTextColor, marginLeft: "10%" },
                     ]}
                   >
                     {showCouponDetails.code}
                   </Text>
-                  <Image
-                    source={require("../../theme/assets/images/copy.png")}
-                    style={{ width: 20, height: 20 }}
-                  />
                 </View>
-                <View style={{ width: "85%", marginTop: "2%" }}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    Get {showCouponDetails.discountValue?.discountValue}% on
-                    total payable bill up to Rs.{" "}
-                    {showCouponDetails.discountValue?.minimumCartValue}
-                  </Text>
-                </View>
-              </View>
+              </TouchableOpacity>
             </View>
-          </LinearGradient>
-
-          {subjectType.PRODUCT_PURCHASED.card.map((item, id) => (
-            <TouchableOpacity key={item.id}>
-              <View style={styles.card}>
+          </View>
+          <ScrollView>
+            <View style={[Layout.paddingForFullScreen]}>
+              <LinearGradient
+                start={{ x: 0.0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                colors={["#FF575F", "#D63BB3", "#954BCF"]}
+                style={styles.offersCard}
+              >
                 <View
                   style={[
                     Layout.display,
@@ -144,82 +109,140 @@ const CouponsDetails = () => {
                     Layout.justifyContentBetween,
                   ]}
                 >
-                  <View style={{ width: "60%" }}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      {item.content}
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.streakTextColor, marginTop: "5%" },
-                      ]}
-                    >
-                      {item.duration}
-                    </Text>
+                  <Image
+                    source={require("../../theme/assets/images/percentage.png")}
+                    style={{ width: 20, height: 20 }}
+                  />
+                  <View style={{ width: "85%" }}>
                     <View
                       style={[
                         Layout.display,
                         Layout.row,
-                        Layout.alignItemsCenter,
-                        { marginTop: "5%" },
+                        Layout.justifyContentBetween,
                       ]}
                     >
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.white },
+                        ]}
+                      >
+                        {showCouponDetails.code}
+                      </Text>
                       <Image
-                        style={{ width: 14, height: 14, marginRight: "5%" }}
-                        source={Images.header.coin}
-                        resizeMode={"contain"}
+                        source={require("../../theme/assets/images/copy.png")}
+                        style={{ width: 20, height: 20 }}
                       />
+                    </View>
+                    <View style={{ width: "85%", marginTop: "2%" }}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightLarge,
-                          {
-                            color: Colors.coinTextColor,
-                            marginRight: "4%",
-                            marginLeft: "-2%",
-                          },
+                          { color: Colors.white },
                         ]}
                       >
-                        90
-                      </Text>
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.white, marginRight: "4%" },
-                        ]}
-                      >
-                        or
-                      </Text>
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          {
-                            color: Colors.white,
-                            marginRight: "4%",
-                            marginLeft: 0,
-                          },
-                        ]}
-                      >
-                        ₹90
+                        Get {showCouponDetails.discountValue?.discountValue}% on
+                        total payable bill up to Rs.{" "}
+                        {showCouponDetails.discountValue?.minimumCartValue}
                       </Text>
                     </View>
                   </View>
-                  <Image source={{ uri: item.image }} style={styles.image} />
                 </View>
-              </View>
-            </TouchableOpacity>
-          ))}
+              </LinearGradient>
+
+              {subjectType.PRODUCT_PURCHASED.card.map((item, id) => (
+                <TouchableOpacity key={item.id}>
+                  <View style={styles.card}>
+                    <View
+                      style={[
+                        Layout.display,
+                        Layout.row,
+                        Layout.justifyContentBetween,
+                      ]}
+                    >
+                      <View style={{ width: "60%" }}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.white },
+                          ]}
+                        >
+                          {item.content}
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.streakTextColor, marginTop: "5%" },
+                          ]}
+                        >
+                          {item.duration}
+                        </Text>
+                        <View
+                          style={[
+                            Layout.display,
+                            Layout.row,
+                            Layout.alignItemsCenter,
+                            { marginTop: "5%" },
+                          ]}
+                        >
+                          <Image
+                            style={{ width: 14, height: 14, marginRight: "5%" }}
+                            source={Images.header.coin}
+                            resizeMode={"contain"}
+                          />
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              {
+                                color: Colors.coinTextColor,
+                                marginRight: "4%",
+                                marginLeft: "-2%",
+                              },
+                            ]}
+                          >
+                            90
+                          </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.white, marginRight: "4%" },
+                            ]}
+                          >
+                            or
+                          </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              {
+                                color: Colors.white,
+                                marginRight: "4%",
+                                marginLeft: 0,
+                              },
+                            ]}
+                          >
+                            ₹90
+                          </Text>
+                        </View>
+                      </View>
+                      <Image
+                        source={{ uri: item.image }}
+                        style={styles.image}
+                      />
+                    </View>
+                  </View>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </ScrollView>
         </View>
-      </ScrollView>
+      )}
     </View>
   );
 };
@@ -237,6 +260,12 @@ const styles = StyleSheet.create({
     // marginTop: '5%',
     padding: "4%",
     elevation: 5,
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   card: {
     backgroundColor: "#222230",

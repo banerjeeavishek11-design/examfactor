@@ -40,6 +40,7 @@ const FinishAssessmentBottomSheet = (props) => {
   let markedAndAnswered = sectionQustions.filter(
     (ele) => ele.status === "SAVE_AND_MARK_FOR_REVIEW"
   );
+  let notVisited = sectionQustions.filter((ele) => !ele.status);
   return (
     <View style={styles.container}>
       <Modal
@@ -224,7 +225,7 @@ const FinishAssessmentBottomSheet = (props) => {
                       { color: Colors.white },
                     ]}
                   >
-                    1
+                    {notVisited.length}
                   </Text>
                 </View>
               </View>
@@ -323,7 +324,7 @@ const FinishAssessmentBottomSheet = (props) => {
                 >
                   <Text
                     style={[
-                      Fonts.fontSizeTiny,
+                      Fonts.fontSizeRegular,
                       Fonts.fontWeightLarge,
                       { color: Colors.homeScreenSmallBtnText },
                     ]}

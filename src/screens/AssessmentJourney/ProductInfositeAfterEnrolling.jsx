@@ -122,6 +122,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
       .then((res) => {
         setProductInfo(res.data);
         setIsLoading(false);
+        // console.log("productInfo",productInfo)
       })
       .catch((error) => {
         if (error.response.status === 401) {

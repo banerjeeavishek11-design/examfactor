@@ -78,17 +78,21 @@ const Home = () => {
   };
 
   const getCouponDetailsByToken = async () => {
-    // try {
-    //  
-    //   let couponDetails = await getCouponDetails(accessToken);
-    //   setCouponsDetails(couponDetails.data.content);
-    // } catch (error) {
-    //   console.log("consolefromHomeForCoupons", error);
-    // }
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await getCouponDetails(accessToken).then((res)=>{
-      setCouponsDetails(res.data.content);
-    }).catch((error)=>{})
+    await getCouponDetails(accessToken)
+      .then((res) => {
+        setCouponsDetails(res.data.content);
+      })
+      .catch((error) => {
+        console.log("consolefromHomeForCoupons", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
+      });
   };
 
   return (
@@ -262,8 +266,9 @@ const Home = () => {
             style={[
               styles.scholarshipTestcard,
               Layout.fullWidth,
-              Layout.autoHeight,
+              // Layout.autoHeight,
               Layout.paddingForCard,
+              { minHeight: 104 },
             ]}
           >
             <View style={styles.backgroundContainerBatch}>
@@ -285,7 +290,7 @@ const Home = () => {
               </Text>
             </View>
             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-              <View style={[{ width: "72%" }]}>
+              <View style={[{ width: "68%" }]}>
                 <Text
                   style={[
                     Fonts.fontSizeLarge,
@@ -314,7 +319,7 @@ const Home = () => {
                   earn a discount coupon
                 </Text>
               </View>
-              <View style={[{ width: "25%" }]}>
+              <View style={[{ width: "35%" }]}>
                 <TouchableOpacity
                   style={[styles.button]}
                   onPress={() => navigation.navigate("")}
@@ -376,8 +381,9 @@ const Home = () => {
             style={[
               styles.daystreakView,
               Layout.fullWidth,
-              Layout.autoHeight,
+              // Layout.autoHeight,
               Layout.paddingForCard,
+              { minHeight: 192 },
             ]}
           >
             <View style={styles.backgroundContainer}>
@@ -472,14 +478,16 @@ const Home = () => {
               style={[
                 Fonts.fontSizeSmall,
                 Fonts.fontWeightSmall,
-                { color: Colors.white, marginTop: "5%" },
+                {
+                  color: Colors.white,
+                  marginTop: "5%",
+                  opacity: Opacity.opacity,
+                },
               ]}
             >
               Daily Goal: Practice for 10 mins or attempt 5 questions
             </Text>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { marginTop: "5%" }]}
-            >
+            <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
               <Image
                 style={{ width: 20, height: 20, marginRight: "5%" }}
                 source={Images.header.coin}
@@ -489,7 +497,7 @@ const Home = () => {
                 style={[
                   Fonts.fontSizeSmall,
                   Fonts.fontWeightSmall,
-                  { color: Colors.white },
+                  { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
                 Earn 50 coins on 7 day streak
@@ -617,7 +625,7 @@ const Home = () => {
                     start={{ x: 0.0, y: 0 }}
                     end={{ x: 1, y: 1 }}
                     colors={["#FF575F", "#D63BB3", "#954BCF"]}
-                    style={{ borderRadius: 16 }}
+                    style={{ borderRadius: 16, minHeight: 100 }}
                   >
                     <View
                       style={[
@@ -635,7 +643,7 @@ const Home = () => {
                         <View
                           style={[
                             Layout.display,
-                            Layout.row,
+                            Layout.rowHCenter,
                             Layout.justifyContentBetween,
                           ]}
                         >
@@ -914,9 +922,10 @@ const styles = StyleSheet.create({
     left: 12,
   },
   button: {
-    // backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
-    paddingTop: 11,
+    paddingRight: 14,
+    paddingLeft: 14,
+    paddingTop: 10,
     borderRadius: 9,
     alignItems: "center",
   },
@@ -955,7 +964,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
   },
   planCard: {
-    height: 110,
+    height: 103,
     borderRadius: 14,
     marginTop: "8%",
     elevation: 5,
@@ -991,7 +1000,7 @@ const styles = StyleSheet.create({
     zIndex: 5,
   },
   reedemCard: {
-    height: 85,
+    height: 89,
     borderRadius: 14,
     marginTop: "8%",
     elevation: 5,

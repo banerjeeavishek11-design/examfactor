@@ -556,7 +556,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             ]}
           >
             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-              Enroll Now
+              ENROL NOW
             </Text>
           </PrimaryGradient>
         </TouchableOpacity>

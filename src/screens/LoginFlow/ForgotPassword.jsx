@@ -57,7 +57,7 @@ const ForgotPassword = () => {
             style={[
               Fonts.fontSizeRegular,
               Fonts.fontWeightSmall,
-              { color: Colors.white, marginTop: "2%" },
+              { color:Colors.textGray, marginTop: "2%" },
             ]}
           >
             Please enter your email address to get the one time password
@@ -104,17 +104,17 @@ const ForgotPassword = () => {
               <View style={[Layout.row, Layout.alignItemsCenter]}>
                 <Text
                   style={[
-                    Fonts.fontSizeTiny,
+                    Fonts.fontSizeRegular,
                     Fonts.fontWeightLarge,
                     { color: Colors.homeScreenSmallBtnText },
                   ]}
                 >
-                  VERIFY
+                  GET OTP
                 </Text>
                 <AntDesign
                   name="arrowright"
                   size={20}
-                  style={{ marginLeft: "2%" }}
+                  style={{ marginLeft: "2%",top:-1 }}
                 />
               </View>
             </TouchableOpacity>

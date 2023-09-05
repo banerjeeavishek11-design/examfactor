@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-const Timer = ({ totalDuration,goToFinishTestSuccessScreen }) => {
+const Timer = ({ totalDuration,goToFinishTestSuccessScreen, }) => {
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(totalDuration -1);
   const [seconds, setSeconds] = useState(59);
@@ -13,7 +13,9 @@ const Timer = ({ totalDuration,goToFinishTestSuccessScreen }) => {
           if (minutes === 0) {
             if (hours === 0) {
               clearInterval(interval); // Stop the timer
+              
               goToFinishTestSuccessScreen() // submitFuncationCall
+
             } else {
               setHours(hours - 1);
               setMinutes(59);

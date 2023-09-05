@@ -160,31 +160,45 @@ const CategoryScreen = () => {
 
   useEffect(() => {
     getChooseYourGoal();
-    // getStudentSelectedGoal();
   }, []);
 
   const getChooseYourGoal = async () => {
-    try {
-      const accessToken = await AsyncStorage.getItem("accessToken");
-      let chooseYourGoalData = await getChooseYourGoalDataByToken(accessToken);
-      console.log(chooseYourGoalData);
-      dispatch(showChooseYourGoalData(chooseYourGoalData.data));
-    } catch (error) {
-      console.log("consolefromCategoryforallgoal", error);
-      if (error.response.status === 401) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Login" }],
-        });
-      }
-    }
+    // try {
+    //   const accessToken = await AsyncStorage.getItem("accessToken");
+    //   let chooseYourGoalData = await getChooseYourGoalDataByToken(accessToken);
+    //   console.log(chooseYourGoalData);
+    //   dispatch(showChooseYourGoalData(chooseYourGoalData.data));
+    // } catch (error) {
+    //   console.log("consolefromCategoryforallgoal", error);
+    //   if (error.response.status === 401) {
+    //     navigation.reset({
+    //       index: 0,
+    //       routes: [{ name: "Login" }],
+    //     });
+    //   }
+    // }
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getChooseYourGoalDataByToken(accessToken)
+      .then((res) => {
+        dispatch(showChooseYourGoalData(res.data));
+      })
+      .catch((error) => {
+        console.log("consolefromCategoryforallgoal", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
+      });
   };
 
   const storeStudentSelectedGoals = async (chooseGoal) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await saveGoalsByStudent(accessToken, chooseGoal)
       .then((res) => {
-        console.log(res)
+        console.log(res);
         dispatch(
           showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals)
         );

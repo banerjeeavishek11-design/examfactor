@@ -18,33 +18,15 @@ import { Badge, Provider } from "react-native-paper";
 import HTMLView from "react-native-htmlview";
 import { getAssessmentsByAssessmentId } from "../../services/assessmentService";
 
-const data = [
-  { id: 1, text: "This assessment consists of 50 questions and 5 sections." },
-  {
-    id: 2,
-    text: "Each of 4 section consists of total of questions reSpectively. ",
-  },
-  {
-    id: 3,
-    text: "Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.",
-  },
-  { id: 4, text: "No Negative marking" },
-  { id: 5, text: "All questions are of different type" },
-  { id: 6, text: "All answers will be autosaved" },
-];
-
-const htmlContent = `
-<span class=\"ui-provider fz b c d e f g h i j k l m n o p q r s t u v w x y z ab ac ae af ag ah ai aj ak\" dir=\"ltr\">Read the instruction carefully before attempting the questions<br>&#10;This assessment consists of 12 questions and 2 sections.<br>&#10;Each of 2 section consists of total of questions respectively.<br>&#10;Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.&#160;<br>&#10;No negative marking.<br>&#10;All questions are of different type.<br>&#10;All answers will be autosaved.</span>
-`;
-
 const customStyles = {
   p: {
     // Add your custom styles for the span tag here
-    // fontSize: 12,
-    // fontWeight: "400",
+    fontSize: 12,
+    fontWeight: "400",
     color: "white",
     marginTop: "2%",
-    // marginLeft:'2%',
+    textAlign: "left",
+    // marginTop: 0,
   },
   li: {
     color: "white",
@@ -52,6 +34,14 @@ const customStyles = {
   ul: {
     color: "white",
   },
+  ol: {
+    color: "white",
+  },
+  'img[src="https://lh4.googleusercontent.com/OqmT1i0fdOvt0sBMdhW3N6FpI_FRY-4RZSaEycgInNgw-ASoArpxpdHdStkXmHFFOuyEBCJyqd6JqVMaBpmDFO7-CHxvCO24o43HLV8mEH0kujUDnJu4X06MLK056WgWtunCJmPM9EAuPPtNmiTXMKY"]':
+    {
+      maxWidth: 20, // Customize the maximum width
+      height: 20,
+    },
 };
 
 const windowWidth = Dimensions.get("window").width;
@@ -59,7 +49,7 @@ const windowWidth = Dimensions.get("window").width;
 const Instructions = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
-  const { assessmentId, assessmentName,productId } = route.params;
+  const { assessmentId, assessmentName, productId } = route.params;
   const [coinCount, setCoinCount] = useState(200);
   const [isLoading, setIsLoading] = useState(true);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
@@ -79,7 +69,7 @@ const Instructions = ({ navigation }) => {
     navigation.navigate("Coins");
   };
   const openModal = () => {
-    navigation.navigate("CountdownScreen", { assessmentId,productId });
+    navigation.navigate("CountdownScreen", { assessmentId, productId });
   };
 
   const getAssessmentInstructionById = async () => {
@@ -88,15 +78,17 @@ const Instructions = ({ navigation }) => {
       .then((res) => {
         setAssessmentInstruction(res.data.instructions);
         setIsLoading(false);
+        console.log(assessmentInstruction);
       })
       .catch((error) => {
+        console.log("assessmentInstruction", error);
         if (error.response.status === 401) {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
           });
+          AsyncStorage.removeItem("accessToken");
         }
-        console.log("assessmentInstruction", error);
       });
   };
 
@@ -223,114 +215,6 @@ const Instructions = ({ navigation }) => {
                     value={assessmentInstruction}
                     stylesheet={customStyles}
                   />
-
-                  {/* <View style={[Layout.row, { paddingTop: "0%" }]}>
-                  <View style={{ flex: 2 }}>
-                    <View style={[Layout.row, Layout.alignItemsCenter]}>
-                      <Image
-                        style={{ width: 20, height: 20 }}
-                        source={Images.instructions.notAnswered}
-                        resizeMode={"contain"}
-                      />
-                      <Text
-                        style={{
-                          color: Colors.white,
-                          marginLeft: "5%",
-                          opacity: Opacity.opacity,
-                        }}
-                      >
-                        Not answered
-                      </Text>
-                    </View>
-                    <View style={[Layout.row, Layout.alignItemsCenter]}>
-                      <Image
-                        style={{ width: 20, height: 20, marginTop: "6%" }}
-                        source={Images.instructions.notVisited}
-                        resizeMode={"contain"}
-                      />
-                      <Text
-                        style={{
-                          color: Colors.white,
-                          marginLeft: "5%",
-                          marginTop: "6%",
-                          opacity: Opacity.opacity,
-                        }}
-                      >
-                        Not visited
-                      </Text>
-                    </View>
-                    <View style={[Layout.row, Layout.alignItemsCenter]}>
-                      <Image
-                        style={{ width: 20, height: 20, marginTop: "6%" }}
-                        source={Images.instructions.current}
-                        resizeMode={"contain"}
-                      />
-                      <Text
-                        style={{
-                          color: Colors.white,
-                          marginLeft: "5%",
-                          marginTop: "6%",
-                          opacity: Opacity.opacity,
-                        }}
-                      >
-                        Current
-                      </Text>
-                    </View>
-                  </View>
-                  <View style={{ flex: 2 }}>
-                    <View style={[Layout.row, Layout.alignItemsCenter]}>
-                      <Image
-                        style={{ width: 20, height: 20 }}
-                        source={Images.instructions.attempted}
-                        resizeMode={"contain"}
-                      />
-                      <Text
-                        style={{
-                          color: Colors.white,
-                          marginLeft: "5%",
-                          // marginTop: "6%" ,
-                          opacity: Opacity.opacity,
-                        }}
-                      >
-                        Attempted
-                      </Text>
-                    </View>
-                    <View style={[Layout.row, Layout.alignItemsCenter]}>
-                      <Image
-                        style={{ width: 20, height: 20, marginTop: "6%" }}
-                        source={Images.instructions.markedAndAnswered}
-                        resizeMode={"contain"}
-                      />
-                      <Text
-                        style={{
-                          color: Colors.white,
-                          marginLeft: "5%",
-                          marginTop: "6%",
-                          opacity: Opacity.opacity,
-                        }}
-                      >
-                        Marked & answered
-                      </Text>
-                    </View>
-                    <View style={[Layout.row, Layout.alignItemsCenter]}>
-                      <Image
-                        style={{ width: 20, height: 20, marginTop: "6%" }}
-                        source={Images.instructions.marked}
-                        resizeMode={"contain"}
-                      />
-                      <Text
-                        style={{
-                          color: Colors.white,
-                          marginLeft: "5%",
-                          marginTop: "6%",
-                          opacity: Opacity.opacity,
-                        }}
-                      >
-                        Marked
-                      </Text>
-                    </View>
-                  </View>
-                </View> */}
                 </View>
               </ScrollView>
             </View>

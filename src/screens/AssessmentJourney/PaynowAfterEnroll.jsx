@@ -40,13 +40,14 @@ const PaynowAfterEnroll = () => {
         setProductInfo(res.data);
       })
       .catch((error) => {
+        console.log("productError", error);
         if (error.response.status === 401) {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
           });
+          AsyncStorage.removeItem("accessToken");
         }
-        console.log("productError", error);
       });
   };
 
@@ -59,6 +60,13 @@ const PaynowAfterEnroll = () => {
       })
       .catch((error) => {
         console.log("saveOrdersAfterPay", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
       });
   };
 
@@ -69,6 +77,13 @@ const PaynowAfterEnroll = () => {
       })
       .catch((error) => {
         console.log("savePurchasedProductAfterPay", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
       });
   };
 

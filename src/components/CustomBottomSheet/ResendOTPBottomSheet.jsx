@@ -180,7 +180,7 @@ const ResendOTPBottomSheet = (props) => {
               >
                 <Text
                   style={[
-                    Fonts.fontSizeTiny,
+                    Fonts.fontSizeRegular,
                     Fonts.fontWeightLarge,
                     { color: Colors.homeScreenSmallBtnText },
                   ]}

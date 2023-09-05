@@ -46,6 +46,7 @@ export default function ({ FontSize, Colors, FontWeight }: ThemeVariables) {
     },
     fontWeightRegular: {
       fontWeight: FontWeight.regular,
+      fontFamily: 'Poppins-SemiBold',
     },
     fontWeightLarge: {
       // fontWeight: FontWeight.large,

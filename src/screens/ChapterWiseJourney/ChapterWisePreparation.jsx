@@ -52,42 +52,10 @@ const ChapterWisePreparation = () => {
           index: 0,
           routes: [{ name: "Login" }],
         });
+        AsyncStorage.removeItem("accessToken");
       }
     }
   };
-
-  const lockChapters = {
-    chapters: {
-      name: "Physics",
-      buttonDetails: [
-        {
-          id: 1,
-          title: "C1: Electric Current",
-          timeSubTitle: "Estimated time: 12 hours",
-          subTitle: "4 strong & 5 weak areas identified with NEO",
-        },
-        {
-          id: 2,
-          title: "C2: Electric Field",
-          timeSubTitle: "Estimated time: 10 hours",
-          subTitle: "4 strong & 5 weak areas identified with NEO",
-        },
-        {
-          id: 2,
-          title: "C2: Electric Field",
-          timeSubTitle: "Estimated time: 10 hours",
-          subTitle: "4 strong & 5 weak areas identified with NEO",
-        },
-        {
-          id: 2,
-          title: "C2: Electric Field",
-          timeSubTitle: "Estimated time: 10 hours",
-          subTitle: "4 strong & 5 weak areas identified with NEO",
-        },
-      ],
-    },
-  };
-
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
   };
@@ -355,27 +323,27 @@ const ChapterWisePreparation = () => {
 export default ChapterWisePreparation;
 
 const styles = StyleSheet.create({
-    button: {
-      height: 42,
-      borderRadius: 12,
-      backgroundColor: Colors.CardBackgroundColor,
-      paddingLeft: 22,
-      paddingRight: 22,
-      alignItems: "center",
-      justifyContent: "center",
-      margin: 6,
-      marginLeft: 0,
-      marginTop: 0,
-      borderWidth: 1,
-      borderColor: Colors.CardBackgroundColor,
-    },
-    activeButton: {
-      color: Colors.buttonBorderColor,
-    },
-    buttonText: {
-      color: Colors.white,
-      opacity: Opacity.opacity,
-    },
+  button: {
+    height: 42,
+    borderRadius: 12,
+    backgroundColor: Colors.CardBackgroundColor,
+    paddingLeft: 22,
+    paddingRight: 22,
+    alignItems: "center",
+    justifyContent: "center",
+    margin: 6,
+    marginLeft: 0,
+    marginTop: 0,
+    borderWidth: 1,
+    borderColor: Colors.CardBackgroundColor,
+  },
+  activeButton: {
+    color: Colors.buttonBorderColor,
+  },
+  buttonText: {
+    color: Colors.white,
+    opacity: Opacity.opacity,
+  },
   divider: {
     height: 1,
     backgroundColor: "#0B0B18",

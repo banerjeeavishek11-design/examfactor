@@ -2,10 +2,12 @@ import React, { useEffect, useState } from "react";
 import { View } from "react-native";
 import Carousel, { Pagination } from "react-native-snap-carousel";
 import { useTheme } from "../../hooks";
+import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { carouselList } from "../../services/carouselService";
 
 const CarouselCards = () => {
+  const navigation = useNavigation();
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
   const isCarousel = React.useRef(null);
@@ -27,11 +29,21 @@ const CarouselCards = () => {
     //   console.log("carousel", error);
     // }
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await carouselList(accessToken).then((res) => {
-      setSubjecCarouselData(res.data.content);
-    }).catch((error)=>{
-      console.log("carousel", error);
-    })
+    await carouselList(accessToken)
+      .then((res) => {
+        setSubjecCarouselData(res.data.content);
+      })
+      .catch((error) => {
+        console.log("setSubjecCarouselData", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
+        console.log("carousel", error);
+      });
   };
 
   return (

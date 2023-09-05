@@ -21,6 +21,7 @@ import { assessmentType } from "./AssessmentType";
 import { useNavigation } from "@react-navigation/native";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import { useSelector } from "react-redux";
+import LinearGradient from "react-native-linear-gradient";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useDispatch } from "react-redux";
 import { getProductsData } from "../../services/productService";
@@ -32,9 +33,6 @@ const LandingAssesment = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const dispatch = useDispatch();
-  const getProductDataFromReduxForProduct = useSelector(
-    (state) => state.productData.productsDataContainer
-  );
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
@@ -102,7 +100,6 @@ const LandingAssesment = () => {
       )
     );
     dispatch(showProductsData(allRecommendedProduct));
-    // console.log("allRecommendedProduct", allRecommendedProduct);
   };
 
   const getAllProduct = async () => {
@@ -219,7 +216,7 @@ const LandingAssesment = () => {
                   >
                     PRODUCT PURCHASED
                   </Text>
-                  {studentPurchasedProduct.length > 1 ? (
+                  {studentPurchasedProduct.length > 0 ? (
                     <TouchableOpacity onPress={goToRecommendeddScreen}>
                       <View
                         style={[
@@ -259,17 +256,19 @@ const LandingAssesment = () => {
                         Layout.fullHeight,
                         {
                           backgroundColor: Colors.CardBackgroundColor,
-                          height: 94,
+                          height: 100,
                           borderRadius: 14,
                           width: 241,
                           margin: 12,
                           marginTop: 6,
+                          paddingBottom: "4%",
+                          marginBottom: 5,
                           marginLeft: 0,
                         },
                       ]}
                     >
                       <View style={[Layout.row]}>
-                        <View style={[{ width: "50%" }]}>
+                        <View style={[{ width: "60%" }]}>
                           <Text
                             style={[
                               Fonts.fontSizeTiny,
@@ -300,7 +299,7 @@ const LandingAssesment = () => {
                         <View
                           style={[
                             Layout.alignItemsEnd,
-                            { width: "46%", marginTop: "5%" },
+                            { width: "36%", marginTop: "5%" },
                           ]}
                         >
                           <Image
@@ -312,92 +311,97 @@ const LandingAssesment = () => {
                     </TouchableOpacity>
                   ))}
                 </ScrollView>
-
-                <View
-                  style={[
-                    Layout.justifyContentCenter,
-                    Layout.alignItemsCenter,
-                    { marginTop: "3%" },
-                  ]}
-                >
+                <View style={[{ marginTop: "3%" }]}>
                   <TouchableOpacity
-                    style={[
-                      Layout.fullWidth,
-                      Layout.paddingForCard,
-                      {
-                        height: 67,
-                        backgroundColor: Colors.referAndEarnButton,
-                        borderRadius: 16,
-                      },
-                    ]}
                     onPress={() => setreferAndEarnBottomsheetVisible(true)}
                   >
-                    <View
+                    <LinearGradient
+                      start={{ x: 0.0, y: 0.0 }}
+                      end={{ x: 1.0, y: 0.0 }}
+                      colors={["#F0C654", "#F3D678", "#D6BDA6"]}
                       style={[
-                        Layout.row,
-                        Layout.justifyContentBetween,
-                        Layout.alignItemsCenter,
+                        Layout.fullWidth,
+                        Layout.paddingForCard,
+                        {
+                          borderRadius: 16,
+                          height: 67,
+                          paddingTop: "2%",
+                        },
                       ]}
                     >
-                      <Text
-                        style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}
-                      >
-                        Refer & Earn 100 coins
-                      </Text>
-                      <FontAwesome5
-                        name="arrow-right"
-                        color={"black"}
-                        size={20}
-                      />
-                    </View>
-                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
-                      Invite your friends today!
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-                <View style={{ marginTop: "6%" }}>
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.justifyContentBetween,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        Fonts.textUppercase,
-                        { color: Colors.textGray },
-                      ]}
-                    >
-                      RECOMMENDED
-                    </Text>
-                    <TouchableOpacity onPress={goToRecommendedScreen}>
                       <View
                         style={[
-                          Layout.display,
                           Layout.row,
                           Layout.alignItemsCenter,
+                          Layout.justifyContentBetween,
                         ]}
                       >
                         <Text
-                          style={[
-                            Fonts.fontWeightTiny,
-                            Fonts.fontWeightLarge,
-                            { color: Colors.buttonTextColor, marginRight: 5 },
-                          ]}
+                          style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}
                         >
-                          SEE ALL
+                          Refer & Earn 100 coins
                         </Text>
-                        <Image
-                          style={{ width: 7, height: 11 }}
-                          source={Images.assessment.seeAllArrow}
-                          resizeMode="contain"
+                        <FontAwesome5
+                          name="arrow-right"
+                          color={"black"}
+                          size={20}
                         />
                       </View>
-                    </TouchableOpacity>
-                  </View>
+                      <Text
+                        style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}
+                      >
+                        Invite your friends today!
+                      </Text>
+                    </LinearGradient>
+                  </TouchableOpacity>
+                </View>
+
+                <View style={{ marginTop: "6%" }}>
+                  {allRecommendedProduct.length > 0 && (
+                    <View
+                      style={[
+                        Layout.display,
+                        Layout.row,
+                        Layout.justifyContentBetween,
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          Fonts.textUppercase,
+                          { color: Colors.textGray },
+                        ]}
+                      >
+                        RECOMMENDED
+                      </Text>
+
+                      <TouchableOpacity onPress={goToRecommendedScreen}>
+                        <View
+                          style={[
+                            Layout.display,
+                            Layout.row,
+                            Layout.alignItemsCenter,
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontWeightTiny,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.buttonTextColor, marginRight: 5 },
+                            ]}
+                          >
+                            SEE ALL
+                          </Text>
+                          <Image
+                            style={{ width: 7, height: 11 }}
+                            source={Images.assessment.seeAllArrow}
+                            resizeMode="contain"
+                          />
+                        </View>
+                      </TouchableOpacity>
+                    </View>
+                  )}
                 </View>
 
                 <ScrollView horizontal showsHorizontalScrollIndicator={false}>

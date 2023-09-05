@@ -13,6 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Divider } from "react-native-paper";
 // import { TouchableOpacity } from 'react-native-gesture-handler';
+import { PrimaryGradient } from "../../components";
 import { useSelector, useDispatch } from "react-redux";
 import { getViewReportByAssessmentSubmitId } from "../../services/studentService";
 
@@ -28,11 +29,17 @@ const FinishTestSuccess = () => {
     await getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
       .then((res) => {
         let viewReportDetails = res.data;
-        console.log("viewReportDetails", res.data);
         navigation.navigate("ReportScreen", { viewReportDetails });
       })
       .catch((error) => {
         console.log("errorgetingfromfimishtest", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
       });
   };
 
@@ -211,26 +218,17 @@ const FinishTestSuccess = () => {
           </View>
         </View>
         <View style={{ flex: 1, justifyContent: "flex-end" }}>
-          <View
-            style={[
-              Layout.row,
-              Layout.justifyContentBetween,
-              styles.footerContainer,
-            ]}
-          >
+          <View style={[Layout.rowVCenter]}>
             <TouchableOpacity
               style={[
                 styles.previousAndNextBtn,
-                Layout.alignItemsCenter,
-                Layout.row,
-                Layout.justifyContentCenter,
                 { backgroundColor: Colors.categoryScreenbuttonBackgroundColor },
               ]}
               onPress={() => navigation.navigate("HomeTab")}
             >
               <Text
                 style={[
-                  Fonts.fontSizeRegular,
+                  Fonts.fontSizeTiny,
                   Fonts.fontWeightRegular,
                   { color: Colors.buttonTextColor, marginLeft: "6%" },
                 ]}
@@ -242,22 +240,21 @@ const FinishTestSuccess = () => {
             <TouchableOpacity
               style={[
                 styles.previousAndNextBtn,
-                Layout.alignItemsCenter,
-                Layout.row,
-                Layout.justifyContentCenter,
                 { backgroundColor: Colors.buttonBackgroundColor },
               ]}
               onPress={goToReportScreen}
             >
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightRegular,
-                  { color: Colors.black },
-                ]}
-              >
-                View Report
-              </Text>
+              {/* <PrimaryGradient styleProp={[styles.previousAndNextBtn]}> */}
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightRegular,
+                    { color: Colors.homeScreenSmallBtnText },
+                  ]}
+                >
+                  View Report
+                </Text>
+              {/* </PrimaryGradient> */}
             </TouchableOpacity>
           </View>
         </View>

@@ -7,6 +7,7 @@ import { useNavigation } from "@react-navigation/native";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import { ScrollView } from "react-native-gesture-handler";
+import LinearGradient from "react-native-linear-gradient";
 import {
   ReferandearnBottomsheet,
   GetVoucherBottomSheet,
@@ -489,36 +490,40 @@ const Coins = () => {
               </TouchableOpacity>
             </View>
           </View>
-
-          <View style={{ marginTop: "5%" }}>
+          <View style={[{ marginTop: "5%" }]}>
             <TouchableOpacity
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                {
-                  backgroundColor: Colors.referAndEarnButton,
-                  borderRadius: 16,
-                  height: 67,
-                  paddingTop: "2%",
-                },
-              ]}
               onPress={() => setreferAndEarnBottomsheetVisible(true)}
             >
-              <View
+              <LinearGradient
+                start={{ x: 0.0, y: 0.0 }}
+                end={{ x: 1.0, y: 0.0 }}
+                colors={["#F0C654", "#F3D678", "#D6BDA6"]}
                 style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentBetween,
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  {
+                    borderRadius: 16,
+                    height: 67,
+                    paddingTop: "2%",
+                  },
                 ]}
               >
-                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-                  Refer & Earn 100 coins
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    Layout.justifyContentBetween,
+                  ]}
+                >
+                  <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
+                    Refer & Earn 100 coins
+                  </Text>
+                  <FontAwesome5 name="arrow-right" color={"black"} size={20} />
+                </View>
+                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
+                  Invite your friends today!
                 </Text>
-                <FontAwesome5 name="arrow-right" color={"black"} size={20} />
-              </View>
-              <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
-                Invite your friends today!
-              </Text>
+              </LinearGradient>
             </TouchableOpacity>
           </View>
         </View>

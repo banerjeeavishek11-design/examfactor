@@ -10,7 +10,6 @@ const purchasedProductSlice = createSlice({
     reducers: {
         showPurchasedProduct(state, action) {
             state.purchasedProductContainer = action.payload
-            // console.log('purchasedProductFromRedux', state.purchasedProductContainer)
         }
     }
 })
