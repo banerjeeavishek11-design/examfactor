@@ -57,3 +57,31 @@ export const chapterProgress = async (
     },
   });
 };
+
+export const questionList = async (
+  token,
+  categoryCode,
+  examCode,
+  subjectCode,
+  unitCode,
+  chapterCode
+) => {
+  return await axios.post(
+    `${studentService}/v1/my-products/NA/practices`,
+    {
+      practiceType: "ADDAPTIVE",
+      categoryCode,
+      examCode,
+      gradeCode: "CBSE_CLASS_12",
+      subjectCode,
+      unitCode,
+      chapterCode,
+    },
+    {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+};

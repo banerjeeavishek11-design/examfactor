@@ -15,13 +15,14 @@ const CurrentChapters = () => {
   const navigation = useNavigation();
   const [coinCount, setCoinCount] = useState(200);
   const [topicData, setTopicData] = useState([]);
+  const [progress, setProgress] = useState([]);
+  const [btnText, setBtnText] = useState("START PRACTICE");
   const [duration, setDuration] = useState(0);
 
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-  const route = useRoute();
-  const { chapterName } = route.params;
+  const { chapterName, subjectId, unitId, chapterId } = useRoute().params;
 
   const data = [
     {
@@ -77,13 +78,18 @@ const CurrentChapters = () => {
     getTopicsList();
   }, []);
 
+  useEffect(() => {
+    if (topicData.length && progress.practiceSubTopics) {
+      updateTopicsProgress();
+    }
+  }, [progress]);
+
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
   };
 
   const getTopicsList = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
-    const { subjectId, unitId, chapterId } = route.params;
     try {
       const topicsData = await topicsList(
         accessToken,
@@ -99,8 +105,12 @@ const CurrentChapters = () => {
         unitId,
         chapterId
       );
-      console.log("chapter progress", progressData.data);
       loadTopicsList(topicsData.data);
+      if (progressData.data.content[0]) {
+        console.log("progress: ", progressData.data.content[0]);
+        setProgress(progressData.data.content[0]);
+        updateBtnText();
+      }
     } catch (error) {
       console.log("topic list error", error);
       if (error.response.status === 401) {
@@ -132,6 +142,40 @@ const CurrentChapters = () => {
     });
     setDuration(time);
     setTopicData(temp);
+  };
+
+  const updateBtnText = () => {
+    if (progress.state === "INPROGRESS") setBtnText("RESUME");
+  };
+
+  const updateTopicsProgress = () => {
+    const temp = [...topicData];
+    const modTemp = temp.map((val) => {
+      for (let i = 0; i < progress.practiceSubTopics.length; i++) {
+        for (let j = 0; j < val.data.length; j++) {
+          const prog = progress.practiceSubTopics[i];
+          if (val.data[j].id === prog.topicId && prog.completed) {
+            val.data[j].completedStatus = true;
+          }
+          if (val.data[j].id === prog.subTopicId && prog.completed) {
+            val.data[j].completedStatus = true;
+          }
+        }
+      }
+      return val;
+    });
+    setTopicData(modTemp);
+  };
+
+  const handleStartPractice = () => {
+    navigation.navigate("DiagnosticAssessment", {
+      categoryId: selectedGoals[0].categoryId,
+      examId: selectedGoals[0].exams[0].examId,
+      subjectId,
+      unitId,
+      chapterId,
+      practiceId: progress.id ? progress.id : 0,
+    });
   };
 
   return (
@@ -259,9 +303,7 @@ const CurrentChapters = () => {
         >
           Estimated test time: {duration} mins
         </Text>
-        <TouchableOpacity
-          onPress={() => navigation.navigate("ChapterWiseJourneyInstructions")}
-        >
+        <TouchableOpacity onPress={handleStartPractice}>
           <PrimaryGradient
             styleProp={[
               styles.enrollBtn,
@@ -270,7 +312,7 @@ const CurrentChapters = () => {
             ]}
           >
             <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-              START PRACTICE
+              {btnText}
             </Text>
           </PrimaryGradient>
         </TouchableOpacity>
