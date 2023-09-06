@@ -52,6 +52,7 @@ const ChapterWisePreparation = () => {
         accessToken,
         selectedSubject.subjectId
       );
+      chapterData.data.chapters.sort((a, b) => a.displaySeq - b.displaySeq);
       setChapterList(chapterData.data.chapters);
       setMainChapList(chapterData.data.chapters);
       setLoading(false);

@@ -136,11 +136,13 @@ const CurrentChapters = () => {
 
   const loadTopicsList = (chap) => {
     let time = 0;
+    chap.topics.sort((a, b) => a.displaySeq - b.displaySeq);
     const temp = chap.topics.map((topic) => {
       let val = {
         name: topic.displayNames[0].name,
         id: topic.topicId,
         completedStatus: false,
+        displaySeq: topic.displaySeq,
       };
       time += topic.topicDuration;
       const subTemp = topic.subTopics.map((subTopic) => {
@@ -148,9 +150,10 @@ const CurrentChapters = () => {
           name: subTopic.displayNames[0].name,
           id: subTopic.subTopicId,
           completedStatus: false,
+          displaySeq: subTopic.displaySeq,
         };
       });
-      subTemp.sort((a, b) => a.id.localeCompare(b.id));
+      subTemp.sort((a, b) => a.displaySeq - b.displaySeq);
       return { id: val.id, data: [val, ...subTemp] };
     });
     setDuration(time);
@@ -182,6 +185,7 @@ const CurrentChapters = () => {
   };
 
   const handleStartPractice = () => {
+    // navigation.navigate("ChapterWiseJourneyInstructions");
     navigation.navigate("DiagnosticAssessment", {
       categoryId: selectedGoals[0].categoryId,
       examId: selectedGoals[0].exams[0].examId,
