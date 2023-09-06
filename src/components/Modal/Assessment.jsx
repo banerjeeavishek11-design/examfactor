@@ -6,6 +6,7 @@ import {
   Image,
   TextInput,
   Modal,
+  ActivityIndicator
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { useTheme } from "../../hooks";
@@ -51,7 +52,7 @@ const Questions = (props) => {
   const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] =
     useState(false);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
-  const [submitId, setSubmitId] = useState();
+ 
 
   const mmlOptions = {
     styles: {

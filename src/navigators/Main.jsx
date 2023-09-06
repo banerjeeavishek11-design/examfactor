@@ -43,14 +43,9 @@ import {
 } from "../screens";
 import { createStackNavigator } from "@react-navigation/stack";
 import { useNavigation } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Assessment, NewStory } from "../components";
-import BottomTabNavigator from "./TabNavigator/BottomTabNavigator";
-import UnauthorizedStack from "./UnauthorizedStack";
-import AuthorizecStack from "./AuthorizecStack";
 import { useSelector, useDispatch } from "react-redux";
-import { getStudentSelectedGoalByToken } from "../services/studentSelectedGoalService";
-import { showStudentSelectedGoalData } from "../store/studentSelectedGoalData";
+
+
 
 const Stack = createStackNavigator();
 

@@ -312,10 +312,24 @@ const CarouselCardItem = ({ item, index }) => {
           ></ImageBackground>
         </View>
         <View style={[{ display: "flex", flexDirection: "row" }]}>
-          <Image
+          {/* {item.imageUrl ? (
+            <Image
             source={{ uri: item.imageUrl }}
             style={{ height: 56, width: 56, borderRadius: 100 }}
           />
+          ):(
+            <Image
+            source={require("../../theme/assets/images/carouselbackground.png")}
+            style={{ height: 56, width: 56, borderRadius: 100 }}
+          />
+          )} */}
+          {item.imageUrl && (
+            <Image
+              source={{ uri: item.imageUrl }}
+              style={{ height: 56, width: 56, borderRadius: 100 }}
+            />
+          )}
+
           <View style={{ marginLeft: "3%" }}>
             <Text style={[{ color: "white", fontSize: 14, fontWeight: "700" }]}>
               {item.name}

@@ -146,41 +146,23 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigation } from "@react-navigation/native";
 import { getChooseYourGoalDataByToken } from "../../services/chooseYourGoalService";
-import { showChooseYourGoalData } from "../../store/chooseYourGoalData";
-import { getStudentSelectedGoalByToken } from "../../services/studentSelectedGoalService";
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
 
 const CategoryScreen = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const navigation = useNavigation();
   const dispatch = useDispatch();
-  const chooseYourGoal = useSelector(
-    (state) => state.chooseYourGoalData.chooseYourGoalDataContainer
-  );
+  const [category, setCategory] = useState([]);
 
   useEffect(() => {
     getChooseYourGoal();
   }, []);
 
   const getChooseYourGoal = async () => {
-    // try {
-    //   const accessToken = await AsyncStorage.getItem("accessToken");
-    //   let chooseYourGoalData = await getChooseYourGoalDataByToken(accessToken);
-    //   console.log(chooseYourGoalData);
-    //   dispatch(showChooseYourGoalData(chooseYourGoalData.data));
-    // } catch (error) {
-    //   console.log("consolefromCategoryforallgoal", error);
-    //   if (error.response.status === 401) {
-    //     navigation.reset({
-    //       index: 0,
-    //       routes: [{ name: "Login" }],
-    //     });
-    //   }
-    // }
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getChooseYourGoalDataByToken(accessToken)
       .then((res) => {
-        dispatch(showChooseYourGoalData(res.data));
+        setCategory(res.data);
       })
       .catch((error) => {
         console.log("consolefromCategoryforallgoal", error);
@@ -194,19 +176,59 @@ const CategoryScreen = () => {
       });
   };
 
-  const storeStudentSelectedGoals = async (chooseGoal) => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    await saveGoalsByStudent(accessToken, chooseGoal)
-      .then((res) => {
-        console.log(res);
-        dispatch(
-          showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals)
-        );
-      })
-      .catch((error) => {
-        console.log("consolefromcategoryscreenforgoalpost", error);
-      });
+  const createPayloadForSetGoal = (setGoal) => {
+    let selectedGoal = setGoal.exams[0].subjects.map((sub) => {
+      let obj = {
+        subjectId: sub.subjectId,
+        subject: sub.displayValue,
+      };
+      return obj;
+    });
+    setGoal.exams[0].subjects = selectedGoal;
+    return setGoal;
   };
+
+  // const storeStudentSelectedGoals = async (chooseGoal) => {
+  //   try {
+  //     const accessToken = await AsyncStorage.getItem("accessToken");
+  //     await saveGoalsByStudent(accessToken, createPayloadForSetGoal(chooseGoal)
+  //     );
+  //     dispatch(showStudentSelectedGoalData(chooseGoal));
+  //     // setchangeYourCategoryBottomsheetVisible(false);
+  //   } catch (error) {
+  //     console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
+  //     if (error.response.status === 401) {
+  //       navigation.reset({
+  //         index: 0,
+  //         routes: [{ name: "Login" }],
+  //       });
+  //       AsyncStorage.removeItem("accessToken");
+  //     }
+  //   }
+  //   setchangeYourCategoryBottomsheetVisible(false);
+  // };
+
+  const storeStudentSelectedGoals = async (chooseGoal) => {
+    try {
+      await AsyncStorage.setItem('convertedGoal', JSON.stringify(convertedData));
+      // console.log("convertedData",convertedData)
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      await saveGoalsByStudent(accessToken,createPayloadForSetGoal(chooseGoal));
+      dispatch(showStudentSelectedGoalData(convertedData));
+    } catch (error) {
+      console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+      }
+    }
+    setchangeYourCategoryBottomsheetVisible(false);
+  };
+
+
 
   return (
     <View style={[Layout.container]}>
@@ -222,7 +244,7 @@ const CategoryScreen = () => {
         </Text>
       </View>
       <ScrollView>
-        {chooseYourGoal.map((ele, i) => (
+        {category.map((ele, i) => (
           <View
             key={i}
             style={{ paddingRight: "4%", paddingLeft: "4%", marginTop: "5%" }}
@@ -241,17 +263,19 @@ const CategoryScreen = () => {
                 <CommonButton
                   title={item.displayValue}
                   onPress={() =>
-                    storeStudentSelectedGoals({
-                      categoryId: ele.categoryId,
-                      categoryName: ele.displayValue,
-                      exams: [
-                        {
-                          examId: item.examId,
-                          exam: item.displayValue,
-                          subjects: item.subjects,
-                        },
-                      ],
-                    })
+                    storeStudentSelectedGoals(
+                      {
+                        categoryId: ele.categoryId,
+                        categoryName: ele.displayValue,
+                        exams: [
+                          {
+                            examId: item.examId,
+                            exam: item.displayValue,
+                            subjects: [...item.subjects],
+                          },
+                        ],
+                      }
+                    )
                   }
                   icon={
                     <Rightarrow name="arrowright" color={"#27D4FA"} size={20} />

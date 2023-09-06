@@ -20,7 +20,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-
+  console.log("selectedGoalsfroomheader", selectedGoals);
   const handleOpenDrawer = () => {
     navigation.dispatch(DrawerActions.openDrawer());
   };
@@ -111,9 +111,12 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
               />
             </View>
           </TouchableOpacity>
-          <TouchableOpacity onPress={handleOpenDrawer} style={{marginTop:'12%'}}>
+          <TouchableOpacity
+            onPress={handleOpenDrawer}
+            style={{ marginTop: "12%" }}
+          >
             <Image
-              style={{ width: 23, height: 22, }}
+              style={{ width: 23, height: 22 }}
               source={Images.header.user}
               resizeMode={"contain"}
             />
@@ -160,13 +163,13 @@ const styles = StyleSheet.create({
   },
   badge: {
     backgroundColor: "#E53777",
-    borderRadius: 12, 
-    minWidth: 20, 
+    borderRadius: 12,
+    minWidth: 20,
     paddingVertical: 2,
     paddingHorizontal: 6,
     justifyContent: "center",
     alignItems: "center",
-    top:"-1%",
+    top: "-1%",
   },
   badgeText: {
     fontSize: 12,

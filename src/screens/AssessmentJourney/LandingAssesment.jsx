@@ -36,9 +36,6 @@ const LandingAssesment = () => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-  // console.log(selectedGoals[0].exams[0].exam)
-  const [isHorizontal, setIsHorizontal] = useState(true);
-  const [isHorizontalProduct, setIsHorizontalProduct] = useState(true);
   const [
     changeYourCategoryBottomsheetVisible,
     setchangeYourCategoryBottomsheetVisible,
@@ -48,6 +45,9 @@ const LandingAssesment = () => {
   const [allProduct, setAllProduct] = useState([]);
   const [allRecommendedProduct, setAllRecommendedProduct] = useState([]);
   const [studentPurchasedProduct, setStudentPurchasedProduct] = useState([]);
+  const [selectedSubject, setSelectedSubject] = useState(
+    selectedGoals[0].exams[0].subjects[0]
+  );
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -63,8 +63,8 @@ const LandingAssesment = () => {
     state: "PUBLISHED",
   };
 
-  const handleButtonPress = (id) => {
-    // console.log(id);
+  const handleButtonPress = (subject) => {
+    setSelectedSubject(subject);
   };
 
   const goToRecommendeddScreen = () => {
@@ -179,17 +179,38 @@ const LandingAssesment = () => {
                 showsHorizontalScrollIndicator={false}
               >
                 <View
-                  style={[Layout.row, { paddingLeft: "2%", marginTop: "0%" }]}
+                  style={[
+                    Layout.row,
+                    {
+                      marginVertical: "2%",
+                    },
+                  ]}
                 >
                   {selectedGoals[0].exams[0].subjects.map((ele, i) => (
                     <TouchableOpacity
                       key={i}
-                      style={[styles.button]}
+                      style={[
+                        styles.button,
+                        {
+                          borderColor: Colors.buttonBorderColor,
+                          borderWidth:
+                            ele.subjectId === selectedSubject.subjectId ? 1 : 0,
+                        },
+                      ]}
                       onPress={() => {
-                        handleButtonPress(i);
+                        handleButtonPress(ele);
                       }}
                     >
-                      <Text style={[styles.buttonText]}>{ele.subject}</Text>
+                      <Text
+                        style={[
+                          ele.subjectId === selectedSubject.subjectId
+                            ? styles.activeButton
+                            : styles.buttonText,
+                          Fonts.fontWeightLarge,
+                        ]}
+                      >
+                        {ele.subject}
+                      </Text>
                     </TouchableOpacity>
                   ))}
                 </View>
@@ -742,49 +763,27 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     elevation: 2,
   },
-  // referAndearnButton: {
-  //     width: '95%',
-  //     height: 67,
-  //     borderRadius: 16,
-  //     backgroundColor: '#F0C654',
-  //     marginTop: '2%',
-  //     marginLeft: '1%',
-  //     marginRight: '4%'
-  // },
-  linearGradient: {
-    flex: 1,
-    paddingLeft: 15,
-    paddingRight: 15,
-    borderRadius: 5,
-  },
-  buttonText: {
-    fontSize: 18,
-    fontFamily: "Gill Sans",
-    textAlign: "center",
-    margin: 10,
-    color: "#ffffff",
-    backgroundColor: "transparent",
-  },
   button: {
     height: 42,
     borderRadius: 12,
-    backgroundColor: "#22222F",
-    paddingLeft: 20,
-    paddingRight: 20,
+    backgroundColor: Colors.CardBackgroundColor,
+    paddingLeft: 22,
+    paddingRight: 22,
     alignItems: "center",
     justifyContent: "center",
     margin: 6,
+    // marginLeft: 0,
+    marginRight: 1,
+    marginTop: 0,
     borderWidth: 1,
-    borderColor: "#22222F",
+    borderColor: Colors.CardBackgroundColor,
   },
   activeButton: {
-    borderColor: "#27D4FA",
+    color: Colors.buttonBorderColor,
   },
   buttonText: {
-    color: "#94939B",
-  },
-  activeButtonText: {
-    color: "#27D4FA",
+    color: Colors.white,
+    opacity: Opacity.opacity,
   },
   overlay: {
     position: "absolute",

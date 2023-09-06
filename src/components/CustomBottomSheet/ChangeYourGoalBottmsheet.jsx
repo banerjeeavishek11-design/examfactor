@@ -17,8 +17,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getChooseYourGoalDataByToken } from "../../services/chooseYourGoalService";
-import { showChooseYourGoalData } from "../../store/chooseYourGoalData";
-import { saveGoalsByStudent } from "../../services/studentSelectedGoalService";
+import {
+  getStudentSelectedGoalByToken,
+  saveGoalsByStudent,
+} from "../../services/studentSelectedGoalService";
+import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
 
 const ReferandearnBottomsheet = (props) => {
   const {
@@ -28,9 +31,7 @@ const ReferandearnBottomsheet = (props) => {
   const { Layout, Images, Fonts } = useTheme();
   const dispatch = useDispatch();
   const navigation = useNavigation();
-  const chooseYourGoal = useSelector(
-    (state) => state.chooseYourGoalData.chooseYourGoalDataContainer
-  );
+  const [category, setCategory] = useState([]);
 
   useEffect(() => {
     getChooseYourGoal();
@@ -44,7 +45,7 @@ const ReferandearnBottomsheet = (props) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getChooseYourGoalDataByToken(accessToken)
       .then((res) => {
-        dispatch(showChooseYourGoalData(res.data));
+        setCategory(res.data);
       })
       .catch((error) => {
         console.log("consolefromCategoryforallgoal", error);
@@ -71,18 +72,15 @@ const ReferandearnBottomsheet = (props) => {
   };
 
   const setChangesGoal = async (chooseGoal) => {
-    console.log(
-      "xaddadad",
-      createPayloadForSetGoal(chooseGoal).exams[0].subjects
-    );
-    // console.log('chooseGoal',chooseGoal[0].subjects)
+    let convertedChooseGoal = [];
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
-      await saveGoalsByStudent(
-        accessToken,
-        createPayloadForSetGoal(chooseGoal)
-      );
-      // setchangeYourCategoryBottomsheetVisible(false);
+      await saveGoalsByStudent(accessToken,createPayloadForSetGoal(chooseGoal));
+      await getStudentSelectedGoal();
+      // convertedChooseGoal.push(chooseGoal);
+      // console.log("convertedChooseGoal", convertedChooseGoal);
+      // dispatch(showStudentSelectedGoalData(convertedChooseGoal));
+      // await AsyncStorage.setItem("convertedGoal",JSON.stringify(convertedChooseGoal));
     } catch (error) {
       console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
       if (error.response.status === 401) {
@@ -94,6 +92,19 @@ const ReferandearnBottomsheet = (props) => {
       }
     }
     setchangeYourCategoryBottomsheetVisible(false);
+  };
+
+  const getStudentSelectedGoal = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getStudentSelectedGoalByToken(accessToken)
+      .then((response) => {
+        console.log("finalselectedgoalbystudent", response.data.selectedGoals);
+        dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
+        AsyncStorage.setItem("convertedGoal",JSON.stringify(response.data.selectedGoals));
+      })
+      .catch((error) => {
+        console.log("finalselectedgoalbystudent", error);
+      });
   };
 
   return (
@@ -138,7 +149,7 @@ const ReferandearnBottomsheet = (props) => {
               </Text>
             </View>
             <ScrollView contentContainerStyle={{ paddingBottom: "10%" }}>
-              {chooseYourGoal.map((ele, i) => (
+              {category.map((ele, i) => (
                 <View
                   key={i}
                   style={{
