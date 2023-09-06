@@ -13,14 +13,13 @@ import { useNavigation, useRoute } from "@react-navigation/native";
 import { OptionCard, PrimaryGradient, TimeSpentTimer } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Tripledot from "react-native-vector-icons/Entypo";
-import { sampleQuestion } from "./SampleQuestion";
 import { ScrollView } from "react-native-gesture-handler";
 import {
   FinishNEOJourneyBottomSheet,
   ViewSolutionBottomSheet,
 } from "../../components";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { questionList } from "../../services/practiceService";
+import { questionList, resumeQuestion } from "../../services/practiceService";
 import MathJax from "react-native-mathjax";
 import { Platform } from "react-native";
 
@@ -28,20 +27,17 @@ const DiagnosticAssessment = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
 
-  let getQuestionData = sampleQuestion.questionsData;
-
   const [selected, setSelected] = useState(null);
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [optionType, setOptionType] = useState("normal");
   const [checkEdAnswer, setCheckedAnswer] = useState();
+  const [question, setQuestion] = useState();
+  const [loading, setLoading] = useState(false);
+  const [pauseTime, setPauseTime] = useState(false);
   const [
     finishNEOJourneyBottomSheetVisible,
     setfinishNEOJourneyBottomSheetVisible,
   ] = useState(false);
   const [viewSolution, setViewSolution] = useState(false);
-
-  const currentQuestion = getQuestionData[currentQuestionIndex];
-
   const {
     categoryId,
     examId,
@@ -51,10 +47,6 @@ const DiagnosticAssessment = () => {
     chapterName,
     practiceId,
   } = useRoute().params;
-
-  const [question, setQuestion] = useState();
-  const [loading, setLoading] = useState(false);
-  const [pauseTime, setPauseTime] = useState(false);
 
   const mmlOptions = {
     styles: {
@@ -80,14 +72,20 @@ const DiagnosticAssessment = () => {
     setLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
-      const quizData = await questionList(
-        accessToken,
-        categoryId,
-        examId,
-        subjectId,
-        unitId,
-        chapterId
-      );
+      let quizData;
+      console.log({ practiceId });
+      if (practiceId) {
+        quizData = await resumeQuestion(accessToken, practiceId);
+      } else {
+        quizData = await questionList(
+          accessToken,
+          categoryId,
+          examId,
+          subjectId,
+          unitId,
+          chapterId
+        );
+      }
       console.log(quizData.data);
       setQuestion(quizData.data.question);
       setLoading(false);
@@ -105,7 +103,6 @@ const DiagnosticAssessment = () => {
   };
 
   const handleClick = (id) => {
-    if (selected) return;
     setSelected(id);
     setOptionType("selected");
   };
@@ -130,14 +127,14 @@ const DiagnosticAssessment = () => {
   // };
 
   const isCheckAnswerEnabled = () => {
-    return selected !== null;
+    return selected;
   };
 
   const handleCheckAnswer = (ansId) => {
-    const selectedAns = currentQuestion.answerChoices.filter(
+    const selectedAns = question.answerChoices.filter(
       (ans) => ans.id === ansId
-    );
-    if (selectedAns[0].correct) {
+    )[0];
+    if (selectedAns.correct) {
       setOptionType("correct");
     } else {
       setOptionType("incorrect");
@@ -186,7 +183,7 @@ const DiagnosticAssessment = () => {
   const getIncorrectOption = () => {
     if (optionType === "incorrect") {
       let idx = 0;
-      const ans = currentQuestion.answerChoices.filter((val, index) => {
+      const ans = question.answerChoices.filter((val, index) => {
         if (val.id === checkEdAnswer) {
           idx = index;
           return val;
@@ -203,7 +200,7 @@ const DiagnosticAssessment = () => {
 
   const getCorrectOption = () => {
     let idx = 0;
-    const ans = currentQuestion.answerChoices.filter((val, index) => {
+    const ans = question.answerChoices.filter((val, index) => {
       if (val.correct) {
         idx = index;
         return val;
@@ -244,7 +241,12 @@ const DiagnosticAssessment = () => {
           <ActivityIndicator size="large" color="white" />
         </View>
       ) : (
-        <>
+        <View
+          style={{
+            height: "100%",
+            justifyContent: "space-between",
+          }}
+        >
           <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
@@ -586,7 +588,7 @@ const DiagnosticAssessment = () => {
               </View>
             )}
           </View>
-        </>
+        </View>
       )}
       <FinishNEOJourneyBottomSheet
         setfinishNEOJourneyBottomSheetVisible={
@@ -594,7 +596,7 @@ const DiagnosticAssessment = () => {
         }
         finishNEOJourneyBottomSheetVisible={finishNEOJourneyBottomSheetVisible}
       />
-      <ViewSolutionBottomSheet
+      {/* <ViewSolutionBottomSheet
         visible={viewSolution}
         setVisible={setViewSolution}
         type={optionType}
@@ -604,7 +606,7 @@ const DiagnosticAssessment = () => {
         correctOption={getCorrectOption()}
         incorrectOption={getIncorrectOption()}
         nextQuestion={nextQuestion}
-      />
+      /> */}
     </View>
   );
 };
@@ -632,15 +634,16 @@ const styles = StyleSheet.create({
     margin: 6,
     marginLeft: 0,
     paddingRight: "6%",
+    overflow: "hidden",
   },
-  // previousAndNextBtn: {
-  //   width: "49%",
-  //   height: 48,
-  //   borderRadius: 9,
-  //   marginTop: "2%",
-  //   justifyContent: "center",
-  //   alignItems: "center",
-  // },
+  previousAndNextBtn: {
+    width: "49%",
+    height: 48,
+    borderRadius: 9,
+    marginTop: "2%",
+    justifyContent: "center",
+    alignItems: "center",
+  },
   nextBtn: {
     width: "100%",
     height: 48,
@@ -650,7 +653,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   footerContainer: {
-    position: "absolute",
+    // position: "absolute",
     bottom: 0,
     width: "100%",
     // paddingBottom: 8,

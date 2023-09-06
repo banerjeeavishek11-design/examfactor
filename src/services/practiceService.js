@@ -85,3 +85,18 @@ export const questionList = async (
     }
   );
 };
+
+export const resumeQuestion = async (token, practiceId) => {
+  return await axios.get(
+    `${studentService}/v1/my-products/NA/practices/${practiceId}`,
+    {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      params: {
+        action: "resume",
+      },
+    }
+  );
+};
