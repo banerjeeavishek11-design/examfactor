@@ -1,4 +1,11 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  TouchableOpacity,
+  ActivityIndicator,
+} from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -18,6 +25,7 @@ const CurrentChapters = () => {
   const [progress, setProgress] = useState([]);
   const [btnText, setBtnText] = useState("START PRACTICE");
   const [duration, setDuration] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
@@ -90,6 +98,7 @@ const CurrentChapters = () => {
   };
 
   const getTopicsList = async () => {
+    setLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       const topicsData = await topicsList(
@@ -108,9 +117,10 @@ const CurrentChapters = () => {
       );
       loadTopicsList(topicsData.data);
       if (progressData.data.content[0]) {
-        console.log("progress: ", progressData.data.content[0]);
+        // console.log("progress: ", progressData.data.content[0]);
         setProgress(progressData.data.content[0]);
       }
+      setLoading(false);
     } catch (error) {
       console.log("topic list error", error);
       if (error.response.status === 401) {
@@ -119,6 +129,7 @@ const CurrentChapters = () => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
+        setLoading(false);
       }
     }
   };
@@ -184,74 +195,85 @@ const CurrentChapters = () => {
 
   return (
     <View style={[Layout.container]}>
-      <View style={[Layout.paddingForFullScreen]}>
-        <View
-          style={[
-            Layout.rowHCenter,
-            Layout.justifyContentBetween,
-            Layout.display,
-          ]}
-        >
-          <TouchableOpacity onPress={() => navigation.goBack()}>
+      {loading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator size="large" color="white" />
+          {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
+        </View>
+      ) : (
+        <>
+          <View style={[Layout.paddingForFullScreen]}>
             <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
+              style={[
+                Layout.rowHCenter,
+                Layout.justifyContentBetween,
+                Layout.display,
+              ]}
             >
-              <Image
-                style={{
-                  width: 7,
-                  height: 11,
-                  top: -1,
-                  tintColor: Colors.streakTextColor,
-                }}
-                source={Images.header.backArrow}
-                resizeMode={"contain"}
-              />
-              <Text
+              <TouchableOpacity onPress={() => navigation.goBack()}>
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { display: "flex" },
+                  ]}
+                >
+                  <Image
+                    style={{
+                      width: 7,
+                      height: 11,
+                      top: -1,
+                      tintColor: Colors.streakTextColor,
+                    }}
+                    source={Images.header.backArrow}
+                    resizeMode={"contain"}
+                  />
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.streakTextColor, marginLeft: "3%" },
+                    ]}
+                  >
+                    {chapterName}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+              <View
                 style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: "3%" },
+                  Layout.rowHCenter,
+                  Layout.justifyContentBetween,
+                  Layout.display,
                 ]}
               >
-                {chapterName}
-              </Text>
-            </View>
-          </TouchableOpacity>
-          <View
-            style={[
-              Layout.rowHCenter,
-              Layout.justifyContentBetween,
-              Layout.display,
-            ]}
-          >
-            <TouchableOpacity onPress={goToCoinScreen}>
-              <View>
-                <Image
-                  style={{ width: 28, height: 28, marginTop: "20%" }}
-                  source={Images.header.coin}
-                  resizeMode={"contain"}
-                />
-                <Badge
-                  style={{
-                    position: "absolute",
-                    top: -1,
-                    height: 17,
-                    width: 27,
-                    right: 0,
-                    backgroundColor: "#E53777",
-                    fontSize: 12,
-                    fontWeight: "600",
-                  }}
-                  visible={coinCount > 0}
-                  size={17}
-                >
-                  {coinCount}
-                </Badge>
+                <TouchableOpacity onPress={goToCoinScreen}>
+                  <View>
+                    <Image
+                      style={{ width: 28, height: 28, marginTop: "20%" }}
+                      source={Images.header.coin}
+                      resizeMode={"contain"}
+                    />
+                    <Badge
+                      style={{
+                        position: "absolute",
+                        top: -1,
+                        height: 17,
+                        width: 27,
+                        right: 0,
+                        backgroundColor: "#E53777",
+                        fontSize: 12,
+                        fontWeight: "600",
+                      }}
+                      visible={coinCount > 0}
+                      size={17}
+                    >
+                      {coinCount}
+                    </Badge>
+                  </View>
+                </TouchableOpacity>
               </View>
-            </TouchableOpacity>
-          </View>
-        </View>
-        {/* <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+            </View>
+            {/* <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
           <View
             style={[
               Layout.row,
@@ -278,49 +300,51 @@ const CurrentChapters = () => {
             ))}
           </View>
         </ScrollView> */}
-      </View>
-
-      <ScrollView
-        contentContainerStyle={[
-          Layout.paddingForFullScreen,
-          { paddingTop: "0%" },
-        ]}
-      >
-        {topicData.map((topic) => (
-          <View key={topic.id} style={{ marginBottom: 10 }}>
-            <CurrentChapterWiseStepper data={topic.data} />
           </View>
-        ))}
-      </ScrollView>
-      <View
-        style={[
-          styles.buttomView,
-          { backgroundColor: Colors.bottomTabBackgroundColor },
-        ]}
-      >
-        <Text
-          style={[
-            Fonts.fontSizeSmall,
-            Fonts.fontWeightSmall,
-            { color: Colors.white, opacity: Opacity.opacity },
-          ]}
-        >
-          Estimated test time: {duration} mins
-        </Text>
-        <TouchableOpacity onPress={handleStartPractice}>
-          <PrimaryGradient
-            styleProp={[
-              styles.enrollBtn,
-              Layout.alignItemsCenter,
-              Layout.justifyContentCenter,
+
+          <ScrollView
+            contentContainerStyle={[
+              Layout.paddingForFullScreen,
+              { paddingTop: "0%" },
             ]}
           >
-            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-              {btnText}
+            {topicData.map((topic) => (
+              <View key={topic.id} style={{ marginBottom: 10 }}>
+                <CurrentChapterWiseStepper data={topic.data} />
+              </View>
+            ))}
+          </ScrollView>
+          <View
+            style={[
+              styles.buttomView,
+              { backgroundColor: Colors.bottomTabBackgroundColor },
+            ]}
+          >
+            <Text
+              style={[
+                Fonts.fontSizeSmall,
+                Fonts.fontWeightSmall,
+                { color: Colors.white, opacity: Opacity.opacity },
+              ]}
+            >
+              Estimated test time: {duration} mins
             </Text>
-          </PrimaryGradient>
-        </TouchableOpacity>
-      </View>
+            <TouchableOpacity onPress={handleStartPractice}>
+              <PrimaryGradient
+                styleProp={[
+                  styles.enrollBtn,
+                  Layout.alignItemsCenter,
+                  Layout.justifyContentCenter,
+                ]}
+              >
+                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
+                  {btnText}
+                </Text>
+              </PrimaryGradient>
+            </TouchableOpacity>
+          </View>
+        </>
+      )}
     </View>
   );
 };
@@ -371,5 +395,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     width: "100%",
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

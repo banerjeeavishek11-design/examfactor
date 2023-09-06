@@ -1,4 +1,11 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  TouchableOpacity,
+  ActivityIndicator,
+} from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -21,6 +28,7 @@ const ChapterWisePreparation = () => {
     useState(false);
   const [mainChapList, setMainChapList] = useState();
   const [chapterList, setChapterList] = useState();
+  const [loading, setLoading] = useState(true);
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
@@ -37,6 +45,7 @@ const ChapterWisePreparation = () => {
   }, [selectedSubject]);
 
   const getChapterList = async () => {
+    setLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       const chapterData = await chaptersList(
@@ -45,6 +54,7 @@ const ChapterWisePreparation = () => {
       );
       setChapterList(chapterData.data.chapters);
       setMainChapList(chapterData.data.chapters);
+      setLoading(false);
     } catch (error) {
       console.log("chapter list error", error);
       if (error.response.status === 401) {
@@ -53,6 +63,7 @@ const ChapterWisePreparation = () => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
+        setLoading(false);
       }
     }
   };
@@ -82,39 +93,13 @@ const ChapterWisePreparation = () => {
 
   return (
     <View style={[Layout.container]}>
-      <View style={[Layout.paddingForFullScreen]}>
-        <View
-          style={[
-            Layout.rowHCenter,
-            Layout.justifyContentBetween,
-            Layout.display,
-          ]}
-        >
-          <TouchableOpacity onPress={() => navigation.goBack()}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
-            >
-              <Image
-                style={{
-                  width: 7,
-                  height: 11,
-                  top: -1,
-                  tintColor: Colors.streakTextColor,
-                }}
-                source={Images.header.backArrow}
-                resizeMode={"contain"}
-              />
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: "3%" },
-                ]}
-              >
-                Chapter-wise Preparation
-              </Text>
-            </View>
-          </TouchableOpacity>
+      {loading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator size="large" color="white" />
+          {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
+        </View>
+      ) : (
+        <View style={[Layout.paddingForFullScreen]}>
           <View
             style={[
               Layout.rowHCenter,
@@ -122,196 +107,233 @@ const ChapterWisePreparation = () => {
               Layout.display,
             ]}
           >
-            <TouchableOpacity onPress={goToCoinScreen}>
-              <View style={styles.coinContainer}>
-                <View style={styles.badge}>
-                  <Text style={styles.badgeText}>{coinCount}</Text>
-                </View>
-                <Image
-                  style={styles.icon}
-                  source={Images.header.coin}
-                  resizeMode="contain"
-                />
-              </View>
-            </TouchableOpacity>
-          </View>
-        </View>
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-          <View
-            style={[
-              Layout.row,
-              {
-                marginVertical: "2%",
-              },
-            ]}
-          >
-            {selectedGoals[0].exams[0].subjects.map((ele, i) => (
-              <TouchableOpacity
-                key={i}
-                style={[
-                  styles.button,
-                  {
-                    borderColor: Colors.buttonBorderColor,
-                    borderWidth:
-                      ele.subjectId === selectedSubject.subjectId ? 1 : 0,
-                  },
-                ]}
-                onPress={() => {
-                  handleButtonPress(ele);
-                }}
-              >
-                <Text
-                  style={[
-                    ele.subjectId === selectedSubject.subjectId
-                      ? styles.activeButton
-                      : styles.buttonText,
-                    Fonts.fontWeightLarge,
-                  ]}
-                >
-                  {ele.subject}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </ScrollView>
-        <View
-          style={{
-            marginTop: "4%",
-            paddingBottom: "4%",
-          }}
-        >
-          <Searchbar
-            placeholder="Search Chapters"
-            placeholderTextColor="rgba(275, 275, 275, 0.5)"
-            iconColor="rgba(275, 275, 275, 0.5)"
-            inputStyle={[Fonts.fontSizeTiny, { color: Colors.white }]}
-            onChangeText={onSearchChapters}
-            style={{
-              backgroundColor: "#09070E",
-              borderColor: "rgba(275, 275, 275, 0.5)",
-              borderWidth: 1,
-              borderRadius: 8,
-              fontSize: 20,
-            }}
-          />
-        </View>
-        <ScrollView>
-          <View style={{ paddingBottom: "60%" }}>
-            <View style={[{ paddingTop: "0%" }]}>
-              {chapterList &&
-                chapterList.map((ele, i) => (
-                  <View key={ele.chapterId}>
-                    <CommonButton
-                      title={`C${i + 1}: ${ele.chapterDesc}`}
-                      timeSubTitle={`Estimated time: ${ele.estimatedDuration} mins `}
-                      icon={
-                        <AntDesign
-                          name="arrowright"
-                          color={"#27D4FA"}
-                          size={25}
-                          style={{ top: -14 }}
-                        />
-                      }
-                      titleColor={Colors.white}
-                      timeSubTitleColor={Colors.streakTextColor}
-                      onPress={() =>
-                        handleChapterSelect(
-                          ele,
-                          `C${i + 1}: ${ele.chapterDesc}`
-                        )
-                      }
-                    />
-                  </View>
-                ))}
-            </View>
-
-            {/* <View>
+            <TouchableOpacity onPress={() => navigation.goBack()}>
               <View
                 style={[
-                  Layout.display,
                   Layout.row,
-                  Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "5%" },
+                  { display: "flex" },
                 ]}
               >
+                <Image
+                  style={{
+                    width: 7,
+                    height: 11,
+                    top: -1,
+                    tintColor: Colors.streakTextColor,
+                  }}
+                  source={Images.header.backArrow}
+                  resizeMode={"contain"}
+                />
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.white, opacity: Opacity.opacity },
+                    { color: Colors.streakTextColor, marginLeft: "3%" },
                   ]}
                 >
-                  GET UNLIMITED ACCESS
+                  Chapter-wise Preparation
                 </Text>
+              </View>
+            </TouchableOpacity>
+            <View
+              style={[
+                Layout.rowHCenter,
+                Layout.justifyContentBetween,
+                Layout.display,
+              ]}
+            >
+              <TouchableOpacity onPress={goToCoinScreen}>
+                <View style={styles.coinContainer}>
+                  <View style={styles.badge}>
+                    <Text style={styles.badgeText}>{coinCount}</Text>
+                  </View>
+                  <Image
+                    style={styles.icon}
+                    source={Images.header.coin}
+                    resizeMode="contain"
+                  />
+                </View>
+              </TouchableOpacity>
+            </View>
+          </View>
+          <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+            <View
+              style={[
+                Layout.row,
+                {
+                  marginVertical: "2%",
+                },
+              ]}
+            >
+              {selectedGoals[0].exams[0].subjects.map((ele, i) => (
                 <TouchableOpacity
-                  onPress={() => setmakePaymentBottomSheetVisible(true)}
+                  key={i}
+                  style={[
+                    styles.button,
+                    {
+                      borderColor: Colors.buttonBorderColor,
+                      borderWidth:
+                        ele.subjectId === selectedSubject.subjectId ? 1 : 0,
+                    },
+                  ]}
+                  onPress={() => {
+                    handleButtonPress(ele);
+                  }}
                 >
                   <Text
                     style={[
-                      Fonts.fontWeightTiny,
+                      ele.subjectId === selectedSubject.subjectId
+                        ? styles.activeButton
+                        : styles.buttonText,
                       Fonts.fontWeightLarge,
-                      { color: Colors.buttonTextColor, marginRight: 5 },
                     ]}
                   >
-                    UPGRADE NOW
+                    {ele.subject}
                   </Text>
                 </TouchableOpacity>
-              </View>
-              {lockChapters.chapters.buttonDetails.map((ele, i) => (
-                <TouchableOpacity
-                  key={i}
-                  style={[Common.button.commonButton, {}]}
-                >
-                  <View
-                    style={[
-                      { display: "flex", flex: 12 },
-                      Layout.col,
-                      Layout.justifyContentCenter,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white, marginTop: "3%" },
-                      ]}
-                    >
-                      {ele.title}
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.streakTextColor, marginTop: "2%" },
-                      ]}
-                    >
-                      {ele.timeSubTitle}
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.mocksSubTitleColor, marginTop: "2%" },
-                      ]}
-                    >
-                      4 strong & 5 weak concepts identified with NEO
-                    </Text>
-                  </View>
-                  <View style={{ flex: 1, marginTop: "2%" }}>
-                    <Fontisto
-                      name="locked"
-                      color={"#27D4FA"}
-                      size={20}
-                      style={{ top: -14 }}
-                    />
-                  </View>
-                </TouchableOpacity>
               ))}
-            </View> */}
+            </View>
+          </ScrollView>
+          <View
+            style={{
+              marginTop: "4%",
+              paddingBottom: "4%",
+            }}
+          >
+            <Searchbar
+              placeholder="Search Chapters"
+              placeholderTextColor="rgba(275, 275, 275, 0.5)"
+              iconColor="rgba(275, 275, 275, 0.5)"
+              inputStyle={[Fonts.fontSizeTiny, { color: Colors.white }]}
+              onChangeText={onSearchChapters}
+              style={{
+                backgroundColor: "#09070E",
+                borderColor: "rgba(275, 275, 275, 0.5)",
+                borderWidth: 1,
+                borderRadius: 8,
+                fontSize: 20,
+              }}
+            />
           </View>
-        </ScrollView>
-      </View>
+          <ScrollView>
+            <View style={{ paddingBottom: "60%" }}>
+              <View style={[{ paddingTop: "0%" }]}>
+                {chapterList &&
+                  chapterList.map((ele, i) => (
+                    <View key={ele.chapterId}>
+                      <CommonButton
+                        title={`C${i + 1}: ${ele.chapterDesc}`}
+                        timeSubTitle={`Estimated time: ${ele.estimatedDuration} mins `}
+                        icon={
+                          <AntDesign
+                            name="arrowright"
+                            color={"#27D4FA"}
+                            size={25}
+                            style={{ top: -14 }}
+                          />
+                        }
+                        titleColor={Colors.white}
+                        timeSubTitleColor={Colors.streakTextColor}
+                        onPress={() =>
+                          handleChapterSelect(
+                            ele,
+                            `C${i + 1}: ${ele.chapterDesc}`
+                          )
+                        }
+                      />
+                    </View>
+                  ))}
+              </View>
+
+              {/* <View>
+                    <View
+                      style={[
+                        Layout.display,
+                        Layout.row,
+                        Layout.justifyContentBetween,
+                        Layout.alignItemsCenter,
+                        { marginTop: "5%" },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeExtraSmall,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.white, opacity: Opacity.opacity },
+                        ]}
+                      >
+                        GET UNLIMITED ACCESS
+                      </Text>
+                      <TouchableOpacity
+                        onPress={() => setmakePaymentBottomSheetVisible(true)}
+                      >
+                        <Text
+                          style={[
+                            Fonts.fontWeightTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.buttonTextColor, marginRight: 5 },
+                          ]}
+                        >
+                          UPGRADE NOW
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                    {lockChapters.chapters.buttonDetails.map((ele, i) => (
+                      <TouchableOpacity
+                        key={i}
+                        style={[Common.button.commonButton, {}]}
+                      >
+                        <View
+                          style={[
+                            { display: "flex", flex: 12 },
+                            Layout.col,
+                            Layout.justifyContentCenter,
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.white, marginTop: "3%" },
+                            ]}
+                          >
+                            {ele.title}
+                          </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              { color: Colors.streakTextColor, marginTop: "2%" },
+                            ]}
+                          >
+                            {ele.timeSubTitle}
+                          </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              { color: Colors.mocksSubTitleColor, marginTop: "2%" },
+                            ]}
+                          >
+                            4 strong & 5 weak concepts identified with NEO
+                          </Text>
+                        </View>
+                        <View style={{ flex: 1, marginTop: "2%" }}>
+                          <Fontisto
+                            name="locked"
+                            color={"#27D4FA"}
+                            size={20}
+                            style={{ top: -14 }}
+                          />
+                        </View>
+                      </TouchableOpacity>
+                    ))}
+                  </View> */}
+            </View>
+          </ScrollView>
+        </View>
+      )}
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
@@ -371,5 +393,11 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "600",
     color: "white",
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });
