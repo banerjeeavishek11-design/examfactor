@@ -118,7 +118,7 @@ const CurrentChapters = () => {
           index: 0,
           routes: [{ name: "Login" }],
         });
-        AsyncStorage.removeItem("accessToken")
+        AsyncStorage.removeItem("accessToken");
       }
     }
   };
@@ -139,6 +139,7 @@ const CurrentChapters = () => {
           completedStatus: false,
         };
       });
+      subTemp.sort((a, b) => a.id.localeCompare(b.id));
       return { id: val.id, data: [val, ...subTemp] };
     });
     setDuration(time);

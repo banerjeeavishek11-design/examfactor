@@ -69,7 +69,7 @@ const DiagnosticAssessment = () => {
           index: 0,
           routes: [{ name: "Login" }],
         });
-        AsyncStorage.removeItem("accessToken")
+        AsyncStorage.removeItem("accessToken");
       }
     }
   };
@@ -79,7 +79,6 @@ const DiagnosticAssessment = () => {
     setSelected(id);
     setOptionType("selected");
   };
-console.log(selected)
 
   const handleClearResponse = () => {
     setSelected("");
@@ -117,16 +116,16 @@ console.log(selected)
   };
 
   const nextQuestion = () => {
-    let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
-    if (lastQuestionIndex == currentQuestionIndex) {
-      setCurrentQuestionIndex(currentQuestionIndex);
-    } else {
-      setCurrentQuestionIndex(currentQuestionIndex + 1);
-    }
-    setCheckedAnswer(false);
-    setSelected(null);
-    isCheckAnswerEnabled();
-    setOptionType("normal");
+    // let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
+    // if (lastQuestionIndex == currentQuestionIndex) {
+    //   setCurrentQuestionIndex(currentQuestionIndex);
+    // } else {
+    //   setCurrentQuestionIndex(currentQuestionIndex + 1);
+    // }
+    // setCheckedAnswer(false);
+    // setSelected(null);
+    // isCheckAnswerEnabled();
+    // setOptionType("normal");
   };
 
   const handleViewSolution = () => {
