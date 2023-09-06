@@ -166,6 +166,7 @@ const CurrentChapters = () => {
       }
       return val;
     });
+    modTemp.sort((a, b) => a.id.localeCompare(b.id));
     setTopicData(modTemp);
   };
 

@@ -91,17 +91,17 @@ const ChapterWiseStepper = (props) => {
                         {ele.name}
                       </Text>
                     </View>
-                    <TouchableOpacity style={{ top: -3 }}>
+                    {/* <TouchableOpacity style={{ top: -3 }}>
                       <SimpleLineIcons
                         name="reload"
                         color={Colors.white}
                         size={22}
                       />
-                    </TouchableOpacity>
+                    </TouchableOpacity> */}
                   </View>
                 ) : (
                   <View style={[Layout.row]}>
-                    <View style={{ marginLeft: "5%" }}>
+                    <View style={{ marginLeft: 10 }}>
                       <Text
                         style={[
                           styles.stepperText,
