@@ -28,6 +28,7 @@ const ChapterWisePreparation = () => {
     useState(false);
   const [mainChapList, setMainChapList] = useState();
   const [chapterList, setChapterList] = useState();
+  const [loading, setLoading] = useState(true);
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
@@ -44,15 +45,17 @@ const ChapterWisePreparation = () => {
   }, [selectedSubject]);
 
   const getChapterList = async () => {
+    setLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       const chapterData = await chaptersList(
         accessToken,
         selectedSubject.subjectId
       );
+      chapterData.data.chapters.sort((a, b) => a.displaySeq - b.displaySeq);
       setChapterList(chapterData.data.chapters);
       setMainChapList(chapterData.data.chapters);
-      setIsLoading(false);
+      setLoading(false);
     } catch (error) {
       console.log("chapter list error", error);
       if (error.response.status === 401) {
@@ -61,6 +64,7 @@ const ChapterWisePreparation = () => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
+        setLoading(false);
       }
     }
   };
@@ -90,9 +94,10 @@ const ChapterWisePreparation = () => {
 
   return (
     <View style={[Layout.container]}>
-      {isLoading ? (
+      {loading ? (
         <View style={styles.loader}>
           <ActivityIndicator size="large" color="white" />
+          {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
         </View>
       ) : (
         <View style={[Layout.paddingForFullScreen]}>
@@ -243,94 +248,93 @@ const ChapterWisePreparation = () => {
               </View>
 
               {/* <View>
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  { marginTop: "5%" },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  GET UNLIMITED ACCESS
-                </Text>
-                <TouchableOpacity
-                  onPress={() => setmakePaymentBottomSheetVisible(true)}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontWeightTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.buttonTextColor, marginRight: 5 },
-                    ]}
-                  >
-                    UPGRADE NOW
-                  </Text>
-                </TouchableOpacity>
-              </View>
-              {lockChapters.chapters.buttonDetails.map((ele, i) => (
-                <TouchableOpacity
-                  key={i}
-                  style={[Common.button.commonButton, {}]}
-                >
-                  <View
-                    style={[
-                      { display: "flex", flex: 12 },
-                      Layout.col,
-                      Layout.justifyContentCenter,
-                    ]}
-                  >
-                    <Text
+                    <View
                       style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white, marginTop: "3%" },
+                        Layout.display,
+                        Layout.row,
+                        Layout.justifyContentBetween,
+                        Layout.alignItemsCenter,
+                        { marginTop: "5%" },
                       ]}
                     >
-                      {ele.title}
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.streakTextColor, marginTop: "2%" },
-                      ]}
-                    >
-                      {ele.timeSubTitle}
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.mocksSubTitleColor, marginTop: "2%" },
-                      ]}
-                    >
-                      4 strong & 5 weak concepts identified with NEO
-                    </Text> 
-                  </View>
-                  <View style={{ flex: 1, marginTop: "2%" }}>
-                    <Fontisto
-                      name="locked"
-                      color={"#27D4FA"}
-                      size={20}
-                      style={{ top: -14 }}
-                    />
-                  </View>
-                </TouchableOpacity>
-              ))}
-            </View> */}
+                      <Text
+                        style={[
+                          Fonts.fontSizeExtraSmall,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.white, opacity: Opacity.opacity },
+                        ]}
+                      >
+                        GET UNLIMITED ACCESS
+                      </Text>
+                      <TouchableOpacity
+                        onPress={() => setmakePaymentBottomSheetVisible(true)}
+                      >
+                        <Text
+                          style={[
+                            Fonts.fontWeightTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.buttonTextColor, marginRight: 5 },
+                          ]}
+                        >
+                          UPGRADE NOW
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                    {lockChapters.chapters.buttonDetails.map((ele, i) => (
+                      <TouchableOpacity
+                        key={i}
+                        style={[Common.button.commonButton, {}]}
+                      >
+                        <View
+                          style={[
+                            { display: "flex", flex: 12 },
+                            Layout.col,
+                            Layout.justifyContentCenter,
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.white, marginTop: "3%" },
+                            ]}
+                          >
+                            {ele.title}
+                          </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              { color: Colors.streakTextColor, marginTop: "2%" },
+                            ]}
+                          >
+                            {ele.timeSubTitle}
+                          </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              { color: Colors.mocksSubTitleColor, marginTop: "2%" },
+                            ]}
+                          >
+                            4 strong & 5 weak concepts identified with NEO
+                          </Text>
+                        </View>
+                        <View style={{ flex: 1, marginTop: "2%" }}>
+                          <Fontisto
+                            name="locked"
+                            color={"#27D4FA"}
+                            size={20}
+                            style={{ top: -14 }}
+                          />
+                        </View>
+                      </TouchableOpacity>
+                    ))}
+                  </View> */}
             </View>
           </ScrollView>
         </View>
       )}
-
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
@@ -396,5 +400,11 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "600",
     color: "white",
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

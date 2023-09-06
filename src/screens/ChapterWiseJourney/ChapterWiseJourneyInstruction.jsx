@@ -16,8 +16,11 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { questionList } from "../../services/practiceService";
 
 const data = [
-  // { id: 1, text: 'This assessment consists of 50 questions and 5 sections.' },
-  // { id: 2, text: 'Each of 4 section consists of total of questions reSpectively. ' },
+  { id: 1, text: "This assessment consists of 50 questions and 5 sections." },
+  {
+    id: 2,
+    text: "Each of 4 section consists of total of questions reSpectively. ",
+  },
   {
     id: 3,
     text: "Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.",
