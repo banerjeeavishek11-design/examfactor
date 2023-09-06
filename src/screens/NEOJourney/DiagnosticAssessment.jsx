@@ -1,9 +1,16 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+  Image,
+  ActivityIndicator,
+} from "react-native";
 import React, { useEffect, useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation, useRoute } from "@react-navigation/native";
-import { OptionCard, PrimaryGradient, Timer } from "../../components";
+import { OptionCard, PrimaryGradient, TimeSpentTimer } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Tripledot from "react-native-vector-icons/Entypo";
 import { sampleQuestion } from "./SampleQuestion";
@@ -14,6 +21,8 @@ import {
 } from "../../components";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { questionList } from "../../services/practiceService";
+import MathJax from "react-native-mathjax";
+import { Platform } from "react-native";
 
 const DiagnosticAssessment = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -44,13 +53,31 @@ const DiagnosticAssessment = () => {
   } = useRoute().params;
 
   const [question, setQuestion] = useState();
-  const [subtopicId, setSubtopicId] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [pauseTime, setPauseTime] = useState(false);
+
+  const mmlOptions = {
+    styles: {
+      "#formula": {
+        color: Platform.OS === "android" ? "white" : "black",
+        fontFamily: "Poppins-SemiBold",
+        fontSize: 24,
+      },
+    },
+    jax: ["input/MathML"],
+  };
+  const mathjaxStyles = {
+    mathjaxContainer: {
+      backgroundColor: Colors.screenBackgroundColor,
+    },
+  };
 
   useEffect(() => {
     getQuestionsList();
   }, []);
 
   const getQuestionsList = async () => {
+    setLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       const quizData = await questionList(
@@ -62,6 +89,8 @@ const DiagnosticAssessment = () => {
         chapterId
       );
       console.log(quizData.data);
+      setQuestion(quizData.data.question);
+      setLoading(false);
     } catch (error) {
       console.log("question list error", error);
       if (error.response.status === 401) {
@@ -70,6 +99,7 @@ const DiagnosticAssessment = () => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
+        setLoading(false);
       }
     }
   };
@@ -90,14 +120,14 @@ const DiagnosticAssessment = () => {
     return selected === value;
   };
 
-  const saveAndNextQuestion = () => {
-    // let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
-    // if (lastQuestionIndex == currentQuestionIndex) {
-    //   setCurrentQuestionIndex(currentQuestionIndex);
-    // } else {
-    //   setCurrentQuestionIndex(currentQuestionIndex + 1);
-    // }
-  };
+  // const saveAndNextQuestion = () => {
+  // let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
+  // if (lastQuestionIndex == currentQuestionIndex) {
+  //   setCurrentQuestionIndex(currentQuestionIndex);
+  // } else {
+  //   setCurrentQuestionIndex(currentQuestionIndex + 1);
+  // }
+  // };
 
   const isCheckAnswerEnabled = () => {
     return selected !== null;
@@ -186,242 +216,330 @@ const DiagnosticAssessment = () => {
     };
   };
 
+  const getCompleteText = (contentArr) => {
+    const data = contentArr.map((ques) => ques.data).join(" ");
+    // console.log(data);
+    return data;
+  };
+
+  const getBorderColor = (type) => {
+    switch (type) {
+      case "normal":
+        return "1px solid rgba(255, 255, 255, 0.2);";
+      case "selected":
+        return Colors.buttonTextColor;
+      case "correct":
+        return Colors.correctAnswerColor;
+      case "incorrect":
+        return Colors.othersProgressbarColor;
+      default:
+        return "1px solid rgba(255, 255, 255, 0.2);";
+    }
+  };
+
   return (
     <View style={[Layout.container]}>
-      <View style={[Layout.paddingForFullScreen]}>
-        <View
-          style={[
-            Layout.row,
-            Layout.justifyContentBetween,
-            Layout.alignItemsCenter,
-            { paddingBottom: 0 },
-          ]}
-        >
-          <AntDesign
+      {loading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator size="large" color="white" />
+        </View>
+      ) : (
+        <>
+          <View style={[Layout.paddingForFullScreen]}>
+            <View
+              style={[
+                Layout.row,
+                Layout.justifyContentEnd,
+                Layout.alignItemsCenter,
+                { paddingBottom: 0 },
+              ]}
+            >
+              {/* <AntDesign
             name="close"
             color={"gray"}
             size={28}
             onPress={() => navigation.goBack()}
-          />
-          <View
-            style={[
-              Layout.alignItemsCenter,
-              Layout.justifyContentBetween,
-              Layout.row,
-              {
-                width: "55%",
-                height: "auto",
-                backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-                borderRadius: 16,
-                padding: 10,
-              },
-            ]}
-          >
-            <Timer />
-            <View>
-              <TouchableOpacity
-                onPress={() => setfinishNEOJourneyBottomSheetVisible(true)}
-              >
-                <PrimaryGradient styleProp={[styles.button]}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.homeScreenSmallBtnText },
-                    ]}
-                  >
-                    FINISH
-                  </Text>
-                </PrimaryGradient>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
-        <Text
-          style={[
-            Fonts.fontSizeRegular,
-            Fonts.fontWeightLarge,
-            { color: Colors.white, marginTop: "6%" },
-          ]}
-        >
-          {chapterName}
-        </Text>
-        <View
-          style={[
-            Layout.row,
-            Layout.justifyContentBetween,
-            Layout.alignItemsCenter,
-            { marginTop: "2%", paddingTop: 0, paddingBottom: 0 },
-          ]}
-        >
-          <TouchableOpacity>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightRegular,
-                { color: Colors.white },
-              ]}
-            >
-              Question {currentQuestionIndex + 1}
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity>
-            <Tripledot name="dots-three-vertical" color={"#FFFFFF"} size={20} />
-          </TouchableOpacity>
-        </View>
-        <ScrollView contentContainerStyle={{}}>
-          {currentQuestion.questionContents.map((ele, index) => {
-            if (ele.contentType === "Text") {
-              return (
-                <Text
-                  key={index}
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    {
-                      color: Colors.white,
-                      marginTop: "2%",
-                      marginBottom: "3%",
-                    },
-                  ]}
-                >
-                  {ele.data}
-                </Text>
-                // <MathJax
-                //     key={index}
-                //     html={ele.data}
-                // />
-              );
-            } else if (ele.contentType === "Image") {
-              // return (
-              //     <Image key={index} source={{ uri: ele.data }} style={{ width: '100%', height: 215, borderRadius: 12 }} />
-              // )
-            }
-          })}
-          {currentQuestion.answerChoices.map((item, index) => (
-            <View key={item.id}>
-              <TouchableOpacity
-                onPress={() => handleClick(item.id)}
-                style={{ marginTop: "3%" }}
-              >
-                <OptionCard
-                  type={isRadioSelected(item.id) ? optionType : "normal"}
-                  optionNum={getOptionNum(index)}
-                  optionValue={item.answerChoiceContents[0].data}
-                />
-              </TouchableOpacity>
-              {checkEdAnswer === item.id ? (
-                <Text
-                  style={[
-                    {
-                      color:
-                        optionType === "correct"
-                          ? Colors.correctAnswerColor
-                          : Colors.othersProgressbarColor,
-                      textAlign: "right",
-                    },
-                  ]}
-                >
-                  {optionType === "correct"
-                    ? "Correct Answer"
-                    : "Incorrect Answer"}
-                </Text>
-              ) : null}
-            </View>
-          ))}
-        </ScrollView>
-        <View
-          style={[
-            Layout.row,
-            { margin: 12, marginLeft: 0, paddingTop: 0, paddingBottom: 0 },
-            { opacity: checkEdAnswer ? 1 : 0.4 },
-          ]}
-          pointerEvents={checkEdAnswer ? "auto" : "none"}
-        >
-          <TouchableOpacity
-            style={[Layout.row, Layout.alignItemsCenter]}
-            onPress={handleViewSolution}
-          >
-            <Image
-              style={{
-                width: 15,
-                height: 15,
-                top: -1,
-                tintColor: Colors.streakTextColor,
-              }}
-              source={Images.assessment.viewInstructions}
-              resizeMode={"contain"}
-            />
-            <Text
-              style={[
-                Fonts.fontSizeSmall,
-                Fonts.fontWeightTiny,
-                { color: Colors.white, marginLeft: "8%" },
-              ]}
-            >
-              View Solution
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[Layout.row, Layout.alignItemsCenter, { marginLeft: "6%" }]}
-            onPress={handleClearResponse}
-          >
-            <Image
-              style={{
-                width: 17,
-                height: 15,
-                top: -1,
-                tintColor: Colors.streakTextColor,
-              }}
-              source={Images.assessment.clearResponse}
-              resizeMode={"contain"}
-            />
-            <Text
-              style={[
-                Fonts.fontSizeSmall,
-                Fonts.fontWeightTiny,
-                { color: Colors.white, marginLeft: "8%" },
-              ]}
-            >
-              Clear response
-            </Text>
-          </TouchableOpacity>
-        </View>
-        <View style={styles.footerContainer}>
-          {checkEdAnswer ? (
-            <View>
-              <TouchableOpacity
+          /> */}
+              <View
                 style={[
-                  styles.nextBtn,
                   Layout.alignItemsCenter,
+                  Layout.justifyContentBetween,
                   Layout.row,
-                  Layout.justifyContentCenter,
                   {
-                    backgroundColor: Colors.CardBackgroundColor,
+                    width: "55%",
+                    height: "auto",
+                    backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                    borderRadius: 16,
+                    padding: 10,
                   },
                 ]}
-                onPress={() => nextQuestion()}
               >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
-                    { marginLeft: "6%", color: Colors.buttonBackgroundColor },
-                  ]}
-                >
-                  Next Question
-                </Text>
-              </TouchableOpacity>
+                <TimeSpentTimer pauseTime={pauseTime} />
+                <View>
+                  <TouchableOpacity
+                    onPress={() => setfinishNEOJourneyBottomSheetVisible(true)}
+                  >
+                    <PrimaryGradient styleProp={[styles.button]}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                        FINISH
+                      </Text>
+                    </PrimaryGradient>
+                  </TouchableOpacity>
+                </View>
+              </View>
             </View>
-          ) : (
+            <Text
+              style={[
+                Fonts.fontSizeRegular,
+                Fonts.fontWeightLarge,
+                { color: Colors.white, marginTop: "6%" },
+              ]}
+            >
+              {chapterName}
+            </Text>
             <View
               style={[
                 Layout.row,
-                Layout.alignItemsCenter,
                 Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+                { marginTop: "2%", paddingTop: 0, paddingBottom: 0 },
               ]}
             >
+              {question && (
+                <View>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightRegular,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    Question {question.questionSerialNo}
+                  </Text>
+                </View>
+              )}
+              <TouchableOpacity>
+                <Tripledot
+                  name="dots-three-vertical"
+                  color={"#FFFFFF"}
+                  size={20}
+                />
+              </TouchableOpacity>
+            </View>
+            <ScrollView contentContainerStyle={{}}>
+              {question && (
+                <MathJax
+                  mathJaxOptions={mmlOptions}
+                  html={getCompleteText(question.questionContents)}
+                  style={[mathjaxStyles.mathjaxContainer]}
+                />
+              )}
+
+              {question &&
+                question.answerChoices.map((ans) => (
+                  <View key={ans.id}>
+                    <TouchableOpacity
+                      onPress={() => handleClick(ans.id)}
+                      style={{ marginTop: "3%" }}
+                    >
+                      <View
+                        style={[
+                          styles.SectionStyle,
+                          {
+                            borderColor: getBorderColor(
+                              isRadioSelected(ans.id) ? optionType : "normal"
+                            ),
+                          },
+                        ]}
+                      >
+                        <View style={[Layout.rowHCenter]}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              {
+                                color: Colors.white,
+                                flex: 1,
+                                marginLeft: "5%",
+                              },
+                            ]}
+                          >
+                            {ans.id}
+                          </Text>
+                          <View
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                flex: 11,
+                              },
+                            ]}
+                          >
+                            <MathJax
+                              mathJaxOptions={mmlOptions}
+                              html={getCompleteText(ans.answerChoiceContents)}
+                              style={[mathjaxStyles.mathjaxContainer]}
+                            />
+                          </View>
+                        </View>
+                      </View>
+                    </TouchableOpacity>
+                    {checkEdAnswer === ans.id ? (
+                      <Text
+                        style={[
+                          {
+                            color:
+                              optionType === "correct"
+                                ? Colors.correctAnswerColor
+                                : Colors.othersProgressbarColor,
+                            textAlign: "right",
+                          },
+                        ]}
+                      >
+                        {optionType === "correct"
+                          ? "Correct Answer"
+                          : "Incorrect Answer"}
+                      </Text>
+                    ) : null}
+                  </View>
+                ))}
+
+              {/* {currentQuestion.answerChoices.map((item, index) => (
+                <View key={item.id}>
+                  <TouchableOpacity
+                    onPress={() => handleClick(item.id)}
+                    style={{ marginTop: "3%" }}
+                  >
+                    <OptionCard
+                      type={isRadioSelected(item.id) ? optionType : "normal"}
+                      optionNum={getOptionNum(index)}
+                      optionValue={item.answerChoiceContents[0].data}
+                    />
+                  </TouchableOpacity>
+                  {checkEdAnswer === item.id ? (
+                    <Text
+                      style={[
+                        {
+                          color:
+                            optionType === "correct"
+                              ? Colors.correctAnswerColor
+                              : Colors.othersProgressbarColor,
+                          textAlign: "right",
+                        },
+                      ]}
+                    >
+                      {optionType === "correct"
+                        ? "Correct Answer"
+                        : "Incorrect Answer"}
+                    </Text>
+                  ) : null}
+                </View>
+              ))} */}
+            </ScrollView>
+            <View
+              style={[
+                Layout.row,
+                { margin: 12, marginLeft: 0, paddingTop: 0, paddingBottom: 0 },
+                { opacity: checkEdAnswer ? 1 : 0.4 },
+              ]}
+              pointerEvents={checkEdAnswer ? "auto" : "none"}
+            >
               <TouchableOpacity
+                style={[Layout.row, Layout.alignItemsCenter]}
+                onPress={handleViewSolution}
+              >
+                <Image
+                  style={{
+                    width: 15,
+                    height: 15,
+                    top: -1,
+                    tintColor: Colors.streakTextColor,
+                  }}
+                  source={Images.assessment.viewInstructions}
+                  resizeMode={"contain"}
+                />
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightTiny,
+                    { color: Colors.white, marginLeft: "8%" },
+                  ]}
+                >
+                  View Solution
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  { marginLeft: "6%" },
+                ]}
+                onPress={handleClearResponse}
+              >
+                <Image
+                  style={{
+                    width: 17,
+                    height: 15,
+                    top: -1,
+                    tintColor: Colors.streakTextColor,
+                  }}
+                  source={Images.assessment.clearResponse}
+                  resizeMode={"contain"}
+                />
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightTiny,
+                    { color: Colors.white, marginLeft: "8%" },
+                  ]}
+                >
+                  Clear response
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+          <View style={[Layout.paddingForFullScreen, styles.footerContainer]}>
+            {checkEdAnswer ? (
+              <View>
+                <TouchableOpacity
+                  style={[
+                    styles.nextBtn,
+                    Layout.alignItemsCenter,
+                    Layout.row,
+                    Layout.justifyContentCenter,
+                    {
+                      backgroundColor: Colors.CardBackgroundColor,
+                    },
+                  ]}
+                  onPress={() => nextQuestion()}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightRegular,
+                      { marginLeft: "6%", color: Colors.buttonBackgroundColor },
+                    ]}
+                  >
+                    Next Question
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            ) : (
+              <View
+                style={[
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  Layout.justifyContentBetween,
+                ]}
+              >
+                {/* <TouchableOpacity
                 style={[
                   styles.previousAndNextBtn,
                   Layout.alignItemsCenter,
@@ -440,43 +558,42 @@ const DiagnosticAssessment = () => {
                 >
                   Skip
                 </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[
-                  styles.previousAndNextBtn,
-                  Layout.alignItemsCenter,
-                  Layout.row,
-                  Layout.justifyContentCenter,
-                  {
-                    backgroundColor: Colors.CardBackgroundColor,
-                    opacity: isCheckAnswerEnabled() ? 1 : 0.5,
-                  },
-                ]}
-                disabled={!isCheckAnswerEnabled()}
-                onPress={() => handleCheckAnswer(selected)}
-              >
-                <Text
+              </TouchableOpacity> */}
+                <TouchableOpacity
                   style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
-                    { marginLeft: "6%", color: Colors.buttonBackgroundColor },
+                    styles.nextBtn,
+                    Layout.alignItemsCenter,
+                    Layout.row,
+                    Layout.justifyContentCenter,
+                    {
+                      backgroundColor: Colors.CardBackgroundColor,
+                      opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                    },
                   ]}
+                  disabled={!isCheckAnswerEnabled()}
+                  onPress={() => handleCheckAnswer(selected)}
                 >
-                  Check Answer
-                </Text>
-              </TouchableOpacity>
-            </View>
-          )}
-        </View>
-        <FinishNEOJourneyBottomSheet
-          setfinishNEOJourneyBottomSheetVisible={
-            setfinishNEOJourneyBottomSheetVisible
-          }
-          finishNEOJourneyBottomSheetVisible={
-            finishNEOJourneyBottomSheetVisible
-          }
-        />
-      </View>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightRegular,
+                      { marginLeft: "6%", color: Colors.buttonBackgroundColor },
+                    ]}
+                  >
+                    Check Answer
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            )}
+          </View>
+        </>
+      )}
+      <FinishNEOJourneyBottomSheet
+        setfinishNEOJourneyBottomSheetVisible={
+          setfinishNEOJourneyBottomSheetVisible
+        }
+        finishNEOJourneyBottomSheetVisible={finishNEOJourneyBottomSheetVisible}
+      />
       <ViewSolutionBottomSheet
         visible={viewSolution}
         setVisible={setViewSolution}
@@ -516,14 +633,14 @@ const styles = StyleSheet.create({
     marginLeft: 0,
     paddingRight: "6%",
   },
-  previousAndNextBtn: {
-    width: "49%",
-    height: 48,
-    borderRadius: 9,
-    marginTop: "2%",
-    justifyContent: "center",
-    alignItems: "center",
-  },
+  // previousAndNextBtn: {
+  //   width: "49%",
+  //   height: 48,
+  //   borderRadius: 9,
+  //   marginTop: "2%",
+  //   justifyContent: "center",
+  //   alignItems: "center",
+  // },
   nextBtn: {
     width: "100%",
     height: 48,
@@ -533,9 +650,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   footerContainer: {
-    // position: 'absolute',
+    position: "absolute",
     bottom: 0,
     width: "100%",
-    paddingBottom: 8,
+    // paddingBottom: 8,
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

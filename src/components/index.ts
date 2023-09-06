@@ -35,3 +35,4 @@ export { default as ViewSolutionBottomSheet } from "./CustomBottomSheet/ViewSolu
 export { default as OptionCard } from "./OptionCard/OptionCard";
 export { default as ProgressGamify } from "./Stepper/ProgressGamify";
 export { default as PrimaryGradient } from "./LinearGradient/PrimaryGradient";
+export { default as TimeSpentTimer } from "./Timer/TimeSpentTimer";
