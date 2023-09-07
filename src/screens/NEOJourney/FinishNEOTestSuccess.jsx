@@ -199,6 +199,7 @@ const FinishNEOTestSuccess = () => {
                   backgroundColor: Colors.buttonBackgroundColor,
                 },
               ]}
+              onPress={() => navigation.navigate("ChapterWisePreparation")}
             >
               <Text
                 style={[

@@ -41,6 +41,15 @@ const ReferandearnBottomsheet = (props) => {
     setfinishNEOJourneyBottomSheetVisible(false);
   };
 
+  const handleFinish = () => {
+    navigation.navigate("FinishNEOTestSuccess");
+    setfinishNEOJourneyBottomSheetVisible(false);
+  };
+
+  const handleResume = () => {
+    setfinishNEOJourneyBottomSheetVisible(false);
+  };
+
   return (
     <View style={styles.container}>
       <Modal
@@ -232,6 +241,7 @@ const ReferandearnBottomsheet = (props) => {
                   Layout.justifyContentCenter,
                   { backgroundColor: Colors.CardBackgroundColor },
                 ]}
+                onPress={handleResume}
               >
                 <Text
                   style={[
@@ -253,7 +263,7 @@ const ReferandearnBottomsheet = (props) => {
                     backgroundColor: Colors.buttonBackgroundColor,
                   },
                 ]}
-                onPress={() => navigation.navigate("FinishNEOTestSuccess")}
+                onPress={handleFinish}
               >
                 <Text
                   style={[

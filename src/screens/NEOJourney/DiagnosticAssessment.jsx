@@ -10,7 +10,7 @@ import React, { useEffect, useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation, useRoute } from "@react-navigation/native";
-import { OptionCard, PrimaryGradient, TimeSpentTimer } from "../../components";
+import { PrimaryGradient, TimeSpentTimer } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Tripledot from "react-native-vector-icons/Entypo";
 import { ScrollView } from "react-native-gesture-handler";
@@ -19,9 +19,16 @@ import {
   ViewSolutionBottomSheet,
 } from "../../components";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { questionList, resumeQuestion } from "../../services/practiceService";
+import {
+  questionList,
+  resumeQuestion,
+  verifyAnswer,
+} from "../../services/practiceService";
 import MathJax from "react-native-mathjax";
 import { Platform } from "react-native";
+import { formatSeconds } from "../../utils/date-time-utility";
+
+let interval;
 
 const DiagnosticAssessment = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -33,6 +40,15 @@ const DiagnosticAssessment = () => {
   const [question, setQuestion] = useState();
   const [loading, setLoading] = useState(false);
   const [pauseTime, setPauseTime] = useState(false);
+  const [timeSpent, setTimeSpent] = useState(0);
+  const [btnLoader, setBtnLoader] = useState(false);
+  const [nextQuestion, setNextQuestion] = useState();
+  const [solution, setSolution] = useState();
+  const [status, setStatus] = useState("");
+  const [pracId, setPracId] = useState(0);
+  const [correct, setCorrect] = useState(null);
+  const [incorrect, setIncorrect] = useState(null);
+  const [insight, setInsight] = useState([]);
   const [
     finishNEOJourneyBottomSheetVisible,
     setfinishNEOJourneyBottomSheetVisible,
@@ -73,8 +89,7 @@ const DiagnosticAssessment = () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       let quizData;
-      console.log({ practiceId });
-      if (practiceId) {
+      if (false) {
         quizData = await resumeQuestion(accessToken, practiceId);
       } else {
         quizData = await questionList(
@@ -88,7 +103,9 @@ const DiagnosticAssessment = () => {
       }
       console.log(quizData.data);
       setQuestion(quizData.data.question);
+      setPracId(practiceId ? practiceId : quizData.data.practiceId);
       setLoading(false);
+      startTimer();
     } catch (error) {
       console.log("question list error", error);
       if (error.response.status === 401) {
@@ -102,7 +119,82 @@ const DiagnosticAssessment = () => {
     }
   };
 
+  const handleCheckAnswer = async (ansId) => {
+    setBtnLoader(true);
+    setPauseTime(true);
+    stopTimer();
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const res = await verifyAnswer(accessToken, pracId, "", {
+        answers: [ansId],
+        duration: timeSpent,
+      });
+      console.log("verify answer", res.data);
+      const selectedAns = question.answerChoices.filter(
+        (ans) => ans.id === ansId
+      )[0];
+      if (selectedAns.correct) {
+        setOptionType("correct");
+      } else {
+        setOptionType("incorrect");
+      }
+      setNextQuestion(res.data.question);
+      setSolution(getCompleteText(res.data.lastQuestion.solution));
+      setStatus(res.data.status);
+      setCorrectIncorrect();
+      setBtnLoader(false);
+      setPauseTime(false);
+      setCheckedAnswer(ansId);
+      setInsight(getInsights());
+    } catch (error) {
+      console.log("check answer error", error);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        setBtnLoader(false);
+      }
+    }
+  };
+
+  const setCorrectIncorrect = () => {
+    if (!selected) return;
+
+    //setting correct option
+    const correctAns = question.answerChoices.filter((ans) => ans.correct)[0];
+    setCorrect({
+      id: correctAns.id,
+      value: getCompleteText(correctAns.answerChoiceContents),
+    });
+
+    if (selected === correctAns.id) return;
+
+    const incorrectAns = question.answerChoices.filter(
+      (ans) => ans.id === selected
+    )[0];
+    setIncorrect({
+      id: incorrectAns.id,
+      value: getCompleteText(incorrectAns.answerChoiceContents),
+    });
+  };
+
+  // to start the timer
+  const startTimer = () => {
+    interval = setInterval(() => {
+      setTimeSpent((prev) => prev + 1);
+    }, 1000);
+  };
+
+  // to stop the timer
+  const stopTimer = () => {
+    setTimeSpent(0);
+    clearInterval(interval);
+  };
+
   const handleClick = (id) => {
+    if (optionType === "selected" || btnLoader) return;
     setSelected(id);
     setOptionType("selected");
   };
@@ -110,7 +202,7 @@ const DiagnosticAssessment = () => {
   const handleClearResponse = () => {
     setSelected("");
     setCheckedAnswer("");
-    setOptionType("selected");
+    setOptionType("normal");
   };
 
   const isRadioSelected = (value) => {
@@ -130,37 +222,21 @@ const DiagnosticAssessment = () => {
     return selected;
   };
 
-  const handleCheckAnswer = (ansId) => {
-    const selectedAns = question.answerChoices.filter(
-      (ans) => ans.id === ansId
-    )[0];
-    if (selectedAns.correct) {
-      setOptionType("correct");
+  const handleNextQuestion = () => {
+    if (status === "COMPLETED") {
+      navigation.navigate("FinishNEOTestSuccess");
     } else {
-      setOptionType("incorrect");
+      startTimer();
+      setQuestion({ ...nextQuestion });
+      setCheckedAnswer("");
+      setSelected(null);
+      isCheckAnswerEnabled();
+      setOptionType("normal");
     }
-    setCheckedAnswer(ansId);
-  };
-
-  const nextQuestion = () => {
-    // let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
-    // if (lastQuestionIndex == currentQuestionIndex) {
-    //   setCurrentQuestionIndex(currentQuestionIndex);
-    // } else {
-    //   setCurrentQuestionIndex(currentQuestionIndex + 1);
-    // }
-    // setCheckedAnswer(false);
-    // setSelected(null);
-    // isCheckAnswerEnabled();
-    // setOptionType("normal");
   };
 
   const handleViewSolution = () => {
     setViewSolution(true);
-  };
-
-  const getOptionNum = (index) => {
-    return index === 0 ? "A" : index === 1 ? "B" : index === 2 ? "C" : "D";
   };
 
   const getInsights = () => {
@@ -168,55 +244,25 @@ const DiagnosticAssessment = () => {
       {
         id: 1,
         title: "Difficulty Level",
-        value: currentQuestion.difficultyLevel,
+        value: question?.difficultyLevel ? question.difficultyLevel : "Easy",
       },
       {
         id: 2,
         title: "Total user attempts",
-        value: currentQuestion.totalUserAttempts,
+        value: 45,
       },
-      { id: 3, title: "Got it right", value: currentQuestion.gotRight },
-      { id: 4, title: "Time spent", value: "1 min 10 secs" },
+      { id: 3, title: "Got it right", value: "67%" },
+      { id: 4, title: "Time spent", value: formatSeconds(timeSpent) },
     ];
   };
 
-  const getIncorrectOption = () => {
-    if (optionType === "incorrect") {
-      let idx = 0;
-      const ans = question.answerChoices.filter((val, index) => {
-        if (val.id === checkEdAnswer) {
-          idx = index;
-          return val;
-        }
-      })[0];
-      return {
-        type: optionType,
-        optionNum: getOptionNum(idx),
-        optionValue: ans.answerChoiceContents[0].data,
-      };
-    }
-    return null;
-  };
-
-  const getCorrectOption = () => {
-    let idx = 0;
-    const ans = question.answerChoices.filter((val, index) => {
-      if (val.correct) {
-        idx = index;
-        return val;
-      }
-    })[0];
-    return {
-      type: "correct",
-      optionNum: getOptionNum(idx),
-      optionValue: ans.answerChoiceContents[0].data,
-    };
-  };
-
   const getCompleteText = (contentArr) => {
-    const data = contentArr.map((ques) => ques.data).join(" ");
-    // console.log(data);
-    return data;
+    if (contentArr?.length) {
+      const data = contentArr.map((ques) => ques.data).join(" ");
+      // console.log(data);
+      return data;
+    }
+    return "";
   };
 
   const getBorderColor = (type) => {
@@ -390,6 +436,27 @@ const DiagnosticAssessment = () => {
                               style={[mathjaxStyles.mathjaxContainer]}
                             />
                           </View>
+                          {checkEdAnswer && isRadioSelected(ans.id) && (
+                            <View>
+                              <Image
+                                style={[
+                                  styles.imageStyle,
+                                  {
+                                    tintColor:
+                                      optionType === "correct"
+                                        ? Colors.correctAnswerColor
+                                        : Colors.othersProgressbarColor,
+                                  },
+                                ]}
+                                source={
+                                  optionType === "correct"
+                                    ? Images.report.tick
+                                    : Images.report.cross
+                                }
+                                resizeMode={"contain"}
+                              />
+                            </View>
+                          )}
                         </View>
                       </View>
                     </TouchableOpacity>
@@ -520,7 +587,7 @@ const DiagnosticAssessment = () => {
                       backgroundColor: Colors.CardBackgroundColor,
                     },
                   ]}
-                  onPress={() => nextQuestion()}
+                  onPress={() => handleNextQuestion()}
                 >
                   <Text
                     style={[
@@ -529,7 +596,7 @@ const DiagnosticAssessment = () => {
                       { marginLeft: "6%", color: Colors.buttonBackgroundColor },
                     ]}
                   >
-                    Next Question
+                    {status === "COMPLETED" ? "Show Result" : "Next Question"}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -572,18 +639,25 @@ const DiagnosticAssessment = () => {
                       opacity: isCheckAnswerEnabled() ? 1 : 0.5,
                     },
                   ]}
-                  disabled={!isCheckAnswerEnabled()}
+                  disabled={!isCheckAnswerEnabled() || btnLoader}
                   onPress={() => handleCheckAnswer(selected)}
                 >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightRegular,
-                      { marginLeft: "6%", color: Colors.buttonBackgroundColor },
-                    ]}
-                  >
-                    Check Answer
-                  </Text>
+                  {btnLoader ? (
+                    <ActivityIndicator />
+                  ) : (
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightRegular,
+                        {
+                          marginLeft: "6%",
+                          color: Colors.buttonBackgroundColor,
+                        },
+                      ]}
+                    >
+                      Check Answer
+                    </Text>
+                  )}
                 </TouchableOpacity>
               </View>
             )}
@@ -596,17 +670,17 @@ const DiagnosticAssessment = () => {
         }
         finishNEOJourneyBottomSheetVisible={finishNEOJourneyBottomSheetVisible}
       />
-      {/* <ViewSolutionBottomSheet
+      <ViewSolutionBottomSheet
         visible={viewSolution}
         setVisible={setViewSolution}
         type={optionType}
-        reason={currentQuestion.incorrectReason}
-        insights={getInsights()}
-        solutionData={currentQuestion.solutions}
-        correctOption={getCorrectOption()}
-        incorrectOption={getIncorrectOption()}
-        nextQuestion={nextQuestion}
-      /> */}
+        insights={insight}
+        solution={solution}
+        nextQuestion={handleNextQuestion}
+        correct={correct}
+        incorrect={incorrect}
+        btnText={status === "COMPLETED" ? "Show Result" : "Next Question"}
+      />
     </View>
   );
 };
@@ -663,5 +737,9 @@ const styles = StyleSheet.create({
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
+  },
+  imageStyle: {
+    width: 25,
+    height: 25,
   },
 });
