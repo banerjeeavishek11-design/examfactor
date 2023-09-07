@@ -47,7 +47,7 @@ const ViewSolutionBottomSheet = ({
 
   const mathjaxStyles = {
     mathjaxContainer: {
-      backgroundColor: Colors.screenBackgroundColor,
+      backgroundColor: "transparent",
     },
   };
 
