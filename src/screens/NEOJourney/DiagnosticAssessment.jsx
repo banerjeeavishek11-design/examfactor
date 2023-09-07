@@ -194,7 +194,8 @@ const DiagnosticAssessment = () => {
   };
 
   const handleClick = (id) => {
-    if (optionType === "selected" || btnLoader) return;
+    if (optionType === "correct" || optionType === "incorrect" || btnLoader)
+      return;
     setSelected(id);
     setOptionType("selected");
   };
