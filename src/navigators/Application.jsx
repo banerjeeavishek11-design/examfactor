@@ -2,9 +2,11 @@ import React from "react";
 import { SafeAreaView, StatusBar } from "react-native";
 import { createStackNavigator } from "@react-navigation/stack";
 import {
+  DarkTheme,
   NavigationContainer,
   useNavigationContainerRef,
 } from "@react-navigation/native";
+import { Colors } from "../theme/Variables";
 import {
   AppGuideScreen,
   AssessmentInsights,
@@ -62,10 +64,10 @@ const ApplicationNavigator = () => {
   useFlipper(navigationRef);
 
   return (
-    <SafeAreaView style={[Layout.fill, { backgroundColor: colors.card }]}>
-      <NavigationContainer theme={NavigationTheme} ref={navigationRef}>
+    <SafeAreaView style={[Layout.fill, { backgroundColor: Colors.screenBackgroundColor }]}>
+      <NavigationContainer theme={DarkTheme} ref={navigationRef}>
         <StatusBar barStyle={darkMode ? "light-content" : "dark-content"} />
-        <Stack.Navigator screenOptions={{ headerShown: false }}>
+        <Stack.Navigator screenOptions={{ headerShown: false,}}>
           <Stack.Screen name="Startup" component={Startup} />
           {/* <Stack.Screen name="Main" component={MainNavigator} /> */}
           <Stack.Screen
@@ -105,6 +107,7 @@ const ApplicationNavigator = () => {
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
+              cardStyle: { backgroundColor: 'white' },
             }}
           />
           <Stack.Screen

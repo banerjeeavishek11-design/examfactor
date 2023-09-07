@@ -35,7 +35,7 @@ const ChapterWisePreparation = () => {
   const [selectedSubject, setSelectedSubject] = useState(
     selectedGoals[0].exams[0].subjects[0]
   );
-
+  const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
     getChapterList();
   }, []);
@@ -346,6 +346,12 @@ const ChapterWisePreparation = () => {
 export default ChapterWisePreparation;
 
 const styles = StyleSheet.create({
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  },
   button: {
     height: 42,
     borderRadius: 12,

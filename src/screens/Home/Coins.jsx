@@ -17,7 +17,7 @@ import {
 const Coins = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState(200);
+  const [coinCount, setCoinCount] = useState(100);
   const progress = (coinCount / 200) * 100;
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
     React.useState(false);
@@ -167,27 +167,25 @@ const Coins = () => {
                 Layout.display,
                 Layout.row,
                 Layout.alignItemsCenter,
-                { marginTop: "12%" },
+                { marginTop: "12%", },
               ]}
             >
               <Image
-                style={{ width: 31, height: 31 }}
+                style={{ width: 31, height: 31, }}
                 source={Images.homeScreen.beginnermember}
                 resizeMode={"contain"}
               />
               <View style={styles.progressBarContainer}>
                 <View style={styles.progressBarBackground}>
-                  <PrimaryGradient>
+                  {/* <PrimaryGradient> */}
                     <View
                       style={[styles.progressBar, { width: `${progress}%` }]}
                     />
-                  </PrimaryGradient>
+                  {/* </PrimaryGradient> */}
                 </View>
               </View>
 
-              <View
-                style={[styles.calloutContainer, { center: `${progress}%` }]}
-              >
+              <View style={[styles.calloutContainer, { left: `${progress}%` }]}>
                 <View style={styles.calloutArrow} />
                 <View style={styles.calloutArrow2} />
                 <View
@@ -558,7 +556,7 @@ const styles = StyleSheet.create({
   },
   progressBar: {
     height: "100%",
-    // backgroundColor: Colors.buttonBackgroundColor,
+    backgroundColor: Colors.buttonBackgroundColor,
     borderRadius: 5,
   },
 

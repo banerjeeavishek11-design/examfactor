@@ -97,15 +97,9 @@ const Loginscreen = () => {
       let selectedGoalsByStudent = await getStudentSelectedGoalByToken(
         accessToken
       );
-      console.log("selectedGoalsByStudentddsd", selectedGoalsByStudent.data);
       if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
-        dispatch(
-          showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals)
-        );
-        await AsyncStorage.setItem(
-          "selectedGoals",
-          JSON.stringify(selectedGoalsByStudent.data.selectedGoals)
-        );
+        dispatch(showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals));
+        await AsyncStorage.setItem("selectedGoals",JSON.stringify(selectedGoalsByStudent.data.selectedGoals));
         navigation.navigate("AuthorizecStack");
       } else {
         navigation.reset({

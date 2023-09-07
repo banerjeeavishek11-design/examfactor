@@ -4,6 +4,7 @@ import { Svg, Path } from 'react-native-svg';
 import { Colors } from '../../theme/Variables'
 import { useTheme } from '../../hooks';
 const ReportsChart = ({viewReportDetails}) => {
+    console.log(viewReportDetails)
     const { Layout, Images, Fonts } = useTheme();
 
 
