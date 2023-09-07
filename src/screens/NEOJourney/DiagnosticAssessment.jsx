@@ -322,7 +322,7 @@ const DiagnosticAssessment = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    Question {question.questionSerialNo}
+                    {/* Question {question.questionSerialNo} */}
                   </Text>
                 </View>
               )}
