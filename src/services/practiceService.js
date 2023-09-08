@@ -100,3 +100,19 @@ export const resumeQuestion = async (token, practiceId) => {
     }
   );
 };
+
+export const verifyAnswer = async (token, practiceId, action, update) => {
+  return await axios.patch(
+    `${studentService}/v1/my-products/NA/practices/${practiceId}`,
+    { ...update },
+    {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      params: {
+        action,
+      },
+    }
+  );
+};

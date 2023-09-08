@@ -21,7 +21,7 @@ const TimeSpentTimer = ({ pauseTime }) => {
   }
 
   useEffect(() => {
-    startTimer();
+    // startTimer();
     return () => {
       setSeconds(0);
       setMinutes(0);
@@ -32,6 +32,7 @@ const TimeSpentTimer = ({ pauseTime }) => {
 
   useEffect(() => {
     if (pauseTime) stopTimer();
+    else startTimer();
   }, [pauseTime]);
 
   // timer useEffects
