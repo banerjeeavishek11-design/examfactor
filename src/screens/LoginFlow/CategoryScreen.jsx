@@ -138,7 +138,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import React, { useEffect, useState } from "react";
 import { useTheme } from "../../hooks";
-import { Colors } from "../../theme/Variables";
+import { Colors, Opacity } from "../../theme/Variables";
 import { ScrollView } from "react-native-gesture-handler";
 import { CommonButton } from "../../theme";
 import Rightarrow from "react-native-vector-icons/AntDesign";
@@ -241,7 +241,7 @@ const CategoryScreen = () => {
           "selectedGoals",
           JSON.stringify(response.data.selectedGoals)
         );
-        navigation.reset({
+        navigation.reset({  
           index: 0,
           routes: [{ name: "AuthorizecStack" }],
         });
@@ -272,9 +272,9 @@ const CategoryScreen = () => {
           >
             <Text
               style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                { color: Colors.textGray },
+                Fonts.fontSizeRegular,
+                Fonts.fontWeightTiny,
+                { color: Colors.white,opacity:Opacity.opacity },
               ]}
             >
               {ele.displayValue}

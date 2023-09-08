@@ -29,8 +29,10 @@ const LandingPractice = () => {
                 source={Images.practiceJourney.neoJourney}
                 resizeMode="contain"
               />
-              <View>
-                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white, textAlign: 'right' }]}>CRASH COURSE</Text>
+              <View style={{alignItems:'flex-end'}}>
+                <View style={[{justifyContent:'flex-end',backgroundColor:'#4A4A5A',width:86,height:20,alignItems:'flex-end',borderRadius:5}]}>
+                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white,textAlign:'center'}]}>CRASH COURSE</Text>
+                </View>
                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.progresJourneyCardBorderColor }]}>Customized for exam due in May'23</Text>
               </View>
             </View>

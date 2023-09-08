@@ -90,16 +90,16 @@ const LandingAssesment = () => {
     setchangeYourCategoryBottomsheetVisible(true);
   };
 
-  const showRecommendedProduct = () => {
-    getAllProduct();
+  const showRecommendedProduct = async () => {
+    await getAllProduct();
     setIsLoading(false);
+    // console.log('showRecommendedProduct')
     setAllRecommendedProduct(
       allProduct.filter(
         (product) =>
           !studentPurchasedProduct.includes((p) => p.id == product.id)
       )
     );
-    dispatch(showProductsData(allRecommendedProduct));
   };
 
   const getAllProduct = async () => {
@@ -107,7 +107,9 @@ const LandingAssesment = () => {
     await getProductsData(accessToken, params)
       .then((res) => {
         setAllProduct(res.data.content);
+        dispatch(showProductsData(allRecommendedProduct));
         setIsLoading(false);
+        // console.log("allRecommendedProduct",allRecommendedProduct)
       })
       .catch((error) => {
         setAllProduct([]);
@@ -122,6 +124,7 @@ const LandingAssesment = () => {
       .then((res) => {
         setStudentPurchasedProduct(res.data);
         setIsLoading(false);
+        // console.log('purchasecall')
         dispatch(showPurchasedProduct(res.data));
       })
       .catch((error) => {
@@ -206,6 +209,7 @@ const LandingAssesment = () => {
                           ele.subjectId === selectedSubject.subjectId
                             ? styles.activeButton
                             : styles.buttonText,
+                          Fonts.fontSizeTiny,
                           Fonts.fontWeightLarge,
                         ]}
                       >
@@ -782,7 +786,7 @@ const styles = StyleSheet.create({
     color: Colors.buttonBorderColor,
   },
   buttonText: {
-    color: Colors.white,
+    color: Colors.streakTextColor,
     opacity: Opacity.opacity,
   },
   overlay: {

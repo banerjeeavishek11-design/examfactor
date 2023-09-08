@@ -38,9 +38,9 @@ const CarouselCards = () => {
         itemWidth={ITEM_WIDTH}
         onSnapToItem={(index) => setSelectedIndex(index)}
         useScrollView={true}
-        autoplay={true} 
-        autoplayInterval={2000} 
-        loop={true} 
+        // autoplay={true} 
+        // autoplayInterval={2000} 
+        // loop={true} 
       />
       <View
         style={[

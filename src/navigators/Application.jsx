@@ -304,7 +304,7 @@ const ApplicationNavigator = () => {
             }}
           />
            <Stack.Screen
-            name="CouponsScreen"
+            name="f"
             component={CouponsScreen}
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },

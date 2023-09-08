@@ -1,15 +1,18 @@
 import { StyleSheet, Text, View, Image, ScrollView } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState } from "react";
+import { useNavigation } from "@react-navigation/native";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useSelector } from "react-redux";
 
-const Assessments = ({ navigation }) => {
+const Assessments = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
+  const navigation = useNavigation();
   const getProductDataFromReduxForProduct = useSelector(
     (state) => state.productData.productsDataContainer
   );
+  console.log(getProductDataFromReduxForProduct)
   const [buttons, setButtons] = useState([
     { id: 1, text: "All", active: true },
     { id: 3, text: "Physics", active: false },
@@ -29,6 +32,9 @@ const Assessments = ({ navigation }) => {
   const backToLandingAssessmentScreen = () => {
     // navigation.navigate('LandingAssessment')
     navigation.goBack();
+  };
+  const gotoProductInfositeBeforeEnrollScreen = (productId) => {
+    navigation.navigate("ProductInfositeBeforeEnroll", { productId });
   };
   return (
     <View style={styles.container}>
@@ -85,9 +91,12 @@ const Assessments = ({ navigation }) => {
         </ScrollView>
         <ScrollView style={{ marginTop: "5%" }}>
           {getProductDataFromReduxForProduct.map((ele, index) => (
-            <View
+            <TouchableOpacity
               key={index}
               style={[styles.card, Layout.fullWidth, Layout.paddingForCard]}
+              onPress={() =>
+                gotoProductInfositeBeforeEnrollScreen(ele.id)
+              }
             >
               <View
                 style={[
@@ -185,7 +194,7 @@ const Assessments = ({ navigation }) => {
                 </View>
                 <Image source={{ uri: ele.imageUrl }} style={styles.image} />
               </View>
-            </View>
+            </TouchableOpacity>
           ))}
         </ScrollView>
       </View>

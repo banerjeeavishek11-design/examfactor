@@ -173,7 +173,7 @@ const Home = () => {
         />
       </View>
       <ScrollView>
-        <View style={[Layout.paddingForFullScreen, { paddingBottom: "5%" }]}>
+        <View style={[Layout.paddingForFullScreen, { paddingBottom: "15%" }]}>
           <View>
             <NewStory />
           </View>
@@ -884,10 +884,8 @@ const Home = () => {
           <View style={{ marginTop: "2%" }}>
             <Blogscarousel />
           </View>
+       <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightSmall,Layout.textAlignCenter,{color:Colors.white,opacity:Opacity.opacity}]}>Made with ❤️ in India</Text>
         </View>
-        {/* <View style={{ marginTop: '0%' }}>
-                    <TestimonialsCarousel rating={rating} />
-                </View> */}
       </ScrollView>
       <ReferandearnBottomsheet
         setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible}

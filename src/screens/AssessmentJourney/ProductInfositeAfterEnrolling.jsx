@@ -364,7 +364,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                     <Text
                       style={[
                         Fonts.fontSizeExtraSmall,
-                        Fonts.fontWeightLarge,
+                        Fonts.fontWeightSmall,
                         { color: Colors.white },
                       ]}
                     >
@@ -550,6 +550,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                           subTitleOpacity={Opacity.opacity}
                           onPress={() => goToInstructionsScreen(ele)}
                         />
+                         <View style={styles.progressBar}></View>
                       </View>
                     ))}
                   </View>

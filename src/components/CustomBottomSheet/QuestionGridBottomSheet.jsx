@@ -67,7 +67,7 @@ const QuestionGridBottmsheet = (props) => {
                 style={styles.slideIndicator}
                 onPress={handleSlideDown}
               >
-                <AntDesign name="minus" size={24} color="#2F2B3A" style={{top:4}} />
+                <AntDesign name="minus" size={24} color="#2F2B3A"/>
               </TouchableOpacity>
             </View>
             <ScrollView
