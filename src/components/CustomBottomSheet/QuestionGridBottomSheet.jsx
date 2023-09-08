@@ -9,7 +9,7 @@ import {
   Image,
   ScrollView,
 } from "react-native";
-import { Colors } from "../../theme/Variables";
+import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { sampleQuestion } from "../Modal/SampleQuestions";
@@ -67,7 +67,7 @@ const QuestionGridBottmsheet = (props) => {
                 style={styles.slideIndicator}
                 onPress={handleSlideDown}
               >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
+                <AntDesign name="minus" size={24} color="#2F2B3A" style={{top:4}} />
               </TouchableOpacity>
             </View>
             <ScrollView
@@ -94,7 +94,7 @@ const QuestionGridBottmsheet = (props) => {
                   ]}
                 >
                   <View>
-                    <View style={[Layout.row]}>
+                    <View style={[Layout.rowHCenter]}>
                       <Image
                         style={{ width: 20, height: 20, marginRight: "5%" }}
                         source={Images.instructions.notAnswered}
@@ -102,15 +102,15 @@ const QuestionGridBottmsheet = (props) => {
                       />
                       <Text
                         style={[
-                          Fonts.fontSizeTiny,
+                          Fonts.fontSizeSmall,
                           Fonts.fontWeightTiny,
-                          { color: Colors.white },
+                          { color: Colors.white,opacity:Opacity.opacity },
                         ]}
                       >
                         Not answered
                       </Text>
                     </View>
-                    <View style={[Layout.row, { marginTop: "4%" }]}>
+                    <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
                       <Image
                         style={{ width: 20, height: 20, marginRight: "5%" }}
                         source={Images.instructions.notVisited}
@@ -118,15 +118,15 @@ const QuestionGridBottmsheet = (props) => {
                       />
                       <Text
                         style={[
-                          Fonts.fontSizeTiny,
+                          Fonts.fontSizeSmall,
                           Fonts.fontWeightTiny,
-                          { color: Colors.white },
+                          { color: Colors.white,opacity:Opacity.opacity },
                         ]}
                       >
                         Not visited
                       </Text>
                     </View>
-                    <View style={[Layout.row, { marginTop: "4%" }]}>
+                    <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
                       <Image
                         style={{ width: 20, height: 20, marginRight: "5%" }}
                         source={Images.instructions.current}
@@ -134,9 +134,9 @@ const QuestionGridBottmsheet = (props) => {
                       />
                       <Text
                         style={[
-                          Fonts.fontSizeTiny,
+                          Fonts.fontSizeSmall,
                           Fonts.fontWeightTiny,
-                          { color: Colors.white },
+                          { color: Colors.white,opacity:Opacity.opacity },
                         ]}
                       >
                         Current
@@ -144,7 +144,7 @@ const QuestionGridBottmsheet = (props) => {
                     </View>
                   </View>
                   <View>
-                    <View style={[Layout.row]}>
+                    <View style={[Layout.rowHCenter]}>
                       <Image
                         style={{ width: 20, height: 20, marginRight: "5%" }}
                         source={Images.instructions.attempted}
@@ -152,15 +152,15 @@ const QuestionGridBottmsheet = (props) => {
                       />
                       <Text
                         style={[
-                          Fonts.fontSizeTiny,
+                          Fonts.fontSizeSmall,
                           Fonts.fontWeightTiny,
-                          { color: Colors.white },
+                          { color: Colors.white,opacity:Opacity.opacity },
                         ]}
                       >
                         Answered
                       </Text>
                     </View>
-                    <View style={[Layout.row, { marginTop: "4%" }]}>
+                    <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
                       <Image
                         style={{ width: 20, height: 20, marginRight: "5%" }}
                         source={Images.instructions.markedAndAnswered}
@@ -168,15 +168,15 @@ const QuestionGridBottmsheet = (props) => {
                       />
                       <Text
                         style={[
-                          Fonts.fontSizeTiny,
+                          Fonts.fontSizeSmall,
                           Fonts.fontWeightTiny,
-                          { color: Colors.white },
+                          { color: Colors.white,opacity:Opacity.opacity },
                         ]}
                       >
                         Marked & answered
                       </Text>
                     </View>
-                    <View style={[Layout.row, { marginTop: "4%" }]}>
+                    <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
                       <Image
                         style={{ width: 20, height: 20, marginRight: "5%" }}
                         source={Images.instructions.marked}
@@ -184,9 +184,9 @@ const QuestionGridBottmsheet = (props) => {
                       />
                       <Text
                         style={[
-                          Fonts.fontSizeTiny,
+                          Fonts.fontSizeSmall,
                           Fonts.fontWeightTiny,
-                          { color: Colors.white },
+                          { color: Colors.white,opacity:Opacity.opacity },
                         ]}
                       >
                         Marked for review
@@ -201,7 +201,7 @@ const QuestionGridBottmsheet = (props) => {
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightLarge,
-                    { color: Colors.white, marginTop: "6%" },
+                    { color: Colors.white, marginTop: "6%",opacity:Opacity.opacity },
                   ]}
                 >
                   SECTION 1 - MATHEMATICS
@@ -298,7 +298,8 @@ const QuestionGridBottmsheet = (props) => {
                     key={index}
                     style={{
                       flexDirection: "row",
-                      marginRight: "2%",
+                      marginRight: "2.5%",
+                      // flexWrap:'wrap',
                       marginBottom: "3%",
                       marginTop: "5%",
                     }}

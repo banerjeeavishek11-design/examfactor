@@ -41,3 +41,4 @@ export { default as ReportScreen } from './Report/Report';
 export { default as LeaderboardScreen } from './Report/Leaderboard';
 export { default as ChapterwiseReport } from './Report/ChapterwiseReport';
 export { default as ApiScreen } from './Report/ApiScreen';
+export {default as CouponsScreen} from './PaymentJourney/CouponsScreen';

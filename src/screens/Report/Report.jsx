@@ -128,7 +128,7 @@ const Report = () => {
               {
                 color: Colors.white,
                 marginTop: "2%",
-                opacity: Opacity.opacity,
+                opacity: Opacity.opacity, 
               },
             ]}
           >
@@ -146,6 +146,8 @@ const Report = () => {
                 >
                   <Text
                     style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
                       styles.buttonText,
                       button.active && styles.activeButtonText,
                     ]}
@@ -219,7 +221,7 @@ const Report = () => {
           >
             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
               <Image
-                style={{ width: 20, height: 20, marginRight: "5%" }}
+                style={{ width: 20, height: 20, marginRight: "5%",opacity:Opacity.opacity }}
                 source={Images.report.score}
                 resizeMode={"contain"}
               />
@@ -234,8 +236,8 @@ const Report = () => {
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
-                    Fonts.fontWeightTiny,
-                    { color: Colors.white },
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white,opacity:Opacity.opacity },
                   ]}
                 >
                   Score
@@ -277,8 +279,8 @@ const Report = () => {
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
-                    Fonts.fontWeightTiny,
-                    { color: Colors.white },
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white,opacity:Opacity.opacity },
                   ]}
                 >
                   Accuracy
@@ -290,7 +292,7 @@ const Report = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  -
+                  2
                 </Text>
               </View>
             </View>
@@ -320,8 +322,8 @@ const Report = () => {
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
-                    Fonts.fontWeightTiny,
-                    { color: Colors.white },
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white,opacity:Opacity.opacity },
                   ]}
                 >
                   Rank
@@ -333,7 +335,7 @@ const Report = () => {
                     { color: Colors.white },
                   ]}
                 >
-                -
+                1
                 </Text>
               </View>
             </View>
@@ -348,7 +350,7 @@ const Report = () => {
               ]}
             >
               <Image
-                style={{ width: 20, height: 20, marginRight: "5%" }}
+                style={{ width: 20, height: 20, marginRight: "5%",opacity:Opacity.opacity }}
                 source={Images.report.percentage}
                 resizeMode={"contain"}
               />
@@ -363,8 +365,8 @@ const Report = () => {
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
-                    Fonts.fontWeightTiny,
-                    { color: Colors.white },
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white,opacity:Opacity.opacity },
                   ]}
                 >
                   Percentage
@@ -376,7 +378,7 @@ const Report = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  {viewReportDetails.percentage}%
+                  1{viewReportDetails.percentage}%
                 </Text>
               </View>
             </View>
@@ -405,8 +407,8 @@ const Report = () => {
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
-                    Fonts.fontWeightTiny,
-                    { color: Colors.white },
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white,opacity:Opacity.opacity },
                   ]}
                 >
                   Percentile
@@ -418,7 +420,7 @@ const Report = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  {viewReportDetails.percentile}
+                  1{viewReportDetails.percentile}
                 </Text>
               </View>
             </View>

@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.5)",
   },
   bottomSheetContent: {
-    height: 530,
+    height: 450,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
   },

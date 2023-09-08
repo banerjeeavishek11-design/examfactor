@@ -12,12 +12,11 @@ import {
   Storage,
 } from 'redux-persist';
 import { MMKV } from 'react-native-mmkv';
-
 import { api } from '../services/api';
 import theme from './theme';
 import assessmentData from './assessmentData';
 import productData from './productData';
-import questionGridBottomSheetData from './questionGridBottomSheetData';
+// import questionGridBottomSheetData from './questionGridBottomSheetData';
 import chooseYourGoalData from './chooseYourGoalData';
 import myGoalData from './studentSelectedGoalData';
 import purchasedProduct from './purchasedProduct';
@@ -26,7 +25,7 @@ const reducers = combineReducers({
   theme,
   assessmentData,
   productData,
-  questionGridBottomSheetData,
+  // questionGridBottomSheetData,
   chooseYourGoalData,
   myGoalData,
   purchasedProduct,

@@ -6,11 +6,11 @@ import {
   Image,
   TextInput,
   Modal,
-  ActivityIndicator
+  ActivityIndicator,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { useTheme } from "../../hooks";
-import { Colors } from "../../theme/Variables";
+import { Colors, Opacity } from "../../theme/Variables";
 import { useNavigation } from "@react-navigation/native";
 import { sampleQuestion } from "./SampleQuestions";
 import Timer from "../Timer/Timer";
@@ -32,6 +32,7 @@ import { getAssessmentsByAssessmentId } from "../../services/assessmentService";
 import { assessmentSubmit } from "../../services/studentService";
 import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 import MathJax from "react-native-mathjax";
+import { Button, Snackbar } from "react-native-paper";
 
 let sectionId;
 let questionId;
@@ -52,15 +53,15 @@ const Questions = (props) => {
   const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] =
     useState(false);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
- 
+  const [visible, setVisible] = React.useState(true);
 
   const mmlOptions = {
     styles: {
       "#formula": {
         // "background-color": "#09070E",
         color: "white",
-        fontFamily: 'Poppins-SemiBold',
-        fontSize:24,
+        fontFamily: "Poppins-SemiBold",
+        fontSize: 24,
       },
     },
     jax: ["input/MathML"],
@@ -169,6 +170,7 @@ const Questions = (props) => {
   if (sectionQustions) {
     questionId = sectionQustions[currentQuestionIndex].id;
   }
+  // const onDismissSnackBar = () => setVisible(false);
   //SubmitPostCall
   const goToFinishTestSuccessScreen = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
@@ -268,6 +270,7 @@ const Questions = (props) => {
                   marginTop: "8%",
                   paddingTop: 0,
                   paddingBottom: 0,
+                  opacity:Opacity.opacity
                 },
               ]}
             >
@@ -335,9 +338,9 @@ const Questions = (props) => {
               >
                 <Text
                   style={[
-                    Fonts.fontSizeSmall,
+                    Fonts.fontSizeTiny,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white },
+                    { color: Colors.white,opacity:Opacity.opacity,top:-1 },
                   ]}
                 >
                   + {ele.positive} mark
@@ -358,9 +361,9 @@ const Questions = (props) => {
               >
                 <Text
                   style={[
-                    Fonts.fontSizeSmall,
+                    Fonts.fontSizeTiny,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white },
+                    { color: Colors.white,opacity:Opacity.opacity,top:-1 },
                   ]}
                 >
                   - {ele.negative} mark
@@ -480,6 +483,20 @@ const Questions = (props) => {
                   );
                 })
             )}
+
+          {/* <Snackbar
+            visible={visible}
+            onDismiss={onDismissSnackBar}
+            action={{
+              label: "Undo",
+              onPress: () => {
+                // Do something
+              },
+            }}
+          >
+            Hey there! I'm a Snackbar.
+          </Snackbar> */}
+
           <FinishAssessmentBottomSheet
             finishAssessmentBottomSheet={finishAssessmentBottomSheet}
             setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
@@ -496,6 +513,8 @@ const Questions = (props) => {
           <BookmarkAndReportBottomSheet
             bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
             setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
+            visible={visible}
+            setVisible={setVisible}
           />
         </ScrollView>
 

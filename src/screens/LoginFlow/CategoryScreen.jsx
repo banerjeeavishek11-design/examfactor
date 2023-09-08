@@ -146,6 +146,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigation } from "@react-navigation/native";
 import { getChooseYourGoalDataByToken } from "../../services/chooseYourGoalService";
+import {
+  saveGoalsByStudent,
+  getStudentSelectedGoalByToken,
+} from "../../services/studentSelectedGoalService";
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
 
 const CategoryScreen = () => {
@@ -210,11 +214,12 @@ const CategoryScreen = () => {
 
   const storeStudentSelectedGoals = async (chooseGoal) => {
     try {
-      await AsyncStorage.setItem('convertedGoal', JSON.stringify(convertedData));
-      // console.log("convertedData",convertedData)
       const accessToken = await AsyncStorage.getItem("accessToken");
-      await saveGoalsByStudent(accessToken,createPayloadForSetGoal(chooseGoal));
-      dispatch(showStudentSelectedGoalData(convertedData));
+      await saveGoalsByStudent(
+        accessToken,
+        createPayloadForSetGoal(chooseGoal)
+      );
+      await getStudentSelectedGoal();
     } catch (error) {
       console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
       if (error.response.status === 401) {
@@ -225,10 +230,26 @@ const CategoryScreen = () => {
         AsyncStorage.removeItem("accessToken");
       }
     }
-    setchangeYourCategoryBottomsheetVisible(false);
   };
-
-
+  const getStudentSelectedGoal = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getStudentSelectedGoalByToken(accessToken)
+      .then((response) => {
+        console.log("finalselectedgoalbystudent", response.data.selectedGoals);
+        dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
+        AsyncStorage.setItem(
+          "selectedGoals",
+          JSON.stringify(response.data.selectedGoals)
+        );
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "AuthorizecStack" }],
+        });
+      })
+      .catch((error) => {
+        console.log("finalselectedgoalbystudent", error);
+      });
+  };
 
   return (
     <View style={[Layout.container]}>
@@ -263,19 +284,17 @@ const CategoryScreen = () => {
                 <CommonButton
                   title={item.displayValue}
                   onPress={() =>
-                    storeStudentSelectedGoals(
-                      {
-                        categoryId: ele.categoryId,
-                        categoryName: ele.displayValue,
-                        exams: [
-                          {
-                            examId: item.examId,
-                            exam: item.displayValue,
-                            subjects: [...item.subjects],
-                          },
-                        ],
-                      }
-                    )
+                    storeStudentSelectedGoals({
+                      categoryId: ele.categoryId,
+                      categoryName: ele.displayValue,
+                      exams: [
+                        {
+                          examId: item.examId,
+                          exam: item.displayValue,
+                          subjects: [...item.subjects],
+                        },
+                      ],
+                    })
                   }
                   icon={
                     <Rightarrow name="arrowright" color={"#27D4FA"} size={20} />

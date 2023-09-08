@@ -8,6 +8,8 @@ import {
   ScrollView,
   Image,
   ImageBackground,
+  Animated,
+  Easing,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -46,6 +48,15 @@ const Home = () => {
     setchangeYourCategoryBottomsheetVisible,
   ] = React.useState(false);
   const [couponsDetails, setCouponsDetails] = useState([]);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const fadeAnim = useState(new Animated.Value(0))[0];
+  const texts = [
+    " 150k questions attempted in 30 days",
+     "1024 tests attempted by learns in last 90 days",
+    "1500 subscriptions sold in last 90 days",
+  ];
+  // const [textData1, setTextData1] = useState('');
+  // const [textData2, setTextData2] = useState('');
 
   const allDays = [
     { id: 1, day: "M" },
@@ -63,6 +74,41 @@ const Home = () => {
   useEffect(() => {
     getCouponDetailsByToken();
   }, []);
+
+  // useEffect(() => {
+  //   const updateTextData = () => {
+  //     fetchApi1Data().then((data) => {
+  //       setTextData1(data);
+  //     });
+
+  //     fetchApi2Data().then((data) => {
+  //       setTextData2(data);
+  //     });
+  //   };
+
+  //   // Update text data every 30 seconds
+  //   const intervalId = setInterval(updateTextData, 30000);
+
+  //   // Clean up the interval when the component unmounts
+  //   return () => clearInterval(intervalId);
+  // }, []);
+
+  useEffect(() => {
+    startTextAnimation();
+  }, []);
+
+  const startTextAnimation = () => {
+    Animated.timing(fadeAnim, {
+      toValue: 1,
+      duration: 2000, // Duration of the animation in milliseconds
+      easing: Easing.linear,
+      useNativeDriver: false, // Make sure to set this to false when using Text
+    }).start(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % texts.length); // Move to the next text
+      fadeAnim.setValue(0); // Reset the animation value
+      startTextAnimation(); // Start the animation again
+    });
+  };
 
   const openCategoryBottomSheet = () => {
     setchangeYourCategoryBottomsheetVisible(true);
@@ -95,6 +141,28 @@ const Home = () => {
       });
   };
 
+  // async function fetchApi1Data() {
+  //   try {
+  //     const response = await fetch('API_ENDPOINT_1');
+  //     const data = await response.json();
+  //     return data.text; // Adjust this based on your API response structure
+  //   } catch (error) {
+  //     console.error('Error fetching data from API 1', error);
+  //     return '';
+  //   }
+  // }
+
+  // async function fetchApi2Data() {
+  //   try {
+  //     const response = await fetch('API_ENDPOINT_2');
+  //     const data = await response.json();
+  //     return data.text; // Adjust this based on your API response structure
+  //   } catch (error) {
+  //     console.error('Error fetching data from API 2', error);
+  //     return '';
+  //   }
+  // }
+
   return (
     <View style={[Layout.container]}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
@@ -123,15 +191,15 @@ const Home = () => {
                 source={Images.homeScreen.group}
                 resizeMode={"contain"}
               />
-              <Text
+              <Animated.Text
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightTiny,
                   { color: Colors.memberTookTestTextColor, paddingLeft: "2%" },
                 ]}
               >
-                150k questions attempted in 30 days
-              </Text>
+                {texts[currentIndex]}
+              </Animated.Text>
             </View>
           </View>
 
@@ -403,7 +471,7 @@ const Home = () => {
               <View style={{ marginLeft: "5%" }}>
                 <Text
                   style={[
-                    Fonts.fontSizeRegular,
+                    Fonts.fontSizeLarge,
                     Fonts.fontWeightLarge,
                     { color: Colors.white },
                   ]}
@@ -425,7 +493,7 @@ const Home = () => {
               style={[
                 Layout.row,
                 Layout.justifyContentBetween,
-                { marginTop: "5%" },
+                { marginTop: "5%", width: "90%" },
               ]}
             >
               {allDays.map((day, index) => (
@@ -661,11 +729,11 @@ const Home = () => {
                             style={{ width: 20, height: 20, marginRight: "2%" }}
                           />
                         </View>
-                        <View style={{ width: "85%", marginTop: "2%" }}>
+                        <View style={{ width: "85%", marginTop: "3%" }}>
                           <Text
                             style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightLarge,
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
                               { color: Colors.white },
                             ]}
                           >

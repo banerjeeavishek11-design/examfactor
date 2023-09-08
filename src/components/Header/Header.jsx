@@ -1,26 +1,22 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  TouchableOpacity,
-  Dimensions,
-} from "react-native";
+import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
 import React, { useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation, DrawerActions } from "@react-navigation/native";
-import { Badge } from "react-native-paper";
 import { useSelector } from "react-redux";
 
 const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState(100);
+  const [coinCount, setCoinCount] = useState(200);
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-  console.log("selectedGoalsfroomheader", selectedGoals);
+
+  const examName = selectedGoals[0].exams[0].exam;
+  const capitalizedExamName =
+    examName.charAt(0).toUpperCase() + examName.slice(1).toLowerCase();
+
   const handleOpenDrawer = () => {
     navigation.dispatch(DrawerActions.openDrawer());
   };
@@ -34,31 +30,33 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
           Layout.display,
         ]}
       >
-        <TouchableOpacity onPress={openCategoryBottomSheet}>
-          <View style={[Layout.row]}>
-            {selectedGoals.length ? (
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightRegular,
-                  { color: Colors.white },
-                ]}
-              >
-                {selectedGoals[0].categoryName} {selectedGoals[0].exams[0].exam}
-              </Text>
-            ) : null}
-            <Image
-              style={{
-                width: 12,
-                height: 8,
-                marginTop: "5%",
-                marginLeft: "5%",
-              }}
-              source={Images.loginScreenImage.dropdown}
-              resizeMode={"contain"}
-            />
-          </View>
-        </TouchableOpacity>
+        <View style={{}}>
+          <TouchableOpacity onPress={openCategoryBottomSheet}>
+            <View style={[Layout.rowHCenter]}>
+              {selectedGoals.length ? (
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightRegular,
+                    { color: Colors.white },
+                  ]}
+                >
+                  {selectedGoals[0].categoryName} {capitalizedExamName}
+                </Text>
+              ) : null}
+              <Image
+                style={{
+                  width: 12,
+                  height: 8,
+                  top: -3,
+                  marginLeft: "3%",
+                }}
+                source={Images.loginScreenImage.dropdown}
+                resizeMode={"contain"}
+              />
+            </View>
+          </TouchableOpacity>
+        </View>
         <View
           style={[
             Layout.rowHCenter,
@@ -100,7 +98,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
             </View>
           </TouchableOpacity> */}
           <TouchableOpacity onPress={goToCoinScreen}>
-            <View style={styles.container}>
+            <View style={[styles.container]}>
               <View style={styles.badge}>
                 <Text style={styles.badgeText}>{coinCount}</Text>
               </View>
@@ -159,7 +157,7 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     marginTop: "-4%",
-    marginRight: "7%",
+    marginRight: "5%",
   },
   badge: {
     backgroundColor: "#E53777",

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { View } from "react-native";
 import Carousel, { Pagination } from "react-native-snap-carousel";
 import { useTheme } from "../../hooks";
+import { useSelector } from "react-redux";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { carouselList } from "../../services/carouselService";
@@ -12,24 +13,26 @@ const CarouselCards = () => {
   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
   const isCarousel = React.useRef(null);
   const { Layout, Images, Fonts } = useTheme();
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
 
   useEffect(() => {
     getCarouselList();
   }, []);
 
+  let params = {
+    active: true,
+    catagoryCode: selectedGoals[0].categoryName,
+    examId: selectedGoals[0].exams[0].examId,
+    carouselType: "IMAGE",
+    displayStatus: "ACTIVE",
+    visibilityType: "ALL",
+  };
+
   const getCarouselList = async () => {
-    // const accessToken = await AsyncStorage.getItem("accessToken");
-    // try {
-    //   let carouselData = await carouselList(accessToken);
-    //   let data = carouselData.data.content.filter(
-    //     (ele) => ele.carouselUrl !== null
-    //   );
-    //   setSubjecCarouselData(data);
-    // } catch (error) {
-    //   console.log("carousel", error);
-    // }
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await carouselList(accessToken)
+    await carouselList(accessToken, params)
       .then((res) => {
         setSubjecCarouselData(res.data.content);
       })
@@ -58,33 +61,9 @@ const CarouselCards = () => {
         onSnapToItem={(index) => setSelectedIndex(index)}
         useScrollView={true}
         // autoplay={true}
-        // autoplayInterval={2000}
+        // autoplayInterval={3000}
         // loop={true}
       />
-      {/* <View
-        style={[
-          Layout.row,
-          Layout.alignItemsCenter,
-          Layout.justifyContentCenter,
-          {},
-        ]}
-      >
-        {subjectCarouselData.map((item, index) => {
-          return (
-            <View
-              key={index}
-              style={{
-                marginTop: "5%",
-                width: selectedIndex == index ? 20 : 8,
-                height: selectedIndex == index ? 10 : 8,
-                borderRadius: selectedIndex == index ? 5 : 4,
-                backgroundColor: selectedIndex == index ? "#FFFFFF" : "gray",
-                marginLeft: 5,
-              }}
-            ></View>
-          );
-        })}
-      </View> */}
       <Pagination
         dotsLength={subjectCarouselData.length}
         activeDotIndex={selectedIndex}
@@ -121,9 +100,11 @@ export const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
 
 const CarouselCardItem = ({ item, index }) => {
   return (
-    <TouchableOpacity style={styles.container} key={index}>
-      <Image source={{ uri: item.carouselUrl }} style={styles.image} />
-    </TouchableOpacity>
+    <View>
+        <TouchableOpacity style={styles.container} key={index}>
+          <Image source={{ uri: item.carouselUrl }} style={styles.image} />
+        </TouchableOpacity>
+    </View>
   );
 };
 

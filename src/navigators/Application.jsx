@@ -19,6 +19,7 @@ import {
   Coins,
   CountdownScreen,
   CouponsDetails,
+  CouponsScreen,
   CurrentChapters,
   DiagnosticAssessment,
   FinishNEOTestSuccess,
@@ -297,6 +298,14 @@ const ApplicationNavigator = () => {
           <Stack.Screen
             name="PayNowScreen"
             component={PayNowScreen}
+            options={{
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+           <Stack.Screen
+            name="CouponsScreen"
+            component={CouponsScreen}
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },

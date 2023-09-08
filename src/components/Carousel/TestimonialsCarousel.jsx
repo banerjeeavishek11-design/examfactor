@@ -165,9 +165,20 @@ import React, { useEffect, useState } from "react";
 import { View } from "react-native";
 import Carousel, { Pagination } from "react-native-snap-carousel";
 import { useTheme } from "../../hooks";
+import { useSelector } from "react-redux";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { testimonialList } from "../../services/testimonialService";
+import HTMLView from "react-native-htmlview";
+
+const customStyles = {
+  div: {
+    // Add your custom styles for the span tag here
+    fontSize: 12,
+    fontWeight: "400",
+    color: "white",
+  },
+};
 
 const CarouselCards = () => {
   const navigation = useNavigation();
@@ -175,16 +186,29 @@ const CarouselCards = () => {
   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
   const isCarousel = React.useRef(null);
   const { Layout, Images, Fonts } = useTheme();
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+
 
   useEffect(() => {
     getCarouselList();
   }, []);
 
+  let params = {
+    active: true,
+    catagoryCode: selectedGoals[0].categoryName,
+    examId: selectedGoals[0].exams[0].examId,
+    status: "ACTIVE",
+    testimonialType: "STUDENT"
+  };
+
+
   const getCarouselList = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await testimonialList(accessToken)
+    await testimonialList(accessToken,params)
       .then((res) => {
-        setSubjecCarouselData(res.data.content);
+        setSubjecCarouselData(res.data.content)
       })
       .catch((error) => {
         console.log(error);
@@ -352,9 +376,10 @@ const CarouselCardItem = ({ item, index }) => {
           </View>
         </View>
         <View style={{ width: "100%", marginTop: "7%" }}>
-          <Text style={[{ fontSize: 14, fontWeight: "700", color: "white" }]}>
+          {/* <Text style={[{ fontSize: 14, fontWeight: "700", color: "white" }]}>
             {item.summary}
-          </Text>
+          </Text> */}
+          <HTMLView value={item.summary} stylesheet={customStyles} />
         </View>
       </View>
     </TouchableOpacity>

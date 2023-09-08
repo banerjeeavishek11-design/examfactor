@@ -158,7 +158,7 @@ const ChapterWisePreparation = () => {
               </TouchableOpacity>
             </View>
           </View>
-          <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+          <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={{paddingBottom:'2%'}}>
             <View
               style={[
                 Layout.row,

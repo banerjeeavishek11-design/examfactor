@@ -30,7 +30,7 @@ const Loginscreen = () => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-  const [isChecked, setIsChecked] = useState(false);
+  const [isChecked, setIsChecked] = useState(true);
   const [loginMode, setLoginMode] = useState("Mobile");
   const [isLoading, setIsLoading] = useState(false);
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
@@ -45,7 +45,7 @@ const Loginscreen = () => {
   } = useForm({});
 
   const handleToggle = () => {
-    setIsChecked(!isChecked);
+    setIsChecked(isChecked);
   };
 
   const config = {
@@ -94,9 +94,7 @@ const Loginscreen = () => {
   const getStudentSelectedGoal = async () => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
-      let selectedGoalsByStudent = await getStudentSelectedGoalByToken(
-        accessToken
-      );
+      let selectedGoalsByStudent = await getStudentSelectedGoalByToken( accessToken );
       if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
         dispatch(showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals));
         await AsyncStorage.setItem("selectedGoals",JSON.stringify(selectedGoalsByStudent.data.selectedGoals));
@@ -135,7 +133,7 @@ const Loginscreen = () => {
                   { color: Colors.white },
                 ]}
               >
-                Welcome to Exam Factor!
+                Welcome to Examfactor!
               </Text>
             </View>
             {loginMode === "Mobile" ? (

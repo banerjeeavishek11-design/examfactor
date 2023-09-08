@@ -72,15 +72,10 @@ const ReferandearnBottomsheet = (props) => {
   };
 
   const setChangesGoal = async (chooseGoal) => {
-    let convertedChooseGoal = [];
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
       await saveGoalsByStudent(accessToken,createPayloadForSetGoal(chooseGoal));
       await getStudentSelectedGoal();
-      // convertedChooseGoal.push(chooseGoal);
-      // console.log("convertedChooseGoal", convertedChooseGoal);
-      // dispatch(showStudentSelectedGoalData(convertedChooseGoal));
-      // await AsyncStorage.setItem("convertedGoal",JSON.stringify(convertedChooseGoal));
     } catch (error) {
       console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
       if (error.response.status === 401) {
@@ -100,7 +95,7 @@ const ReferandearnBottomsheet = (props) => {
       .then((response) => {
         console.log("finalselectedgoalbystudent", response.data.selectedGoals);
         dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
-        AsyncStorage.setItem("convertedGoal",JSON.stringify(response.data.selectedGoals));
+        AsyncStorage.setItem("selectedGoals",JSON.stringify(response.data.selectedGoals));
       })
       .catch((error) => {
         console.log("finalselectedgoalbystudent", error);
@@ -184,17 +179,6 @@ const ReferandearnBottomsheet = (props) => {
                                 },
                               ],
                             }
-                            // {
-                            //   categoryId: ele.categoryId,
-                            //   categoryName: ele.displayValue,
-                            //   exams: [
-                            //     {
-                            //       examId: item.examId,
-                            //       exam: item.displayValue,
-                            //       subjects: [item.subjects],
-                            //     },
-                            //   ],
-                            // }
                           )
                         }
                         icon={

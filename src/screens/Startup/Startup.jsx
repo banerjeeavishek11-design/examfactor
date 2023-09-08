@@ -28,6 +28,7 @@ const Startup = ({ navigation }) => {
       let parsedSelectedGoals = [];
       if (selectedGoalsData !== null) {
         parsedSelectedGoals = JSON.parse(selectedGoalsData);
+        console.log('parsedSelectedGoalsfromstartup',parsedSelectedGoals)
         dispatch(showStudentSelectedGoalData(parsedSelectedGoals));
       }
       if (

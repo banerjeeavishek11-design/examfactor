@@ -99,6 +99,7 @@ export const FontSize = {
   regular: 18,
   extraRegular: 24,
   large: 20,
+  mediumLarge:22,
   extraLarge: 32
 };
 
