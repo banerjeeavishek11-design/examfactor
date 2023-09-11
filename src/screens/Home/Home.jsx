@@ -225,7 +225,7 @@ const Home = () => {
             >
               SUBJECT LEVEL PREPAREDNESS
             </Text>
-            <TouchableOpacity onPress={goToSubjectInsightsScreen}>
+            {/* <TouchableOpacity onPress={goToSubjectInsightsScreen}>
               <View
                 style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
               >
@@ -244,7 +244,7 @@ const Home = () => {
                   resizeMode="contain"
                 />
               </View>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
           <View>
             <SubjectPreparednessCarousel />
@@ -977,7 +977,7 @@ const styles = StyleSheet.create({
   },
   scholarshipTestcard: {
     backgroundColor: Colors.CardBackgroundColor,
-    marginTop: "12%",
+    // marginTop: "12%",
     borderRadius: 14,
   },
   getRewardView: {

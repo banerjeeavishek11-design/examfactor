@@ -21,7 +21,7 @@ const ProgressBar = ({ percentage }) => {
             },
           ]}
         >
-          NEO Journey
+          Practice Journey
         </Text>
         <Text
           style={[
