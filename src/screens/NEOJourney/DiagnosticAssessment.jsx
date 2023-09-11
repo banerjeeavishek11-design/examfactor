@@ -10,7 +10,11 @@ import React, { useEffect, useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation, useRoute } from "@react-navigation/native";
-import { PrimaryGradient, TimeSpentTimer } from "../../components";
+import {
+  BookmarkAndReportBottomSheet,
+  PrimaryGradient,
+  TimeSpentTimer,
+} from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Tripledot from "react-native-vector-icons/Entypo";
 import { ScrollView } from "react-native-gesture-handler";
@@ -49,6 +53,8 @@ const DiagnosticAssessment = () => {
   const [incorrect, setIncorrect] = useState(null);
   const [insight, setInsight] = useState([]);
   const [ansStats, setAnsStatus] = useState();
+  const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] =
+    useState(false);
   const [
     finishNEOJourneyBottomSheetVisible,
     setfinishNEOJourneyBottomSheetVisible,
@@ -412,7 +418,9 @@ const DiagnosticAssessment = () => {
                   </Text>
                 </View>
               )}
-              <TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => setbookmarkAndReportBottomSheet(true)}
+              >
                 <Tripledot
                   name="dots-three-vertical"
                   color={"#FFFFFF"}
@@ -420,7 +428,7 @@ const DiagnosticAssessment = () => {
                 />
               </TouchableOpacity>
             </View>
-            <ScrollView contentContainerStyle={{}}>
+            <ScrollView>
               {question && (
                 <MathJax
                   mathJaxOptions={mmlOptions}
@@ -556,12 +564,19 @@ const DiagnosticAssessment = () => {
               style={[
                 Layout.row,
                 { margin: 12, marginLeft: 0, paddingTop: 0, paddingBottom: 0 },
-                { opacity: checkEdAnswer ? 1 : 0.4 },
+                // { opacity: checkEdAnswer ? 1 : 0.4 },
               ]}
-              pointerEvents={checkEdAnswer ? "auto" : "none"}
+              // pointerEvents={checkEdAnswer ? "auto" : "none"}
             >
               <TouchableOpacity
-                style={[Layout.row, Layout.alignItemsCenter]}
+                style={[
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  {
+                    opacity: checkEdAnswer ? 1 : 0.4,
+                  },
+                ]}
+                disabled={!checkEdAnswer}
                 onPress={handleViewSolution}
               >
                 <Image
@@ -589,7 +604,11 @@ const DiagnosticAssessment = () => {
                   Layout.row,
                   Layout.alignItemsCenter,
                   { marginLeft: "6%" },
+                  {
+                    opacity: selected && !checkEdAnswer ? 1 : 0.4,
+                  },
                 ]}
+                disabled={!(selected && !checkEdAnswer)}
                 onPress={handleClearResponse}
               >
                 <Image
@@ -704,6 +723,10 @@ const DiagnosticAssessment = () => {
           </View>
         </View>
       )}
+      <BookmarkAndReportBottomSheet
+        bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
+        setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
+      />
       <FinishNEOJourneyBottomSheet
         setfinishNEOJourneyBottomSheetVisible={
           setfinishNEOJourneyBottomSheetVisible

@@ -17,23 +17,33 @@ import { useNavigation } from "@react-navigation/native";
 import AssessmentGeneralInstructions from "./AssessmentGeneralInstructionsBottomSheet";
 
 const FinishAssessmentBottomSheet = (props) => {
-  const { bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet,visible,setVisible } = props;
+  const {
+    bookmarkAndReportbottomSheet,
+    setbookmarkAndReportBottomSheet,
+    visible,
+    setVisible,
+  } = props;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [assessmentGeneralInstrucitionsBottomSheetVisible,setAssessmentGeneralInstrucitionsBottomSheetVisible,] = useState(false);
-  
+  const [
+    assessmentGeneralInstrucitionsBottomSheetVisible,
+    setAssessmentGeneralInstrucitionsBottomSheetVisible,
+  ] = useState(false);
 
-  const handleSlideDown = () => {setbookmarkAndReportBottomSheet(false);};
+  const handleSlideDown = () => {
+    setbookmarkAndReportBottomSheet(false);
+  };
   const oepnAssessmentInstructionsBottomSheet = () => {
     setAssessmentGeneralInstrucitionsBottomSheetVisible(true);
-    setbookmarkAndReportBottomSheet(false)};
+    setbookmarkAndReportBottomSheet(false);
+  };
 
-    // const onToggleSnackBar = () =>
-    const onToggleSnackBar=()=>{
-      setVisible(!visible);
-      console.log('sata')
-      setbookmarkAndReportBottomSheet(false);
-    }
+  // const onToggleSnackBar = () =>
+  const onToggleSnackBar = () => {
+    setVisible(!visible);
+    console.log("sata");
+    setbookmarkAndReportBottomSheet(false);
+  };
 
   return (
     <View style={styles.container}>
@@ -105,7 +115,7 @@ const FinishAssessmentBottomSheet = (props) => {
                   marginTop: "3%",
                 },
               ]}
-              onPress={() => onPress={onToggleSnackBar}}
+              onPress={() => (onPress = { onToggleSnackBar })}
             >
               <View style={[Layout.row, Layout.alignItemsCenter]}>
                 <FontAwesome
@@ -136,7 +146,7 @@ const FinishAssessmentBottomSheet = (props) => {
                   marginTop: "3%",
                 },
               ]}
-              onPress={() => openBookMarkToaster("error")}
+              // onPress={() => openBookMarkToaster("error")}
             >
               <View style={[Layout.row, Layout.alignItemsCenter]}>
                 <MaterialCommunityIcons
