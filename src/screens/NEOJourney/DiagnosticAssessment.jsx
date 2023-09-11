@@ -25,7 +25,6 @@ import {
   verifyAnswer,
 } from "../../services/practiceService";
 import MathJax from "react-native-mathjax";
-import { Platform } from "react-native";
 import { formatSeconds } from "../../utils/date-time-utility";
 
 let interval;
@@ -49,6 +48,7 @@ const DiagnosticAssessment = () => {
   const [correct, setCorrect] = useState(null);
   const [incorrect, setIncorrect] = useState(null);
   const [insight, setInsight] = useState([]);
+  const [ansStats, setAnsStatus] = useState();
   const [
     finishNEOJourneyBottomSheetVisible,
     setfinishNEOJourneyBottomSheetVisible,
@@ -67,7 +67,7 @@ const DiagnosticAssessment = () => {
   const mmlOptions = {
     styles: {
       "#formula": {
-        color: Platform.OS === "android" ? "white" : "black",
+        color: "white",
         fontFamily: "Poppins-SemiBold",
         fontSize: 24,
       },
@@ -76,7 +76,8 @@ const DiagnosticAssessment = () => {
   };
   const mathjaxStyles = {
     mathjaxContainer: {
-      backgroundColor: Colors.screenBackgroundColor,
+      backgroundColor: "transparent",
+      fontFamily: "Poppins-SemiBold",
     },
   };
 
@@ -101,9 +102,10 @@ const DiagnosticAssessment = () => {
           chapterId
         );
       }
-      console.log(quizData.data);
+      console.log("quiz data:", quizData.data);
       setQuestion(quizData.data.question);
-      setPracId(practiceId ? practiceId : quizData.data.practiceId);
+      // setPracId(practiceId ? practiceId : quizData.data.practiceId);
+      setPracId(quizData.data.practiceId);
       setLoading(false);
       startTimer();
     } catch (error) {
@@ -116,6 +118,7 @@ const DiagnosticAssessment = () => {
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
       }
+      navigation.goBack();
     }
   };
 
@@ -138,6 +141,9 @@ const DiagnosticAssessment = () => {
       } else {
         setOptionType("incorrect");
       }
+      if (res.data.status === "COMPLETED") {
+        setfinishNEOJourneyBottomSheetVisible(true);
+      }
       setNextQuestion(res.data.question);
       setSolution(getCompleteText(res.data.lastQuestion.solution));
       setStatus(res.data.status);
@@ -146,6 +152,13 @@ const DiagnosticAssessment = () => {
       setPauseTime(false);
       setCheckedAnswer(ansId);
       setInsight(getInsights());
+      setAnsStatus({
+        answered: res.data.answered,
+        correctCount: res.data.correctCount,
+        incorrectCount: res.data.incorrectCount,
+        reattemptedAllowed: res.data.reattemptedAllowed,
+        skippedCount: res.data.skippedCount,
+      });
     } catch (error) {
       console.log("check answer error", error);
       if (error.response.status === 401) {
@@ -156,6 +169,32 @@ const DiagnosticAssessment = () => {
         AsyncStorage.removeItem("accessToken");
         setBtnLoader(false);
       }
+      navigation.goBack();
+    }
+  };
+
+  const handleReattempt = async () => {
+    setLoading(true);
+    handleClearResponse();
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const res = await verifyAnswer(accessToken, pracId, "reattempt", {
+        duration: 0,
+      });
+      console.log("reattempt: ", res.data);
+      setLoading(false);
+      setTimeSpent(0);
+    } catch (error) {
+      console.log("reattempt error", error);
+      setLoading(false);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+      }
+      navigation.goBack();
     }
   };
 
@@ -225,7 +264,7 @@ const DiagnosticAssessment = () => {
 
   const handleNextQuestion = () => {
     if (status === "COMPLETED") {
-      navigation.navigate("FinishNEOTestSuccess");
+      navigation.navigate("ChapterWisePreparation");
     } else {
       startTimer();
       setQuestion({ ...nextQuestion });
@@ -597,7 +636,7 @@ const DiagnosticAssessment = () => {
                       { marginLeft: "6%", color: Colors.buttonBackgroundColor },
                     ]}
                   >
-                    {status === "COMPLETED" ? "Show Result" : "Next Question"}
+                    {status === "COMPLETED" ? "Exit Journey" : "Next Question"}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -670,6 +709,10 @@ const DiagnosticAssessment = () => {
           setfinishNEOJourneyBottomSheetVisible
         }
         finishNEOJourneyBottomSheetVisible={finishNEOJourneyBottomSheetVisible}
+        reAttempt={handleReattempt}
+        practiceId={pracId}
+        ansStats={ansStats}
+        status={status}
       />
       <ViewSolutionBottomSheet
         visible={viewSolution}
@@ -680,7 +723,7 @@ const DiagnosticAssessment = () => {
         nextQuestion={handleNextQuestion}
         correct={correct}
         incorrect={incorrect}
-        btnText={status === "COMPLETED" ? "Show Result" : "Next Question"}
+        btnText={status === "COMPLETED" ? "Exit Journey" : "Next Question"}
       />
     </View>
   );

@@ -1,53 +1,88 @@
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-
-// const FinishNEOJourneyBottomSheet = () => {
-//   return (
-//     <View>
-//       <Text>FinishNEOJourneyBottomSheet</Text>
-//     </View>
-//   )
-// }
-
-// export default FinishNEOJourneyBottomSheet
-
-// const styles = StyleSheet.create({})
-
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
-  Button,
   Modal,
   StyleSheet,
   TouchableOpacity,
   Text,
   Image,
+  ActivityIndicator,
 } from "react-native";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Divider } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { verifyAnswer } from "../../services/practiceService";
 
 const ReferandearnBottomsheet = (props) => {
   const {
     setfinishNEOJourneyBottomSheetVisible,
     finishNEOJourneyBottomSheetVisible,
+    reAttempt,
+    ansStats,
+    practiceId,
+    status,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const [loader, setLoader] = useState(false);
+  const [stats, setStats] = useState({
+    answered: 0,
+    correctCount: 0,
+    incorrectCount: 0,
+    reattemptedAllowed: true,
+    skippedCount: 0,
+  });
 
-  const handleSlideDown = () => {
-    setfinishNEOJourneyBottomSheetVisible(false);
-  };
+  // const handleSlideDown = () => {
+  //   setfinishNEOJourneyBottomSheetVisible(false);
+  // };
+
+  useEffect(() => {
+    console.log({ finishNEOJourneyBottomSheetVisible, status });
+    if (finishNEOJourneyBottomSheetVisible && status !== "COMPLETED")
+      finishPractice();
+  }, [status]);
+
+  useEffect(() => {
+    if (status === "COMPLETED" && ansStats.answered) setStats({ ...ansStats });
+  }, [status, ansStats]);
 
   const handleFinish = () => {
-    navigation.navigate("FinishNEOTestSuccess");
+    navigation.navigate("ChapterWisePreparation");
     setfinishNEOJourneyBottomSheetVisible(false);
   };
 
-  const handleResume = () => {
+  const handleReAttempt = () => {
     setfinishNEOJourneyBottomSheetVisible(false);
+    reAttempt();
+  };
+
+  const finishPractice = async () => {
+    setLoader(true);
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const res = await verifyAnswer(accessToken, practiceId, "finish", {
+        duration: 0,
+      });
+
+      console.log("finish data", res.data);
+      setStats(res.data);
+      setLoader(false);
+    } catch (error) {
+      console.log("finish answer error", error);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        setLoader(false);
+      }
+      navigation.goBack();
+    }
   };
 
   return (
@@ -59,59 +94,114 @@ const ReferandearnBottomsheet = (props) => {
         // onRequestClose={closeBottomSheet}
       >
         <View style={styles.modalContainer}>
-          {/* Content of the bottom sheet */}
-          <View
-            style={[
-              styles.bottomSheetContent,
-              Layout.paddingForCard,
-              { backgroundColor: Colors.bottomTabBackgroundColor },
-            ]}
-          >
-            {/* Add your bottom sheet content here */}
-            {/* For example: */}
-            <TouchableOpacity
+          {loader ? (
+            <View
+              style={{
+                width: "100%",
+                justifyContent: "center",
+                alignContent: "center",
+                height: "100%",
+              }}
+            >
+              <ActivityIndicator size={"large"} />
+            </View>
+          ) : (
+            <View
+              style={[
+                styles.bottomSheetContent,
+                Layout.paddingForCard,
+                { backgroundColor: Colors.bottomTabBackgroundColor },
+              ]}
+            >
+              {/* Add your bottom sheet content here */}
+              {/* For example: */}
+              {/* <TouchableOpacity
               onPress={handleSlideDown}
               style={{ position: "absolute", top: -35, left: "98%" }}
             >
               <AntDesign name="close" size={24} color="white" />
-            </TouchableOpacity>
-            <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
-              </TouchableOpacity>
-            </View>
-            <View style={{ marginTop: "5%" }}>
-              <Text
+            </TouchableOpacity> */}
+              <View style={styles.center}>
+                <TouchableOpacity
+                  style={styles.slideIndicator}
+                  // onPress={handleSlideDown}
+                >
+                  <AntDesign name="minus" size={24} color="#2F2B3A" />
+                </TouchableOpacity>
+              </View>
+              <View style={{ marginTop: "5%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Finish this journey?
+                </Text>
+              </View>
+
+              {/* <View
                 style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
+                  styles.progresJourneyView,
+                  Layout.justifyContentCenter,
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
                 ]}
               >
-                Finish this journey?
-              </Text>
-            </View>
+                <View style={styles.calloutArrow2} />
+                <View style={styles.calloutArrow} />
+                <View style={[Layout.row]}>
+                  <Image
+                    style={{ width: 40, height: 40 }}
+                    source={Images.homeScreen.smile}
+                    resizeMode={"contain"}
+                  />
+                  <View style={{ width: "80%", marginLeft: "4%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      Hey Viney! Only few questions left to complete a topic /
+                      subtopic / chapter.
+                    </Text>
+                  </View>
+                </View>
+              </View> */}
 
-            <View
-              style={[
-                styles.progresJourneyView,
-                Layout.justifyContentCenter,
-                Layout.fullWidth,
-                Layout.paddingForCard,
-              ]}
-            >
-              <View style={styles.calloutArrow2} />
-              <View style={styles.calloutArrow} />
-              <View style={[Layout.row]}>
-                <Image
-                  style={{ width: 40, height: 40 }}
-                  source={Images.homeScreen.smile}
-                  resizeMode={"contain"}
-                />
-                <View style={{ width: "80%", marginLeft: "4%" }}>
+              <View
+                style={[
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  Layout.autoHeight,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    borderRadius: 14,
+                    marginTop: "5%",
+                  },
+                ]}
+              >
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "4%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Answered
+                  </Text>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -119,164 +209,127 @@ const ReferandearnBottomsheet = (props) => {
                       { color: Colors.white },
                     ]}
                   >
-                    Hey Viney! Only few questions left to complete a topic /
-                    subtopic / chapter.
+                    {stats.answered}
+                  </Text>
+                </View>
+                <Divider style={{ marginTop: "4%" }} />
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "4%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Correct
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {stats.correctCount}
+                  </Text>
+                </View>
+                <Divider style={{ marginTop: "4%" }} />
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "4%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Incorrect
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {stats.incorrectCount}
                   </Text>
                 </View>
               </View>
-            </View>
-
-            <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                Layout.autoHeight,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  borderRadius: 14,
-                  marginTop: "5%",
-                },
-              ]}
-            >
               <View
                 style={[
-                  Layout.display,
                   Layout.row,
-                  Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "4%" },
+                  Layout.justifyContentBetween,
+                  { marginTop: "10%" },
                 ]}
               >
-                <Text
+                {stats.reattemptedAllowed && (
+                  <TouchableOpacity
+                    style={[
+                      styles.previousAndNextBtn,
+                      Layout.alignItemsCenter,
+                      Layout.row,
+                      Layout.justifyContentCenter,
+                      { backgroundColor: Colors.CardBackgroundColor },
+                    ]}
+                    onPress={handleReAttempt}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightRegular,
+                        {
+                          marginLeft: "6%",
+                          color: Colors.buttonBackgroundColor,
+                        },
+                      ]}
+                    >
+                      Reattempt
+                    </Text>
+                  </TouchableOpacity>
+                )}
+                <TouchableOpacity
                   style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
+                    styles.previousAndNextBtn,
+                    Layout.alignItemsCenter,
+                    Layout.row,
+                    Layout.justifyContentCenter,
+                    !stats.reattemptedAllowed && Layout.fullWidth,
+                    {
+                      backgroundColor: Colors.buttonBackgroundColor,
+                    },
                   ]}
+                  onPress={handleFinish}
                 >
-                  Answered
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  45
-                </Text>
-              </View>
-              <Divider style={{ marginTop: "4%" }} />
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  { marginTop: "4%" },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Correct
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  30
-                </Text>
-              </View>
-              <Divider style={{ marginTop: "4%" }} />
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  { marginTop: "4%" },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Incorrect
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  15
-                </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightRegular,
+                      { marginLeft: "6%", color: Colors.black },
+                    ]}
+                  >
+                    Exit Journey
+                  </Text>
+                </TouchableOpacity>
               </View>
             </View>
-            <View
-              style={[
-                Layout.row,
-                Layout.alignItemsCenter,
-                Layout.justifyContentBetween,
-                { marginTop: "10%" },
-              ]}
-            >
-              <TouchableOpacity
-                style={[
-                  styles.previousAndNextBtn,
-                  Layout.alignItemsCenter,
-                  Layout.row,
-                  Layout.justifyContentCenter,
-                  { backgroundColor: Colors.CardBackgroundColor },
-                ]}
-                onPress={handleResume}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
-                    { marginLeft: "6%", color: Colors.buttonBackgroundColor },
-                  ]}
-                >
-                  RESUME
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[
-                  styles.previousAndNextBtn,
-                  Layout.alignItemsCenter,
-                  Layout.row,
-                  Layout.justifyContentCenter,
-                  {
-                    backgroundColor: Colors.buttonBackgroundColor,
-                  },
-                ]}
-                onPress={handleFinish}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
-                    { marginLeft: "6%", color: Colors.black },
-                  ]}
-                >
-                  FINISH
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </View>
+          )}
         </View>
       </Modal>
     </View>
@@ -361,7 +414,7 @@ const styles = StyleSheet.create({
   //     borderStyle: 'solid',
   //     borderTopWidth: 0,
   //     borderRightWidth: 10,
-  //     borderBottomWidth: 10,
+  //     borderBottomWidth: 10,i
   //     borderLeftWidth: 10,
   //     borderTopColor: 'transparent',
   //     borderRightColor: 'transparent',

@@ -37,7 +37,7 @@ const ViewSolutionBottomSheet = ({
   const mmlOptions = {
     styles: {
       "#formula": {
-        color: Platform.OS === "android" ? "white" : "black",
+        color: "white",
         fontFamily: "Poppins-SemiBold",
         fontSize: 24,
       },
@@ -48,11 +48,17 @@ const ViewSolutionBottomSheet = ({
   const mathjaxStyles = {
     mathjaxContainer: {
       backgroundColor: "transparent",
+      fontFamily: "Poppins-SemiBold",
     },
   };
 
   const handleSlideDown = () => {
     setVisible(false);
+  };
+
+  const handleButtonPress = () => {
+    setVisible(false);
+    nextQuestion();
   };
 
   return (
@@ -324,7 +330,7 @@ const ViewSolutionBottomSheet = ({
             >
               <TouchableOpacity
                 style={styles.nextQuesBtn}
-                onPress={nextQuestion}
+                onPress={handleButtonPress}
               >
                 <Text
                   style={[
