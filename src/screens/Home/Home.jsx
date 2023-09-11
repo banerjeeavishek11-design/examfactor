@@ -25,6 +25,7 @@ import {
   ReferandearnBottomsheet,
   ChangeYourCategoryBottomSheet,
   PrimaryGradient,
+  SubjectPreparednessCarousel,
 } from "../../components";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -35,8 +36,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import LinearGradient from "react-native-linear-gradient";
 
 const Home = () => {
-  const progressPercentage = 90;
-  const scorePercentage = 20;
+  const progressPercentage = 20;
+  const scorePercentage = 50;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const [selectedImage, setSelectedImage] = useState(null);
@@ -52,7 +53,7 @@ const Home = () => {
   const fadeAnim = useState(new Animated.Value(0))[0];
   const texts = [
     " 150k questions attempted in 30 days",
-     "1024 tests attempted by learns in last 90 days",
+    "1024 tests attempted by learns in last 90 days",
     "1500 subscriptions sold in last 90 days",
   ];
   // const [textData1, setTextData1] = useState('');
@@ -245,15 +246,10 @@ const Home = () => {
               </View>
             </TouchableOpacity>
           </View>
-          {/* <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, { height: 300 }]}>
-                        <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white, marginTop: '5%' }]}>Physics</Text>
-                        <View style={{ marginTop: '2%' }}>
-                            <Concentrix score={scoreCredit} />
-                        </View>
-                        <Progressbar percentage={progressPercentage} newData="New Data Text" />
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>CHECK YOUR SCORE</Text>
-                    </View> */}
-          <View
+          <View>
+            <SubjectPreparednessCarousel />
+          </View>
+          {/* <View
             style={[
               styles.subjectAchiveScoreView,
               Layout.fullWidth,
@@ -298,8 +294,10 @@ const Home = () => {
                 </Text>
               </TouchableOpacity>
             )}
-          </View>
-          <View
+          </View> */}
+
+          {/* TODO: discuss this data */}
+          {/* <View
             style={[
               styles.progresJourneyView,
               Layout.justifyContentCenter,
@@ -328,7 +326,7 @@ const Home = () => {
                 </Text>
               </View>
             </View>
-          </View>
+          </View> */}
 
           <View
             style={[
@@ -884,7 +882,16 @@ const Home = () => {
           <View style={{ marginTop: "2%" }}>
             <Blogscarousel />
           </View>
-       <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightSmall,Layout.textAlignCenter,{color:Colors.white,opacity:Opacity.opacity}]}>Made with ❤️ in India</Text>
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightSmall,
+              Layout.textAlignCenter,
+              { color: Colors.white, opacity: Opacity.opacity },
+            ]}
+          >
+            Made with ❤️ in India
+          </Text>
         </View>
       </ScrollView>
       <ReferandearnBottomsheet

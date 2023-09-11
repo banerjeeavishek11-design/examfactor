@@ -9,7 +9,7 @@ import {
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import { Badge, Provider, Searchbar } from "react-native-paper";
 import { ScrollView } from "react-native-gesture-handler";
 import { CommonButton } from "../../theme";
@@ -29,19 +29,25 @@ const ChapterWisePreparation = () => {
   const [mainChapList, setMainChapList] = useState();
   const [chapterList, setChapterList] = useState();
   const [loading, setLoading] = useState(true);
+  const routeParams = useRoute().params;
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-  const [selectedSubject, setSelectedSubject] = useState(
-    selectedGoals[0].exams[0].subjects[0]
-  );
-  const [isLoading, setIsLoading] = useState(true);
+  const [selectedSubject, setSelectedSubject] = useState();
+
   useEffect(() => {
-    getChapterList();
+    if (routeParams?.subjectCode) {
+      const subject = selectedGoals[0].exams[0].subjects.filter(
+        (val) => val.subjectId === routeParams.subjectCode
+      )[0];
+      setSelectedSubject(subject);
+    } else {
+      setSelectedSubject(selectedGoals[0].exams[0].subjects[0]);
+    }
   }, []);
 
   useEffect(() => {
-    getChapterList();
+    if (selectedSubject?.subjectId) getChapterList();
   }, [selectedSubject]);
 
   const getChapterList = async () => {
@@ -158,7 +164,11 @@ const ChapterWisePreparation = () => {
               </TouchableOpacity>
             </View>
           </View>
-          <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={{paddingBottom:'2%'}}>
+          <ScrollView
+            horizontal={true}
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ paddingBottom: "2%" }}
+          >
             <View
               style={[
                 Layout.row,
