@@ -12,11 +12,15 @@ import {
   EditAcademicDetailsBottomSheet,
 } from "../../components";
 import { launchCamera, launchImageLibrary } from "react-native-image-picker";
+import { useRoute } from "@react-navigation/native";
 
 const ProfileDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
   const getImage = Images.profile.adduserImage;
   const navigation = useNavigation();
+  const route = useRoute();
+  const { profile } = route.params;
+  console.log("profile",profile)
   const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] =
     useState(false);
   const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] =
@@ -240,7 +244,7 @@ const ProfileDetails = () => {
                   { color: Colors.white },
                 ]}
               >
-                9876543210
+                {profile.phoneNumber}
               </Text>
             </View>
           </View>
@@ -327,7 +331,7 @@ const ProfileDetails = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  Viney Dua
+                  {profile.fullName}
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -356,7 +360,7 @@ const ProfileDetails = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  11.12.1996
+                  {profile.dob}
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -385,7 +389,7 @@ const ProfileDetails = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  Male
+                  {profile.gender}
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -414,7 +418,7 @@ const ProfileDetails = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  New Delhi
+                  {profile.city}
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -427,7 +431,7 @@ const ProfileDetails = () => {
                   { marginTop: "4%" },
                 ]}
               >
-                <View style={{ width: "57%" }}>
+                <View style={{width:'50%'}}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -438,15 +442,15 @@ const ProfileDetails = () => {
                     Email address
                   </Text>
                 </View>
-                <View style={{ width: "43%" }}>
+                <View style={{width:'50%'}}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightSmall,
-                      { color: Colors.white },
+                      { color: Colors.white,textAlign: "right",}
                     ]}
                   >
-                    vin****a@gmail.com
+                    {profile.email}
                   </Text>
                 </View>
               </View>
@@ -476,7 +480,7 @@ const ProfileDetails = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  9*****3210
+                {profile.guardianNumber}
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -507,7 +511,7 @@ const ProfileDetails = () => {
                       { color: Colors.white, textAlign: "right" },
                     ]}
                   >
-                    DAV Centenary Public School, Rohtak
+                   {profile.address}
                   </Text>
                 </View>
               </View>

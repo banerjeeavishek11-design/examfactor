@@ -33,6 +33,7 @@ import { assessmentSubmit } from "../../services/studentService";
 import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 import MathJax from "react-native-mathjax";
 import { Button, Snackbar } from "react-native-paper";
+import { PrimaryGradient } from "../../components";
 
 let sectionId;
 let questionId;
@@ -54,6 +55,7 @@ const Questions = (props) => {
     useState(false);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
   const [visible, setVisible] = React.useState(true);
+  const [clickedButton, setClickedButton] = useState(null);
 
   const mmlOptions = {
     styles: {
@@ -88,6 +90,7 @@ const Questions = (props) => {
       setSectionQuestions(assessmentInstruction[sectionIndex].questions);
       sectionId = assessmentInstruction[sectionIndex].sectionName;
     }
+    console.log("assessmentInstruction", assessmentInstruction);
   }, [assessmentInstruction]);
 
   useEffect(() => {
@@ -140,8 +143,17 @@ const Questions = (props) => {
     };
     answers.push(answerObj);
     setCurrentQuestionIndex(currentIndex + 1);
+    setClickedButton(status);
+    if (status === "SaveAndMarkForReview") {
+      // Handle Save & Mark for Review button click
+    } else if (status === "MarkForReviewAndNext") {
+      // Handle Mark for Review & Next button click
+    } else if (status === "SaveAndNext") {
+      // Handle Save & Next button click
+    }
     setSelected(null);
   };
+
   //notAnsweredPropertyAdded
   const getSectionIndex = (index) => {
     if (
@@ -167,11 +179,7 @@ const Questions = (props) => {
   const isCheckAnswerEnabled = () => {
     return selected !== null;
   };
-  if (sectionQustions) {
-    questionId = sectionQustions[currentQuestionIndex].id;
-  }
-  // const onDismissSnackBar = () => setVisible(false);
-  //SubmitPostCall
+
   const goToFinishTestSuccessScreen = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     let submitBody = {
@@ -242,18 +250,19 @@ const Questions = (props) => {
             )}
             <View>
               <TouchableOpacity
-                style={[styles.button]}
                 onPress={() => setFinishAssessmentBottomSheet(true)}
               >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText },
-                  ]}
-                >
-                  FINISH
-                </Text>
+                <PrimaryGradient styleProp={[styles.button]}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.homeScreenSmallBtnText },
+                    ]}
+                  >
+                    FINISH
+                  </Text>
+                </PrimaryGradient>
               </TouchableOpacity>
             </View>
           </View>
@@ -270,7 +279,7 @@ const Questions = (props) => {
                   marginTop: "8%",
                   paddingTop: 0,
                   paddingBottom: 0,
-                  opacity:Opacity.opacity
+                  opacity: Opacity.opacity,
                 },
               ]}
             >
@@ -340,7 +349,7 @@ const Questions = (props) => {
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white,opacity:Opacity.opacity,top:-1 },
+                    { color: Colors.white, opacity: Opacity.opacity, top: -1 },
                   ]}
                 >
                   + {ele.positive} mark
@@ -363,7 +372,7 @@ const Questions = (props) => {
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white,opacity:Opacity.opacity,top:-1 },
+                    { color: Colors.white, opacity: Opacity.opacity, top: -1 },
                   ]}
                 >
                   - {ele.negative} mark
@@ -483,20 +492,6 @@ const Questions = (props) => {
                   );
                 })
             )}
-
-          {/* <Snackbar
-            visible={visible}
-            onDismiss={onDismissSnackBar}
-            action={{
-              label: "Undo",
-              onPress: () => {
-                // Do something
-              },
-            }}
-          >
-            Hey there! I'm a Snackbar.
-          </Snackbar> */}
-
           <FinishAssessmentBottomSheet
             finishAssessmentBottomSheet={finishAssessmentBottomSheet}
             setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
@@ -518,159 +513,130 @@ const Questions = (props) => {
           />
         </ScrollView>
 
-        {/* <Toast
-          ref={(ref) => {
-            Toast.setRef(ref);
-          }}
-        /> */}
-
-        <View
-          style={{
-            backgroundColor: "#100C17",
-            padding: "2%",
-            paddingLeft: "1%",
-            paddingRight: "1%",
-            height: 130,
-          }}
-        >
-          <View style={[Layout.row, Layout.justifyContentBetween]}>
-            <TouchableOpacity
-              style={[
-                styles.previousAndNextBtn,
-                Layout.alignItemsCenter,
-                Layout.row,
-                Layout.justifyContentCenter,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  opacity: isCheckAnswerEnabled() ? 1 : 0.5,
-                },
-              ]}
-              disabled={!isCheckAnswerEnabled()}
-              onPress={() =>
-                saveAndNextQuestion(
-                  "SAVE_AND_MARK_FOR_REVIEW",
-                  currentQuestionIndex
-                )
-              }
-            >
-              <Text
+        <View style={{ flex: 1, justifyContent: "flex-end" }}>
+          <View
+            style={{
+              backgroundColor: "#100C17",
+              paddingTop: "2%",
+              paddingLeft: "2%",
+              paddingRight: "2%",
+              height: 130,
+            }}
+          >
+            <View style={[Layout.row, Layout.justifyContentBetween]}>
+              <TouchableOpacity
                 style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightRegular,
-                  { color: Colors.white, marginLeft: "6%" },
+                  styles.previousAndNextBtn,
+                  Layout.alignItemsCenter,
+                  Layout.row,
+                  Layout.justifyContentCenter,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                  },
+                  clickedButton === "SaveAndMarkForReview" &&
+                    styles.clickedButton,
                 ]}
+                disabled={!isCheckAnswerEnabled()}
+                onPress={() =>
+                  saveAndNextQuestion(
+                    "SAVE_AND_MARK_FOR_REVIEW",
+                    currentQuestionIndex
+                  )
+                }
               >
-                Save & mark for review
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[
-                styles.previousAndNextBtn,
-                Layout.alignItemsCenter,
-                Layout.row,
-                Layout.justifyContentCenter,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  opacity: isCheckAnswerEnabled() ? 1 : 0.5,
-                },
-              ]}
-              disabled={!isCheckAnswerEnabled()}
-              onPress={() =>
-                saveAndNextQuestion(
-                  "MARK_FOR_REVIEW_AND_NEXT",
-                  currentQuestionIndex
-                )
-              }
-            >
-              <Text
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightRegular,
+                    { color: Colors.white, marginLeft: "6%" },
+                  ]}
+                >
+                  Save & mark for review
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
                 style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightRegular,
-                  { color: Colors.white },
+                  styles.previousAndNextBtn,
+                  Layout.alignItemsCenter,
+                  Layout.row,
+                  Layout.justifyContentCenter,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                  },
                 ]}
+                disabled={!isCheckAnswerEnabled()}
+                onPress={() =>
+                  saveAndNextQuestion(
+                    "MARK_FOR_REVIEW_AND_NEXT",
+                    currentQuestionIndex
+                  )
+                }
               >
-                Mark for review & next
-              </Text>
-            </TouchableOpacity>
-          </View>
-          <View style={[Layout.row, Layout.justifyContentBetween]}>
-            <TouchableOpacity
-              style={[
-                styles.previousAndNextBtn,
-                Layout.alignItemsCenter,
-                Layout.row,
-                Layout.justifyContentCenter,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  opacity: isCheckAnswerEnabled() ? 1 : 0.5,
-                },
-              ]}
-              disabled={!isCheckAnswerEnabled()}
-              onPress={() => handleClick("")}
-            >
-              <Text
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightRegular,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Mark for review & next
+                </Text>
+              </TouchableOpacity>
+            </View>
+            <View style={[Layout.row, Layout.justifyContentBetween]}>
+              <TouchableOpacity
                 style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightRegular,
-                  { marginLeft: "6%", color: Colors.white },
+                  styles.previousAndNextBtn,
+                  Layout.alignItemsCenter,
+                  Layout.row,
+                  Layout.justifyContentCenter,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                  },
                 ]}
+                disabled={!isCheckAnswerEnabled()}
+                onPress={() => handleClick("")}
               >
-                Clear Response
-              </Text>
-            </TouchableOpacity>
-            {/* <TouchableOpacity
-              style={[
-                styles.previousAndNextBtn,
-                Layout.alignItemsCenter,
-                Layout.row,
-                Layout.justifyContentCenter,
-                { backgroundColor: Colors.buttonBackgroundColor },
-              ]}
-              onPress={() =>
-                saveAndNextQuestion(
-                  // sectionQustions.id,
-                  // selected,
-                  // currentQuestionIndex
-                  "save",
-                  "markForReview"
-                )
-              }
-            > */}
-            <TouchableOpacity
-              style={[
-                styles.previousAndNextBtn,
-                Layout.alignItemsCenter,
-                Layout.row,
-                Layout.justifyContentCenter,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  opacity: isCheckAnswerEnabled() ? 1 : 0.5,
-                },
-              ]}
-              disabled={!isCheckAnswerEnabled()}
-              onPress={() =>
-                saveAndNextQuestion("SAVE_AND_NEXT", currentQuestionIndex)
-              }
-            >
-              <Text
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightRegular,
+                    { marginLeft: "6%", color: Colors.white },
+                  ]}
+                >
+                  Clear Response
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
                 style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightRegular,
-                  { marginLeft: "6%", color: Colors.white },
+                  styles.previousAndNextBtn,
+                  Layout.alignItemsCenter,
+                  Layout.row,
+                  Layout.justifyContentCenter,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                  },
                 ]}
+                disabled={!isCheckAnswerEnabled()}
+                onPress={() =>
+                  saveAndNextQuestion("SAVE_AND_NEXT", currentQuestionIndex)
+                }
               >
-                Save & Next
-              </Text>
-              {/* <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightRegular,
-                  { color: Colors.black },
-                ]}
-              >
-                Save & Next
-              </Text> */}
-            </TouchableOpacity>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightRegular,
+                    { marginLeft: "6%", color: Colors.white },
+                  ]}
+                >
+                  Save & Next
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       </View>
@@ -745,5 +711,8 @@ const styles = StyleSheet.create({
     marginTop: "2%",
     justifyContent: "center",
     alignItems: "center",
+  },
+  clickedButton: {
+    backgroundColor: "red", // Change the background color for clicked button
   },
 });

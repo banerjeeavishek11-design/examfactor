@@ -36,6 +36,7 @@ const LandingAssesment = () => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
+
   const [
     changeYourCategoryBottomsheetVisible,
     setchangeYourCategoryBottomsheetVisible,
@@ -48,11 +49,19 @@ const LandingAssesment = () => {
   const [selectedSubject, setSelectedSubject] = useState(
     selectedGoals[0].exams[0].subjects[0]
   );
+
   const [isLoading, setIsLoading] = useState(true);
+  const [filterData, setFilterData] = useState([]);
 
   useEffect(() => {
-    showRecommendedProduct();
+    getAllProduct();
+    getAllPurchseProduct();
+    createFilterList();
   }, []);
+
+  useEffect(() => {
+    getAllProduct();
+  }, [allRecommendedProduct]);
 
   let params = {
     active: true,
@@ -63,11 +72,8 @@ const LandingAssesment = () => {
     state: "PUBLISHED",
   };
 
-  const handleButtonPress = (subject) => {
-    setSelectedSubject(subject);
-  };
-
-  const goToRecommendeddScreen = () => {
+  //
+  const goToProductPurchasedScreen = () => {
     navigation.navigate("ProductPurchased");
   };
   const goToRecommendedScreen = () => {
@@ -77,11 +83,13 @@ const LandingAssesment = () => {
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
   };
+
   const gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct = (
     productId
   ) => {
     navigation.navigate("ProductInfositeAfterEnroll", { productId });
   };
+
   const gotoProductInfositeBeforeEnrollScreen = (productId) => {
     navigation.navigate("ProductInfositeBeforeEnroll", { productId });
   };
@@ -90,26 +98,24 @@ const LandingAssesment = () => {
     setchangeYourCategoryBottomsheetVisible(true);
   };
 
-  const showRecommendedProduct = async () => {
-    await getAllProduct();
-    setIsLoading(false);
-    // console.log('showRecommendedProduct')
-    setAllRecommendedProduct(
-      allProduct.filter(
-        (product) =>
-          !studentPurchasedProduct.includes((p) => p.id == product.id)
-      )
-    );
-  };
-
   const getAllProduct = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getProductsData(accessToken, params)
       .then((res) => {
         setAllProduct(res.data.content);
-        dispatch(showProductsData(allRecommendedProduct));
+        // console.log("allProduct",allProduct)
+        let recProduct = allProduct.filter((product) => {
+          let recommendedProduct = studentPurchasedProduct.find(
+            (purchaseProduct) => purchaseProduct.productId != product.id
+          );
+          if (recommendedProduct) {
+            return recommendedProduct;
+          }
+        });
+        dispatch(showProductsData(recProduct));
+        setAllRecommendedProduct(recProduct);
+        // console.log("allRecommendedProduct", allRecommendedProduct);
         setIsLoading(false);
-        // console.log("allRecommendedProduct",allRecommendedProduct)
       })
       .catch((error) => {
         setAllProduct([]);
@@ -120,11 +126,15 @@ const LandingAssesment = () => {
           });
         }
       });
+  };
+
+  const getAllPurchseProduct = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
     await getMyPurchasedProducts(accessToken)
       .then((res) => {
-        setStudentPurchasedProduct(res.data);
+        let purchaseProductAfterFilter = res.data.filter((ele)=>ele.prop.product.keyFeature === "ASSESSMENT")
+        setStudentPurchasedProduct(purchaseProductAfterFilter)
         setIsLoading(false);
-        // console.log('purchasecall')
         dispatch(showPurchasedProduct(res.data));
       })
       .catch((error) => {
@@ -138,27 +148,31 @@ const LandingAssesment = () => {
       });
   };
 
-  // const getProductsDataByToken = async () => {
-  //   try {
-  //     const accessToken = await AsyncStorage.getItem("accessToken");
-  //     let productData = await getProductsData(accessToken, params);
-  //     // console.log("productData",productData.data.content)
-  //     let storeProductsDataInRedux = productData.data.content;
-  //     dispatch(showProductsData(storeProductsDataInRedux));
-  //   } catch (error) {
-  //     console.log("consolefromproduct", error);
-  //   }
-  // };
+  const createFilterList = () => {
+    let allSubjectList = selectedGoals[0].exams[0].subjects.map((ele) => {
+      let obj = { ...ele, isChecked: false };
+      return obj;
+    });
+    let filterTypeList = [
+      { subject: "ALL", isChecked: true },
+      ...allSubjectList,
+    ];
+    setFilterData(filterTypeList);
+  };
 
-  // const getPurchasedProducts = async () => {
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   await getMyPurchasedProducts(accessToken)
-  //     .then((res) => {
-  //       setStudentPurchasedProduct(res.data);
-  //     })
-  //     .catch((error) => {
-  //       console.log("purchasedProduct", error);
-  //     });
+  // const sortedData = filterData.sort(
+  //   (a, b) => a.displaySequence - b.displaySequence
+  // );
+
+  const handleButtonPress = (index) => {
+    filterData?.forEach((ele) => (ele.isChecked = false));
+    filterData[index].isChecked = true;
+    setFilterData(filterData);
+    console.log("filterDataafterclick", filterData);
+  };
+
+  // const handleButtonPress = (subject) => {
+  //   setSelectedSubject(subject);
   // };
 
   return (
@@ -168,7 +182,6 @@ const LandingAssesment = () => {
         {isLoading ? (
           <View style={styles.loader}>
             <ActivityIndicator size="large" color="white" />
-            {/* <Text style={styles.indicatorText}>Loading Product...</Text> */}
           </View>
         ) : (
           <View>
@@ -189,24 +202,50 @@ const LandingAssesment = () => {
                     },
                   ]}
                 >
-                  {selectedGoals[0].exams[0].subjects.map((ele, i) => (
+                  {/* {selectedGoals[0].exams[0].subjects.map((ele, i) => (
                     <TouchableOpacity
                       key={i}
                       style={[
                         styles.button,
                         {
                           borderColor: Colors.buttonBorderColor,
-                          borderWidth:
-                            ele.subjectId === selectedSubject.subjectId ? 1 : 0,
+                          borderWidth: ele.isChecked == true ? 1 : 0,
                         },
                       ]}
                       onPress={() => {
-                        handleButtonPress(ele);
+                        handleButtonPress(i);
                       }}
                     >
                       <Text
                         style={[
-                          ele.subjectId === selectedSubject.subjectId
+                          ele.isChecked == true
+                            ? styles.activeButton
+                            : styles.buttonText,
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                        ]}
+                      >
+                        {ele.subject}
+                      </Text>
+                    </TouchableOpacity>
+                  ))} */}
+                   {filterData.map((ele, i) => (
+                    <TouchableOpacity
+                      key={i}
+                      style={[
+                        styles.button,
+                        {
+                          borderColor: Colors.buttonBorderColor,
+                          borderWidth: ele.isChecked == true ? 1 : 0,
+                        },
+                      ]}
+                      onPress={() => {
+                        handleButtonPress(i);
+                      }}
+                    >
+                      <Text
+                        style={[
+                          ele.isChecked == true
                             ? styles.activeButton
                             : styles.buttonText,
                           Fonts.fontSizeTiny,
@@ -242,7 +281,7 @@ const LandingAssesment = () => {
                     PRODUCT PURCHASED
                   </Text>
                   {studentPurchasedProduct.length > 0 ? (
-                    <TouchableOpacity onPress={goToRecommendeddScreen}>
+                    <TouchableOpacity onPress={goToProductPurchasedScreen}>
                       <View
                         style={[
                           Layout.display,
@@ -664,6 +703,9 @@ const LandingAssesment = () => {
           changeYourCategoryBottomsheetVisible={
             changeYourCategoryBottomsheetVisible
           }
+          getAllProduct={getAllProduct}
+          getAllPurchseProduct={getAllPurchseProduct}
+          setIsLoading={setIsLoading}
         />
         <ReferandearnBottomsheet
           setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible}

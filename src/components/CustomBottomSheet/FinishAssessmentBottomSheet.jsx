@@ -12,6 +12,7 @@ import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Divider } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
+import { PrimaryGradient } from "../../components";
 import { assessmentSubmit } from "../../services/assessmentService";
 
 const FinishAssessmentBottomSheet = (props) => {
@@ -317,20 +318,21 @@ const FinishAssessmentBottomSheet = (props) => {
               </View>
             </View>
             <View style={{ flex: 1, justifyContent: "flex-end" }}>
-              <View style={{ marginBottom: "6%" }}>
+              <View style={{ flex: 1, justifyContent: "flex-end" }}>
                 <TouchableOpacity
-                  style={[styles.button]}
                   onPress={() => goToFinishTestSuccessScreen()}
                 >
-                  <Text
-                    style={[
-                      Fonts.fontSizeRegular,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.homeScreenSmallBtnText },
-                    ]}
-                  >
-                    SUBMIT ASSESSMENT
-                  </Text>
+                  <PrimaryGradient styleProp={[styles.button]}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeRegular,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.homeScreenSmallBtnText },
+                      ]}
+                    >
+                      SUBMIT ASSESSMENT
+                    </Text>
+                  </PrimaryGradient>
                 </TouchableOpacity>
               </View>
             </View>

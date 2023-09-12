@@ -9,7 +9,7 @@ import Ionicons from "react-native-vector-icons/Ionicons";
 const PayNowScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState(200);
+  const [coinCount, setCoinCount] = useState();
   const [isChecked, setIsChecked] = useState(false);
 
   const goToCoinScreen = () => {

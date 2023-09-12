@@ -77,7 +77,7 @@ const TabBar = (props) => {
                     resizeMode="contain"
                 />
                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: props.state.index === 1 ? '#fff' : '#77747D' }]}>
-                    Assessment
+                    Test
                 </Text>
             </TouchableOpacity>
         </View>

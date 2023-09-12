@@ -30,14 +30,14 @@ const CarouselCards = () => {
   return (
     <View style={{}}>
       <Carousel
-        layoutCardOffset={9}
+        layoutCardOffset={4}
         ref={isCarousel}
         data={carouselData}
         renderItem={CarouselCardItem}
         sliderWidth={SLIDER_WIDTH}
         itemWidth={ITEM_WIDTH}
         onSnapToItem={(index) => setSelectedIndex(index)}
-        useScrollView={true}
+        // useScrollView={true}
         // autoplay={true} 
         // autoplayInterval={2000} 
         // loop={true} 
