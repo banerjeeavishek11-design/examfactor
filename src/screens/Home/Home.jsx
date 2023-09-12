@@ -25,6 +25,7 @@ import {
   ReferandearnBottomsheet,
   ChangeYourCategoryBottomSheet,
   PrimaryGradient,
+  SubjectPreparednessCarousel,
 } from "../../components";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -38,8 +39,8 @@ import { useSelector } from "react-redux";
 
 
 const Home = () => {
-  const progressPercentage = 90;
-  const scorePercentage = 20;
+  const progressPercentage = 20;
+  const scorePercentage = 50;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const [selectedImage, setSelectedImage] = useState(null);
@@ -196,7 +197,7 @@ const Home = () => {
             >
               SUBJECT LEVEL PREPAREDNESS
             </Text>
-            <TouchableOpacity>
+            {/* <TouchableOpacity onPress={goToSubjectInsightsScreen}>
               <View
                 style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
               >
@@ -215,17 +216,12 @@ const Home = () => {
                   resizeMode="contain"
                 />
               </View>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
-          {/* <View style={[styles.subjectAchiveScoreView, Layout.fullWidth, { height: 300 }]}>
-                        <Text style={[Fonts.fontSizeLarge, Fonts.fontSizeExtraSmall, { color: Colors.white, marginTop: '5%' }]}>Physics</Text>
-                        <View style={{ marginTop: '2%' }}>
-                            <Concentrix score={scoreCredit} />
-                        </View>
-                        <Progressbar percentage={progressPercentage} newData="New Data Text" />
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>CHECK YOUR SCORE</Text>
-                    </View> */}
-          <View
+          <View>
+            <SubjectPreparednessCarousel />
+          </View>
+          {/* <View
             style={[
               styles.subjectAchiveScoreView,
               Layout.fullWidth,
@@ -270,8 +266,10 @@ const Home = () => {
                 </Text>
               </TouchableOpacity>
             )}
-          </View>
-          <View
+          </View> */}
+
+          {/* TODO: discuss this data */}
+          {/* <View
             style={[
               styles.progresJourneyView,
               Layout.justifyContentCenter,
@@ -300,7 +298,7 @@ const Home = () => {
                 </Text>
               </View>
             </View>
-          </View>
+          </View> */}
 
           <View
             style={[
@@ -951,7 +949,7 @@ const styles = StyleSheet.create({
   },
   scholarshipTestcard: {
     backgroundColor: Colors.CardBackgroundColor,
-    marginTop: "12%",
+    // marginTop: "12%",
     borderRadius: 14,
   },
   getRewardView: {

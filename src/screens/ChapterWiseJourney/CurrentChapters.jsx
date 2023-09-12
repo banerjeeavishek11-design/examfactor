@@ -119,6 +119,7 @@ const CurrentChapters = () => {
       if (progressData.data.content[0]) {
         // console.log("progress: ", progressData.data.content[0]);
         setProgress(progressData.data.content[0]);
+        console.log("progress", progressData.data.content[0]);
       }
       setLoading(false);
     } catch (error) {
@@ -186,6 +187,8 @@ const CurrentChapters = () => {
 
   const handleStartPractice = () => {
     // navigation.navigate("ChapterWiseJourneyInstructions");
+    const practiceId =
+      progress.id && progress.state === "INPROGRESS" ? progress.id : 0;
     navigation.navigate("DiagnosticAssessment", {
       categoryId: selectedGoals[0].categoryId,
       examId: selectedGoals[0].exams[0].examId,
@@ -193,7 +196,7 @@ const CurrentChapters = () => {
       unitId,
       chapterId,
       chapterName,
-      practiceId: progress.id ? progress.id : 0,
+      practiceId,
     });
   };
 

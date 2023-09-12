@@ -36,3 +36,5 @@ export { default as OptionCard } from "./OptionCard/OptionCard";
 export { default as ProgressGamify } from "./Stepper/ProgressGamify";
 export { default as PrimaryGradient } from "./LinearGradient/PrimaryGradient";
 export { default as TimeSpentTimer } from "./Timer/TimeSpentTimer";
+export { default as SubjectPreparednessCarousel } from "./Carousel/SubjectPreparednessCarousel";
+export { default as SubjectPreparednessCard } from "./Card/SubjectPreparednessCard";

@@ -94,9 +94,6 @@ export const resumeQuestion = async (token, practiceId) => {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      params: {
-        action: "resume",
-      },
     }
   );
 };

@@ -78,7 +78,10 @@ const ReferandearnBottomsheet = (props) => {
   const setChangesGoal = async (chooseGoal) => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
-      await saveGoalsByStudent(accessToken,createPayloadForSetGoal(chooseGoal));
+      await saveGoalsByStudent(
+        accessToken,
+        createPayloadForSetGoal(chooseGoal)
+      );
       await getStudentSelectedGoal();
       await getAllProduct();
       await getAllPurchseProduct();
@@ -100,6 +103,8 @@ const ReferandearnBottomsheet = (props) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getStudentSelectedGoalByToken(accessToken)
       .then((response) => {
+        const subjects = response.data.selectedGoals[0].exams[0].subjects;
+        subjects.sort((a, b) => a.displaySequence - b.displaySequence);
         console.log("finalselectedgoalbystudent", response.data.selectedGoals);
         dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
         AsyncStorage.setItem(
