@@ -96,6 +96,7 @@ const DiagnosticAssessment = () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       let quizData;
+      // TODO: change false to practiceId when the API is fixed
       if (false) {
         quizData = await resumeQuestion(accessToken, practiceId);
       } else {

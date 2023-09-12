@@ -235,13 +235,15 @@ const CategoryScreen = () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getStudentSelectedGoalByToken(accessToken)
       .then((response) => {
+        const subjects = response.data.selectedGoals[0].exams[0].subjects;
+        subjects.sort((a, b) => a.displaySequence - b.displaySequence);
         console.log("finalselectedgoalbystudent", response.data.selectedGoals);
         dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
         AsyncStorage.setItem(
           "selectedGoals",
           JSON.stringify(response.data.selectedGoals)
         );
-        navigation.reset({  
+        navigation.reset({
           index: 0,
           routes: [{ name: "AuthorizecStack" }],
         });
@@ -274,7 +276,7 @@ const CategoryScreen = () => {
               style={[
                 Fonts.fontSizeRegular,
                 Fonts.fontWeightTiny,
-                { color: Colors.white,opacity:Opacity.opacity },
+                { color: Colors.white, opacity: Opacity.opacity },
               ]}
             >
               {ele.displayValue}
