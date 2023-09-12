@@ -87,9 +87,9 @@ const ReferandearnBottomsheet = (props) => {
         createPayloadForSetGoal(chooseGoal)
       );
       await getStudentSelectedGoal();
+      setIsLoading(false);
       await getAllProduct();
       await getAllPurchseProduct();
-      setIsLoading(false);
     } catch (error) {
       console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
       if (error.response.status === 401) {

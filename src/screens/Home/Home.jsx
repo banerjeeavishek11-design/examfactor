@@ -660,7 +660,7 @@ const Home = () => {
                 <TouchableOpacity
                   onPress={() => goToCouponsDetailsScreen(item.code)}
                 >
-                  <View style={[styles.offersSmallCard, Layout.autoWidth]}>
+                  {/* <View style={[styles.offersSmallCard, Layout.autoWidth]}>
                     <Text
                       style={[
                         Fonts.fontSizeSmall,
@@ -671,7 +671,7 @@ const Home = () => {
                     >
                       {item.couponType}
                     </Text>
-                  </View>
+                  </View> */}
                   <LinearGradient
                     start={{ x: 0.0, y: 0 }}
                     end={{ x: 1, y: 1 }}

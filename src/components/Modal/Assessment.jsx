@@ -125,11 +125,67 @@ const Questions = (props) => {
   };
   //RenderQuestions
   const allQuestionsContent = () => {
-    let data = sectionQustions[currentQuestionIndex].questionContents
-      .map((ele) => ele.data)
-      .join(",");
-    data = data.replace(/,/g, "");
-    return data;
+    // let data = sectionQustions[currentQuestionIndex].questionContents
+    //   .map((ele) => ele.data)
+    //   .join(" ");
+    // data = data.replace(/,/g, "");
+    const qcs = sectionQustions
+      ? sectionQustions[currentQuestionIndex]?.questionContents
+      : null;
+    if (!qcs) return [];
+
+    let questionparts = [];
+    let currentQc = "";
+
+    for (const qc of qcs) {
+      if (qc.startPosition === "NEW_LINE") {
+        if (currentQc.trim()) {
+          questionparts.push(currentQc.trim());
+        }
+        currentQc = "";
+      }
+
+      if (qc.contentType === "TEXT") {
+        currentQc += ` ${qc.data}`;
+      } else if (qc.contentType === "IMAGE") {
+        currentQc = qc.data;
+      }
+    }
+    if (currentQc.trim()) {
+      questionparts.push(currentQc.trim());
+    }
+    console.log(questionparts);
+    return questionparts;
+  };
+
+  const allAnswerContent = () => {
+    const qcs = sectionQustions
+      ? sectionQustions[currentQuestionIndex].optionChoices
+      : null;
+    if (!qcs) return [];
+
+    let questionparts = [];
+    let currentQc = "";
+
+    for (const qc of qcs) {
+      if (qc.startPosition === "NEW_LINE") {
+        if (currentQc.trim()) {
+          questionparts.push(currentQc.trim());
+        }
+        currentQc = "";
+      }
+
+      if (qc.contentType === "TEXT") {
+        currentQc += ` ${qc.data}`;
+      } else if (qc.contentType === "IMAGE") {
+        currentQc = qc.data;
+      }
+    }
+    if (currentQc.trim()) {
+      questionparts.push(currentQc.trim());
+    }
+    console.log(questionparts);
+    return questionparts;
   };
 
   //saveQuestionsButton
@@ -208,6 +264,8 @@ const Questions = (props) => {
       });
   };
 
+  const questionContent = allQuestionsContent();
+  const answerContents = allAnswerContent();
   return (
     <Modal visible={modalVisible}>
       <View style={styles.container}>
@@ -420,13 +478,30 @@ const Questions = (props) => {
               }
             )} */}
 
-          {sectionQustions && (
-            <MathJax
-              mathJaxOptions={mmlOptions}
-              html={allQuestionsContent()}
-              style={[mathjaxStyles.mathjaxContainer]}
-            />
-          )}
+          {sectionQustions &&
+            questionContent &&
+            questionContent.map((qcon, index) => {
+              return qcon.startsWith("https:") ? (
+                <Image
+                  key={index}
+                  source={{ uri: qcon }}
+                  style={{
+                    width: "100%",
+                    height: 215,
+                    borderRadius: 12,
+                    backgroundColor: "white",
+                    padding: 3,
+                  }}
+                />
+              ) : (
+                <MathJax
+                  key={index + Math.random()}
+                  mathJaxOptions={mmlOptions}
+                  html={qcon}
+                  style={[mathjaxStyles.mathjaxContainer]}
+                />
+              );
+            })}
 
           {sectionQustions &&
             sectionQustions[currentQuestionIndex].optionChoices.map(
@@ -492,6 +567,72 @@ const Questions = (props) => {
                   );
                 })
             )}
+
+          {/* {sectionQustions &&
+            answerContents.map(
+              (item, index) =>
+                item.answerChoiceContents.map((ele) => {
+                  // Remove commas from ele.data
+                  // const dataWithoutCommas = ele.data.replace(/,/g, "");
+                  return (
+                    <TouchableOpacity
+                      key={index}
+                      onPress={() => handleClick(item.id)}
+                      style={{ marginTop: "0%" }}
+                    >
+                      <View
+                        style={[
+                          styles.SectionStyle,
+                          {
+                            borderColor: isRadioSelected(item.id)
+                              ? "#27D4FA"
+                              : "1px solid rgba(255, 255, 255, 0.2);",
+                          },
+                        ]}
+                      >
+                        <View style={[Layout.rowHCenter]}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              {
+                                color: Colors.white,
+                                flex: 1,
+                                marginLeft: "5%",
+                              },
+                            ]}
+                          >
+                            {index === 0
+                              ? "A"
+                              : index === 1
+                              ? "B"
+                              : index === 2
+                              ? "C"
+                              : "D"}
+                          </Text>
+                          <View
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                flex: 11,
+                              },
+                            ]}
+                          >
+                            <MathJax
+                              mathJaxOptions={mmlOptions}
+                              html={dataWithoutCommas}
+                              style={[mathjaxStyles.mathjaxContainer]}
+                            />
+                          </View>
+                        </View>
+                      </View>
+                    </TouchableOpacity>
+                  );
+                })
+            )} */}
+
           <FinishAssessmentBottomSheet
             finishAssessmentBottomSheet={finishAssessmentBottomSheet}
             setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}

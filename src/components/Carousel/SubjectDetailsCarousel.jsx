@@ -189,6 +189,7 @@ const SubjectDetailsCarousel = () => {
     await carouselList(accessToken, params)
       .then((res) => {
         setSubjecCarouselData(res.data.content);
+        console.log('carousel',res.data.content)
       })
       .catch((error) => {
         console.log("setSubjecCarouselData", error);

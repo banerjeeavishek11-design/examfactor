@@ -2,10 +2,11 @@ import {
   StyleSheet,
   Text,
   View,
-  TouchableOpacity,
+  // TouchableOpacity,
   Image,
   ActivityIndicator,
 } from "react-native";
+import TouchableOpacity from "react-native-gesture-handler";
 import React, { useEffect, useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";

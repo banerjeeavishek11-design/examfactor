@@ -20,6 +20,7 @@ import { useSelector } from "react-redux";
 import { chaptersList } from "../../services/practiceService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+
 const ChapterWisePreparation = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const navigation = useNavigation();
