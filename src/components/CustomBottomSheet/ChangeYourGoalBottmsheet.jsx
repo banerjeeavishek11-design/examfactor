@@ -8,6 +8,7 @@ import {
   Text,
   Image,
   ScrollView,
+  ActivityIndicator,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -29,13 +30,14 @@ const ReferandearnBottomsheet = (props) => {
     changeYourCategoryBottomsheetVisible,
     getAllProduct,
     getAllPurchseProduct,
-    setIsLoading,
-    createFilterList
+    createFilterList,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const dispatch = useDispatch();
   const navigation = useNavigation();
   const [category, setCategory] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [getIndex, setGetIndex] = useState();
 
   useEffect(() => {
     getChooseYourGoal();
@@ -75,8 +77,10 @@ const ReferandearnBottomsheet = (props) => {
     return setGoal;
   };
 
-  const setChangesGoal = async (chooseGoal) => {
+  const setChangesGoal = async (chooseGoal, i) => {
     try {
+      setIsLoading(true);
+      setGetIndex(i);
       const accessToken = await AsyncStorage.getItem("accessToken");
       await saveGoalsByStudent(
         accessToken,
@@ -85,7 +89,7 @@ const ReferandearnBottomsheet = (props) => {
       await getStudentSelectedGoal();
       await getAllProduct();
       await getAllPurchseProduct();
-      setIsLoading(false)
+      setIsLoading(false);
     } catch (error) {
       console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
       if (error.response.status === 401) {
@@ -126,6 +130,11 @@ const ReferandearnBottomsheet = (props) => {
         // onRequestClose={closeBottomSheet}
       >
         <View style={styles.modalContainer}>
+          {/* {isLoading ? (
+            <View style={styles.loader}>
+              <ActivityIndicator size="large" color="white" />
+            </View>
+          ) : ( */}
           <View
             style={[
               styles.bottomSheetContent,
@@ -182,24 +191,41 @@ const ReferandearnBottomsheet = (props) => {
                       <CommonButton
                         title={item.displayValue}
                         onPress={() =>
-                          setChangesGoal({
-                            categoryId: ele.categoryId,
-                            categoryName: ele.displayValue,
-                            exams: [
-                              {
-                                examId: item.examId,
-                                exam: item.displayValue,
-                                subjects: [...item.subjects],
-                              },
-                            ],
-                          })
+                          setChangesGoal(
+                            {
+                              categoryId: ele.categoryId,
+                              categoryName: ele.displayValue,
+                              exams: [
+                                {
+                                  examId: item.examId,
+                                  exam: item.displayValue,
+                                  subjects: [...item.subjects],
+                                },
+                              ],
+                            },
+                            i
+                          )
                         }
+                        // icon={
+                        //   <AntDesign
+                        //     name="arrowright"
+                        //     color={"#27D4FA"}
+                        //     size={20}
+                        //   />
+                        // }
                         icon={
-                          <AntDesign
-                            name="arrowright"
-                            color={"#27D4FA"}
-                            size={20}
-                          />
+                          isLoading && i == getIndex ? (
+                            <ActivityIndicator
+                              size="small"
+                              color={Colors.white}
+                            />
+                          ) : (
+                            <AntDesign
+                              name="arrowright"
+                              color={"#27D4FA"}
+                              size={20}
+                            />
+                          )
                         }
                         titleColor={Colors.white}
                       />
@@ -225,6 +251,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "flex-end",
     backgroundColor: "rgba(0, 0, 0, 0.5)",
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   bottomSheetContent: {
     height: 500,

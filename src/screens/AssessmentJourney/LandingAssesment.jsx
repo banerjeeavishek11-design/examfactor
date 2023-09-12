@@ -103,7 +103,7 @@ const LandingAssesment = () => {
     await getProductsData(accessToken, params)
       .then((res) => {
         setAllProduct(res.data.content);
-        // console.log("allProduct",allProduct)
+        // console.log("allProduct",res.data.content)
         let recProduct = allProduct.filter((product) => {
           let recommendedProduct = studentPurchasedProduct.find(
             (purchaseProduct) => purchaseProduct.productId != product.id
@@ -112,6 +112,7 @@ const LandingAssesment = () => {
             return recommendedProduct;
           }
         });
+        // console.log("recProduct",recProduct)
         dispatch(showProductsData(recProduct));
         setAllRecommendedProduct(recProduct);
         // console.log("allRecommendedProduct", allRecommendedProduct);

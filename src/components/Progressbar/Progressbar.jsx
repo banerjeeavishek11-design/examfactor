@@ -32,7 +32,7 @@ const ProgressBar = ({ percentage }) => {
               position: "absolute",
               top: -30,
               fontFamily: "Poppins-Medium",
-              marginLeft: "72%",
+              marginLeft: "75%",
             },
           ]}
         >{`${percentage}% Complete`}</Text>
