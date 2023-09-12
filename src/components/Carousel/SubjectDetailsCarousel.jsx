@@ -140,8 +140,6 @@
 //   },
 // });
 
-
-
 import {
   StyleSheet,
   Text,
@@ -160,7 +158,7 @@ import { useTheme } from "../../hooks";
 
 const { width } = Dimensions.get("window");
 const SPACING = 3;
-const ITEM_LENGTH = width * 0.9;
+const ITEM_LENGTH = width * 0.92;
 const BORDER_RADIUS = 16;
 
 const SubjectDetailsCarousel = () => {
@@ -208,11 +206,15 @@ const SubjectDetailsCarousel = () => {
   return (
     <View style={styles.container}>
       <FlatList
-      style={{backgroundColor:'green'}}
         data={subjectCarouselData}
         renderItem={({ item, index }) => {
           return (
-            <View style={{ width: ITEM_LENGTH,backgroundColor:'red',justifyContent:'center' }}>
+            <View
+              style={{
+                width: ITEM_LENGTH,
+                /* backgroundColor: "red" */
+              }}
+            >
               <View style={styles.itemContent}>
                 <Image
                   source={{ uri: item.carouselUrl }}
@@ -238,7 +240,7 @@ const SubjectDetailsCarousel = () => {
           Layout.row,
           Layout.alignItemsCenter,
           Layout.justifyContentCenter,
-          styles.pagination
+          styles.pagination,
         ]}
       >
         {subjectCarouselData.map((item, index) => {
@@ -272,7 +274,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "white",
     borderRadius: BORDER_RADIUS + SPACING * 2,
-    marginLeft:SPACING *4
+    marginLeft: SPACING * 3,
   },
   itemImage: {
     width: "100%",
@@ -294,5 +296,3 @@ const styles = StyleSheet.create({
     marginHorizontal: 5,
   },
 });
-
-
