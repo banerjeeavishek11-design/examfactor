@@ -13,16 +13,21 @@ import {
   GetVoucherBottomSheet,
   PrimaryGradient,
 } from "../../components";
+import { useSelector } from "react-redux";
 
 const Coins = () => {
   const { Layout, Images, Fonts } = useTheme();
-  const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState(100);
-  const progress = (coinCount / 200) * 100;
+  const navigation = useNavigation(); 
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
     React.useState(false);
   const [getVoucherBottomSheetVisible, setGetVoucherBottomSheetVisible] =
     useState(false);
+
+  const getCoinFromRedux = useSelector(
+    (state) => state.coinStore.coinContainer
+  );
+  const progress = (getCoinFromRedux / 200) * 100;
+  console.log("selectedGoalscoin", getCoinFromRedux);
 
   const backToHomeScreen = () => {
     navigation.goBack();
@@ -167,20 +172,20 @@ const Coins = () => {
                 Layout.display,
                 Layout.row,
                 Layout.alignItemsCenter,
-                { marginTop: "12%", },
+                { marginTop: "12%" },
               ]}
             >
               <Image
-                style={{ width: 31, height: 31, }}
+                style={{ width: 31, height: 31 }}
                 source={Images.homeScreen.beginnermember}
                 resizeMode={"contain"}
               />
               <View style={styles.progressBarContainer}>
                 <View style={styles.progressBarBackground}>
                   {/* <PrimaryGradient> */}
-                    <View
-                      style={[styles.progressBar, { width: `${progress}%` }]}
-                    />
+                  <View
+                    style={[styles.progressBar, { width: `${progress}%` }]}
+                  />
                   {/* </PrimaryGradient> */}
                 </View>
               </View>
@@ -203,7 +208,7 @@ const Coins = () => {
                       { marginLeft: "5%" },
                     ]}
                   >
-                    {coinCount}
+                    {getCoinFromRedux}
                   </Text>
                 </View>
               </View>
@@ -247,7 +252,7 @@ const Coins = () => {
                 Star
               </Text>
             </View>
-            {coinCount >= 200 ? (
+            {getCoinFromRedux >= 200 ? (
               <TouchableOpacity
                 onPress={() => setGetVoucherBottomSheetVisible(true)}
               >

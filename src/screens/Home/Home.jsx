@@ -33,6 +33,9 @@ import { useNavigation } from "@react-navigation/native";
 import { getCouponDetails } from "../../services/couponService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import LinearGradient from "react-native-linear-gradient";
+import { getDayStreak } from "../../services/streakService";
+import { useSelector } from "react-redux";
+
 
 const Home = () => {
   const progressPercentage = 90;
@@ -49,49 +52,22 @@ const Home = () => {
   ] = React.useState(false);
   const [couponsDetails, setCouponsDetails] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [dayStreak, setDayStreak] = useState();
   const fadeAnim = useState(new Animated.Value(0))[0];
   const texts = [
     " 150k questions attempted in 30 days",
-     "1024 tests attempted by learns in last 90 days",
+    "1024 tests attempted by learns in last 90 days",
     "1500 subscriptions sold in last 90 days",
   ];
-  // const [textData1, setTextData1] = useState('');
-  // const [textData2, setTextData2] = useState('');
 
-  const allDays = [
-    { id: 1, day: "M" },
-    { id: 2, day: "T" },
-    { id: 3, day: "W" },
-    { id: 4, day: "T" },
-    { id: 5, day: "F" },
-    { id: 6, day: "S" },
-    { id: 7, day: "S" },
-  ];
-  // const goToStoryScreen = (image) => {
-  //     setSelectedImage(image);
-  //     navigation.navigate('Story', { selectedImage: image });
-  // }
+  const getCoinFromRedux = useSelector(
+    (state) => state.coinStore.coinContainer
+  );
+
   useEffect(() => {
     getCouponDetailsByToken();
+    getDayStreakDetailsByToken();
   }, []);
-
-  // useEffect(() => {
-  //   const updateTextData = () => {
-  //     fetchApi1Data().then((data) => {
-  //       setTextData1(data);
-  //     });
-
-  //     fetchApi2Data().then((data) => {
-  //       setTextData2(data);
-  //     });
-  //   };
-
-  //   // Update text data every 30 seconds
-  //   const intervalId = setInterval(updateTextData, 30000);
-
-  //   // Clean up the interval when the component unmounts
-  //   return () => clearInterval(intervalId);
-  // }, []);
 
   useEffect(() => {
     startTextAnimation();
@@ -119,9 +95,9 @@ const Home = () => {
   const goToCouponsDetailsScreen = (couponCode) => {
     navigation.navigate("CouponsDetails", { couponCode });
   };
-  const goToSubjectInsightsScreen = () => {
-    navigation.navigate("SubjectInsights");
-  };
+  // const goToSubjectInsightsScreen = () => {
+  //   navigation.navigate("SubjectInsights");
+  // };
 
   const getCouponDetailsByToken = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
@@ -141,27 +117,23 @@ const Home = () => {
       });
   };
 
-  // async function fetchApi1Data() {
-  //   try {
-  //     const response = await fetch('API_ENDPOINT_1');
-  //     const data = await response.json();
-  //     return data.text; // Adjust this based on your API response structure
-  //   } catch (error) {
-  //     console.error('Error fetching data from API 1', error);
-  //     return '';
-  //   }
-  // }
-
-  // async function fetchApi2Data() {
-  //   try {
-  //     const response = await fetch('API_ENDPOINT_2');
-  //     const data = await response.json();
-  //     return data.text; // Adjust this based on your API response structure
-  //   } catch (error) {
-  //     console.error('Error fetching data from API 2', error);
-  //     return '';
-  //   }
-  // }
+  const getDayStreakDetailsByToken = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getDayStreak(accessToken)
+      .then((res) => {
+        setDayStreak(res.data);
+      })
+      .catch((error) => {
+        console.log("consolefromHomeForCoupons", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
+      });
+  };
 
   return (
     <View style={[Layout.container]}>
@@ -203,7 +175,7 @@ const Home = () => {
             </View>
           </View>
 
-          <View style={{ marginTop: "6%" }}>
+          <View style={{ marginTop: "6%",alignItems:'center'}}>
             <SubjectDetailsCarousel />
           </View>
           <View
@@ -224,7 +196,7 @@ const Home = () => {
             >
               SUBJECT LEVEL PREPAREDNESS
             </Text>
-            <TouchableOpacity onPress={goToSubjectInsightsScreen}>
+            <TouchableOpacity>
               <View
                 style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
               >
@@ -476,7 +448,7 @@ const Home = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  5 day streak
+                  {dayStreak?.streakCount} day streak
                 </Text>
                 <Text
                   style={[
@@ -485,7 +457,7 @@ const Home = () => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  Longest streak: 12 days
+                  Longest streak: {dayStreak?.longestCount} days
                 </Text>
               </View>
             </View>
@@ -496,9 +468,9 @@ const Home = () => {
                 { marginTop: "5%", width: "90%" },
               ]}
             >
-              {allDays.map((day, index) => (
+              {dayStreak?.streaks.map((ele, index) => (
                 <View key={index}>
-                  {day.day != "S" ? (
+                  {ele.completed ? (
                     <View style={[Layout.alignItemsCenter]}>
                       <View
                         style={[
@@ -516,7 +488,7 @@ const Home = () => {
                           { color: Colors.dayStreakTextColor, top: 5 },
                         ]}
                       >
-                        {day.day}
+                        {ele.day.charAt(0)}
                       </Text>
                     </View>
                   ) : (
@@ -532,10 +504,10 @@ const Home = () => {
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightSmall,
-                          { color: Colors.white, top: 5 },
+                          { color: Colors.textGray, top: 5 },
                         ]}
                       >
-                        {day.day}
+                        {ele.day.charAt(0)}
                       </Text>
                     </View>
                   )}
@@ -791,7 +763,7 @@ const Home = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    You have 2,882 coins
+                    You have {getCoinFromRedux} coins
                   </Text>
                   <Text
                     style={[
@@ -884,7 +856,16 @@ const Home = () => {
           <View style={{ marginTop: "2%" }}>
             <Blogscarousel />
           </View>
-       <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightSmall,Layout.textAlignCenter,{color:Colors.white,opacity:Opacity.opacity}]}>Made with ❤️ in India</Text>
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightSmall,
+              Layout.textAlignCenter,
+              { color: Colors.white, opacity: Opacity.opacity },
+            ]}
+          >
+            Made with ❤️ in India
+          </Text>
         </View>
       </ScrollView>
       <ReferandearnBottomsheet
@@ -1027,7 +1008,7 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     borderRadius: 15,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.textGray,
   },
   planCard: {
     height: 103,

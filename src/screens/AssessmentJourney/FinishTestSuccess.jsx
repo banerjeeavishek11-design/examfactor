@@ -31,7 +31,7 @@ const FinishTestSuccess = () => {
         let viewReportDetails = res.data;
         navigation.navigate("ReportScreen", { viewReportDetails });
       })
-      .catch((error) => {
+      .catch((error) => {       
         console.log("errorgetingfromfimishtest", error);
         if (error.response.status === 401) {
           navigation.reset({

@@ -21,6 +21,7 @@ import chooseYourGoalData from './chooseYourGoalData';
 import myGoalData from './studentSelectedGoalData';
 import purchasedProduct from './purchasedProduct';
 import assessmentSubmitData from './assessmentSubmitData';
+import coinStore from './coinStore';
 const reducers = combineReducers({
   theme,
   assessmentData,
@@ -30,6 +31,7 @@ const reducers = combineReducers({
   myGoalData,
   purchasedProduct,
   assessmentSubmitData,
+  coinStore,
   [api.reducerPath]: api.reducer,
 });
 

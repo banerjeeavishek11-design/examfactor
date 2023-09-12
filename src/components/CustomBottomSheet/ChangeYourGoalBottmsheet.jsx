@@ -27,6 +27,10 @@ const ReferandearnBottomsheet = (props) => {
   const {
     setchangeYourCategoryBottomsheetVisible,
     changeYourCategoryBottomsheetVisible,
+    getAllProduct,
+    getAllPurchseProduct,
+    setIsLoading,
+    createFilterList
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const dispatch = useDispatch();
@@ -76,6 +80,9 @@ const ReferandearnBottomsheet = (props) => {
       const accessToken = await AsyncStorage.getItem("accessToken");
       await saveGoalsByStudent(accessToken,createPayloadForSetGoal(chooseGoal));
       await getStudentSelectedGoal();
+      await getAllProduct();
+      await getAllPurchseProduct();
+      setIsLoading(false)
     } catch (error) {
       console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
       if (error.response.status === 401) {
@@ -95,7 +102,10 @@ const ReferandearnBottomsheet = (props) => {
       .then((response) => {
         console.log("finalselectedgoalbystudent", response.data.selectedGoals);
         dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
-        AsyncStorage.setItem("selectedGoals",JSON.stringify(response.data.selectedGoals));
+        AsyncStorage.setItem(
+          "selectedGoals",
+          JSON.stringify(response.data.selectedGoals)
+        );
       })
       .catch((error) => {
         console.log("finalselectedgoalbystudent", error);
@@ -167,19 +177,17 @@ const ReferandearnBottomsheet = (props) => {
                       <CommonButton
                         title={item.displayValue}
                         onPress={() =>
-                          setChangesGoal(
-                            {
-                              categoryId: ele.categoryId,
-                              categoryName: ele.displayValue,
-                              exams: [
-                                {
-                                  examId: item.examId,
-                                  exam: item.displayValue,
-                                  subjects: [...item.subjects],
-                                },
-                              ],
-                            }
-                          )
+                          setChangesGoal({
+                            categoryId: ele.categoryId,
+                            categoryName: ele.displayValue,
+                            exams: [
+                              {
+                                examId: item.examId,
+                                exam: item.displayValue,
+                                subjects: [...item.subjects],
+                              },
+                            ],
+                          })
                         }
                         icon={
                           <AntDesign

@@ -9,7 +9,7 @@ const ProgressBar = ({ percentage }) => {
     return (
         <View style={styles.progressBarContainer}>
             <View style={[Layout.display, Layout.row,]}>
-                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, position: 'absolute', top: -30, fontFamily: 'Poppins-Medium' }]}>NEO Journey</Text>
+                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, position: 'absolute', top: -30, fontFamily: 'Poppins-Medium' }]}>Practice Journey</Text>
                 <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, position: 'absolute', top: -30, fontFamily: 'Poppins-Medium',marginLeft:'72%' }]}>{`${percentage}% Complete`}</Text>
             </View>
             <View style={styles.progressBarBackground}>

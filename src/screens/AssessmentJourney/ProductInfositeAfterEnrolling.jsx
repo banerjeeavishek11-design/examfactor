@@ -99,7 +99,6 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
   };
 
   const goToInstructionsScreen = (element) => {
-    // console.log(element);
     let assessmentId = element.assessmentId;
     let assessmentName = element.assessmentName;
     navigation.navigate("Instructions", { assessmentId, assessmentName,productId });
@@ -313,7 +312,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                 </Text>
               </View>
 
-              <View
+              {/* <View
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
@@ -335,7 +334,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                   size={20}
                   style={{ marginLeft: "1%", top: -2 }}
                 />
-              </View>
+              </View> */}
               <View
                 style={[
                   Layout.row,
@@ -353,7 +352,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                 >
                   Contents
                 </Text>
-                <View
+                {/* <View
                   style={[
                     Layout.row,
                     Layout.alignItemsCenter,
@@ -379,7 +378,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                       style={{ top: -3 }}
                     />
                   </View>
-                </View>
+                </View> */}
               </View>
               <View style={{ marginTop: "2%" }}>
                 {productInfo.serviceMapping?.map((ele, i) =>
@@ -409,7 +408,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                   ))
                 )}
               </View>
-              <View style={[Layout.row, { marginTop: "4%" }]}>
+              {/* <View style={[Layout.row, { marginTop: "4%" }]}>
                 {tabButtons.map((button) => (
                   <TouchableOpacity
                     key={button.id}
@@ -447,7 +446,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                     </Text>
                   </TouchableOpacity>
                 ))}
-              </View>
+              </View> */}
               {tabButtons[0].active ? (
                 <View>
                   {/* <View style={{ marginTop: "5%" }}>
@@ -550,7 +549,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                           subTitleOpacity={Opacity.opacity}
                           onPress={() => goToInstructionsScreen(ele)}
                         />
-                         <View style={styles.progressBar}></View>
+                         {/* <View style={styles.progressBar}></View> */}
                       </View>
                     ))}
                   </View>

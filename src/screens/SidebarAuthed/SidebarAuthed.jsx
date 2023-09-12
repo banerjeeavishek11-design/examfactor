@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, Image, ImageBackground } from "react-native";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   DrawerContent,
   DrawerContentScrollView,
@@ -19,6 +19,8 @@ import {
   RateUsBotttomSheet,
   PrimaryGradient,
 } from "../../components";
+import { getMyProfile } from "../../services/myProfileService";
+import { useSelector } from "react-redux";
 
 const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();
@@ -26,13 +28,22 @@ const SidebarUnAuthed = (props) => {
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
     React.useState(false);
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
+  const [profile, setprofile] = useState();
+
+  const getCoinFromRedux = useSelector(
+    (state) => state.coinStore.coinContainer
+  );
+
+  useEffect(() => {
+    getMyProfileDetails();
+  }, []);
 
   const closeDrawer = () => {
     navigation.dispatch(DrawerActions.closeDrawer());
   };
 
   const goToProfileDetailsScreen = () => {
-    navigation.navigate("ProfileDetails");
+    navigation.navigate("ProfileDetails",{profile});
   };
 
   // const goToSupportScreen = () => {
@@ -55,6 +66,18 @@ const SidebarUnAuthed = (props) => {
     } catch (error) {
       console.log("Error logging out:", error);
     }
+  };
+
+  const getMyProfileDetails = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getMyProfile(accessToken)
+      .then((res) => {
+        setprofile(res.data);
+        console.log(res.data);
+      })
+      .catch((error) => {
+        console.log("errorfromprofile", error);
+      });
   };
 
   return (
@@ -150,7 +173,7 @@ const SidebarUnAuthed = (props) => {
                     { color: Colors.white },
                   ]}
                 >
-                  Viney Dua
+                  {profile?.fullName}
                 </Text>
                 <Text
                   style={[
@@ -302,7 +325,7 @@ const SidebarUnAuthed = (props) => {
                     { color: Colors.white },
                   ]}
                 >
-                  You have 2,882 coins
+                  You have {getCoinFromRedux} coins
                 </Text>
                 <Text
                   style={[

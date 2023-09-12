@@ -33,7 +33,7 @@ const windowWidth = Dimensions.get("window").width;
 
 const Instructions = () => {
   const { Layout, Images, Fonts } = useTheme();
-  const [coinCount, setCoinCount] = useState(200);
+  const [coinCount, setCoinCount] = useState();
   const navigation = useNavigation();
 
   const goToCoinScreen = () => {

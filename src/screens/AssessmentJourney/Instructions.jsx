@@ -50,7 +50,7 @@ const Instructions = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
   const { assessmentId, assessmentName, productId } = route.params;
-  const [coinCount, setCoinCount] = useState(200);
+  const [coinCount, setCoinCount] = useState();
   const [isLoading, setIsLoading] = useState(true);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
 

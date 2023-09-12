@@ -8,11 +8,19 @@ import { useNavigation } from "@react-navigation/native";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import BottomTabNavigator from "../../navigators/TabNavigator/BottomTabNavigator";
 import LinearGradient from "react-native-linear-gradient";
+import { ChangeYourCategoryBottomSheet } from "../../components";
 
 const LandingPractice = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState(200);
+  const [
+    changeYourCategoryBottomsheetVisible,
+    setchangeYourCategoryBottomsheetVisible,
+  ] = React.useState(false);
+
+  const openCategoryBottomSheet = () => {
+    setchangeYourCategoryBottomsheetVisible(true);
+  };
 
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
@@ -20,7 +28,7 @@ const LandingPractice = () => {
 
   return (
     <View style={[Layout.container]}>
-      <Header goToCoinScreen={goToCoinScreen} />
+      <Header goToCoinScreen={goToCoinScreen}   openCategoryBottomSheet={openCategoryBottomSheet}/>
       <View style={[Layout.paddingForFullScreen]}>
         <ScrollView>
           <LinearGradient
@@ -51,11 +59,37 @@ const LandingPractice = () => {
                 source={Images.practiceJourney.neoJourney}
                 resizeMode="contain"
               />
-              <View style={{alignItems:'flex-end'}}>
-                <View style={[{justifyContent:'flex-end',backgroundColor:'#4A4A5A',width:86,height:20,alignItems:'flex-end',borderRadius:5}]}>
-                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white,textAlign:'center'}]}>CRASH COURSE</Text>
+              <View style={{ alignItems: "flex-end" }}>
+                <View
+                  style={[
+                    {
+                      justifyContent: "flex-end",
+                      backgroundColor: "#4A4A5A",
+                      width: 86,
+                      height: 20,
+                      borderRadius: 5,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.white, textAlign: "center" },
+                    ]}
+                  >
+                    CRASH COURSE
+                  </Text>
                 </View>
-                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.progresJourneyCardBorderColor }]}>Customized for exam due in May'23</Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.progresJourneyCardBorderColor },
+                  ]}
+                >
+                  Customized for exam due in May'23
+                </Text>
               </View>
             </View>
             <View
@@ -182,7 +216,14 @@ const LandingPractice = () => {
           </LinearGradient>
         </ScrollView>
       </View>
-      {/* <BottomTabNavigator /> */}
+      <ChangeYourCategoryBottomSheet
+        setchangeYourCategoryBottomsheetVisible={
+          setchangeYourCategoryBottomsheetVisible
+        }
+        changeYourCategoryBottomsheetVisible={
+          changeYourCategoryBottomsheetVisible
+        }
+      />
     </View>
   );
 };

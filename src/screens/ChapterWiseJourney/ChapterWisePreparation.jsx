@@ -23,7 +23,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 const ChapterWisePreparation = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState(200);
+  const [coinCount, setCoinCount] = useState();
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
   const [mainChapList, setMainChapList] = useState();

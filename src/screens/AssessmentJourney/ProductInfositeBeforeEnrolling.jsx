@@ -51,7 +51,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const [expanded, setExpanded] = useState(false);
   const [productInfo, setProductInfo] = useState([]);
   const [linkedAssessmentData, setLinkedAssessmentData] = useState({});
-  const [coinCount, setCoinCount] = useState(200);
+  const [coinCount, setCoinCount] = useState();
   const [isLoading, setIsLoading] = useState(true);
   const { productId } = route.params;
   const launchDate = moment(productInfo.launchDate).format("LL");

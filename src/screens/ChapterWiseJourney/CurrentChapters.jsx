@@ -20,7 +20,7 @@ import { useSelector } from "react-redux";
 const CurrentChapters = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState(200);
+  const [coinCount, setCoinCount] = useState();
   const [topicData, setTopicData] = useState([]);
   const [progress, setProgress] = useState([]);
   const [btnText, setBtnText] = useState("START PRACTICE");

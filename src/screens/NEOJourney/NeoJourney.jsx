@@ -24,7 +24,7 @@ import { Badge, Provider } from "react-native-paper";
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState(200000);
+  const [coinCount, setCoinCount] = useState();
   const progress = 10;
   const [buttons, setButtons] = useState([
     { id: 3, text: "Physics", active: true },

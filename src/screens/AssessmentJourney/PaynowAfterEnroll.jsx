@@ -25,7 +25,7 @@ const PaynowAfterEnroll = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const { productId } = route.params;
-  const [coinCount, setCoinCount] = useState(200);
+  const [coinCount, setCoinCount] = useState();
   const [isChecked, setIsChecked] = useState(false);
   const [productInfo, setProductInfo] = useState([]);
   const [isLoading, setIsLoading] = useState(true);

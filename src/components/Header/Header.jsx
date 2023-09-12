@@ -1,21 +1,44 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation, DrawerActions } from "@react-navigation/native";
 import { useSelector } from "react-redux";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getCoin } from "../../services/coinService";
+import { storeAllCoin } from "../../store/coinStore";
+import { useDispatch } from "react-redux";
 
 const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState(200);
+  const dispatch = useDispatch();
+  const [coinCount, setCoinCount] = useState(null);
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
 
+  useEffect(() => {
+    getAllCoin();
+  }, []);
+
   const examName = selectedGoals[0].exams[0].exam;
   const capitalizedExamName =
     examName.charAt(0).toUpperCase() + examName.slice(1).toLowerCase();
+
+  const getAllCoin = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getCoin(accessToken)
+      .then((res) => {
+        console.log(res.data);
+        const currentBalance = res.data.currentBalance;
+        setCoinCount(currentBalance);
+        dispatch(storeAllCoin(currentBalance))
+      })
+      .catch((error) => {
+        console.log("errorfromCoin", error);
+      });
+  };
 
   const handleOpenDrawer = () => {
     navigation.dispatch(DrawerActions.openDrawer());
