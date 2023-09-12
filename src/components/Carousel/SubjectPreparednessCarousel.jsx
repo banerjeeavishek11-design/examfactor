@@ -1,10 +1,17 @@
-import { View, Dimensions, ActivityIndicator } from "react-native";
+import {
+  View,
+  Dimensions,
+  ActivityIndicator,
+  StyleSheet,
+  FlatList,
+} from "react-native";
 import React from "react";
 import SubjectPreparednessCard from "../Card/SubjectPreparednessCard";
 import Carousel, { Pagination } from "react-native-snap-carousel";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { subjectPreparednessList } from "../../services/subjectPreparednessService";
 import { useSelector } from "react-redux";
+import { useTheme } from "../../hooks";
 
 const DATA = [
   {
@@ -45,8 +52,10 @@ const DATA = [
   },
 ];
 
-export const SLIDER_WIDTH = Dimensions.get("window").width;
-export const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
+// const SLIDER_WIDTH = Dimensions.get("window").width;
+// const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
+const { width } = Dimensions.get("window");
+const ITEM_LENGTH = width * 0.92;
 
 const SubjectPreparednessCarousel = () => {
   const [subjectData, setSubjectData] = React.useState([]);
@@ -56,6 +65,7 @@ const SubjectPreparednessCarousel = () => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
+  const { Layout } = useTheme();
 
   React.useEffect(() => {
     getSubjectPreparednessList();
@@ -110,40 +120,93 @@ const SubjectPreparednessCarousel = () => {
           <ActivityIndicator />
         </View>
       ) : (
-        <View>
-          <Carousel
-            layoutCardOffset={9}
-            ref={isCarousel}
+        // <View>
+        //   <Carousel
+        //     layoutCardOffset={9}
+        //     ref={isCarousel}
+        //     data={subjectData}
+        //     renderItem={({ item }) => <SubjectPreparednessCard item={item} />}
+        //     sliderWidth={SLIDER_WIDTH}
+        //     itemWidth={ITEM_WIDTH}
+        //     onSnapToItem={(index) => setSelectedIndex(index)}
+        //     useScrollView={true}
+        //   />
+        //   <Pagination
+        //     dotsLength={subjectData.length}
+        //     activeDotIndex={selectedIndex}
+        //     carouselRef={isCarousel}
+        //     containerStyle={{ top: "-5%" }}
+        //     dotStyle={{
+        //       width: 20,
+        //       height: 10,
+        //       borderRadius: 5,
+        //       backgroundColor: "#FFFFFF",
+        //       marginHorizontal: -8,
+        //     }}
+        //     inactiveDotStyle={{
+        //       width: 12,
+        //       height: 12,
+        //       borderRadius: 10,
+        //       backgroundColor: "gray",
+        //       marginHorizontal: -8,
+        //     }}
+        //     inactiveDotOpacity={0.4}
+        //     inactiveDotScale={0.6}
+        //     tappableDots={true}
+        //   />
+        // </View>
+        <View style={styles.container}>
+          <FlatList
             data={subjectData}
-            renderItem={({ item }) => <SubjectPreparednessCard item={item} />}
-            sliderWidth={SLIDER_WIDTH}
-            itemWidth={ITEM_WIDTH}
-            onSnapToItem={(index) => setSelectedIndex(index)}
-            useScrollView={true}
-          />
-          <Pagination
-            dotsLength={subjectData.length}
-            activeDotIndex={selectedIndex}
-            carouselRef={isCarousel}
-            containerStyle={{ top: "-5%" }}
-            dotStyle={{
-              width: 20,
-              height: 10,
-              borderRadius: 5,
-              backgroundColor: "#FFFFFF",
-              marginHorizontal: -8,
+            renderItem={({ item, index }) => {
+              return (
+                <View
+                  style={{
+                    width: ITEM_LENGTH,
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <SubjectPreparednessCard item={item} />
+                </View>
+              );
             }}
-            inactiveDotStyle={{
-              width: 12,
-              height: 12,
-              borderRadius: 10,
-              backgroundColor: "gray",
-              marginHorizontal: -8,
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(item) => item.carouselId}
+            pagingEnabled
+            onMomentumScrollEnd={(event) => {
+              const newIndex = Math.round(
+                event.nativeEvent.contentOffset.x / ITEM_LENGTH
+              );
+              setSelectedIndex(newIndex);
             }}
-            inactiveDotOpacity={0.4}
-            inactiveDotScale={0.6}
-            tappableDots={true}
           />
+          <View
+            style={[
+              Layout.row,
+              Layout.alignItemsCenter,
+              Layout.justifyContentCenter,
+              styles.pagination,
+            ]}
+          >
+            {subjectData.map((item, index) => {
+              return (
+                <View
+                  key={index}
+                  style={{
+                    marginTop: "5%",
+                    width: selectedIndex == index ? 20 : 8,
+                    height: selectedIndex == index ? 10 : 8,
+                    borderRadius: selectedIndex == index ? 5 : 4,
+                    backgroundColor:
+                      selectedIndex == index ? "#FFFFFF" : "gray",
+                    marginLeft: 5,
+                  }}
+                ></View>
+              );
+            })}
+          </View>
         </View>
       )}
     </View>
@@ -151,3 +214,16 @@ const SubjectPreparednessCarousel = () => {
 };
 
 export default SubjectPreparednessCarousel;
+
+const styles = StyleSheet.create({
+  container: {
+    width: "100%",
+  },
+  pagination: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: "5%",
+    marginBottom: "10%",
+  },
+});
