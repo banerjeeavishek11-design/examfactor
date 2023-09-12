@@ -56,7 +56,7 @@ const Home = () => {
   const [dayStreak, setDayStreak] = useState();
   const fadeAnim = useState(new Animated.Value(0))[0];
   const texts = [
-    " 150k questions attempted in 30 days",
+    "150k questions attempted in 30 days",
     "1024 tests attempted by learns in last 90 days",
     "1500 subscriptions sold in last 90 days",
   ];
@@ -154,8 +154,10 @@ const Home = () => {
             style={[
               styles.memberTookTestCard,
               Layout.fullWidth,
-              Layout.autoHeight,
-              Layout.paddingForCard,
+              // Layout.paddingForCard,
+              {
+                paddingHorizontal: "4%",
+              },
             ]}
           >
             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
@@ -164,15 +166,26 @@ const Home = () => {
                 source={Images.homeScreen.group}
                 resizeMode={"contain"}
               />
-              <Animated.Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightTiny,
-                  { color: Colors.memberTookTestTextColor, paddingLeft: "2%" },
-                ]}
+              <View
+                style={{
+                  height: 40,
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
               >
-                {texts[currentIndex]}
-              </Animated.Text>
+                <Animated.Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightTiny,
+                    {
+                      color: Colors.memberTookTestTextColor,
+                      paddingLeft: "2%",
+                    },
+                  ]}
+                >
+                  {texts[currentIndex]}
+                </Animated.Text>
+              </View>
             </View>
           </View>
 
@@ -891,6 +904,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 12,
     backgroundColor: Colors.memberTookTestCardBackgroundColor,
+    height: 60,
+    alignContent: "center",
+    justifyContent: "center",
   },
   subjectAchiveScoreView: {
     backgroundColor: Colors.commonCardBackgroundColor,

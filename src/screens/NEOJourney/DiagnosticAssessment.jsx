@@ -91,6 +91,12 @@ const DiagnosticAssessment = () => {
     getQuestionsList();
   }, []);
 
+  useEffect(() => {
+    if (status === "COMPLETED") {
+      setfinishNEOJourneyBottomSheetVisible(true);
+    }
+  }, [status]);
+
   const getQuestionsList = async () => {
     setLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
@@ -147,9 +153,6 @@ const DiagnosticAssessment = () => {
         setOptionType("correct");
       } else {
         setOptionType("incorrect");
-      }
-      if (res.data.status === "COMPLETED") {
-        setfinishNEOJourneyBottomSheetVisible(true);
       }
       setNextQuestion(res.data.question);
       setSolution(getCompleteText(res.data.lastQuestion.solution));
