@@ -229,7 +229,7 @@ const SubjectDetailsCarousel = () => {
         keyExtractor={(item) => item.carouselId}
         pagingEnabled
         onMomentumScrollEnd={(event) => {
-          const newIndex = Math.floor(
+          const newIndex = Math.round(
             event.nativeEvent.contentOffset.x / ITEM_LENGTH
           );
           setSelectedIndex(newIndex);

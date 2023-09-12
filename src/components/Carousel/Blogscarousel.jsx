@@ -1,12 +1,27 @@
 import React, { useEffect, useState } from "react";
-import { View } from "react-native";
+import {
+  View,
+  StyleSheet,
+  Dimensions,
+  Image,
+  Text,
+  FlatList,
+} from "react-native";
 import Carousel, { Pagination } from "react-native-snap-carousel";
 import { useTheme } from "../../hooks";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { TouchableOpacity } from "react-native-gesture-handler";
+
+const { width } = Dimensions.get("window");
+const SPACING = 3;
+const ITEM_LENGTH = width * 0.92;
+const BORDER_RADIUS = 16;
 
 const CarouselCards = () => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
-  const [subjectCarouselData, setSubjecCarouselData] = useState([]);
+  const [subjectCarouselData, setSubjecCarouselData] = useState([
+    ...carouselData,
+  ]);
   const isCarousel = React.useRef(null);
   const { Layout, Images, Fonts } = useTheme();
 
@@ -28,63 +43,105 @@ const CarouselCards = () => {
   //   };
 
   return (
-    <View style={{}}>
-      <Carousel
-        layoutCardOffset={4}
-        ref={isCarousel}
-        data={carouselData}
-        renderItem={CarouselCardItem}
-        sliderWidth={SLIDER_WIDTH}
-        itemWidth={ITEM_WIDTH}
-        onSnapToItem={(index) => setSelectedIndex(index)}
-        // useScrollView={true}
-        // autoplay={true} 
-        // autoplayInterval={2000} 
-        // loop={true} 
+    // <View style={{}}>
+    //   <Carousel
+    //     layoutCardOffset={4}
+    //     ref={isCarousel}
+    //     data={carouselData}
+    //     renderItem={CarouselCardItem}
+    //     sliderWidth={SLIDER_WIDTH}
+    //     itemWidth={ITEM_WIDTH}
+    //     onSnapToItem={(index) => setSelectedIndex(index)}
+    //   />
+    //   <View
+    //     style={[
+    //       Layout.row,
+    //       Layout.alignItemsCenter,
+    //       Layout.justifyContentCenter,
+    //       {},
+    //     ]}
+    //   >
+    //     <Pagination
+    //       dotsLength={carouselData.length}
+    //       activeDotIndex={selectedIndex}
+    //       carouselRef={isCarousel}
+    //       containerStyle={{top:'-25%'}}
+    //       dotStyle={{
+    //         width: 20,
+    //         height: 10,
+    //         borderRadius: 5,
+    //         backgroundColor: "#FFFFFF",
+    //         marginHorizontal: -8,
+    //       }}
+    //       inactiveDotStyle={{
+    //         width: 12,
+    //         height: 12,
+    //         borderRadius: 10,
+    //         backgroundColor: "gray",
+    //         marginHorizontal: -8,
+    //       }}
+    //       inactiveDotOpacity={0.4}
+    //       inactiveDotScale={0.6}
+    //       tappableDots={true}
+    //     />
+    //   </View>
+
+    // </View>
+    <View style={styles.container}>
+      <FlatList
+        data={subjectCarouselData}
+        renderItem={({ item, index }) => {
+          return (
+            <View
+              style={{
+                width: ITEM_LENGTH,
+                /* backgroundColor: "red" */
+              }}
+            >
+              <CarouselCardItem item={item} index={index} />
+            </View>
+          );
+        }}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        keyExtractor={(item) => item.carouselId}
+        pagingEnabled
+        onMomentumScrollEnd={(event) => {
+          const newIndex = Math.round(
+            event.nativeEvent.contentOffset.x / ITEM_LENGTH
+          );
+          setSelectedIndex(newIndex);
+        }}
       />
       <View
         style={[
           Layout.row,
           Layout.alignItemsCenter,
           Layout.justifyContentCenter,
-          {},
+          styles.pagination,
         ]}
       >
-        <Pagination
-          dotsLength={carouselData.length}
-          activeDotIndex={selectedIndex}
-          carouselRef={isCarousel}
-          containerStyle={{top:'-25%'}}
-          dotStyle={{
-            width: 20, 
-            height: 10,
-            borderRadius: 5, 
-            backgroundColor: "#FFFFFF", 
-            marginHorizontal: -8, 
-          }}
-          inactiveDotStyle={{
-            width: 12, 
-            height: 12, 
-            borderRadius: 10, 
-            backgroundColor: "gray", 
-            marginHorizontal: -8, 
-          }}
-          inactiveDotOpacity={0.4}
-          inactiveDotScale={0.6}
-          tappableDots={true}
-        />
+        {subjectCarouselData.map((item, index) => {
+          return (
+            <View
+              key={index}
+              style={{
+                marginTop: "5%",
+                width: selectedIndex == index ? 20 : 8,
+                height: selectedIndex == index ? 10 : 8,
+                borderRadius: selectedIndex == index ? 5 : 4,
+                backgroundColor: selectedIndex == index ? "#FFFFFF" : "gray",
+                marginLeft: 5,
+              }}
+            ></View>
+          );
+        })}
       </View>
     </View>
   );
 };
 
 export default CarouselCards;
-
-import { StyleSheet, Dimensions, Image, Text } from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
-
-export const SLIDER_WIDTH = Dimensions.get("window").width;
-export const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
 
 const CarouselCardItem = ({ item, index }) => {
   return (
@@ -146,6 +203,22 @@ const styles = StyleSheet.create({
   },
   backgroundImage: {
     resizeMode: "cover",
+  },
+  container: {
+    width: "100%",
+  },
+  pagination: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: "5%",
+    marginBottom: "10%",
+  },
+  paginationItem: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    marginHorizontal: 5,
   },
 });
 

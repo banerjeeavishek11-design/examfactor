@@ -213,9 +213,6 @@
 //   },
 // });
 
-
-
-
 import {
   StyleSheet,
   Text,
@@ -235,7 +232,7 @@ import { useTheme } from "../../hooks";
 
 const { width } = Dimensions.get("window");
 const SPACING = 3;
-const ITEM_LENGTH = width * 0.9;
+const ITEM_LENGTH = width * 0.92;
 const BORDER_RADIUS = 16;
 
 const customStyles = {
@@ -288,7 +285,6 @@ const TestimonialsCarousel = () => {
   return (
     <View style={styles.container}>
       <FlatList
-        style={{ backgroundColor: "green" }}
         data={subjectCarouselData}
         renderItem={({ item, index }) => {
           return (
@@ -300,11 +296,19 @@ const TestimonialsCarousel = () => {
                 justifyContent: "center",
                 borderRadius: BORDER_RADIUS,
                 // marginHorizontal: SPACING * 3,
-                padding:'4%'
+                // padding:'4%'
                 // marginLeft: SPACING * 4,
               }}
             >
-              <View style={[{ display: "flex", flexDirection: "row",alignItems:'center' }]}>
+              <View
+                style={[
+                  {
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                  },
+                ]}
+              >
                 {item.imageUrl && (
                   <Image
                     source={{ uri: item.imageUrl }}
@@ -344,10 +348,10 @@ const TestimonialsCarousel = () => {
         }}
         horizontal
         showsHorizontalScrollIndicator={false}
-        keyExtractor={(item, i) => i}
+        keyExtractor={(item) => item.carouselId}
         pagingEnabled
         onMomentumScrollEnd={(event) => {
-          const newIndex = Math.floor(
+          const newIndex = Math.round(
             event.nativeEvent.contentOffset.x / ITEM_LENGTH
           );
           setSelectedIndex(newIndex);
