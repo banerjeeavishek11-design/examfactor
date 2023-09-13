@@ -46,8 +46,8 @@ const ReferandearnBottomsheet = (props) => {
 
   useEffect(() => {
     console.log({ finishNEOJourneyBottomSheetVisible, status });
-    // if (finishNEOJourneyBottomSheetVisible && status !== "COMPLETED")
-    //   finishPractice();
+    if (finishNEOJourneyBottomSheetVisible && status !== "COMPLETED")
+      finishPractice();
   }, [finishNEOJourneyBottomSheetVisible, status]);
 
   useEffect(() => {
