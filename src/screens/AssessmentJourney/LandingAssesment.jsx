@@ -49,7 +49,6 @@ const LandingAssesment = () => {
   const [selectedSubject, setSelectedSubject] = useState(
     selectedGoals[0].exams[0].subjects[0]
   );
-
   const [isLoading, setIsLoading] = useState(true);
   const [filterData, setFilterData] = useState([]);
 
@@ -136,7 +135,7 @@ const LandingAssesment = () => {
         let purchaseProductAfterFilter = res.data.filter((ele)=>ele.prop.product.keyFeature === "ASSESSMENT")
         setStudentPurchasedProduct(purchaseProductAfterFilter)
         setIsLoading(false);
-        dispatch(showPurchasedProduct(res.data));
+        dispatch(showPurchasedProduct(purchaseProductAfterFilter));
       })
       .catch((error) => {
         if (error.response.status === 401) {

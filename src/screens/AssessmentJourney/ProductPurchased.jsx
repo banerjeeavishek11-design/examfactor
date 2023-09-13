@@ -12,6 +12,7 @@ const Assessments = () => {
   const getPurchasedProductFromRedux = useSelector(
     (state) => state.purchasedProduct.purchasedProductContainer
   );
+  console.log('getPurchasedProductFromRedux',getPurchasedProductFromRedux)
   const [buttons, setButtons] = useState([
     { id: 1, text: "All", active: true },
     { id: 2, text: "Bundle", active: false },
@@ -35,6 +36,13 @@ const Assessments = () => {
     // navigation.navigate('LandingAssessment')
     navigation.goBack();
   };
+
+  const gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct = (
+    productId
+  ) => {
+    navigation.navigate("ProductInfositeAfterEnroll", { productId });
+  };
+
   return (
     <View style={styles.container}>
       <View style={[Layout.paddingForFullScreen, { paddingBottom: "30%" }]}>
@@ -91,35 +99,43 @@ const Assessments = () => {
               key={index}
               style={[styles.card, Layout.fullWidth, Layout.paddingForCard]}
             >
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                ]}
+              <TouchableOpacity
+                onPress={() =>
+                  gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct(
+                    ele.id
+                  )
+                }
               >
-                <View style={{ width: "60%" }}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {ele.productName}
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.streakTextColor, marginTop: "6%" },
-                    ]}
-                  >
-                    {ele.studentTenure} months
-                  </Text>
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                  ]}
+                >
+                  <View style={{ width: "60%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {ele.productName}
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.streakTextColor, marginTop: "6%" },
+                      ]}
+                    >
+                      {ele.studentTenure} months
+                    </Text>
+                  </View>
+                  <Image source={{ uri: ele.imageUrl }} style={styles.image} />
                 </View>
-                <Image source={{ uri: ele.imageUrl }} style={styles.image} />
-              </View>
+              </TouchableOpacity>
             </View>
           ))}
         </ScrollView>
