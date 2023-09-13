@@ -6,8 +6,12 @@ import {
   Text,
   Image,
   ActivityIndicator,
+  // TouchableOpacity,
 } from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
+import {
+  TouchableOpacity,
+  GestureHandlerRootView,
+} from "react-native-gesture-handler";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -92,7 +96,7 @@ const ReferandearnBottomsheet = (props) => {
         transparent={true}
         // onRequestClose={closeBottomSheet}
       >
-        <View style={styles.modalContainer}>
+        <GestureHandlerRootView style={styles.modalContainer}>
           {loader ? (
             <View
               style={{
@@ -275,16 +279,14 @@ const ReferandearnBottomsheet = (props) => {
                   Layout.row,
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
-                  { marginTop: "10%" },
+                  Layout.fullWidth,
+                  { marginTop: "10%", flex: 1, width: "50%" },
                 ]}
               >
                 {stats.reattemptedAllowed && (
                   <TouchableOpacity
                     style={[
                       styles.previousAndNextBtn,
-                      Layout.alignItemsCenter,
-                      Layout.row,
-                      Layout.justifyContentCenter,
                       { backgroundColor: Colors.CardBackgroundColor },
                     ]}
                     onPress={handleReAttempt}
@@ -306,12 +308,10 @@ const ReferandearnBottomsheet = (props) => {
                 <TouchableOpacity
                   style={[
                     styles.previousAndNextBtn,
-                    Layout.alignItemsCenter,
-                    Layout.row,
-                    Layout.justifyContentCenter,
                     !stats.reattemptedAllowed && Layout.fullWidth,
                     {
                       backgroundColor: Colors.buttonBackgroundColor,
+                      marginLeft: stats.reattemptedAllowed ? 10 : 0,
                     },
                   ]}
                   onPress={handleFinish}
@@ -329,7 +329,7 @@ const ReferandearnBottomsheet = (props) => {
               </View>
             </View>
           )}
-        </View>
+        </GestureHandlerRootView>
       </Modal>
     </View>
   );
@@ -373,12 +373,13 @@ const styles = StyleSheet.create({
     borderBottomColor: "white",
   },
   previousAndNextBtn: {
-    width: "49%",
+    // flex: 1,
     height: 48,
     borderRadius: 9,
     marginTop: "2%",
     justifyContent: "center",
     alignItems: "center",
+    flexDirection: "row",
   },
   // progresJourneyView: {
   //     marginTop: '8%',

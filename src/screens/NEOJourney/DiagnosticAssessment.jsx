@@ -1,11 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  TouchableOpacity,
-  Image,
-  ActivityIndicator,
-} from "react-native";
+import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
 import React, { useEffect, useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -17,7 +10,7 @@ import {
 } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Tripledot from "react-native-vector-icons/Entypo";
-import { ScrollView } from "react-native-gesture-handler";
+import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
 import {
   FinishNEOJourneyBottomSheet,
   ViewSolutionBottomSheet,
@@ -102,8 +95,9 @@ const DiagnosticAssessment = () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       let quizData;
+      console.log("practiceId:", practiceId);
       // TODO: change false to practiceId when the API is fixed
-      if (false) {
+      if (practiceId) {
         quizData = await resumeQuestion(accessToken, practiceId);
       } else {
         quizData = await questionList(
@@ -117,9 +111,8 @@ const DiagnosticAssessment = () => {
       }
       console.log("quiz data:", quizData.data);
       setQuestion(quizData.data.question);
-      console.log('questoion',quizData.data.question)
-      // setPracId(practiceId ? practiceId : quizData.data.practiceId);
-      setPracId(quizData.data.practiceId);
+      setPracId(practiceId ? practiceId : quizData.data.practiceId);
+      // setPracId(quizData.data.practiceId);
       setLoading(false);
       startTimer();
     } catch (error) {
@@ -666,11 +659,12 @@ const DiagnosticAssessment = () => {
               </View>
             ) : (
               <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentBetween,
-                ]}
+              // style={[
+              //   Layout.row,
+              //   Layout.alignItemsCenter,
+              //   Layout.justifyContentBetween,
+              //   Layout.fullWidth,
+              // ]}
               >
                 {/* <TouchableOpacity
                 style={[
