@@ -7,6 +7,7 @@ import {
   Image,
 } from "react-native";
 import React from "react";
+// import { TouchableOpacity } from "react-native-gesture-handler";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";

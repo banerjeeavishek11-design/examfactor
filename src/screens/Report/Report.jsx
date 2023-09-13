@@ -382,7 +382,7 @@ console.log('viewReportDetailsdata',viewReportDetails)
                     { color: Colors.white },
                   ]}
                 >
-                  1{viewReportDetails?.percentage || "-"}%
+                  {viewReportDetails?.percentage || "-"}%
                 </Text>
               </View>
             </View>
@@ -424,7 +424,7 @@ console.log('viewReportDetailsdata',viewReportDetails)
                     { color: Colors.white },
                   ]}
                 >
-                  1{viewReportDetails?.percentile || "-"}
+                  {viewReportDetails?.percentile || "-"}
                 </Text>
               </View>
             </View>
