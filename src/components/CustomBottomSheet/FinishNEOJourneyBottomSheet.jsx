@@ -6,8 +6,9 @@ import {
   Text,
   Image,
   ActivityIndicator,
+  TouchableOpacity,
 } from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
+// import { TouchableOpacity } from "react-native-gesture-handler";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -276,6 +277,7 @@ const ReferandearnBottomsheet = (props) => {
                   Layout.row,
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
+                  Layout.fullWidth,
                   { marginTop: "10%" },
                 ]}
               >
@@ -283,9 +285,6 @@ const ReferandearnBottomsheet = (props) => {
                   <TouchableOpacity
                     style={[
                       styles.previousAndNextBtn,
-                      Layout.alignItemsCenter,
-                      Layout.row,
-                      Layout.justifyContentCenter,
                       { backgroundColor: Colors.CardBackgroundColor },
                     ]}
                     onPress={handleReAttempt}
@@ -307,9 +306,6 @@ const ReferandearnBottomsheet = (props) => {
                 <TouchableOpacity
                   style={[
                     styles.previousAndNextBtn,
-                    Layout.alignItemsCenter,
-                    Layout.row,
-                    Layout.justifyContentCenter,
                     !stats.reattemptedAllowed && Layout.fullWidth,
                     {
                       backgroundColor: Colors.buttonBackgroundColor,
@@ -380,6 +376,7 @@ const styles = StyleSheet.create({
     marginTop: "2%",
     justifyContent: "center",
     alignItems: "center",
+    flexDirection: "row",
   },
   // progresJourneyView: {
   //     marginTop: '8%',
