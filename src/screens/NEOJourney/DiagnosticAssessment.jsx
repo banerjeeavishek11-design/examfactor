@@ -95,8 +95,9 @@ const DiagnosticAssessment = () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       let quizData;
+      console.log("practiceId:", practiceId);
       // TODO: change false to practiceId when the API is fixed
-      if (false) {
+      if (practiceId) {
         quizData = await resumeQuestion(accessToken, practiceId);
       } else {
         quizData = await questionList(
@@ -110,8 +111,8 @@ const DiagnosticAssessment = () => {
       }
       console.log("quiz data:", quizData.data);
       setQuestion(quizData.data.question);
-      // setPracId(practiceId ? practiceId : quizData.data.practiceId);
-      setPracId(quizData.data.practiceId);
+      setPracId(practiceId ? practiceId : quizData.data.practiceId);
+      // setPracId(quizData.data.practiceId);
       setLoading(false);
       startTimer();
     } catch (error) {
