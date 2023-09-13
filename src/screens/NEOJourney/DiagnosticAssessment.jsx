@@ -96,7 +96,7 @@ const DiagnosticAssessment = () => {
     try {
       let quizData;
       // TODO: change false to practiceId when the API is fixed
-      if (practiceId) {
+      if (false) {
         quizData = await resumeQuestion(accessToken, practiceId);
       } else {
         quizData = await questionList(
