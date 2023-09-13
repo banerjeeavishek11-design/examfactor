@@ -109,7 +109,6 @@ const ReferandearnBottomsheet = (props) => {
       .then((response) => {
         const subjects = response.data.selectedGoals[0].exams[0].subjects;
         subjects.sort((a, b) => a.displaySequence - b.displaySequence);
-        console.log("finalselectedgoalbystudent", response.data.selectedGoals);
         dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
         AsyncStorage.setItem(
           "selectedGoals",

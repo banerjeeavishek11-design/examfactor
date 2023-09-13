@@ -10,7 +10,6 @@ const assessmentsDataSlice = createSlice({
     reducers: {
         showAssessmentsData(state, action) {
             state.assessmentsDataContainer = action.payload
-            // console.log( 'reduxdatafromassessment',state.assessmentsDataContainer)
         }
     }
 })

@@ -169,7 +169,6 @@ const LandingAssesment = () => {
     filterData?.forEach((ele) => (ele.isChecked = false));
     filterData[index].isChecked = true;
     setFilterData(filterData);
-    console.log("filterDataafterclick", filterData);
   };
 
   // const handleButtonPress = (subject) => {
@@ -376,7 +375,7 @@ const LandingAssesment = () => {
                     </TouchableOpacity>
                   ))}
                 </ScrollView>
-                <View style={[{ marginTop: "3%" }]}>
+                {/* <View style={[{ marginTop: "3%" }]}>
                   <TouchableOpacity
                     onPress={() => setreferAndEarnBottomsheetVisible(true)}
                   >
@@ -419,7 +418,7 @@ const LandingAssesment = () => {
                       </Text>
                     </LinearGradient>
                   </TouchableOpacity>
-                </View>
+                </View> */}
 
                 <View style={{ marginTop: "6%" }}>
                   {allRecommendedProduct.length > 0 && (

@@ -113,7 +113,6 @@ const CurrentChapters = () => {
       if (progressData.data.content[0]) {
         // console.log("progress: ", progressData.data.content[0]);
         setProgress(progressData.data.content[0]);
-        console.log("progress", progressData.data.content[0]);
       }
       setLoading(false);
     } catch (error) {

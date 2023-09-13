@@ -154,7 +154,6 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
     updatedCheckedItems[index] = !updatedCheckedItems[index];
     setCheckedItems(updatedCheckedItems);
     const selectedTopic = topics[index].title;
-    console.log(selectedTopic);
   };
 
   const topics = [

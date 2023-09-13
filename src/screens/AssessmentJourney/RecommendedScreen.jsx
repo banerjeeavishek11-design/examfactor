@@ -12,7 +12,6 @@ const Assessments = () => {
   const getProductDataFromReduxForProduct = useSelector(
     (state) => state.productData.productsDataContainer
   );
-  console.log(getProductDataFromReduxForProduct)
   const [buttons, setButtons] = useState([
     { id: 1, text: "All", active: true },
     { id: 3, text: "Physics", active: false },

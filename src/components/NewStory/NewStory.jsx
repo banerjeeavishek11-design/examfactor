@@ -280,8 +280,8 @@ const NewStory = () => {
               </TouchableOpacity>
             </View>
           )}
-          renderTextComponent={({ item, profileName }) => (
-            <View>
+          renderTextComponent={({ item, profileName,i }) => (
+            <View key={i}>
               <Text style={styles.textComponentText}>{profileName}</Text>
               <Text>{item.customProps?.yourCustomProp}</Text>
             </View>

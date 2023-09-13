@@ -189,7 +189,6 @@ const SubjectDetailsCarousel = () => {
     await carouselList(accessToken, params)
       .then((res) => {
         setSubjecCarouselData(res.data.content);
-        console.log("xvcvcvc", res.data.content);
       })
       .catch((error) => {
         console.log("setSubjecCarouselData", error);
@@ -223,13 +222,13 @@ const SubjectDetailsCarousel = () => {
                     style={styles.itemImage}
                   />
                 </View>
-              ):null}
+              ) : null}
             </View>
           );
         }}
         horizontal
         showsHorizontalScrollIndicator={false}
-        keyExtractor={(item) => item.carouselId}
+        keyExtractor={(item) => `${item.carouselId}- ${Math.random()}`}
         pagingEnabled
         onMomentumScrollEnd={(event) => {
           const newIndex = Math.round(

@@ -294,7 +294,6 @@ const TestimonialsCarousel = () => {
     await testimonialList(accessToken, params)
       .then((res) => {
         setSubjecCarouselData(res.data.content);
-        console.log('dsdsdsd',res.data.content)
       })
       .catch((error) => {
         console.log(error);
@@ -375,7 +374,7 @@ const TestimonialsCarousel = () => {
         }}
         horizontal
         showsHorizontalScrollIndicator={false}
-        keyExtractor={(item,i) => item.testimonialId}
+        keyExtractor={(item,i) => `${item.testimonialId}-${Math.random()}`}
         pagingEnabled
         onMomentumScrollEnd={(event) => {
           const newIndex = Math.round(

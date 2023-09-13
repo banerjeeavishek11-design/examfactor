@@ -4,7 +4,8 @@ import {
   View,
   Image,
   Dimensions,
-  TouchableOpacity,
+  useWindowDimensions
+  // TouchableOpacity,
 } from "react-native";
 import React from "react";
 import { useTheme } from "../../hooks";
@@ -12,7 +13,7 @@ import { Colors, Opacity } from "../../theme/Variables";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Divider } from "react-native-paper";
-// import { TouchableOpacity } from 'react-native-gesture-handler';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import { PrimaryGradient } from "../../components";
 import { useSelector, useDispatch } from "react-redux";
 import { getViewReportByAssessmentSubmitId } from "../../services/studentService";
@@ -21,6 +22,7 @@ import { showViewReport } from "../../store/viewReportData";
 
 const FinishTestSuccess = () => {
   const { Images, Fonts, Layout } = useTheme();
+  const {height, width} = useWindowDimensions();
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const getSubmittedData = useSelector(
@@ -70,7 +72,7 @@ const FinishTestSuccess = () => {
             >
               Assessment submitted successfully!
             </Text>
-            <Text
+            {/* <Text
               style={[
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightSmall,
@@ -79,7 +81,7 @@ const FinishTestSuccess = () => {
               ]}
             >
               Your assessment has been submitted successfully
-            </Text>
+            </Text> */}
           </View>
         </View>
         <View
@@ -221,11 +223,11 @@ const FinishTestSuccess = () => {
           </View>
         </View>
         <View style={{ flex: 1, justifyContent: "flex-end" }}>
-          <View style={[Layout.rowVCenter]}>
+          <View style={[Layout.rowVCenter,{justifyContent:'space-between'}]}>
             <TouchableOpacity
               style={[
                 styles.previousAndNextBtn,
-                { backgroundColor: Colors.categoryScreenbuttonBackgroundColor },
+                { backgroundColor: Colors.categoryScreenbuttonBackgroundColor,width:width/2-30 },
               ]}
               onPress={() => navigation.navigate("HomeTab")}
             >
@@ -243,7 +245,7 @@ const FinishTestSuccess = () => {
             <TouchableOpacity
               style={[
                 styles.previousAndNextBtn,
-                { backgroundColor: Colors.buttonBackgroundColor },
+                { backgroundColor: Colors.buttonBackgroundColor,width:width/2-30 },
               ]}
               onPress={goToReportScreen}
             >
@@ -270,10 +272,11 @@ export default FinishTestSuccess;
 
 const styles = StyleSheet.create({
   previousAndNextBtn: {
-    flex: 1,
+    // flex: 1,
     height: 50,
     borderRadius: 9,
     justifyContent: "center",
     alignItems: "center",
+    flexDirection:'row'
   },
 });

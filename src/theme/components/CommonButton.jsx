@@ -20,7 +20,6 @@ const CommonButton = ({
   conceptsColor,
   subTitleFontFamily,
 }) => {
-  // console.log(textstyle)
   const { Layout, Images, Fonts, Common } = useTheme();
   return (
     <TouchableOpacity

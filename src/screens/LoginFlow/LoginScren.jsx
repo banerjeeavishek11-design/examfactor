@@ -31,7 +31,7 @@ const Loginscreen = () => {
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
   const [isChecked, setIsChecked] = useState(true);
-  const [loginMode, setLoginMode] = useState("Mobile");
+  const [loginMode, setLoginMode] = useState("UserName and Password");
   const [isLoading, setIsLoading] = useState(false);
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
     React.useState(false);
@@ -289,7 +289,7 @@ const Loginscreen = () => {
             ) : (
               <View style={{ marginTop: "4%" }}>
                 {/* Username */}
-                <Controller
+                {/* <Controller
                   control={control}
                   rules={{
                     required: true,
@@ -327,26 +327,26 @@ const Loginscreen = () => {
                     </View>
                   )}
                   name="username"
-                />
+                /> */}
                 {/* {errors.username && <Text style={{ color: 'red', marginTop: '2%', marginLeft: '1%' }}>This is required.</Text>} */}
-                {errors.username && errors.username.type === "required" && (
+                {/* {errors.username && errors.username.type === "required" && (
                   <Text
                     style={{ color: "red", marginTop: "2%", marginLeft: "1%" }}
                   >
                     This is required.
                   </Text>
-                )}
-                {errors.username && errors.username.type === "pattern" && (
+                )} */}
+                {/* {errors.username && errors.username.type === "pattern" && (
                   <Text
                     style={{ color: "red", marginTop: "2%", marginLeft: "1%" }}
                   >
                     Invalid username. Only alphanumeric characters and
                     underscores are allowed.
                   </Text>
-                )}
+                )} */}
 
                 {/* Password */}
-                <Controller
+                {/* <Controller
                   control={control}
                   rules={{
                     required: true,
@@ -391,10 +391,10 @@ const Loginscreen = () => {
                   >
                     This is required.
                   </Text>
-                )}
+                )} */}
               </View>
             )}
-            <View style={{ marginTop: "5%" }}>
+            {/* <View style={{ marginTop: "5%" }}>
               {loginMode === "UserName and Password" ? (
                 <TouchableOpacity onPress={() => navigation.navigate("Forgot")}>
                   <Text
@@ -408,10 +408,10 @@ const Loginscreen = () => {
                   </Text>
                 </TouchableOpacity>
               ) : null}
-            </View>
+            </View> */}
 
             <View style={{ marginTop: "1%" }}>
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 onPress={() =>
                   setLoginMode(
                     loginMode === "Mobile" ? "UserName and Password" : "Mobile"
@@ -429,10 +429,10 @@ const Loginscreen = () => {
                     ? "Login with Username & Password"
                     : "Login with phone number"}
                 </Text>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
             </View>
             <View>
-              <View>
+              {/* <View>
                 <View
                   style={[
                     Layout.row,
@@ -466,12 +466,12 @@ const Loginscreen = () => {
                     Get updates on WhatsApp
                   </Text>
                 </View>
-              </View>
+              </View> */}
             </View>
             <View
               style={[
                 Layout.row,
-                { marginTop: "10%", justifyContent: "center" },
+                { marginTop: "10%", justifyContent: "center",width:'98%', },
               ]}
             >
               <Text
@@ -545,7 +545,7 @@ const Loginscreen = () => {
                         { color: Colors.homeScreenSmallBtnText },
                       ]}
                     >
-                      LOGIN
+                      LOGIN WITH OAUTH
                     </Text>
                     <AntDesign
                       name="arrowright"

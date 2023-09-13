@@ -41,7 +41,6 @@ const FinishAssessmentBottomSheet = (props) => {
   // const onToggleSnackBar = () =>
   const onToggleSnackBar = () => {
     setVisible(!visible);
-    console.log("sata");
     setbookmarkAndReportBottomSheet(false);
   };
 

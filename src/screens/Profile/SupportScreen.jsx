@@ -34,7 +34,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const toggleExpanded = (id) => {
     setExpanded(!expanded);
     buttonId = id;
-    console.log(id);
   };
 
   const goToProfileScreen = () => {

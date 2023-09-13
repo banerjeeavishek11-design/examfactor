@@ -49,7 +49,6 @@ const MakePaymentBottomSheet = (props) => {
   const selectPlan = (price, months, index) => {
     setSelectedPlan(index);
     setShowPlanDetails(true);
-    console.log(price, months);
   };
 
   return (

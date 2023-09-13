@@ -30,7 +30,6 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getCoin(accessToken)
       .then((res) => {
-        console.log(res.data);
         const currentBalance = res.data.currentBalance;
         setCoinCount(currentBalance);
         dispatch(storeAllCoin(currentBalance))

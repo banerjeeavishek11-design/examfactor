@@ -10,7 +10,6 @@ const productsDataSlice = createSlice({
     reducers: {
         showProductsData(state, action) {
             state.productsDataContainer = action.payload
-            // console.log('reduxdatafromproduct', state.productsDataContainer)
         }
 
     }

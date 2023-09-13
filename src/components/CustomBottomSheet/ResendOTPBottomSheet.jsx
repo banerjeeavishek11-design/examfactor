@@ -52,7 +52,6 @@ const ResendOTPBottomSheet = (props) => {
     //     navigation.navigate('Category');
     // }, 1000)
     navigation.navigate("Category");
-    console.log("OTP Value:", otpValue);
     setOTPValue("");
   };
 

@@ -24,8 +24,6 @@ const EditProfileDetailsBottomSheet = (props) => {
   const [selectedTargetYear, setSelectedTargetYear] = useState("");
   const targetYearOptions = ["2023", "2024", "2025", "2026"];
 
-  console.log("selectedTargetYear", selectedTargetYear);
-
   const handleSlideDown = () => {
     setEditAcademicDetailsBottomSheet(false);
   };

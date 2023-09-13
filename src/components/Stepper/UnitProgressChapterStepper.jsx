@@ -17,7 +17,7 @@ const ChapterStepper = () => {
     const { Layout, Images, Fonts } = useTheme();
 
     const buttonClick = (index) => {
-        console.log(index)
+        // console.log(index)
     }
 
     return (

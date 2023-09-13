@@ -127,7 +127,7 @@ console.log('viewReportDetailsdata',viewReportDetails)
               },
             ]}
           >
-            Report: {viewReportDetails.assessmentName}
+            Report: {viewReportDetails?.assessmentName || "-"}
           </Text>
           <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
             <View style={[Layout.row, { marginTop: "2%" }]}>
@@ -153,7 +153,6 @@ console.log('viewReportDetailsdata',viewReportDetails)
               ))}
             </View>
           </ScrollView>
-
           <View
             style={[
               Layout.fullWidth,
@@ -249,7 +248,7 @@ console.log('viewReportDetailsdata',viewReportDetails)
                     { color: Colors.white },
                   ]}
                 >
-                  /{viewReportDetails.fullMark}
+                 {viewReportDetails?.score || "-"} /{viewReportDetails?.fullMark || "-"}
                 </Text>
               </View>
             </View>
@@ -292,7 +291,7 @@ console.log('viewReportDetailsdata',viewReportDetails)
                     { color: Colors.white },
                   ]}
                 >
-                  2
+                  {viewReportDetails?.accuracy || "-"}
                 </Text>
               </View>
             </View>
@@ -335,7 +334,7 @@ console.log('viewReportDetailsdata',viewReportDetails)
                     { color: Colors.white },
                   ]}
                 >
-                  1
+                  {'-'}
                 </Text>
               </View>
             </View>
@@ -383,7 +382,7 @@ console.log('viewReportDetailsdata',viewReportDetails)
                     { color: Colors.white },
                   ]}
                 >
-                  1{viewReportDetails.percentage}%
+                  1{viewReportDetails?.percentage || "-"}%
                 </Text>
               </View>
             </View>
@@ -425,7 +424,7 @@ console.log('viewReportDetailsdata',viewReportDetails)
                     { color: Colors.white },
                   ]}
                 >
-                  1{viewReportDetails.percentile}
+                  1{viewReportDetails?.percentile || "-"}
                 </Text>
               </View>
             </View>
@@ -586,7 +585,7 @@ console.log('viewReportDetailsdata',viewReportDetails)
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white },
+                    { color: Colors.textGray },
                   ]}
                 >
                   {item.name}
@@ -595,7 +594,7 @@ console.log('viewReportDetailsdata',viewReportDetails)
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white },
+                    { color: Colors.textGray },
                   ]}
                 >
                   {item.rank}

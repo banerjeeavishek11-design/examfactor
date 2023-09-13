@@ -79,7 +79,6 @@ const Instructions = ({ navigation }) => {
       .then((res) => {
         setAssessmentInstruction(res.data.instructions);
         setIsLoading(false);
-        console.log(assessmentInstruction);
       })
       .catch((error) => {
         console.log("assessmentInstruction", error);

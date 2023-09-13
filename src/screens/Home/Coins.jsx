@@ -27,7 +27,6 @@ const Coins = () => {
     (state) => state.coinStore.coinContainer
   );
   const progress = (getCoinFromRedux / 200) * 100;
-  console.log("selectedGoalscoin", getCoinFromRedux);
 
   const backToHomeScreen = () => {
     navigation.goBack();

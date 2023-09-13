@@ -7,6 +7,7 @@ import {
   ScrollView,
 } from "react-native";
 import React, { useState } from "react";
+// import { TouchableOpacity } from "react-native-gesture-handler";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
