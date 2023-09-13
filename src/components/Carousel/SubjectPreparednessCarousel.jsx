@@ -173,7 +173,7 @@ const SubjectPreparednessCarousel = () => {
             }}
             horizontal
             showsHorizontalScrollIndicator={false}
-            keyExtractor={(item) => item.carouselId}
+            keyExtractor={(item,i) => i}
             pagingEnabled
             onMomentumScrollEnd={(event) => {
               const newIndex = Math.round(

@@ -16,10 +16,13 @@ import { Divider } from "react-native-paper";
 import { PrimaryGradient } from "../../components";
 import { useSelector, useDispatch } from "react-redux";
 import { getViewReportByAssessmentSubmitId } from "../../services/studentService";
+import { showViewReport } from "../../store/viewReportData";
+
 
 const FinishTestSuccess = () => {
   const { Images, Fonts, Layout } = useTheme();
   const navigation = useNavigation();
+  const dispatch = useDispatch();
   const getSubmittedData = useSelector(
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
@@ -28,8 +31,8 @@ const FinishTestSuccess = () => {
     let sumbmitId = getSubmittedData.id;
     await getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
       .then((res) => {
-        let viewReportDetails = res.data;
-        navigation.navigate("ReportScreen", { viewReportDetails });
+        dispatch(showViewReport(res.data))
+        navigation.navigate("ReportScreen");
       })
       .catch((error) => {       
         console.log("errorgetingfromfimishtest", error);
@@ -177,7 +180,7 @@ const FinishTestSuccess = () => {
             </Text>
           </View>
         </View>
-        <View style={{ alignItems: "center" }}>
+        {/* <View style={{ alignItems: "center" }}>
           <View
             style={[Layout.row, Layout.alignItemsCenter, { marginTop: "5%" }]}
           >
@@ -199,11 +202,11 @@ const FinishTestSuccess = () => {
               50 coins earned{" "}
             </Text>
           </View>
-        </View>
+        </View> */}
 
         <View style={[Layout.alignItemsCenter]}>
           <View
-            style={[Layout.alignItemsCenter, { width: "70%", marginTop: "1%" }]}
+            style={[Layout.alignItemsCenter, { width: "70%", marginTop: "5%" }]}
           >
             <Text
               style={[

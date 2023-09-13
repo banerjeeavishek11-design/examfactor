@@ -189,7 +189,7 @@ const SubjectDetailsCarousel = () => {
     await carouselList(accessToken, params)
       .then((res) => {
         setSubjecCarouselData(res.data.content);
-        console.log('carousel',res.data.content)
+        console.log("xvcvcvc", res.data.content);
       })
       .catch((error) => {
         console.log("setSubjecCarouselData", error);
@@ -216,12 +216,14 @@ const SubjectDetailsCarousel = () => {
                 /* backgroundColor: "red" */
               }}
             >
-              <View style={styles.itemContent}>
-                <Image
-                  source={{ uri: item.carouselUrl }}
-                  style={styles.itemImage}
-                />
-              </View>
+              {item.imgMobile ? (
+                <View style={styles.itemContent}>
+                  <Image
+                    source={{ uri: item.imgMobile }}
+                    style={styles.itemImage}
+                  />
+                </View>
+              ):null}
             </View>
           );
         }}

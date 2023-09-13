@@ -15,6 +15,7 @@ import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
 import { useSelector } from "react-redux";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Badge, Provider } from "react-native-paper";
+import { PrimaryGradient } from "../../components";
 import HTMLView from "react-native-htmlview";
 import { getAssessmentsByAssessmentId } from "../../services/assessmentService";
 
@@ -237,15 +238,17 @@ const Instructions = ({ navigation }) => {
               ]}
               onPress={openModal}
             >
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.homeScreenSmallBtnText },
-                ]}
-              >
-                START ASSESSMENT
-              </Text>
+              {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.homeScreenSmallBtnText },
+                  ]}
+                >
+                  START TEST
+                </Text>
+              {/* </PrimaryGradient> */}
             </TouchableOpacity>
           </View>
         )}

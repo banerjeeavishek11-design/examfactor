@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Divider, Badge, Provider } from "react-native-paper";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
+import { useSelector } from "react-redux";
 import { useNavigation } from "@react-navigation/native";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { useRoute } from "@react-navigation/native";
@@ -13,7 +14,12 @@ const Report = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const { viewReportDetails } = route.params;
+  // const { viewReportDetails } = route.params;
+  const viewReportDetails = useSelector(
+    (state) => state.viewReportData.viewReportContainer
+  );
+console.log('viewReportDetailsdata',viewReportDetails)
+
   const [buttons, setButtons] = useState([
     { id: 1, text: "All", active: true },
     { id: 2, text: "Mathematics", active: false },
@@ -160,7 +166,7 @@ const Report = () => {
               },
             ]}
           >
-            <Reportcharts viewReportDetails={viewReportDetails} />
+            <Reportcharts/>
             <Divider style={{ marginTop: "0%" }} />
             <View>
               <TouchableOpacity

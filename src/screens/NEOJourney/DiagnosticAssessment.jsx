@@ -2,11 +2,10 @@ import {
   StyleSheet,
   Text,
   View,
-  // TouchableOpacity,
+  TouchableOpacity,
   Image,
   ActivityIndicator,
 } from "react-native";
-import TouchableOpacity from "react-native-gesture-handler";
 import React, { useEffect, useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -118,6 +117,7 @@ const DiagnosticAssessment = () => {
       }
       console.log("quiz data:", quizData.data);
       setQuestion(quizData.data.question);
+      console.log('questoion',quizData.data.question)
       // setPracId(practiceId ? practiceId : quizData.data.practiceId);
       setPracId(quizData.data.practiceId);
       setLoading(false);

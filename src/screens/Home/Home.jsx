@@ -820,7 +820,7 @@ const Home = () => {
           >
             TESTIMONIALS
           </Text>
-          <View style={{ marginTop: "2%" }}>
+          <View style={{ marginTop: "2%",}}>
             <TestimonialsCarousel rating={rating} />
           </View>
 

@@ -229,11 +229,18 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { testimonialList } from "../../services/testimonialService";
 import HTMLView from "react-native-htmlview";
 import { useTheme } from "../../hooks";
+import { Colors, Opacity } from "../../theme/Variables";
+import Icon from "react-native-vector-icons/FontAwesome";
 
 const { width } = Dimensions.get("window");
 const SPACING = 3;
 const ITEM_LENGTH = width * 0.92;
 const BORDER_RADIUS = 16;
+
+  const filledStar = "star";
+  const emptyStar = "star-o";
+  const starSize = 15;
+  const starColor = "#FFAB48";
 
 const customStyles = {
   div: {
@@ -256,6 +263,24 @@ const TestimonialsCarousel = () => {
     getCarouselList();
   }, []);
 
+  const renderStars = (rating) => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      const starIconName = i <= rating ? filledStar : emptyStar;
+      stars.push(
+        <Icon
+          key={i}
+          name={starIconName}
+          size={starSize}
+          style={{ marginRight: 5 }}
+          color={starColor}
+        />
+      );
+    }
+    return stars;
+  };
+
+
   let params = {
     active: true,
     catagoryCode: selectedGoals[0].categoryName,
@@ -269,6 +294,7 @@ const TestimonialsCarousel = () => {
     await testimonialList(accessToken, params)
       .then((res) => {
         setSubjecCarouselData(res.data.content);
+        console.log('dsdsdsd',res.data.content)
       })
       .catch((error) => {
         console.log(error);
@@ -292,11 +318,11 @@ const TestimonialsCarousel = () => {
               style={{
                 width: ITEM_LENGTH,
                 height: 200,
-                // backgroundColor: "red",
+                backgroundColor:Colors.CardBackgroundColor,
                 justifyContent: "center",
                 borderRadius: BORDER_RADIUS,
-                // marginHorizontal: SPACING * 3,
-                // padding:'4%'
+                padding:'4%',
+                paddingTop:'0%'
                 // marginLeft: SPACING * 4,
               }}
             >
@@ -306,6 +332,7 @@ const TestimonialsCarousel = () => {
                     display: "flex",
                     flexDirection: "row",
                     alignItems: "center",
+                    top:'-5%'
                   },
                 ]}
               >
@@ -335,12 +362,12 @@ const TestimonialsCarousel = () => {
                   >
                     {item.testimonialType}
                   </Text>
-                  {/* <View style={{ flexDirection: "row", marginTop: "4%" }}>
+                  <View style={{ flexDirection: "row", marginTop: "4%" }}>
                     {renderStars(item.rating)}
-                  </View> */}
+                  </View>
                 </View>
               </View>
-              <View style={{ width: "100%", marginTop: "7%" }}>
+              <View style={{ width: "100%", marginTop: "3%" }}>
                 <HTMLView value={item.summary} stylesheet={customStyles} />
               </View>
             </View>
@@ -348,7 +375,7 @@ const TestimonialsCarousel = () => {
         }}
         horizontal
         showsHorizontalScrollIndicator={false}
-        keyExtractor={(item) => item.carouselId}
+        keyExtractor={(item,i) => item.testimonialId}
         pagingEnabled
         onMomentumScrollEnd={(event) => {
           const newIndex = Math.round(

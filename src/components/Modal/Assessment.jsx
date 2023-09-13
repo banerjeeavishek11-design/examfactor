@@ -154,39 +154,10 @@ const Questions = (props) => {
     if (currentQc.trim()) {
       questionparts.push(currentQc.trim());
     }
-    console.log(questionparts);
+    // console.log(questionparts);
     return questionparts;
   };
 
-  const allAnswerContent = () => {
-    const qcs = sectionQustions
-      ? sectionQustions[currentQuestionIndex].optionChoices
-      : null;
-    if (!qcs) return [];
-
-    let questionparts = [];
-    let currentQc = "";
-
-    for (const qc of qcs) {
-      if (qc.startPosition === "NEW_LINE") {
-        if (currentQc.trim()) {
-          questionparts.push(currentQc.trim());
-        }
-        currentQc = "";
-      }
-
-      if (qc.contentType === "TEXT") {
-        currentQc += ` ${qc.data}`;
-      } else if (qc.contentType === "IMAGE") {
-        currentQc = qc.data;
-      }
-    }
-    if (currentQc.trim()) {
-      questionparts.push(currentQc.trim());
-    }
-    console.log(questionparts);
-    return questionparts;
-  };
 
   //saveQuestionsButton
   const saveAndNextQuestion = async (status, currentIndex) => {
@@ -265,7 +236,6 @@ const Questions = (props) => {
   };
 
   const questionContent = allQuestionsContent();
-  const answerContents = allAnswerContent();
   return (
     <Modal visible={modalVisible}>
       <View style={styles.container}>
@@ -446,38 +416,6 @@ const Questions = (props) => {
             { paddingTop: 0, paddingBottom: 10 },
           ]}
         >
-          {/* {sectionQustions &&
-            sectionQustions[currentQuestionIndex].questionContents.map(
-              (ele, index) => {
-                if (ele.contentType === "Text") {
-                  return (
-                    <Text
-                      key={index}
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        {
-                          color: Colors.white,
-                          marginTop: "2%",
-                          marginBottom: "3%",
-                        },
-                      ]}
-                    >
-                      {ele.data}
-                    </Text>
-                  );
-                } else if (ele.contentType === "Image") {
-                  return (
-                    <Image
-                      key={index}
-                      source={{ uri: ele.data }}
-                      style={{ width: "100%", height: 215, borderRadius: 12 }}
-                    />
-                  );
-                }
-              }
-            )} */}
-
           {sectionQustions &&
             questionContent &&
             questionContent.map((qcon, index) => {
@@ -504,11 +442,7 @@ const Questions = (props) => {
             })}
 
           {sectionQustions &&
-            sectionQustions[currentQuestionIndex].optionChoices.map(
-              (item, index) =>
-                item.answerChoiceContents.map((ele) => {
-                  // Remove commas from ele.data
-                  const dataWithoutCommas = ele.data.replace(/,/g, "");
+            sectionQustions[currentQuestionIndex].optionChoices.map((item,index) =>{
                   return (
                     <TouchableOpacity
                       key={index}
@@ -537,7 +471,7 @@ const Questions = (props) => {
                               },
                             ]}
                           >
-                            {index === 0
+                            {index === 0 
                               ? "A"
                               : index === 1
                               ? "B"
@@ -557,7 +491,7 @@ const Questions = (props) => {
                           >
                             <MathJax
                               mathJaxOptions={mmlOptions}
-                              html={dataWithoutCommas}
+                              html={item.answerChoiceContents[0].data}
                               style={[mathjaxStyles.mathjaxContainer]}
                             />
                           </View>
@@ -565,13 +499,14 @@ const Questions = (props) => {
                       </View>
                     </TouchableOpacity>
                   );
-                })
+                }
+              
             )}
 
           {/* {sectionQustions &&
-            answerContents.map(
-              (item, index) =>
-                item.answerChoiceContents.map((ele) => {
+            sectionQustions[currentQuestionIndex].optionChoices.map(
+              (item) =>
+               allAnswerContent(item.answerChoiceContents).map((ele,index) => {
                   // Remove commas from ele.data
                   // const dataWithoutCommas = ele.data.replace(/,/g, "");
                   return (
@@ -602,7 +537,7 @@ const Questions = (props) => {
                               },
                             ]}
                           >
-                            {index === 0
+                            {index === 0 && 
                               ? "A"
                               : index === 1
                               ? "B"
@@ -622,7 +557,7 @@ const Questions = (props) => {
                           >
                             <MathJax
                               mathJaxOptions={mmlOptions}
-                              html={dataWithoutCommas}
+                              html={ele.data}
                               style={[mathjaxStyles.mathjaxContainer]}
                             />
                           </View>

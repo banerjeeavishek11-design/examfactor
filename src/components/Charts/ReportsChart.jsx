@@ -3,15 +3,18 @@ import { View, Text } from "react-native";
 import { Svg, Path } from "react-native-svg";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
-const ReportsChart = ({ viewReportDetails }) => {
+import { useSelector } from "react-redux";
+const ReportsChart = () => {
   
   const { Layout, Images, Fonts } = useTheme();
+  const viewReportDetails = useSelector(
+    (state) => state.viewReportData.viewReportContainer
+  );
 
   const questionStatus = {
     correct: viewReportDetails.correctCount,
     incorrect: viewReportDetails.incorrectCount,
-    unattempted: viewReportDetails.unAttempted,
-    notVisited: viewReportDetails.notVisited,
+    unAttemptedCount: viewReportDetails.unAttemptedCount,
   };
   const totalQuestions = Object.values(questionStatus).reduce(
     (sum, value) => sum + value,
@@ -192,32 +195,7 @@ const ReportsChart = ({ viewReportDetails }) => {
               },
             ]}
           >
-            Unattempted ({viewReportDetails.unAttempted})
-          </Text>
-        </View>
-        <View style={[Layout.rowHCenter,{left:10,marginTop:'20%'}]}>
-          <View
-            style={[
-              {
-                width: 15,
-                height: 8,
-                borderRadius: 16,
-                backgroundColor: "#3D3D4B",
-              },
-            ]}
-          ></View>
-          <Text
-            style={[
-              Fonts.fontSizeSmall,
-              Fonts.fontWeightSmall,
-              {
-                color: Colors.white,
-                opacity: Opacity.opacity,
-                  left:10
-              },
-            ]}
-          >
-            Not visited ({viewReportDetails.notVisited})
+            Unattempted ({viewReportDetails.unAttemptedCount})
           </Text>
         </View>
       </View>

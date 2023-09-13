@@ -330,7 +330,7 @@ const FinishAssessmentBottomSheet = (props) => {
                         { color: Colors.homeScreenSmallBtnText },
                       ]}
                     >
-                      SUBMIT ASSESSMENT
+                      SUBMIT TEST
                     </Text>
                   </PrimaryGradient>
                 </TouchableOpacity>
