@@ -37,7 +37,6 @@ import LinearGradient from "react-native-linear-gradient";
 import { getDayStreak } from "../../services/streakService";
 import { useSelector } from "react-redux";
 
-
 const Home = () => {
   const progressPercentage = 20;
   const scorePercentage = 50;
@@ -169,8 +168,9 @@ const Home = () => {
               <View
                 style={{
                   height: 40,
+                  width: "95%",
                   justifyContent: "center",
-                  alignItems: "center",
+                  alignItems: "flex-start",
                 }}
               >
                 <Animated.Text
@@ -189,7 +189,7 @@ const Home = () => {
             </View>
           </View>
 
-          <View style={{ marginTop: "6%",alignItems:'center'}}>
+          <View style={{ marginTop: "6%", alignItems: "center" }}>
             <SubjectDetailsCarousel />
           </View>
           <View

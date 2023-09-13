@@ -6,6 +6,9 @@ import {
   Text,
   TouchableOpacity,
   ActivityIndicator,
+  ToastAndroid,
+  Platform,
+  AlertIOS,
 } from "react-native";
 import InstaStory from "react-native-insta-story";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -188,6 +191,7 @@ const NewStory = () => {
 
   useEffect(() => {
     loadStories();
+    console.log("loading stories...");
   }, []);
 
   const loadStories = async () => {
@@ -211,7 +215,15 @@ const NewStory = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoader(false);
-      }
+      } else notifyMessage("Something went wrong whule fetching stories");
+    }
+  };
+
+  const notifyMessage = (msg) => {
+    if (Platform.OS === "android") {
+      ToastAndroid.show(msg, ToastAndroid.SHORT);
+    } else {
+      AlertIOS.alert(msg);
     }
   };
 
@@ -305,7 +317,7 @@ const styles = StyleSheet.create({
     width: "100%",
     // height: 623,
     padding: "0%",
-    borderRadius: 10,
+    // borderRadius: 10,
     // marginTop: 70,
     resizeMode: "contain",
   },

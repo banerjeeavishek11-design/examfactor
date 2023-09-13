@@ -1,4 +1,13 @@
-import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  ActivityIndicator,
+  Platform,
+  ToastAndroid,
+  AlertIOS,
+} from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -66,9 +75,21 @@ const ChapterWisePreparation = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
+      } else {
+        notifyMessage("Something went wrong while fetching chapters");
+        navigation.goBack();
       }
     }
   };
+
+  const notifyMessage = (msg) => {
+    if (Platform.OS === "android") {
+      ToastAndroid.show(msg, ToastAndroid.SHORT);
+    } else {
+      AlertIOS.alert(msg);
+    }
+  };
+
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
   };

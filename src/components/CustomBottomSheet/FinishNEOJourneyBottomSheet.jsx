@@ -6,6 +6,9 @@ import {
   Text,
   Image,
   ActivityIndicator,
+  Platform,
+  ToastAndroid,
+  AlertIOS,
   // TouchableOpacity,
 } from "react-native";
 import {
@@ -83,8 +86,18 @@ const ReferandearnBottomsheet = (props) => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoader(false);
+      } else {
+        notifyMessage(error.response.data.message);
+        navigation.goBack();
       }
-      navigation.goBack();
+    }
+  };
+
+  const notifyMessage = (msg) => {
+    if (Platform.OS === "android") {
+      ToastAndroid.show(msg, ToastAndroid.SHORT);
+    } else {
+      AlertIOS.alert(msg);
     }
   };
 
@@ -280,7 +293,7 @@ const ReferandearnBottomsheet = (props) => {
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
                   Layout.fullWidth,
-                  { marginTop: "10%", flex: 1, width: "50%" },
+                  { marginVertical: "10%", flex: 1, width: "50%" },
                 ]}
               >
                 {stats.reattemptedAllowed && (
