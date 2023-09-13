@@ -87,7 +87,7 @@ const Home = () => {
   };
 
   const openCategoryBottomSheet = () => {
-    setchangeYourCategoryBottomsheetVisible(true);
+    // setchangeYourCategoryBottomsheetVisible(true);
   };
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
@@ -890,6 +890,7 @@ const Home = () => {
         changeYourCategoryBottomsheetVisible={
           changeYourCategoryBottomsheetVisible
         }
+
         text={"Change your goal"}
       />
     </View>

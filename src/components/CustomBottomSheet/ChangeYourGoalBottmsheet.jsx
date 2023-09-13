@@ -90,6 +90,7 @@ const ReferandearnBottomsheet = (props) => {
       setIsLoading(false);
       await getAllProduct();
       await getAllPurchseProduct();
+      setchangeYourCategoryBottomsheetVisible(false);
     } catch (error) {
       console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
       if (error.response.status === 401) {
@@ -100,7 +101,6 @@ const ReferandearnBottomsheet = (props) => {
         AsyncStorage.removeItem("accessToken");
       }
     }
-    setchangeYourCategoryBottomsheetVisible(false);
   };
 
   const getStudentSelectedGoal = async () => {
