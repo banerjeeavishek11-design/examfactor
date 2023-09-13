@@ -1,4 +1,13 @@
-import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  ActivityIndicator,
+  Platform,
+  ToastAndroid,
+  AlertIOS,
+} from "react-native";
 import React, { useEffect, useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -124,8 +133,10 @@ const DiagnosticAssessment = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
+      } else {
+        notifyMessage(error.response.data.message);
+        navigation.goBack();
       }
-      navigation.goBack();
     }
   };
 
@@ -172,8 +183,10 @@ const DiagnosticAssessment = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setBtnLoader(false);
+      } else {
+        notifyMessage(error.response.data.message);
+        navigation.goBack();
       }
-      navigation.goBack();
     }
   };
 
@@ -197,8 +210,18 @@ const DiagnosticAssessment = () => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
+      } else {
+        notifyMessage(error.response.data.message);
+        navigation.goBack();
       }
-      navigation.goBack();
+    }
+  };
+
+  const notifyMessage = (msg) => {
+    if (Platform.OS === "android") {
+      ToastAndroid.show(msg, ToastAndroid.SHORT);
+    } else {
+      AlertIOS.alert(msg);
     }
   };
 

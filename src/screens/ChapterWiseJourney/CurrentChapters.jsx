@@ -1,4 +1,13 @@
-import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  ActivityIndicator,
+  Platform,
+  ToastAndroid,
+  AlertIOS,
+} from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -25,56 +34,6 @@ const CurrentChapters = () => {
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
   const { chapterName, subjectId, unitId, chapterId } = useRoute().params;
-
-  const data = [
-    {
-      id: 1,
-      chapterName: "Introduction to Electric Field",
-      completedStatus: 1,
-    },
-    {
-      id: 2,
-      chapterName: "Drift of electrons & origin of resistance",
-      observation: "strong",
-      completedStatus: 1,
-    },
-    {
-      id: 3,
-      chapterName: "Electric current and voltage",
-      observation: "strong",
-      completedStatus: 1,
-    },
-    {
-      id: 4,
-      chapterName: "Resistivity, and Ohms law",
-      completedStatus: 1,
-      observation: "weak",
-    },
-    {
-      id: 5,
-      chapterName: "Electric power and DC circuits",
-      completedStatus: 1,
-      observation: "weak",
-    },
-    {
-      id: 6,
-      chapterName: "Combination of cells",
-      completedStatus: 0,
-      observation: "weak",
-    },
-    {
-      id: 7,
-      chapterName: "Resistivity, and Ohms law",
-      completedStatus: 0,
-      observation: "strong",
-    },
-    {
-      id: 8,
-      chapterName: "Combination of cells",
-      completedStatus: 0,
-      observation: "strong",
-    },
-  ];
 
   useEffect(() => {
     getTopicsList();
@@ -125,7 +84,18 @@ const CurrentChapters = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
+      } else {
+        notifyMessage("Something went wrong while fetching chapters details");
+        navigation.goBack();
       }
+    }
+  };
+
+  const notifyMessage = (msg) => {
+    if (Platform.OS === "android") {
+      ToastAndroid.show(msg, ToastAndroid.SHORT);
+    } else {
+      AlertIOS.alert(msg);
     }
   };
 

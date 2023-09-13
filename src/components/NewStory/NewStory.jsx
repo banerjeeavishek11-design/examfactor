@@ -215,8 +215,7 @@ const NewStory = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoader(false);
-      }
-      notifyMessage("Something went wrong whule fetching stories");
+      } else notifyMessage("Something went wrong whule fetching stories");
     }
   };
 
