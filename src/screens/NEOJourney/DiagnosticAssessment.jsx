@@ -1,11 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  TouchableOpacity,
-  Image,
-  ActivityIndicator,
-} from "react-native";
+import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
 import React, { useEffect, useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -17,7 +10,7 @@ import {
 } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Tripledot from "react-native-vector-icons/Entypo";
-import { ScrollView } from "react-native-gesture-handler";
+import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
 import {
   FinishNEOJourneyBottomSheet,
   ViewSolutionBottomSheet,
@@ -665,11 +658,12 @@ const DiagnosticAssessment = () => {
               </View>
             ) : (
               <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentBetween,
-                ]}
+              // style={[
+              //   Layout.row,
+              //   Layout.alignItemsCenter,
+              //   Layout.justifyContentBetween,
+              //   Layout.fullWidth,
+              // ]}
               >
                 {/* <TouchableOpacity
                 style={[

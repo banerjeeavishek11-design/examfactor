@@ -6,9 +6,12 @@ import {
   Text,
   Image,
   ActivityIndicator,
-  TouchableOpacity,
+  // TouchableOpacity,
 } from "react-native";
-// import { TouchableOpacity } from "react-native-gesture-handler";
+import {
+  TouchableOpacity,
+  GestureHandlerRootView,
+} from "react-native-gesture-handler";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -43,8 +46,8 @@ const ReferandearnBottomsheet = (props) => {
 
   useEffect(() => {
     console.log({ finishNEOJourneyBottomSheetVisible, status });
-    if (finishNEOJourneyBottomSheetVisible && status !== "COMPLETED")
-      finishPractice();
+    // if (finishNEOJourneyBottomSheetVisible && status !== "COMPLETED")
+    //   finishPractice();
   }, [finishNEOJourneyBottomSheetVisible, status]);
 
   useEffect(() => {
@@ -94,7 +97,7 @@ const ReferandearnBottomsheet = (props) => {
         transparent={true}
         // onRequestClose={closeBottomSheet}
       >
-        <View style={styles.modalContainer}>
+        <GestureHandlerRootView style={styles.modalContainer}>
           {loader ? (
             <View
               style={{
@@ -278,7 +281,7 @@ const ReferandearnBottomsheet = (props) => {
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
                   Layout.fullWidth,
-                  { marginTop: "10%" },
+                  { marginTop: "10%", flex: 1, width: "50%" },
                 ]}
               >
                 {stats.reattemptedAllowed && (
@@ -309,6 +312,7 @@ const ReferandearnBottomsheet = (props) => {
                     !stats.reattemptedAllowed && Layout.fullWidth,
                     {
                       backgroundColor: Colors.buttonBackgroundColor,
+                      marginLeft: stats.reattemptedAllowed ? 10 : 0,
                     },
                   ]}
                   onPress={handleFinish}
@@ -326,7 +330,7 @@ const ReferandearnBottomsheet = (props) => {
               </View>
             </View>
           )}
-        </View>
+        </GestureHandlerRootView>
       </Modal>
     </View>
   );
@@ -370,7 +374,7 @@ const styles = StyleSheet.create({
     borderBottomColor: "white",
   },
   previousAndNextBtn: {
-    width: "49%",
+    // flex: 1,
     height: 48,
     borderRadius: 9,
     marginTop: "2%",
