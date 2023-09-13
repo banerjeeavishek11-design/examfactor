@@ -294,7 +294,7 @@ const ReferandearnBottomsheet = (props) => {
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
                   Layout.fullWidth,
-                  { marginTop: "10%", flex: 1, width: "50%" },
+                  { marginVertical: "10%", flex: 1, width: "50%" },
                 ]}
               >
                 {stats.reattemptedAllowed && (
