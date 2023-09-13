@@ -37,7 +37,6 @@ import LinearGradient from "react-native-linear-gradient";
 import { getDayStreak } from "../../services/streakService";
 import { useSelector } from "react-redux";
 
-
 const Home = () => {
   const progressPercentage = 20;
   const scorePercentage = 50;
@@ -61,6 +60,10 @@ const Home = () => {
     "1500 subscriptions sold in last 90 days",
   ];
 
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
@@ -73,6 +76,7 @@ const Home = () => {
   useEffect(() => {
     startTextAnimation();
   }, []);
+
 
   const startTextAnimation = () => {
     Animated.timing(fadeAnim, {
@@ -102,7 +106,11 @@ const Home = () => {
 
   const getCouponDetailsByToken = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await getCouponDetails(accessToken)
+    await getCouponDetails(
+      accessToken,
+      selectedGoals[0].categoryId,
+      selectedGoals[0].exams[0].examId
+    )
       .then((res) => {
         setCouponsDetails(res.data.content);
       })
@@ -189,7 +197,7 @@ const Home = () => {
             </View>
           </View>
 
-          <View style={{ marginTop: "6%",alignItems:'center'}}>
+          <View style={{ marginTop: "6%", alignItems: "center" }}>
             <SubjectDetailsCarousel />
           </View>
           <View
@@ -820,7 +828,7 @@ const Home = () => {
           >
             TESTIMONIALS
           </Text>
-          <View style={{ marginTop: "2%",}}>
+          <View style={{ marginTop: "2%" }}>
             <TestimonialsCarousel rating={rating} />
           </View>
 
