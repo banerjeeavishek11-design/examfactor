@@ -195,6 +195,7 @@ const LandingPractice = () => {
               </Text>
             </View>
             <TouchableOpacity
+              activeOpacity={1}
               style={[
                 styles.enrollBtn,
                 Layout.row,

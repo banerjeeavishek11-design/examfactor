@@ -231,24 +231,25 @@ import HTMLView from "react-native-htmlview";
 import { useTheme } from "../../hooks";
 import { Colors, Opacity } from "../../theme/Variables";
 import Icon from "react-native-vector-icons/FontAwesome";
+import RenderHTML from "react-native-render-html";
 
 const { width } = Dimensions.get("window");
 const SPACING = 3;
 const ITEM_LENGTH = width * 0.92;
 const BORDER_RADIUS = 16;
 
-  const filledStar = "star";
-  const emptyStar = "star-o";
-  const starSize = 15;
-  const starColor = "#FFAB48";
+const filledStar = "star";
+const emptyStar = "star-o";
+const starSize = 15;
+const starColor = "#FFAB48";
 
-const customStyles = {
-  div: {
-    fontSize: 12,
-    fontWeight: "400",
-    color: "white",
-  },
-};
+// const customStyles = {
+//   div: {
+//     fontSize: 12,
+//     fontWeight: "400",
+//     color: "white",
+//   },
+// };
 
 const TestimonialsCarousel = () => {
   const navigation = useNavigation();
@@ -279,7 +280,6 @@ const TestimonialsCarousel = () => {
     }
     return stars;
   };
-
 
   let params = {
     active: true,
@@ -317,11 +317,11 @@ const TestimonialsCarousel = () => {
               style={{
                 width: ITEM_LENGTH,
                 height: 200,
-                backgroundColor:Colors.CardBackgroundColor,
+                backgroundColor: Colors.CardBackgroundColor,
                 justifyContent: "center",
                 borderRadius: BORDER_RADIUS,
-                padding:'4%',
-                paddingTop:'0%'
+                padding: "4%",
+                paddingTop: "0%",
                 // marginLeft: SPACING * 4,
               }}
             >
@@ -331,7 +331,7 @@ const TestimonialsCarousel = () => {
                     display: "flex",
                     flexDirection: "row",
                     alignItems: "center",
-                    top:'-5%'
+                    top: "-5%",
                   },
                 ]}
               >
@@ -366,15 +366,27 @@ const TestimonialsCarousel = () => {
                   </View>
                 </View>
               </View>
-              <View style={{ width: "100%", marginTop: "3%" }}>
-                <HTMLView value={item.summary} stylesheet={customStyles} />
+              <View
+                style={{
+                  width: "100%",
+                  marginTop: "3%",
+                }}
+              >
+                {/* <HTMLView value={item.summary} stylesheet={customStyles} /> */}
+                <RenderHTML
+                  source={{
+                    html: item.summary,
+                  }}
+                  baseStyle={styles.htmlContent}
+                  contentWidth={300}
+                />
               </View>
             </View>
           );
         }}
         horizontal
         showsHorizontalScrollIndicator={false}
-        keyExtractor={(item,i) => `${item.testimonialId}-${Math.random()}`}
+        keyExtractor={(item, i) => `${item.testimonialId}-${Math.random()}`}
         pagingEnabled
         onMomentumScrollEnd={(event) => {
           const newIndex = Math.round(
@@ -429,5 +441,10 @@ const styles = StyleSheet.create({
     height: 10,
     borderRadius: 5,
     marginHorizontal: 5,
+  },
+  htmlContent: {
+    fontSize: 12,
+    fontWeight: "400",
+    color: "white",
   },
 });
