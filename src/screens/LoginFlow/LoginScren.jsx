@@ -98,10 +98,20 @@ const Loginscreen = () => {
   const getStudentSelectedGoal = async () => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
-      let selectedGoalsByStudent = await getStudentSelectedGoalByToken( accessToken );
+      let selectedGoalsByStudent = await getStudentSelectedGoalByToken(
+        accessToken
+      );
       if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
-        dispatch(showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals));
-        await AsyncStorage.setItem("selectedGoals",JSON.stringify(selectedGoalsByStudent.data.selectedGoals));
+        const subjects =
+          selectedGoalsByStudent.data.selectedGoals[0].exams[0].subjects;
+        subjects.sort((a, b) => a.displaySequence - b.displaySequence);
+        dispatch(
+          showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals)
+        );
+        await AsyncStorage.setItem(
+          "selectedGoals",
+          JSON.stringify(selectedGoalsByStudent.data.selectedGoals)
+        );
         navigation.navigate("AuthorizecStack");
       } else {
         navigation.reset({
@@ -475,7 +485,7 @@ const Loginscreen = () => {
             <View
               style={[
                 Layout.row,
-                { marginTop: "10%", justifyContent: "center",width:'98%', },
+                { marginTop: "10%", justifyContent: "center", width: "98%" },
               ]}
             >
               <Text
@@ -554,7 +564,7 @@ const Loginscreen = () => {
                     <AntDesign
                       name="arrowright"
                       size={20}
-                      style={{ marginLeft: "2%",top:-1 }}
+                      style={{ marginLeft: "2%", top: -1 }}
                     />
                   </View>
                 </PrimaryGradient>

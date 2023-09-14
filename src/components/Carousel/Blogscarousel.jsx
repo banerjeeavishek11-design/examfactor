@@ -145,7 +145,7 @@ export default CarouselCards;
 
 const CarouselCardItem = ({ item, index }) => {
   return (
-    <TouchableOpacity style={styles.container} key={index}>
+    <TouchableOpacity style={styles.container} key={index} activeOpacity={1}>
       <View style={[{ display: "flex", flexDirection: "row" }]}>
         <Image
           source={{ uri: item.image }}

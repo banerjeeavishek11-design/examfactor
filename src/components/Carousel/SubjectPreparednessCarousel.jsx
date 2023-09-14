@@ -12,6 +12,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { subjectPreparednessList } from "../../services/subjectPreparednessService";
 import { useSelector } from "react-redux";
 import { useTheme } from "../../hooks";
+import { useIsFocused } from "@react-navigation/native";
 
 const DATA = [
   {
@@ -58,6 +59,7 @@ const { width } = Dimensions.get("window");
 const ITEM_LENGTH = width * 0.92;
 
 const SubjectPreparednessCarousel = () => {
+  const isFocused = useIsFocused();
   const [subjectData, setSubjectData] = React.useState([]);
   const [loader, setLoader] = React.useState(true);
   const [selectedIndex, setSelectedIndex] = React.useState(0);
@@ -68,8 +70,8 @@ const SubjectPreparednessCarousel = () => {
   const { Layout } = useTheme();
 
   React.useEffect(() => {
-    getSubjectPreparednessList();
-  }, []);
+    isFocused && getSubjectPreparednessList();
+  }, [isFocused]);
 
   const getSubjectPreparednessList = async () => {
     setLoader(true);
@@ -173,7 +175,7 @@ const SubjectPreparednessCarousel = () => {
             }}
             horizontal
             showsHorizontalScrollIndicator={false}
-            keyExtractor={(item,i) => `${i}-${Math.random()}`}
+            keyExtractor={(item, i) => `${i}-${Math.random()}`}
             pagingEnabled
             onMomentumScrollEnd={(event) => {
               const newIndex = Math.round(
