@@ -34,7 +34,7 @@ const ReferandearnBottomsheet = (props) => {
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [loader, setLoader] = useState(true);
+  const [loader, setLoader] = useState(false);
   const [stats, setStats] = useState({
     answered: 0,
     correctCount: 0,

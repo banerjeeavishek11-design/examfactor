@@ -332,8 +332,12 @@ const DiagnosticAssessment = () => {
     return "";
   };
 
-  const getBorderColor = (type) => {
-    switch (type) {
+  const getBorderColor = (type, ansId) => {
+    let opType = type;
+    if (checkEdAnswer && correct.id === ansId) {
+      opType = "correct";
+    }
+    switch (opType) {
       case "normal":
         return "1px solid rgba(255, 255, 255, 0.2);";
       case "selected":
@@ -345,6 +349,13 @@ const DiagnosticAssessment = () => {
       default:
         return "1px solid rgba(255, 255, 255, 0.2);";
     }
+  };
+
+  const getCorrectIncorrectImage = (type, ansId) => {
+    if (type === "correct" || correct.id === ansId) {
+      return Images.report.tick;
+    }
+    return Images.report.cross;
   };
 
   return (
@@ -470,7 +481,8 @@ const DiagnosticAssessment = () => {
                           styles.SectionStyle,
                           {
                             borderColor: getBorderColor(
-                              isRadioSelected(ans.id) ? optionType : "normal"
+                              isRadioSelected(ans.id) ? optionType : "normal",
+                              ans.id
                             ),
                           },
                         ]}
@@ -505,43 +517,37 @@ const DiagnosticAssessment = () => {
                               style={[mathjaxStyles.mathjaxContainer]}
                             />
                           </View>
-                          {checkEdAnswer && isRadioSelected(ans.id) && (
-                            <View>
-                              <Image
-                                style={[
-                                  styles.imageStyle,
-                                  {
-                                    tintColor:
-                                      optionType === "correct"
-                                        ? Colors.correctAnswerColor
-                                        : Colors.othersProgressbarColor,
-                                  },
-                                ]}
-                                source={
-                                  optionType === "correct"
-                                    ? Images.report.tick
-                                    : Images.report.cross
-                                }
-                                resizeMode={"contain"}
-                              />
-                            </View>
-                          )}
+                          {checkEdAnswer &&
+                            (isRadioSelected(ans.id) ||
+                              correct.id === ans.id) && (
+                              <View>
+                                <Image
+                                  style={[styles.imageStyle]}
+                                  source={getCorrectIncorrectImage(
+                                    optionType,
+                                    ans.id
+                                  )}
+                                  resizeMode={"contain"}
+                                />
+                              </View>
+                            )}
                         </View>
                       </View>
                     </TouchableOpacity>
-                    {checkEdAnswer === ans.id ? (
+                    {checkEdAnswer &&
+                    (checkEdAnswer === ans.id || correct.id === ans.id) ? (
                       <Text
                         style={[
                           {
                             color:
-                              optionType === "correct"
+                              optionType === "correct" || correct.id === ans.id
                                 ? Colors.correctAnswerColor
                                 : Colors.othersProgressbarColor,
                             textAlign: "right",
                           },
                         ]}
                       >
-                        {optionType === "correct"
+                        {optionType === "correct" || correct.id === ans.id
                           ? "Correct Answer"
                           : "Incorrect Answer"}
                       </Text>

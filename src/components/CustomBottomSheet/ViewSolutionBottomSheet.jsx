@@ -14,7 +14,6 @@ import { ScrollView } from "react-native-gesture-handler";
 import OptionCard from "../OptionCard/OptionCard";
 import { useEffect, useState } from "react";
 import MathJax from "react-native-mathjax";
-import { white } from "react-native-paper/lib/typescript/src/styles/themes/v2/colors";
 
 const insightData = [
   { id: 1, title: "Difficulty Level", value: "Easy" },
@@ -35,7 +34,7 @@ const ViewSolutionBottomSheet = ({
   nextQuestion,
 }) => {
   const { Layout, Images, Fonts } = useTheme();
-  const [loader, setLoader] = useState(true);
+  const [loader, setLoader] = useState(false);
 
   const mmlOptions = {
     styles: {
@@ -64,7 +63,6 @@ const ViewSolutionBottomSheet = ({
         setLoader(false);
       }, 1000);
     }
-
     // Clean up the timer when the component unmounts or when the dependency array changes
     return () => clearTimeout(timer);
   }, [visible]); // Empty dependency array ensures this effect runs only once
