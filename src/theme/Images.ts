@@ -124,6 +124,11 @@ export default function ({ }: ThemeVariables) {
     },
     chapterWiseJourney:{
       instructions:require('./assets/images/chapterwiseinstructions.png')
+    },
+    blog:{
+      blog1:require('./assets/images/blog1.jpg'),
+      blog2:require('./assets/images/blog2.jpg'),
+      blog3:require('./assets/images/blog3.jpg'),
     }
   };
 }

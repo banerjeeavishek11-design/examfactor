@@ -21,8 +21,8 @@ import { assessmentType } from "./AssessmentType";
 import { useNavigation } from "@react-navigation/native";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import { useSelector } from "react-redux";
-import LinearGradient from "react-native-linear-gradient";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useIsFocused } from "@react-navigation/native";
 import { useDispatch } from "react-redux";
 import { getProductsData } from "../../services/productService";
 import { showProductsData } from "../../store/productData";
@@ -31,6 +31,7 @@ import { showPurchasedProduct } from "../../store/purchasedProduct";
 
 const LandingAssesment = () => {
   const { Layout, Images, Fonts } = useTheme();
+  const isFocused = useIsFocused();
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const selectedGoals = useSelector(
@@ -53,11 +54,10 @@ const LandingAssesment = () => {
   const [filterData, setFilterData] = useState([]);
 
   useEffect(() => {
-    getAllProduct();
-    getAllPurchseProduct();
+    isFocused && getAllProduct();
+    isFocused && getAllPurchseProduct();
     createFilterList();
-  }, []);
-
+  }, [isFocused]);
 
   useEffect(() => {
     getAllProduct();
@@ -65,9 +65,9 @@ const LandingAssesment = () => {
     createFilterList();
   }, [selectedGoals]);
 
-  useEffect(() => {
-    getAllProduct();
-  }, [allRecommendedProduct]);
+  // useEffect(() => {
+  //   getAllProduct();
+  // }, [allRecommendedProduct]);
 
   let params = {
     active: true,
@@ -93,16 +93,16 @@ const LandingAssesment = () => {
   const gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct = (
     productId
   ) => {
-    // navigation.navigate("ProductInfositeAfterEnroll", { productId });
-    navigation.reset({
-      index: 0,
-      routes: [
-        {
-          name: "ProductInfositeAfterEnroll",
-          params: { productId: productId },
-        },
-      ],
-    });
+    navigation.navigate("ProductInfositeAfterEnroll", { productId });
+    // navigation.reset({
+    //   index: 0,
+    //   routes: [
+    //     {
+    //       name: "ProductInfositeAfterEnroll",
+    //       params: { productId: productId },
+    //     },
+    //   ],
+    // });
   };
 
   const gotoProductInfositeBeforeEnrollScreen = (productId) => {

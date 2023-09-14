@@ -83,7 +83,7 @@ const Loginscreen = () => {
         })
         .catch((error) => {
           console.log("Error storing login token: ", error);
-          Alert.alert("Login Error",error.message);
+          Alert.alert("Login Error", error.message);
         });
     } catch (error) {
       console.log("Authorization error:", error);
@@ -92,8 +92,6 @@ const Loginscreen = () => {
       console.log("Authorization process completed");
     }
   };
-
-
 
   const getStudentSelectedGoal = async () => {
     try {
@@ -482,7 +480,7 @@ const Loginscreen = () => {
                 </View>
               </View> */}
             </View>
-            <View
+            {/* <View
               style={[
                 Layout.row,
                 { marginTop: "10%", justifyContent: "center", width: "98%" },
@@ -529,7 +527,61 @@ const Loginscreen = () => {
                   Privacy policy
                 </Text>
               </TouchableOpacity>
+            </View> */}
+
+            <View
+              style={[
+                Layout.row,
+                {
+                  marginTop: "10%",
+                  justifyContent: "center",
+                  alignItems: "center",
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  {
+                    color: Colors.white,
+                    textAlign: "center",
+                    marginRight: "2%",
+                  },
+                ]}
+              >
+                By logging in, you agree to
+              </Text>
+              <TouchableOpacity style={{ marginLeft: "2%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    { color: Colors.buttonTextColor },
+                  ]}
+                >
+                  T&C
+                </Text>
+              </TouchableOpacity>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  { color: Colors.white, marginRight: "2%" },
+                ]}
+              >
+                and
+              </Text>
+              <TouchableOpacity>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    { color: Colors.buttonTextColor },
+                  ]}
+                >
+                  Privacy policy
+                </Text>
+              </TouchableOpacity>
             </View>
+
             <View style={{ justifyContent: "flex-end" }}>
               <TouchableOpacity onPress={handleSubmit(loginSubmit)}>
                 <PrimaryGradient

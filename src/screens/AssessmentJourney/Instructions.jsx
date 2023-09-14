@@ -65,13 +65,12 @@ const Instructions = ({ navigation }) => {
     mode: "INSTRUCTION",
   };
 
-  const backToDashBoard = () => {
-    // navigation.reset({
-    //   index: 0,
-    //   routes: [{ name: "HomeTab" }],
-    // });
-    navigation.navigate("HomeTab");
-  };
+  // const backToDashBoard = () => {
+  //   navigation.reset({
+  //     index: 0,
+  //     routes: [{ name: "HomeTab" }],
+  //   });
+  // };
 
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
@@ -117,7 +116,7 @@ const Instructions = ({ navigation }) => {
                 Layout.display,
               ]}
             >
-              <TouchableOpacity onPress={backToDashBoard}>
+              <TouchableOpacity onPress={()=>navigation.goBack()}>
                 <View
                   style={[
                     Layout.row,

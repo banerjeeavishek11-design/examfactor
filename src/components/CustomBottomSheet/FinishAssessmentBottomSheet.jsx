@@ -13,6 +13,7 @@ import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Divider } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
+import { useDispatch } from "react-redux";
 import { PrimaryGradient } from "../../components";
 
 const FinishAssessmentBottomSheet = (props) => {
@@ -24,14 +25,10 @@ const FinishAssessmentBottomSheet = (props) => {
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const dispatch = useDispatch();
   const handleSlideDown = () => {
     setFinishAssessmentBottomSheet(false);
   };
-
-
-  // const goToFinishTestSuccessScreen = () => {
-  //     navigation.navigate("FinishTestSuccessScreen");
-  // };
 
   let answered = sectionQustions.filter(
     (ele) => ele.status === "SAVE_AND_NEXT"
@@ -338,7 +335,6 @@ const FinishAssessmentBottomSheet = (props) => {
                 </TouchableOpacity>
               </View>
             </View>
-
           </View>
         </View>
       </Modal>

@@ -104,27 +104,28 @@ const ProductInfositeAfterEnrolling = () => {
   const goToInstructionsScreen = (element) => {
     let assessmentId = element.assessmentId;
     let assessmentName = element.assessmentName;
-    navigation.reset({
-      index: 0,
-      routes: [
-        {
-          name: "Instructions",
-          params: {
-            assessmentId: assessmentId,
-            assessmentName: assessmentName,
-            productId: productId,
-          },
-        },
-      ],
-    });
+    // navigation.reset({
+    //   index: 0,
+    //   routes: [
+    //     {
+    //       name: "Instructions",
+    //       params: {
+    //         assessmentId: assessmentId,
+    //         assessmentName: assessmentName,
+    //         productId: productId,
+    //       },
+    //     },
+    //   ],
+    // });
+    navigation.navigate('Instructions',{assessmentId,assessmentName,productId})
   };
 
-  const backToDashBoard = () => {
-    navigation.reset({
-      index: 0,
-      routes: [{ name: "AssessmentTab" }],
-    });
-  };
+  // const backToDashBoard = () => {
+  //   navigation.reset({
+  //     index: 0,
+  //     routes: [{ name: "AssessmentTab" }],
+  //   });
+  // };
 
 
   const handleClick = (buttonId) => {
@@ -179,7 +180,7 @@ const ProductInfositeAfterEnrolling = () => {
                 { paddingBottom: "4%" },
               ]}
             >
-              <TouchableOpacity onPress={backToDashBoard}>
+              <TouchableOpacity onPress={()=>navigation.goBack()}>
                 <View
                   style={[
                     Layout.row,
