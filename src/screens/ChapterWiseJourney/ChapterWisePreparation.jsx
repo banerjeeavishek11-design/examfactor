@@ -9,7 +9,7 @@ import {
   AlertIOS,
 } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation, useRoute } from "@react-navigation/native";
@@ -22,7 +22,6 @@ import { MakepaymentBottomSheet } from "../../components";
 import { useSelector } from "react-redux";
 import { chaptersList } from "../../services/practiceService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-
 
 const ChapterWisePreparation = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
@@ -38,6 +37,7 @@ const ChapterWisePreparation = () => {
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
   const [selectedSubject, setSelectedSubject] = useState();
+  const scrollViewRef = useRef(null);
 
   useEffect(() => {
     if (routeParams?.subjectCode) {
@@ -94,8 +94,13 @@ const ChapterWisePreparation = () => {
     navigation.navigate("Coins");
   };
 
-  const handleButtonPress = (subject) => {
+  const handleButtonPress = (subject, index) => {
     setSelectedSubject(subject);
+    const buttonWidth = 100; // Adjust this value as needed for your button width
+    const scrollX = index * buttonWidth; // Calculate the position to scroll to
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
+    }
   };
 
   const onSearchChapters = (search) => {
@@ -116,13 +121,39 @@ const ChapterWisePreparation = () => {
 
   return (
     <View style={[Layout.container]}>
-      {loading ? (
-        <View style={styles.loader}>
-          <ActivityIndicator size="large" color="white" />
-          {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
-        </View>
-      ) : (
-        <View style={[Layout.paddingForFullScreen]}>
+      <View style={[Layout.paddingForFullScreen]}>
+        <View
+          style={[
+            Layout.rowHCenter,
+            Layout.justifyContentBetween,
+            Layout.display,
+          ]}
+        >
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <View
+              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
+            >
+              <Image
+                style={{
+                  width: 7,
+                  height: 11,
+                  top: -1,
+                  tintColor: Colors.streakTextColor,
+                }}
+                source={Images.header.backArrow}
+                resizeMode={"contain"}
+              />
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.streakTextColor, marginLeft: "3%" },
+                ]}
+              >
+                Chapter-wise Preparation
+              </Text>
+            </View>
+          </TouchableOpacity>
           <View
             style={[
               Layout.rowHCenter,
@@ -130,120 +161,87 @@ const ChapterWisePreparation = () => {
               Layout.display,
             ]}
           >
-            <TouchableOpacity onPress={() => navigation.goBack()}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: "flex" },
-                ]}
-              >
+            <TouchableOpacity onPress={goToCoinScreen}>
+              <View style={styles.coinContainer}>
+                <View style={styles.badge}>
+                  <Text style={styles.badgeText}>{coinCount}</Text>
+                </View>
                 <Image
-                  style={{
-                    width: 7,
-                    height: 11,
-                    top: -1,
-                    tintColor: Colors.streakTextColor,
-                  }}
-                  source={Images.header.backArrow}
-                  resizeMode={"contain"}
+                  style={styles.icon}
+                  source={Images.header.coin}
+                  resizeMode="contain"
                 />
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: "3%" },
-                  ]}
-                >
-                  Chapter-wise Preparation
-                </Text>
               </View>
             </TouchableOpacity>
-            <View
-              style={[
-                Layout.rowHCenter,
-                Layout.justifyContentBetween,
-                Layout.display,
-              ]}
-            >
-              <TouchableOpacity onPress={goToCoinScreen}>
-                <View style={styles.coinContainer}>
-                  <View style={styles.badge}>
-                    <Text style={styles.badgeText}>{coinCount}</Text>
-                  </View>
-                  <Image
-                    style={styles.icon}
-                    source={Images.header.coin}
-                    resizeMode="contain"
-                  />
-                </View>
-              </TouchableOpacity>
-            </View>
           </View>
-          <ScrollView
-            horizontal={true}
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: "2%" }}
-          >
-            <View
-              style={[
-                Layout.row,
-                {
-                  marginVertical: "2%",
-                },
-              ]}
-            >
-              {selectedGoals[0].exams[0].subjects.map((ele, i) => (
-                <TouchableOpacity
-                  key={i}
+        </View>
+        <ScrollView
+          ref={scrollViewRef}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{
+            paddingBottom: "2%",
+            marginTop: 10,
+            marginBottom: 5,
+            flexDirection: "row",
+          }}
+        >
+          {selectedSubject?.subjectId &&
+            selectedGoals[0].exams[0].subjects.map((ele, i) => (
+              <TouchableOpacity
+                key={i}
+                style={[
+                  styles.button,
+                  {
+                    borderColor: Colors.buttonBorderColor,
+                    borderWidth:
+                      ele.subjectId === selectedSubject.subjectId ? 1 : 0,
+                  },
+                ]}
+                onPress={() => {
+                  handleButtonPress(ele, i);
+                }}
+              >
+                <Text
                   style={[
-                    styles.button,
-                    {
-                      borderColor: Colors.buttonBorderColor,
-                      borderWidth:
-                        ele.subjectId === selectedSubject.subjectId ? 1 : 0,
-                    },
+                    ele.subjectId === selectedSubject.subjectId
+                      ? styles.activeButton
+                      : styles.buttonText,
+                    Fonts.fontWeightLarge,
                   ]}
-                  onPress={() => {
-                    handleButtonPress(ele);
-                  }}
                 >
-                  <Text
-                    style={[
-                      ele.subjectId === selectedSubject.subjectId
-                        ? styles.activeButton
-                        : styles.buttonText,
-                      Fonts.fontWeightLarge,
-                    ]}
-                  >
-                    {ele.subject}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          </ScrollView>
-          <View
+                  {ele.subject}
+                </Text>
+              </TouchableOpacity>
+            ))}
+        </ScrollView>
+        <View
+          style={{
+            marginTop: "4%",
+            paddingBottom: "4%",
+          }}
+        >
+          <Searchbar
+            placeholder="Search Chapters"
+            placeholderTextColor="rgba(275, 275, 275, 0.5)"
+            iconColor="rgba(275, 275, 275, 0.5)"
+            inputStyle={[Fonts.fontSizeTiny, { color: Colors.white }]}
+            onChangeText={onSearchChapters}
             style={{
-              marginTop: "4%",
-              paddingBottom: "4%",
+              backgroundColor: "#09070E",
+              borderColor: "rgba(275, 275, 275, 0.5)",
+              borderWidth: 1,
+              borderRadius: 8,
+              fontSize: 20,
             }}
-          >
-            <Searchbar
-              placeholder="Search Chapters"
-              placeholderTextColor="rgba(275, 275, 275, 0.5)"
-              iconColor="rgba(275, 275, 275, 0.5)"
-              inputStyle={[Fonts.fontSizeTiny, { color: Colors.white }]}
-              onChangeText={onSearchChapters}
-              style={{
-                backgroundColor: "#09070E",
-                borderColor: "rgba(275, 275, 275, 0.5)",
-                borderWidth: 1,
-                borderRadius: 8,
-                fontSize: 20,
-              }}
-            />
+          />
+        </View>
+        {loading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size="large" color="white" />
           </View>
-          <ScrollView>
+        ) : (
+          <ScrollView showsVerticalScrollIndicator={false}>
             <View style={{ paddingBottom: "60%" }}>
               <View style={[{ paddingTop: "0%" }]}>
                 {chapterList &&
@@ -359,8 +357,8 @@ const ChapterWisePreparation = () => {
                   </View> */}
             </View>
           </ScrollView>
-        </View>
-      )}
+        )}
+      </View>
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
@@ -373,8 +371,7 @@ export default ChapterWisePreparation;
 
 const styles = StyleSheet.create({
   loader: {
-    minHeight: "100%",
-    display: "flex",
+    marginTop: "50%",
     justifyContent: "center",
     alignItems: "center",
   },
@@ -426,11 +423,5 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "600",
     color: "white",
-  },
-  loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
   },
 });
