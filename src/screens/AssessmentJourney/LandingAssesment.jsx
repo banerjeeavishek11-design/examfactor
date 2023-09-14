@@ -65,9 +65,9 @@ const LandingAssesment = () => {
     createFilterList();
   }, [selectedGoals]);
 
-  // useEffect(() => {
-  //   getAllProduct();
-  // }, [allRecommendedProduct]);
+  useEffect(() => {
+    getAllProduct();
+  }, [allRecommendedProduct]);
 
   let params = {
     active: true,
