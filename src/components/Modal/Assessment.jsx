@@ -60,7 +60,6 @@ const Questions = (props) => {
   const mmlOptions = {
     styles: {
       "#formula": {
-        // "background-color": "#09070E",
         color: "white",
         fontFamily: "Poppins-SemiBold",
         fontSize: 24,
@@ -70,9 +69,11 @@ const Questions = (props) => {
   };
   const mathjaxStyles = {
     mathjaxContainer: {
-      backgroundColor: Colors.screenBackgroundColor,
+      backgroundColor: "transparent",
+      fontFamily: "Poppins-SemiBold",
     },
   };
+
   let queryParams = {
     mode: "TEST",
   };
@@ -158,7 +159,6 @@ const Questions = (props) => {
     return questionparts;
   };
 
-
   //saveQuestionsButton
   const saveAndNextQuestion = async (status, currentIndex) => {
     const updatedSectionQuestions = [...sectionQustions];
@@ -235,6 +235,8 @@ const Questions = (props) => {
       });
   };
 
+
+  
   const questionContent = allQuestionsContent();
   return (
     <Modal visible={modalVisible}>
@@ -260,11 +262,11 @@ const Questions = (props) => {
               Layout.justifyContentBetween,
               Layout.row,
               {
-                width: "55%",
+                width: "57%",
                 height: "auto",
                 backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                 borderRadius: 16,
-                padding: 10,
+                padding: 8,
               },
             ]}
           >
@@ -413,7 +415,7 @@ const Questions = (props) => {
         <ScrollView
           style={[
             Layout.paddingForFullScreen,
-            { paddingTop: 0, paddingBottom: 10 },
+            { paddingTop: 0, paddingBottom: "30%" },
           ]}
         >
           {sectionQustions &&
@@ -500,75 +502,10 @@ const Questions = (props) => {
                     </TouchableOpacity>
                   );
                 }
-              
             )}
+        </ScrollView>
 
-          {/* {sectionQustions &&
-            sectionQustions[currentQuestionIndex].optionChoices.map(
-              (item) =>
-               allAnswerContent(item.answerChoiceContents).map((ele,index) => {
-                  // Remove commas from ele.data
-                  // const dataWithoutCommas = ele.data.replace(/,/g, "");
-                  return (
-                    <TouchableOpacity
-                      key={index}
-                      onPress={() => handleClick(item.id)}
-                      style={{ marginTop: "0%" }}
-                    >
-                      <View
-                        style={[
-                          styles.SectionStyle,
-                          {
-                            borderColor: isRadioSelected(item.id)
-                              ? "#27D4FA"
-                              : "1px solid rgba(255, 255, 255, 0.2);",
-                          },
-                        ]}
-                      >
-                        <View style={[Layout.rowHCenter]}>
-                          <Text
-                            style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightLarge,
-                              {
-                                color: Colors.white,
-                                flex: 1,
-                                marginLeft: "5%",
-                              },
-                            ]}
-                          >
-                            {index === 0 && 
-                              ? "A"
-                              : index === 1
-                              ? "B"
-                              : index === 2
-                              ? "C"
-                              : "D"}
-                          </Text>
-                          <View
-                            style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightSmall,
-                              {
-                                color: Colors.white,
-                                flex: 11,
-                              },
-                            ]}
-                          >
-                            <MathJax
-                              mathJaxOptions={mmlOptions}
-                              html={ele.data}
-                              style={[mathjaxStyles.mathjaxContainer]}
-                            />
-                          </View>
-                        </View>
-                      </View>
-                    </TouchableOpacity>
-                  );
-                })
-            )} */}
-
-          <FinishAssessmentBottomSheet
+        <FinishAssessmentBottomSheet
             finishAssessmentBottomSheet={finishAssessmentBottomSheet}
             setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
             goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
@@ -587,7 +524,6 @@ const Questions = (props) => {
             visible={visible}
             setVisible={setVisible}
           />
-        </ScrollView>
 
         <View style={{ flex: 1, justifyContent: "flex-end" }}>
           <View
@@ -623,8 +559,8 @@ const Questions = (props) => {
               >
                 <Text
                   style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
                     { color: Colors.white, marginLeft: "6%" },
                   ]}
                 >
@@ -652,8 +588,8 @@ const Questions = (props) => {
               >
                 <Text
                   style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
                     { color: Colors.white },
                   ]}
                 >
@@ -678,8 +614,8 @@ const Questions = (props) => {
               >
                 <Text
                   style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
                     { marginLeft: "6%", color: Colors.white },
                   ]}
                 >
@@ -704,8 +640,8 @@ const Questions = (props) => {
               >
                 <Text
                   style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
                     { marginLeft: "6%", color: Colors.white },
                   ]}
                 >

@@ -2,7 +2,7 @@ import { ThemeVariables } from '../../@types/theme';
 
 export default function ({ }: ThemeVariables) {
   return {
-    logo: require('./assets/images/ExamFactor-logo.png'),
+    logo: require('./assets/images/examfactornewlogo.png'),
     sparkles: {
       topLeft: require('./assets/images/sparkles-top-left.png'),
       top: require('./assets/images/sparkles-top.png'),

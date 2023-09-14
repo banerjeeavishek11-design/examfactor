@@ -51,9 +51,11 @@ const Instructions = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
   const { assessmentId, assessmentName, productId } = route.params;
-  const [coinCount, setCoinCount] = useState();
   const [isLoading, setIsLoading] = useState(true);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
+  const getCoinFromRedux = useSelector(
+    (state) => state.coinStore.coinContainer
+  );
 
   useEffect(() => {
     getAssessmentInstructionById();
@@ -63,9 +65,14 @@ const Instructions = ({ navigation }) => {
     mode: "INSTRUCTION",
   };
 
-  const backToProductInfositeAfterEnrollmentScreen = () => {
-    navigation.navigate("ProductInfositeAfterEnroll", { productId });
+  const backToDashBoard = () => {
+    // navigation.reset({
+    //   index: 0,
+    //   routes: [{ name: "HomeTab" }],
+    // });
+    navigation.navigate("HomeTab");
   };
+
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
   };
@@ -110,7 +117,7 @@ const Instructions = ({ navigation }) => {
                 Layout.display,
               ]}
             >
-              <TouchableOpacity onPress={() => navigation.goBack()}>
+              <TouchableOpacity onPress={backToDashBoard}>
                 <View
                   style={[
                     Layout.row,
@@ -147,29 +154,14 @@ const Instructions = ({ navigation }) => {
                 ]}
               >
                 <TouchableOpacity onPress={goToCoinScreen}>
-                  <View>
-                    <Image
-                      style={{ width: 28, height: 28, marginTop: "20%" }}
-                      source={Images.header.coin}
-                      resizeMode={"contain"}
-                    />
-                    <Badge
-                      style={{
-                        position: "absolute",
-                        top: -1,
-                        height: 17,
-                        width: 27,
-                        right: 0,
-                        backgroundColor: "#E53777",
-                        fontSize: 12,
-                        fontWeight: "600",
-                      }}
-                      visible={coinCount > 0}
-                      size={17}
-                    >
-                      {coinCount}
-                    </Badge>
+                  <View style={styles.badge}>
+                    <Text style={styles.badgeText}>{getCoinFromRedux}</Text>
                   </View>
+                  <Image
+                    style={styles.icon}
+                    source={Images.header.coin}
+                    resizeMode="contain"
+                  />
                 </TouchableOpacity>
               </View>
             </View>
@@ -238,15 +230,15 @@ const Instructions = ({ navigation }) => {
               onPress={openModal}
             >
               {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
-                <Text
-                  style={[
-                    Fonts.fontSizeRegular,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText },
-                  ]}
-                >
-                  START TEST
-                </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.homeScreenSmallBtnText },
+                ]}
+              >
+                START TEST
+              </Text>
               {/* </PrimaryGradient> */}
             </TouchableOpacity>
           </View>
@@ -291,5 +283,24 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderRadius: 10,
     overflow: "hidden",
+  },
+  icon: {
+    width: 28,
+    height: 28,
+  },
+  badge: {
+    backgroundColor: "#E53777",
+    borderRadius: 12,
+    minWidth: 20,
+    paddingVertical: 2,
+    paddingHorizontal: 6,
+    justifyContent: "center",
+    alignItems: "center",
+    top: "-1%",
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "white",
   },
 });

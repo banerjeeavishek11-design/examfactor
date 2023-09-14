@@ -549,6 +549,10 @@ const DiagnosticAssessment = () => {
                   </View>
                 ))}
 
+
+
+
+
               {/* {currentQuestion.answerChoices.map((item, index) => (
                 <View key={item.id}>
                   <TouchableOpacity

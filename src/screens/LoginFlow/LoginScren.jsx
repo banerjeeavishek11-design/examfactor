@@ -4,6 +4,7 @@ import {
   View,
   Image,
   Button,
+  Alert,
   ActivityIndicator,
 } from "react-native";
 import React, { useState } from "react";
@@ -58,14 +59,14 @@ const Loginscreen = () => {
 
   const loginSubmit = async (data) => {
     setIsLoading(true);
-    if (loginMode === "Mobile") {
-      console.log({
-        mobileNumber: data.mobileNumber,
-        referralCode: data.referralCode ? data.referralCode : "",
-      });
-    } else {
-      console.log({ username: data.username, password: data.password });
-    }
+    // if (loginMode === "Mobile") {
+    //   console.log({
+    //     mobileNumber: data.mobileNumber,
+    //     referralCode: data.referralCode ? data.referralCode : "",
+    //   });
+    // } else {
+    //   console.log({ username: data.username, password: data.password });
+    // }
     try {
       const result = await authorize(config);
       await AsyncStorage.setItem("accessToken", result.accessToken)
@@ -82,6 +83,7 @@ const Loginscreen = () => {
         })
         .catch((error) => {
           console.log("Error storing login token: ", error);
+          Alert.alert("Login Error",error.message);
         });
     } catch (error) {
       console.log("Authorization error:", error);
@@ -90,6 +92,8 @@ const Loginscreen = () => {
       console.log("Authorization process completed");
     }
   };
+
+
 
   const getStudentSelectedGoal = async () => {
     try {
@@ -121,7 +125,7 @@ const Loginscreen = () => {
         <View style={[{ padding: "6%", paddingTop: "4%" }]}>
           <ScrollView>
             <Image
-              style={{ width: 171, height: 133 }}
+              style={{ width: 140, height: 113 }}
               source={Images.logo}
               resizeMode={"contain"}
             />

@@ -14,7 +14,6 @@ import AntDesign from "react-native-vector-icons/AntDesign";
 import { Divider } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 import { PrimaryGradient } from "../../components";
-import { assessmentSubmit } from "../../services/assessmentService";
 
 const FinishAssessmentBottomSheet = (props) => {
   const {
@@ -29,13 +28,17 @@ const FinishAssessmentBottomSheet = (props) => {
     setFinishAssessmentBottomSheet(false);
   };
 
+
+  // const goToFinishTestSuccessScreen = () => {
+  //     navigation.navigate("FinishTestSuccessScreen");
+  // };
+
   let answered = sectionQustions.filter(
     (ele) => ele.status === "SAVE_AND_NEXT"
   );
   let notAnswered = sectionQustions.filter(
     (ele) => ele.status === "NOt_Answered"
   );
-  // let notVisited = sectionQustions.filter((ele)=>ele.status === "NOt_Answered")
   let markedForReview = sectionQustions.filter(
     (ele) => ele.status === "MARK_FOR_REVIEW_AND_NEXT"
   );
@@ -320,9 +323,7 @@ const FinishAssessmentBottomSheet = (props) => {
             </View>
             <View style={{ flex: 1, justifyContent: "flex-end" }}>
               <View style={{ flex: 1, justifyContent: "flex-end" }}>
-                <TouchableOpacity
-                  onPress={() => goToFinishTestSuccessScreen()}
-                >
+                <TouchableOpacity onPress={() => goToFinishTestSuccessScreen()}>
                   <PrimaryGradient styleProp={[styles.button]}>
                     <Text
                       style={[
@@ -337,6 +338,7 @@ const FinishAssessmentBottomSheet = (props) => {
                 </TouchableOpacity>
               </View>
             </View>
+
           </View>
         </View>
       </Modal>

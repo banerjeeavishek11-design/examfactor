@@ -87,7 +87,7 @@ const Home = () => {
   };
 
   const openCategoryBottomSheet = () => {
-    // setchangeYourCategoryBottomsheetVisible(true);
+    setchangeYourCategoryBottomsheetVisible(true);
   };
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
@@ -167,7 +167,7 @@ const Home = () => {
               />
               <View
                 style={{
-                  height: 40,
+                  height: 30,
                   width: "95%",
                   justifyContent: "center",
                   alignItems: "flex-start",
@@ -175,8 +175,8 @@ const Home = () => {
               >
                 <Animated.Text
                   style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightTiny,
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightLarge,
                     {
                       color: Colors.memberTookTestTextColor,
                       paddingLeft: "2%",
@@ -660,7 +660,7 @@ const Home = () => {
                 <TouchableOpacity
                   onPress={() => goToCouponsDetailsScreen(item.code)}
                 >
-                  <View style={[styles.offersSmallCard, Layout.autoWidth]}>
+                  {/* <View style={[styles.offersSmallCard, Layout.autoWidth]}>
                     <Text
                       style={[
                         Fonts.fontSizeSmall,
@@ -671,7 +671,7 @@ const Home = () => {
                     >
                       {item.couponType}
                     </Text>
-                  </View>
+                  </View> */}
                   <LinearGradient
                     start={{ x: 0.0, y: 0 }}
                     end={{ x: 1, y: 1 }}

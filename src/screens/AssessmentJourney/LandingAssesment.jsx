@@ -58,6 +58,13 @@ const LandingAssesment = () => {
     createFilterList();
   }, []);
 
+
+  useEffect(() => {
+    getAllProduct();
+    getAllPurchseProduct();
+    createFilterList();
+  }, [selectedGoals]);
+
   useEffect(() => {
     getAllProduct();
   }, [allRecommendedProduct]);
@@ -86,7 +93,16 @@ const LandingAssesment = () => {
   const gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct = (
     productId
   ) => {
-    navigation.navigate("ProductInfositeAfterEnroll", { productId });
+    // navigation.navigate("ProductInfositeAfterEnroll", { productId });
+    navigation.reset({
+      index: 0,
+      routes: [
+        {
+          name: "ProductInfositeAfterEnroll",
+          params: { productId: productId },
+        },
+      ],
+    });
   };
 
   const gotoProductInfositeBeforeEnrollScreen = (productId) => {
@@ -132,8 +148,10 @@ const LandingAssesment = () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getMyPurchasedProducts(accessToken)
       .then((res) => {
-        let purchaseProductAfterFilter = res.data.filter((ele)=>ele.prop.product.keyFeature === "ASSESSMENT")
-        setStudentPurchasedProduct(purchaseProductAfterFilter)
+        let purchaseProductAfterFilter = res.data.filter(
+          (ele) => ele.prop.product.keyFeature === "ASSESSMENT"
+        );
+        setStudentPurchasedProduct(purchaseProductAfterFilter);
         setIsLoading(false);
         dispatch(showPurchasedProduct(purchaseProductAfterFilter));
       })
@@ -228,7 +246,7 @@ const LandingAssesment = () => {
                       </Text>
                     </TouchableOpacity>
                   ))} */}
-                   {filterData.map((ele, i) => (
+                  {filterData.map((ele, i) => (
                     <TouchableOpacity
                       key={i}
                       style={[
@@ -262,24 +280,24 @@ const LandingAssesment = () => {
               <View
                 style={[Layout.paddingForFullScreen, { paddingBottom: "10%" }]}
               >
-                <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.justifyContentBetween,
-                  ]}
-                >
-                  <Text
+                {studentPurchasedProduct.length > 0 ? (
+                  <View
                     style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      Fonts.textUppercase,
-                      { color: Colors.textGray },
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
                     ]}
                   >
-                    PRODUCT PURCHASED
-                  </Text>
-                  {studentPurchasedProduct.length > 0 ? (
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        Fonts.textUppercase,
+                        { color: Colors.textGray },
+                      ]}
+                    >
+                      PRODUCT PURCHASED
+                    </Text>
                     <TouchableOpacity onPress={goToProductPurchasedScreen}>
                       <View
                         style={[
@@ -304,120 +322,95 @@ const LandingAssesment = () => {
                         />
                       </View>
                     </TouchableOpacity>
-                  ) : null}
-                </View>
-                <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                  {studentPurchasedProduct?.map((item, i) => (
-                    <TouchableOpacity
-                      key={i}
-                      onPress={() =>
-                        gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct(
-                          item.productId
-                        )
-                      }
-                      style={[
-                        Layout.fullHeight,
-                        {
-                          backgroundColor: Colors.CardBackgroundColor,
-                          height: 100,
-                          borderRadius: 14,
-                          width: 241,
-                          margin: 12,
-                          marginTop: 6,
-                          paddingBottom: "4%",
-                          marginBottom: 5,
-                          marginLeft: 0,
-                        },
-                      ]}
-                    >
-                      <View style={[Layout.row]}>
-                        <View style={[{ width: "60%" }]}>
-                          <Text
-                            style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightLarge,
-                              {
-                                color: Colors.white,
-                                marginLeft: "8%",
-                                marginTop: "8%",
-                              },
-                            ]}
-                          >
-                            {item.prop.product.productName}
-                          </Text>
-                          <Text
-                            style={[
-                              Fonts.fontSizeSmall,
-                              Fonts.fontWeightSmall,
-                              {
-                                color: Colors.streakTextColor,
-                                top: 5,
-                                marginLeft: "8%",
-                              },
-                            ]}
-                          >
-                            {item.prop.product.studentTenure} months
-                          </Text>
-                        </View>
-                        <View
-                          style={[
-                            Layout.alignItemsEnd,
-                            { width: "36%", marginTop: "5%" },
-                          ]}
-                        >
-                          <Image
-                            source={{ uri: item.prop.product.imageUrl }}
-                            style={styles.image}
-                          />
-                        </View>
-                      </View>
-                    </TouchableOpacity>
-                  ))}
-                </ScrollView>
-                {/* <View style={[{ marginTop: "3%" }]}>
-                  <TouchableOpacity
-                    onPress={() => setreferAndEarnBottomsheetVisible(true)}
-                  >
-                    <LinearGradient
-                      start={{ x: 0.0, y: 0.0 }}
-                      end={{ x: 1.0, y: 0.0 }}
-                      colors={["#F0C654", "#F3D678", "#D6BDA6"]}
-                      style={[
-                        Layout.fullWidth,
-                        Layout.paddingForCard,
-                        {
-                          borderRadius: 16,
-                          height: 67,
-                          paddingTop: "2%",
-                        },
-                      ]}
-                    >
-                      <View
+                  </View>
+                ) : null}
+
+                {studentPurchasedProduct.length > 0 ? (
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                    {studentPurchasedProduct?.map((item, i) => (
+                      <TouchableOpacity
+                        key={i}
+                        onPress={() =>
+                          gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct(
+                            item.productId
+                          )
+                        }
                         style={[
-                          Layout.row,
-                          Layout.alignItemsCenter,
-                          Layout.justifyContentBetween,
+                          Layout.fullHeight,
+                          {
+                            backgroundColor: Colors.CardBackgroundColor,
+                            height: 100,
+                            borderRadius: 14,
+                            width: 241,
+                            margin: 12,
+                            marginTop: 6,
+                            paddingBottom: "4%",
+                            marginBottom: 5,
+                            marginLeft: 0,
+                          },
                         ]}
                       >
-                        <Text
-                          style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}
-                        >
-                          Refer & Earn 100 coins
-                        </Text>
-                        <FontAwesome5
-                          name="arrow-right"
-                          color={"black"}
-                          size={20}
-                        />
-                      </View>
-                      <Text
-                        style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}
-                      >
-                        Invite your friends today!
-                      </Text>
-                    </LinearGradient>
-                  </TouchableOpacity>
-                </View> */}
+                        <View style={[Layout.row]}>
+                          <View style={[{ width: "60%" }]}>
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightLarge,
+                                {
+                                  color: Colors.white,
+                                  marginLeft: "8%",
+                                  marginTop: "8%",
+                                },
+                              ]}
+                            >
+                              {item.prop.product.productName}
+                            </Text>
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.streakTextColor,
+                                  top: 5,
+                                  marginLeft: "8%",
+                                },
+                              ]}
+                            >
+                              {item.prop.product.studentTenure} months
+                            </Text>
+                          </View>
+                          <View
+                            style={[
+                              Layout.alignItemsEnd,
+                              { width: "36%", marginTop: "5%" },
+                            ]}
+                          >
+                            <Image
+                              source={{ uri: item.prop.product.imageUrl }}
+                              style={styles.image}
+                            />
+                          </View>
+                        </View>
+                      </TouchableOpacity>
+                    ))}
+                  </ScrollView>
+                ) : (
+                  <View>
+                    <Text
+                      style={[
+                        Fonts.fontWeightTiny,
+                        Fonts.fontWeightLarge,
+                        {
+                          color: Colors.white,
+                          textAlign: "center",
+                          marginTop: "50%",
+                        },
+                      ]}
+                    >
+                      PRODUCT NOT FOUND
+                    </Text>
+                  </View>
+                )}
 
                 <View style={{ marginTop: "6%" }}>
                   {allRecommendedProduct.length > 0 && (

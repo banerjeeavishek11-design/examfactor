@@ -119,7 +119,6 @@ const ChapterWisePreparation = () => {
       {loading ? (
         <View style={styles.loader}>
           <ActivityIndicator size="large" color="white" />
-          {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
         </View>
       ) : (
         <View style={[Layout.paddingForFullScreen]}>
@@ -166,7 +165,7 @@ const ChapterWisePreparation = () => {
                 Layout.display,
               ]}
             >
-              <TouchableOpacity onPress={goToCoinScreen}>
+              {/* <TouchableOpacity onPress={goToCoinScreen}>
                 <View style={styles.coinContainer}>
                   <View style={styles.badge}>
                     <Text style={styles.badgeText}>{coinCount}</Text>
@@ -177,7 +176,7 @@ const ChapterWisePreparation = () => {
                     resizeMode="contain"
                   />
                 </View>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
             </View>
           </View>
           <ScrollView
@@ -403,30 +402,30 @@ const styles = StyleSheet.create({
     height: 1,
     backgroundColor: "#0B0B18",
   },
-  coinContainer: {
-    flexDirection: "column",
-    alignItems: "center",
-  },
-  icon: {
-    width: 28,
-    height: 28,
-    marginTop: "-4%",
-  },
-  badge: {
-    backgroundColor: "#E53777",
-    borderRadius: 12,
-    minWidth: 20,
-    paddingVertical: 2,
-    paddingHorizontal: 6,
-    justifyContent: "center",
-    alignItems: "center",
-    top: "-1%",
-  },
-  badgeText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "white",
-  },
+  // coinContainer: {
+  //   flexDirection: "column",
+  //   alignItems: "center",
+  // },
+  // icon: {
+  //   width: 28,
+  //   height: 28,
+  //   marginTop: "-4%",
+  // },
+  // badge: {
+  //   backgroundColor: "#E53777",
+  //   borderRadius: 12,
+  //   minWidth: 20,
+  //   paddingVertical: 2,
+  //   paddingHorizontal: 6,
+  //   justifyContent: "center",
+  //   alignItems: "center",
+  //   top: "-1%",
+  // },
+  // badgeText: {
+  //   fontSize: 12,
+  //   fontWeight: "600",
+  //   color: "white",
+  // },
   loader: {
     minHeight: "100%",
     display: "flex",

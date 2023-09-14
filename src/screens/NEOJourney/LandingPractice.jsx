@@ -19,7 +19,7 @@ const LandingPractice = () => {
   ] = React.useState(false);
 
   const openCategoryBottomSheet = () => {
-    // setchangeYourCategoryBottomsheetVisible(true);
+    setchangeYourCategoryBottomsheetVisible(true);
   };
 
   const goToCoinScreen = () => {

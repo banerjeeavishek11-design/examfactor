@@ -10,6 +10,7 @@ import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
+import { useNavigation } from "@react-navigation/native";
 import { useRoute } from "@react-navigation/native";
 import Downarrow from "react-native-vector-icons/FontAwesome";
 import Rightarrow from "react-native-vector-icons/AntDesign";
@@ -19,10 +20,7 @@ import { ScrollView } from "react-native-gesture-handler";
 import { CommonButton } from "../../theme";
 import { getProductsByProductId } from "../../services/productService";
 import moment from "moment";
-import { Badge, Provider } from "react-native-paper";
-import HTMLView from "react-native-htmlview";
-import { error } from "console";
-import { useSafeAreaFrame } from "react-native-safe-area-context";
+import { useSelector } from "react-redux";
 
 const buttons = {
   DIAGNOSTIC: {
@@ -71,9 +69,10 @@ const buttons = {
   },
 };
 
-const ProductInfositeAfterEnrolling = ({ navigation }) => {
+const ProductInfositeAfterEnrolling = () => {
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
+  const navigation = useNavigation();
   const [productInfo, setProductInfo] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [coinCount, setCoinCount] = useState(200);
@@ -85,6 +84,10 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
     { id: 2, text: "Completed", active: false },
     { id: 3, text: "In evaluation", active: false },
   ]);
+
+  const getCoinFromRedux = useSelector(
+    (state) => state.coinStore.coinContainer
+  );
 
   useEffect(() => {
     getProductById();
@@ -101,8 +104,28 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
   const goToInstructionsScreen = (element) => {
     let assessmentId = element.assessmentId;
     let assessmentName = element.assessmentName;
-    navigation.navigate("Instructions", { assessmentId, assessmentName,productId });
+    navigation.reset({
+      index: 0,
+      routes: [
+        {
+          name: "Instructions",
+          params: {
+            assessmentId: assessmentId,
+            assessmentName: assessmentName,
+            productId: productId,
+          },
+        },
+      ],
+    });
   };
+
+  const backToDashBoard = () => {
+    navigation.reset({
+      index: 0,
+      routes: [{ name: "AssessmentTab" }],
+    });
+  };
+
 
   const handleClick = (buttonId) => {
     // Update the active state of buttons
@@ -137,7 +160,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
   let allIndiaMockData = productInfo.linkedAssessment?.filter(
     (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
   );
-  // style={{ transform: [{ scaleX: 2 }, { scaleY: 2 }] }}
+
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
@@ -145,7 +168,6 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
         {isLoading ? (
           <View style={styles.loader}>
             <ActivityIndicator size="large" color="white" />
-            {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
           </View>
         ) : (
           <View>
@@ -157,7 +179,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                 { paddingBottom: "4%" },
               ]}
             >
-              <TouchableOpacity onPress={() => navigation.goBack()}>
+              <TouchableOpacity onPress={backToDashBoard}>
                 <View
                   style={[
                     Layout.row,
@@ -169,7 +191,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                     style={{
                       width: 7,
                       height: 11,
-                      // top: -1,
+                      top: -1,
                       tintColor: Colors.streakTextColor,
                     }}
                     source={Images.header.backArrow}
@@ -194,32 +216,18 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                 ]}
               >
                 <TouchableOpacity onPress={goToCoinScreen}>
-                  <View>
-                    <Image
-                      style={{ width: 28, height: 28, marginTop: "20%" }}
-                      source={Images.header.coin}
-                      resizeMode={"contain"}
-                    />
-                    <Badge
-                      style={{
-                        position: "absolute",
-                        top: -1,
-                        height: 17,
-                        width: 27,
-                        right: 0,
-                        backgroundColor: "#E53777",
-                        fontSize: 12,
-                        fontWeight: "600",
-                      }}
-                      visible={coinCount > 0}
-                      size={17}
-                    >
-                      {coinCount}
-                    </Badge>
+                  <View style={styles.badge}>
+                    <Text style={styles.badgeText}>{getCoinFromRedux}</Text>
                   </View>
+                  <Image
+                    style={styles.icon}
+                    source={Images.header.coin}
+                    resizeMode="contain"
+                  />
                 </TouchableOpacity>
               </View>
             </View>
+
             <ScrollView showsVerticalScrollIndicator={false}>
               {productInfo.imageUrl ? (
                 <Image
@@ -228,7 +236,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                   resizeMode={"cover"}
                 />
               ) : null}
-              <View style={{ marginTop: 10 }}>
+              <View style={{ marginTop: 12 }}>
                 <Text
                   style={[
                     Fonts.fontSizeLarge,
@@ -549,7 +557,7 @@ const ProductInfositeAfterEnrolling = ({ navigation }) => {
                           subTitleOpacity={Opacity.opacity}
                           onPress={() => goToInstructionsScreen(ele)}
                         />
-                         {/* <View style={styles.progressBar}></View> */}
+                        {/* <View style={styles.progressBar}></View> */}
                       </View>
                     ))}
                   </View>
@@ -729,7 +737,7 @@ const styles = StyleSheet.create({
   indicatorText: {
     fontSize: 18,
     marginTop: 12,
-    color:'white',
+    color: "white",
   },
   card: {
     borderRadius: 6,
@@ -758,5 +766,24 @@ const styles = StyleSheet.create({
     height: 2,
     backgroundColor: Colors.progressbarBackgroundColor,
     width: "18.4%",
+  },
+  icon: {
+    width: 28,
+    height: 28,
+  },
+  badge: {
+    backgroundColor: "#E53777",
+    borderRadius: 12,
+    minWidth: 20,
+    paddingVertical: 2,
+    paddingHorizontal: 6,
+    justifyContent: "center",
+    alignItems: "center",
+    // top: "-1%",
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "white",
   },
 });
