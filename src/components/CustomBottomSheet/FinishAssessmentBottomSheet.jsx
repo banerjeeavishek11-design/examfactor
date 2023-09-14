@@ -15,13 +15,20 @@ import { Divider } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 import { useDispatch } from "react-redux";
 import { PrimaryGradient } from "../../components";
+import { assessmentSubmit } from "../../services/studentService";
+import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const FinishAssessmentBottomSheet = (props) => {
   const {
     finishAssessmentBottomSheet,
     setFinishAssessmentBottomSheet,
-    goToFinishTestSuccessScreen,
+    // goToFinishTestSuccessScreen,
     sectionQustions,
+    sectionId,
+    answers,
+    assessmentId,
+    productId,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -29,6 +36,39 @@ const FinishAssessmentBottomSheet = (props) => {
   const handleSlideDown = () => {
     setFinishAssessmentBottomSheet(false);
   };
+
+
+  const goToFinishTestSuccessScreen = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    let submitBody = {
+      sectionAnswers: [
+        {
+          sectionId: sectionId,
+          answers,
+        },
+      ],
+    };
+    await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
+      .then((res) => {
+        dispatch(storeAssessmentSubmitData(res.data));
+        navigation.navigate("FinishTestSuccess");
+        answers = [];
+      })
+      .catch((error) => {
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
+        console.log("submitAssessment", error);
+      });
+  };
+
+
+
+
 
   let answered = sectionQustions.filter(
     (ele) => ele.status === "SAVE_AND_NEXT"

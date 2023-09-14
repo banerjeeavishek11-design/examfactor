@@ -207,33 +207,33 @@ const Questions = (props) => {
     return selected !== null;
   };
 
-  const goToFinishTestSuccessScreen = async () => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    let submitBody = {
-      sectionAnswers: [
-        {
-          sectionId: sectionId,
-          answers,
-        },
-      ],
-    };
-    await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
-      .then((res) => {
-        dispatch(storeAssessmentSubmitData(res.data));
-        navigation.navigate("FinishTestSuccess");
-        answers = [];
-      })
-      .catch((error) => {
-        if (error.response.status === 401) {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Login" }],
-          });
-          AsyncStorage.removeItem("accessToken");
-        }
-        console.log("submitAssessment", error);
-      });
-  };
+  // const goToFinishTestSuccessScreen = async () => {
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   let submitBody = {
+  //     sectionAnswers: [
+  //       {
+  //         sectionId: sectionId,
+  //         answers,
+  //       },
+  //     ],
+  //   };
+  //   await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
+  //     .then((res) => {
+  //       dispatch(storeAssessmentSubmitData(res.data));
+  //       navigation.navigate("FinishTestSuccess");
+  //       answers = [];
+  //     })
+  //     .catch((error) => {
+  //       if (error.response.status === 401) {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: "Login" }],
+  //         });
+  //         AsyncStorage.removeItem("accessToken");
+  //       }
+  //       console.log("submitAssessment", error);
+  //     });
+  // };
 
 
   
@@ -275,7 +275,7 @@ const Questions = (props) => {
                 totalDuration={
                   +assessmentInstruction[sectionIndex].timeDuration
                 }
-                goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
+                // goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
               />
             )}
             <View>
@@ -508,8 +508,12 @@ const Questions = (props) => {
         <FinishAssessmentBottomSheet
             finishAssessmentBottomSheet={finishAssessmentBottomSheet}
             setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
-            goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
+            // goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
             sectionQustions={sectionQustions}
+            sectionId={sectionId}
+            answers={answers}
+            assessmentId={assessmentId}
+            productId={productId}
           />
           <QuestionGridBottomSheet
             questionGridBottomSheet={questionGridBottomSheet}

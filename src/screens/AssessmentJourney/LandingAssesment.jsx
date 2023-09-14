@@ -56,7 +56,7 @@ const LandingAssesment = () => {
   useEffect(() => {
     isFocused && getAllProduct();
     isFocused && getAllPurchseProduct();
-    createFilterList();
+    isFocused && createFilterList();
   }, [isFocused]);
 
   useEffect(() => {
@@ -68,6 +68,7 @@ const LandingAssesment = () => {
   useEffect(() => {
     getAllProduct();
   }, [allRecommendedProduct]);
+
 
   let params = {
     active: true,
@@ -114,6 +115,7 @@ const LandingAssesment = () => {
   };
 
   const getAllProduct = async () => {
+    // setIsLoading(true)
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getProductsData(accessToken, params)
       .then((res) => {
