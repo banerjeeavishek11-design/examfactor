@@ -13,8 +13,7 @@ const Timer = ({ totalDuration,goToFinishTestSuccessScreen, }) => {
           if (minutes === 0) {
             if (hours === 0) {
               clearInterval(interval); // Stop the timer
-              
-              // goToFinishTestSuccessScreen() // submitFuncationCall
+              goToFinishTestSuccessScreen() // submitFuncationCall
 
             } else {
               setHours(hours - 1);

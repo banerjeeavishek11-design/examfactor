@@ -9,6 +9,7 @@ import {
   Image,
   ScrollView,
   ActivityIndicator,
+  Alert
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -55,6 +56,7 @@ const ReferandearnBottomsheet = (props) => {
       })
       .catch((error) => {
         console.log("consolefromCategoryforallgoal", error);
+        Alert.alert('Network Error', error.message);
         if (error.response.status === 401) {
           navigation.reset({
             index: 0,

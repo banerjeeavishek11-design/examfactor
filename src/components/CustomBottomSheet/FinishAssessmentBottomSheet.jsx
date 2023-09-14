@@ -5,6 +5,7 @@ import {
   Modal,
   TouchableOpacity,
   Image,
+  Alert,
 } from "react-native";
 import React from "react";
 // import { TouchableOpacity } from "react-native-gesture-handler";
@@ -23,13 +24,14 @@ const FinishAssessmentBottomSheet = (props) => {
   const {
     finishAssessmentBottomSheet,
     setFinishAssessmentBottomSheet,
-    // goToFinishTestSuccessScreen,
+    goToFinishTestSuccessScreen,
     sectionQustions,
-    sectionId,
-    answers,
-    assessmentId,
-    productId,
+    // sectionId,
+    // answers,
+    // assessmentId,
+    // productId,
   } = props;
+  // console.log("answers",answers)
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const dispatch = useDispatch();
@@ -37,38 +39,39 @@ const FinishAssessmentBottomSheet = (props) => {
     setFinishAssessmentBottomSheet(false);
   };
 
-
-  const goToFinishTestSuccessScreen = async () => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    let submitBody = {
-      sectionAnswers: [
-        {
-          sectionId: sectionId,
-          answers,
-        },
-      ],
-    };
-    await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
-      .then((res) => {
-        dispatch(storeAssessmentSubmitData(res.data));
-        navigation.navigate("FinishTestSuccess");
-        answers = [];
-      })
-      .catch((error) => {
-        if (error.response.status === 401) {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Login" }],
-          });
-          AsyncStorage.removeItem("accessToken");
-        }
-        console.log("submitAssessment", error);
-      });
-  };
-
-
-
-
+  // const goToFinishTestSuccessScreen = async () => {
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   let submitBody = {
+  //     sectionAnswers: [
+  //       {
+  //         sectionId: sectionId,
+  //         answers,
+  //       },
+  //     ],
+  //   };
+  //   await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
+  //     .then((res) => {
+  //       dispatch(storeAssessmentSubmitData(res.data));
+  //       navigation.navigate("FinishTestSuccess");
+  //       answers = [];
+  //     })
+  //     .catch((error) => {
+  //       console.log("submitAssessment", error);
+  //       if (error.response.status === 401) {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: "Login" }],
+  //         });
+  //         Alert.alert("Network issue", "Please log in again");
+  //         AsyncStorage.removeItem("accessToken");
+  //       } else {
+  //         Alert.alert(
+  //           "Error",
+  //           "An error occurred while submitting the assessment"
+  //         );
+  //       }
+  //     });
+  // };
 
   let answered = sectionQustions.filter(
     (ele) => ele.status === "SAVE_AND_NEXT"

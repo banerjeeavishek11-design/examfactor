@@ -341,7 +341,7 @@ const Home = () => {
               </Text>
             </View>
             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-              <View style={[{ width: "68%" }]}>
+              <View style={[{ width: "65%" }]}>
                 <Text
                   style={[
                     Fonts.fontSizeLarge,
@@ -370,11 +370,11 @@ const Home = () => {
                   earn a discount coupon
                 </Text>
               </View>
-              <View style={[{ width: "35%" }]}>
-                <TouchableOpacity
+              <View style={[{ width: "32%" }]}>
+                {/* <TouchableOpacity
                   style={[styles.button]}
                   onPress={() => navigation.navigate("")}
-                >
+                > */}
                   <PrimaryGradient styleProp={[styles.button]}>
                     <Text
                       style={[
@@ -383,10 +383,10 @@ const Home = () => {
                         { color: Colors.homeScreenSmallBtnText },
                       ]}
                     >
-                      START
+                      Coming Soon
                     </Text>
                   </PrimaryGradient>
-                </TouchableOpacity>
+                {/* </TouchableOpacity> */}
               </View>
             </View>
           </View>

@@ -12,6 +12,7 @@
   import AsyncStorage from "@react-native-async-storage/async-storage";
   import { TouchableOpacity } from "react-native-gesture-handler";
   import { Linking } from "react-native";
+  import { Colors, Opacity } from "../../theme/Variables";
 
   
   const { width } = Dimensions.get("window");
@@ -94,11 +95,23 @@
           <Image
            source={item.source}
             style={{
-              height:210,
+              height: 120,
               width: "100%",
               borderRadius: 14,
+              borderBottomLeftRadius: 0,
+              borderBottomRightRadius: 0,
             }}
           />
+        </View>
+        <View style={[{ width: "100%", padding: "4%",backgroundColor:Colors.CardBackgroundColor,borderBottomLeftRadius:14,borderBottomRightRadius:14 }]}>
+          <Text style={[{ color: "#96A7AF", fontSize: 12, fontWeight: "400" }]}>
+            {item.duration}
+          </Text>
+          <View style={{ width: "80%", marginTop: "3%" }}>
+            <Text style={[{ color: "white", fontSize: 14, fontWeight: "700" }]}>
+              {item.text}
+            </Text>
+          </View>
         </View>
       </TouchableOpacity>
     );
@@ -160,17 +173,23 @@
       source: require('../../theme/assets/images/blog1.jpg'),
       type: "image",
       url: "https://www.examfactor.com/blog/Unlocking-the-Potential.html",
+      duration:'3 day to go',
+      text:'Unlocking the Potential: The Importance of Olympiads and NTSE Exams for Class 10th Students'
     },
     {
       id: 1,
       source: require('../../theme/assets/images/blog2.jpg'),
       type: "image",
       url: "https://www.examfactor.com/blog/A-Roadmap-to-Crack-the-CUET-2024-with-ExamFactor.html",
+      duration:'3 day to go',
+      text:'A Roadmap to Crack the CUET 2024 with ExamFactor'
     },
     {
       id: 1,
       source: require('../../theme/assets/images/blog3.jpg'),
       type: "image",
       url: "https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html",
+      duration:'3 day to go',
+      text:'Bouncing Back: A Guide for Class 12 Students Reappearing in the CUET Examination 2024'
     },
   ];

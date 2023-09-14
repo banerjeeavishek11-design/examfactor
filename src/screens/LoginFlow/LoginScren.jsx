@@ -534,6 +534,7 @@ const Loginscreen = () => {
                 Layout.row,
                 {
                   marginTop: "10%",
+                  width:'97%',
                   justifyContent: "center",
                   alignItems: "center",
                 },
@@ -541,7 +542,7 @@ const Loginscreen = () => {
             >
               <Text
                 style={[
-                  Fonts.fontSizeTiny,
+                  Fonts.fontSizeSmall,
                   Fonts.fontWeightSmall,
                   {
                     color: Colors.white,
@@ -555,7 +556,7 @@ const Loginscreen = () => {
               <TouchableOpacity style={{ marginLeft: "2%" }}>
                 <Text
                   style={[
-                    Fonts.fontSizeTiny,
+                    Fonts.fontSizeSmall,
                     { color: Colors.buttonTextColor },
                   ]}
                 >
@@ -564,7 +565,7 @@ const Loginscreen = () => {
               </TouchableOpacity>
               <Text
                 style={[
-                  Fonts.fontSizeTiny,
+                  Fonts.fontSizeSmall,
                   { color: Colors.white, marginRight: "2%" },
                 ]}
               >
@@ -573,7 +574,7 @@ const Loginscreen = () => {
               <TouchableOpacity>
                 <Text
                   style={[
-                    Fonts.fontSizeTiny,
+                    Fonts.fontSizeSmall,
                     { color: Colors.buttonTextColor },
                   ]}
                 >

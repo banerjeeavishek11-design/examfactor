@@ -36,7 +36,8 @@ import { Button, Snackbar } from "react-native-paper";
 import { PrimaryGradient } from "../../components";
 
 let sectionId;
-let questionId;
+// let allSectionsQuestions = []
+let allSectionAnswers = []
 let answers = [];
 const Questions = (props) => {
   const { Images, Fonts, Layout } = useTheme();
@@ -44,7 +45,6 @@ const Questions = (props) => {
   const dispatch = useDispatch();
   const { modalVisible, assessmentId, productId } = props;
   const [selected, setSelected] = useState(null);
-  const [getOption, setGetOption] = useState();
   const [sectionIndex, setSectionIndex] = useState(0);
   const [sectionQustions, setSectionQuestions] = useState();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -54,6 +54,7 @@ const Questions = (props) => {
   const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] =
     useState(false);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
+  const [questionAfterAddProperty,setQuestionAfterAddProperty] = useState ([]);
   const [visible, setVisible] = React.useState(true);
   const [clickedButton, setClickedButton] = useState(null);
 
@@ -85,22 +86,28 @@ const Questions = (props) => {
     getAssessmentInstructionById();
   }, []);
 
+  useEffect(() => {}, [selected]);
   /// for setsection question index
   useEffect(() => {
     if (assessmentInstruction && assessmentInstruction.length) {
       setSectionQuestions(assessmentInstruction[sectionIndex].questions);
       sectionId = assessmentInstruction[sectionIndex].sectionName;
     }
-    console.log("assessmentInstruction", assessmentInstruction);
   }, [assessmentInstruction]);
 
   useEffect(() => {
+    // allSectionsQuestions=[]
     if (sectionIndex < assessmentInstruction.length) {
       setSectionQuestions(assessmentInstruction[sectionIndex].questions);
+      let allSectionsQuestionsAfterAddProperty = assessmentInstruction[sectionIndex].questions.map((ques)=>{
+        let obj = {questionId:ques.id,answers:[],visited:false,marked:false,timeSpent:0}
+        return obj;
+      })
+      let sectionQuestionsObj = {sectionId:sectionId,answers:[...allSectionsQuestionsAfterAddProperty]}
+      setQuestionAfterAddProperty(sectionQuestionsObj)
     }
-  }, [sectionIndex]);
-
-  useEffect(() => {}, [selected]);
+    console.log('callagain')
+  }, [sectionIndex,assessmentInstruction]);
 
   //getSectionQuestionsApi
   const getAssessmentInstructionById = async () => {
@@ -164,20 +171,30 @@ const Questions = (props) => {
     const updatedSectionQuestions = [...sectionQustions];
     updatedSectionQuestions[currentQuestionIndex].status = status;
     setSectionQuestions(updatedSectionQuestions);
-    let answerObj = {
-      questionId: sectionQustions[currentQuestionIndex].id,
-      answers: [selected],
-    };
-    answers.push(answerObj);
+    if(status === "MARK_FOR_REVIEW_AND_NEXT"){
+      questionAfterAddProperty.answers[currentQuestionIndex].answers=[selected];
+      questionAfterAddProperty.answers[currentQuestionIndex].visited=true;
+      questionAfterAddProperty.answers[currentQuestionIndex].marked=true
+      setQuestionAfterAddProperty(questionAfterAddProperty)
+   }else {
+  questionAfterAddProperty.answers[currentQuestionIndex].answers=[selected];
+  questionAfterAddProperty.answers[currentQuestionIndex].visited=true;
+  questionAfterAddProperty.answers[currentQuestionIndex].marked=false
+  setQuestionAfterAddProperty(questionAfterAddProperty)
+}
+
+    // let answerObj = {
+    //   questionId: sectionQustions[currentQuestionIndex].id,
+    //   answers: [selected],
+    // };
+
+    // answers.push(answerObj);
+    if((sectionQustions.length - 1) == currentIndex){
+      setCurrentQuestionIndex(currentIndex);
+    }else{
     setCurrentQuestionIndex(currentIndex + 1);
-    setClickedButton(status);
-    if (status === "SaveAndMarkForReview") {
-      // Handle Save & Mark for Review button click
-    } else if (status === "MarkForReviewAndNext") {
-      // Handle Mark for Review & Next button click
-    } else if (status === "SaveAndNext") {
-      // Handle Save & Next button click
     }
+    setClickedButton(status);
     setSelected(null);
   };
 
@@ -192,6 +209,8 @@ const Questions = (props) => {
         "NOt_Answered";
       setSectionQuestions(updatedSectionQuestionsForNotAnswered);
     }
+    // console.log('answeress',currentQuestionIndex,index)
+    questionAfterAddProperty.answers[index].answers.length != 0 ? handleClick(questionAfterAddProperty.answers[index].answers[0]) : null
     setCurrentQuestionIndex(index);
   };
   //OptionSelected
@@ -201,39 +220,36 @@ const Questions = (props) => {
   //answerBottonBorderColor
   const isRadioSelected = (value) => {
     return selected === value;
+   
   };
   //enableDisable
   const isCheckAnswerEnabled = () => {
     return selected !== null;
   };
 
-  // const goToFinishTestSuccessScreen = async () => {
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   let submitBody = {
-  //     sectionAnswers: [
-  //       {
-  //         sectionId: sectionId,
-  //         answers,
-  //       },
-  //     ],
-  //   };
-  //   await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
-  //     .then((res) => {
-  //       dispatch(storeAssessmentSubmitData(res.data));
-  //       navigation.navigate("FinishTestSuccess");
-  //       answers = [];
-  //     })
-  //     .catch((error) => {
-  //       if (error.response.status === 401) {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: "Login" }],
-  //         });
-  //         AsyncStorage.removeItem("accessToken");
-  //       }
-  //       console.log("submitAssessment", error);
-  //     });
-  // };
+  const goToFinishTestSuccessScreen = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    allSectionAnswers.push(questionAfterAddProperty)
+    let submitBody = {
+      sectionAnswers:allSectionAnswers 
+    };
+    await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
+      .then((res) => {
+        dispatch(storeAssessmentSubmitData(res.data));
+        navigation.navigate("FinishTestSuccess");
+        answers = [];
+      })
+      .catch((error) => {
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
+        console.log("submitAssessment", error);
+      });
+  };
 
 
   
@@ -275,7 +291,7 @@ const Questions = (props) => {
                 totalDuration={
                   +assessmentInstruction[sectionIndex].timeDuration
                 }
-                // goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
+                goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
               />
             )}
             <View>
@@ -443,7 +459,7 @@ const Questions = (props) => {
               );
             })}
 
-          {sectionQustions &&
+          {sectionQustions && sectionQustions.length > currentQuestionIndex && 
             sectionQustions[currentQuestionIndex].optionChoices.map((item,index) =>{
                   return (
                     <TouchableOpacity
@@ -508,7 +524,7 @@ const Questions = (props) => {
         <FinishAssessmentBottomSheet
             finishAssessmentBottomSheet={finishAssessmentBottomSheet}
             setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
-            // goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
+            goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
             sectionQustions={sectionQustions}
             sectionId={sectionId}
             answers={answers}
