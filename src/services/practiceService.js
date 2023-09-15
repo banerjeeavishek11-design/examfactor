@@ -12,6 +12,9 @@ export const chaptersList = async (token, subjectId) => {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
+      params: {
+        active: true,
+      },
     }
   );
 };
@@ -23,6 +26,9 @@ export const topicsList = async (token, subjectId, unitId, chapterId) => {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
+      },
+      params: {
+        active: true,
       },
     }
   );
@@ -54,6 +60,7 @@ export const chapterProgress = async (
       size: 1,
       page: 0,
       sort: "rowCreatedDate dsc",
+      active: true,
     },
   });
 };
@@ -82,6 +89,9 @@ export const questionList = async (
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
+      params: {
+        active: true,
+      },
     }
   );
 };
@@ -96,6 +106,7 @@ export const resumeQuestion = async (token, practiceId) => {
       },
       params: {
         action: "resume",
+        active: true,
       },
     }
   );
@@ -112,6 +123,7 @@ export const verifyAnswer = async (token, practiceId, action, update) => {
       },
       params: {
         action,
+        active: true,
       },
     }
   );

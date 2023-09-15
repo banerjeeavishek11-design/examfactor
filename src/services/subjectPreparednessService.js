@@ -7,5 +7,8 @@ export const subjectPreparednessList = async (token) => {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
+    params: {
+      active: true,
+    },
   });
 };
