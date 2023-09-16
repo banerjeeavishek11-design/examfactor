@@ -76,8 +76,7 @@ const DiagnosticAssessment = () => {
     styles: {
       "#formula": {
         color: "white",
-        fontFamily: "Poppins-SemiBold",
-        fontSize: 24,
+        "font-family": "Poppins-SemiBold",
       },
     },
     jax: ["input/MathML"],
@@ -85,7 +84,6 @@ const DiagnosticAssessment = () => {
   const mathjaxStyles = {
     mathjaxContainer: {
       backgroundColor: "transparent",
-      fontFamily: "Poppins-SemiBold",
     },
   };
 
@@ -802,7 +800,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderWidth: 1,
     width: "100%",
-    height: 50,
+    height: "auto",
+    minHeight: 50,
     borderRadius: 10,
     margin: 6,
     marginLeft: 0,

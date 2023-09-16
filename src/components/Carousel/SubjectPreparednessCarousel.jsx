@@ -59,7 +59,7 @@ const { width } = Dimensions.get("window");
 const ITEM_LENGTH = width * 0.92;
 
 const SubjectPreparednessCarousel = () => {
-  const isFocused = useIsFocused();
+  // const isFocused = useIsFocused();
   const [subjectData, setSubjectData] = React.useState([]);
   const [loader, setLoader] = React.useState(true);
   const [selectedIndex, setSelectedIndex] = React.useState(0);
@@ -70,8 +70,8 @@ const SubjectPreparednessCarousel = () => {
   const { Layout } = useTheme();
 
   React.useEffect(() => {
-    isFocused && getSubjectPreparednessList();
-  }, [isFocused]);
+    getSubjectPreparednessList();
+  }, []);
 
   const getSubjectPreparednessList = async () => {
     setLoader(true);
