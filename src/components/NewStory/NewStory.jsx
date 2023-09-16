@@ -181,7 +181,7 @@ const avatars = [
   },
 ];
 
-const NewStory = () => {
+const NewStory = ({ refresh }) => {
   // const isFocused = useIsFocused();
   const [seenStories, setSeenStories] = useState(new Set());
   const [allStoriesSeen, setAllStoriesSeen] = useState(false);
@@ -194,6 +194,9 @@ const NewStory = () => {
   useEffect(() => {
     loadStories();
   }, []);
+  useEffect(() => {
+    if (refresh) loadStories();
+  }, [refresh]);
 
   const loadStories = async () => {
     setLoader(true);

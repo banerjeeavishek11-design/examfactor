@@ -10,6 +10,7 @@ import {
   ImageBackground,
   Animated,
   Easing,
+  RefreshControl,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -66,6 +67,15 @@ const Home = () => {
     (state) => state.coinStore.coinContainer
   );
 
+  const [refreshing, setRefreshing] = React.useState(false);
+
+  const onRefresh = React.useCallback(() => {
+    setRefreshing(true);
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 2000);
+  }, []);
+
   useEffect(() => {
     getCouponDetailsByToken();
     getDayStreakDetailsByToken();
@@ -74,6 +84,13 @@ const Home = () => {
   useEffect(() => {
     startTextAnimation();
   }, []);
+
+  useEffect(() => {
+    if (refreshing) {
+      getCouponDetailsByToken();
+      getDayStreakDetailsByToken();
+    }
+  }, [refreshing]);
 
   const startTextAnimation = () => {
     Animated.timing(fadeAnim, {
@@ -89,8 +106,8 @@ const Home = () => {
   };
 
   let params = {
-    page:0,
-    size:10,
+    page: 0,
+    size: 10,
     active: true,
     categoryId: selectedGoals[0].categoryName,
     examId: selectedGoals[0].exams[0].examId,
@@ -111,7 +128,7 @@ const Home = () => {
 
   const getCouponDetailsByToken = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await getCouponDetails(accessToken,params)
+    await getCouponDetails(accessToken, params)
       .then((res) => {
         setCouponsDetails(res.data.content);
       })
@@ -154,10 +171,14 @@ const Home = () => {
           openCategoryBottomSheet={openCategoryBottomSheet}
         />
       </View>
-      <ScrollView>
+      <ScrollView
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+      >
         <View style={[Layout.paddingForFullScreen, { paddingBottom: "15%" }]}>
           <View>
-            <NewStory />
+            <NewStory refresh={refreshing} />
           </View>
           <View
             style={[
@@ -200,7 +221,7 @@ const Home = () => {
           </View>
 
           <View style={{ marginTop: "6%", alignItems: "center" }}>
-            <SubjectDetailsCarousel />
+            <SubjectDetailsCarousel refresh={refreshing} />
           </View>
           <View
             style={[
@@ -242,7 +263,7 @@ const Home = () => {
             </TouchableOpacity> */}
           </View>
           <View>
-            <SubjectPreparednessCarousel />
+            <SubjectPreparednessCarousel refresh={refreshing} />
           </View>
           {/* <View
             style={[
@@ -385,17 +406,17 @@ const Home = () => {
                   style={[styles.button]}
                   onPress={() => navigation.navigate("")}
                 > */}
-                  <PrimaryGradient styleProp={[styles.button]}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.homeScreenSmallBtnText },
-                      ]}
-                    >
-                      Coming Soon
-                    </Text>
-                  </PrimaryGradient>
+                <PrimaryGradient styleProp={[styles.button]}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.homeScreenSmallBtnText },
+                    ]}
+                  >
+                    Coming Soon
+                  </Text>
+                </PrimaryGradient>
                 {/* </TouchableOpacity> */}
               </View>
             </View>
@@ -831,7 +852,7 @@ const Home = () => {
             TESTIMONIALS
           </Text>
           <View style={{ marginTop: "2%" }}>
-            <TestimonialsCarousel rating={rating} />
+            <TestimonialsCarousel rating={rating} refresh={refreshing} />
           </View>
 
           <View
@@ -900,7 +921,6 @@ const Home = () => {
         changeYourCategoryBottomsheetVisible={
           changeYourCategoryBottomsheetVisible
         }
-
         text={"Change your goal"}
       />
     </View>
