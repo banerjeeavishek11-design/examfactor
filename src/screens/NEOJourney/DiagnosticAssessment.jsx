@@ -392,11 +392,11 @@ const DiagnosticAssessment = () => {
                   Layout.justifyContentBetween,
                   Layout.row,
                   {
-                    width: "55%",
+                    width: "57%",
                     height: "auto",
                     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                     borderRadius: 16,
-                    padding: 10,
+                    padding: 8,
                   },
                 ]}
               >

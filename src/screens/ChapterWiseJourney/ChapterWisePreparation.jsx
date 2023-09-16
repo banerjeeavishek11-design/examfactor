@@ -26,15 +26,18 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 const ChapterWisePreparation = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState();
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
   const [mainChapList, setMainChapList] = useState();
   const [chapterList, setChapterList] = useState();
   const [loading, setLoading] = useState(true);
   const routeParams = useRoute().params;
+
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+  const getCoinFromRedux = useSelector(
+    (state) => state.coinStore.coinContainer
   );
   const [selectedSubject, setSelectedSubject] = useState();
   const scrollViewRef = useRef(null);
@@ -164,7 +167,7 @@ const ChapterWisePreparation = () => {
             <TouchableOpacity onPress={goToCoinScreen}>
               <View style={styles.coinContainer}>
                 <View style={styles.badge}>
-                  <Text style={styles.badgeText}>{coinCount}</Text>
+                  <Text style={styles.badgeText}>{getCoinFromRedux}</Text>
                 </View>
                 <Image
                   style={styles.icon}

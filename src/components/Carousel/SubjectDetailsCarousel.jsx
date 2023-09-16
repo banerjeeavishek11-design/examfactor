@@ -176,8 +176,10 @@ const SubjectDetailsCarousel = () => {
   }, []);
 
   let params = {
+    page:0,
+    size:10,
     active: true,
-    catagoryCode: selectedGoals[0].categoryName,
+    categoryId: selectedGoals[0].categoryName,
     examId: selectedGoals[0].exams[0].examId,
     carouselType: "IMAGE",
     displayStatus: "ACTIVE",

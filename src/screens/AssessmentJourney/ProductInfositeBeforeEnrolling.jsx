@@ -22,6 +22,7 @@ import HTMLView from "react-native-htmlview";
 import { Badge } from "react-native-paper";
 import { object } from "yup";
 import { PrimaryGradient } from "../../components";
+import { useSelector } from "react-redux";
 
 const buttons = {
   Frequently_Asked_Question: {
@@ -55,6 +56,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const [isLoading, setIsLoading] = useState(true);
   const { productId } = route.params;
   const launchDate = moment(productInfo.launchDate).format("LL");
+
+  const getCoinFromRedux = useSelector(
+    (state) => state.coinStore.coinContainer
+  );
 
   useEffect(() => {
     getProductById();
@@ -180,43 +185,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             </View>
           </View> */}
 
-          <View
-            style={[
-              Layout.rowHCenter,
-              Layout.justifyContentBetween,
-              Layout.display,
-              { paddingBottom: "4%" },
-            ]}
-          >
-            <TouchableOpacity onPress={() => navigation.goBack(productId)}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: "flex" },
-                ]}
-              >
-                <Image
-                  style={{
-                    width: 7,
-                    height: 11,
-                    top: -1,
-                    tintColor: Colors.streakTextColor,
-                  }}
-                  source={Images.header.backArrow}
-                  resizeMode={"contain"}
-                />
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: "7%" },
-                  ]}
-                >
-                  Back
-                </Text>
-              </View>
-            </TouchableOpacity>
+          <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
                 Layout.rowHCenter,
@@ -224,19 +193,55 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 Layout.display,
               ]}
             >
-              <TouchableOpacity onPress={goToCoinScreen}>
-                <View style={styles.badge}>
-                  <Text style={styles.badgeText}>{getCoinFromRedux}</Text>
+              <TouchableOpacity onPress={() => navigation.goBack(productId)}>
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { display: "flex" },
+                  ]}
+                >
+                  <Image
+                    style={{
+                      width: 7,
+                      height: 11,
+                      top: -1,
+                      tintColor: Colors.streakTextColor,
+                    }}
+                    source={Images.header.backArrow}
+                    resizeMode={"contain"}
+                  />
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.streakTextColor, marginLeft: "7%" },
+                    ]}
+                  >
+                    Back
+                  </Text>
                 </View>
-                <Image
-                  style={styles.icon}
-                  source={Images.header.coin}
-                  resizeMode="contain"
-                />
               </TouchableOpacity>
+              <View
+                style={[
+                  Layout.rowHCenter,
+                  Layout.justifyContentBetween,
+                  Layout.display,
+                ]}
+              >
+                <TouchableOpacity onPress={goToCoinScreen}>
+                  <View style={styles.badge}>
+                    <Text style={styles.badgeText}>{getCoinFromRedux}</Text>
+                  </View>
+                  <Image
+                    style={styles.icon}
+                    source={Images.header.coin}
+                    resizeMode="contain"
+                  />
+                </TouchableOpacity>
+              </View>
             </View>
           </View>
-
           <ScrollView showsVerticalScrollIndicator={false}>
             <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
               {productInfo.imageUrl ? (

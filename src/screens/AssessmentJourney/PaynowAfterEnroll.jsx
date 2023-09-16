@@ -10,7 +10,9 @@ import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useRoute } from "@react-navigation/native";
+import Ionicons from "react-native-vector-icons/Ionicons";
 import { useNavigation } from "@react-navigation/native";
+import { useSelector } from "react-redux";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Badge } from "react-native-paper";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -29,6 +31,10 @@ const PaynowAfterEnroll = () => {
   const [isChecked, setIsChecked] = useState(false);
   const [productInfo, setProductInfo] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  const getCoinFromRedux = useSelector(
+    (state) => state.coinStore.coinContainer
+  );
 
   useEffect(() => {
     getProductById();
@@ -61,41 +67,41 @@ const PaynowAfterEnroll = () => {
       });
   };
 
-  const goToProductInfositeAfterEnrollment = async (orderDetails) => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    await saveOrdersAfterPay(accessToken, orderDetails)
-      .then((res) => {
-        savePurchasedProductAfterPay(accessToken, res.data.id);
-        console.log("51", res.data.id);
-      })
-      .catch((error) => {
-        console.log("saveOrdersAfterPay", error);
-        if (error.response.status === 401) {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Login" }],
-          });
-          AsyncStorage.removeItem("accessToken");
-        }
-      });
-  };
+  // const goToProductInfositeAfterEnrollment = async (orderDetails) => {
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   await saveOrdersAfterPay(accessToken, orderDetails)
+  //     .then((res) => {
+  //       savePurchasedProductAfterPay(accessToken, res.data.id);
+  //       console.log("51", res.data.id);
+  //     })
+  //     .catch((error) => {
+  //       console.log("saveOrdersAfterPay", error);
+  //       if (error.response.status === 401) {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: "Login" }],
+  //         });
+  //         AsyncStorage.removeItem("accessToken");
+  //       }
+  //     });
+  // };
 
-  const savePurchasedProductAfterPay = async (token, orderId) => {
-    await savePurchaseProduct(token, orderId)
-      .then((response) => {
-        navigation.navigate("ProductInfositeAfterEnroll", { productId });
-      })
-      .catch((error) => {
-        console.log("savePurchasedProductAfterPay", error);
-        if (error.response.status === 401) {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Login" }],
-          });
-          AsyncStorage.removeItem("accessToken");
-        }
-      });
-  };
+  // const savePurchasedProductAfterPay = async (token, orderId) => {
+  //   await savePurchaseProduct(token, orderId)
+  //     .then((response) => {
+  //       navigation.navigate("ProductInfositeAfterEnroll", { productId });
+  //     })
+  //     .catch((error) => {
+  //       console.log("savePurchasedProductAfterPay", error);
+  //       if (error.response.status === 401) {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: "Login" }],
+  //         });
+  //         AsyncStorage.removeItem("accessToken");
+  //       }
+  //     });
+  // };
 
   return (
     <View style={[Layout.container]}>
@@ -104,7 +110,7 @@ const PaynowAfterEnroll = () => {
           <ActivityIndicator size="large" color="white" />
         </View>
       ) : (
-        <View style={{flex:1}}>
+        <View style={{ flex: 1 }}>
           <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
@@ -149,31 +155,24 @@ const PaynowAfterEnroll = () => {
                   Layout.display,
                 ]}
               >
-                <TouchableOpacity onPress={goToCoinScreen}>
-                  <View>
+                <View
+                  style={[
+                    Layout.rowHCenter,
+                    Layout.justifyContentBetween,
+                    Layout.display,
+                  ]}
+                >
+                  <TouchableOpacity onPress={goToCoinScreen}>
+                    <View style={styles.badge}>
+                      <Text style={styles.badgeText}>{getCoinFromRedux}</Text>
+                    </View>
                     <Image
-                      style={{ width: 28, height: 28, marginTop: "20%" }}
+                      style={styles.icon}
                       source={Images.header.coin}
-                      resizeMode={"contain"}
+                      resizeMode="contain"
                     />
-                    <Badge
-                      style={{
-                        position: "absolute",
-                        top: -1,
-                        height: 17,
-                        width: 27,
-                        right: 0,
-                        backgroundColor: "#E53777",
-                        fontSize: 12,
-                        fontWeight: "600",
-                      }}
-                      visible={coinCount > 0}
-                      size={17}
-                    >
-                      {coinCount}
-                    </Badge>
-                  </View>
-                </TouchableOpacity>
+                  </TouchableOpacity>
+                </View>
               </View>
             </View>
             <Text
@@ -212,22 +211,24 @@ const PaynowAfterEnroll = () => {
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.white, opacity: Opacity.opacity },
+                    {
+                      color: Colors.white,
+                      opacity: Opacity.opacity,
+                      width: "85%",
+                    },
                   ]}
                 >
                   {productInfo.productName}
                 </Text>
-                <TouchableOpacity onPress={() => navigation.goBack()}>
-                  <Text
-                    style={[
-                      Fonts.fontWeightTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.buttonTextColor, marginRight: 5 },
-                    ]}
-                  >
-                    ₹ {Math.floor(productInfo.totalPrice)}
-                  </Text>
-                </TouchableOpacity>
+                <Text
+                  style={[
+                    Fonts.fontWeightTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.buttonTextColor, marginRight: 5 },
+                  ]}
+                >
+                  ₹ {Math.floor(productInfo.totalPrice)}
+                </Text>
               </View>
             </View>
             <Text
@@ -254,7 +255,7 @@ const PaynowAfterEnroll = () => {
                   marginTop: "3%",
                 },
               ]}
-              onPress={() =>navigation.navigate('CouponsScreen')}
+              onPress={() => navigation.navigate("CouponsScreen")}
             >
               <View
                 style={[
@@ -281,11 +282,6 @@ const PaynowAfterEnroll = () => {
                   </Text>
                 </View>
                 <TouchableOpacity>
-                  {/* <Image
-                style={{ width: 16, height: 16 }}
-                source={Images.loginScreenImage.rightArrow}
-                resizeMode={"contain"}
-              /> */}
                   <AntDesign name="right" size={16} color="white" />
                 </TouchableOpacity>
               </View>
@@ -431,18 +427,18 @@ const PaynowAfterEnroll = () => {
                   Layout.justifyContentCenter,
                   { backgroundColor: Colors.buttonBackgroundColor },
                 ]}
-                onPress={() =>
-                  goToProductInfositeAfterEnrollment({
-                    couponId: "",
-                    orderItems: [
-                      {
-                        type: "products",
-                        id: productInfo.id,
-                        quantity: 1,
-                      },
-                    ],
-                  })
-                }
+                // onPress={() =>
+                //   goToProductInfositeAfterEnrollment({
+                //     couponId: "",
+                //     orderItems: [
+                //       {
+                //         type: "products",
+                //         id: productInfo.id,
+                //         quantity: 1,
+                //       },
+                //     ],
+                //   })
+                // }
               >
                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
                   PAY NOW
@@ -505,5 +501,24 @@ const styles = StyleSheet.create({
     paddingRight: 20,
     alignItems: "center",
     justifyContent: "center",
+  },
+  icon: {
+    width: 28,
+    height: 28,
+  },
+  badge: {
+    backgroundColor: "#E53777",
+    borderRadius: 12,
+    minWidth: 20,
+    paddingVertical: 2,
+    paddingHorizontal: 6,
+    justifyContent: "center",
+    alignItems: "center",
+    // top: "-1%",
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "white",
   },
 });

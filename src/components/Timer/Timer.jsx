@@ -4,9 +4,10 @@ import { useNavigation } from "@react-navigation/native";
 
 const Timer = ({ totalDuration,goToFinishTestSuccessScreen, }) => {
   const [hours, setHours] = useState(0);
-  const [minutes, setMinutes] = useState(totalDuration);
-  const [seconds, setSeconds] = useState(0);
+  const [minutes, setMinutes] = useState(0);
+  const [seconds, setSeconds] = useState(20);
   const navigation = useNavigation();
+
   useEffect(() => {
       const interval = setInterval(() => {
         if (seconds === 0) {
@@ -14,6 +15,7 @@ const Timer = ({ totalDuration,goToFinishTestSuccessScreen, }) => {
             if (hours === 0) {
               clearInterval(interval); // Stop the timer
               goToFinishTestSuccessScreen() // submitFuncationCall
+              console.log('timercalled')
 
             } else {
               setHours(hours - 1);

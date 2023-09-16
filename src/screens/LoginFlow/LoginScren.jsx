@@ -50,14 +50,14 @@ const Loginscreen = () => {
   };
 
   const config = {
-    issuer: "http://43.204.250.113:8080/realms/exam-factor",
-    clientId: "ef-mobile-client",
-    redirectUrl: "com.examfactor://home",
+    issuer: "https://identity.dev.examfactor.co/realms/exam-factor",
+    clientId: "lms-client",
+    redirectUrl: "examfactor://home",
     scopes: ["openid", "profile"],
-    dangerouslyAllowInsecureHttpRequests: true,
+    // dangerouslyAllowInsecureHttpRequests: true,
   };
 
-  const loginSubmit = async (data) => {
+  const loginSubmit = async () => {
     setIsLoading(true);
     // if (loginMode === "Mobile") {
     //   console.log({

@@ -59,7 +59,9 @@ const Home = () => {
     "1024 tests attempted by learns in last 90 days",
     "1500 subscriptions sold in last 90 days",
   ];
-
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
@@ -86,6 +88,14 @@ const Home = () => {
     });
   };
 
+  let params = {
+    page:0,
+    size:10,
+    active: true,
+    categoryId: selectedGoals[0].categoryName,
+    examId: selectedGoals[0].exams[0].examId,
+  };
+
   const openCategoryBottomSheet = () => {
     setchangeYourCategoryBottomsheetVisible(true);
   };
@@ -101,7 +111,7 @@ const Home = () => {
 
   const getCouponDetailsByToken = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await getCouponDetails(accessToken)
+    await getCouponDetails(accessToken,params)
       .then((res) => {
         setCouponsDetails(res.data.content);
       })

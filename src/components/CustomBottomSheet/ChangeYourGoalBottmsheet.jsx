@@ -29,9 +29,6 @@ const ReferandearnBottomsheet = (props) => {
   const {
     setchangeYourCategoryBottomsheetVisible,
     changeYourCategoryBottomsheetVisible,
-    getAllProduct,
-    getAllPurchseProduct,
-    createFilterList,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const dispatch = useDispatch();
@@ -90,8 +87,6 @@ const ReferandearnBottomsheet = (props) => {
       );
       await getStudentSelectedGoal();
       setIsLoading(false);
-      // await getAllProduct();
-      // await getAllPurchseProduct();
       setchangeYourCategoryBottomsheetVisible(false);
     } catch (error) {
       console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);

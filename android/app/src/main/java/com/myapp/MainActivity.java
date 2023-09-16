@@ -4,6 +4,9 @@ import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint;
 import com.facebook.react.defaults.DefaultReactActivityDelegate;
+// import com.google.android.gms.security.ProviderInstaller;
+// import java.lang.Throwable;
+// import android.util.Log;
 
 public class MainActivity extends ReactActivity {
 
@@ -23,6 +26,11 @@ public class MainActivity extends ReactActivity {
    */
   @Override
   protected ReactActivityDelegate createReactActivityDelegate() {
+    // try {
+    //     ProviderInstaller.installIfNeeded(this);
+    //   } catch (Throwable t) {
+    //     Log.w("provider installer", t);
+    //   }
     return new DefaultReactActivityDelegate(
         this,
         getMainComponentName(),

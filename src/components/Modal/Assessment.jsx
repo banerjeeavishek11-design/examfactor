@@ -31,13 +31,14 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getAssessmentsByAssessmentId } from "../../services/assessmentService";
 import { assessmentSubmit } from "../../services/studentService";
 import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
-import MathJax from "react-native-mathjax";
+// import MathJax from "react-native-mathjax";
+
 import { Button, Snackbar } from "react-native-paper";
-import { PrimaryGradient } from "../../components";
+import { PrimaryGradient,MathJax } from "../../components";
 
 let sectionId;
 // let allSectionsQuestions = []
-let allSectionAnswers = []
+let allSectionAnswers = [];
 let answers = [];
 const Questions = (props) => {
   const { Images, Fonts, Layout } = useTheme();
@@ -54,9 +55,13 @@ const Questions = (props) => {
   const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] =
     useState(false);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
-  const [questionAfterAddProperty,setQuestionAfterAddProperty] = useState ([]);
+  const [questionAfterAddProperty, setQuestionAfterAddProperty] = useState([]);
   const [visible, setVisible] = React.useState(true);
   const [clickedButton, setClickedButton] = useState(null);
+  // const [questionContent, setQuestionContent] = useState();
+  const [scrollViewHeight, setScrollViewHeight] = useState(0);
+  const [submittedManually, setSubmittedManually] = useState(false);
+
 
   const mmlOptions = {
     styles: {
@@ -67,6 +72,15 @@ const Questions = (props) => {
       },
     },
     jax: ["input/MathML"],
+    // extensions: [ 'tex2jax.js' ],
+    // tex2jax: {
+    //   inlineMath: [ ['$','$'], ['\\(','\\)'] ],
+    //   displayMath: [ ['$$','$$'], ['\\[','\\]'] ],
+    //   processEscapes: true,
+    // },
+    // TeX: {
+    //   extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js']
+    // }
   };
   const mathjaxStyles = {
     mathjaxContainer: {
@@ -99,15 +113,35 @@ const Questions = (props) => {
     // allSectionsQuestions=[]
     if (sectionIndex < assessmentInstruction.length) {
       setSectionQuestions(assessmentInstruction[sectionIndex].questions);
-      let allSectionsQuestionsAfterAddProperty = assessmentInstruction[sectionIndex].questions.map((ques)=>{
-        let obj = {questionId:ques.id,answers:[],visited:false,marked:false,timeSpent:0}
+      let allSectionsQuestionsAfterAddProperty = assessmentInstruction[
+        sectionIndex
+      ].questions.map((ques) => {
+        let obj = {
+          questionId: ques.id,
+          answers: [],
+          visited: false,
+          marked: false,
+          timeSpent: 0,
+        };
         return obj;
-      })
-      let sectionQuestionsObj = {sectionId:sectionId,answers:[...allSectionsQuestionsAfterAddProperty]}
-      setQuestionAfterAddProperty(sectionQuestionsObj)
+      });
+      let sectionQuestionsObj = {
+        sectionId: sectionId,
+        answers: [...allSectionsQuestionsAfterAddProperty],
+      };
+      setQuestionAfterAddProperty(sectionQuestionsObj);
     }
-    console.log('callagain')
-  }, [sectionIndex,assessmentInstruction]);
+  }, [sectionIndex, assessmentInstruction]);
+
+  // useEffect(() => {
+  //   setQuestionContent(allQuestionsContent());
+  // }, [sectionQustions]);
+
+  const handleContentLayout = (event) => {
+    const { height } = event.nativeEvent.layout;
+    // Set the height of the ScrollView based on the content's height
+    setScrollViewHeight(height);
+  };
 
   //getSectionQuestionsApi
   const getAssessmentInstructionById = async () => {
@@ -162,8 +196,20 @@ const Questions = (props) => {
     if (currentQc.trim()) {
       questionparts.push(currentQc.trim());
     }
-    // console.log(questionparts);
     return questionparts;
+  };
+
+  //OptionSelected
+  const handleClick = (id) => {
+    setSelected(id);
+  };
+  //answerBottonBorderColor
+  const isRadioSelected = (value) => {
+    return selected === value;
+  };
+  //enableDisable
+  const isCheckAnswerEnabled = () => {
+    return selected !== null;
   };
 
   //saveQuestionsButton
@@ -171,17 +217,21 @@ const Questions = (props) => {
     const updatedSectionQuestions = [...sectionQustions];
     updatedSectionQuestions[currentQuestionIndex].status = status;
     setSectionQuestions(updatedSectionQuestions);
-    if(status === "MARK_FOR_REVIEW_AND_NEXT"){
-      questionAfterAddProperty.answers[currentQuestionIndex].answers=[selected];
-      questionAfterAddProperty.answers[currentQuestionIndex].visited=true;
-      questionAfterAddProperty.answers[currentQuestionIndex].marked=true
-      setQuestionAfterAddProperty(questionAfterAddProperty)
-   }else {
-  questionAfterAddProperty.answers[currentQuestionIndex].answers=[selected];
-  questionAfterAddProperty.answers[currentQuestionIndex].visited=true;
-  questionAfterAddProperty.answers[currentQuestionIndex].marked=false
-  setQuestionAfterAddProperty(questionAfterAddProperty)
-}
+    if (status === "MARK_FOR_REVIEW_AND_NEXT") {
+      questionAfterAddProperty.answers[currentQuestionIndex].answers = [
+        selected,
+      ];
+      questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
+      questionAfterAddProperty.answers[currentQuestionIndex].marked = true;
+      setQuestionAfterAddProperty(questionAfterAddProperty);
+    } else {
+      questionAfterAddProperty.answers[currentQuestionIndex].answers = [
+        selected,
+      ];
+      questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
+      questionAfterAddProperty.answers[currentQuestionIndex].marked = false;
+      setQuestionAfterAddProperty(questionAfterAddProperty);
+    }
 
     // let answerObj = {
     //   questionId: sectionQustions[currentQuestionIndex].id,
@@ -189,10 +239,10 @@ const Questions = (props) => {
     // };
 
     // answers.push(answerObj);
-    if((sectionQustions.length - 1) == currentIndex){
-      setCurrentQuestionIndex(currentIndex);
-    }else{
-    setCurrentQuestionIndex(currentIndex + 1);
+    if (sectionQustions.length - 1 == currentIndex) {
+      setFinishAssessmentBottomSheet(true);
+    } else {
+      setCurrentQuestionIndex(currentIndex + 1);
     }
     setClickedButton(status);
     setSelected(null);
@@ -209,50 +259,67 @@ const Questions = (props) => {
         "NOt_Answered";
       setSectionQuestions(updatedSectionQuestionsForNotAnswered);
     }
-    // console.log('answeress',currentQuestionIndex,index)
-    questionAfterAddProperty.answers[index].answers.length != 0 ? handleClick(questionAfterAddProperty.answers[index].answers[0]) : null
+    setSelected(null);
+    questionAfterAddProperty.answers[index].answers.length != 0
+      ? handleClick(questionAfterAddProperty.answers[index].answers[0])
+      : null;
     setCurrentQuestionIndex(index);
+    setQuestionGridBottomSheet(false);
   };
-  //OptionSelected
-  const handleClick = (id) => {
-    setSelected(id);
-  };
-  //answerBottonBorderColor
-  const isRadioSelected = (value) => {
-    return selected === value;
-   
-  };
-  //enableDisable
-  const isCheckAnswerEnabled = () => {
-    return selected !== null;
-  };
+
+  // const goToFinishTestSuccessScreen = async () => {
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   allSectionAnswers.push(questionAfterAddProperty);
+  //   let submitBody = {
+  //     sectionAnswers: allSectionAnswers,
+  //   };
+  //   await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
+  //     .then((res) => {
+  //       dispatch(storeAssessmentSubmitData(res.data));
+  //       navigation.navigate("FinishTestSuccess");
+  //       allSectionAnswers = [];
+  //     })
+  //     .catch((error) => {
+  //       if (error.response.status === 401) {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: "Login" }],
+  //         });
+  //         AsyncStorage.removeItem("accessToken");
+  //       }
+  //       console.log("submitAssessment", error);
+  //     });
+  // };
 
   const goToFinishTestSuccessScreen = async () => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    allSectionAnswers.push(questionAfterAddProperty)
-    let submitBody = {
-      sectionAnswers:allSectionAnswers 
-    };
-    await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
-      .then((res) => {
-        dispatch(storeAssessmentSubmitData(res.data));
-        navigation.navigate("FinishTestSuccess");
-        answers = [];
-      })
-      .catch((error) => {
-        if (error.response.status === 401) {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Login" }],
-          });
-          AsyncStorage.removeItem("accessToken");
-        }
-        console.log("submitAssessment", error);
-      });
+    if (!submittedManually) {
+      // The test was not manually submitted, so proceed with submission
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      allSectionAnswers.push(questionAfterAddProperty);
+      let submitBody = {
+        sectionAnswers: allSectionAnswers,
+      };
+      await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
+        .then((res) => {
+          dispatch(storeAssessmentSubmitData(res.data));
+          navigation.navigate("FinishTestSuccess");
+          allSectionAnswers = [];
+        })
+        .catch((error) => {
+          if (error.response.status === 401) {
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "Login" }],
+            });
+            AsyncStorage.removeItem("accessToken");
+          }
+          console.log("submitAssessment", error);
+        });
+    }
   };
-
-
   
+
+
   const questionContent = allQuestionsContent();
   return (
     <Modal visible={modalVisible}>
@@ -313,6 +380,7 @@ const Questions = (props) => {
             </View>
           </View>
         </View>
+
         {assessmentInstruction?.map((ele, i) => (
           <View key={i}>
             <Text
@@ -431,119 +499,126 @@ const Questions = (props) => {
         <ScrollView
           style={[
             Layout.paddingForFullScreen,
-            { paddingTop: 0, paddingBottom: "30%" },
+            { height: scrollViewHeight, paddingTop: 0, paddingBottom: "100%" },
           ]}
         >
           {sectionQustions &&
             questionContent &&
-            questionContent.map((qcon, index) => {
-              return qcon.startsWith("https:") ? (
-                <Image
-                  key={index}
-                  source={{ uri: qcon }}
-                  style={{
-                    width: "100%",
-                    height: 215,
-                    borderRadius: 12,
-                    backgroundColor: "white",
-                    padding: 3,
-                  }}
-                />
-              ) : (
-                <MathJax
-                  key={index + Math.random()}
-                  mathJaxOptions={mmlOptions}
-                  html={qcon}
-                  style={[mathjaxStyles.mathjaxContainer]}
-                />
-              );
-            })}
+            questionContent.map((qcon, index) => (
+              <View
+                key={index}
+                onLayout={(event) => handleContentLayout(event)}
+              >
+                {qcon.startsWith("https:") ? (
+                  <Image
+                    source={{ uri: qcon }}
+                    style={{
+                      width: "100%",
+                      height: 215,
+                      borderRadius: 12,
+                      backgroundColor: "white",
+                      padding: 3,
+                    }}
+                  />
+                ) : (
+                    <MathJax
+                      mathJaxOptions={mmlOptions}
+                      html={qcon}
+                      style={[mathjaxStyles.mathjaxContainer]}
+                    />
+                )}
+              </View>
+            ))}
 
-          {sectionQustions && sectionQustions.length > currentQuestionIndex && 
-            sectionQustions[currentQuestionIndex].optionChoices.map((item,index) =>{
-                  return (
-                    <TouchableOpacity
-                      key={index}
-                      onPress={() => handleClick(item.id)}
-                      style={{ marginTop: "0%" }}
+          {sectionQustions &&
+            sectionQustions.length > currentQuestionIndex &&
+            sectionQustions[currentQuestionIndex].optionChoices.map(
+              (item, index) => {
+                return (
+                  <TouchableOpacity
+                    key={index}
+                    onPress={() => handleClick(item.id)}
+                    style={{ marginTop: "0%" }}
+                  >
+                    <View
+                      style={[
+                        styles.SectionStyle,
+                        {
+                          borderColor: isRadioSelected(item.id)
+                            ? "#27D4FA"
+                            : "1px solid rgba(255, 255, 255, 0.2);",
+                        },
+                      ]}
                     >
-                      <View
-                        style={[
-                          styles.SectionStyle,
-                          {
-                            borderColor: isRadioSelected(item.id)
-                              ? "#27D4FA"
-                              : "1px solid rgba(255, 255, 255, 0.2);",
-                          },
-                        ]}
-                      >
-                        <View style={[Layout.rowHCenter]}>
-                          <Text
-                            style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightLarge,
-                              {
-                                color: Colors.white,
-                                flex: 1,
-                                marginLeft: "5%",
-                              },
-                            ]}
-                          >
-                            {index === 0 
-                              ? "A"
-                              : index === 1
-                              ? "B"
-                              : index === 2
-                              ? "C"
-                              : "D"}
-                          </Text>
-                          <View
-                            style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightSmall,
-                              {
-                                color: Colors.white,
-                                flex: 11,
-                              },
-                            ]}
-                          >
-                            <MathJax
-                              mathJaxOptions={mmlOptions}
-                              html={item.answerChoiceContents[0].data}
-                              style={[mathjaxStyles.mathjaxContainer]}
-                            />
-                          </View>
+                      <View style={[Layout.rowHCenter]}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            {
+                              color: Colors.white,
+                              flex: 1,
+                              marginLeft: "5%",
+                            },
+                          ]}
+                        >
+                          {index === 0
+                            ? "A"
+                            : index === 1
+                            ? "B"
+                            : index === 2
+                            ? "C"
+                            : "D"}
+                        </Text>
+                        <View
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightSmall,
+                            {
+                              color: Colors.white,
+                              flex: 11,
+                            },
+                          ]}
+                        >
+                          <MathJax
+                            mathJaxOptions={mmlOptions}
+                            html={item.answerChoiceContents[0].data}
+                            // html={'<math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>2</mn><mfrac bevelled="true"><mn>4</mn><mn>7</mn></mfrac></msqrt><mo>+</mo><mfrac><mn>5</mn><mn>8</mn></mfrac></math> this is just a string'}
+                            style={[mathjaxStyles.mathjaxContainer]}
+                          />
                         </View>
                       </View>
-                    </TouchableOpacity>
-                  );
-                }
+                    </View>
+                  </TouchableOpacity>
+                );
+              }
             )}
         </ScrollView>
 
         <FinishAssessmentBottomSheet
-            finishAssessmentBottomSheet={finishAssessmentBottomSheet}
-            setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
-            goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
-            sectionQustions={sectionQustions}
-            sectionId={sectionId}
-            answers={answers}
-            assessmentId={assessmentId}
-            productId={productId}
-          />
-          <QuestionGridBottomSheet
-            questionGridBottomSheet={questionGridBottomSheet}
-            setQuestionGridBottomSheet={setQuestionGridBottomSheet}
-            sectionQustions={sectionQustions}
-            currentQuestionIndex={currentQuestionIndex}
-            getSectionIndex={getSectionIndex}
-          />
-          <BookmarkAndReportBottomSheet
-            bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
-            setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
-            visible={visible}
-            setVisible={setVisible}
-          />
+          finishAssessmentBottomSheet={finishAssessmentBottomSheet}
+          setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
+          goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
+          sectionQustions={sectionQustions}
+          sectionId={sectionId}
+          answers={answers}
+          assessmentId={assessmentId}
+          productId={productId}
+          setSubmittedManually={setSubmittedManually}
+        />
+        <QuestionGridBottomSheet
+          questionGridBottomSheet={questionGridBottomSheet}
+          setQuestionGridBottomSheet={setQuestionGridBottomSheet}
+          sectionQustions={sectionQustions}
+          currentQuestionIndex={currentQuestionIndex}
+          getSectionIndex={getSectionIndex}
+        />
+        <BookmarkAndReportBottomSheet
+          bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
+          setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
+          visible={visible}
+          setVisible={setVisible}
+        />
 
         <View style={{ flex: 1, justifyContent: "flex-end" }}>
           <View
@@ -701,7 +776,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderWidth: 1,
     width: "100%",
-    height: 50,
+    height: "auto",
+    minHeight: 50,
     borderRadius: 10,
     margin: 6,
     marginLeft: 0,

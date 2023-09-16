@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from "react-native";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect,useRef } from "react";
 import { Badge, Provider } from "react-native-paper";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -33,6 +33,7 @@ const LandingAssesment = () => {
   const { Layout, Images, Fonts } = useTheme();
   const isFocused = useIsFocused();
   const navigation = useNavigation();
+  const scrollViewRef = useRef(null);
   const dispatch = useDispatch();
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
@@ -50,14 +51,15 @@ const LandingAssesment = () => {
   const [selectedSubject, setSelectedSubject] = useState(
     selectedGoals[0].exams[0].subjects[0]
   );
+  const [productNotFoundMessage, setProductNotFoundMessage] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [filterData, setFilterData] = useState([]);
 
   useEffect(() => {
-    isFocused && getAllProduct();
-    isFocused && getAllPurchseProduct();
-    isFocused && createFilterList();
-  }, [isFocused]);
+    getAllProduct();
+    getAllPurchseProduct();
+    createFilterList();
+  }, []);
 
   useEffect(() => {
     getAllProduct();
@@ -65,10 +67,12 @@ const LandingAssesment = () => {
     createFilterList();
   }, [selectedGoals]);
 
+  useEffect(() => {
+  }, [filterData]);
+
   // useEffect(() => {
   //   getAllProduct();
   // }, [allRecommendedProduct]);
-
 
   let params = {
     active: true,
@@ -129,10 +133,8 @@ const LandingAssesment = () => {
             return recommendedProduct;
           }
         });
-        // console.log("recProduct",recProduct)
         dispatch(showProductsData(recProduct));
         setAllRecommendedProduct(recProduct);
-        // console.log("allRecommendedProduct", allRecommendedProduct);
         setIsLoading(false);
       })
       .catch((error) => {
@@ -153,7 +155,11 @@ const LandingAssesment = () => {
         let purchaseProductAfterFilter = res.data.filter(
           (ele) => ele.prop.product.keyFeature === "ASSESSMENT"
         );
+        purchaseProductAfterFilter.length > 0
+          ? setProductNotFoundMessage(false)
+          : setProductNotFoundMessage(true);
         setStudentPurchasedProduct(purchaseProductAfterFilter);
+
         setIsLoading(false);
         dispatch(showPurchasedProduct(purchaseProductAfterFilter));
       })
@@ -180,19 +186,17 @@ const LandingAssesment = () => {
     setFilterData(filterTypeList);
   };
 
-  // const sortedData = filterData.sort(
-  //   (a, b) => a.displaySequence - b.displaySequence
-  // );
-
   const handleButtonPress = (index) => {
-    filterData?.forEach((ele) => (ele.isChecked = false));
-    filterData[index].isChecked = true;
-    setFilterData(filterData);
+    const updatedData = [...filterData];
+    updatedData.forEach((ele) => (ele.isChecked = false));
+    updatedData[index].isChecked = true;
+    setFilterData(updatedData);
+    const buttonWidth = 100; 
+    const scrollX = index * buttonWidth; 
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
+    }
   };
-
-  // const handleButtonPress = (subject) => {
-  //   setSelectedSubject(subject);
-  // };
 
   return (
     <Provider>
@@ -210,6 +214,7 @@ const LandingAssesment = () => {
                 openCategoryBottomSheet={openCategoryBottomSheet}
               />
               <ScrollView
+               ref={scrollViewRef}
                 horizontal={true}
                 showsHorizontalScrollIndicator={false}
               >
@@ -327,7 +332,23 @@ const LandingAssesment = () => {
                   </View>
                 ) : null}
 
-                {studentPurchasedProduct.length > 0 ? (
+                {productNotFoundMessage ? (
+                  <View>
+                    <Text
+                      style={[
+                        Fonts.fontWeightTiny,
+                        Fonts.fontWeightLarge,
+                        {
+                          color: Colors.white,
+                          textAlign: "center",
+                          marginTop: "50%",
+                        },
+                      ]}
+                    >
+                      PRODUCT NOT FOUND
+                    </Text>
+                  </View>
+                ) : (
                   <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                     {studentPurchasedProduct?.map((item, i) => (
                       <TouchableOpacity
@@ -396,22 +417,6 @@ const LandingAssesment = () => {
                       </TouchableOpacity>
                     ))}
                   </ScrollView>
-                ) : (
-                  <View>
-                    <Text
-                      style={[
-                        Fonts.fontWeightTiny,
-                        Fonts.fontWeightLarge,
-                        {
-                          color: Colors.white,
-                          textAlign: "center",
-                          marginTop: "50%",
-                        },
-                      ]}
-                    >
-                      PRODUCT NOT FOUND
-                    </Text>
-                  </View>
                 )}
 
                 <View style={{ marginTop: "6%" }}>
@@ -471,7 +476,7 @@ const LandingAssesment = () => {
                         gotoProductInfositeBeforeEnrollScreen(item.id)
                       }
                     >
-                      <View style={[styles.card, Layout.paddingForCard]}>
+                      <View style={[styles.card, Layout.paddingForCard,{paddingBottom:'10%'}]}>
                         {index === 0 ? (
                           <View style={styles.getRewardView}>
                             <Text
@@ -488,7 +493,7 @@ const LandingAssesment = () => {
                         ) : null}
 
                         <View style={[Layout.row]}>
-                          <View style={[{ width: "50%" }]}>
+                          <View style={[{ width: "60%" }]}>
                             <Text
                               style={[
                                 Fonts.fontSizeTiny,
@@ -514,7 +519,7 @@ const LandingAssesment = () => {
                           <View
                             style={[
                               Layout.alignItemsEnd,
-                              { width: "50%", marginTop: "3%" },
+                              { width: "40%", marginTop: "3%" },
                             ]}
                           >
                             <Image
@@ -697,9 +702,6 @@ const LandingAssesment = () => {
           changeYourCategoryBottomsheetVisible={
             changeYourCategoryBottomsheetVisible
           }
-          getAllProduct={getAllProduct}
-          getAllPurchseProduct={getAllPurchseProduct}
-          setIsLoading={setIsLoading}
         />
         <ReferandearnBottomsheet
           setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible}
