@@ -282,11 +282,13 @@ const TestimonialsCarousel = () => {
   };
 
   let params = {
+    page:0,
+    size:10,
     active: true,
-    catagoryCode: selectedGoals[0].categoryName,
+    categoryId: selectedGoals[0].categoryName,
     examId: selectedGoals[0].exams[0].examId,
-    status: "ACTIVE",
-    testimonialType: "STUDENT",
+    // status: "ACTIVE",
+    // testimonialType: "STUDENT",
   };
 
   const getCarouselList = async () => {
@@ -433,7 +435,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    marginTop: "5%",
+    marginTop: "0%",
     marginBottom: "10%",
   },
   paginationItem: {
@@ -443,8 +445,9 @@ const styles = StyleSheet.create({
     marginHorizontal: 5,
   },
   htmlContent: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: "400",
     color: "white",
+    // width:'95%'
   },
 });

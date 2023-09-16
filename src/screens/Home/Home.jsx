@@ -59,7 +59,9 @@ const Home = () => {
     "1024 tests attempted by learns in last 90 days",
     "1500 subscriptions sold in last 90 days",
   ];
-
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
@@ -86,8 +88,16 @@ const Home = () => {
     });
   };
 
+  let params = {
+    page:0,
+    size:10,
+    active: true,
+    categoryId: selectedGoals[0].categoryName,
+    examId: selectedGoals[0].exams[0].examId,
+  };
+
   const openCategoryBottomSheet = () => {
-    // setchangeYourCategoryBottomsheetVisible(true);
+    setchangeYourCategoryBottomsheetVisible(true);
   };
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
@@ -101,7 +111,7 @@ const Home = () => {
 
   const getCouponDetailsByToken = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await getCouponDetails(accessToken)
+    await getCouponDetails(accessToken,params)
       .then((res) => {
         setCouponsDetails(res.data.content);
       })
@@ -167,7 +177,7 @@ const Home = () => {
               />
               <View
                 style={{
-                  height: 40,
+                  height: 30,
                   width: "95%",
                   justifyContent: "center",
                   alignItems: "flex-start",
@@ -175,8 +185,8 @@ const Home = () => {
               >
                 <Animated.Text
                   style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightTiny,
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightLarge,
                     {
                       color: Colors.memberTookTestTextColor,
                       paddingLeft: "2%",
@@ -341,7 +351,7 @@ const Home = () => {
               </Text>
             </View>
             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-              <View style={[{ width: "68%" }]}>
+              <View style={[{ width: "65%" }]}>
                 <Text
                   style={[
                     Fonts.fontSizeLarge,
@@ -370,11 +380,11 @@ const Home = () => {
                   earn a discount coupon
                 </Text>
               </View>
-              <View style={[{ width: "35%" }]}>
-                <TouchableOpacity
+              <View style={[{ width: "32%" }]}>
+                {/* <TouchableOpacity
                   style={[styles.button]}
                   onPress={() => navigation.navigate("")}
-                >
+                > */}
                   <PrimaryGradient styleProp={[styles.button]}>
                     <Text
                       style={[
@@ -383,10 +393,10 @@ const Home = () => {
                         { color: Colors.homeScreenSmallBtnText },
                       ]}
                     >
-                      START
+                      Coming Soon
                     </Text>
                   </PrimaryGradient>
-                </TouchableOpacity>
+                {/* </TouchableOpacity> */}
               </View>
             </View>
           </View>
@@ -660,7 +670,7 @@ const Home = () => {
                 <TouchableOpacity
                   onPress={() => goToCouponsDetailsScreen(item.code)}
                 >
-                  <View style={[styles.offersSmallCard, Layout.autoWidth]}>
+                  {/* <View style={[styles.offersSmallCard, Layout.autoWidth]}>
                     <Text
                       style={[
                         Fonts.fontSizeSmall,
@@ -671,7 +681,7 @@ const Home = () => {
                     >
                       {item.couponType}
                     </Text>
-                  </View>
+                  </View> */}
                   <LinearGradient
                     start={{ x: 0.0, y: 0 }}
                     end={{ x: 1, y: 1 }}

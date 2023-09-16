@@ -2,7 +2,7 @@ import { ThemeVariables } from '../../@types/theme';
 
 export default function ({ }: ThemeVariables) {
   return {
-    logo: require('./assets/images/ExamFactor-logo.png'),
+    logo: require('./assets/images/examfactornewlogo.png'),
     sparkles: {
       topLeft: require('./assets/images/sparkles-top-left.png'),
       top: require('./assets/images/sparkles-top.png'),
@@ -124,6 +124,11 @@ export default function ({ }: ThemeVariables) {
     },
     chapterWiseJourney:{
       instructions:require('./assets/images/chapterwiseinstructions.png')
+    },
+    blog:{
+      blog1:require('./assets/images/blog1.jpg'),
+      blog2:require('./assets/images/blog2.jpg'),
+      blog3:require('./assets/images/blog3.jpg'),
     }
   };
 }

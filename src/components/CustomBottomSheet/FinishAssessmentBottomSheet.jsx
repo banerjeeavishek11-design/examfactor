@@ -5,6 +5,7 @@ import {
   Modal,
   TouchableOpacity,
   Image,
+  Alert,
 } from "react-native";
 import React from "react";
 // import { TouchableOpacity } from "react-native-gesture-handler";
@@ -13,8 +14,11 @@ import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Divider } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
+import { useDispatch } from "react-redux";
 import { PrimaryGradient } from "../../components";
-import { assessmentSubmit } from "../../services/assessmentService";
+import { assessmentSubmit } from "../../services/studentService";
+import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const FinishAssessmentBottomSheet = (props) => {
   const {
@@ -22,12 +26,53 @@ const FinishAssessmentBottomSheet = (props) => {
     setFinishAssessmentBottomSheet,
     goToFinishTestSuccessScreen,
     sectionQustions,
+    setSubmittedManually,
+    // sectionId,
+    // answers,
+    // assessmentId,
+    // productId,
   } = props;
+  // console.log("answers",answers)
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const dispatch = useDispatch();
   const handleSlideDown = () => {
     setFinishAssessmentBottomSheet(false);
   };
+
+  // const goToFinishTestSuccessScreen = async () => {
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   let submitBody = {
+  //     sectionAnswers: [
+  //       {
+  //         sectionId: sectionId,
+  //         answers,
+  //       },
+  //     ],
+  //   };
+  //   await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
+  //     .then((res) => {
+  //       dispatch(storeAssessmentSubmitData(res.data));
+  //       navigation.navigate("FinishTestSuccess");
+  //       answers = [];
+  //     })
+  //     .catch((error) => {
+  //       console.log("submitAssessment", error);
+  //       if (error.response.status === 401) {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: "Login" }],
+  //         });
+  //         Alert.alert("Network issue", "Please log in again");
+  //         AsyncStorage.removeItem("accessToken");
+  //       } else {
+  //         Alert.alert(
+  //           "Error",
+  //           "An error occurred while submitting the assessment"
+  //         );
+  //       }
+  //     });
+  // };
 
   let answered = sectionQustions.filter(
     (ele) => ele.status === "SAVE_AND_NEXT"
@@ -35,7 +80,6 @@ const FinishAssessmentBottomSheet = (props) => {
   let notAnswered = sectionQustions.filter(
     (ele) => ele.status === "NOt_Answered"
   );
-  // let notVisited = sectionQustions.filter((ele)=>ele.status === "NOt_Answered")
   let markedForReview = sectionQustions.filter(
     (ele) => ele.status === "MARK_FOR_REVIEW_AND_NEXT"
   );
@@ -320,8 +364,12 @@ const FinishAssessmentBottomSheet = (props) => {
             </View>
             <View style={{ flex: 1, justifyContent: "flex-end" }}>
               <View style={{ flex: 1, justifyContent: "flex-end" }}>
+                {/* <TouchableOpacity onPress={() => goToFinishTestSuccessScreen(); setSubmittedManually(true)}> */}
                 <TouchableOpacity
-                  onPress={() => goToFinishTestSuccessScreen()}
+                  onPress={() => {
+                    setSubmittedManually(true);
+                    goToFinishTestSuccessScreen();
+                  }}
                 >
                   <PrimaryGradient styleProp={[styles.button]}>
                     <Text

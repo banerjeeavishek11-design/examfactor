@@ -4,39 +4,51 @@ import {
   View,
   Image,
   Dimensions,
-  useWindowDimensions
+  useWindowDimensions,
+  ActivityIndicator,
+  Alert,
   // TouchableOpacity,
 } from "react-native";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useTheme } from "../../hooks";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Divider } from "react-native-paper";
-import { TouchableOpacity } from 'react-native-gesture-handler';
+import { TouchableOpacity } from "react-native-gesture-handler";
 import { PrimaryGradient } from "../../components";
 import { useSelector, useDispatch } from "react-redux";
 import { getViewReportByAssessmentSubmitId } from "../../services/studentService";
 import { showViewReport } from "../../store/viewReportData";
 
-
 const FinishTestSuccess = () => {
   const { Images, Fonts, Layout } = useTheme();
-  const {height, width} = useWindowDimensions();
+  const { height, width } = useWindowDimensions();
+  const [isLoading, setIsLoading] = useState(true);
   const navigation = useNavigation();
   const dispatch = useDispatch();
+
+  useEffect(() => {
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+  }, []);
+
   const getSubmittedData = useSelector(
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
+
   const goToReportScreen = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     let sumbmitId = getSubmittedData.id;
     await getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
       .then((res) => {
-        dispatch(showViewReport(res.data))
+        dispatch(showViewReport(res.data));
         navigation.navigate("ReportScreen");
       })
-      .catch((error) => {       
+      .catch((error) => {
+        setIsLoading(false);
+        Alert.alert(error.message, "showing error");
         console.log("errorgetingfromfimishtest", error);
         if (error.response.status === 401) {
           navigation.reset({
@@ -47,32 +59,39 @@ const FinishTestSuccess = () => {
         }
       });
   };
-
   return (
     <View style={[Layout.container, { flex: 1 }]}>
-      <View style={[Layout.paddingForFullScreen, { flex: 1 }]}>
-        <View style={[Layout.alignItemsCenter]}>
-          <Image
-            style={[{ width: 80, height: 80, marginTop: "20%" }]}
-            source={Images.assessment.finishTestTick}
-            resizeMode={"contain"}
-          />
+      {isLoading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator size="large" color="white" />
         </View>
-        <View style={[Layout.alignItemsCenter]}>
-          <View
-            style={[Layout.alignItemsCenter, { width: "60%", marginTop: "5%" }]}
-          >
-            <Text
+      ) : (
+        <View style={[Layout.paddingForFullScreen, { flex: 1 }]}>
+          <View style={[Layout.alignItemsCenter]}>
+            <Image
+              style={[{ width: 80, height: 80, marginTop: "20%" }]}
+              source={Images.assessment.finishTestTick}
+              resizeMode={"contain"}
+            />
+          </View>
+          <View style={[Layout.alignItemsCenter]}>
+            <View
               style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                Layout.textAlignCenter,
-                { color: Colors.white },
+                Layout.alignItemsCenter,
+                { width: "60%", marginTop: "5%" },
               ]}
             >
-              Assessment submitted successfully!
-            </Text>
-            {/* <Text
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  Layout.textAlignCenter,
+                  { color: Colors.white },
+                ]}
+              >
+                Assessment submitted successfully!
+              </Text>
+              {/* <Text
               style={[
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightSmall,
@@ -82,107 +101,107 @@ const FinishTestSuccess = () => {
             >
               Your assessment has been submitted successfully
             </Text> */}
+            </View>
           </View>
-        </View>
-        <View
-          style={[
-            Layout.fullWidth,
-            Layout.paddingForCard,
-            Layout.autoHeight,
-            {
-              backgroundColor: Colors.CardBackgroundColor,
-              borderRadius: 14,
-              marginTop: "5%",
-            },
-          ]}
-        >
           <View
             style={[
-              Layout.display,
-              Layout.row,
-              Layout.justifyContentBetween,
-              Layout.alignItemsCenter,
+              Layout.fullWidth,
+              Layout.paddingForCard,
+              Layout.autoHeight,
+              {
+                backgroundColor: Colors.CardBackgroundColor,
+                borderRadius: 14,
+                marginTop: "5%",
+              },
             ]}
           >
-            <Text
+            <View
               style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
+                Layout.display,
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
               ]}
             >
-              Answered
-            </Text>
-            <Text
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white },
+                ]}
+              >
+                Answered
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white },
+                ]}
+              >
+                {getSubmittedData.answeredCount}
+              </Text>
+            </View>
+            <Divider style={{ marginTop: "2%" }} />
+            <View
               style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
+                Layout.display,
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+                { marginTop: "2%" },
               ]}
             >
-              {getSubmittedData.answeredCount}
-            </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white },
+                ]}
+              >
+                Correct
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white },
+                ]}
+              >
+                {getSubmittedData.correctCount}
+              </Text>
+            </View>
+            <Divider style={{ marginTop: "2%" }} />
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+                { marginTop: "2%" },
+              ]}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white },
+                ]}
+              >
+                Incorrect
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white },
+                ]}
+              >
+                {getSubmittedData.incorrectCount}
+              </Text>
+            </View>
           </View>
-          <Divider style={{ marginTop: "2%" }} />
-          <View
-            style={[
-              Layout.display,
-              Layout.row,
-              Layout.justifyContentBetween,
-              Layout.alignItemsCenter,
-              { marginTop: "2%" },
-            ]}
-          >
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
-              ]}
-            >
-              Correct
-            </Text>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
-              ]}
-            >
-              {getSubmittedData.correctCount}
-            </Text>
-          </View>
-          <Divider style={{ marginTop: "2%" }} />
-          <View
-            style={[
-              Layout.display,
-              Layout.row,
-              Layout.justifyContentBetween,
-              Layout.alignItemsCenter,
-              { marginTop: "2%" },
-            ]}
-          >
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
-              ]}
-            >
-              Incorrect
-            </Text>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
-              ]}
-            >
-              {getSubmittedData.incorrectCount}
-            </Text>
-          </View>
-        </View>
-        {/* <View style={{ alignItems: "center" }}>
+          {/* <View style={{ alignItems: "center" }}>
           <View
             style={[Layout.row, Layout.alignItemsCenter, { marginTop: "5%" }]}
           >
@@ -206,50 +225,62 @@ const FinishTestSuccess = () => {
           </View>
         </View> */}
 
-        <View style={[Layout.alignItemsCenter]}>
-          <View
-            style={[Layout.alignItemsCenter, { width: "70%", marginTop: "5%" }]}
-          >
-            <Text
+          <View style={[Layout.alignItemsCenter]}>
+            <View
               style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                Layout.textAlignCenter,
-                { color: Colors.white, opacity: Opacity.opacity },
+                Layout.alignItemsCenter,
+                { width: "70%", marginTop: "5%" },
               ]}
-            >
-              For demonstrating more than 50% accuracy in your test submission.{" "}
-            </Text>
-          </View>
-        </View>
-        <View style={{ flex: 1, justifyContent: "flex-end" }}>
-          <View style={[Layout.rowVCenter,{justifyContent:'space-between'}]}>
-            <TouchableOpacity
-              style={[
-                styles.previousAndNextBtn,
-                { backgroundColor: Colors.categoryScreenbuttonBackgroundColor,width:width/2-30 },
-              ]}
-              onPress={() => navigation.navigate("HomeTab")}
             >
               <Text
                 style={[
                   Fonts.fontSizeTiny,
-                  Fonts.fontWeightRegular,
-                  { color: Colors.buttonTextColor, marginLeft: "6%" },
+                  Fonts.fontWeightSmall,
+                  Layout.textAlignCenter,
+                  { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
-                Go to home
+                For demonstrating more than 50% accuracy in your test
+                submission.{" "}
               </Text>
-            </TouchableOpacity>
-            <View style={{ width: 10 }}></View>
-            <TouchableOpacity
-              style={[
-                styles.previousAndNextBtn,
-                { backgroundColor: Colors.buttonBackgroundColor,width:width/2-30 },
-              ]}
-              onPress={goToReportScreen}
+            </View>
+          </View>
+          <View style={{ flex: 1, justifyContent: "flex-end" }}>
+            <View
+              style={[Layout.rowVCenter, { justifyContent: "space-between" }]}
             >
-              {/* <PrimaryGradient styleProp={[styles.previousAndNextBtn]}> */}
+              <TouchableOpacity
+                style={[
+                  styles.previousAndNextBtn,
+                  {
+                    backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                    width: width / 2 - 30,
+                  },
+                ]}
+                onPress={() => navigation.navigate("HomeTab")}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightRegular,
+                    { color: Colors.buttonTextColor, marginLeft: "6%" },
+                  ]}
+                >
+                  Go to home
+                </Text>
+              </TouchableOpacity>
+              <View style={{ width: 10 }}></View>
+              <TouchableOpacity
+                style={[
+                  styles.previousAndNextBtn,
+                  {
+                    backgroundColor: Colors.buttonBackgroundColor,
+                    width: width / 2 - 30,
+                  },
+                ]}
+                onPress={goToReportScreen}
+              >
+                {/* <PrimaryGradient styleProp={[styles.previousAndNextBtn]}> */}
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -259,11 +290,12 @@ const FinishTestSuccess = () => {
                 >
                   View Report
                 </Text>
-              {/* </PrimaryGradient> */}
-            </TouchableOpacity>
+                {/* </PrimaryGradient> */}
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
-      </View>
+      )}
     </View>
   );
 };
@@ -277,6 +309,12 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     justifyContent: "center",
     alignItems: "center",
-    flexDirection:'row'
+    flexDirection: "row",
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

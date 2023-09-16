@@ -4,6 +4,7 @@ import {
   View,
   Image,
   Button,
+  Alert,
   ActivityIndicator,
 } from "react-native";
 import React, { useState } from "react";
@@ -49,23 +50,23 @@ const Loginscreen = () => {
   };
 
   const config = {
-    issuer: "http://43.204.250.113:8080/realms/exam-factor",
-    clientId: "ef-mobile-client",
-    redirectUrl: "com.examfactor://home",
+    issuer: "https://identity.dev.examfactor.co/realms/exam-factor",
+    clientId: "lms-client",
+    redirectUrl: "examfactor://home",
     scopes: ["openid", "profile"],
-    dangerouslyAllowInsecureHttpRequests: true,
+    // dangerouslyAllowInsecureHttpRequests: true,
   };
 
-  const loginSubmit = async (data) => {
+  const loginSubmit = async () => {
     setIsLoading(true);
-    if (loginMode === "Mobile") {
-      console.log({
-        mobileNumber: data.mobileNumber,
-        referralCode: data.referralCode ? data.referralCode : "",
-      });
-    } else {
-      console.log({ username: data.username, password: data.password });
-    }
+    // if (loginMode === "Mobile") {
+    //   console.log({
+    //     mobileNumber: data.mobileNumber,
+    //     referralCode: data.referralCode ? data.referralCode : "",
+    //   });
+    // } else {
+    //   console.log({ username: data.username, password: data.password });
+    // }
     try {
       const result = await authorize(config);
       await AsyncStorage.setItem("accessToken", result.accessToken)
@@ -82,6 +83,7 @@ const Loginscreen = () => {
         })
         .catch((error) => {
           console.log("Error storing login token: ", error);
+          Alert.alert("Login Error", error.message);
         });
     } catch (error) {
       console.log("Authorization error:", error);
@@ -131,7 +133,7 @@ const Loginscreen = () => {
         <View style={[{ padding: "6%", paddingTop: "4%" }]}>
           <ScrollView>
             <Image
-              style={{ width: 171, height: 133 }}
+              style={{ width: 140, height: 113 }}
               source={Images.logo}
               resizeMode={"contain"}
             />
@@ -478,7 +480,7 @@ const Loginscreen = () => {
                 </View>
               </View> */}
             </View>
-            <View
+            {/* <View
               style={[
                 Layout.row,
                 { marginTop: "10%", justifyContent: "center", width: "98%" },
@@ -525,7 +527,62 @@ const Loginscreen = () => {
                   Privacy policy
                 </Text>
               </TouchableOpacity>
+            </View> */}
+
+            <View
+              style={[
+                Layout.row,
+                {
+                  marginTop: "10%",
+                  width:'97%',
+                  justifyContent: "center",
+                  alignItems: "center",
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightSmall,
+                  {
+                    color: Colors.white,
+                    textAlign: "center",
+                    marginRight: "2%",
+                  },
+                ]}
+              >
+                By logging in, you agree to
+              </Text>
+              <TouchableOpacity style={{ marginLeft: "2%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    { color: Colors.buttonTextColor },
+                  ]}
+                >
+                  T&C
+                </Text>
+              </TouchableOpacity>
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  { color: Colors.white, marginRight: "2%" },
+                ]}
+              >
+                and
+              </Text>
+              <TouchableOpacity>
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    { color: Colors.buttonTextColor },
+                  ]}
+                >
+                  Privacy policy
+                </Text>
+              </TouchableOpacity>
             </View>
+
             <View style={{ justifyContent: "flex-end" }}>
               <TouchableOpacity onPress={handleSubmit(loginSubmit)}>
                 <PrimaryGradient

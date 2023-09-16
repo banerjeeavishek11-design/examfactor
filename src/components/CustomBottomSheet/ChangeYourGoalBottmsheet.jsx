@@ -9,6 +9,7 @@ import {
   Image,
   ScrollView,
   ActivityIndicator,
+  Alert
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -28,9 +29,6 @@ const ReferandearnBottomsheet = (props) => {
   const {
     setchangeYourCategoryBottomsheetVisible,
     changeYourCategoryBottomsheetVisible,
-    getAllProduct,
-    getAllPurchseProduct,
-    createFilterList,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const dispatch = useDispatch();
@@ -55,6 +53,7 @@ const ReferandearnBottomsheet = (props) => {
       })
       .catch((error) => {
         console.log("consolefromCategoryforallgoal", error);
+        Alert.alert('Network Error', error.message);
         if (error.response.status === 401) {
           navigation.reset({
             index: 0,
@@ -88,8 +87,6 @@ const ReferandearnBottomsheet = (props) => {
       );
       await getStudentSelectedGoal();
       setIsLoading(false);
-      await getAllProduct();
-      await getAllPurchseProduct();
       setchangeYourCategoryBottomsheetVisible(false);
     } catch (error) {
       console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
@@ -110,10 +107,7 @@ const ReferandearnBottomsheet = (props) => {
         const subjects = response.data.selectedGoals[0].exams[0].subjects;
         subjects.sort((a, b) => a.displaySequence - b.displaySequence);
         dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
-        AsyncStorage.setItem(
-          "selectedGoals",
-          JSON.stringify(response.data.selectedGoals)
-        );
+        AsyncStorage.setItem("selectedGoals",JSON.stringify(response.data.selectedGoals));
       })
       .catch((error) => {
         console.log("finalselectedgoalbystudent", error);

@@ -22,6 +22,7 @@ import HTMLView from "react-native-htmlview";
 import { Badge } from "react-native-paper";
 import { object } from "yup";
 import { PrimaryGradient } from "../../components";
+import { useSelector } from "react-redux";
 
 const buttons = {
   Frequently_Asked_Question: {
@@ -55,6 +56,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const [isLoading, setIsLoading] = useState(true);
   const { productId } = route.params;
   const launchDate = moment(productInfo.launchDate).format("LL");
+
+  const getCoinFromRedux = useSelector(
+    (state) => state.coinStore.coinContainer
+  );
 
   useEffect(() => {
     getProductById();
@@ -107,7 +112,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
         </View>
       ) : (
         <View style={{ flex: 1 }}>
-          <View style={[Layout.paddingForFullScreen]}>
+          {/* <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
                 Layout.rowHCenter,
@@ -175,6 +180,64 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       {coinCount}
                     </Badge>
                   </View>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View> */}
+
+          <View style={[Layout.paddingForFullScreen]}>
+            <View
+              style={[
+                Layout.rowHCenter,
+                Layout.justifyContentBetween,
+                Layout.display,
+              ]}
+            >
+              <TouchableOpacity onPress={() => navigation.goBack(productId)}>
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { display: "flex" },
+                  ]}
+                >
+                  <Image
+                    style={{
+                      width: 7,
+                      height: 11,
+                      top: -1,
+                      tintColor: Colors.streakTextColor,
+                    }}
+                    source={Images.header.backArrow}
+                    resizeMode={"contain"}
+                  />
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.streakTextColor, marginLeft: "7%" },
+                    ]}
+                  >
+                    Back
+                  </Text>
+                </View>
+              </TouchableOpacity>
+              <View
+                style={[
+                  Layout.rowHCenter,
+                  Layout.justifyContentBetween,
+                  Layout.display,
+                ]}
+              >
+                <TouchableOpacity onPress={goToCoinScreen}>
+                  <View style={styles.badge}>
+                    <Text style={styles.badgeText}>{getCoinFromRedux}</Text>
+                  </View>
+                  <Image
+                    style={styles.icon}
+                    source={Images.header.coin}
+                    resizeMode="contain"
+                  />
                 </TouchableOpacity>
               </View>
             </View>
@@ -640,5 +703,24 @@ const styles = StyleSheet.create({
     paddingRight: 20,
     alignItems: "center",
     justifyContent: "center",
+  },
+  icon: {
+    width: 28,
+    height: 28,
+  },
+  badge: {
+    backgroundColor: "#E53777",
+    borderRadius: 12,
+    minWidth: 20,
+    paddingVertical: 2,
+    paddingHorizontal: 6,
+    justifyContent: "center",
+    alignItems: "center",
+    // top: "-1%",
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "white",
   },
 });

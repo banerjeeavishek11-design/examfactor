@@ -209,39 +209,6 @@ const CurrentChapters = () => {
                   </Text>
                 </View>
               </TouchableOpacity>
-              <View
-                style={[
-                  Layout.rowHCenter,
-                  Layout.justifyContentBetween,
-                  Layout.display,
-                ]}
-              >
-                <TouchableOpacity onPress={goToCoinScreen}>
-                  <View>
-                    <Image
-                      style={{ width: 28, height: 28, marginTop: "20%" }}
-                      source={Images.header.coin}
-                      resizeMode={"contain"}
-                    />
-                    <Badge
-                      style={{
-                        position: "absolute",
-                        top: -1,
-                        height: 17,
-                        width: 27,
-                        right: 0,
-                        backgroundColor: "#E53777",
-                        fontSize: 12,
-                        fontWeight: "600",
-                      }}
-                      visible={coinCount > 0}
-                      size={17}
-                    >
-                      {coinCount}
-                    </Badge>
-                  </View>
-                </TouchableOpacity>
-              </View>
             </View>
             {/* <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
           <View

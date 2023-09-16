@@ -26,7 +26,7 @@ const Coins = () => {
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
-  const progress = (getCoinFromRedux / 200) * 100;
+  const progress = (getCoinFromRedux / 2000) * 100;
 
   const backToHomeScreen = () => {
     navigation.goBack();
@@ -153,7 +153,7 @@ const Coins = () => {
                 { color: Colors.white },
               ]}
             >
-              Earn <Text style={{ color: Colors.buttonTextColor }}>200</Text>{" "}
+              Earn <Text style={{ color: Colors.buttonTextColor }}>2000</Text>{" "}
               Coins to Become a Star Member
             </Text>
             <Text
