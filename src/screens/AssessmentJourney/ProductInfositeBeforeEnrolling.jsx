@@ -279,7 +279,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 >
                   {productInfo.studentTenure} months Course • English
                 </Text>
-                <View style={[Layout.row, Layout.alignItemsCenter]}>
+                {/* <View style={[Layout.row, Layout.alignItemsCenter]}>
                   <Star name="star" color={"#FFAB48"} size={10} />
                   <Text
                     style={[
@@ -310,8 +310,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   >
                     {productInfo.reviewComment}
                   </Text>
-                </View>
-                <Text
+                </View> */}
+                {/* <Text
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightTiny,
@@ -324,7 +324,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   ]}
                 >
                   Launching on {launchDate}
-                </Text>
+                </Text> */}
               </View>
               <View>
                 <Text
@@ -349,13 +349,14 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   },
                 ]}
               >
-                <HTMLView
+                {/* <HTMLView
                   value={productInfo.tableofContents}
                   stylesheet={htmlstyle}
-                />
-                {/* <Text style={{ color: "white" }}>
-              {productInfo.tableofContents}
-            </Text> */}
+                /> */}
+                {console.log(productInfo.tableofContents)}
+                <Text style={{ color: "white" }}>
+                  {productInfo.tableofContents}
+                </Text>
               </View>
               <View
                 style={[
@@ -374,7 +375,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 >
                   Contents
                 </Text>
-                <View style={[Layout.row, Layout.justifyContentBetween]}>
+                {/* <View style={[Layout.row, Layout.justifyContentBetween]}>
                   <View style={{ marginLeft: "2%" }}>
                     <Text
                       style={[
@@ -394,7 +395,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       style={{ top: -1 }}
                     />
                   </View>
-                </View>
+                </View> */}
               </View>
               <View style={{ marginTop: "2%" }}>
                 {productInfo.serviceMapping?.map((ele, i) =>
@@ -518,7 +519,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 </View>
               </View>
 
-              <View style={{ marginTop: "5%" }}>
+              {/* <View style={{ marginTop: "5%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -528,8 +529,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 >
                   {buttons.Frequently_Asked_Question.name}
                 </Text>
-              </View>
-              {buttons.Frequently_Asked_Question.buttonDetails.map((ele) => (
+              </View> */}
+              {/* {buttons.Frequently_Asked_Question.buttonDetails.map((ele) => (
                 <View
                   style={[
                     styles.arrowView,
@@ -583,9 +584,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     </View>
                   </TouchableOpacity>
                 </View>
-              ))}
+              ))} */}
             </View>
           </ScrollView>
+
           <View
             style={[
               styles.buttomView,
@@ -596,12 +598,12 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             ]}
           >
             <View style={[Layout.rowCenter]}>
-              <Image
+              {/* <Image
                 style={{ width: 14, height: 14 }}
                 source={Images.header.coin}
                 resizeMode={"contain"}
-              />
-              <Text
+              /> */}
+              {/* <Text
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightSmall,
@@ -609,8 +611,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 ]}
               >
                 {Math.floor(productInfo.totalPrice)}
-              </Text>
-              <Text
+              </Text> */}
+              {/* <Text
                 style={[
                   Fonts.fontSizeSmall,
                   Fonts.fontWeightSmall,
@@ -623,7 +625,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 ]}
               >
                 or
-              </Text>
+              </Text> */}
               <Text
                 style={[
                   Fonts.fontSizeTiny,

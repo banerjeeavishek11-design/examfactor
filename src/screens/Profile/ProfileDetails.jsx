@@ -13,6 +13,7 @@ import {
 } from "../../components";
 import { launchCamera, launchImageLibrary } from "react-native-image-picker";
 import { useRoute } from "@react-navigation/native";
+import moment from "moment";
 
 const ProfileDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -20,7 +21,8 @@ const ProfileDetails = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const { profile } = route.params;
-  console.log("profile",profile)
+  const parsedDate = moment(profile.dob);
+  const formattedDate = parsedDate.format("DD-MM-YYYY");
   const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] =
     useState(false);
   const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] =
@@ -195,7 +197,7 @@ const ProfileDetails = () => {
                         </View>
                     </Modal> */}
 
-          <Text
+          {/* <Text
             style={[
               Fonts.fontSizeTiny,
               Fonts.fontWeightLarge,
@@ -207,8 +209,8 @@ const ProfileDetails = () => {
             ]}
           >
             REGISTERED PHONE NUMBER
-          </Text>
-          <View
+          </Text> */}
+          {/* <View
             style={[
               Layout.fullWidth,
               Layout.autoHeight,
@@ -260,6 +262,34 @@ const ProfileDetails = () => {
             <Text style={{ color: Colors.buttonBorderColor }}>
               +91 931-356-2823
             </Text>{" "}
+          </Text> */}
+
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              {
+                color: Colors.white,
+                marginTop: "5%",
+                // opacity: Opacity.opacity,
+              },
+            ]}
+          >
+           {profile.fullName}
+          </Text>
+
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              {
+                color: Colors.white,
+                marginTop: "2%",
+                // opacity: Opacity.opacity,
+              },
+            ]}
+          >
+            {profile.email}
           </Text>
 
           <View>
@@ -360,7 +390,7 @@ const ProfileDetails = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  {profile.dob}
+                  {formattedDate || "--"}
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -389,7 +419,7 @@ const ProfileDetails = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  {profile.gender}
+                  {profile?.gender || "--"}
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -418,7 +448,7 @@ const ProfileDetails = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  {profile.city}
+                  {profile?.city || "--"}
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -431,7 +461,7 @@ const ProfileDetails = () => {
                   { marginTop: "4%" },
                 ]}
               >
-                <View style={{width:'50%'}}>
+                <View style={{ width: "50%" }}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -442,15 +472,15 @@ const ProfileDetails = () => {
                     Email address
                   </Text>
                 </View>
-                <View style={{width:'50%'}}>
+                <View style={{ width: "50%" }}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightSmall,
-                      { color: Colors.white,textAlign: "right",}
+                      { color: Colors.white, textAlign: "right" },
                     ]}
                   >
-                    {profile.email}
+                    {profile?.email || "--"}
                   </Text>
                 </View>
               </View>
@@ -480,7 +510,7 @@ const ProfileDetails = () => {
                     { color: Colors.white },
                   ]}
                 >
-                {profile.guardianNumber}
+                  {profile?.guardianNumber || "--"}
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -511,7 +541,7 @@ const ProfileDetails = () => {
                       { color: Colors.white, textAlign: "right" },
                     ]}
                   >
-                   {profile.address}
+                    {profile?.address || "--"}
                   </Text>
                 </View>
               </View>
@@ -585,7 +615,7 @@ const ProfileDetails = () => {
                     { color: Colors.white, textAlign: "right" },
                   ]}
                 >
-                  DAV Centenary Public School, Rohtak
+                {profile?.academic.school || "--"}
                 </Text>
               </View>
             </View>
@@ -615,7 +645,7 @@ const ProfileDetails = () => {
                   { color: Colors.white },
                 ]}
               >
-                Aakash Institute
+               {profile?.academic.coachingClass || "--"}
               </Text>
             </View>
             <Divider style={{ marginTop: "4%" }} />
@@ -644,7 +674,7 @@ const ProfileDetails = () => {
                   { color: Colors.white },
                 ]}
               >
-                2023
+                 {profile?.academic.targetYear || "--"}
               </Text>
             </View>
             <Divider style={{ marginTop: "4%" }} />
@@ -673,7 +703,7 @@ const ProfileDetails = () => {
                   { color: Colors.white },
                 ]}
               >
-                12th
+               {profile?.academic.currentGrade || "--"}
               </Text>
             </View>
           </View>

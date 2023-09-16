@@ -27,7 +27,7 @@ const EditProfileDetailsBottomSheet = (props) => {
   };
 
   const handleSubmit = (values) => {
-    console.log(values);
+    console.log(values.city);
     // Perform your form submission logic here
   };
 
@@ -37,10 +37,8 @@ const EditProfileDetailsBottomSheet = (props) => {
         visible={editProfileDetailsBottomSheet}
         animationType="slide"
         transparent={true}
-        // onRequestClose={closeBottomSheet}
       >
         <View style={styles.modalContainer}>
-          {/* Content of the bottom sheet */}
           <View
             style={[
               styles.bottomSheetContent,
@@ -83,11 +81,10 @@ const EditProfileDetailsBottomSheet = (props) => {
                   dateOfBirth: "",
                   email: "",
                   city: "",
-                  phoneNumber: "",
                   gurdianPhoneNumber: "",
+                  address:"",
                 }}
                 onSubmit={handleSubmit}
-                // validationSchema={validationSchema}
               >
                 {({ handleChange, handleSubmit, values, errors }) => (
                   <View>
@@ -264,12 +261,33 @@ const EditProfileDetailsBottomSheet = (props) => {
                         value={values.gurdianPhoneNumber}
                       />
                     </View>
+                    <View style={styles.inputContainer}>
+                      <Text style={styles.label}>Address</Text>
+                      <TextInput
+                        style={[
+                          styles.inputField,
+                          Layout.fullWidth,
+                          Layout.justifyContentCenter,
+                          Fonts.textCenter,
+                          Fonts.fontSizeExtraSmall,
+                          {
+                            color: Colors.textGray,
+                            textAlign: "left",
+                            paddingLeft: "3%",
+                          },
+                        ]}
+                        placeholder="Address"
+                        placeholderTextColor="#94939B"
+                        onChangeText={handleChange("address")}
+                        value={values.address}
+                      />
+                    </View>
                     <View>
                       <TouchableOpacity
                         style={[
                           styles.submitButton,
                           Layout.justifyContentCenter,
-                          { height: 48, borderRadius: 12, marginTop: "6%" },
+                          { height: 48, borderRadius: 12,flex:1,justifyContent:'flex-end',top:5},
                         ]}
                         onPress={handleSubmit}
                       >

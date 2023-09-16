@@ -12,16 +12,21 @@ import {
   ReferandearnBottomsheet,
   GetVoucherBottomSheet,
   PrimaryGradient,
+  CoinRedemptionBottomSheet,
 } from "../../components";
 import { useSelector } from "react-redux";
 
 const Coins = () => {
   const { Layout, Images, Fonts } = useTheme();
-  const navigation = useNavigation(); 
+  const navigation = useNavigation();
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
     React.useState(false);
   const [getVoucherBottomSheetVisible, setGetVoucherBottomSheetVisible] =
     useState(false);
+  const [
+    coinRedemptionBottomSheetVisible,
+    setCoinRedemptionBottomSheetVisible,
+  ] = useState(false);
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
@@ -476,7 +481,7 @@ const Coins = () => {
                 </Text>
               </View>
               <TouchableOpacity
-                onPress={() => navigation.navigate("AssessmentTab")}
+                onPress={() => setCoinRedemptionBottomSheetVisible(true)}
               >
                 <PrimaryGradient styleProp={[styles.button]}>
                   <Text
@@ -537,6 +542,12 @@ const Coins = () => {
       <GetVoucherBottomSheet
         setGetVoucherBottomSheetVisible={setGetVoucherBottomSheetVisible}
         getVoucherBottomSheetVisible={getVoucherBottomSheetVisible}
+      />
+      <CoinRedemptionBottomSheet
+        setCoinRedemptionBottomSheetVisible={
+          setCoinRedemptionBottomSheetVisible
+        }
+        coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
       />
     </View>
     // </ScrollView >

@@ -45,6 +45,7 @@ const QuestionGridBottmsheet = (props) => {
         visible={questionGridBottomSheet}
         animationType="slide"
         transparent={true}
+        
         // onRequestClose={closeBottomSheet}
       >
         <View style={styles.modalContainer}>

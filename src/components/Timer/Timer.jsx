@@ -4,8 +4,8 @@ import { useNavigation } from "@react-navigation/native";
 
 const Timer = ({ totalDuration,goToFinishTestSuccessScreen, }) => {
   const [hours, setHours] = useState(0);
-  const [minutes, setMinutes] = useState(0);
-  const [seconds, setSeconds] = useState(20);
+  const [minutes, setMinutes] = useState(totalDuration);
+  const [seconds, setSeconds] = useState(0);
   const navigation = useNavigation();
 
   useEffect(() => {

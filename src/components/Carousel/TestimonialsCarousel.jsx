@@ -324,7 +324,11 @@ const TestimonialsCarousel = () => {
                 borderRadius: BORDER_RADIUS,
                 padding: "4%",
                 paddingTop: "0%",
-                // marginLeft: SPACING * 4,
+                // marginLeft: SPACING * 2,
+                marginLeft:2,
+                margin:10,
+                marginTop:0,
+                marginBottom:0
               }}
             >
               <View

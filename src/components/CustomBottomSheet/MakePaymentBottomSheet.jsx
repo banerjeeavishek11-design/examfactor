@@ -21,8 +21,8 @@ const MakePaymentBottomSheet = (props) => {
   const { setmakePaymentBottomSheetVisible, makePaymentBottomSheetVisible } =
     props;
   const { Layout, Images, Fonts } = useTheme();
-  const [selectedPlan, setSelectedPlan] = useState(null);
-  const [showPlanDetails, setShowPlanDetails] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState(0);
+  const [showPlanDetails, setShowPlanDetails] = useState(true);
   const planOptions = [
     { months: 3, price: 2199 },
     { months: 6, price: 3999 },
@@ -171,7 +171,7 @@ const MakePaymentBottomSheet = (props) => {
               </View>
             ) : null}
 
-            <View style={{ justifyContent: "flex-end", marginTop: "5%" }}>
+            <View style={{ flex:1,justifyContent:'flex-end' }}>
               <TouchableOpacity
                 onPress={() => navigation.navigate("PayNowScreen")}
               >

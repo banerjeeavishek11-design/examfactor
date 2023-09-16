@@ -18,6 +18,7 @@ import {
   ReferandearnBottomsheet,
   RateUsBotttomSheet,
   PrimaryGradient,
+  CoinRedemptionBottomSheet
 } from "../../components";
 import { getMyProfile } from "../../services/myProfileService";
 import { useSelector } from "react-redux";
@@ -27,6 +28,10 @@ const SidebarUnAuthed = (props) => {
   const navigation = useNavigation();
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
     React.useState(false);
+    const [
+      coinRedemptionBottomSheetVisible,
+      setCoinRedemptionBottomSheetVisible,
+    ] = useState(false);
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   const [profile, setprofile] = useState();
 
@@ -177,12 +182,13 @@ const SidebarUnAuthed = (props) => {
                 </Text>
                 <Text
                   style={[
-                    Fonts.fontSizeSmall,
+                    Fonts.fontSizeTiny,
                     Fonts.fontWeightSmall,
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  +91 9876543210
+                  {/* +91 9876543210 */}
+                  {profile?.email}
                 </Text>
               </View>
               <AntDesign
@@ -282,7 +288,7 @@ const SidebarUnAuthed = (props) => {
             </View>
           </View>
         </View>
-        <Text
+        {/* <Text
           style={[
             Fonts.fontWeightTiny,
             Fonts.fontWeightLarge,
@@ -290,9 +296,9 @@ const SidebarUnAuthed = (props) => {
           ]}
         >
           WALLET
-        </Text>
+        </Text> */}
 
-        <View
+        {/* <View
           style={[
             styles.reedemCard,
             Layout.fullWidth,
@@ -338,7 +344,7 @@ const SidebarUnAuthed = (props) => {
                 </Text>
               </View>
               <View style={{ width: "40%", marginTop: "3%" }}>
-                <TouchableOpacity>
+                <TouchableOpacity  onPress={()=>setCoinRedemptionBottomSheetVisible(true)}>
                   <PrimaryGradient styleProp={[styles.button]}>
                     <Text
                       style={[
@@ -354,8 +360,8 @@ const SidebarUnAuthed = (props) => {
               </View>
             </View>
           </View>
-        </View>
-        <View style={[{ marginTop: "5%" }]}>
+        </View> */}
+        {/* <View style={[{ marginTop: "5%" }]}>
           <TouchableOpacity
             onPress={() => setreferAndEarnBottomsheetVisible(true)}
           >
@@ -390,9 +396,9 @@ const SidebarUnAuthed = (props) => {
               </Text>
             </LinearGradient>
           </TouchableOpacity>
-        </View>
+        </View> */}
 
-        <Text
+        {/* <Text
           style={[
             Fonts.fontWeightTiny,
             Fonts.fontWeightLarge,
@@ -400,9 +406,9 @@ const SidebarUnAuthed = (props) => {
           ]}
         >
           HELP & SUPPORT
-        </Text>
+        </Text> */}
 
-        <TouchableOpacity
+        {/* <TouchableOpacity
           style={[
             Layout.fullWidth,
             Layout.paddingForCard,
@@ -457,9 +463,9 @@ const SidebarUnAuthed = (props) => {
               />
             </View>
           </View>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
 
-        <TouchableOpacity
+        {/* <TouchableOpacity
           style={[
             Layout.fullWidth,
             Layout.paddingForCard,
@@ -514,8 +520,8 @@ const SidebarUnAuthed = (props) => {
               />
             </View>
           </View>
-        </TouchableOpacity>
-
+        </TouchableOpacity> */}
+{/* 
         <TouchableOpacity
           style={[
             Layout.fullWidth,
@@ -571,7 +577,7 @@ const SidebarUnAuthed = (props) => {
               />
             </View>
           </View>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <TouchableOpacity style={{ marginTop: "10%" }} onPress={logout}>
           <Text
             style={[
@@ -621,6 +627,12 @@ const SidebarUnAuthed = (props) => {
         >
           APP VERSION 1.2.43432{" "}
         </Text>
+        <CoinRedemptionBottomSheet
+        setCoinRedemptionBottomSheetVisible={
+          setCoinRedemptionBottomSheetVisible
+        }
+        coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
+      />
       </DrawerContentScrollView>
     </View>
   );

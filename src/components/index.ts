@@ -38,4 +38,5 @@ export { default as PrimaryGradient } from "./LinearGradient/PrimaryGradient";
 export { default as TimeSpentTimer } from "./Timer/TimeSpentTimer";
 export { default as SubjectPreparednessCarousel } from "./Carousel/SubjectPreparednessCarousel";
 export { default as SubjectPreparednessCard } from "./Card/SubjectPreparednessCard";
-export {default as MathJax} from './mathJax/MathJax';
+export { default as CoinRedemptionBottomSheet } from "./CustomBottomSheet/CoinRedemptionBottomSheet";
+export {default as MathJax} from './MathJax/MathJax';

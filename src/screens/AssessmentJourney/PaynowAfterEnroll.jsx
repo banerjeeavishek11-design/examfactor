@@ -29,6 +29,7 @@ const PaynowAfterEnroll = () => {
   const { productId } = route.params;
   const [coinCount, setCoinCount] = useState();
   const [isChecked, setIsChecked] = useState(false);
+  const [coinDeduction, setCoinDeduction] = useState(0);
   const [productInfo, setProductInfo] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -46,6 +47,8 @@ const PaynowAfterEnroll = () => {
 
   const handleToggle = () => {
     setIsChecked(!isChecked);
+    const coinAmount = isChecked ? 0 : getCoinFromRedux;
+    setCoinDeduction(coinAmount);
     // console.log(data)
   };
 
@@ -67,24 +70,24 @@ const PaynowAfterEnroll = () => {
       });
   };
 
-  // const goToProductInfositeAfterEnrollment = async (orderDetails) => {
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   await saveOrdersAfterPay(accessToken, orderDetails)
-  //     .then((res) => {
-  //       savePurchasedProductAfterPay(accessToken, res.data.id);
-  //       console.log("51", res.data.id);
-  //     })
-  //     .catch((error) => {
-  //       console.log("saveOrdersAfterPay", error);
-  //       if (error.response.status === 401) {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: "Login" }],
-  //         });
-  //         AsyncStorage.removeItem("accessToken");
-  //       }
-  //     });
-  // };
+  const goToProductInfositeAfterEnrollment = async (orderDetails) => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await saveOrdersAfterPay(accessToken, orderDetails)
+      .then((res) => {
+        savePurchasedProductAfterPay(accessToken, res.data.id);
+        console.log("51", res.data.id);
+      })
+      .catch((error) => {
+        console.log("saveOrdersAfterPay", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
+      });
+  };
 
   // const savePurchasedProductAfterPay = async (token, orderId) => {
   //   await savePurchaseProduct(token, orderId)
@@ -347,25 +350,25 @@ const PaynowAfterEnroll = () => {
               >
                 <View>
                   <View style={[Layout.row, Layout.alignItemsCenter]}>
-                    <TouchableOpacity
-                      onPress={() => handleToggle()}
-                      activeOpacity={0.8}
-                    >
-                      <View
-                        style={[
-                          styles.checkbox,
-                          isChecked && styles.checkboxChecked,
-                        ]}
+                      <TouchableOpacity
+                        onPress={() => handleToggle()}
+                        activeOpacity={0.8}
                       >
-                        {isChecked && (
-                          <Ionicons
-                            name="checkmark-outline"
-                            size={18}
-                            color="black"
-                          />
-                        )}
-                      </View>
-                    </TouchableOpacity>
+                        <View
+                          style={[
+                            styles.checkbox,
+                            isChecked && styles.checkboxChecked,
+                          ]}
+                        >
+                          {isChecked && (
+                            <Ionicons
+                              name="checkmark-outline"
+                              size={18}
+                              color="black"
+                            />
+                          )}
+                        </View>
+                      </TouchableOpacity>
                     <Text
                       style={[
                         Fonts.fontSizeTiny,
@@ -384,7 +387,7 @@ const PaynowAfterEnroll = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  180
+                  {getCoinFromRedux}
                 </Text>
               </View>
               <View style={styles.horizontalLine} />
@@ -413,7 +416,7 @@ const PaynowAfterEnroll = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  ₹ 2,079{" "}
+                  ₹ {Math.floor(productInfo.totalPrice - coinDeduction)}.00
                 </Text>
               </View>
             </View>

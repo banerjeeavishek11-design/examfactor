@@ -172,8 +172,8 @@ const ReferandearnBottomsheet = (props) => {
                 >
                   <Text
                     style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
+                      Fonts.fontSizeRegular,
+                      Fonts.fontWeightTiny,
                       { color: Colors.textGray },
                     ]}
                   >
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
     justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   loader: {
     minHeight: "100%",
@@ -252,7 +252,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   bottomSheetContent: {
-    height: 500,
+    maxHeight:500,
+    height: 'auto',
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
   },

@@ -70,9 +70,9 @@ const LandingAssesment = () => {
   useEffect(() => {
   }, [filterData]);
 
-  // useEffect(() => {
-  //   getAllProduct();
-  // }, [allRecommendedProduct]);
+  useEffect(() => {
+    getAllProduct();
+  }, [allRecommendedProduct]);
 
   let params = {
     active: true,
@@ -477,7 +477,7 @@ const LandingAssesment = () => {
                       }
                     >
                       <View style={[styles.card, Layout.paddingForCard,{paddingBottom:'10%'}]}>
-                        {index === 0 ? (
+                        {/* {index === 0 ? (
                           <View style={styles.getRewardView}>
                             <Text
                               style={[
@@ -490,7 +490,7 @@ const LandingAssesment = () => {
                               MOST POPULAR
                             </Text>
                           </View>
-                        ) : null}
+                        ) : null} */}
 
                         <View style={[Layout.row]}>
                           <View style={[{ width: "60%" }]}>

@@ -26,6 +26,7 @@ import {
   ChangeYourCategoryBottomSheet,
   PrimaryGradient,
   SubjectPreparednessCarousel,
+  CoinRedemptionBottomSheet,
 } from "../../components";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -50,6 +51,10 @@ const Home = () => {
     changeYourCategoryBottomsheetVisible,
     setchangeYourCategoryBottomsheetVisible,
   ] = React.useState(false);
+  const [
+    coinRedemptionBottomSheetVisible,
+    setCoinRedemptionBottomSheetVisible,
+  ] = useState(false);
   const [couponsDetails, setCouponsDetails] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [dayStreak, setDayStreak] = useState();
@@ -89,8 +94,8 @@ const Home = () => {
   };
 
   let params = {
-    page:0,
-    size:10,
+    page: 0,
+    size: 10,
     active: true,
     categoryId: selectedGoals[0].categoryName,
     examId: selectedGoals[0].exams[0].examId,
@@ -111,7 +116,7 @@ const Home = () => {
 
   const getCouponDetailsByToken = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await getCouponDetails(accessToken,params)
+    await getCouponDetails(accessToken, params)
       .then((res) => {
         setCouponsDetails(res.data.content);
       })
@@ -385,17 +390,17 @@ const Home = () => {
                   style={[styles.button]}
                   onPress={() => navigation.navigate("")}
                 > */}
-                  <PrimaryGradient styleProp={[styles.button]}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.homeScreenSmallBtnText },
-                      ]}
-                    >
-                      Coming Soon
-                    </Text>
-                  </PrimaryGradient>
+                <PrimaryGradient styleProp={[styles.button]}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.homeScreenSmallBtnText },
+                    ]}
+                  >
+                    Coming Soon
+                  </Text>
+                </PrimaryGradient>
                 {/* </TouchableOpacity> */}
               </View>
             </View>
@@ -798,7 +803,7 @@ const Home = () => {
                 </View>
                 <View style={{ width: "42%" }}>
                   <TouchableOpacity
-                    onPress={() => navigation.navigate("AssessmentTab")}
+                    onPress={()=>setCoinRedemptionBottomSheetVisible(true)}
                   >
                     <PrimaryGradient styleProp={[styles.button]}>
                       <Text
@@ -900,8 +905,12 @@ const Home = () => {
         changeYourCategoryBottomsheetVisible={
           changeYourCategoryBottomsheetVisible
         }
-
-        text={"Change your goal"}
+      />
+      <CoinRedemptionBottomSheet
+        setCoinRedemptionBottomSheetVisible={
+          setCoinRedemptionBottomSheetVisible
+        }
+        coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
       />
     </View>
   );

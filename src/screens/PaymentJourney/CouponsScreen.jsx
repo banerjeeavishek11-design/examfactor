@@ -4,13 +4,18 @@ import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import { Badge } from "react-native-paper";
+import { useSelector } from "react-redux";
 import { PrimaryGradient } from "../../components";
 
 const CouponsScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const [coinCount, setCoinCount] = useState();
   const navigation = useNavigation();
+
+  const getCoinFromRedux = useSelector(
+    (state) => state.coinStore.coinContainer
+  );
+
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
   };
@@ -50,7 +55,7 @@ const CouponsScreen = () => {
               </Text>
             </View>
           </TouchableOpacity>
-          <View
+          {/* <View
             style={[
               Layout.rowHCenter,
               Layout.justifyContentBetween,
@@ -82,6 +87,26 @@ const CouponsScreen = () => {
                 </Badge>
               </View>
             </TouchableOpacity>
+          </View> */}
+          <View
+            style={[
+              Layout.rowHCenter,
+              Layout.justifyContentBetween,
+              Layout.display,
+            ]}
+          >
+            <TouchableOpacity onPress={goToCoinScreen}>
+              <View style={styles.coinContainer}>
+                <View style={styles.badge}>
+                  <Text style={styles.badgeText}>{getCoinFromRedux}</Text>
+                </View>
+                <Image
+                  style={styles.icon}
+                  source={Images.header.coin}
+                  resizeMode="contain"
+                />
+              </View>
+            </TouchableOpacity>
           </View>
         </View>
         {/* <View style={[Layout.fullWidth,{height:50,borderWidth:1,borderColor:Colors.white,borderRadius:16,opacity:Opacity.opacity,marginTop:'8%'}]}>
@@ -93,7 +118,7 @@ const CouponsScreen = () => {
             Layout.row,
             Layout.alignItemsCenter,
             styles.inputField,
-            { paddingHorizontal: 10 },
+            { paddingHorizontal: 12, marginTop: "5%" },
           ]}
         >
           <TextInput
@@ -127,7 +152,7 @@ const CouponsScreen = () => {
             </PrimaryGradient>
           </TouchableOpacity>
         </View>
-        <Text
+        {/* <Text
           style={[
             Fonts.fontSizeTiny,
             Fonts.fontWeightLarge,
@@ -135,8 +160,8 @@ const CouponsScreen = () => {
           ]}
         >
           AVAILABLE COUPONS
-        </Text>
-        <View
+        </Text> */}
+        {/* <View
           style={[
             Layout.fullWidth,
             Layout.paddingForCard,
@@ -174,7 +199,7 @@ const CouponsScreen = () => {
               <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightLarge,{color:Colors.buttonTextColor}]}>APPLY</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </View> */}
       </View>
     </View>
   );
@@ -195,5 +220,29 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     justifyContent: "center",
     alignItems: "center",
+  },
+  coinContainer: {
+    flexDirection: "column",
+    alignItems: "center",
+  },
+  icon: {
+    width: 28,
+    height: 28,
+    marginTop: "-4%",
+  },
+  badge: {
+    backgroundColor: "#E53777",
+    borderRadius: 12,
+    minWidth: 20,
+    paddingVertical: 2,
+    paddingHorizontal: 6,
+    justifyContent: "center",
+    alignItems: "center",
+    top: "-1%",
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "white",
   },
 });

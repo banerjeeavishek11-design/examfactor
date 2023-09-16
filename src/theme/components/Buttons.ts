@@ -39,7 +39,7 @@ export default function <C>({ Colors, Gutters, Layout }: CommonParams<C>) {
     // ...Layout.justifyContentBetween,
     ...Layout.alignItemsCenter,
     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-    borderWidth: 1,
+    // borderWidth: 1,
     padding: '5%',
     paddingTop: '3%',
     marginTop: '3%'
