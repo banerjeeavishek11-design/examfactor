@@ -16,6 +16,7 @@ import {
   BookmarkAndReportBottomSheet,
   PrimaryGradient,
   TimeSpentTimer,
+  MathJax,
 } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Tripledot from "react-native-vector-icons/Entypo";
@@ -30,7 +31,7 @@ import {
   resumeQuestion,
   verifyAnswer,
 } from "../../services/practiceService";
-import MathJax from "react-native-mathjax";
+// import MathJax from "react-native-mathjax";
 import { formatSeconds } from "../../utils/date-time-utility";
 
 let interval;
@@ -100,6 +101,7 @@ const DiagnosticAssessment = () => {
 
   useEffect(() => {
     if (viewSolution && sView.current) {
+      console.log("solution", solution);
       setTimeout(() => {
         sView.current.scrollToEnd();
       }, 200);
@@ -726,6 +728,7 @@ const DiagnosticAssessment = () => {
                       html={solution}
                       style={[mathjaxStyles.mathjaxContainer]}
                     />
+                    {/* <Text>{solution}</Text> */}
                   </View>
                 </View>
               </View>
