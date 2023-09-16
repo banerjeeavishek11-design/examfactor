@@ -53,7 +53,7 @@ const ReferandearnBottomsheet = (props) => {
   }, [finishNEOJourneyBottomSheetVisible, status]);
 
   useEffect(() => {
-    if (status === "COMPLETED" && ansStats.answered) setStats({ ...ansStats });
+    if (status === "COMPLETED" && ansStats?.answered) setStats({ ...ansStats });
   }, [status, ansStats]);
 
   const handleFinish = () => {

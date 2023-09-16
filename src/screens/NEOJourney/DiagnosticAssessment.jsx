@@ -8,7 +8,7 @@ import {
   ToastAndroid,
   AlertIOS,
 } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation, useRoute } from "@react-navigation/native";
@@ -39,6 +39,7 @@ const DiagnosticAssessment = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
 
+  const sView = useRef();
   const [selected, setSelected] = useState(null);
   const [optionType, setOptionType] = useState("normal");
   const [checkEdAnswer, setCheckedAnswer] = useState();
@@ -48,7 +49,7 @@ const DiagnosticAssessment = () => {
   const [timeSpent, setTimeSpent] = useState(0);
   const [btnLoader, setBtnLoader] = useState(false);
   const [nextQuestion, setNextQuestion] = useState();
-  const [solution, setSolution] = useState();
+  const [solution, setSolution] = useState("");
   const [status, setStatus] = useState("");
   const [pracId, setPracId] = useState(0);
   const [correct, setCorrect] = useState(null);
@@ -96,6 +97,14 @@ const DiagnosticAssessment = () => {
       setfinishNEOJourneyBottomSheetVisible(true);
     }
   }, [status]);
+
+  useEffect(() => {
+    if (viewSolution && sView.current) {
+      setTimeout(() => {
+        sView.current.scrollToEnd();
+      }, 200);
+    }
+  }, [viewSolution]);
 
   const getQuestionsList = async () => {
     setLoading(true);
@@ -288,6 +297,7 @@ const DiagnosticAssessment = () => {
   };
 
   const handleNextQuestion = () => {
+    setViewSolution(false);
     if (status === "COMPLETED") {
       navigation.navigate("ChapterWisePreparation");
     } else {
@@ -369,7 +379,10 @@ const DiagnosticAssessment = () => {
             justifyContent: "space-between",
           }}
         >
-          <View style={[Layout.paddingForFullScreen]}>
+          <ScrollView
+            ref={sView}
+            contentContainerStyle={[Layout.paddingForFullScreen]}
+          >
             <View
               style={[
                 Layout.row,
@@ -552,12 +565,8 @@ const DiagnosticAssessment = () => {
                     ) : null}
                   </View>
                 ))}
-
-
-
-
-
-              {/* {currentQuestion.answerChoices.map((item, index) => (
+              <>
+                {/* {currentQuestion.answerChoices.map((item, index) => (
                 <View key={item.id}>
                   <TouchableOpacity
                     onPress={() => handleClick(item.id)}
@@ -588,6 +597,7 @@ const DiagnosticAssessment = () => {
                   ) : null}
                 </View>
               ))} */}
+              </>
             </ScrollView>
             <View
               style={[
@@ -661,7 +671,66 @@ const DiagnosticAssessment = () => {
                 </Text>
               </TouchableOpacity>
             </View>
-          </View>
+            {viewSolution && (
+              <View style={{ marginTop: 31 }}>
+                <View style={{ marginBottom: 10 }}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    INSIGHTS
+                  </Text>
+                </View>
+                <View style={[styles.cardContainer, styles.insightContainer]}>
+                  {insight.map((val, index) => (
+                    <View
+                      key={val.id}
+                      style={[
+                        styles.insightContent,
+                        index !== insight.length - 1 && styles.borderBottom,
+                      ]}
+                    >
+                      <Text
+                        style={[Fonts.fontSizeSmall, { color: Colors.white }]}
+                      >
+                        {val.title}
+                      </Text>
+                      <Text
+                        style={[Fonts.fontSizeSmall, { color: Colors.white }]}
+                      >
+                        {val.value}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+                <View style={{ marginTop: 31 }}>
+                  <View style={{ marginBottom: 10 }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      SOLUTION
+                    </Text>
+                  </View>
+                  <View
+                    style={[styles.cardContainer, styles.solutionContainer]}
+                  >
+                    <MathJax
+                      mathJaxOptions={mmlOptions}
+                      html={solution}
+                      style={[mathjaxStyles.mathjaxContainer]}
+                    />
+                  </View>
+                </View>
+              </View>
+            )}
+          </ScrollView>
           <View style={[Layout.paddingForFullScreen, styles.footerContainer]}>
             {checkEdAnswer ? (
               <View>
@@ -767,7 +836,7 @@ const DiagnosticAssessment = () => {
         ansStats={ansStats}
         status={status}
       />
-      <ViewSolutionBottomSheet
+      {/* <ViewSolutionBottomSheet
         visible={viewSolution}
         setVisible={setViewSolution}
         type={optionType}
@@ -777,7 +846,7 @@ const DiagnosticAssessment = () => {
         correct={correct}
         incorrect={incorrect}
         btnText={status === "COMPLETED" ? "Exit Journey" : "Next Question"}
-      />
+      /> */}
     </View>
   );
 };
@@ -839,5 +908,25 @@ const styles = StyleSheet.create({
   imageStyle: {
     width: 25,
     height: 25,
+  },
+  cardContainer: {
+    borderRadius: 14,
+    backgroundColor: Colors.CardBackgroundColor,
+  },
+  insightContainer: {
+    paddingHorizontal: 15,
+  },
+  insightContent: {
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingVertical: 15,
+  },
+  borderBottom: {
+    borderBottomWidth: 0.5,
+    borderBottomColor: Colors.white,
+  },
+  solutionContainer: {
+    padding: 15,
   },
 });
