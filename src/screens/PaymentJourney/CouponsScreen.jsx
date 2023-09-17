@@ -1,23 +1,59 @@
-import { StyleSheet, Text, View, Image, TextInput } from "react-native";
-import React, { useState } from "react";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  TextInput,
+  ScrollView,
+} from "react-native";
+import React, { useEffect, useState } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import { useSelector } from "react-redux";
+import { Badge } from "react-native-paper";
 import { PrimaryGradient } from "../../components";
+import { useDispatch, useSelector } from "react-redux";
+import { setSelectedCoupon } from "../../store/coupons";
 
 const CouponsScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
-  const [coinCount, setCoinCount] = useState();
+  const [selectedIndex, setSelectedIndex] = useState(-1);
+  const [couponCode, setCouponCode] = useState("");
   const navigation = useNavigation();
+  const dispatch = useDispatch();
+  const { coupons } = useRoute().params;
+  const coinCount = useSelector((state) => state.coinStore.coinContainer);
+  const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
 
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
+  useEffect(() => {
+    if (selectedCoupon) {
+      const index = coupons.findIndex(
+        (val) => val.code === selectedCoupon.code
+      );
+      if (index !== -1) handleSelectedCoupon(index);
+    }
+  }, []);
 
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
+  };
+
+  const handleApplyCoupon = () => {
+    if (!couponCode) return;
+    const index = coupons.findIndex((val) => val.code === couponCode);
+    if (index === -1) return;
+    handleSelectedCoupon(index);
+  };
+
+  const handleSelectedCoupon = (index) => {
+    setSelectedIndex(index);
+    dispatch(setSelectedCoupon(coupons[index]));
+  };
+
+  const handleRemoveCoupon = (index) => {
+    setSelectedIndex(-1);
+    dispatch(setSelectedCoupon(null));
   };
 
   return (
@@ -55,7 +91,7 @@ const CouponsScreen = () => {
               </Text>
             </View>
           </TouchableOpacity>
-          {/* <View
+          <View
             style={[
               Layout.rowHCenter,
               Layout.justifyContentBetween,
@@ -87,26 +123,6 @@ const CouponsScreen = () => {
                 </Badge>
               </View>
             </TouchableOpacity>
-          </View> */}
-          <View
-            style={[
-              Layout.rowHCenter,
-              Layout.justifyContentBetween,
-              Layout.display,
-            ]}
-          >
-            <TouchableOpacity onPress={goToCoinScreen}>
-              <View style={styles.coinContainer}>
-                <View style={styles.badge}>
-                  <Text style={styles.badgeText}>{getCoinFromRedux}</Text>
-                </View>
-                <Image
-                  style={styles.icon}
-                  source={Images.header.coin}
-                  resizeMode="contain"
-                />
-              </View>
-            </TouchableOpacity>
           </View>
         </View>
         {/* <View style={[Layout.fullWidth,{height:50,borderWidth:1,borderColor:Colors.white,borderRadius:16,opacity:Opacity.opacity,marginTop:'8%'}]}>
@@ -118,7 +134,10 @@ const CouponsScreen = () => {
             Layout.row,
             Layout.alignItemsCenter,
             styles.inputField,
-            { paddingHorizontal: 12, marginTop: "5%" },
+            {
+              paddingLeft: 10,
+              marginTop: 20,
+            },
           ]}
         >
           <TextInput
@@ -130,21 +149,20 @@ const CouponsScreen = () => {
               {
                 color: Colors.inputFieldTextColor,
                 textAlign: "left",
-                paddingLeft: "0%",
-                top: ".6%",
                 width: "72%",
               },
             ]}
             placeholder="Enter coupon code"
             placeholderTextColor="#94939B"
+            onChangeText={(val) => setCouponCode(val)}
           />
-          <TouchableOpacity style={[styles.button]}>
+          <TouchableOpacity style={[styles.button]} onPress={handleApplyCoupon}>
             <PrimaryGradient styleProp={[styles.button]}>
               <Text
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightLarge,
-                  { color: Colors.homeScreenSmallBtnText, top: 1 },
+                  { color: Colors.homeScreenSmallBtnText },
                 ]}
               >
                 APPLY
@@ -152,7 +170,7 @@ const CouponsScreen = () => {
             </PrimaryGradient>
           </TouchableOpacity>
         </View>
-        {/* <Text
+        <Text
           style={[
             Fonts.fontSizeTiny,
             Fonts.fontWeightLarge,
@@ -160,46 +178,79 @@ const CouponsScreen = () => {
           ]}
         >
           AVAILABLE COUPONS
-        </Text> */}
-        {/* <View
-          style={[
-            Layout.fullWidth,
-            Layout.paddingForCard,
-            Layout.row,
-            {
-              height: 86,
-              borderRadius: 14,
-              backgroundColor: Colors.CardBackgroundColor,
-              marginTop: "4%",
-            },
-          ]}
-        >
-          <View style={{ width: "88%" }}>
-            <Text
+        </Text>
+        <ScrollView>
+          {coupons.map((val, idx) => (
+            <View
               style={[
-                Fonts.fontSizeSmall,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
+                Layout.fullWidth,
+                Layout.paddingForCard,
+                Layout.row,
+                Layout.justifyContentBetween,
+                {
+                  // height: 86,
+                  borderRadius: 14,
+                  backgroundColor: Colors.CardBackgroundColor,
+                  marginTop: "4%",
+                },
               ]}
             >
-              GRAB15
-            </Text>
-            <Text
-              style={[
-                Fonts.fontSizeSmall,
-                Fonts.fontWeightSmall,
-                { color: Colors.white, marginTop: "4%",opacity:Opacity.opacity },
-              ]}
-            >
-              Get flat 15% off up to ₹150
-            </Text>
-          </View>
-          <View style={[Layout.justifyContentCenter]}>
-            <TouchableOpacity>
-              <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightLarge,{color:Colors.buttonTextColor}]}>APPLY</Text>
-            </TouchableOpacity>
-          </View>
-        </View> */}
+              <View
+              // style={{ width: "88%" }}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  {val.code}
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
+                    {
+                      color: Colors.white,
+                      marginTop: "4%",
+                      opacity: Opacity.opacity,
+                    },
+                  ]}
+                >
+                  {val.desc}
+                </Text>
+              </View>
+              <View style={[Layout.justifyContentCenter]}>
+                {selectedIndex === idx ? (
+                  <TouchableOpacity onPress={() => handleRemoveCoupon(idx)}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.buttonTextColor },
+                      ]}
+                    >
+                      REMOVE
+                    </Text>
+                  </TouchableOpacity>
+                ) : (
+                  <TouchableOpacity onPress={() => handleSelectedCoupon(idx)}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.buttonTextColor },
+                      ]}
+                    >
+                      APPLY
+                    </Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+            </View>
+          ))}
+        </ScrollView>
       </View>
     </View>
   );
@@ -220,29 +271,5 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     justifyContent: "center",
     alignItems: "center",
-  },
-  coinContainer: {
-    flexDirection: "column",
-    alignItems: "center",
-  },
-  icon: {
-    width: 28,
-    height: 28,
-    marginTop: "-4%",
-  },
-  badge: {
-    backgroundColor: "#E53777",
-    borderRadius: 12,
-    minWidth: 20,
-    paddingVertical: 2,
-    paddingHorizontal: 6,
-    justifyContent: "center",
-    alignItems: "center",
-    top: "-1%",
-  },
-  badgeText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "white",
   },
 });

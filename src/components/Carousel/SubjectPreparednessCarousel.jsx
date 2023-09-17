@@ -58,7 +58,7 @@ const DATA = [
 const { width } = Dimensions.get("window");
 const ITEM_LENGTH = width * 0.92;
 
-const SubjectPreparednessCarousel = () => {
+const SubjectPreparednessCarousel = ({ refresh }) => {
   // const isFocused = useIsFocused();
   const [subjectData, setSubjectData] = React.useState([]);
   const [loader, setLoader] = React.useState(true);
@@ -72,6 +72,10 @@ const SubjectPreparednessCarousel = () => {
   React.useEffect(() => {
     getSubjectPreparednessList();
   }, []);
+
+  React.useEffect(() => {
+    if (refresh) getSubjectPreparednessList();
+  }, [refresh]);
 
   const getSubjectPreparednessList = async () => {
     setLoader(true);

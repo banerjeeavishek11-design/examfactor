@@ -10,6 +10,7 @@ import {
   ImageBackground,
   Animated,
   Easing,
+  RefreshControl,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -71,6 +72,15 @@ const Home = () => {
     (state) => state.coinStore.coinContainer
   );
 
+  const [refreshing, setRefreshing] = React.useState(false);
+
+  const onRefresh = React.useCallback(() => {
+    setRefreshing(true);
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 2000);
+  }, []);
+
   useEffect(() => {
     getCouponDetailsByToken();
     getDayStreakDetailsByToken();
@@ -79,6 +89,13 @@ const Home = () => {
   useEffect(() => {
     startTextAnimation();
   }, []);
+
+  useEffect(() => {
+    if (refreshing) {
+      getCouponDetailsByToken();
+      getDayStreakDetailsByToken();
+    }
+  }, [refreshing]);
 
   const startTextAnimation = () => {
     Animated.timing(fadeAnim, {
@@ -159,10 +176,14 @@ const Home = () => {
           openCategoryBottomSheet={openCategoryBottomSheet}
         />
       </View>
-      <ScrollView>
+      <ScrollView
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+      >
         <View style={[Layout.paddingForFullScreen, { paddingBottom: "15%" }]}>
           <View>
-            <NewStory />
+            <NewStory refresh={refreshing} />
           </View>
           <View
             style={[
@@ -205,7 +226,7 @@ const Home = () => {
           </View>
 
           <View style={{ marginTop: "6%", alignItems: "center" }}>
-            <SubjectDetailsCarousel />
+            <SubjectDetailsCarousel refresh={refreshing} />
           </View>
           <View
             style={[
@@ -247,7 +268,7 @@ const Home = () => {
             </TouchableOpacity> */}
           </View>
           <View>
-            <SubjectPreparednessCarousel />
+            <SubjectPreparednessCarousel refresh={refreshing} />
           </View>
           {/* <View
             style={[
@@ -836,7 +857,7 @@ const Home = () => {
             TESTIMONIALS
           </Text>
           <View style={{ marginTop: "2%" }}>
-            <TestimonialsCarousel rating={rating} />
+            <TestimonialsCarousel rating={rating} refresh={refreshing} />
           </View>
 
           <View
@@ -905,12 +926,7 @@ const Home = () => {
         changeYourCategoryBottomsheetVisible={
           changeYourCategoryBottomsheetVisible
         }
-      />
-      <CoinRedemptionBottomSheet
-        setCoinRedemptionBottomSheetVisible={
-          setCoinRedemptionBottomSheetVisible
-        }
-        coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
+        text={"Change your goal"}
       />
     </View>
   );

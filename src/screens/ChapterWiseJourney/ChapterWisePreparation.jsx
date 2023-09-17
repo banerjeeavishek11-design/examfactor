@@ -122,6 +122,11 @@ const ChapterWisePreparation = () => {
     });
   };
 
+  //call this method to show the payment bottom sheet
+  const showPaymentModal = () => {
+    setmakePaymentBottomSheetVisible(true);
+  };
+
   return (
     <View style={[Layout.container]}>
       <View style={[Layout.paddingForFullScreen]}>
@@ -178,6 +183,10 @@ const ChapterWisePreparation = () => {
             </TouchableOpacity>
           </View> */}
         </View>
+        {/* this is for testing the payment functionality in practice */}
+        {/* <TouchableOpacity onPress={showPaymentModal}>
+          <Text style={{ color: "white" }}>Open Payment</Text>
+        </TouchableOpacity> */}
         <ScrollView
           ref={scrollViewRef}
           horizontal={true}
@@ -365,6 +374,7 @@ const ChapterWisePreparation = () => {
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
+        keyFeature={"PRACTICE"}
       />
     </View>
   );

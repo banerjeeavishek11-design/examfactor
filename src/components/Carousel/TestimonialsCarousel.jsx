@@ -251,7 +251,7 @@ const starColor = "#FFAB48";
 //   },
 // };
 
-const TestimonialsCarousel = () => {
+const TestimonialsCarousel = ({ rating, refresh }) => {
   const navigation = useNavigation();
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
@@ -263,6 +263,9 @@ const TestimonialsCarousel = () => {
   useEffect(() => {
     getCarouselList();
   }, []);
+  useEffect(() => {
+    if (refresh) getCarouselList();
+  }, [refresh]);
 
   const renderStars = (rating) => {
     const stars = [];
@@ -282,8 +285,8 @@ const TestimonialsCarousel = () => {
   };
 
   let params = {
-    page:0,
-    size:10,
+    page: 0,
+    size: 10,
     active: true,
     categoryId: selectedGoals[0].categoryName,
     examId: selectedGoals[0].exams[0].examId,

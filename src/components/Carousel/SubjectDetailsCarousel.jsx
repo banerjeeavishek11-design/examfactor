@@ -161,7 +161,7 @@ const SPACING = 3;
 const ITEM_LENGTH = width * 0.92;
 const BORDER_RADIUS = 16;
 
-const SubjectDetailsCarousel = () => {
+const SubjectDetailsCarousel = ({ refresh }) => {
   const navigation = useNavigation();
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
@@ -175,9 +175,13 @@ const SubjectDetailsCarousel = () => {
     getCarouselList();
   }, []);
 
+  useEffect(() => {
+    if (refresh) getCarouselList();
+  }, [refresh]);
+
   let params = {
-    page:0,
-    size:10,
+    page: 0,
+    size: 10,
     active: true,
     categoryId: selectedGoals[0].categoryName,
     examId: selectedGoals[0].exams[0].examId,

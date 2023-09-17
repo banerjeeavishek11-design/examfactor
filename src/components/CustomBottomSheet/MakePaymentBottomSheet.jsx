@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Button,
@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   Text,
   Image,
+  ActivityIndicator,
 } from "react-native";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -15,40 +16,101 @@ import { useNavigation } from "@react-navigation/native";
 import { ScrollView } from "react-native-gesture-handler";
 import HTMLView from "react-native-htmlview";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useDispatch, useSelector } from "react-redux";
+import { getProductsData } from "../../services/productService";
+import { setSelectedCoupon } from "../../store/coupons";
 
 const MakePaymentBottomSheet = (props) => {
   const navigation = useNavigation();
-  const { setmakePaymentBottomSheetVisible, makePaymentBottomSheetVisible } =
-    props;
+  const {
+    setmakePaymentBottomSheetVisible,
+    makePaymentBottomSheetVisible,
+    keyFeature,
+  } = props;
   const { Layout, Images, Fonts } = useTheme();
-  const [selectedPlan, setSelectedPlan] = useState(0);
-  const [showPlanDetails, setShowPlanDetails] = useState(true);
-  const planOptions = [
-    { months: 3, price: 2199 },
-    { months: 6, price: 3999 },
-    { months: 12, price: 6999 },
-  ];
-
-  const htmlContent = `
-  <ul>
-    <li>Complete CUET Syllabus will be covered</li>
-    <li>We will cover Physics</li>
-    <li>Scheduled tests will be held.</li>
-    <li>The complete course will be accessible to all the students until the CUET 2024 exams.</li>
-  </ul>
-  `;
+  const dispatch = useDispatch();
+  const [selectedPlan, setSelectedPlan] = useState(null);
+  const [showPlanDetails, setShowPlanDetails] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+  const coupon = useSelector((state) => state.coupon.couponDetails);
+  const [planOptions, setPlansOptions] = useState([]);
   const htmlstyle = {
+    div: { color: "white" },
     ul: { marginBottom: 10, color: "white", marginTop: "-10%" },
     li: { fontSize: 12, fontWeight: "bold", color: "white" },
+  };
+
+  useEffect(() => {
+    if (makePaymentBottomSheetVisible) {
+      loadPlans();
+    }
+  }, [makePaymentBottomSheetVisible]);
+
+  const loadPlans = async () => {
+    setLoading(true);
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const res = await getProductsData(accessToken, {
+        active: true,
+        catagoryCode: selectedGoals[0].categoryName,
+        examId: selectedGoals[0].exams[0].examId,
+        keyFeature,
+        state: "PUBLISHED",
+        sort: "rowCreatedDate dsc",
+      });
+      console.log("product price", res.data);
+      setPlansOptions(
+        res.data.content.map((val) => {
+          return {
+            months: val.studentTenure,
+            price: val.totalPriceAfterDiscount,
+            summary: val.faqs,
+            coupons: val.coupons.sort(
+              (a, b) => a.displayOrder - b.displayOrder
+            ),
+          };
+        })
+      );
+      setLoading(false);
+    } catch (error) {
+      console.log("product list error", error);
+      setLoading(false);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+      } else {
+        notifyMessage("Something went wrong while fetching prices");
+        setmakePaymentBottomSheetVisible(false);
+      }
+    }
   };
 
   const handleSlideDown = () => {
     setmakePaymentBottomSheetVisible(false);
   };
 
-  const selectPlan = (price, months, index) => {
+  const selectPlan = (index) => {
     setSelectedPlan(index);
     setShowPlanDetails(true);
+    if (coupon) {
+      dispatch(setSelectedCoupon(null));
+    }
+  };
+
+  const handleMakePayment = () => {
+    navigation.navigate("PayNowScreen", {
+      keyFeature,
+      coupons: planOptions[selectedPlan].coupons,
+      price: planOptions[selectedPlan].price,
+    });
+    handleSlideDown();
   };
 
   return (
@@ -59,7 +121,6 @@ const MakePaymentBottomSheet = (props) => {
         transparent={true}
       >
         <View style={styles.modalContainer}>
-          {/* <ScrollView> */}
           <View
             style={[
               styles.bottomSheetContent,
@@ -73,123 +134,139 @@ const MakePaymentBottomSheet = (props) => {
             >
               <AntDesign name="close" size={24} color="white" />
             </TouchableOpacity>
-            <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
+            {loading ? (
+              <View
+                style={{
+                  justifyContent: "center",
+                  alignItems: "center",
+                  height: "100%",
+                }}
               >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
-              </TouchableOpacity>
-            </View>
-            <View style={{ marginTop: "5%", width: "70%" }}>
-              <Text
-                style={[
-                  Fonts.fontSizeLarge,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
-                Get unlimited access to practice tools
-              </Text>
-            </View>
-
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                {
-                  color: Colors.white,
-                  opacity: Opacity.opacity,
-                  marginTop: "3%",
-                },
-              ]}
-            >
-              SELECT PLAN
-            </Text>
-            <View>
-              {planOptions.map((option, index) => (
-                <TouchableOpacity
-                  key={index}
-                  style={[
-                    styles.SectionStyle,
-                    selectedPlan === index && {
-                      borderColor: Colors.buttonBackgroundColor,
-                    },
-                  ]}
-                  onPress={() => selectPlan(option.price, option.months, index)}
-                >
-                  <View style={[Layout.row]}>
+                <ActivityIndicator size={"large"} />
+              </View>
+            ) : (
+              <>
+                <ScrollView>
+                  <View style={styles.center}>
+                    <TouchableOpacity
+                      style={styles.slideIndicator}
+                      onPress={handleSlideDown}
+                    >
+                      <AntDesign name="minus" size={24} color="#2F2B3A" />
+                    </TouchableOpacity>
+                  </View>
+                  <View style={{ marginTop: "5%", width: "70%" }}>
                     <Text
                       style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white, flex: 10 },
+                        Fonts.fontSizeLarge,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white },
                       ]}
                     >
-                      ₹ {option.price}{" "}
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          {
-                            color: Colors.streakTextColor,
-                            opacity: Opacity.opacity,
-                          },
-                        ]}
-                      >
-                        {option.months} -months plan
-                      </Text>
+                      Get unlimited access to practice tools
                     </Text>
                   </View>
-                </TouchableOpacity>
-              ))}
-            </View>
-            {showPlanDetails ? (
-              <View
-                style={[
-                  Layout.fullWidth,
-                  Layout.autoHeight,
-                  Layout.paddingForCard,
-                  {
-                    backgroundColor: Colors.CardBackgroundColor,
-                    height: 200,
-                    borderRadius: 12,
-                    marginTop: "4%",
-                  },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: "#3DD598" },
-                  ]}
-                >
-                  {planOptions[selectedPlan].months}-Month Plan
-                </Text>
-                <HTMLView value={htmlContent} stylesheet={htmlstyle} />
-              </View>
-            ) : null}
 
-            <View style={{ flex:1,justifyContent:'flex-end' }}>
-              <TouchableOpacity
-                onPress={() => navigation.navigate("PayNowScreen")}
-              >
-                <PrimaryGradient styleProp={[styles.button]}>
                   <Text
                     style={[
-                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontSizeTiny,
                       Fonts.fontWeightLarge,
-                      { color: Colors.homeScreenSmallBtnText },
+                      {
+                        color: Colors.white,
+                        opacity: Opacity.opacity,
+                        marginTop: "3%",
+                      },
                     ]}
                   >
-                    MAKE PAYMENT
+                    SELECT PLAN
                   </Text>
-                </PrimaryGradient>
-              </TouchableOpacity>
-            </View>
+                  <View>
+                    {planOptions.map((option, index) => (
+                      <TouchableOpacity
+                        key={index}
+                        style={[
+                          styles.SectionStyle,
+                          selectedPlan === index && {
+                            borderColor: Colors.buttonBackgroundColor,
+                          },
+                        ]}
+                        onPress={() => selectPlan(index)}
+                      >
+                        <View style={[Layout.row]}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              { color: Colors.white, flex: 10 },
+                            ]}
+                          >
+                            ₹ {option.price}{" "}
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.streakTextColor,
+                                  opacity: Opacity.opacity,
+                                },
+                              ]}
+                            >
+                              {option.months} -months plan
+                            </Text>
+                          </Text>
+                        </View>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                  {showPlanDetails && planOptions?.length ? (
+                    <View
+                      style={[
+                        Layout.fullWidth,
+                        Layout.autoHeight,
+                        Layout.paddingForCard,
+                        {
+                          backgroundColor: Colors.CardBackgroundColor,
+                          borderRadius: 12,
+                          marginTop: "4%",
+                        },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: "#3DD598", paddingBottom: 10 },
+                        ]}
+                      >
+                        {planOptions[selectedPlan].months}-Month Plan
+                      </Text>
+                      <HTMLView
+                        value={planOptions[selectedPlan].summary}
+                        stylesheet={htmlstyle}
+                      />
+                    </View>
+                  ) : null}
+                </ScrollView>
+                <View
+                  style={{ justifyContent: "flex-end", marginBottom: "5%" }}
+                >
+                  <TouchableOpacity onPress={handleMakePayment}>
+                    <PrimaryGradient styleProp={[styles.button]}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeExtraSmall,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                        MAKE PAYMENT
+                      </Text>
+                    </PrimaryGradient>
+                  </TouchableOpacity>
+                </View>
+              </>
+            )}
           </View>
-          {/* </ScrollView> */}
         </View>
       </Modal>
     </View>

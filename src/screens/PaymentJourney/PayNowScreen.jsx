@@ -1,24 +1,66 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
-import React, { useState } from "react";
+import { StyleSheet, Text, View, Image } from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import React, { useEffect, useState } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import { Badge } from "react-native-paper";
 import Ionicons from "react-native-vector-icons/Ionicons";
+import { MakepaymentBottomSheet } from "../../components";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import { useSelector } from "react-redux";
 
 const PayNowScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState();
   const [isChecked, setIsChecked] = useState(false);
+  const [paymentModal, setPaymentModal] = useState(false);
+  const [couponDiscount, setCouponDiscount] = useState(0);
+  const { keyFeature, coupons, price } = useRoute().params;
+  const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
+  const coinCount = useSelector((state) => state.coinStore.coinContainer);
+  useEffect(() => {
+    if (selectedCoupon) {
+      setCouponDiscount(selectedCoupon.discountValue.maximumDiscountedAmount);
+    } else {
+      setCouponDiscount(0);
+    }
+  }, [selectedCoupon]);
 
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
   };
+
   const handleToggle = () => {
     setIsChecked(!isChecked);
-    // console.log(data)
   };
+
+  const handleSwitchPlan = () => {
+    setPaymentModal(true);
+  };
+
+  const handleApplyCoupon = () => {
+    navigation.navigate("CouponsScreen", {
+      coupons,
+    });
+  };
+
+  const getTotalAmount = () => {
+    let total = price;
+    if (selectedCoupon && couponDiscount) {
+      total -= couponDiscount;
+    }
+    if (isChecked && coinCount) {
+      total -= coinCount;
+    }
+    return total;
+  };
+
+  const handleBuyNow = () => {
+    /*Todo: complete the payment process and
+    navigate to payment success page*/
+  };
+
   return (
     <View style={[Layout.container]}>
       <View style={[Layout.paddingForFullScreen]}>
@@ -101,30 +143,19 @@ const PayNowScreen = () => {
           style={[
             Layout.fullWidth,
             Layout.paddingForCard,
+            Layout.justifyContentCenter,
             {
               backgroundColor: Colors.CardBackgroundColor,
               borderRadius: 14,
-              height: 100,
               marginTop: "3%",
             },
           ]}
         >
-          {/* <View style={[Layout.row]}>
-                        <View>
-                            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightSmall, { color: Colors.white }]}>₹ 2,199</Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '2%' }]}>3 months (₹733/month)</Text>
-                        </View>
-                        <TouchableOpacity>
-                            <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.buttonBackgroundColor }]}>Switch Plan</Text>
-                        </TouchableOpacity>
-                    </View> */}
           <View
             style={[
-              Layout.display,
               Layout.row,
               Layout.justifyContentBetween,
               Layout.alignItemsCenter,
-              { marginTop: "5%" },
             ]}
           >
             <Text
@@ -134,9 +165,9 @@ const PayNowScreen = () => {
                 { color: Colors.white, opacity: Opacity.opacity },
               ]}
             >
-              ₹ 2,199
+              ₹ {price ? price : 0}
             </Text>
-            <TouchableOpacity onPress={() => navigation.goBack()}>
+            <TouchableOpacity onPress={handleSwitchPlan}>
               <Text
                 style={[
                   Fonts.fontWeightTiny,
@@ -170,38 +201,34 @@ const PayNowScreen = () => {
             },
           ]}
         >
-          <View
-            style={[
-              Layout.display,
-              Layout.row,
-              Layout.justifyContentBetween,
-              Layout.alignItemsCenter,
-            ]}
-          >
-            <View style={[Layout.rowCenter]}>
-              <Image
-                style={{ width: 16, height: 16 }}
-                source={Images.header.coin}
-                resizeMode={"contain"}
-              />
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white, marginLeft: "5%" },
-                ]}
-              >
-                APPLY COUPON
-              </Text>
+          <TouchableOpacity activeOpacity={1} onPress={handleApplyCoupon}>
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+              ]}
+            >
+              <View style={[Layout.rowCenter]}>
+                <Image
+                  style={{ width: 16, height: 16 }}
+                  source={Images.payment.couponDiscount}
+                  resizeMode={"contain"}
+                />
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white, marginLeft: "5%" },
+                  ]}
+                >
+                  APPLY COUPON
+                </Text>
+              </View>
+              <AntDesign name="right" color={"white"} size={15} />
             </View>
-            <TouchableOpacity>
-              <Image
-                style={{ width: 16, height: 16 }}
-                source={Images.header.coin}
-                resizeMode={"contain"}
-              />
-            </TouchableOpacity>
-          </View>
+          </TouchableOpacity>
         </View>
         <Text
           style={[
@@ -245,10 +272,45 @@ const PayNowScreen = () => {
                 { color: Colors.white },
               ]}
             >
-              ₹ 2,199{" "}
+              ₹ {price ? price : 0}
             </Text>
           </View>
           <View style={styles.horizontalLine} />
+          {selectedCoupon && (
+            <>
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  {
+                    marginTop: 10,
+                  },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Applied Coupon - {selectedCoupon.code}
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  ₹ {couponDiscount}
+                </Text>
+              </View>
+              <View style={styles.horizontalLine} />
+            </>
+          )}
           <View
             style={[
               Layout.display,
@@ -298,7 +360,7 @@ const PayNowScreen = () => {
                 { color: Colors.white },
               ]}
             >
-              180
+              {coinCount}
             </Text>
           </View>
           <View style={styles.horizontalLine} />
@@ -327,14 +389,25 @@ const PayNowScreen = () => {
                 { color: Colors.white },
               ]}
             >
-              ₹ 2,079{" "}
+              ₹ {getTotalAmount()}
             </Text>
           </View>
         </View>
       </View>
-      <View style={{ justifyContent: "flex-end", flex: 1 }}>
+      <MakepaymentBottomSheet
+        setmakePaymentBottomSheetVisible={setPaymentModal}
+        makePaymentBottomSheetVisible={paymentModal}
+        keyFeature={keyFeature}
+      />
+      <View
+        style={{
+          justifyContent: "flex-end",
+          flex: 1,
+        }}
+      >
         <View style={[styles.buttomView, { backgroundColor: "#1C1827" }]}>
           <TouchableOpacity
+            onPress={handleBuyNow}
             style={[
               styles.enrollBtn,
               Layout.alignItemsCenter,
