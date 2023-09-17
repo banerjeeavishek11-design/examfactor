@@ -708,7 +708,7 @@ const DiagnosticAssessment = () => {
                     </View>
                   ))}
                 </View>
-                <View style={{ marginTop: 31 }}>
+                {/* <View style={{ marginTop: 31 }}>
                   <View style={{ marginBottom: 10 }}>
                     <Text
                       style={[
@@ -728,9 +728,8 @@ const DiagnosticAssessment = () => {
                       html={solution}
                       style={[mathjaxStyles.mathjaxContainer]}
                     />
-                    {/* <Text>{solution}</Text> */}
                   </View>
-                </View>
+                </View> */}
               </View>
             )}
           </ScrollView>
