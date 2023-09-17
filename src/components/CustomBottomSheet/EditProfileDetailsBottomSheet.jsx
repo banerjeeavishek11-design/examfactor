@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Button,
@@ -14,22 +14,81 @@ import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Formik } from "formik";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Yup from "yup";
-import { colors } from "react-native-elements";
+import { editMyProfile } from "../../services/myProfileService";
+import moment from "moment";
 
 const EditProfileDetailsBottomSheet = (props) => {
-  const { setEditProfileDetailsBottomSheet, editProfileDetailsBottomSheet } =
-    props;
+  const {
+    setEditProfileDetailsBottomSheet,
+    editProfileDetailsBottomSheet,
+    profile,
+    formattedDate,
+    getMyProfileDetails,
+  } = props;
   const { Layout, Images, Fonts } = useTheme();
 
   const handleSlideDown = () => {
     setEditProfileDetailsBottomSheet(false);
   };
 
-  const handleSubmit = (values) => {
-    console.log(values.city);
-    // Perform your form submission logic here
+  const [formValues, setFormValues] = useState({
+    fullName: "",
+    dateOfBirth: "",
+    email: "",
+    city: "",
+    gurdianPhoneNumber: "",
+    address: "",
+  });
+
+  // useEffect(() => {
+  //   if (profile) {
+  //     setFormValues({
+  //       fullName: profile.fullName || "",
+  //       dob:profile.formattedDate  || "",
+  //       gender: profile.gender || "",
+  //       email: profile.email || "",
+  //       city: profile.city || "",
+  //       guardianNumber: profile.guardianNumber || "",
+  //       address: profile.address || "",
+  //     });
+  //   }
+  // }, [profile, formattedDate]);
+
+  useEffect(() => {
+    if (profile) {
+      // const formarForEdit = formattedDate
+      //   ? moment(profile.dob, 'DD.MM.YYYY').format('YYYY-MM-DDTHH:mm:ss.SSS[Z]')
+      //   : '';
+      //   console.log('formarForEdit',formarForEdit)
+      setFormValues({
+        fullName: profile.fullName || '',
+        // dob: formarForEdit,
+        gender: profile.gender || '',
+        email: profile.email || '',
+        city: profile.city || '',
+        guardianNumber: profile.guardianNumber || '',
+        address: profile.address || '',
+      });
+    }
+  }, [profile]);
+  
+
+
+  const handleSubmit = async (values) => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await editMyProfile(accessToken, values)
+      .then((res) => {
+        console.log(res.data);
+        getMyProfileDetails();
+      })
+      .catch((error) => { 
+        console.log("errorFromEditProfile", error);
+      });
+    // console.log("editvalues", values);
   };
+
 
   return (
     <View style={styles.container}>
@@ -75,17 +134,7 @@ const EditProfileDetailsBottomSheet = (props) => {
               contentContainerStyle={styles.scrollContentContainer}
               showsVerticalScrollIndicator={false}
             >
-              <Formik
-                initialValues={{
-                  fullName: "",
-                  dateOfBirth: "",
-                  email: "",
-                  city: "",
-                  gurdianPhoneNumber: "",
-                  address:"",
-                }}
-                onSubmit={handleSubmit}
-              >
+              <Formik initialValues={formValues} onSubmit={handleSubmit}>
                 {({ handleChange, handleSubmit, values, errors }) => (
                   <View>
                     <View style={styles.inputContainer}>
@@ -128,8 +177,8 @@ const EditProfileDetailsBottomSheet = (props) => {
                         keyboardType="phone-pad"
                         placeholder="Enter your date of birth"
                         placeholderTextColor="#94939B"
-                        onChangeText={handleChange("dateOfBirth")}
-                        value={values.dateOfBirth}
+                        onChangeText={handleChange("dob")}
+                        value={values.dob}
                       />
                     </View>
                     <View style={styles.footerContainer}>
@@ -143,21 +192,21 @@ const EditProfileDetailsBottomSheet = (props) => {
                         <TouchableOpacity
                           style={[
                             styles.previousAndNextBtn,
-                            values.gender === "male" && {
+                            values.gender === "MALE" && {
                               borderColor: Colors.buttonBorderColor,
                               borderWidth: 1,
                             },
                           ]}
-                          onPress={() => handleChange("gender")("male")}
+                          onPress={() => handleChange("gender")("MALE")}
                         >
                           <Text
                             style={[
-                              values.gender === "male" &&
+                              values.gender === "MALE" &&
                                 styles.selectedOptionText,
                               {
                                 textAlign: "center",
                                 color:
-                                  values.gender === "male"
+                                  values.gender === "MALE"
                                     ? Colors.buttonTextColor
                                     : "white",
                               },
@@ -169,22 +218,22 @@ const EditProfileDetailsBottomSheet = (props) => {
                         <TouchableOpacity
                           style={[
                             styles.previousAndNextBtn,
-                            values.gender === "female" && {
+                            values.gender === "FEMALE" && {
                               borderColor: Colors.buttonBorderColor,
                               borderWidth: 1,
                             },
                             { marginLeft: "3%" },
                           ]}
-                          onPress={() => handleChange("gender")("female")}
+                          onPress={() => handleChange("gender")("FEMALE")}
                         >
                           <Text
                             style={[
-                              values.gender === "female" &&
+                              values.gender === "FEMALE" &&
                                 styles.selectedOptionText,
                               {
                                 textAlign: "center",
                                 color:
-                                  values.gender === "female"
+                                  values.gender === "FEMALE"
                                     ? Colors.buttonTextColor
                                     : "white",
                               },
@@ -257,8 +306,8 @@ const EditProfileDetailsBottomSheet = (props) => {
                         keyboardType="phone-pad"
                         placeholder="Parents/Guardian number"
                         placeholderTextColor="#94939B"
-                        onChangeText={handleChange("gurdianPhoneNumber")}
-                        value={values.gurdianPhoneNumber}
+                        onChangeText={handleChange("guardianNumber")}
+                        value={values.guardianNumber}
                       />
                     </View>
                     <View style={styles.inputContainer}>
@@ -287,7 +336,13 @@ const EditProfileDetailsBottomSheet = (props) => {
                         style={[
                           styles.submitButton,
                           Layout.justifyContentCenter,
-                          { height: 48, borderRadius: 12,flex:1,justifyContent:'flex-end',top:5},
+                          {
+                            height: 48,
+                            borderRadius: 12,
+                            flex: 1,
+                            justifyContent: "flex-end",
+                            top: 5,
+                          },
                         ]}
                         onPress={handleSubmit}
                       >

@@ -12,6 +12,7 @@ import React, { useState, useEffect } from "react";
 import { useTheme } from "../../hooks";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useNavigation } from "@react-navigation/native";
+import { useRoute } from "@react-navigation/native";
 import { sampleQuestion } from "./SampleQuestions";
 import Timer from "../Timer/Timer";
 import Cross from "react-native-vector-icons/AntDesign";
@@ -34,7 +35,7 @@ import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 // import MathJax from "react-native-mathjax";
 
 import { Button, Snackbar } from "react-native-paper";
-import { PrimaryGradient,MathJax } from "../../components";
+import { PrimaryGradient, MathJax } from "../../components";
 
 let sectionId;
 // let allSectionsQuestions = []
@@ -44,6 +45,8 @@ const Questions = (props) => {
   const { Images, Fonts, Layout } = useTheme();
   const navigation = useNavigation();
   const dispatch = useDispatch();
+  const route = useRoute();
+  // const { assessmentId, assessmentName,productId } = route.params;
   const { modalVisible, assessmentId, productId } = props;
   const [selected, setSelected] = useState(null);
   const [sectionIndex, setSectionIndex] = useState(0);
@@ -61,7 +64,7 @@ const Questions = (props) => {
   // const [questionContent, setQuestionContent] = useState();
   const [scrollViewHeight, setScrollViewHeight] = useState(0);
   const [submittedManually, setSubmittedManually] = useState(false);
-
+  const [submitting, setSubmitting] = useState(false);
 
   const mmlOptions = {
     styles: {
@@ -293,7 +296,7 @@ const Questions = (props) => {
 
   const goToFinishTestSuccessScreen = async () => {
     if (!submittedManually) {
-      // The test was not manually submitted, so proceed with submission
+      setSubmitting(true);
       const accessToken = await AsyncStorage.getItem("accessToken");
       allSectionAnswers.push(questionAfterAddProperty);
       let submitBody = {
@@ -301,11 +304,13 @@ const Questions = (props) => {
       };
       await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
         .then((res) => {
+          setSubmitting(false);
           dispatch(storeAssessmentSubmitData(res.data));
           navigation.navigate("FinishTestSuccess");
           allSectionAnswers = [];
         })
         .catch((error) => {
+          setSubmitting(false);
           if (error.response.status === 401) {
             navigation.reset({
               index: 0,
@@ -317,8 +322,6 @@ const Questions = (props) => {
         });
     }
   };
-  
-
 
   const questionContent = allQuestionsContent();
   return (
@@ -521,11 +524,14 @@ const Questions = (props) => {
                     }}
                   />
                 ) : (
-                    <MathJax
-                      mathJaxOptions={mmlOptions}
-                      html={qcon}
-                      style={[mathjaxStyles.mathjaxContainer]}
-                    />
+                  <MathJax
+                    mathJaxOptions={mmlOptions}
+                    html={qcon}
+                    style={[mathjaxStyles.mathjaxContainer]}
+                  />
+                  // <Text style={mathjaxStyles.mathjaxContainer}>
+                  //   <MathJax mathJaxOptions={mmlOptions} html={qcon} />
+                  // </Text>
                 )}
               </View>
             ))}
@@ -583,9 +589,14 @@ const Questions = (props) => {
                           <MathJax
                             mathJaxOptions={mmlOptions}
                             html={item.answerChoiceContents[0].data}
-                            // html={'<math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>2</mn><mfrac bevelled="true"><mn>4</mn><mn>7</mn></mfrac></msqrt><mo>+</mo><mfrac><mn>5</mn><mn>8</mn></mfrac></math> this is just a string'}
                             style={[mathjaxStyles.mathjaxContainer]}
                           />
+                          {/* <Text style={mathjaxStyles.mathjaxContainer}>
+                            <MathJax
+                              mathJaxOptions={mmlOptions}
+                              html={item.answerChoiceContents[0].data}
+                            />
+                          </Text> */}
                         </View>
                       </View>
                     </View>
@@ -605,6 +616,8 @@ const Questions = (props) => {
           assessmentId={assessmentId}
           productId={productId}
           setSubmittedManually={setSubmittedManually}
+          setSubmitting={setSubmitting}
+          submitting={submitting}
         />
         <QuestionGridBottomSheet
           questionGridBottomSheet={questionGridBottomSheet}

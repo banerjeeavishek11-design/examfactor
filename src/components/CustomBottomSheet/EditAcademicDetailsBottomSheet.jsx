@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import {
   View,
   Button,
@@ -15,21 +15,56 @@ import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Formik } from "formik";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { editMyProfile } from "../../services/myProfileService";
 
 const EditProfileDetailsBottomSheet = (props) => {
-  const { setEditAcademicDetailsBottomSheet, editAcademicDetailsBottomSheet } =
-    props;
+  const {
+    setEditAcademicDetailsBottomSheet,
+    editAcademicDetailsBottomSheet,
+    profile,
+    getMyProfileDetails,
+  } = props;
   const { Layout, Images, Fonts } = useTheme();
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedTargetYear, setSelectedTargetYear] = useState("");
   const targetYearOptions = ["2023", "2024", "2025", "2026"];
 
+
   const handleSlideDown = () => {
     setEditAcademicDetailsBottomSheet(false);
   };
 
-  const handleSubmit = (values) => {
-    console.log(values);
+  const [formValues, setFormValues] = useState({
+    school: "",
+    coachingClass: "",
+    targetYear: "",
+    currentGrade: "",
+  });
+
+  useEffect(() => {
+    if (profile) {
+      setFormValues({
+        school: profile.academic.school || "",
+        coachingClass: profile.academic.coachingClass || "",
+        targetYear: profile.academic.targetYear || "",
+        currentGrade: profile.academic.currentGrade || "",
+      });
+    }
+  }, [profile]);
+
+  const handleSubmit = async (values) => {
+    let obj = {...profile,academic:values}
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await editMyProfile(accessToken, obj)
+      .then((res) => {
+        console.log(res.data);
+        getMyProfileDetails();
+      })
+      .catch((error) => {
+        console.log("errorFromEditProfile", error);
+      });
+    // console.log({...profile,academic:values});
   };
 
   return (
@@ -76,15 +111,7 @@ const EditProfileDetailsBottomSheet = (props) => {
               contentContainerStyle={styles.scrollContentContainer}
               showsVerticalScrollIndicator={false}
             >
-              <Formik
-                initialValues={{
-                  fullName: "",
-                  coachingClass: "",
-                  selectedTargetYear: "",
-                  currentGrade: "",
-                }}
-                onSubmit={handleSubmit}
-              >
+              <Formik initialValues={formValues} onSubmit={handleSubmit}>
                 {({ handleChange, handleSubmit, values }) => (
                   <View>
                     <View style={styles.inputContainer}>
@@ -104,8 +131,8 @@ const EditProfileDetailsBottomSheet = (props) => {
                         ]}
                         placeholder="Enter your School Name"
                         placeholderTextColor="#94939B"
-                        onChangeText={handleChange("fullName")}
-                        value={values.fullName}
+                        onChangeText={handleChange("school")}
+                        value={values.school}
                       />
                     </View>
                     <View style={styles.inputContainer}>

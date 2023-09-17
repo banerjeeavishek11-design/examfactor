@@ -10,3 +10,14 @@ export const getMyProfile = async (token) => {
         }
     })
 }
+
+export const editMyProfile = async (token,values) => {
+    console.log("token",token)
+    return await axios.post(`${studentService}/v1/my-profile`,values, 
+    {
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+        }
+    })
+}

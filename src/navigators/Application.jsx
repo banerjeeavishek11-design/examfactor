@@ -215,14 +215,14 @@ const ApplicationNavigator = () => {
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
-          <Stack.Screen
+          {/* <Stack.Screen
             name="Assessment"
             component={Assessment}
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
-          />
+          /> */}
           <Stack.Screen
             name="FinishTestSuccess"
             component={FinishTestSuccess}
@@ -306,6 +306,14 @@ const ApplicationNavigator = () => {
            <Stack.Screen
             name="CouponsScreen"
             component={CouponsScreen}
+            options={{
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+           <Stack.Screen
+            name="Assessment"
+            component={Assessment}
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },

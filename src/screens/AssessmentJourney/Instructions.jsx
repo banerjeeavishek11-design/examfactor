@@ -15,7 +15,7 @@ import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
 import { useSelector } from "react-redux";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Badge, Provider } from "react-native-paper";
-import { PrimaryGradient } from "../../components";
+import { Assessment } from "../../components";
 import HTMLView from "react-native-htmlview";
 import { getAssessmentsByAssessmentId } from "../../services/assessmentService";
 
@@ -53,6 +53,7 @@ const Instructions = ({ navigation }) => {
   const { assessmentId, assessmentName, productId } = route.params;
   const [isLoading, setIsLoading] = useState(true);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
+  const [modalVisible, setModalVisible] = React.useState(false);
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
@@ -76,7 +77,8 @@ const Instructions = ({ navigation }) => {
     navigation.navigate("Coins");
   };
   const openModal = () => {
-    navigation.navigate("CountdownScreen", { assessmentId, productId });
+    // navigation.navigate("Assessment", { assessmentId, productId });
+    setModalVisible(true);
   };
 
   const getAssessmentInstructionById = async () => {
@@ -116,7 +118,7 @@ const Instructions = ({ navigation }) => {
                 Layout.display,
               ]}
             >
-              <TouchableOpacity onPress={()=>navigation.goBack()}>
+              <TouchableOpacity onPress={() => navigation.goBack()}>
                 <View
                   style={[
                     Layout.row,
@@ -145,7 +147,7 @@ const Instructions = ({ navigation }) => {
                   </Text>
                 </View>
               </TouchableOpacity>
-              <View
+              {/* <View
                 style={[
                   Layout.rowHCenter,
                   Layout.justifyContentBetween,
@@ -162,7 +164,7 @@ const Instructions = ({ navigation }) => {
                     resizeMode="contain"
                   />
                 </TouchableOpacity>
-              </View>
+              </View> */}
             </View>
 
             <Text
@@ -209,6 +211,7 @@ const Instructions = ({ navigation }) => {
                 </View>
               </ScrollView>
             </View>
+            <Assessment setModalVisible={setModalVisible} modalVisible={modalVisible} assessmentId={assessmentId} productId={productId}/>
           </View>
         )}
         {isLoading ? (

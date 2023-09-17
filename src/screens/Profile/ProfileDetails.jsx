@@ -13,21 +13,23 @@ import {
 } from "../../components";
 import { launchCamera, launchImageLibrary } from "react-native-image-picker";
 import { useRoute } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import moment from "moment";
+import { getMyProfile } from "../../services/myProfileService";
 
 const ProfileDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
   const getImage = Images.profile.adduserImage;
   const navigation = useNavigation();
   const route = useRoute();
-  const { profile } = route.params;
-  const parsedDate = moment(profile.dob);
-  const formattedDate = parsedDate.format("DD-MM-YYYY");
+  // const { profile } = route.params;
+
   const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] =
     useState(false);
   const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] =
     useState(false);
   const [selectImage, setSelectImage] = useState(getImage);
+  const [profile, setprofile] = useState();
   // const [modalVisible, setModalVisible] = useState(false);
 
   const goToProfileScreen = () => {
@@ -36,6 +38,7 @@ const ProfileDetails = () => {
 
   useEffect(() => {
     setSelectImage(getImage);
+    getMyProfileDetails();
   }, []);
 
   const imagePicker = () => {
@@ -76,6 +79,25 @@ const ProfileDetails = () => {
   //         });
   //     }
   // };
+
+  const getMyProfileDetails = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getMyProfile(accessToken)
+      .then((res) => {
+        setprofile(res.data);
+        console.log('data',res.data)
+      })
+      .catch((error) => {
+        console.log("errorfromprofile", error);
+      });
+  };
+
+  const parsedDate = profile?.dob ? moment(profile.dob) : null;
+  const formattedDate = parsedDate ? parsedDate.format("DD-MM-YYYY") : "--";
+
+  const openEditModal = () => {
+    setEditProfileDetailsBottomSheet(true);
+  };
 
   return (
     <View style={[Layout.container]}>
@@ -275,7 +297,7 @@ const ProfileDetails = () => {
               },
             ]}
           >
-           {profile.fullName}
+            {profile?.fullName || "--"}
           </Text>
 
           <Text
@@ -289,7 +311,7 @@ const ProfileDetails = () => {
               },
             ]}
           >
-            {profile.email}
+            {profile?.email || "--"}
           </Text>
 
           <View>
@@ -311,9 +333,7 @@ const ProfileDetails = () => {
               >
                 PERSONAL{" "}
               </Text>
-              <TouchableOpacity
-                onPress={() => setEditProfileDetailsBottomSheet(true)}
-              >
+              <TouchableOpacity onPress={openEditModal}>
                 <Text
                   style={[
                     Fonts.fontWeightTiny,
@@ -361,7 +381,7 @@ const ProfileDetails = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  {profile.fullName}
+                  {profile?.fullName || "--"}
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -390,7 +410,7 @@ const ProfileDetails = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  {formattedDate || "--"}
+                 {formattedDate }
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -615,7 +635,7 @@ const ProfileDetails = () => {
                     { color: Colors.white, textAlign: "right" },
                   ]}
                 >
-                {profile?.academic.school || "--"}
+                  {profile?.academic.school || "--"}
                 </Text>
               </View>
             </View>
@@ -645,7 +665,7 @@ const ProfileDetails = () => {
                   { color: Colors.white },
                 ]}
               >
-               {profile?.academic.coachingClass || "--"}
+                {profile?.academic.coachingClass || "--"}
               </Text>
             </View>
             <Divider style={{ marginTop: "4%" }} />
@@ -674,7 +694,7 @@ const ProfileDetails = () => {
                   { color: Colors.white },
                 ]}
               >
-                 {profile?.academic.targetYear || "--"}
+                {profile?.academic.targetYear || "--"}
               </Text>
             </View>
             <Divider style={{ marginTop: "4%" }} />
@@ -703,7 +723,7 @@ const ProfileDetails = () => {
                   { color: Colors.white },
                 ]}
               >
-               {profile?.academic.currentGrade || "--"}
+                {profile?.academic.currentGrade || "--"}
               </Text>
             </View>
           </View>
@@ -712,10 +732,15 @@ const ProfileDetails = () => {
       <EditProfileDetailsBottomSheet
         setEditProfileDetailsBottomSheet={setEditProfileDetailsBottomSheet}
         editProfileDetailsBottomSheet={editProfileDetailsBottomSheet}
+        profile={profile}
+        formattedDate={formattedDate}
+        getMyProfileDetails={getMyProfileDetails}
       />
       <EditAcademicDetailsBottomSheet
         setEditAcademicDetailsBottomSheet={setEditAcademicDetailsBottomSheet}
         editAcademicDetailsBottomSheet={editAcademicDetailsBottomSheet}
+        profile={profile}
+        getMyProfileDetails={getMyProfileDetails}
       />
     </View>
   );

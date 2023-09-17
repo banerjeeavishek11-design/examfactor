@@ -27,6 +27,7 @@ const FinishAssessmentBottomSheet = (props) => {
     goToFinishTestSuccessScreen,
     sectionQustions,
     setSubmittedManually,
+    submitting,
     // sectionId,
     // answers,
     // assessmentId,
@@ -364,12 +365,12 @@ const FinishAssessmentBottomSheet = (props) => {
             </View>
             <View style={{ flex: 1, justifyContent: "flex-end" }}>
               <View style={{ flex: 1, justifyContent: "flex-end" }}>
-                {/* <TouchableOpacity onPress={() => goToFinishTestSuccessScreen(); setSubmittedManually(true)}> */}
                 <TouchableOpacity
                   onPress={() => {
                     setSubmittedManually(true);
                     goToFinishTestSuccessScreen();
                   }}
+                  disabled={submitting}
                 >
                   <PrimaryGradient styleProp={[styles.button]}>
                     <Text
@@ -379,7 +380,7 @@ const FinishAssessmentBottomSheet = (props) => {
                         { color: Colors.homeScreenSmallBtnText },
                       ]}
                     >
-                      SUBMIT TEST
+                   {submitting ? 'SUBMITTING...' : 'SUBMIT TEST'}
                     </Text>
                   </PrimaryGradient>
                 </TouchableOpacity>

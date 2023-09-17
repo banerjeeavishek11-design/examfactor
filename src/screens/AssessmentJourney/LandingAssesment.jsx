@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from "react-native";
-import React, { useState, useEffect,useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Badge, Provider } from "react-native-paper";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -28,6 +28,8 @@ import { getProductsData } from "../../services/productService";
 import { showProductsData } from "../../store/productData";
 import { getMyPurchasedProducts } from "../../services/studentService";
 import { showPurchasedProduct } from "../../store/purchasedProduct";
+
+let getProductWithSUbjectId;
 
 const LandingAssesment = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -51,6 +53,7 @@ const LandingAssesment = () => {
   const [selectedSubject, setSelectedSubject] = useState(
     selectedGoals[0].exams[0].subjects[0]
   );
+  // console.log('selectedSubject',selectedSubject)
   const [productNotFoundMessage, setProductNotFoundMessage] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [filterData, setFilterData] = useState([]);
@@ -67,12 +70,11 @@ const LandingAssesment = () => {
     createFilterList();
   }, [selectedGoals]);
 
-  useEffect(() => {
-  }, [filterData]);
+  useEffect(() => {}, [filterData]);
 
-  useEffect(() => {
-    getAllProduct();
-  }, [allRecommendedProduct]);
+  // useEffect(() => {
+  //   getAllProduct();
+  // }, [allRecommendedProduct]);
 
   let params = {
     active: true,
@@ -124,7 +126,8 @@ const LandingAssesment = () => {
     await getProductsData(accessToken, params)
       .then((res) => {
         setAllProduct(res.data.content);
-        // console.log("allProduct",res.data.content)
+        getProductWithSUbjectId = res.data.content;
+        console.log("allProduct", res.data.content);
         let recProduct = allProduct.filter((product) => {
           let recommendedProduct = studentPurchasedProduct.find(
             (purchaseProduct) => purchaseProduct.productId != product.id
@@ -134,6 +137,7 @@ const LandingAssesment = () => {
           }
         });
         dispatch(showProductsData(recProduct));
+        // console.log("allProduct",recProduct)
         setAllRecommendedProduct(recProduct);
         setIsLoading(false);
       })
@@ -186,13 +190,21 @@ const LandingAssesment = () => {
     setFilterData(filterTypeList);
   };
 
-  const handleButtonPress = (index) => {
+  const handleButtonPress = (index, element) => {
     const updatedData = [...filterData];
     updatedData.forEach((ele) => (ele.isChecked = false));
     updatedData[index].isChecked = true;
     setFilterData(updatedData);
-    const buttonWidth = 100; 
-    const scrollX = index * buttonWidth; 
+    // let filterDataWithSubject = allProduct.productLineItems[0]
+    for (let i = 0; i < getProductWithSUbjectId.length; i++) {
+      for (let j = 0; j < getProductWithSUbjectId[i].productLineItems.length; j++) {
+        console.log(getProductWithSUbjectId[i].productLineItems[j].subjects);
+      }
+    }
+    // console.log(getProductWithSUbjectId?.productLineItems);
+    // console.log("element", element.subjectId);
+    const buttonWidth = 100;
+    const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {
       scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
     }
@@ -214,7 +226,7 @@ const LandingAssesment = () => {
                 openCategoryBottomSheet={openCategoryBottomSheet}
               />
               <ScrollView
-               ref={scrollViewRef}
+                ref={scrollViewRef}
                 horizontal={true}
                 showsHorizontalScrollIndicator={false}
               >
@@ -264,7 +276,7 @@ const LandingAssesment = () => {
                         },
                       ]}
                       onPress={() => {
-                        handleButtonPress(i);
+                        handleButtonPress(i, ele);
                       }}
                     >
                       <Text
@@ -476,7 +488,13 @@ const LandingAssesment = () => {
                         gotoProductInfositeBeforeEnrollScreen(item.id)
                       }
                     >
-                      <View style={[styles.card, Layout.paddingForCard,{paddingBottom:'10%'}]}>
+                      <View
+                        style={[
+                          styles.card,
+                          Layout.paddingForCard,
+                          { paddingBottom: "10%" },
+                        ]}
+                      >
                         {/* {index === 0 ? (
                           <View style={styles.getRewardView}>
                             <Text

@@ -78,7 +78,6 @@ const SidebarUnAuthed = (props) => {
     await getMyProfile(accessToken)
       .then((res) => {
         setprofile(res.data);
-        console.log(res.data);
       })
       .catch((error) => {
         console.log("errorfromprofile", error);

@@ -157,7 +157,7 @@ const ChapterWisePreparation = () => {
               </Text>
             </View>
           </TouchableOpacity>
-          <View
+          {/* <View
             style={[
               Layout.rowHCenter,
               Layout.justifyContentBetween,
@@ -176,7 +176,7 @@ const ChapterWisePreparation = () => {
                 />
               </View>
             </TouchableOpacity>
-          </View>
+          </View> */}
         </View>
         <ScrollView
           ref={scrollViewRef}
