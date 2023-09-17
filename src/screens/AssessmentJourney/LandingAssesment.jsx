@@ -197,8 +197,13 @@ const LandingAssesment = () => {
     setFilterData(updatedData);
     // let filterDataWithSubject = allProduct.productLineItems[0]
     for (let i = 0; i < getProductWithSUbjectId.length; i++) {
-      for (let j = 0; j < getProductWithSUbjectId[i].productLineItems.length; j++) {
-        console.log(getProductWithSUbjectId[i].productLineItems[j].subjects);
+      for (
+        let j = 0;
+        j < getProductWithSUbjectId[i].productLineItems.length;
+        j++
+      ) {
+       let id = getProductWithSUbjectId[i].productLineItems[j].subjects.filter((id) =>id.id === element.subjectId);
+        console.log(id);
       }
     }
     // console.log(getProductWithSUbjectId?.productLineItems);
