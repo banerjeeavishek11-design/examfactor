@@ -17,8 +17,9 @@ import { ScrollView } from "react-native-gesture-handler";
 import HTMLView from "react-native-htmlview";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
+import { setSelectedCoupon } from "../../store/coupons";
 
 const MakePaymentBottomSheet = (props) => {
   const navigation = useNavigation();
@@ -28,12 +29,14 @@ const MakePaymentBottomSheet = (props) => {
     keyFeature,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
+  const dispatch = useDispatch();
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [showPlanDetails, setShowPlanDetails] = useState(false);
   const [loading, setLoading] = useState(false);
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
+  const coupon = useSelector((state) => state.coupon.couponDetails);
   const [planOptions, setPlansOptions] = useState([]);
   const htmlstyle = {
     div: { color: "white" },
@@ -66,6 +69,9 @@ const MakePaymentBottomSheet = (props) => {
             months: val.studentTenure,
             price: val.totalPriceAfterDiscount,
             summary: val.faqs,
+            coupons: val.coupons.sort(
+              (a, b) => a.displayOrder - b.displayOrder
+            ),
           };
         })
       );
@@ -93,11 +99,16 @@ const MakePaymentBottomSheet = (props) => {
   const selectPlan = (index) => {
     setSelectedPlan(index);
     setShowPlanDetails(true);
+    if (coupon) {
+      dispatch(setSelectedCoupon(null));
+    }
   };
 
   const handleMakePayment = () => {
     navigation.navigate("PayNowScreen", {
       keyFeature,
+      coupons: planOptions[selectedPlan].coupons,
+      price: planOptions[selectedPlan].price,
     });
     handleSlideDown();
   };

@@ -183,9 +183,10 @@ const ChapterWisePreparation = () => {
             </TouchableOpacity>
           </View>
         </View>
-        <TouchableOpacity onPress={showPaymentModal}>
+        {/* this is for testing the payment functionality in practice */}
+        {/* <TouchableOpacity onPress={showPaymentModal}>
           <Text style={{ color: "white" }}>Open Payment</Text>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <ScrollView
           ref={scrollViewRef}
           horizontal={true}

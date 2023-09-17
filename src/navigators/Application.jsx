@@ -65,10 +65,12 @@ const ApplicationNavigator = () => {
   useFlipper(navigationRef);
 
   return (
-    <SafeAreaView style={[Layout.fill, { backgroundColor: Colors.screenBackgroundColor }]}>
+    <SafeAreaView
+      style={[Layout.fill, { backgroundColor: Colors.screenBackgroundColor }]}
+    >
       <NavigationContainer theme={DarkTheme} ref={navigationRef}>
         <StatusBar barStyle={darkMode ? "light-content" : "dark-content"} />
-        <Stack.Navigator screenOptions={{ headerShown: false,}}>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen name="Startup" component={Startup} />
           {/* <Stack.Screen name="Main" component={MainNavigator} /> */}
           <Stack.Screen
@@ -102,13 +104,13 @@ const ApplicationNavigator = () => {
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
-           <Stack.Screen
+          <Stack.Screen
             name="SubjectDetailsCarousel"
             component={SubjectDetailsCarousel}
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
-              cardStyle: { backgroundColor: 'white' },
+              cardStyle: { backgroundColor: "white" },
             }}
           />
           <Stack.Screen
@@ -303,8 +305,8 @@ const ApplicationNavigator = () => {
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
-           <Stack.Screen
-            name="f"
+          <Stack.Screen
+            name="CouponsScreen"
             component={CouponsScreen}
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
@@ -343,7 +345,7 @@ const ApplicationNavigator = () => {
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
-           <Stack.Screen
+          <Stack.Screen
             name="SuppportScreen"
             component={SuppportScreen}
             options={{

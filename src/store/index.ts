@@ -1,5 +1,5 @@
-import { configureStore, combineReducers } from '@reduxjs/toolkit';
-import { setupListeners } from '@reduxjs/toolkit/query';
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
+import { setupListeners } from "@reduxjs/toolkit/query";
 import {
   persistReducer,
   persistStore,
@@ -10,19 +10,20 @@ import {
   PURGE,
   REGISTER,
   Storage,
-} from 'redux-persist';
-import { MMKV } from 'react-native-mmkv';
-import { api } from '../services/api';
-import theme from './theme';
-import assessmentData from './assessmentData';
-import productData from './productData';
+} from "redux-persist";
+import { MMKV } from "react-native-mmkv";
+import { api } from "../services/api";
+import theme from "./theme";
+import assessmentData from "./assessmentData";
+import productData from "./productData";
 // import questionGridBottomSheetData from './questionGridBottomSheetData';
-import chooseYourGoalData from './chooseYourGoalData';
-import myGoalData from './studentSelectedGoalData';
-import purchasedProduct from './purchasedProduct';
-import assessmentSubmitData from './assessmentSubmitData';
-import coinStore from './coinStore';
-import viewReportData from './viewReportData';
+import chooseYourGoalData from "./chooseYourGoalData";
+import myGoalData from "./studentSelectedGoalData";
+import purchasedProduct from "./purchasedProduct";
+import assessmentSubmitData from "./assessmentSubmitData";
+import coinStore from "./coinStore";
+import viewReportData from "./viewReportData";
+import coupon from "./coupons";
 const reducers = combineReducers({
   theme,
   assessmentData,
@@ -34,6 +35,7 @@ const reducers = combineReducers({
   assessmentSubmitData,
   coinStore,
   viewReportData,
+  coupon,
   [api.reducerPath]: api.reducer,
 });
 
@@ -43,27 +45,27 @@ export const reduxStorage: Storage = {
     storage.set(key, value);
     return Promise.resolve(true);
   },
-  getItem: key => {
+  getItem: (key) => {
     const value = storage.getString(key);
     return Promise.resolve(value);
   },
-  removeItem: key => {
+  removeItem: (key) => {
     storage.delete(key);
     return Promise.resolve();
   },
 };
 
 const persistConfig = {
-  key: 'root',
+  key: "root",
   storage: reduxStorage,
-  whitelist: ['theme', 'auth'],
+  whitelist: ["theme", "auth"],
 };
 
 const persistedReducer = persistReducer(persistConfig, reducers);
 
 const store = configureStore({
-  reducer: persistedReducer,          
-  middleware: getDefaultMiddleware => {
+  reducer: persistedReducer,
+  middleware: (getDefaultMiddleware) => {
     const middlewares = getDefaultMiddleware({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
@@ -71,7 +73,7 @@ const store = configureStore({
     }).concat(api.middleware);
 
     if (__DEV__ && !process.env.JEST_WORKER_ID) {
-      const createDebugger = require('redux-flipper').default;
+      const createDebugger = require("redux-flipper").default;
       middlewares.push(createDebugger());
     }
 
