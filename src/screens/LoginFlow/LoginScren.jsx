@@ -18,7 +18,7 @@ import { TextInput } from "react-native-gesture-handler";
 import { authorize } from "react-native-app-auth";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useForm, Controller } from "react-hook-form";
-import { PrimaryGradient } from "../../components";
+import { Brand, PrimaryGradient } from "../../components";
 import { useSelector, useDispatch } from "react-redux";
 // import { ReferandearnBottomsheet, ResendOTPBotomSheet } from '../../components';
 import { getStudentSelectedGoalByToken } from "../../services/studentSelectedGoalService";
@@ -132,11 +132,12 @@ const Loginscreen = () => {
       ) : (
         <View style={[{ padding: "6%", paddingTop: "4%" }]}>
           <ScrollView>
-            <Image
+            {/* <Image
               style={{ width: 140, height: 113 }}
               source={Images.logo}
               resizeMode={"contain"}
-            />
+            /> */}
+            <Brand leftAlign = {true}/>
             <View style={{ width: "70%" }}>
               <Text
                 style={[

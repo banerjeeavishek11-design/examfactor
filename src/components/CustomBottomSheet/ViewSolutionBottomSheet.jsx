@@ -300,7 +300,7 @@ const ViewSolutionBottomSheet = ({
                       <View
                         style={[styles.cardContainer, styles.solutionContainer]}
                       >
-                        {/* {solutions.length > 1 && (
+                        {solution.length > 1 && (
                       <ScrollView
                         horizontal={true}
                         style={{
@@ -308,7 +308,7 @@ const ViewSolutionBottomSheet = ({
                           marginBottom: 15,
                         }}
                       >
-                        {solutions.map((val) => (
+                        {solution.map((val) => (
                           <TouchableOpacity
                             onPress={() => handleSolutionBtn(val.title)}
                             key={val.title}
@@ -339,12 +339,12 @@ const ViewSolutionBottomSheet = ({
                           </TouchableOpacity>
                         ))}
                       </ScrollView>
-                    )} */}
-                        {/* <Text
+                    )}
+                        <Text
                       style={[Fonts.fontSizeSmall, { color: Colors.white }]}
                     >
                       {solution}
-                    </Text> */}
+                    </Text>
                         <MathJax
                           mathJaxOptions={mmlOptions}
                           html={solution}
@@ -396,7 +396,7 @@ const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
     justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
     height: "90%",

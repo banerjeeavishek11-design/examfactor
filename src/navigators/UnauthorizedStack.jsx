@@ -20,12 +20,12 @@ const UnauthorizedStack = () => {
                 }
             }}
             >
-            <Stack.Screen name="LogoScreen"
+            {/* <Stack.Screen name="LogoScreen"
                 component={LogoScreen}
                 options={{
                     drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
                     drawerContentContainerStyle: { paddingVertical: 20 },
-                }} />
+                }} /> */}
            <Stack.Screen name="SplashScreen"
                 component={SplashScreen}
                 options={{

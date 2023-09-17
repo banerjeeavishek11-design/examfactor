@@ -526,7 +526,7 @@ const Questions = (props) => {
                 ) : (
                   <MathJax
                     mathJaxOptions={mmlOptions}
-                    html={qcon}
+                    html={`<div>${qcon}</div>`}
                     style={[mathjaxStyles.mathjaxContainer]}
                   />
                   // <Text style={mathjaxStyles.mathjaxContainer}>

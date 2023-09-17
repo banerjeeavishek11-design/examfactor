@@ -86,9 +86,8 @@ const EditProfileDetailsBottomSheet = (props) => {
       .catch((error) => { 
         console.log("errorFromEditProfile", error);
       });
-    // console.log("editvalues", values);
+      setEditProfileDetailsBottomSheet(false)
   };
-
 
   return (
     <View style={styles.container}>
@@ -96,6 +95,7 @@ const EditProfileDetailsBottomSheet = (props) => {
         visible={editProfileDetailsBottomSheet}
         animationType="slide"
         transparent={true}
+        avoidKeyboard={true}
       >
         <View style={styles.modalContainer}>
           <View
@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
     justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
     height: 600,

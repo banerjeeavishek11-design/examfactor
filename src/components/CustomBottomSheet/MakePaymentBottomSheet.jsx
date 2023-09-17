@@ -20,6 +20,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useDispatch, useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
 import { setSelectedCoupon } from "../../store/coupons";
+import { showPlan } from "../../store/allSubscriptionPlan";
 
 const MakePaymentBottomSheet = (props) => {
   const navigation = useNavigation();
@@ -30,7 +31,7 @@ const MakePaymentBottomSheet = (props) => {
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const dispatch = useDispatch();
-  const [selectedPlan, setSelectedPlan] = useState(null);
+  const [selectedPlan, setSelectedPlan] = useState(0);
   const [showPlanDetails, setShowPlanDetails] = useState(false);
   const [loading, setLoading] = useState(false);
   const selectedGoals = useSelector(
@@ -282,7 +283,7 @@ const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
     justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
     height: 600,

@@ -18,10 +18,12 @@ import {
   ReferandearnBottomsheet,
   RateUsBotttomSheet,
   PrimaryGradient,
-  CoinRedemptionBottomSheet
+  CoinRedemptionBottomSheet,
+  MakepaymentBottomSheet,
 } from "../../components";
 import { getMyProfile } from "../../services/myProfileService";
 import { useSelector } from "react-redux";
+import { getProductsData } from "../../services/productService";
 
 const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();
@@ -34,13 +36,20 @@ const SidebarUnAuthed = (props) => {
     ] = useState(false);
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   const [profile, setprofile] = useState();
+  const [planOptions, setPlansOptions] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
+  useState(false);
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
-
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
   useEffect(() => {
     getMyProfileDetails();
+    loadPlans()
   }, []);
 
   const closeDrawer = () => {
@@ -82,6 +91,51 @@ const SidebarUnAuthed = (props) => {
       .catch((error) => {
         console.log("errorfromprofile", error);
       });
+  };
+
+  const loadPlans = async () => {
+    setLoading(true);
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const res = await getProductsData(accessToken, {
+        active: true,
+        catagoryCode: selectedGoals[0].categoryName,
+        examId: selectedGoals[0].exams[0].examId,
+        // keyFeature,
+        state: "PUBLISHED",
+        sort: "rowCreatedDate dsc",
+      });
+      setPlansOptions(
+        res.data.content.map((val) => {
+          return {
+            months: val.studentTenure,
+            price: val.totalPriceAfterDiscount,
+            summary: val.faqs,
+            coupons: val.coupons.sort(
+              (a, b) => a.displayOrder - b.displayOrder
+            ),
+          };
+        })
+      );
+      setLoading(false);
+    } catch (error) {
+      console.log("product list error", error);
+      setLoading(false);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+      } else {
+        notifyMessage("Something went wrong while fetching prices");
+        setmakePaymentBottomSheetVisible(false);
+      }
+    }
+  };
+
+  const openMakePaymentBottomSheet = () => {
+    setmakePaymentBottomSheetVisible(true);
   };
 
   return (
@@ -266,12 +320,12 @@ const SidebarUnAuthed = (props) => {
                   ]}
                 >
                   {" "}
-                  ₹2,199
+                  ₹{planOptions[0]?.price}
                 </Text>
               </View>
             </View>
             <View style={{ width: "40%", marginTop: "3%" }}>
-              <TouchableOpacity>
+              <TouchableOpacity onPress={openMakePaymentBottomSheet}>
                 <PrimaryGradient styleProp={[styles.button]}>
                   <Text
                     style={[
@@ -631,6 +685,10 @@ const SidebarUnAuthed = (props) => {
           setCoinRedemptionBottomSheetVisible
         }
         coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
+      />
+       <MakepaymentBottomSheet
+        setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
+        makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
       />
       </DrawerContentScrollView>
     </View>

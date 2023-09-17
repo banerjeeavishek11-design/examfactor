@@ -16,7 +16,7 @@ const Startup = ({ navigation }) => {
     await new Promise((resolve) =>
       setTimeout(() => {
         resolve(true);
-      }, 2000)
+      }, 5000)
     );
     setDefaultTheme({ theme: "default", darkMode: null });
   };

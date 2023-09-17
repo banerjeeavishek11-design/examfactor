@@ -258,7 +258,7 @@ const PaynowAfterEnroll = () => {
                   marginTop: "3%",
                 },
               ]}
-              onPress={() => navigation.navigate("CouponsScreen")}
+              // onPress={() => navigation.navigate("CouponsScreen")}
             >
               <View
                 style={[

@@ -180,76 +180,89 @@ const CouponsScreen = () => {
           AVAILABLE COUPONS
         </Text>
         <ScrollView>
-          {coupons.map((val, idx) => (
-            <View
+          {coupons.length === 0 ? (
+            <Text
               style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                Layout.row,
-                Layout.justifyContentBetween,
-                {
-                  // height: 86,
-                  borderRadius: 14,
-                  backgroundColor: Colors.CardBackgroundColor,
-                  marginTop: "4%",
-                },
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                Layout.textAlignCenter,
+                {color:Colors.textGray,}
               ]}
             >
+              No Available Coupons
+            </Text>
+          ) : (
+            coupons.map((val, idx) => (
               <View
-              // style={{ width: "88%" }}
+                style={[
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  {
+                    // height: 86,
+                    borderRadius: 14,
+                    backgroundColor: Colors.CardBackgroundColor,
+                    marginTop: "4%",
+                  },
+                ]}
               >
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
+                <View
+                // style={{ width: "88%" }}
                 >
-                  {val.code}
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    {
-                      color: Colors.white,
-                      marginTop: "4%",
-                      opacity: Opacity.opacity,
-                    },
-                  ]}
-                >
-                  {val.desc}
-                </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {val.code}
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.white,
+                        marginTop: "4%",
+                        opacity: Opacity.opacity,
+                      },
+                    ]}
+                  >
+                    {val.desc}
+                  </Text>
+                </View>
+                <View style={[Layout.justifyContentCenter]}>
+                  {selectedIndex === idx ? (
+                    <TouchableOpacity onPress={() => handleRemoveCoupon(idx)}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.buttonTextColor },
+                        ]}
+                      >
+                        REMOVE
+                      </Text>
+                    </TouchableOpacity>
+                  ) : (
+                    <TouchableOpacity onPress={() => handleSelectedCoupon(idx)}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.buttonTextColor },
+                        ]}
+                      >
+                        APPLY
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
               </View>
-              <View style={[Layout.justifyContentCenter]}>
-                {selectedIndex === idx ? (
-                  <TouchableOpacity onPress={() => handleRemoveCoupon(idx)}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.buttonTextColor },
-                      ]}
-                    >
-                      REMOVE
-                    </Text>
-                  </TouchableOpacity>
-                ) : (
-                  <TouchableOpacity onPress={() => handleSelectedCoupon(idx)}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.buttonTextColor },
-                      ]}
-                    >
-                      APPLY
-                    </Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-            </View>
-          ))}
+            ))
+          )}
         </ScrollView>
       </View>
     </View>

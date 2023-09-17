@@ -35,6 +35,13 @@ const CoinRedemptionBottomsheet = (props) => {
     setCoinRedemptionBottomSheetVisible(false);
   };
 
+const openMakePaymentBottomSheet=()=>{
+  setmakePaymentBottomSheetVisible(true)
+  setTimeout(()=>{
+    setCoinRedemptionBottomSheetVisible(false)
+  },0)
+}
+
   return (
     <View style={styles.container}>
       <Modal
@@ -96,7 +103,7 @@ const CoinRedemptionBottomsheet = (props) => {
               <View>
                 <CommonButton
                   title={"Subscribe to NEO journey"}
-                  onPress={() => {setmakePaymentBottomSheetVisible(true)}}
+                  onPress={openMakePaymentBottomSheet}
                   icon={
                     <Rightarrow name="arrowright" color={"#27D4FA"} size={20} />
                   }
@@ -126,7 +133,7 @@ const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
     justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
     height: 250,

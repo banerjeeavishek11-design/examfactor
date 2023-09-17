@@ -384,6 +384,7 @@ const DiagnosticAssessment = () => {
           <ScrollView
             ref={sView}
             contentContainerStyle={[Layout.paddingForFullScreen]}
+            overScrollMode="never"
           >
             <View
               style={[
@@ -708,7 +709,7 @@ const DiagnosticAssessment = () => {
                     </View>
                   ))}
                 </View>
-                {/* <View style={{ marginTop: 31 }}>
+                <View style={{ marginTop: 31 }}>
                   <View style={{ marginBottom: 10 }}>
                     <Text
                       style={[
@@ -729,7 +730,7 @@ const DiagnosticAssessment = () => {
                       style={[mathjaxStyles.mathjaxContainer]}
                     />
                   </View>
-                </View> */}
+                </View>
               </View>
             )}
           </ScrollView>

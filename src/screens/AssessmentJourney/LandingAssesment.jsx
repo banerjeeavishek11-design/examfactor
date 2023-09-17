@@ -72,9 +72,9 @@ const LandingAssesment = () => {
 
   useEffect(() => {}, [filterData]);
 
-  // useEffect(() => {
-  //   getAllProduct();
-  // }, [allRecommendedProduct]);
+  useEffect(() => {
+    getAllProduct();
+  }, [allRecommendedProduct]);
 
   let params = {
     active: true,
@@ -127,7 +127,7 @@ const LandingAssesment = () => {
       .then((res) => {
         setAllProduct(res.data.content);
         getProductWithSUbjectId = res.data.content;
-        console.log("allProduct", res.data.content);
+        // console.log("allProduct", res.data.content);
         let recProduct = allProduct.filter((product) => {
           let recommendedProduct = studentPurchasedProduct.find(
             (purchaseProduct) => purchaseProduct.productId != product.id

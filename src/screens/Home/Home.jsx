@@ -28,6 +28,7 @@ import {
   PrimaryGradient,
   SubjectPreparednessCarousel,
   CoinRedemptionBottomSheet,
+  MakepaymentBottomSheet,
 } from "../../components";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -38,6 +39,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import LinearGradient from "react-native-linear-gradient";
 import { getDayStreak } from "../../services/streakService";
 import { useSelector } from "react-redux";
+import { getProductsData } from "../../services/productService";
 
 const Home = () => {
   const progressPercentage = 20;
@@ -56,6 +58,8 @@ const Home = () => {
     coinRedemptionBottomSheetVisible,
     setCoinRedemptionBottomSheetVisible,
   ] = useState(false);
+  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
+    useState(false);
   const [couponsDetails, setCouponsDetails] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [dayStreak, setDayStreak] = useState();
@@ -72,7 +76,15 @@ const Home = () => {
     (state) => state.coinStore.coinContainer
   );
 
+  // const getPlanRedux = useSelector(
+  //   (state) => state.allSubscriptionPlan.subscriptionPlanContainer
+  // );
+
+// console.log('getPlanRedux',getPlanRedux)
+
   const [refreshing, setRefreshing] = React.useState(false);
+  const [planOptions, setPlansOptions] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
@@ -84,6 +96,7 @@ const Home = () => {
   useEffect(() => {
     getCouponDetailsByToken();
     getDayStreakDetailsByToken();
+    loadPlans()
   }, []);
 
   useEffect(() => {
@@ -166,6 +179,61 @@ const Home = () => {
         }
       });
   };
+
+  const openCoinRedeptionModal = () => {
+    setCoinRedemptionBottomSheetVisible(true);
+    console.log("call");
+  };
+
+  const loadPlans = async () => {
+    setLoading(true);
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const res = await getProductsData(accessToken, {
+        active: true,
+        catagoryCode: selectedGoals[0].categoryName,
+        examId: selectedGoals[0].exams[0].examId,
+        // keyFeature,
+        state: "PUBLISHED",
+        sort: "rowCreatedDate dsc",
+      });
+      setPlansOptions(
+        res.data.content.map((val) => {
+          return {
+            months: val.studentTenure,
+            price: val.totalPriceAfterDiscount,
+            summary: val.faqs,
+            coupons: val.coupons.sort(
+              (a, b) => a.displayOrder - b.displayOrder
+            ),
+          };
+        })
+      );
+      console.log("product price", planOptions);
+      setLoading(false);
+    } catch (error) {
+      console.log("product list error", error);
+      setLoading(false);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+      } else {
+        notifyMessage("Something went wrong while fetching prices");
+        setmakePaymentBottomSheetVisible(false);
+      }
+    }
+  };
+
+
+  const openMakePaymentBottomSheet = () => {
+    setmakePaymentBottomSheetVisible(true);
+  };
+
+
+
 
   return (
     <View style={[Layout.container]}>
@@ -654,12 +722,12 @@ const Home = () => {
                       ]}
                     >
                       {" "}
-                      ₹2,199
+                      ₹{planOptions[0]?.price}
                     </Text>
                   </View>
                 </View>
                 <View style={{ width: "40%", marginTop: "5%" }}>
-                  <TouchableOpacity>
+                  <TouchableOpacity onPress={openMakePaymentBottomSheet}>
                     <PrimaryGradient styleProp={[styles.button]}>
                       <Text
                         style={[
@@ -823,9 +891,7 @@ const Home = () => {
                   </Text>
                 </View>
                 <View style={{ width: "42%" }}>
-                  <TouchableOpacity
-                    onPress={()=>setCoinRedemptionBottomSheetVisible(true)}
-                  >
+                  <TouchableOpacity onPress={openCoinRedeptionModal}>
                     <PrimaryGradient styleProp={[styles.button]}>
                       <Text
                         style={[
@@ -927,6 +993,16 @@ const Home = () => {
           changeYourCategoryBottomsheetVisible
         }
         text={"Change your goal"}
+      />
+      <CoinRedemptionBottomSheet
+        setCoinRedemptionBottomSheetVisible={
+          setCoinRedemptionBottomSheetVisible
+        }
+        coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
+      />
+      <MakepaymentBottomSheet
+        setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
+        makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
       />
     </View>
   );
