@@ -227,6 +227,7 @@ const DiagnosticAssessment = () => {
   };
 
   const notifyMessage = (msg) => {
+    console.log("err msg", msg);
     if (Platform.OS === "android") {
       ToastAndroid.show(msg, ToastAndroid.SHORT);
     } else {

@@ -145,6 +145,24 @@ const MakePaymentBottomSheet = (props) => {
               >
                 <ActivityIndicator size={"large"} />
               </View>
+            ) : !planOptions.length ? (
+              <View
+                style={{
+                  height: "100%",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <Text
+                  style={[
+                    Fonts.poppinsMedium,
+                    Fonts.fontSizeRegular,
+                    { color: Colors.white },
+                  ]}
+                >
+                  No plans available!
+                </Text>
+              </View>
             ) : (
               <>
                 <ScrollView>
@@ -248,23 +266,25 @@ const MakePaymentBottomSheet = (props) => {
                     </View>
                   ) : null}
                 </ScrollView>
-                <View
-                  style={{ justifyContent: "flex-end", marginBottom: "5%" }}
-                >
-                  <TouchableOpacity onPress={handleMakePayment}>
-                    <PrimaryGradient styleProp={[styles.button]}>
-                      <Text
-                        style={[
-                          Fonts.fontSizeExtraSmall,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.homeScreenSmallBtnText },
-                        ]}
-                      >
-                        MAKE PAYMENT
-                      </Text>
-                    </PrimaryGradient>
-                  </TouchableOpacity>
-                </View>
+                {planOptions?.length ? (
+                  <View
+                    style={{ justifyContent: "flex-end", marginBottom: "5%" }}
+                  >
+                    <TouchableOpacity onPress={handleMakePayment}>
+                      <PrimaryGradient styleProp={[styles.button]}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeExtraSmall,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.homeScreenSmallBtnText },
+                          ]}
+                        >
+                          MAKE PAYMENT
+                        </Text>
+                      </PrimaryGradient>
+                    </TouchableOpacity>
+                  </View>
+                ) : null}
               </>
             )}
           </View>
