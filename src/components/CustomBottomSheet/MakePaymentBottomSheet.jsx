@@ -64,6 +64,7 @@ const MakePaymentBottomSheet = (props) => {
         sort: "rowCreatedDate dsc",
       });
       console.log("product price", res.data);
+      res.data.content.sort((a, b) => a.displayOrder - b.displayOrder);
       setPlansOptions(
         res.data.content.map((val) => {
           return {
