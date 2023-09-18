@@ -332,7 +332,7 @@ const ChapterWisePreparation = () => {
                             name="arrowright"
                             color={"#27D4FA"}
                             size={20}
-                            style={{ top: -14 }}
+                            // style={{ top: -14 }}
                           />
                         }
                         titleColor={Colors.white}
@@ -359,7 +359,7 @@ const ChapterWisePreparation = () => {
                               name="locked"
                               color={"#27D4FA"}
                               size={15}
-                              style={{ top: -14 }}
+                              // style={{ top: -14 }}
                             />
                           }
                           titleColor={Colors.white}
