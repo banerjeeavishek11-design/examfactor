@@ -64,6 +64,7 @@ const MakePaymentBottomSheet = (props) => {
         sort: "rowCreatedDate dsc",
       });
       console.log("product price", res.data);
+      res.data.content.sort((a, b) => a.displayOrder - b.displayOrder);
       setPlansOptions(
         res.data.content.map((val) => {
           return {
@@ -144,6 +145,24 @@ const MakePaymentBottomSheet = (props) => {
                 }}
               >
                 <ActivityIndicator size={"large"} />
+              </View>
+            ) : !planOptions.length ? (
+              <View
+                style={{
+                  height: "100%",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <Text
+                  style={[
+                    Fonts.poppinsMedium,
+                    Fonts.fontSizeRegular,
+                    { color: Colors.white },
+                  ]}
+                >
+                  No plans available!
+                </Text>
               </View>
             ) : (
               <>
@@ -248,23 +267,25 @@ const MakePaymentBottomSheet = (props) => {
                     </View>
                   ) : null}
                 </ScrollView>
-                <View
+                {planOptions?.length ? (
+                  <View
                   style={{flex:1,justifyContent:"flex-end"}}
-                >
-                  <TouchableOpacity onPress={handleMakePayment}>
-                    <PrimaryGradient styleProp={[styles.button]}>
-                      <Text
-                        style={[
-                          Fonts.fontSizeExtraSmall,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.homeScreenSmallBtnText },
-                        ]}
-                      >
-                        MAKE PAYMENT
-                      </Text>
-                    </PrimaryGradient>
-                  </TouchableOpacity>
-                </View>
+                  >
+                    <TouchableOpacity onPress={handleMakePayment}>
+                      <PrimaryGradient styleProp={[styles.button]}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeExtraSmall,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.homeScreenSmallBtnText },
+                          ]}
+                        >
+                          MAKE PAYMENT
+                        </Text>
+                      </PrimaryGradient>
+                    </TouchableOpacity>
+                  </View>
+                ) : null}
               </>
             )}
           </View>

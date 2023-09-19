@@ -22,14 +22,18 @@ import { MakepaymentBottomSheet } from "../../components";
 import { useSelector } from "react-redux";
 import { chaptersList } from "../../services/practiceService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getMyPurchasedProducts } from "../../services/studentService";
 
 const ChapterWisePreparation = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const navigation = useNavigation();
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
-  const [mainChapList, setMainChapList] = useState();
-  const [chapterList, setChapterList] = useState();
+  const [mainChapList, setMainChapList] = useState([]);
+  const [chapterList, setChapterList] = useState([]);
+  const [mainLockedChapList, setMainLockedChapList] = useState([]);
+  const [lockedChapList, setLockedChapList] = useState([]);
+  const [locked, setLocked] = useState(true);
   const [loading, setLoading] = useState(true);
   const routeParams = useRoute().params;
 
@@ -41,21 +45,58 @@ const ChapterWisePreparation = () => {
   );
   const [selectedSubject, setSelectedSubject] = useState();
   const scrollViewRef = useRef(null);
+  let lockedIndex = 1;
 
   useEffect(() => {
-    if (routeParams?.subjectCode) {
-      const subject = selectedGoals[0].exams[0].subjects.filter(
-        (val) => val.subjectId === routeParams.subjectCode
-      )[0];
-      setSelectedSubject(subject);
-    } else {
-      setSelectedSubject(selectedGoals[0].exams[0].subjects[0]);
-    }
+    getProductsList();
   }, []);
 
   useEffect(() => {
-    if (selectedSubject?.subjectId) getChapterList();
+    if (selectedSubject?.subjectId) {
+      setChapterList([]);
+      setMainChapList([]);
+      setMainLockedChapList([]);
+      setLockedChapList([]);
+      getChapterList();
+    }
   }, [selectedSubject]);
+
+  // useEffect(() => {
+  //   console.log("chap list", chapterList);
+  // }, [chapterList]);
+  // useEffect(() => {
+  //   console.log("locked chap list", lockedChapList);
+  // }, [lockedChapList]);
+
+  const getProductsList = async () => {
+    setLoading(true);
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const res = await getMyPurchasedProducts(accessToken);
+      console.log("product data", res.data);
+      res.data.forEach((ele) => {
+        ele.prop.product.serviceMapping.forEach((val) => {
+          if (val.type === "PRACTICE") {
+            setLocked(false);
+          }
+        });
+      });
+      manageSelectedSubject();
+    } catch (error) {
+      console.log("product list error", error);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        setLoading(false);
+      } else {
+        notifyMessage("Something went wrong while fetching chapters");
+        navigation.goBack();
+      }
+    }
+  };
 
   const getChapterList = async () => {
     setLoading(true);
@@ -66,8 +107,17 @@ const ChapterWisePreparation = () => {
         selectedSubject.subjectId
       );
       chapterData.data.chapters.sort((a, b) => a.displaySeq - b.displaySeq);
-      setChapterList(chapterData.data.chapters);
-      setMainChapList(chapterData.data.chapters);
+      console.log("locked", locked);
+      if (locked) {
+        setChapterList([chapterData.data.chapters[0]]);
+        setMainChapList([chapterData.data.chapters[0]]);
+        const slicedAr = chapterData.data.chapters.slice(1);
+        setMainLockedChapList(slicedAr);
+        setLockedChapList(slicedAr);
+      } else {
+        setChapterList(chapterData.data.chapters);
+        setMainChapList(chapterData.data.chapters);
+      }
       setLoading(false);
     } catch (error) {
       console.log("chapter list error", error);
@@ -93,6 +143,17 @@ const ChapterWisePreparation = () => {
     }
   };
 
+  const manageSelectedSubject = () => {
+    if (routeParams?.subjectCode) {
+      const subject = selectedGoals[0].exams[0].subjects.filter(
+        (val) => val.subjectId === routeParams.subjectCode
+      )[0];
+      setSelectedSubject(subject);
+    } else {
+      setSelectedSubject(selectedGoals[0].exams[0].subjects[0]);
+    }
+  };
+
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
   };
@@ -110,7 +171,11 @@ const ChapterWisePreparation = () => {
     const searchItem = mainChapList.filter((val) =>
       val.chapterDesc.toLowerCase().includes(search.toLowerCase())
     );
+    const searchItemLocked = mainLockedChapList.filter((val) =>
+      val.chapterDesc.toLowerCase().includes(search.toLowerCase())
+    );
     setChapterList(searchItem);
+    setLockedChapList(searchItemLocked);
   };
 
   const handleChapterSelect = (chapter, chapterName) => {
@@ -266,8 +331,8 @@ const ChapterWisePreparation = () => {
                           <AntDesign
                             name="arrowright"
                             color={"#27D4FA"}
-                            size={25}
-                            style={{ top: -14 }}
+                            size={20}
+                            // style={{ top: -14 }}
                           />
                         }
                         titleColor={Colors.white}
@@ -281,6 +346,29 @@ const ChapterWisePreparation = () => {
                       />
                     </View>
                   ))}
+                {lockedChapList &&
+                  lockedChapList.map((ele) => {
+                    lockedIndex += 1;
+                    return (
+                      <View key={ele.chapterId}>
+                        <CommonButton
+                          title={`C${lockedIndex}: ${ele.chapterDesc}`}
+                          timeSubTitle={`Estimated time: ${ele.estimatedDuration} mins `}
+                          icon={
+                            <Fontisto
+                              name="locked"
+                              color={"#27D4FA"}
+                              size={15}
+                              // style={{ top: -14 }}
+                            />
+                          }
+                          titleColor={Colors.white}
+                          timeSubTitleColor={Colors.streakTextColor}
+                          onPress={showPaymentModal}
+                        />
+                      </View>
+                    );
+                  })}
               </View>
 
               {/* <View>
