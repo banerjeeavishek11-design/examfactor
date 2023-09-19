@@ -90,7 +90,7 @@ const DiagnosticAssessment = () => {
   };
 
   useEffect(() => {
-    // getQuestionsList();
+    getQuestionsList();
   }, []);
 
   useEffect(() => {
@@ -477,11 +477,13 @@ const DiagnosticAssessment = () => {
             </View>
             <ScrollView>
               {question && (
-                <MathJax
-                  mathJaxOptions={mmlOptions}
-                  html={getCompleteText(question.questionContents)}
-                  style={[mathjaxStyles.mathjaxContainer]}
-                />
+                <View pointerEvents="none">
+                  <MathJax
+                    mathJaxOptions={mmlOptions}
+                    html={getCompleteText(question.questionContents)}
+                    style={[mathjaxStyles.mathjaxContainer]}
+                  />
+                </View>
               )}
 
               {question &&
@@ -525,6 +527,7 @@ const DiagnosticAssessment = () => {
                                 flex: 11,
                               },
                             ]}
+                            pointerEvents="none"
                           >
                             <MathJax
                               mathJaxOptions={mmlOptions}
