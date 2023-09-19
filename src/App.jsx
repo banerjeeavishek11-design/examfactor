@@ -10,6 +10,7 @@ import Toast, {
   ErrorToast,
   InfoToast,
 } from "react-native-toast-message";
+import { Colors } from "../../theme/Variables";
 
 const toastConfig = {
   /*
@@ -18,11 +19,23 @@ const toastConfig = {
   success: (props) => (
     <BaseToast
       {...props}
-      style={{ borderLeftColor: "pink" }}
+      style={{
+        borderWidth: 2,
+        borderLeftWidth: 5,
+        borderColor: "#3DD598",
+        borderLeftColor: "#3DD598",
+        backgroundColor: "#222230",
+        borderTopLeftRadius: 0,
+        borderBottomLeftRadius: 0,
+        borderTopRightRadius: 10,
+        borderBottomRightRadius: 10,
+      }}
       contentContainerStyle={{ paddingHorizontal: 15 }}
       text1Style={{
-        fontSize: 15,
+        fontSize: 14,
         fontWeight: "400",
+        fontFamily: "poppins",
+        color: "#3DD598",
       }}
     />
   ),
@@ -32,11 +45,23 @@ const toastConfig = {
   error: (props) => (
     <ErrorToast
       {...props}
-      text1Style={{
-        fontSize: 17,
+      style={{
+        borderWidth: 2,
+        borderLeftWidth: 5,
+        borderColor: "#FF3A44",
+        borderLeftColor: "#FF3A44",
+        backgroundColor: "#222230",
+        borderTopLeftRadius: 0,
+        borderBottomLeftRadius: 0,
+        borderTopRightRadius: 10,
+        borderBottomRightRadius: 10,
       }}
-      text2Style={{
-        fontSize: 15,
+      contentContainerStyle={{ paddingHorizontal: 15 }}
+      text1Style={{
+        fontSize: 14,
+        fontWeight: "400",
+        fontFamily: "poppins",
+        color: "#FF3A44",
       }}
     />
   ),
@@ -46,11 +71,23 @@ const toastConfig = {
   info: (props) => (
     <InfoToast
       {...props}
-      text1Style={{
-        fontSize: 17,
+      style={{
+        borderWidth: 2,
+        borderLeftWidth: 5,
+        borderColor: "#FFC727",
+        borderLeftColor: "#FFC727",
+        backgroundColor: "#222230",
+        borderTopLeftRadius: 0,
+        borderBottomLeftRadius: 0,
+        borderTopRightRadius: 10,
+        borderBottomRightRadius: 10,
       }}
-      text2Style={{
-        fontSize: 15,
+      contentContainerStyle={{ paddingHorizontal: 15 }}
+      text1Style={{
+        fontSize: 14,
+        fontWeight: "400",
+        fontFamily: "poppins",
+        color: "#FFC727",
       }}
     />
   ),
@@ -67,7 +104,7 @@ const App = () => (
      */}
     <PersistGate loading={null} persistor={persistor}>
       <ApplicationNavigator />
-      <Toast />
+      <Toast config={toastConfig} />
     </PersistGate>
   </Provider>
 );

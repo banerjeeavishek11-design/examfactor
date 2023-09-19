@@ -23,6 +23,7 @@ import { useSelector } from "react-redux";
 import { chaptersList } from "../../services/practiceService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getMyPurchasedProducts } from "../../services/studentService";
+import Toast from "react-native-toast-message";
 
 const ChapterWisePreparation = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
@@ -192,6 +193,14 @@ const ChapterWisePreparation = () => {
     setmakePaymentBottomSheetVisible(true);
   };
 
+  const openToast = () => {
+    Toast.show({
+      type: "error",
+      text1: "Something cool",
+      position: "bottom",
+    });
+  };
+
   return (
     <View style={[Layout.container]}>
       <View style={[Layout.paddingForFullScreen]}>
@@ -249,7 +258,7 @@ const ChapterWisePreparation = () => {
           </View> */}
         </View>
         {/* this is for testing the payment functionality in practice */}
-        {/* <TouchableOpacity onPress={showPaymentModal}>
+        {/* <TouchableOpacity onPress={openToast}>
           <Text style={{ color: "white" }}>Open Payment</Text>
         </TouchableOpacity> */}
         <ScrollView
