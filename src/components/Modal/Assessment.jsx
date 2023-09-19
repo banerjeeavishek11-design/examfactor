@@ -505,6 +505,7 @@ const Questions = (props) => {
             Layout.paddingForFullScreen,
             { height: scrollViewHeight, paddingTop: 0, paddingBottom: "100%" },
           ]}
+          overScrollMode="never"
         >
           {sectionQustions &&
             questionContent &&

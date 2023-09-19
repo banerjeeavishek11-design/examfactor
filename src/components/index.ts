@@ -39,4 +39,4 @@ export { default as TimeSpentTimer } from "./Timer/TimeSpentTimer";
 export { default as SubjectPreparednessCarousel } from "./Carousel/SubjectPreparednessCarousel";
 export { default as SubjectPreparednessCard } from "./Card/SubjectPreparednessCard";
 export { default as CoinRedemptionBottomSheet } from "./CustomBottomSheet/CoinRedemptionBottomSheet";
-export {default as Mathjax} from './MathJax/MathJax'
+export { default as MathJax } from "./mathJax/MathJax";
