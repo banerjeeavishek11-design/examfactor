@@ -477,11 +477,13 @@ const DiagnosticAssessment = () => {
             </View>
             <ScrollView>
               {question && (
-                <MathJax
-                  mathJaxOptions={mmlOptions}
-                  html={getCompleteText(question.questionContents)}
-                  style={[mathjaxStyles.mathjaxContainer]}
-                />
+                <View pointerEvents="none">
+                  <MathJax
+                    mathJaxOptions={mmlOptions}
+                    html={getCompleteText(question.questionContents)}
+                    style={[mathjaxStyles.mathjaxContainer]}
+                  />
+                </View>
               )}
 
               {question &&
@@ -525,6 +527,7 @@ const DiagnosticAssessment = () => {
                                 flex: 11,
                               },
                             ]}
+                            pointerEvents="none"
                           >
                             <MathJax
                               mathJaxOptions={mmlOptions}
@@ -677,7 +680,30 @@ const DiagnosticAssessment = () => {
             </View>
             {viewSolution && (
               <View style={{ marginTop: 31 }}>
-                <View style={{ marginBottom: 10 }}>
+                <View>
+                  <View style={{ marginBottom: 10 }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      SOLUTION
+                    </Text>
+                  </View>
+                  <View
+                    style={[styles.cardContainer, styles.solutionContainer]}
+                    pointerEvents="none"
+                  >
+                    <MathJax
+                      mathJaxOptions={mmlOptions}
+                      html={solution}
+                      style={[mathjaxStyles.mathjaxContainer]}
+                    />
+                  </View>
+                </View>
+                <View style={{ marginBottom: 10, marginTop: 31 }}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -709,28 +735,6 @@ const DiagnosticAssessment = () => {
                       </Text>
                     </View>
                   ))}
-                </View>
-                <View style={{ marginTop: 31 }}>
-                  <View style={{ marginBottom: 10 }}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      SOLUTION
-                    </Text>
-                  </View>
-                  <View
-                    style={[styles.cardContainer, styles.solutionContainer]}
-                  >
-                    <MathJax
-                      mathJaxOptions={mmlOptions}
-                      html={solution}
-                      style={[mathjaxStyles.mathjaxContainer]}
-                    />
-                  </View>
                 </View>
               </View>
             )}
