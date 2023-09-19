@@ -251,6 +251,7 @@ const MakePaymentBottomSheet = (props) => {
                         },
                       ]}
                     >
+                      
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
