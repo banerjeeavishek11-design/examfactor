@@ -94,7 +94,6 @@ const ProfileDetails = () => {
     await getMyProfile(accessToken)
       .then((res) => {
         setprofile(res.data);
-        console.log("data", res.data);
       })
       .catch((error) => {
         console.log("errorfromprofile", error);
@@ -104,8 +103,7 @@ const ProfileDetails = () => {
       });
   };
 
-  const parsedDate = profile?.dob ? moment(profile.dob) : null;
-  const formattedDate = parsedDate ? parsedDate.format("DD-MM-YYYY") : "--";
+  const formattedDate = moment(profile?.dob).format('DD-MM-YYYY');
 
   const openEditModal = () => {
     setEditProfileDetailsBottomSheet(true);
@@ -427,7 +425,7 @@ const ProfileDetails = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {formattedDate}
+                    {formattedDate || "--"}
                   </Text>
                 </View>
                 <Divider style={{ marginTop: "4%" }} />
@@ -755,8 +753,8 @@ const ProfileDetails = () => {
         setEditProfileDetailsBottomSheet={setEditProfileDetailsBottomSheet}
         editProfileDetailsBottomSheet={editProfileDetailsBottomSheet}
         profile={profile}
-        formattedDate={formattedDate}
         getMyProfileDetails={getMyProfileDetails}
+        formattedDate={formattedDate}
       />
       <EditAcademicDetailsBottomSheet
         setEditAcademicDetailsBottomSheet={setEditAcademicDetailsBottomSheet}

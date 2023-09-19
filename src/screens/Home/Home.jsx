@@ -1003,6 +1003,7 @@ const Home = () => {
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
+        keyFeature={"PRACTICE"}
       />
     </View>
   );

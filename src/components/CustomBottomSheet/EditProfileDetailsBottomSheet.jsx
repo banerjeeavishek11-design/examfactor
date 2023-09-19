@@ -19,6 +19,7 @@ import * as Yup from "yup";
 import { editMyProfile } from "../../services/myProfileService";
 import moment from "moment";
 
+
 const EditProfileDetailsBottomSheet = (props) => {
   const {
     setEditProfileDetailsBottomSheet,
@@ -28,6 +29,7 @@ const EditProfileDetailsBottomSheet = (props) => {
     getMyProfileDetails,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
+
 
   const handleSlideDown = () => {
     setEditProfileDetailsBottomSheet(false);
@@ -42,51 +44,39 @@ const EditProfileDetailsBottomSheet = (props) => {
     address: "",
   });
 
-  // useEffect(() => {
-  //   if (profile) {
-  //     setFormValues({
-  //       fullName: profile.fullName || "",
-  //       dob:profile.formattedDate  || "",
-  //       gender: profile.gender || "",
-  //       email: profile.email || "",
-  //       city: profile.city || "",
-  //       guardianNumber: profile.guardianNumber || "",
-  //       address: profile.address || "",
-  //     });
-  //   }
-  // }, [profile, formattedDate]);
-
   useEffect(() => {
     if (profile) {
-      // const formarForEdit = formattedDate
-      //   ? moment(profile.dob, 'DD.MM.YYYY').format('YYYY-MM-DDTHH:mm:ss.SSS[Z]')
-      //   : '';
-      //   console.log('formarForEdit',formarForEdit)
       setFormValues({
-        fullName: profile.fullName || '',
-        // dob: formarForEdit,
-        gender: profile.gender || '',
-        email: profile.email || '',
-        city: profile.city || '',
-        guardianNumber: profile.guardianNumber || '',
-        address: profile.address || '',
+        fullName: profile.fullName || "",
+        dob: formattedDate || "",
+        gender: profile.gender || "",
+        email: profile.email || "",
+        city: profile.city || "",
+        guardianNumber: profile.guardianNumber || "",
+        address: profile.address || "",
       });
     }
   }, [profile]);
-  
-
 
   const handleSubmit = async (values) => {
+    const formattedDate = moment(values.dob, "DD-MM-YYYY").toISOString();
+    const dataToSend = {
+      ...values,
+      dob: formattedDate,
+    };
+
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await editMyProfile(accessToken, values)
+
+    await editMyProfile(accessToken, dataToSend)
       .then((res) => {
         console.log(res.data);
         getMyProfileDetails();
       })
-      .catch((error) => { 
+      .catch((error) => {
         console.log("errorFromEditProfile", error);
       });
-      setEditProfileDetailsBottomSheet(false)
+    console.log("aftersubmitvaluefromeditpersonaldetails", values);
+    setEditProfileDetailsBottomSheet(false)
   };
 
   return (
@@ -162,24 +152,24 @@ const EditProfileDetailsBottomSheet = (props) => {
                     <View style={styles.inputContainer}>
                       <Text style={styles.label}>Date of Birth</Text>
                       <TextInput
-                        style={[
-                          styles.inputField,
-                          Layout.fullWidth,
-                          Layout.justifyContentCenter,
-                          Fonts.textCenter,
-                          Fonts.fontSizeExtraSmall,
-                          {
-                            color: Colors.textGray,
-                            textAlign: "left",
-                            paddingLeft: "3%",
-                          },
-                        ]}
-                        keyboardType="phone-pad"
-                        placeholder="Enter your date of birth"
-                        placeholderTextColor="#94939B"
-                        onChangeText={handleChange("dob")}
-                        value={values.dob}
-                      />
+                          style={[
+                            styles.inputField,
+                            Layout.fullWidth,
+                            Layout.justifyContentCenter,
+                            Fonts.textCenter,
+                            Fonts.fontSizeExtraSmall,
+                            {
+                              color: Colors.textGray,
+                              textAlign: "left",
+                              paddingLeft: "3%",
+                            },
+                          ]}
+                          keyboardType="phone-pad"
+                          placeholder="Enter your date of birth"
+                          placeholderTextColor="#94939B"
+                          onChangeText={handleChange("dob")}
+                          value={values.dob}
+                        />
                     </View>
                     <View style={styles.footerContainer}>
                       <Text style={styles.label}>Gender</Text>

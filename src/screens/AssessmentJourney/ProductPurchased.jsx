@@ -22,12 +22,10 @@ const Assessments = () => {
   ]);
 
   const handleButtonPress = (id) => {
-    setButtons((prevButtons) =>
-      prevButtons.map((button) => ({
+    setButtons.map((button) => ({
         ...button,
         active: button.id === id,
       }))
-    );
   };
 
   let data = getPurchasedProductFromRedux.map((ele) => ele.prop.product);

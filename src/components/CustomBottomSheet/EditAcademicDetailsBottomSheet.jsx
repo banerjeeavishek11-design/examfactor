@@ -28,8 +28,9 @@ const EditProfileDetailsBottomSheet = (props) => {
   const { Layout, Images, Fonts } = useTheme();
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedTargetYear, setSelectedTargetYear] = useState("");
-  const targetYearOptions = ["2023", "2024", "2025", "2026"];
+  const targetYearOptions = ["2024", "2025", "2026"];
 
+// console.log('selectedTargetYear',selectedTargetYear)
 
   const handleSlideDown = () => {
     setEditAcademicDetailsBottomSheet(false);
@@ -42,17 +43,6 @@ const EditProfileDetailsBottomSheet = (props) => {
     currentGrade: "",
   });
 
-  useEffect(() => {
-    if (profile) {
-      setFormValues({
-        school: profile.academic.school || "",
-        coachingClass: profile.academic.coachingClass || "",
-        targetYear: profile.academic.targetYear || "",
-        currentGrade: profile.academic.currentGrade || "",
-      });
-    }
-  }, [profile]);
-
   const handleSubmit = async (values) => {
     let obj = {...profile,academic:values}
     const accessToken = await AsyncStorage.getItem("accessToken");
@@ -64,8 +54,20 @@ const EditProfileDetailsBottomSheet = (props) => {
       .catch((error) => {
         console.log("errorFromEditProfile", error);
       });
-    // console.log({...profile,academic:values});
+      console.log("Selected Year:", selectedTargetYear); 
+    setEditAcademicDetailsBottomSheet(false)
   };
+
+  useEffect(() => {
+    if (profile) {
+      setFormValues({
+        school: profile.academic.school || "",
+        coachingClass: profile.academic.coachingClass || "",
+        targetYear: selectedTargetYear || "",
+        currentGrade: profile.academic.currentGrade || "",
+      });
+    }
+  }, [profile]);
 
   return (
     <View style={styles.container}>
@@ -242,12 +244,13 @@ const EditProfileDetailsBottomSheet = (props) => {
                         value={values.currentGrade}
                       />
                     </View>
-                    <View>
+
+                    <View style={{flex:1,justifyContent:'flex-end',top:5}}> 
                       <TouchableOpacity
                         style={[
                           styles.submitButton,
-                          Layout.justifyContentCenter,
-                          { height: 48, borderRadius: 12, marginTop: "20%" },
+                          // Layout.justifyContentCenter,
+                          { height: 48, borderRadius: 12,},
                         ]}
                         onPress={handleSubmit}
                       >
@@ -299,7 +302,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    height: 600,
+    height: 'auto',
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
   },

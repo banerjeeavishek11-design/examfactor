@@ -249,7 +249,7 @@ const MakePaymentBottomSheet = (props) => {
                   ) : null}
                 </ScrollView>
                 <View
-                  style={{ justifyContent: "flex-end", marginBottom: "5%" }}
+                  style={{flex:1,justifyContent:"flex-end"}}
                 >
                   <TouchableOpacity onPress={handleMakePayment}>
                     <PrimaryGradient styleProp={[styles.button]}>
