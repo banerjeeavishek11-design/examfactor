@@ -7,7 +7,8 @@ import { useNavigation, DrawerActions } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-const ChapterwisePreparation = () => {
+
+const ChapterwiseReport = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
 
@@ -81,6 +82,6 @@ const ChapterwisePreparation = () => {
     )
 }
 
-export default ChapterwisePreparation
+export default ChapterwiseReport;
 
 const styles = StyleSheet.create({})

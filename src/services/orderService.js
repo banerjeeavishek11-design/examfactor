@@ -1,0 +1,25 @@
+import axios from "axios";
+import { orderService } from "../environment/Environment";
+
+export const saveOrdersAfterPay = async (token, orderDetails) => {
+  return await axios.post(`${orderService}/v1/orders`, orderDetails, 
+  {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+};
+
+export const savePurchaseProduct = async (token, orderId) => {
+  return await axios.patch(
+    `${orderService}/v1/orders/${orderId}`,{transactionId:'985632147'},
+    {
+      params: { action: "confirmation" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+};

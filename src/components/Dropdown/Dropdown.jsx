@@ -226,8 +226,7 @@ const Dropdown = (props) => {
                                 return (
                                     <TouchableOpacity style={styles.userDataList}
                                         onPress={() => {
-                                            setSelectedData({ name: item.name, countryCode: item.countryCode, });
-                                            console.log(item.name, item.countryCode)
+                                            setSelectedData({ name: item.name, countryCode: item.countryCode, })
                                             setIsClicked(false);
                                         }}
                                     >

@@ -5,13 +5,15 @@ import {
   TouchableOpacity,
   Text,
   Image,
+  ActivityIndicator,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { ScrollView } from "react-native-gesture-handler";
 import OptionCard from "../OptionCard/OptionCard";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import MathJax from "react-native-mathjax";
 
 const insightData = [
   { id: 1, title: "Difficulty Level", value: "Easy" },
@@ -24,38 +26,54 @@ const ViewSolutionBottomSheet = ({
   visible,
   setVisible,
   type,
-  reason,
   insights,
-  solutionData,
-  correctOption,
-  incorrectOption,
+  solution,
+  correct,
+  incorrect,
+  btnText,
   nextQuestion,
 }) => {
   const { Layout, Images, Fonts } = useTheme();
-  const [solutions, setSolutions] = useState(() =>
-    solutionData.map((val, index) => {
-      if (index == 0) val.isActive = true;
-      else val.isActive = false;
-      return val;
-    })
-  );
-  const [solutionVal, setSolutionVal] = useState(solutionData[0].content);
+  const [loader, setLoader] = useState(false);
 
-  const handleSolutionBtn = (title) => {
-    let activeSolution = "";
-    const temp = solutions.map((val) => {
-      if (val.title === title) {
-        activeSolution = val.content;
-        val.isActive = true;
-      } else val.isActive = false;
-      return val;
-    });
-    setSolutions(temp);
-    setSolutionVal(activeSolution);
+  const mmlOptions = {
+    styles: {
+      "#formula": {
+        color: "white",
+        fontFamily: "Poppins-SemiBold",
+        fontSize: 24,
+      },
+    },
+    jax: ["input/MathML"],
   };
+
+  const mathjaxStyles = {
+    mathjaxContainer: {
+      backgroundColor: "transparent",
+      fontFamily: "Poppins-SemiBold",
+    },
+  };
+
+  useEffect(() => {
+    // Set a timer to turn off the loader after 1 second
+    let timer;
+    if (visible) {
+      setLoader(true);
+      timer = setTimeout(() => {
+        setLoader(false);
+      }, 1000);
+    }
+    // Clean up the timer when the component unmounts or when the dependency array changes
+    return () => clearTimeout(timer);
+  }, [visible]); // Empty dependency array ensures this effect runs only once
 
   const handleSlideDown = () => {
     setVisible(false);
+  };
+
+  const handleButtonPress = () => {
+    setVisible(false);
+    nextQuestion();
   };
 
   return (
@@ -69,134 +87,220 @@ const ViewSolutionBottomSheet = ({
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
-            <TouchableOpacity
-              onPress={handleSlideDown}
-              style={{ position: "absolute", top: "-35", left: "98%" }}
-            >
-              <AntDesign name="close" size={24} color="white" />
-            </TouchableOpacity>
-            <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
-              </TouchableOpacity>
-            </View>
-            <ScrollView
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ paddingBottom: "10%" }}
-            >
-              <View style={{ marginTop: "5%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeRegular,
-                    Fonts.fontWeightLarge,
-                    {
-                      color:
-                        type === "correct"
-                          ? Colors.correctAnswerColor
-                          : Colors.othersProgressbarColor,
-                    },
-                  ]}
-                >
-                  Your answer is {type === "correct" ? "correct" : "incorrect"}!
-                </Text>
+            {loader ? (
+              <View style={styles.loader}>
+                <ActivityIndicator size={"large"} color="white" />
               </View>
-              <View>
-                {type === "incorrect" && (
+            ) : (
+              <>
+                <TouchableOpacity
+                  onPress={handleSlideDown}
+                  style={{ position: "absolute", top: -35, left: "98%" }}
+                >
+                  <AntDesign name="close" size={24} color="white" />
+                </TouchableOpacity>
+                <View style={styles.center}>
+                  <TouchableOpacity
+                    style={styles.slideIndicator}
+                    onPress={handleSlideDown}
+                  >
+                    <AntDesign name="minus" size={24} color="#2F2B3A" />
+                  </TouchableOpacity>
+                </View>
+                <ScrollView
+                  showsVerticalScrollIndicator={false}
+                  contentContainerStyle={{ paddingBottom: "10%" }}
+                >
+                  <View style={{ marginTop: "5%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeRegular,
+                        Fonts.fontWeightLarge,
+                        {
+                          color:
+                            type === "correct"
+                              ? Colors.correctAnswerColor
+                              : Colors.othersProgressbarColor,
+                        },
+                      ]}
+                    >
+                      Your answer is{" "}
+                      {type === "correct" ? "correct" : "incorrect"}!
+                    </Text>
+                  </View>
                   <View>
-                    <TouchableOpacity style={{ marginTop: "3%" }}>
-                      <OptionCard
-                        optionNum={incorrectOption.optionNum}
-                        optionValue={incorrectOption.optionValue}
-                        type={"incorrect"}
-                      />
-                    </TouchableOpacity>
-                    {reason && (
-                      <View
-                        style={[
-                          styles.cardContainer,
-                          { padding: 15, marginBottom: 15, marginTop: 5 },
-                        ]}
-                      >
-                        <Text
-                          style={{
-                            color: Colors.othersProgressbarColor,
-                            paddingBottom: 8,
-                          }}
+                    {incorrect && (
+                      <View style={{ marginTop: "3%" }}>
+                        <View
+                          style={[
+                            styles.SectionStyle,
+                            {
+                              borderColor: Colors.othersProgressbarColor,
+                            },
+                          ]}
                         >
-                          Incorrect Answer
-                        </Text>
-                        <Text
-                          style={[Fonts.fontSizeSmall, { color: Colors.white }]}
+                          <View style={[Layout.rowHCenter]}>
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightLarge,
+                                {
+                                  color: Colors.white,
+                                  flex: 1,
+                                  marginLeft: "5%",
+                                },
+                              ]}
+                            >
+                              {incorrect.id}
+                            </Text>
+                            <View
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.white,
+                                  flex: 11,
+                                },
+                              ]}
+                            >
+                              <MathJax
+                                mathJaxOptions={mmlOptions}
+                                html={incorrect.value}
+                                style={[mathjaxStyles.mathjaxContainer]}
+                              />
+                            </View>
+                            <View>
+                              <Image
+                                style={[
+                                  styles.imageStyle,
+                                  {
+                                    tintColor: Colors.othersProgressbarColor,
+                                  },
+                                ]}
+                                source={Images.report.cross}
+                                resizeMode={"contain"}
+                              />
+                            </View>
+                          </View>
+                        </View>
+                      </View>
+                    )}
+                    {correct && (
+                      <View style={{ marginTop: "3%" }}>
+                        <View
+                          style={[
+                            styles.SectionStyle,
+                            {
+                              borderColor: Colors.correctAnswerColor,
+                            },
+                          ]}
                         >
-                          {reason}
-                        </Text>
+                          <View style={[Layout.rowHCenter]}>
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightLarge,
+                                {
+                                  color: Colors.white,
+                                  flex: 1,
+                                  marginLeft: "5%",
+                                },
+                              ]}
+                            >
+                              {correct.id}
+                            </Text>
+                            <View
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.white,
+                                  flex: 11,
+                                },
+                              ]}
+                            >
+                              <MathJax
+                                mathJaxOptions={mmlOptions}
+                                html={correct.value}
+                                style={[mathjaxStyles.mathjaxContainer]}
+                              />
+                            </View>
+                            <View>
+                              <Image
+                                style={[
+                                  styles.imageStyle,
+                                  {
+                                    tintColor: Colors.correctAnswerColor,
+                                  },
+                                ]}
+                                source={Images.report.tick}
+                                resizeMode={"contain"}
+                              />
+                            </View>
+                          </View>
+                        </View>
                       </View>
                     )}
                   </View>
-                )}
-                <TouchableOpacity
-                  style={{ marginTop: type === "correct" ? "3%" : 0 }}
-                >
-                  <OptionCard
-                    optionNum={correctOption.optionNum}
-                    optionValue={correctOption.optionValue}
-                    type={"correct"}
-                  />
-                </TouchableOpacity>
-              </View>
-              <View style={{ marginTop: 31 }}>
-                <View style={{ marginBottom: 10 }}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    INSIGHTS
-                  </Text>
-                </View>
-                <View style={[styles.cardContainer, styles.insightContainer]}>
-                  {insights.map((val, index) => (
-                    <View
-                      key={val.id}
-                      style={[
-                        styles.insightContent,
-                        index !== insightData.length - 1 && styles.borderBottom,
-                      ]}
-                    >
+                  <View style={{ marginTop: 31 }}>
+                    <View style={{ marginBottom: 10 }}>
                       <Text
-                        style={[Fonts.fontSizeSmall, { color: Colors.white }]}
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.white },
+                        ]}
                       >
-                        {val.title}
-                      </Text>
-                      <Text
-                        style={[Fonts.fontSizeSmall, { color: Colors.white }]}
-                      >
-                        {val.value}
+                        INSIGHTS
                       </Text>
                     </View>
-                  ))}
-                </View>
-                <View style={{ marginTop: 31 }}>
-                  <View style={{ marginBottom: 10 }}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
+                    <View
+                      style={[styles.cardContainer, styles.insightContainer]}
                     >
-                      SOLUTION
-                    </Text>
-                  </View>
-                  <View
-                    style={[styles.cardContainer, styles.solutionContainer]}
-                  >
-                    {solutions.length > 1 && (
+                      {insights.map((val, index) => (
+                        <View
+                          key={val.id}
+                          style={[
+                            styles.insightContent,
+                            index !== insightData.length - 1 &&
+                              styles.borderBottom,
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              { color: Colors.white },
+                            ]}
+                          >
+                            {val.title}
+                          </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              { color: Colors.white },
+                            ]}
+                          >
+                            {val.value}
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+                    <View style={{ marginTop: 31 }}>
+                      <View style={{ marginBottom: 10 }}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.white },
+                          ]}
+                        >
+                          SOLUTION
+                        </Text>
+                      </View>
+                      <View
+                        style={[styles.cardContainer, styles.solutionContainer]}
+                      >
+                        {solution.length > 1 && (
                       <ScrollView
                         horizontal={true}
                         style={{
@@ -204,7 +308,7 @@ const ViewSolutionBottomSheet = ({
                           marginBottom: 15,
                         }}
                       >
-                        {solutions.map((val) => (
+                        {solution.map((val) => (
                           <TouchableOpacity
                             onPress={() => handleSolutionBtn(val.title)}
                             key={val.title}
@@ -236,42 +340,49 @@ const ViewSolutionBottomSheet = ({
                         ))}
                       </ScrollView>
                     )}
-                    <Text
+                        <Text
                       style={[Fonts.fontSizeSmall, { color: Colors.white }]}
                     >
-                      {solutionVal}
+                      {solution}
                     </Text>
+                        <MathJax
+                          mathJaxOptions={mmlOptions}
+                          html={solution}
+                          style={[mathjaxStyles.mathjaxContainer]}
+                        />
+                      </View>
+                    </View>
                   </View>
-                </View>
-              </View>
-            </ScrollView>
-            <View
-              style={{
-                paddingTop: 20,
-              }}
-            >
-              <TouchableOpacity
-                style={styles.nextQuesBtn}
-                onPress={nextQuestion}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    { color: Colors.buttonTextColor, fontWeight: "600" },
-                  ]}
+                </ScrollView>
+                <View
+                  style={{
+                    paddingTop: 20,
+                  }}
                 >
-                  Next Question
-                </Text>
-                <Image
-                  style={[
-                    styles.imageStyleArrow,
-                    { tintColor: Colors.buttonTextColor, marginLeft: 10 },
-                  ]}
-                  source={Images.categoryScreenArrow.arrow}
-                  resizeMode={"contain"}
-                />
-              </TouchableOpacity>
-            </View>
+                  <TouchableOpacity
+                    style={styles.nextQuesBtn}
+                    onPress={handleButtonPress}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        { color: Colors.buttonTextColor, fontWeight: "600" },
+                      ]}
+                    >
+                      {btnText}
+                    </Text>
+                    <Image
+                      style={[
+                        styles.imageStyleArrow,
+                        { tintColor: Colors.buttonTextColor, marginLeft: 10 },
+                      ]}
+                      source={Images.categoryScreenArrow.arrow}
+                      resizeMode={"contain"}
+                    />
+                  </TouchableOpacity>
+                </View>
+              </>
+            )}
           </View>
         </View>
       </Modal>
@@ -285,7 +396,7 @@ const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
     justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
     height: "90%",
@@ -307,7 +418,6 @@ const styles = StyleSheet.create({
   imageStyle: {
     width: 25,
     height: 25,
-    top: -1,
   },
   imageStyleArrow: {
     width: 16,
@@ -348,5 +458,23 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     marginRight: 15,
     borderWidth: 1,
+  },
+  SectionStyle: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: 1,
+    width: "100%",
+    height: 50,
+    borderRadius: 10,
+    margin: 6,
+    marginLeft: 0,
+    paddingRight: "6%",
+    overflow: "hidden",
+  },
+  loader: {
+    height: "100%",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

@@ -1,81 +1,245 @@
-import { StyleSheet, Text, View, Image } from 'react-native';
-import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState } from 'react'
-import { Header } from '../../components';
-import { Colors, Opacity } from '../../theme/Variables'
-import { useTheme } from '../../hooks';
-import { useNavigation } from '@react-navigation/native';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import BottomTabNavigator from '../../navigators/TabNavigator/BottomTabNavigator';
+import { StyleSheet, Text, View, Image } from "react-native";
+import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
+import React, { useState } from "react";
+import { Header } from "../../components";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useNavigation } from "@react-navigation/native";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import BottomTabNavigator from "../../navigators/TabNavigator/BottomTabNavigator";
+import LinearGradient from "react-native-linear-gradient";
+import { ChangeYourCategoryBottomSheet } from "../../components";
 
 const LandingPractice = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState(200);
+  const [
+    changeYourCategoryBottomsheetVisible,
+    setchangeYourCategoryBottomsheetVisible,
+  ] = React.useState(false);
+
+  const openCategoryBottomSheet = () => {
+    setchangeYourCategoryBottomsheetVisible(true);
+  };
 
   const goToCoinScreen = () => {
-    navigation.navigate('Coins');
+    navigation.navigate("Coins");
   };
 
   return (
     <View style={[Layout.container]}>
-      <Header goToCoinScreen={goToCoinScreen} />
+      <Header
+        goToCoinScreen={goToCoinScreen}
+        openCategoryBottomSheet={openCategoryBottomSheet}
+      />
       <View style={[Layout.paddingForFullScreen]}>
         <ScrollView>
-          <View style={[Layout.paddingForFullScreen, Layout.fullWidth, { backgroundColor: '#2F406D', height: 'auto', borderRadius: 14, paddingLeft: 0, paddingRight: 0, paddingBottom: 0 }]}>
-            <View style={[Layout.row, Layout.justifyContentBetween, { paddingLeft: '4%', paddingRight: '4%' }]}>
+          {/* <LinearGradient
+            start={{ x: 0.0, y: 0.0 }}
+            end={{ x: 1.0, y: 0.0 }}
+            colors={["#2F406D", "#22222D"]}
+            style={[
+              Layout.paddingForFullScreen,
+              Layout.fullWidth,
+              {
+                height: "auto",
+                borderRadius: 14,
+                paddingLeft: 0,
+                paddingRight: 0,
+                paddingBottom: 0,
+              },
+            ]}
+          >
+            <View
+              style={[
+                Layout.row,
+                Layout.justifyContentBetween,
+                { paddingLeft: "4%", paddingRight: "4%" },
+              ]}
+            >
               <Image
-                style={{ width: 78, height: 78, }}
+                style={{ width: 78, height: 78 }}
                 source={Images.practiceJourney.neoJourney}
                 resizeMode="contain"
               />
-              <View>
-                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white, textAlign: 'right' }]}>CRASH COURSE</Text>
-                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.progresJourneyCardBorderColor }]}>Customized for exam due in May'23</Text>
+              <View style={{ alignItems: "flex-end" }}>
+                <View
+                  style={[
+                    {
+                      justifyContent: "flex-end",
+                      backgroundColor: "#4A4A5A",
+                      width: 86,
+                      height: 20,
+                      borderRadius: 5,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.white, textAlign: "center" },
+                    ]}
+                  >
+                    CRASH COURSE
+                  </Text>
+                </View>
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.progresJourneyCardBorderColor },
+                  ]}
+                >
+                  Customized for exam due in May'23
+                </Text>
               </View>
             </View>
-            <View style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}>
-              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>NEO - Your preparation buddy!</Text>
-              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Knowledge tracing AI tool to access your exam preparedness</Text>
+            <View
+              style={{ marginTop: "3%", paddingLeft: "4%", paddingRight: "4%" }}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
+                ]}
+              >
+                NEO - Your preparation buddy!
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                Knowledge tracing AI tool to access your exam preparedness
+              </Text>
             </View>
-            <TouchableOpacity style={[styles.enrollBtn, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]} onPress={() => navigation.navigate('NEOJourney')}>
-              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonBackgroundColor }]}>START YOUR NEO JOURNEY</Text>
-              <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
+            <TouchableOpacity
+              style={[
+                styles.enrollBtn,
+                Layout.row,
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                Layout.paddingForCard,
+                { backgroundColor: Colors.CardBackgroundColor },
+              ]}
+              onPress={() => navigation.navigate("NEOJourney")}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.buttonBackgroundColor },
+                ]}
+              >
+                START YOUR NEO JOURNEY
+              </Text>
+              <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
             </TouchableOpacity>
-          </View>
+          </LinearGradient> */}
 
-          <View style={[Layout.paddingForFullScreen, Layout.fullWidth, { backgroundColor: '#2E554E', height: 'auto', borderRadius: 14, paddingLeft: 0, paddingRight: 0, paddingBottom: 0, marginTop: '3%' }]}>
-            <View style={[Layout.row, Layout.justifyContentBetween, { paddingLeft: '4%', paddingRight: '4%' }]}>
+          <LinearGradient
+            start={{ x: 0.0, y: 0.0 }}
+            end={{ x: 1.0, y: 0.0 }}
+            colors={["#2E554E", "#22222D"]}
+            style={[
+              Layout.paddingForFullScreen,
+              Layout.fullWidth,
+              {
+                height: "auto",
+                borderRadius: 14,
+                paddingLeft: 0,
+                paddingRight: 0,
+                paddingBottom: 0,
+                marginTop: "3%",
+              },
+            ]}
+          >
+            <View
+              style={[
+                Layout.row,
+                Layout.justifyContentBetween,
+                { paddingLeft: "4%", paddingRight: "4%" },
+              ]}
+            >
               <Image
-                style={{ width: 54, height: 54, }}
+                style={{ width: 54, height: 54 }}
                 source={Images.practiceJourney.chapterWise}
                 resizeMode="contain"
               />
             </View>
-            <View style={{ marginTop: '3%', paddingLeft: '4%', paddingRight: '4%' }}>
-              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>Chapter-wise preparation</Text>
-              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Work on all or just your weak chapters identified in the NEO journey</Text>
+            <View
+              style={{ marginTop: "3%", paddingLeft: "4%", paddingRight: "4%" }}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
+                ]}
+              >
+                Chapter-wise preparation
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                Work on all or just your weak chapters identified in the NEO
+                journey
+              </Text>
             </View>
-            <TouchableOpacity style={[styles.enrollBtn, Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor }]}>
-              <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonBackgroundColor }]}>START CHAPTER-WISE</Text>
-              <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
+            <TouchableOpacity
+              activeOpacity={1}
+              style={[
+                styles.enrollBtn,
+                Layout.row,
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                Layout.paddingForCard,
+                { backgroundColor: Colors.CardBackgroundColor },
+              ]}
+              onPress={() => navigation.navigate("ChapterWisePreparation")}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.buttonBackgroundColor },
+                ]}
+              >
+                START CHAPTER-WISE
+              </Text>
+              <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
             </TouchableOpacity>
-          </View>
+          </LinearGradient>
         </ScrollView>
       </View>
-      {/* <BottomTabNavigator /> */}
+      <ChangeYourCategoryBottomSheet
+        setchangeYourCategoryBottomsheetVisible={
+          setchangeYourCategoryBottomsheetVisible
+        }
+        changeYourCategoryBottomsheetVisible={
+          changeYourCategoryBottomsheetVisible
+        }
+      />
     </View>
-  )
-}
+  );
+};
 
-export default LandingPractice
+export default LandingPractice;
 
 const styles = StyleSheet.create({
   enrollBtn: {
-    width: '100%',
+    width: "100%",
     height: 55,
     borderBottomLeftRadius: 14,
     borderBottomRightRadius: 14,
-    marginTop: '4%'
+    marginTop: "4%",
   },
-})
+});

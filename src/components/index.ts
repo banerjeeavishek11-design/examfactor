@@ -12,8 +12,10 @@ export { default as BookmarkAndReportBottomSheet } from "./CustomBottomSheet/Boo
 export { default as EditProfileDetailsBottomSheet } from "./CustomBottomSheet/EditProfileDetailsBottomSheet";
 export { default as EditAcademicDetailsBottomSheet } from "./CustomBottomSheet/EditAcademicDetailsBottomSheet";
 export { default as RateUsBotttomSheet } from "./CustomBottomSheet/RateUsBottomSheet";
+export { default as MakepaymentBottomSheet } from "./CustomBottomSheet/MakePaymentBottomSheet";
 export { default as Circularprogressbar } from "./CircularProgressBar/Circularprogressbar";
-export { default as ChapterStepper } from "./Stepper/ChapterStepper";
+export { default as CurrentChapterWiseStepper } from "./Stepper/CurrentChapterWiseStepper";
+export { default as UnitProgressChapterStepper } from "./Stepper/UnitProgressChapterStepper";
 export { default as SubjectDetailsCarousel } from "./Carousel/SubjectDetailsCarousel";
 export { default as TestimonialsCarousel } from "./Carousel/TestimonialsCarousel";
 export { default as Blogscarousel } from "./Carousel/Blogscarousel";
@@ -31,4 +33,10 @@ export { default as AssessmentGeneralInstructionsBottomSheet } from "./CustomBot
 export { default as Bellshape } from "./BottomTab/Bellshape";
 export { default as ViewSolutionBottomSheet } from "./CustomBottomSheet/ViewSolutionBottomSheet";
 export { default as OptionCard } from "./OptionCard/OptionCard";
-export { default as ProgressGamify } from './Stepper/ProgressGamify';
+export { default as ProgressGamify } from "./Stepper/ProgressGamify";
+export { default as PrimaryGradient } from "./LinearGradient/PrimaryGradient";
+export { default as TimeSpentTimer } from "./Timer/TimeSpentTimer";
+export { default as SubjectPreparednessCarousel } from "./Carousel/SubjectPreparednessCarousel";
+export { default as SubjectPreparednessCard } from "./Card/SubjectPreparednessCard";
+export { default as CoinRedemptionBottomSheet } from "./CustomBottomSheet/CoinRedemptionBottomSheet";
+export { default as MathJax } from "./mathJax/MathJax";

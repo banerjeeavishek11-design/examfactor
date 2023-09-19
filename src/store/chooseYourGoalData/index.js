@@ -17,4 +17,3 @@ const chooseYourGoalDataSlice = createSlice({
 export const { showChooseYourGoalData } = chooseYourGoalDataSlice.actions;
 
 export default chooseYourGoalDataSlice.reducer;
-

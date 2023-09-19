@@ -12,18 +12,19 @@ import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
 import {
   Circularprogressbar,
-  ChapterStepper,
+  UnitProgressChapterStepper,
   ProgressGamify,
+  MakepaymentBottomSheet,
+  PrimaryGradient,
 } from "../../components";
 import { Colors, Opacity } from "../../theme/Variables";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Badge, Provider } from "react-native-paper";
-import { use } from "i18next";
 
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState(200);
+  const [coinCount, setCoinCount] = useState();
   const progress = 10;
   const [buttons, setButtons] = useState([
     { id: 3, text: "Physics", active: true },
@@ -31,6 +32,8 @@ const NeoJourney = () => {
     { id: 5, text: "Chemistry", active: false },
   ]);
   const [activeButton, setActiveButton] = useState("button1");
+  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
+    useState(false);
 
   const chapterList = [
     chaptersList1,
@@ -127,7 +130,7 @@ const NeoJourney = () => {
                 Layout.display,
               ]}
             >
-              <TouchableOpacity onPress={goToCoinScreen}>
+              {/* <TouchableOpacity onPress={goToCoinScreen}>
                 <View>
                   <Image
                     style={{ width: 28, height: 28, marginTop: "20%" }}
@@ -138,8 +141,8 @@ const NeoJourney = () => {
                     style={{
                       position: "absolute",
                       top: -1,
-                      height: "17",
-                      width: "27",
+                      height: 17,
+                      width: 27,
                       right: 0,
                       backgroundColor: "#E53777",
                       fontSize: 12,
@@ -150,6 +153,18 @@ const NeoJourney = () => {
                   >
                     {coinCount}
                   </Badge>
+                </View>
+              </TouchableOpacity> */}
+              <TouchableOpacity onPress={goToCoinScreen}>
+                <View style={styles.coinContainer}>
+                  <View style={styles.badge}>
+                    <Text style={styles.badgeText}>{coinCount}</Text>
+                  </View>
+                  <Image
+                    style={styles.icon}
+                    source={Images.header.coin}
+                    resizeMode="contain"
+                  />
                 </View>
               </TouchableOpacity>
             </View>
@@ -384,13 +399,17 @@ const NeoJourney = () => {
             </View>
             <View>
               {activeButton === "button1" && (
-                <Text style={{ color: "white" }}>
+                <View
+                  style={{
+                    color: "white",
+                  }}
+                >
                   <ProgressGamify chaptersList={currentChapList} />
-                </Text>
+                </View>
               )}
               {activeButton === "button2" && (
                 <View>
-                  <ChapterStepper />
+                  <UnitProgressChapterStepper />
                 </View>
               )}
             </View>
@@ -588,12 +607,25 @@ const NeoJourney = () => {
             Layout.justifyContentCenter,
             { backgroundColor: Colors.buttonBackgroundColor },
           ]}
+          onPress={() => setmakePaymentBottomSheetVisible(true)}
         >
-          <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>
-            BUY NOW
-          </Text>
+          <PrimaryGradient
+            styleProp={[
+              styles.enrollBtn,
+              Layout.alignItemsCenter,
+              Layout.justifyContentCenter,
+            ]}
+          >
+            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>
+              BUY NOW
+            </Text>
+          </PrimaryGradient>
         </TouchableOpacity>
       </View>
+      <MakepaymentBottomSheet
+        setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
+        makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
+      />
     </View>
   );
 };
@@ -665,6 +697,30 @@ const styles = StyleSheet.create({
     paddingRight: 20,
     alignItems: "center",
     justifyContent: "center",
+  },
+  coinContainer: {
+    flexDirection: "column",
+    alignItems: "center",
+  },
+  icon: {
+    width: 28,
+    height: 28,
+    marginTop: "-4%",
+  },
+  badge: {
+    backgroundColor: "#E53777",
+    borderRadius: 12,
+    minWidth: 20,
+    paddingVertical: 2,
+    paddingHorizontal: 6,
+    justifyContent: "center",
+    alignItems: "center",
+    top: "-1%",
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "white",
   },
 });
 

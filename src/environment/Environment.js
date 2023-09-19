@@ -1,4 +1,6 @@
-const rootApiUrl = "http://ac875750291f44ed08afbbace93f5a7d-36990a83063b1bb4.elb.ap-south-1.amazonaws.com";
+// export const rootApiUrl = "http://ac875750291f44ed08afbbace93f5a7d-36990a83063b1bb4.elb.ap-south-1.amazonaws.com";
+export const rootApiUrl = "https://api.dev.examfactor.co";
+
 
 export const storyService = `${rootApiUrl}/story-service`;
 export const carouselService = `${rootApiUrl}/carousel-service`;
@@ -6,3 +8,6 @@ export const assessmentService = `${rootApiUrl}/assessment-service`;
 export const productService = `${rootApiUrl}/product-service`;
 export const chooseYourGoalServive = `${rootApiUrl}/master-data-service`;
 export const couponService = `${rootApiUrl}/coupon-service`;
+export const testimonialService = `${rootApiUrl}/testimonial-service`;
+export const orderService = `${rootApiUrl}/order-service`;
+export const studentService = `${rootApiUrl}/student-service`;

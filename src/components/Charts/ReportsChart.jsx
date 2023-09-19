@@ -1,84 +1,206 @@
-import React from 'react';
-import { View, Text } from 'react-native';
-import { Svg, Path } from 'react-native-svg';
-import { Colors } from '../../theme/Variables'
-import { useTheme } from '../../hooks';
+import React from "react";
+import { View, Text } from "react-native";
+import { Svg, Path } from "react-native-svg";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useSelector } from "react-redux";
 const ReportsChart = () => {
-    const { Layout, Images, Fonts } = useTheme();
+  
+  const { Layout, Images, Fonts } = useTheme();
+  const viewReportDetails = useSelector(
+    (state) => state.viewReportData.viewReportContainer
+  );
 
-    const questionStatus = {
-        correct: 42,
-        incorrect: 16,
-        unattempted: 24,
-        notVisited: 18,
-    };
-    const totalQuestions = Object.values(questionStatus).reduce((sum, value) => sum + value, 0);
+  const questionStatus = {
+    correct: viewReportDetails.correctCount,
+    incorrect: viewReportDetails.incorrectCount,
+    unAttemptedCount: viewReportDetails.unAttemptedCount,
+  };
+  const totalQuestions = Object.values(questionStatus).reduce(
+    (sum, value) => sum + value,
+    0
+  );
 
-    const values = Object.values(questionStatus).map(value => (value / totalQuestions) * 100);
+  const values = Object.values(questionStatus).map(
+    (value) => (value / totalQuestions) * 100
+  );
 
-    const colors = ['#3DD598', '#FF575F', '#FFC542', '#3D3D4B'];
+  const colors = ["#3DD598", "#FF575F", "#FFC542", "#3D3D4B"];
 
-    // Calculate total value for all segments
-    const totalValue = values.reduce((sum, value) => sum + value, 0);
+  // Calculate total value for all segments
+  const totalValue = values.reduce((sum, value) => sum + value, 0);
 
-    // Calculate angles for each segment
-    const angles = values.map(value => (value / totalValue) * Math.PI * 2);
+  // Calculate angles for each segment
+  const angles = values.map((value) => (value / totalValue) * Math.PI * 2);
 
-    // Calculate cumulative angles for each segment
-    const cumulativeAngles = angles.reduce((acc, angle) => {
-        if (acc.length === 0) {
-            return [angle];
-        }
-        const lastAngle = acc[acc.length - 1];
-        return [...acc, lastAngle + angle];
-    }, []);
+  // Calculate cumulative angles for each segment
+  const cumulativeAngles = angles.reduce((acc, angle) => {
+    if (acc.length === 0) {
+      return [angle];
+    }
+    const lastAngle = acc[acc.length - 1];
+    return [...acc, lastAngle + angle];
+  }, []);
 
-    const renderSegments = () => {
-        const centerX = 100; // X-coordinate of the center of the circle
-        const centerY = 100; // Y-coordinate of the center of the circle
-        const radius = 80; // Radius of the circle
-        const strokeWidth = 10; // Width of the donut
+  const renderSegments = () => {
+    const centerX = 100; // X-coordinate of the center of the circle
+    const centerY = 100; // Y-coordinate of the center of the circle
+    const radius = 80; // Radius of the circle
+    const strokeWidth = 10; // Width of the donut
 
-        return angles.map((angle, index) => {
-            const startAngle = index === 0 ? -Math.PI / 2 : cumulativeAngles[index - 1] - Math.PI / 2;
-            const endAngle = cumulativeAngles[index] - Math.PI / 2;
+    return angles.map((angle, index) => {
+      const startAngle =
+        index === 0 ? -Math.PI / 2 : cumulativeAngles[index - 1] - Math.PI / 2;
+      const endAngle = cumulativeAngles[index] - Math.PI / 2;
 
-            const startX = centerX + Math.cos(startAngle) * radius;
-            const startY = centerY + Math.sin(startAngle) * radius;
-            const endX = centerX + Math.cos(endAngle) * radius;
-            const endY = centerY + Math.sin(endAngle) * radius;
+      const startX = centerX + Math.cos(startAngle) * radius;
+      const startY = centerY + Math.sin(startAngle) * radius;
+      const endX = centerX + Math.cos(endAngle) * radius;
+      const endY = centerY + Math.sin(endAngle) * radius;
 
-            const largeArcFlag = angle > Math.PI ? 1 : 0;
+      const largeArcFlag = angle > Math.PI ? 1 : 0;
 
-            const pathData = `
+      const pathData = `
             M ${startX} ${startY}
             A ${radius} ${radius} 0 ${largeArcFlag} 1 ${endX} ${endY}
-            L ${centerX + Math.cos(endAngle) * (radius - strokeWidth)} ${centerY + Math.sin(endAngle) * (radius - strokeWidth)}
-            A ${radius - strokeWidth} ${radius - strokeWidth} 0 ${largeArcFlag} 0 ${centerX + Math.cos(startAngle) * (radius - strokeWidth)} ${centerY + Math.sin(startAngle) * (radius - strokeWidth)}
+            L ${centerX + Math.cos(endAngle) * (radius - strokeWidth)} ${
+        centerY + Math.sin(endAngle) * (radius - strokeWidth)
+      }
+            A ${radius - strokeWidth} ${
+        radius - strokeWidth
+      } 0 ${largeArcFlag} 0 ${
+        centerX + Math.cos(startAngle) * (radius - strokeWidth)
+      } ${centerY + Math.sin(startAngle) * (radius - strokeWidth)}
             Z
           `;
 
-            return <Path key={`segment-${index}`} d={pathData} fill={colors[index]} />;
-        });
-    };
+      return (
+        <Path key={`segment-${index}`} d={pathData} fill={colors[index]} />
+      );
+    });
+  };
 
-    return (
-        <View style={{}}>
-            <Svg width={200} height={200}>
-                {renderSegments()}
-                <Text
-                    x={100}
-                    y={100}
-                    fill="#000"
-                    style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { textAlign: 'center', justifyContent: 'center', marginTop: '40%', color: Colors.white }]}
-                >
-                    {totalQuestions}
-
-                </Text>
-                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { textAlign: 'center', justifyContent: 'center', color: Colors.white }]}>Questions</Text>
-            </Svg>
+  return (
+    <View style={[Layout.row]}>
+      <View style={{ width: "60%",}}>
+        <Svg width={200} height={200}>
+          {renderSegments()}
+          <Text
+            x={100}
+            y={100}
+            fill="#000"
+            style={[
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
+              {
+                textAlign: "center",
+                justifyContent: "center",
+                marginTop: "40%",
+                color: Colors.white,
+                opacity: Opacity.opacity,
+              },
+            ]}
+          >
+            {viewReportDetails.numberOfQuestions}
+          </Text>
+          <Text
+            style={[
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
+              {
+                textAlign: "center",
+                justifyContent: "center",
+                color: Colors.white,
+                opacity: Opacity.opacity,
+              },
+            ]}
+          >
+            Questions
+          </Text>
+        </Svg>
+      </View>
+      <View
+        style={[{ marginTop: "0%", justifyContent: "center", width: "40%" }]}
+      >
+        <View style={[Layout.rowHCenter,{left:10}]}>
+          <View
+            style={[
+              {
+                width: 15,
+                height: 8,
+                borderRadius: 16,
+                backgroundColor: "#3DD598",
+              },
+            ]}
+          ></View>
+          <Text
+            style={[
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
+              {
+                color: Colors.white,
+                opacity: Opacity.opacity,
+                left:10
+              },
+            ]}
+          >
+            Correct ({viewReportDetails.correctCount})
+          </Text>
         </View>
-    );
+        <View style={[Layout.rowHCenter,{left:10,marginTop:'20%'}]}>
+          <View
+            style={[
+              {
+                width: 15,
+                height: 8,
+                borderRadius: 16,
+                backgroundColor: "#FF575F",
+              },
+            ]}
+          ></View>
+          <Text
+            style={[
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
+              {
+                color: Colors.white,
+                opacity: Opacity.opacity,
+                left:10
+              },
+            ]}
+          >
+            Incorrect ({viewReportDetails.incorrectCount})
+          </Text>
+        </View>
+        <View style={[Layout.rowHCenter,{left:10,marginTop:'20%'}]}>
+          <View
+            style={[
+              {
+                width: 15,
+                height: 8,
+                borderRadius: 16,
+                backgroundColor: "#FFC542",
+              },
+            ]}
+          ></View>
+          <Text
+            style={[
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
+              {
+                color: Colors.white,
+                opacity: Opacity.opacity,
+                left:10
+                
+              },
+            ]}
+          >
+            Unattempted ({viewReportDetails.unAttemptedCount})
+          </Text>
+        </View>
+      </View>
+    </View>
+  );
 };
 
 export default ReportsChart;

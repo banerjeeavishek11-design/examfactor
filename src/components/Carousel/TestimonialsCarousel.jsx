@@ -1,220 +1,460 @@
-import React, { useState } from 'react';
-import { View, FlatList, StyleSheet,Text, Image, ImageBackground } from 'react-native';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import { Colors } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import Icon from 'react-native-vector-icons/FontAwesome';
+// import React, { useEffect, useState } from "react";
+// import { View,FlatList } from "react-native";
+// import Carousel, { Pagination } from "react-native-snap-carousel";
+// import { useTheme } from "../../hooks";
+// import { useSelector } from "react-redux";
+// import { useNavigation } from "@react-navigation/native";
+// import AsyncStorage from "@react-native-async-storage/async-storage";
+// import { testimonialList } from "../../services/testimonialService";
+// import HTMLView from "react-native-htmlview";
 
-const carouselData = [
-    {
-        id: 1,
-        image: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-        type: 'image',
-    },
-    {
-        id: 2,
-        image: 'https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg',
-        type: 'image',
-    },
-    {
-        id: 3,
-        image: 'https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg',
-        type: 'image',
-    },
-    {
-        id: 4,
-        image: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1',
-        type: 'image',
-    },
-]
+// const customStyles = {
+//   div: {
+//     fontSize: 12,
+//     fontWeight: "400",
+//     color: "white",
+//   },
+// };
 
-const itemWidth = 345;
-const filledStar = 'star';
-const emptyStar = 'star-o';
-const starSize = 15;
-const starColor = '#FFAB48';
+// const CarouselCards = () => {
+//   const navigation = useNavigation();
+//   const [selectedIndex, setSelectedIndex] = React.useState(0);
+//   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
+//   const isCarousel = React.useRef(null);
+//   const { Layout, Images, Fonts } = useTheme();
+//   const selectedGoals = useSelector(
+//     (state) => state.myGoalData.chooseMyGoalDataContainer
+//   );
 
-export default function App({ rating }) {
-    const { Layout, Images, Fonts } = useTheme();
-    const [selectedIndex, setSelectedIndex] = useState(0);
+//   useEffect(() => {
+//     getCarouselList();
+//   }, []);
 
-    const handleIndexSelect = (index) => {
-        setSelectedIndex(index);
-        flatListRef.current.scrollToIndex({ animated: true, index });
-    };
+//   let params = {
+//     active: true,
+//     catagoryCode: selectedGoals[0].categoryName,
+//     examId: selectedGoals[0].exams[0].examId,
+//     status: "ACTIVE",
+//     testimonialType: "STUDENT",
+//   };
 
-    const handleFlatListScroll = (event) => {
-        const { contentOffset } = event.nativeEvent;
-        const index = Math.round(contentOffset.x / itemWidth);
-        setSelectedIndex(index);
-    };
+//   const getCarouselList = async () => {
+//     const accessToken = await AsyncStorage.getItem("accessToken");
+//     await testimonialList(accessToken, params)
+//       .then((res) => {
+//         setSubjecCarouselData(res.data.content);
+//       })
+//       .catch((error) => {
+//         console.log(error);
+//         if (error.response.status === 401) {
+//           navigation.reset({
+//             index: 0,
+//             routes: [{ name: "Login" }],
+//           });
+//           AsyncStorage.removeItem("accessToken");
+//         }
+//       });
+//   };
 
-    const renderStars = () => {
-        const stars = [];
-        for (let i = 1; i <= 5; i++) {
-            const starIconName = i <= rating ? filledStar : emptyStar;
-            stars.push(
-                <Icon
-                    key={i}
-                    name={starIconName}
-                    size={starSize}
-                    style={{ marginRight: 5 }}
-                    color={starColor}
-                />
-            );
-        }
-        return stars;
-    };
+//   return (
+//     <View style={{}}>
+//       <Carousel
+//         layoutCardOffset={9}
+//         ref={isCarousel}
+//         data={subjectCarouselData}
+//         renderItem={CarouselCardItem}
+//         sliderWidth={SLIDER_WIDTH}
+//         itemWidth={ITEM_WIDTH}
+//         onSnapToItem={(index) => setSelectedIndex(index)}
+//         useScrollView={true}
+//       />
+//       <Pagination
+//         dotsLength={subjectCarouselData.length}
+//         activeDotIndex={selectedIndex}
+//         carouselRef={isCarousel}
+//         containerStyle={{ top: "-5%" }}
+//         dotStyle={{
+//           width: 20,
+//           height: 10,
+//           borderRadius: 5,
+//           backgroundColor: "#FFFFFF",
+//           marginHorizontal: -8,
+//         }}
+//         inactiveDotStyle={{
+//           width: 12,
+//           height: 12,
+//           borderRadius: 10,
+//           backgroundColor: "gray",
+//           marginHorizontal: -8,
+//         }}
+//         inactiveDotOpacity={0.4}
+//         inactiveDotScale={0.6}
+//         tappableDots={true}
+//       />
+//     </View>
+//   );
+// };
 
-    const renderItem = ({ item }) => {
-        return (
-            <View>
-                <TouchableOpacity>
-                    <View style={[styles.item, Layout.paddingForCard,]}>
-                        <View style={[styles.backgroundContainerStar, Layout.top0, Layout.right0]}>
-                            <ImageBackground
-                                source={Images.homeScreen.cardBackground}
-                                style={[styles.backgroundImage, Layout.fill]}
-                            >
-                            </ImageBackground>
-                        </View>
-                        <View style={[Layout.display, Layout.row]}>
-                            <Image source={{ uri: item.image }} style={{ height: 56, width: 56, borderRadius: 100 }} />
-                            <View style={{ marginLeft: '3%' }}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}>Sarthak Chadha</Text>
-                                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.streakTextColor,marginTop:'4%' }]}>Student</Text>
-                                <View style={{ flexDirection: 'row',marginTop:'4%' }}>{renderStars()}</View>
-                            </View>
-                        </View>
-                        <View style={{ width: '100%', marginTop: '7%' }}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Super smooth process. I am very thankful that I came across you on Google.
-                                I was stressed about the Assignment, and the deadline was also very close.
-                                Thank you very very much! :)</Text>
-                        </View>
-                    </View>
-                </TouchableOpacity>
+// export default CarouselCards;
 
-            </View>
+// import {
+//   StyleSheet,
+//   Dimensions,
+//   Image,
+//   Text,
+//   ImageBackground,
+// } from "react-native";
+// import { TouchableOpacity } from "react-native-gesture-handler";
+// import Icon from "react-native-vector-icons/FontAwesome";
 
-        );
-    };
+// export const SLIDER_WIDTH = Dimensions.get("window").width;
+// export const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
 
-    const flatListRef = React.useRef(null);
+// const CarouselCardItem = ({ item, index }) => {
+//   const filledStar = "star";
+//   const emptyStar = "star-o";
+//   const starSize = 15;
+//   const starColor = "#FFAB48";
 
-    return (
-        <View>
-            <FlatList
-                ref={flatListRef}
-                horizontal={true}
-                data={carouselData}
-                renderItem={renderItem}
-                pagingEnabled
-                showsHorizontalScrollIndicator={false}
-                onScroll={handleFlatListScroll}
-                snapToInterval={itemWidth}
-                decelerationRate={'fast'}
-            />
-            {/* <View style={styles.dotContainer}>
-                {carouselData.map((_, index) => (
-                    <TouchableOpacity
-                        key={index}
-                        style={[
-                            styles.dot,
-                            index === selectedIndex && styles.activeDot,
-                        ]}
-                        onPress={() => handleIndexSelect(index)}
-                    />
-                ))}
-            </View> */}
-            <View
-                style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentCenter, {}]}>
-                {carouselData.map((item, index) => {
-                    return (
-                        <View
-                            key={index}
-                            style={{
-                                marginTop: '5%',
-                                width: selectedIndex == index ? 20 : 8,
-                                height: selectedIndex == index ? 10 : 8,
-                                borderRadius: selectedIndex == index ? 5 : 4,
-                                backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
-                                marginLeft: 5,
-                            }}></View>
-                    );
-                })}
-            </View>
-        </View>
-    );
-}
+//   const renderStars = (rating) => {
+//     const stars = [];
+//     for (let i = 1; i <= 5; i++) {
+//       const starIconName = i <= rating ? filledStar : emptyStar;
+//       stars.push(
+//         <Icon
+//           key={i}
+//           name={starIconName}
+//           size={starSize}
+//           style={{ marginRight: 5 }}
+//           color={starColor}
+//         />
+//       );
+//     }
+//     return stars;
+//   };
 
-const styles = StyleSheet.create({
-    item: {
-        width: itemWidth,
-        height: 209,
-        backgroundColor: Colors.CardBackgroundColor,
-        marginHorizontal: 10,
-        borderRadius: 16,
-    },
-    dotContainer: {
-        flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    dot: {
-        width: 10,
-        height: 10,
-        borderRadius: 5,
-        backgroundColor: '#ccc',
-        marginHorizontal: 5,
-        marginTop: '3%'
-    },
-    activeDot: {
-        backgroundColor: '#F26D0C',
-    },
-    backgroundContainerStar: {
-        position: 'absolute',
-        width: '104',
-        height: '87',
-    },
-    backgroundImage: {
-        resizeMode: 'cover',
-    },
-});
-
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-// import { SliderBox } from "react-native-image-slider-box";
-
-// const TestimonialsCarousel = () => {
-
-//     const images = [
-//         "https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg",
-//         "https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg",
-//         "https://www.shutterstock.com/image-photo/head-shot-portrait-close-smiling-260nw-1714666150.jpg"
-//     ];
-
-//     return (
-//         <View>
-//             <SliderBox
-//                 images={images}
-//                 // sliderBoxHeight={200}
-//                 dotColor="#FFEE58"
-//                 inactiveDotColor="#90A4AE"
-//                 ImageComponentStyle={styles.customImageStyle}
-
-//             />
+//   return (
+//     <TouchableOpacity style={styles.container} key={index}>
+//       <View>
+//         <View style={[styles.backgroundContainerStar, { top: 0, right: 0 }]}>
+//           <ImageBackground
+//             source={require("../../theme/assets/images/carouselbackground.png")}
+//             style={[styles.backgroundImage]}
+//           ></ImageBackground>
 //         </View>
-//     )
-// }
-
-// export default TestimonialsCarousel
+//         <View style={[{ display: "flex", flexDirection: "row" }]}>
+//           {item.imageUrl && (
+//             <Image
+//               source={{ uri: item.imageUrl }}
+//               style={{ height: 56, width: 56, borderRadius: 100 }}
+//             />
+//           )}
+//           <View style={{ marginLeft: "3%" }}>
+//             <Text style={[{ color: "white", fontSize: 14, fontWeight: "700" }]}>
+//               {item.name}
+//             </Text>
+//             <Text
+//               style={[
+//                 {
+//                   color: "#96A7AF",
+//                   marginTop: "4%",
+//                   fontSize: 12,
+//                   fontWeight: 400,
+//                 },
+//               ]}
+//             >
+//               {item.testimonialType}
+//             </Text>
+//             <View style={{ flexDirection: "row", marginTop: "4%" }}>
+//               {renderStars(item.rating)}
+//             </View>
+//           </View>
+//         </View>
+//         <View style={{ width: "100%", marginTop: "7%" }}>
+//           <HTMLView value={item.summary} stylesheet={customStyles} />
+//         </View>
+//       </View>
+//     </TouchableOpacity>
+//   );
+// };
 
 // const styles = StyleSheet.create({
-//     customImageStyle: {
-//         width: '90%',
-//         // height: '100%',
-//         borderRadius: 10,
-//     },
-// })
+//   container: {
+//     backgroundColor: "#22222D",
+//     borderRadius: 16,
+//     width: "92%",
+//     height: 210,
+//     padding: "4%",
+//     shadowOpacity: 0.29,
+//     shadowRadius: 4.65,
+//     elevation: 7,
+//   },
+//   header: {
+//     color: "#222",
+//     fontSize: 28,
+//     fontWeight: "bold",
+//     paddingLeft: 20,
+//     paddingTop: 20,
+//   },
+//   body: {
+//     color: "#222",
+//     fontSize: 18,
+//     paddingLeft: 20,
+//     paddingLeft: 20,
+//     paddingRight: 20,
+//   },
+//   backgroundContainerStar: {
+//     position: "absolute",
+//     width: 104,
+//     height: 87,
+//   },
+//   backgroundImage: {
+//     resizeMode: "cover",
+//   },
+// });
 
+import {
+  StyleSheet,
+  Text,
+  View,
+  Dimensions,
+  FlatList,
+  Image,
+  TouchableOpacity,
+} from "react-native";
+import React, { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { useNavigation } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { testimonialList } from "../../services/testimonialService";
+import HTMLView from "react-native-htmlview";
+import { useTheme } from "../../hooks";
+import { Colors, Opacity } from "../../theme/Variables";
+import Icon from "react-native-vector-icons/FontAwesome";
+import RenderHTML from "react-native-render-html";
 
+const { width } = Dimensions.get("window");
+const SPACING = 3;
+const ITEM_LENGTH = width * 0.92;
+const BORDER_RADIUS = 16;
+
+const filledStar = "star";
+const emptyStar = "star-o";
+const starSize = 15;
+const starColor = "#FFAB48";
+
+// const customStyles = {
+//   div: {
+//     fontSize: 12,
+//     fontWeight: "400",
+//     color: "white",
+//   },
+// };
+
+const TestimonialsCarousel = ({ rating, refresh }) => {
+  const navigation = useNavigation();
+  const [selectedIndex, setSelectedIndex] = React.useState(0);
+  const [subjectCarouselData, setSubjecCarouselData] = useState([]);
+  const { Layout, Images, Fonts } = useTheme();
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+
+  useEffect(() => {
+    getCarouselList();
+  }, []);
+  useEffect(() => {
+    if (refresh) getCarouselList();
+  }, [refresh]);
+
+  const renderStars = (rating) => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      const starIconName = i <= rating ? filledStar : emptyStar;
+      stars.push(
+        <Icon
+          key={i}
+          name={starIconName}
+          size={starSize}
+          style={{ marginRight: 5 }}
+          color={starColor}
+        />
+      );
+    }
+    return stars;
+  };
+
+  let params = {
+    page: 0,
+    size: 10,
+    active: true,
+    categoryId: selectedGoals[0].categoryName,
+    examId: selectedGoals[0].exams[0].examId,
+    // status: "ACTIVE",
+    // testimonialType: "STUDENT",
+  };
+
+  const getCarouselList = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await testimonialList(accessToken, params)
+      .then((res) => {
+        setSubjecCarouselData(res.data.content);
+      })
+      .catch((error) => {
+        console.log(error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
+      });
+  };
+
+  return (
+    <View style={styles.container}>
+      <FlatList
+        data={subjectCarouselData}
+        renderItem={({ item, index }) => {
+          return (
+            <View
+              style={{
+                width: ITEM_LENGTH,
+                height: 200,
+                backgroundColor: Colors.CardBackgroundColor,
+                justifyContent: "center",
+                borderRadius: BORDER_RADIUS,
+                padding: "4%",
+                paddingTop: "0%",
+                // marginLeft: SPACING * 2,
+                marginLeft:2,
+                margin:10,
+                marginTop:0,
+                marginBottom:0
+              }}
+            >
+              <View
+                style={[
+                  {
+                    display: "flex",
+                    flexDirection: "row",
+                    alignItems: "center",
+                    top: "-5%",
+                  },
+                ]}
+              >
+                {item.imageUrl && (
+                  <Image
+                    source={{ uri: item.imageUrl }}
+                    style={{ height: 56, width: 56, borderRadius: 100 }}
+                  />
+                )}
+                <View style={{ marginLeft: "3%" }}>
+                  <Text
+                    style={[
+                      { color: "white", fontSize: 14, fontWeight: "700" },
+                    ]}
+                  >
+                    {item.name}
+                  </Text>
+                  <Text
+                    style={[
+                      {
+                        color: "#96A7AF",
+                        marginTop: "4%",
+                        fontSize: 12,
+                        fontWeight: 400,
+                      },
+                    ]}
+                  >
+                    {item.testimonialType}
+                  </Text>
+                  <View style={{ flexDirection: "row", marginTop: "4%" }}>
+                    {renderStars(item.rating)}
+                  </View>
+                </View>
+              </View>
+              <View
+                style={{
+                  width: "100%",
+                  marginTop: "3%",
+                }}
+              >
+                {/* <HTMLView value={item.summary} stylesheet={customStyles} /> */}
+                <RenderHTML
+                  source={{
+                    html: item.summary,
+                  }}
+                  baseStyle={styles.htmlContent}
+                  contentWidth={300}
+                />
+              </View>
+            </View>
+          );
+        }}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        keyExtractor={(item, i) => `${item.testimonialId}-${Math.random()}`}
+        pagingEnabled
+        onMomentumScrollEnd={(event) => {
+          const newIndex = Math.round(
+            event.nativeEvent.contentOffset.x / ITEM_LENGTH
+          );
+          setSelectedIndex(newIndex);
+        }}
+      />
+      <View
+        style={[
+          Layout.row,
+          Layout.alignItemsCenter,
+          Layout.justifyContentCenter,
+          styles.pagination,
+        ]}
+      >
+        {subjectCarouselData.map((item, index) => {
+          return (
+            <View
+              key={index}
+              style={{
+                marginTop: "5%",
+                width: selectedIndex == index ? 20 : 8,
+                height: selectedIndex == index ? 10 : 8,
+                borderRadius: selectedIndex == index ? 5 : 4,
+                backgroundColor: selectedIndex == index ? "#FFFFFF" : "gray",
+                marginLeft: 5,
+              }}
+            ></View>
+          );
+        })}
+      </View>
+    </View>
+  );
+};
+
+export default TestimonialsCarousel;
+
+const styles = StyleSheet.create({
+  container: {
+    width: "100%",
+  },
+  pagination: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: "0%",
+    marginBottom: "10%",
+  },
+  paginationItem: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    marginHorizontal: 5,
+  },
+  htmlContent: {
+    fontSize: 14,
+    fontWeight: "400",
+    color: "white",
+    // width:'95%'
+  },
+});

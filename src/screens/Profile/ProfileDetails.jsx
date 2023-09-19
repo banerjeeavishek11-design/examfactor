@@ -1,117 +1,212 @@
-import { StyleSheet, Text, View, Image, Modal } from 'react-native';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState, useEffect } from 'react'
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { useNavigation } from '@react-navigation/native';
-import { ScrollView } from 'react-native-gesture-handler';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { Divider, Button } from 'react-native-paper';
-import { EditProfileDetailsBottomSheet, EditAcademicDetailsBottomSheet } from '../../components'
-import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  Modal,
+  ActivityIndicator,
+} from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import React, { useState, useEffect } from "react";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useNavigation } from "@react-navigation/native";
+import { ScrollView } from "react-native-gesture-handler";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import { Divider, Button } from "react-native-paper";
+import {
+  EditProfileDetailsBottomSheet,
+  EditAcademicDetailsBottomSheet,
+} from "../../components";
+import { launchCamera, launchImageLibrary } from "react-native-image-picker";
+import { useRoute } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import moment from "moment";
+import { getMyProfile } from "../../services/myProfileService";
 
 const ProfileDetails = () => {
-    const { Layout, Images, Fonts } = useTheme();
-    const getImage = Images.profile.adduserImage
-    const navigation = useNavigation();
-    const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] = useState(false)
-    const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] = useState(false)
-    const [selectImage, setSelectImage] = useState(getImage);
-    // const [modalVisible, setModalVisible] = useState(false);
+  const { Layout, Images, Fonts } = useTheme();
+  const getImage = Images.profile.adduserImage;
+  const navigation = useNavigation();
+  const route = useRoute();
+  // const { profile } = route.params;
 
-    const goToProfileScreen = () => {
-        navigation.goBack()
-    }
+  const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] =
+    useState(false);
+  const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] =
+    useState(false);
+  const [selectImage, setSelectImage] = useState(getImage);
+  const [profile, setprofile] = useState();
+  const [loading, setLoading] = useState(false);
+  // const [modalVisible, setModalVisible] = useState(false);
 
-    useEffect(() => {
-        setSelectImage(getImage)
-    }, [])
+  const goToProfileScreen = () => {
+    navigation.goBack();
+  };
 
-    const imagePicker = () => {
-        let options = {
-            storageOptions: {
-                path: 'image'
-            },
-        };
-        launchImageLibrary(options, response => {
-            if (response && response.assets && response.assets.length > 0) {
-                setSelectImage(response.assets[0].uri);
-                // console.log(response.assets[0].uri);
-            }
-        });
-    }
+  useEffect(() => {
+    setSelectImage(getImage);
+    getMyProfileDetails();
+  }, []);
 
-    // const imagePicker = (option) => {
-    //     let options = {
-    //         storageOptions: {
-    //             path: 'image'
-    //         },
-    //     };
-    //     if (option === 'camera') {
-    //         launchCamera(options, response => {
-    //             if (response && response.assets && response.assets.length > 0) {
-    //                 setSelectImage(response.assets[0].uri);
-    //                 console.log(response.assets[0].uri);
-    //             }
-    //             setModalVisible(false);
-    //         });
-    //     } else if (option === 'gallery') {
-    //         launchImageLibrary(options, response => {
-    //             if (response && response.assets && response.assets.length > 0) {
-    //                 setSelectImage(response.assets[0].uri);
-    //                 console.log(response.assets[0].uri);
-    //             }
-    //             setModalVisible(false);
-    //         });
-    //     }
-    // };
+  const imagePicker = () => {
+    let options = {
+      storageOptions: {
+        path: "image",
+      },
+    };
+    launchImageLibrary(options, (response) => {
+      if (response && response.assets && response.assets.length > 0) {
+        setSelectImage(response.assets[0].uri);
+        // console.log(response.assets[0].uri);
+      }
+    });
+  };
 
-    return (
-        <View style={[Layout.container]}>
-            <ScrollView>
-                <View style={[Layout.paddingForFullScreen,]}>
-                    <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { display: 'flex' }]}>
-                        <TouchableOpacity onPress={goToProfileScreen}>
-                            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
-                                <Image
-                                    style={{ width: 7, height: 11, top: '-1' }}
-                                    source={Images.header.backArrow}
-                                    resizeMode={'contain'}
-                                />
-                                <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '6%' }]}>Profile Details</Text>
-                            </View>
-                        </TouchableOpacity>
-                    </View>
-                    <View style={[Layout.alignItemsCenter]}>
-                        <View style={[{ width: 80, height: 80, backgroundColor: Colors.CardBackgroundColor, borderRadius: 100, alignItems: 'center' }]}>
-                            {selectImage === getImage ? (
-                                <Image
-                                    style={[{ width: 80, height: 80, borderRadius: 100 }]}
-                                    source={selectImage}
-                                    resizeMode={'cover'}
-                                />
-                            ) : (
-                                <Image
-                                    style={[{ width: 80, height: 80, borderRadius: 100 }]}
-                                    source={{ uri: selectImage }}
-                                    resizeMode={'cover'}
-                                />
-                            )}
+  // const imagePicker = (option) => {
+  //     let options = {
+  //         storageOptions: {
+  //             path: 'image'
+  //         },
+  //     };
+  //     if (option === 'camera') {
+  //         launchCamera(options, response => {
+  //             if (response && response.assets && response.assets.length > 0) {
+  //                 setSelectImage(response.assets[0].uri);
+  //                 console.log(response.assets[0].uri);
+  //             }
+  //             setModalVisible(false);
+  //         });
+  //     } else if (option === 'gallery') {
+  //         launchImageLibrary(options, response => {
+  //             if (response && response.assets && response.assets.length > 0) {
+  //                 setSelectImage(response.assets[0].uri);
+  //                 console.log(response.assets[0].uri);
+  //             }
+  //             setModalVisible(false);
+  //         });
+  //     }
+  // };
 
-                        </View>
-                    </View>
-                    <View style={[Layout.alignItemsCenter]}>
-                        <TouchableOpacity style={[Layout.alignItemsCenter, { width: '60%', marginTop: '2%' }]} onPress={imagePicker}>
-                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.buttonTextColor }]}>Add Image</Text>
-                        </TouchableOpacity>
-                    </View>
+  const getMyProfileDetails = async () => {
+    setLoading(true);
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getMyProfile(accessToken)
+      .then((res) => {
+        setprofile(res.data);
+        console.log("data", res.data);
+      })
+      .catch((error) => {
+        console.log("errorfromprofile", error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
 
-                    {/* <View style={[Layout.alignItemsCenter]}>
+  const parsedDate = profile?.dob ? moment(profile.dob) : null;
+  const formattedDate = parsedDate ? parsedDate.format("DD-MM-YYYY") : "--";
+
+  const openEditModal = () => {
+    setEditProfileDetailsBottomSheet(true);
+  };
+
+  return (
+    <View style={[Layout.container,]}>
+      {loading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator size="large" color="green" />
+          </View>
+        ) : (
+      <ScrollView>
+          <View style={[Layout.paddingForFullScreen]}>
+            <View
+              style={[
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+                { display: "flex" },
+              ]}
+            >
+              <TouchableOpacity onPress={goToProfileScreen}>
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { display: "flex" },
+                  ]}
+                >
+                  <Image
+                    style={{ width: 7, height: 11, top: -1 }}
+                    source={Images.header.backArrow}
+                    resizeMode={"contain"}
+                  />
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.streakTextColor, marginLeft: "6%" },
+                    ]}
+                  >
+                    Profile Details
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            </View>
+            <View style={[Layout.alignItemsCenter]}>
+              <View
+                style={[
+                  {
+                    width: 80,
+                    height: 80,
+                    backgroundColor: Colors.CardBackgroundColor,
+                    borderRadius: 100,
+                    alignItems: "center",
+                  },
+                ]}
+              >
+                {selectImage === getImage ? (
+                  <Image
+                    style={[{ width: 80, height: 80, borderRadius: 100 }]}
+                    source={selectImage}
+                    resizeMode={"cover"}
+                  />
+                ) : (
+                  <Image
+                    style={[{ width: 80, height: 80, borderRadius: 100 }]}
+                    source={{ uri: selectImage }}
+                    resizeMode={"cover"}
+                  />
+                )}
+              </View>
+            </View>
+            <View style={[Layout.alignItemsCenter]}>
+              <TouchableOpacity
+                style={[
+                  Layout.alignItemsCenter,
+                  { width: "60%", marginTop: "2%" },
+                ]}
+                onPress={imagePicker}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    Layout.textAlignCenter,
+                    { color: Colors.buttonTextColor },
+                  ]}
+                >
+                  Add Image
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* <View style={[Layout.alignItemsCenter]}>
                         <TouchableOpacity style={[Layout.alignItemsCenter, { width: '60%', marginTop: '2%' }]} onPress={() => setModalVisible(true)}>
                             <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.buttonTextColor }]}>Add Image</Text>
                         </TouchableOpacity>
                     </View> */}
-                    {/* <Modal
+            {/* <Modal
                         visible={modalVisible}
                         animationType="slide"
                         transparent={true}
@@ -141,148 +236,582 @@ const ProfileDetails = () => {
                         </View>
                     </Modal> */}
 
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity }]}>REGISTERED PHONE NUMBER</Text>
-                    <View style={[Layout.fullWidth, Layout.autoHeight, Layout.paddingForCard, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%' }]}>
-                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Phone number</Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>9876543210</Text>
-                        </View>
-                    </View>
-                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall, { color: Colors.white, marginTop: '3%' }]}>To update your mobile number, please give a missed call to our customer support at <Text style={{ color: Colors.buttonBorderColor }}>+91 931-356-2823</Text> </Text>
+            {/* <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              {
+                color: Colors.white,
+                marginTop: "5%",
+                opacity: Opacity.opacity,
+              },
+            ]}
+          >
+            REGISTERED PHONE NUMBER
+          </Text> */}
+            {/* <View
+            style={[
+              Layout.fullWidth,
+              Layout.autoHeight,
+              Layout.paddingForCard,
+              {
+                backgroundColor: Colors.CardBackgroundColor,
+                borderRadius: 14,
+                marginTop: "5%",
+              },
+            ]}
+          >
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+              ]}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                Phone number
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white },
+                ]}
+              >
+                {profile.phoneNumber}
+              </Text>
+            </View>
+          </View>
+          <Text
+            style={[
+              Fonts.fontSizeSmall,
+              Fonts.fontWeightSmall,
+              { color: Colors.white, marginTop: "3%" },
+            ]}
+          >
+            To update your mobile number, please give a missed call to our
+            customer support at{" "}
+            <Text style={{ color: Colors.buttonBorderColor }}>
+              +91 931-356-2823
+            </Text>{" "}
+          </Text> */}
 
-                    <View>
-                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '5%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, opacity: Opacity.opacity }]}>PERSONAL </Text>
-                            <TouchableOpacity onPress={() => setEditProfileDetailsBottomSheet(true)}>
-                                <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>EDIT</Text>
-                            </TouchableOpacity>
-                        </View>
-                        <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '3%', }]}>
-                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Full Name</Text>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Viney Dua</Text>
-                            </View>
-                            <Divider style={{ marginTop: '4%' }} />
-                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>DOB</Text>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>11.12.1996</Text>
-                            </View>
-                            <Divider style={{ marginTop: '4%' }} />
-                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Gender</Text>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Male</Text>
-                            </View>
-                            <Divider style={{ marginTop: '4%' }} />
-                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>City</Text>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>New Delhi</Text>
-                            </View>
-                            <Divider style={{ marginTop: '4%' }} />
-                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                                <View style={{ width: '57%' }}>
-                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Email address</Text>
-                                </View>
-                                <View style={{ width: '43%' }}>
-                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>vin****a@gmail.com</Text>
-                                </View>
-                            </View>
-                            <Divider style={{ marginTop: '4%' }} />
-                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Parents/Guardian number</Text>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>9*****3210</Text>
-                            </View>
-                            <Divider style={{ marginTop: '4%' }} />
-                            <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, { marginTop: '4%' }]}>
-                                <View style={{ width: '35%' }}>
-                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Address</Text>
-                                </View>
-                                <View style={{ width: '65%' }}>
-                                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'right' }]}>DAV Centenary Public School, Rohtak</Text>
-                                </View>
-                            </View>
-                        </View>
-                    </View>
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                {
+                  color: Colors.white,
+                  marginTop: "5%",
+                  // opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              {profile?.fullName || "--"}
+            </Text>
 
-                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '8%' }]}>
-                        <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white, opacity: Opacity.opacity }]}>ACADEMIC</Text>
-                        <TouchableOpacity onPress={() => setEditAcademicDetailsBottomSheet(true)}>
-                            <Text style={[Fonts.fontWeightTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>EDIT</Text>
-                        </TouchableOpacity>
-                    </View>
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                {
+                  color: Colors.white,
+                  marginTop: "2%",
+                  // opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              {profile?.email || "--"}
+            </Text>
 
-                    <View style={[Layout.fullWidth, Layout.paddingForCard, Layout.autoHeight, { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14, marginTop: '5%', }]}>
-                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween,]}>
-                            <View style={{ width: '55%' }}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>School</Text>
-                            </View>
-                            <View style={{ width: '45%' }}>
-                                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'right' }]}>DAV Centenary Public School, Rohtak</Text>
-                            </View>
-                        </View>
-                        <Divider style={{ marginTop: '4%' }} />
-                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Coaching Class </Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>Aakash Institute</Text>
-                        </View>
-                        <Divider style={{ marginTop: '4%' }} />
-                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Target Year</Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>2023</Text>
-                        </View>
-                        <Divider style={{ marginTop: '4%' }} />
-                        <View style={[Layout.display, Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter, { marginTop: '4%' }]}>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, opacity: Opacity.opacity }]}>Current grade</Text>
-                            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>12th</Text>
-                        </View>
-                    </View>
+            <View>
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: "5%" },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  PERSONAL{" "}
+                </Text>
+                <TouchableOpacity onPress={openEditModal}>
+                  <Text
+                    style={[
+                      Fonts.fontWeightTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.buttonTextColor },
+                    ]}
+                  >
+                    EDIT
+                  </Text>
+                </TouchableOpacity>
+              </View>
+              <View
+                style={[
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  Layout.autoHeight,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    borderRadius: 14,
+                    marginTop: "3%",
+                  },
+                ]}
+              >
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Full Name
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {profile?.fullName || "--"}
+                  </Text>
                 </View>
-            </ScrollView>
-            <EditProfileDetailsBottomSheet setEditProfileDetailsBottomSheet={setEditProfileDetailsBottomSheet} editProfileDetailsBottomSheet={editProfileDetailsBottomSheet} />
-            <EditAcademicDetailsBottomSheet setEditAcademicDetailsBottomSheet={setEditAcademicDetailsBottomSheet} editAcademicDetailsBottomSheet={editAcademicDetailsBottomSheet} />
-        </View >
-    )
-}
+                <Divider style={{ marginTop: "4%" }} />
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "4%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    DOB
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {formattedDate}
+                  </Text>
+                </View>
+                <Divider style={{ marginTop: "4%" }} />
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "4%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Gender
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {profile?.gender || "--"}
+                  </Text>
+                </View>
+                <Divider style={{ marginTop: "4%" }} />
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "4%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    City
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {profile?.city || "--"}
+                  </Text>
+                </View>
+                <Divider style={{ marginTop: "4%" }} />
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "4%" },
+                  ]}
+                >
+                  <View style={{ width: "50%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Email address
+                    </Text>
+                  </View>
+                  <View style={{ width: "50%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, textAlign: "right" },
+                      ]}
+                    >
+                      {profile?.email || "--"}
+                    </Text>
+                  </View>
+                </View>
+                <Divider style={{ marginTop: "4%" }} />
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "4%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Parents/Guardian number
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {profile?.guardianNumber || "--"}
+                  </Text>
+                </View>
+                <Divider style={{ marginTop: "4%" }} />
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    { marginTop: "4%" },
+                  ]}
+                >
+                  <View style={{ width: "35%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Address
+                    </Text>
+                  </View>
+                  <View style={{ width: "65%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, textAlign: "right" },
+                      ]}
+                    >
+                      {profile?.address || "--"}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            </View>
 
-export default ProfileDetails
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+                { marginTop: "8%" },
+              ]}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                ACADEMIC
+              </Text>
+              <TouchableOpacity
+                onPress={() => setEditAcademicDetailsBottomSheet(true)}
+              >
+                <Text
+                  style={[
+                    Fonts.fontWeightTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.buttonTextColor },
+                  ]}
+                >
+                  EDIT
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            <View
+              style={[
+                Layout.fullWidth,
+                Layout.paddingForCard,
+                Layout.autoHeight,
+                {
+                  backgroundColor: Colors.CardBackgroundColor,
+                  borderRadius: 14,
+                  marginTop: "5%",
+                },
+              ]}
+            >
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                ]}
+              >
+                <View style={{ width: "55%" }}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    School
+                  </Text>
+                </View>
+                <View style={{ width: "45%" }}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, textAlign: "right" },
+                    ]}
+                  >
+                    {profile?.academic.school || "--"}
+                  </Text>
+                </View>
+              </View>
+              <Divider style={{ marginTop: "4%" }} />
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: "4%" },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Coaching Class{" "}
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  {profile?.academic.coachingClass || "--"}
+                </Text>
+              </View>
+              <Divider style={{ marginTop: "4%" }} />
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: "4%" },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Target Year
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  {profile?.academic.targetYear || "--"}
+                </Text>
+              </View>
+              <Divider style={{ marginTop: "4%" }} />
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: "4%" },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Current grade
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  {profile?.academic.currentGrade || "--"}
+                </Text>
+              </View>
+            </View>
+          </View>
+      </ScrollView>
+       )}
+      <EditProfileDetailsBottomSheet
+        setEditProfileDetailsBottomSheet={setEditProfileDetailsBottomSheet}
+        editProfileDetailsBottomSheet={editProfileDetailsBottomSheet}
+        profile={profile}
+        formattedDate={formattedDate}
+        getMyProfileDetails={getMyProfileDetails}
+      />
+      <EditAcademicDetailsBottomSheet
+        setEditAcademicDetailsBottomSheet={setEditAcademicDetailsBottomSheet}
+        editAcademicDetailsBottomSheet={editAcademicDetailsBottomSheet}
+        profile={profile}
+        getMyProfileDetails={getMyProfileDetails}
+      />
+    </View>
+  );
+};
+
+export default ProfileDetails;
 
 const styles = StyleSheet.create({
-    container: {
-        // flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    modalContainer: {
-        flex: 1,
-        justifyContent: 'flex-end',
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    },
-    bottomSheetContent: {
-        height: 300,
-        borderTopLeftRadius: 10,
-        borderTopRightRadius: 10,
-    },
-    center: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    slideIndicator: {
-        width: 88,
-        height: 8,
-        backgroundColor: '#2F2B3A',
-        borderRadius: 20,
-        alignSelf: 'center',
-    },
+  container: {
+    // flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContainer: {
+    flex: 1,
+    justifyContent: "flex-end",
+    backgroundColor: "rgba(0, 0, 0, 0.9)",
+  },
+  bottomSheetContent: {
+    height: 300,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  center: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  slideIndicator: {
+    width: 88,
+    height: 8,
+    backgroundColor: "#2F2B3A",
+    borderRadius: 20,
+    alignSelf: "center",
+  },
 
-    button: {
-        backgroundColor: Colors.buttonBackgroundColor,
-        padding: 10,
-        paddingTop: '11',
-        borderRadius: 9,
-        alignItems: 'center',
-    },
-})
-
-
+  button: {
+    backgroundColor: Colors.buttonBackgroundColor,
+    padding: 10,
+    paddingTop: 11,
+    borderRadius: 9,
+    alignItems: "center",
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+});
 
 // 'https://cdn3.iconfinder.com/data/icons/3d-printing-icon-set/512/User.png'

@@ -1,12 +1,21 @@
 import axios from "axios";
 import { storyService } from "../environment/Environment";
 
-
-export const storyList = async (token) => {
-    return await axios.get(`${storyService}/v1/stories`, {
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`,
-        }
-    })
-}
+export const storyList = async (token, categoryId, examId) => {
+  return await axios.get(`${storyService}/v1/stories`, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    params: {
+      size: 10,
+      page: 0,
+      active: true,
+      status: "ACTIVE",
+      dateCriteria: "YES",
+      categoryId,
+      examId,
+      active: true,
+    },
+  });
+};
