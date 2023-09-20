@@ -251,6 +251,7 @@ const MakePaymentBottomSheet = (props) => {
                         },
                       ]}
                     >
+                      
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -269,7 +270,7 @@ const MakePaymentBottomSheet = (props) => {
                 </ScrollView>
                 {planOptions?.length ? (
                   <View
-                    style={{ justifyContent: "flex-end", marginBottom: "5%" }}
+                  style={{flex:1,justifyContent:"flex-end"}}
                   >
                     <TouchableOpacity onPress={handleMakePayment}>
                       <PrimaryGradient styleProp={[styles.button]}>

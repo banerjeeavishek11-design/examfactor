@@ -37,7 +37,7 @@ const FinishTestSuccess = () => {
   const getSubmittedData = useSelector(
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
-
+  
   const goToReportScreen = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     let sumbmitId = getSubmittedData.id;

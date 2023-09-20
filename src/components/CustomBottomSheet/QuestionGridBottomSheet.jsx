@@ -22,7 +22,11 @@ const QuestionGridBottmsheet = (props) => {
     questionGridBottomSheet,
     sectionQustions,
     currentQuestionIndex,
+    currentQuestionIndexFromSolution,
     getSectionIndex,
+    getCurrentQuestionIndex,
+    openFrom,
+    allANswersAfterSubmit,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   // const getQuestionGridDataFromRedux = useSelector(
@@ -45,7 +49,7 @@ const QuestionGridBottmsheet = (props) => {
         visible={questionGridBottomSheet}
         animationType="slide"
         transparent={true}
-        
+
         // onRequestClose={closeBottomSheet}
       >
         <View style={styles.modalContainer}>
@@ -68,7 +72,7 @@ const QuestionGridBottmsheet = (props) => {
                 style={styles.slideIndicator}
                 onPress={handleSlideDown}
               >
-                <AntDesign name="minus" size={24} color="#2F2B3A"/>
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
             <ScrollView
@@ -105,7 +109,7 @@ const QuestionGridBottmsheet = (props) => {
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightTiny,
-                          { color: Colors.white,opacity:Opacity.opacity },
+                          { color: Colors.white, opacity: Opacity.opacity },
                         ]}
                       >
                         Not answered
@@ -121,7 +125,7 @@ const QuestionGridBottmsheet = (props) => {
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightTiny,
-                          { color: Colors.white,opacity:Opacity.opacity },
+                          { color: Colors.white, opacity: Opacity.opacity },
                         ]}
                       >
                         Not visited
@@ -137,7 +141,7 @@ const QuestionGridBottmsheet = (props) => {
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightTiny,
-                          { color: Colors.white,opacity:Opacity.opacity },
+                          { color: Colors.white, opacity: Opacity.opacity },
                         ]}
                       >
                         Current
@@ -155,7 +159,7 @@ const QuestionGridBottmsheet = (props) => {
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightTiny,
-                          { color: Colors.white,opacity:Opacity.opacity },
+                          { color: Colors.white, opacity: Opacity.opacity },
                         ]}
                       >
                         Answered
@@ -171,7 +175,7 @@ const QuestionGridBottmsheet = (props) => {
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightTiny,
-                          { color: Colors.white,opacity:Opacity.opacity },
+                          { color: Colors.white, opacity: Opacity.opacity },
                         ]}
                       >
                         Marked & answered
@@ -187,7 +191,7 @@ const QuestionGridBottmsheet = (props) => {
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightTiny,
-                          { color: Colors.white,opacity:Opacity.opacity },
+                          { color: Colors.white, opacity: Opacity.opacity },
                         ]}
                       >
                         Marked for review
@@ -202,7 +206,11 @@ const QuestionGridBottmsheet = (props) => {
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightLarge,
-                    { color: Colors.white, marginTop: "6%",opacity:Opacity.opacity },
+                    {
+                      color: Colors.white,
+                      marginTop: "6%",
+                      opacity: Opacity.opacity,
+                    },
                   ]}
                 >
                   SECTION 1 - MATHEMATICS
@@ -294,137 +302,229 @@ const QuestionGridBottmsheet = (props) => {
   </View>
 ))} */}
 
-                {sectionQustions.map((ele, index) => (
-                  <View
-                    key={index}
-                    style={{
-                      flexDirection: "row",
-                      marginRight: "2.5%",
-                      // flexWrap:'wrap',
-                      marginBottom: "3%",
-                      marginTop: "5%",
-                    }}
-                  >
-                    <TouchableOpacity
-                      onPress={() => {
-                        getSectionIndex(index);
-                      }}
-                      style={[
-                        styles.questionsGridBox,
-                        {
-                          borderColor:
-                            currentQuestionIndex === index
-                              ? "#6696E0"
-                              : ele.status === "SAVE_AND_MARK_FOR_REVIEW"
-                              ? "#B98A23"
-                              : ele.status === "MARK_FOR_REVIEW_AND_NEXT"
-                              ? "#B98A23"
-                              : ele.status === "SAVE_AND_NEXT"
-                              ? "#007A4B"
-                              : ele.status === "NOt_Answered"
-                              ? "red"
-                              : "#69788C",
-                        },
-                      ]}
-                    >
-                      <Text
+                {openFrom === "assessment"
+                  ? sectionQustions.map((ele, index) => (
+                      <View
+                        key={index}
                         style={{
-                          color: "#fff",
-                          fontSize: 14,
-                          fontWeight: "700",
-                          textAlign: "center",
+                          flexDirection: "row",
+                          marginRight: "2.5%",
+                          // flexWrap:'wrap',
+                          marginBottom: "3%",
+                          marginTop: "5%",
                         }}
                       >
-                        {index + 1}
-                      </Text>
-                      {currentQuestionIndex === index ? (
-                        <Image
+                        <TouchableOpacity
+                          onPress={() => {
+                            getSectionIndex(index);
+                          }}
                           style={[
+                            styles.questionsGridBox,
                             {
-                              width: 20,
-                              height: 20,
-                              position: "absolute",
-                              top: -9,
-                              left: 28,
+                              borderColor:
+                                currentQuestionIndex === index
+                                  ? "#6696E0"
+                                  : ele.status === "SAVE_AND_MARK_FOR_REVIEW"
+                                  ? "#B98A23"
+                                  : ele.status === "MARK_FOR_REVIEW_AND_NEXT"
+                                  ? "#B98A23"
+                                  : ele.status === "SAVE_AND_NEXT"
+                                  ? "#007A4B"
+                                  : ele.status === "NOt_Answered"
+                                  ? "red"
+                                  : "#69788C",
                             },
                           ]}
-                          source={Images.instructions.current}
-                          resizeMode="contain"
-                        />
-                      ) : ele.status === "SAVE_AND_MARK_FOR_REVIEW" ? (
-                        <Image
+                        >
+                          <Text
+                            style={{
+                              color: "#fff",
+                              fontSize: 14,
+                              fontWeight: "700",
+                              textAlign: "center",
+                            }}
+                          >
+                            {index + 1}
+                          </Text>
+                          {currentQuestionIndex === index ? (
+                            <Image
+                              style={[
+                                {
+                                  width: 20,
+                                  height: 20,
+                                  position: "absolute",
+                                  top: -9,
+                                  left: 28,
+                                },
+                              ]}
+                              source={Images.instructions.current}
+                              resizeMode="contain"
+                            />
+                          ) : ele.status === "SAVE_AND_MARK_FOR_REVIEW" ? (
+                            <Image
+                              style={[
+                                {
+                                  width: 20,
+                                  height: 20,
+                                  position: "absolute",
+                                  top: -9,
+                                  left: 28,
+                                },
+                              ]}
+                              source={Images.instructions.markedAndAnswered}
+                              resizeMode="contain"
+                            />
+                          ) : ele.status === "MARK_FOR_REVIEW_AND_NEXT" ? (
+                            <Image
+                              style={[
+                                {
+                                  width: 20,
+                                  height: 20,
+                                  position: "absolute",
+                                  top: -9,
+                                  left: 28,
+                                },
+                              ]}
+                              source={Images.instructions.marked}
+                              resizeMode="contain"
+                            />
+                          ) : ele.status === "SAVE_AND_NEXT" ? (
+                            <Image
+                              style={[
+                                {
+                                  width: 20,
+                                  height: 20,
+                                  position: "absolute",
+                                  top: -9,
+                                  left: 28,
+                                },
+                              ]}
+                              source={Images.instructions.attempted}
+                              resizeMode="contain"
+                            />
+                          ) : ele.status === "NOt_Answered" ? (
+                            <Image
+                              style={[
+                                {
+                                  width: 20,
+                                  height: 20,
+                                  position: "absolute",
+                                  top: -9,
+                                  left: 28,
+                                },
+                              ]}
+                              source={Images.instructions.notAnswered}
+                              resizeMode="contain"
+                            />
+                          ) : (
+                            <Image
+                              style={[
+                                {
+                                  width: 20,
+                                  height: 20,
+                                  position: "absolute",
+                                  top: -9,
+                                  left: 28,
+                                },
+                              ]}
+                              source={Images.instructions.notVisited}
+                              resizeMode="contain"
+                            />
+                          )}
+                        </TouchableOpacity>
+                      </View>
+                    ))
+                  : allANswersAfterSubmit.map((item, i) => (
+                      <View
+                        key={i}
+                        style={{
+                          flexDirection: "row",
+                          marginRight: "2.5%",
+                          // flexWrap:'wrap',
+                          marginBottom: "3%",
+                          marginTop: "5%",
+                        }}
+                      >
+                        <TouchableOpacity
+                          onPress={() => {
+                            getCurrentQuestionIndex(i);
+                          }}
                           style={[
-                            {
-                              width: 20,
-                              height: 20,
-                              position: "absolute",
-                              top: -9,
-                              left: 28,
-                            },
+                            styles.questionsGridBox,
+                            // {
+                            //   borderColor:
+                            //     currentQuestionIndex === index
+                            //       ? "#6696E0"
+                            //       : ele.true === "SAVE_AND_MARK_FOR_REVIEW"
+                            //       ? "#B98A23"
+                            //       : ele.status === "MARK_FOR_REVIEW_AND_NEXT"
+                            //       ? "#B98A23"
+                            //       : ele?.correct === true
+                            //       ? "#007A4B"
+                            //       : ele.status === "NOt_Answered"
+                            //       ? "red"
+                            //       : "#69788C",
+                            // },
                           ]}
-                          source={Images.instructions.markedAndAnswered}
-                          resizeMode="contain"
-                        />
-                      ) : ele.status === "MARK_FOR_REVIEW_AND_NEXT" ? (
-                        <Image
-                          style={[
-                            {
-                              width: 20,
-                              height: 20,
-                              position: "absolute",
-                              top: -9,
-                              left: 28,
-                            },
-                          ]}
-                          source={Images.instructions.marked}
-                          resizeMode="contain"
-                        />
-                      ) : ele.status === "SAVE_AND_NEXT" ? (
-                        <Image
-                          style={[
-                            {
-                              width: 20,
-                              height: 20,
-                              position: "absolute",
-                              top: -9,
-                              left: 28,
-                            },
-                          ]}
-                          source={Images.instructions.attempted}
-                          resizeMode="contain"
-                        />
-                      ) : ele.status === "NOt_Answered" ? (
-                        <Image
-                          style={[
-                            {
-                              width: 20,
-                              height: 20,
-                              position: "absolute",
-                              top: -9,
-                              left: 28,
-                            },
-                          ]}
-                          source={Images.instructions.notAnswered}
-                          resizeMode="contain"
-                        />
-                      ) : (
-                        <Image
-                          style={[
-                            {
-                              width: 20,
-                              height: 20,
-                              position: "absolute",
-                              top: -9,
-                              left: 28,
-                            },
-                          ]}
-                          source={Images.instructions.notVisited}
-                          resizeMode="contain"
-                        />
-                      )}
-                    </TouchableOpacity>
-                  </View>
-                ))}
+                        >
+                          <Text
+                            style={{
+                              color: "#fff",
+                              fontSize: 14,
+                              fontWeight: "700",
+                              textAlign: "center",
+                            }}
+                          >
+                            {i + 1}
+                          </Text>
+                          {item?.correct === true &&
+                          currentQuestionIndexFromSolution !== i ? (
+                            <Image
+                              style={[
+                                {
+                                  width: 20,
+                                  height: 20,
+                                  position: "absolute",
+                                  top: -9,
+                                  left: 28,
+                                },
+                              ]}
+                              source={Images.instructions.attempted}
+                              resizeMode="contain"
+                            />
+                          ) : item?.correct === false &&
+                            currentQuestionIndexFromSolution !== i ? (
+                            <Image
+                              style={[
+                                {
+                                  width: 20,
+                                  height: 20,
+                                  position: "absolute",
+                                  top: -9,
+                                  left: 28,
+                                },
+                              ]}
+                              source={Images.instructions.notAnswered}
+                              resizeMode="contain"
+                            />
+                          ) : currentQuestionIndexFromSolution == i ? (
+                            <Image
+                              style={[
+                                {
+                                  width: 20,
+                                  height: 20,
+                                  position: "absolute",
+                                  top: -9,
+                                  left: 28,
+                                },
+                              ]}
+                              source={Images.instructions.current}
+                              resizeMode="contain"
+                            />
+                          ) : null}
+                        </TouchableOpacity>
+                      </View>
+                    ))}
               </View>
             </ScrollView>
           </View>

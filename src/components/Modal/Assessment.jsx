@@ -306,6 +306,7 @@ const Questions = (props) => {
         .then((res) => {
           setSubmitting(false);
           dispatch(storeAssessmentSubmitData(res.data));
+          // console.log('afterSubmit',res.data)
           navigation.navigate("FinishTestSuccess");
           allSectionAnswers = [];
         })
@@ -504,6 +505,7 @@ const Questions = (props) => {
             Layout.paddingForFullScreen,
             { height: scrollViewHeight, paddingTop: 0, paddingBottom: "100%" },
           ]}
+          overScrollMode="never"
         >
           {sectionQustions &&
             questionContent &&
@@ -588,15 +590,9 @@ const Questions = (props) => {
                         >
                           <MathJax
                             mathJaxOptions={mmlOptions}
-                            html={item.answerChoiceContents[0].data}
+                            html={`<div>${item.answerChoiceContents[0].data}</div>`}
                             style={[mathjaxStyles.mathjaxContainer]}
                           />
-                          {/* <Text style={mathjaxStyles.mathjaxContainer}>
-                            <MathJax
-                              mathJaxOptions={mmlOptions}
-                              html={item.answerChoiceContents[0].data}
-                            />
-                          </Text> */}
                         </View>
                       </View>
                     </View>
@@ -625,6 +621,7 @@ const Questions = (props) => {
           sectionQustions={sectionQustions}
           currentQuestionIndex={currentQuestionIndex}
           getSectionIndex={getSectionIndex}
+          openFrom={"assessment"}
         />
         <BookmarkAndReportBottomSheet
           bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
@@ -637,10 +634,10 @@ const Questions = (props) => {
           <View
             style={{
               backgroundColor: "#100C17",
-              paddingTop: "2%",
+              paddingTop: "0%",
               paddingLeft: "2%",
               paddingRight: "2%",
-              height: 130,
+              height: 120,
             }}
           >
             <View style={[Layout.row, Layout.justifyContentBetween]}>

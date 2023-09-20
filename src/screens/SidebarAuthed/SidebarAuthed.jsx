@@ -689,6 +689,7 @@ const SidebarUnAuthed = (props) => {
        <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
+        keyFeature={"PRACTICE"}
       />
       </DrawerContentScrollView>
     </View>

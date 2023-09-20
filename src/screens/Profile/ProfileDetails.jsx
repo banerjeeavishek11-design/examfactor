@@ -22,7 +22,10 @@ import { launchCamera, launchImageLibrary } from "react-native-image-picker";
 import { useRoute } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import moment from "moment";
-import { getMyProfile } from "../../services/myProfileService";
+import {
+  getMyProfile,
+  uploadProfilePic,
+} from "../../services/myProfileService";
 
 const ProfileDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -49,6 +52,24 @@ const ProfileDetails = () => {
     getMyProfileDetails();
   }, []);
 
+  const upload = async (imageUri,imageType,fileName) => {
+    try {
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      // Create a new FormData object
+      const formData = new FormData();
+      // Append the file to the FormData object
+      formData.append('file', {
+        uri: imageUri, 
+        name: fileName, 
+        type: imageType, 
+      });
+      const response = await uploadProfilePic(accessToken, formData);
+      console.log(response.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  
   const imagePicker = () => {
     let options = {
       storageOptions: {
@@ -58,7 +79,8 @@ const ProfileDetails = () => {
     launchImageLibrary(options, (response) => {
       if (response && response.assets && response.assets.length > 0) {
         setSelectImage(response.assets[0].uri);
-        // console.log(response.assets[0].uri);
+        upload(response.assets[0].uri,response.assets[0].type,response.assets[0].name)
+        console.log(response.assets[0]);
       }
     });
   };
@@ -94,7 +116,6 @@ const ProfileDetails = () => {
     await getMyProfile(accessToken)
       .then((res) => {
         setprofile(res.data);
-        console.log("data", res.data);
       })
       .catch((error) => {
         console.log("errorfromprofile", error);
@@ -104,21 +125,20 @@ const ProfileDetails = () => {
       });
   };
 
-  const parsedDate = profile?.dob ? moment(profile.dob) : null;
-  const formattedDate = parsedDate ? parsedDate.format("DD-MM-YYYY") : "--";
+  const formattedDate = moment(profile?.dob).format("DD-MM-YYYY");
 
   const openEditModal = () => {
     setEditProfileDetailsBottomSheet(true);
   };
 
   return (
-    <View style={[Layout.container,]}>
+    <View style={[Layout.container]}>
       {loading ? (
-          <View style={styles.loader}>
-            <ActivityIndicator size="large" color="green" />
-          </View>
-        ) : (
-      <ScrollView>
+        <View style={styles.loader}>
+          <ActivityIndicator size="large" color="green" />
+        </View>
+      ) : (
+        <ScrollView>
           <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
@@ -427,7 +447,7 @@ const ProfileDetails = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {formattedDate}
+                    {formattedDate || "--"}
                   </Text>
                 </View>
                 <Divider style={{ marginTop: "4%" }} />
@@ -749,14 +769,14 @@ const ProfileDetails = () => {
               </View>
             </View>
           </View>
-      </ScrollView>
-       )}
+        </ScrollView>
+      )}
       <EditProfileDetailsBottomSheet
         setEditProfileDetailsBottomSheet={setEditProfileDetailsBottomSheet}
         editProfileDetailsBottomSheet={editProfileDetailsBottomSheet}
         profile={profile}
-        formattedDate={formattedDate}
         getMyProfileDetails={getMyProfileDetails}
+        formattedDate={formattedDate}
       />
       <EditAcademicDetailsBottomSheet
         setEditAcademicDetailsBottomSheet={setEditAcademicDetailsBottomSheet}

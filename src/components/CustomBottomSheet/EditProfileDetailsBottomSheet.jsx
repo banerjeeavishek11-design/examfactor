@@ -18,6 +18,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Yup from "yup";
 import { editMyProfile } from "../../services/myProfileService";
 import moment from "moment";
+import DateTimePicker from "@react-native-community/datetimepicker";
 
 const EditProfileDetailsBottomSheet = (props) => {
   const {
@@ -28,6 +29,8 @@ const EditProfileDetailsBottomSheet = (props) => {
     getMyProfileDetails,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(new Date()); // Initialize with the current date or your default date
 
   const handleSlideDown = () => {
     setEditProfileDetailsBottomSheet(false);
@@ -42,51 +45,40 @@ const EditProfileDetailsBottomSheet = (props) => {
     address: "",
   });
 
-  // useEffect(() => {
-  //   if (profile) {
-  //     setFormValues({
-  //       fullName: profile.fullName || "",
-  //       dob:profile.formattedDate  || "",
-  //       gender: profile.gender || "",
-  //       email: profile.email || "",
-  //       city: profile.city || "",
-  //       guardianNumber: profile.guardianNumber || "",
-  //       address: profile.address || "",
-  //     });
-  //   }
-  // }, [profile, formattedDate]);
-
   useEffect(() => {
     if (profile) {
-      // const formarForEdit = formattedDate
-      //   ? moment(profile.dob, 'DD.MM.YYYY').format('YYYY-MM-DDTHH:mm:ss.SSS[Z]')
-      //   : '';
-      //   console.log('formarForEdit',formarForEdit)
+      const formattedDate = profile.dob ? moment(profile.dob).format('DD-MM-YYYY') : '';
       setFormValues({
-        fullName: profile.fullName || '',
-        // dob: formarForEdit,
-        gender: profile.gender || '',
-        email: profile.email || '',
-        city: profile.city || '',
-        guardianNumber: profile.guardianNumber || '',
-        address: profile.address || '',
+        fullName: profile.fullName || "",
+        dob: formattedDate || "",
+        gender: profile.gender || "",
+        email: profile.email || "",
+        city: profile.city || "",
+        guardianNumber: profile.guardianNumber || "",
+        address: profile.address || "",
       });
     }
   }, [profile]);
-  
-
 
   const handleSubmit = async (values) => {
+    const formattedDate = moment(values.dob, "DD-MM-YYYY").toISOString();
+    const dataToSend = {
+      ...values,
+      dob: formattedDate,
+    };
+
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await editMyProfile(accessToken, values)
+
+    await editMyProfile(accessToken, dataToSend)
       .then((res) => {
         console.log(res.data);
         getMyProfileDetails();
       })
-      .catch((error) => { 
+      .catch((error) => {
         console.log("errorFromEditProfile", error);
       });
-      setEditProfileDetailsBottomSheet(false)
+    console.log("aftersubmitvaluefromeditpersonaldetails", values);
+    setEditProfileDetailsBottomSheet(false);
   };
 
   return (
@@ -159,28 +151,72 @@ const EditProfileDetailsBottomSheet = (props) => {
                       />
                     </View>
 
-                    <View style={styles.inputContainer}>
+                    {/* <View style={styles.inputContainer}>
                       <Text style={styles.label}>Date of Birth</Text>
                       <TextInput
-                        style={[
-                          styles.inputField,
-                          Layout.fullWidth,
-                          Layout.justifyContentCenter,
-                          Fonts.textCenter,
-                          Fonts.fontSizeExtraSmall,
-                          {
-                            color: Colors.textGray,
-                            textAlign: "left",
-                            paddingLeft: "3%",
-                          },
-                        ]}
-                        keyboardType="phone-pad"
-                        placeholder="Enter your date of birth"
-                        placeholderTextColor="#94939B"
-                        onChangeText={handleChange("dob")}
-                        value={values.dob}
-                      />
+                          style={[
+                            styles.inputField,
+                            Layout.fullWidth,
+                            Layout.justifyContentCenter,
+                            Fonts.textCenter,
+                            Fonts.fontSizeExtraSmall,
+                            {
+                              color: Colors.textGray,
+                              textAlign: "left",
+                              paddingLeft: "3%",
+                            },
+                          ]}
+                          keyboardType="phone-pad"
+                          placeholder="Enter your date of birth"
+                          placeholderTextColor="#94939B"
+                          onChangeText={handleChange("dob")}
+                          value={values.dob}
+                        />
+                    </View>  */}
+
+                    <View style={styles.inputContainer}>
+                      <Text style={styles.label}>Date of Birth</Text>
+                      <TouchableOpacity onPress={() => setShowDatePicker(true)}>
+                        <TextInput
+                          style={[
+                            styles.inputField,
+                            Layout.fullWidth,
+                            Layout.justifyContentCenter,
+                            Fonts.textCenter,
+                            Fonts.fontSizeExtraSmall,
+                            {
+                              color: Colors.textGray,
+                              textAlign: "left",
+                              paddingLeft: "3%",
+                            },
+                          ]}
+                          keyboardType="phone-pad"
+                          placeholder="Select your date of birth"
+                          placeholderTextColor="#94939B"
+                          value={moment(selectedDate).format("DD-MM-YYYY")}
+                          editable={false}
+                        />
+                      </TouchableOpacity>
+                      {showDatePicker && (
+                        <DateTimePicker
+                          value={selectedDate}
+                          mode="date"
+                          display="calendar"
+                          onChange={(event, selectedDate) => {
+                            if (event.type === "set") {
+                              setSelectedDate(selectedDate);
+                              setShowDatePicker(false);
+                              handleChange("dob")(
+                                moment(selectedDate).format("DD-MM-YYYY")
+                              );
+                            } else {
+                              setShowDatePicker(false);
+                            }
+                          }}
+                        />
+                      )}
                     </View>
+
                     <View style={styles.footerContainer}>
                       <Text style={styles.label}>Gender</Text>
                       <View

@@ -26,6 +26,8 @@ const Report = () => {
     (state) => state.viewReportData.viewReportContainer
   );
 
+
+
   const [buttons, setButtons] = useState([
     { id: 1, text: "All", active: true },
     { id: 2, text: "Mathematics", active: false },
@@ -456,7 +458,7 @@ const Report = () => {
                 </View>
               </View>
             </View>
-            <Text
+            {/* <Text
               style={[
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightLarge,
@@ -468,8 +470,8 @@ const Report = () => {
               ]}
             >
               CHAPTER-WISE REPORT
-            </Text>
-            <View
+            </Text> */}
+            {/* <View
               style={[
                 Layout.fullWidth,
                 Layout.paddingForCard,
@@ -518,8 +520,8 @@ const Report = () => {
                   </TouchableOpacity>
                 </View>
               </View>
-            </View>
-            <View
+            </View> */}
+            {/* <View
               style={[
                 Layout.display,
                 Layout.row,
@@ -557,8 +559,8 @@ const Report = () => {
                   />
                 </View>
               </TouchableOpacity>
-            </View>
-            <View style={styles.content}>
+            </View> */}
+            {/* <View style={styles.content}>
               <View style={styles.header}>
                 <Text
                   style={[
@@ -608,7 +610,7 @@ const Report = () => {
                   </Text>
                 </View>
               ))}
-            </View>
+            </View> */}
           </View>
         </ScrollView>
       )}
