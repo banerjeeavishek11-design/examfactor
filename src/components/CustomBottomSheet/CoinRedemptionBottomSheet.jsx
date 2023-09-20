@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   Image,
 } from "react-native";
-import React,{useState} from "react";
+import React, { useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useSelector } from "react-redux";
@@ -28,20 +28,23 @@ const CoinRedemptionBottomsheet = (props) => {
     (state) => state.coinStore.coinContainer
   );
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
-  useState(false);
-
+    useState(false);
 
   const handleSlideDown = () => {
     setCoinRedemptionBottomSheetVisible(false);
   };
 
-const openMakePaymentBottomSheet=()=>{
-  setmakePaymentBottomSheetVisible(true)
-  setTimeout(()=>{
-    setCoinRedemptionBottomSheetVisible(false)
-  },0)
-}
+  const openMakePaymentBottomSheet = () => {
+    setmakePaymentBottomSheetVisible(true);
+    setTimeout(() => {
+      setCoinRedemptionBottomSheetVisible(false);
+    }, 0);
+  };
 
+  const openAssessmentScreen = () => {
+    navigation.navigate("AssessmentTab");
+    setCoinRedemptionBottomSheetVisible(false);
+  };
   return (
     <View style={styles.container}>
       <Modal
@@ -89,11 +92,18 @@ const openMakePaymentBottomSheet=()=>{
                 You have {getCoinFromRedux} coins to redeem
               </Text>
             </View>
-            <View style={{ flex: 1, justifyContent: "flex-end",paddingBottom:'5%' }}>
+            <View
+              style={{
+                flex: 1,
+                justifyContent: "flex-end",
+                paddingBottom: "5%",
+              }}
+            >
               <View>
                 <CommonButton
                   title={"Buy Assessments"}
-                  onPress={() => navigation.navigate("AssessmentTab")}
+                  // onPress={() => }
+                  onPress={openAssessmentScreen}
                   icon={
                     <Rightarrow name="arrowright" color={"#27D4FA"} size={20} />
                   }
@@ -102,7 +112,7 @@ const openMakePaymentBottomSheet=()=>{
               </View>
               <View>
                 <CommonButton
-                  title={"Subscribe to NEO journey"}
+                  title={"Subscribe to practice module"}
                   onPress={openMakePaymentBottomSheet}
                   icon={
                     <Rightarrow name="arrowright" color={"#27D4FA"} size={20} />

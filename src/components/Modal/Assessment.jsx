@@ -505,6 +505,7 @@ const Questions = (props) => {
             Layout.paddingForFullScreen,
             { height: scrollViewHeight, paddingTop: 0, paddingBottom: "100%" },
           ]}
+          overScrollMode="never"
         >
           {sectionQustions &&
             questionContent &&
@@ -530,9 +531,6 @@ const Questions = (props) => {
                     html={`<div>${qcon}</div>`}
                     style={[mathjaxStyles.mathjaxContainer]}
                   />
-                  // <Text style={mathjaxStyles.mathjaxContainer}>
-                  //   <MathJax mathJaxOptions={mmlOptions} html={qcon} />
-                  // </Text>
                 )}
               </View>
             ))}

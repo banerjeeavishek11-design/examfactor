@@ -38,38 +38,19 @@ const ProfileDetails = () => {
     useState(false);
   const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] =
     useState(false);
-  const [selectImage, setSelectImage] = useState(getImage);
-  const [profile, setprofile] = useState();
+
   const [loading, setLoading] = useState(false);
-  // const [modalVisible, setModalVisible] = useState(false);
+  const [profile, setprofile] = useState();
+  const [isLoading, setIsLoading] = useState(false);
 
   const goToProfileScreen = () => {
     navigation.goBack();
   };
 
   useEffect(() => {
-    setSelectImage(getImage);
     getMyProfileDetails();
   }, []);
 
-  const upload = async (imageUri,imageType,fileName) => {
-    try {
-      const accessToken = await AsyncStorage.getItem("accessToken");
-      // Create a new FormData object
-      const formData = new FormData();
-      // Append the file to the FormData object
-      formData.append('file', {
-        uri: imageUri, 
-        name: fileName, 
-        type: imageType, 
-      });
-      const response = await uploadProfilePic(accessToken, formData);
-      console.log(response.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-  
   const imagePicker = () => {
     let options = {
       storageOptions: {
@@ -78,11 +59,31 @@ const ProfileDetails = () => {
     };
     launchImageLibrary(options, (response) => {
       if (response && response.assets && response.assets.length > 0) {
-        setSelectImage(response.assets[0].uri);
-        upload(response.assets[0].uri,response.assets[0].type,response.assets[0].name)
-        console.log(response.assets[0]);
+        upload(
+          response.assets[0].uri,
+          response.assets[0].fileName,
+          response.assets[0].type
+        );
+        // console.log(response.assets[0]);
       }
     });
+  };
+
+  const upload = async (imageUri, fileName, imageType) => {
+    try {
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      const formData = new FormData();
+      formData.append("file", {
+        uri: imageUri,
+        name: fileName,
+        type: imageType,
+      });
+      const response = await uploadProfilePic(accessToken, formData);
+      getMyProfileDetails();
+      // console.log(response.data);
+    } catch (error) {
+      console.error("server error", error.response.data);
+    }
   };
 
   // const imagePicker = (option) => {
@@ -112,16 +113,19 @@ const ProfileDetails = () => {
 
   const getMyProfileDetails = async () => {
     setLoading(true);
+    setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getMyProfile(accessToken)
       .then((res) => {
         setprofile(res.data);
+        // console.log("profiledetails", res.data);
       })
       .catch((error) => {
         console.log("errorfromprofile", error);
       })
       .finally(() => {
         setLoading(false);
+        setIsLoading(false);
       });
   };
 
@@ -133,47 +137,48 @@ const ProfileDetails = () => {
 
   return (
     <View style={[Layout.container]}>
-      {loading ? (
+      {/* {loading ? (
         <View style={styles.loader}>
           <ActivityIndicator size="large" color="green" />
         </View>
-      ) : (
-        <ScrollView>
-          <View style={[Layout.paddingForFullScreen]}>
-            <View
-              style={[
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { display: "flex" },
-              ]}
-            >
-              <TouchableOpacity onPress={goToProfileScreen}>
-                <View
+      ) : ( */}
+      <ScrollView>
+        <View style={[Layout.paddingForFullScreen]}>
+          <View
+            style={[
+              Layout.row,
+              Layout.justifyContentBetween,
+              Layout.alignItemsCenter,
+              { display: "flex" },
+            ]}
+          >
+            <TouchableOpacity onPress={goToProfileScreen}>
+              <View
+                style={[
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  { display: "flex" },
+                ]}
+              >
+                <Image
+                  style={{ width: 7, height: 11, top: -1 }}
+                  source={Images.header.backArrow}
+                  resizeMode={"contain"}
+                />
+                <Text
                   style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { display: "flex" },
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.streakTextColor, marginLeft: "6%" },
                   ]}
                 >
-                  <Image
-                    style={{ width: 7, height: 11, top: -1 }}
-                    source={Images.header.backArrow}
-                    resizeMode={"contain"}
-                  />
-                  <Text
-                    style={[
-                      Fonts.fontSizeExtraSmall,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: "6%" },
-                    ]}
-                  >
-                    Profile Details
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-            <View style={[Layout.alignItemsCenter]}>
+                  Profile Details
+                </Text>
+              </View>
+            </TouchableOpacity>
+          </View>
+
+          {/* <View style={[Layout.alignItemsCenter]}>
               <View
                 style={[
                   {
@@ -185,48 +190,88 @@ const ProfileDetails = () => {
                   },
                 ]}
               >
-                {selectImage === getImage ? (
+                {profile?.fileUrl ? (
                   <Image
                     style={[{ width: 80, height: 80, borderRadius: 100 }]}
-                    source={selectImage}
+                    source={{ uri: profile?.fileUrl }}
                     resizeMode={"cover"}
                   />
                 ) : (
                   <Image
                     style={[{ width: 80, height: 80, borderRadius: 100 }]}
-                    source={{ uri: selectImage }}
+                    source={getImage}
                     resizeMode={"cover"}
                   />
                 )}
               </View>
-            </View>
-            <View style={[Layout.alignItemsCenter]}>
-              <TouchableOpacity
-                style={[
-                  Layout.alignItemsCenter,
-                  { width: "60%", marginTop: "2%" },
-                ]}
-                onPress={imagePicker}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    Layout.textAlignCenter,
-                    { color: Colors.buttonTextColor },
-                  ]}
-                >
-                  Add Image
-                </Text>
-              </TouchableOpacity>
-            </View>
+            </View> */}
 
-            {/* <View style={[Layout.alignItemsCenter]}>
+          <View style={[Layout.alignItemsCenter]}>
+            <View
+              style={[
+                {
+                  width: 80,
+                  height: 80,
+                  backgroundColor: Colors.CardBackgroundColor,
+                  borderRadius: 100,
+                  alignItems: "center",
+                },
+              ]}
+            >
+              {isLoading ? (
+                // <ActivityIndicator size="large" color={Colors.LoaderColor} style={{}}/>
+                <View
+                  style={{
+                    // height: 300,
+                    marginTop: "35%",
+                    width: "92%",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <ActivityIndicator color="white" />
+                </View>
+              ) : (
+                <View>
+                  {profile?.fileUrl && (
+                    <Image
+                      style={[{ width: 80, height: 80, borderRadius: 100 }]}
+                      source={{ uri: profile?.fileUrl }}
+                      resizeMode="cover"
+                    />
+                  )}
+                </View>
+              )}
+            </View>
+          </View>
+
+          <View style={[Layout.alignItemsCenter]}>
+            <TouchableOpacity
+              style={[
+                Layout.alignItemsCenter,
+                { width: "60%", marginTop: "2%" },
+              ]}
+              onPress={imagePicker}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  Layout.textAlignCenter,
+                  { color: Colors.buttonTextColor },
+                ]}
+              >
+                Add Image
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* <View style={[Layout.alignItemsCenter]}>
                         <TouchableOpacity style={[Layout.alignItemsCenter, { width: '60%', marginTop: '2%' }]} onPress={() => setModalVisible(true)}>
                             <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, Layout.textAlignCenter, { color: Colors.buttonTextColor }]}>Add Image</Text>
                         </TouchableOpacity>
                     </View> */}
-            {/* <Modal
+          {/* <Modal
                         visible={modalVisible}
                         animationType="slide"
                         transparent={true}
@@ -256,7 +301,7 @@ const ProfileDetails = () => {
                         </View>
                     </Modal> */}
 
-            {/* <Text
+          {/* <Text
             style={[
               Fonts.fontSizeTiny,
               Fonts.fontWeightLarge,
@@ -269,7 +314,7 @@ const ProfileDetails = () => {
           >
             REGISTERED PHONE NUMBER
           </Text> */}
-            {/* <View
+          {/* <View
             style={[
               Layout.fullWidth,
               Layout.autoHeight,
@@ -323,42 +368,308 @@ const ProfileDetails = () => {
             </Text>{" "}
           </Text> */}
 
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                {
-                  color: Colors.white,
-                  marginTop: "5%",
-                  // opacity: Opacity.opacity,
-                },
-              ]}
+          {loading ? (
+            <View
+              style={{
+                height: 300,
+                width: "92%",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
             >
-              {profile?.fullName || "--"}
-            </Text>
-
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                {
-                  color: Colors.white,
-                  marginTop: "2%",
-                  // opacity: Opacity.opacity,
-                },
-              ]}
-            >
-              {profile?.email || "--"}
-            </Text>
-
+              <ActivityIndicator />
+            </View>
+          ) : (
             <View>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  {
+                    color: Colors.white,
+                    marginTop: "5%",
+                    // opacity: Opacity.opacity,
+                  },
+                ]}
+              >
+                {profile?.fullName || "--"}
+              </Text>
+
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  {
+                    color: Colors.white,
+                    marginTop: "2%",
+                    // opacity: Opacity.opacity,
+                  },
+                ]}
+              >
+                {profile?.email || "--"}
+              </Text>
+
+              <View>
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "5%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    PERSONAL{" "}
+                  </Text>
+                  <TouchableOpacity onPress={openEditModal}>
+                    <Text
+                      style={[
+                        Fonts.fontWeightTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.buttonTextColor },
+                      ]}
+                    >
+                      EDIT
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+                <View
+                  style={[
+                    Layout.fullWidth,
+                    Layout.paddingForCard,
+                    Layout.autoHeight,
+                    {
+                      backgroundColor: Colors.CardBackgroundColor,
+                      borderRadius: 14,
+                      marginTop: "3%",
+                    },
+                  ]}
+                >
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      Layout.alignItemsCenter,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Full Name
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {profile?.fullName || "--"}
+                    </Text>
+                  </View>
+                  <Divider style={{ marginTop: "4%" }} />
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      Layout.alignItemsCenter,
+                      { marginTop: "4%" },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      DOB
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {formattedDate || "--"}
+                    </Text>
+                  </View>
+                  <Divider style={{ marginTop: "4%" }} />
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      Layout.alignItemsCenter,
+                      { marginTop: "4%" },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Gender
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {profile?.gender || "--"}
+                    </Text>
+                  </View>
+                  <Divider style={{ marginTop: "4%" }} />
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      Layout.alignItemsCenter,
+                      { marginTop: "4%" },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      City
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {profile?.city || "--"}
+                    </Text>
+                  </View>
+                  <Divider style={{ marginTop: "4%" }} />
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      Layout.alignItemsCenter,
+                      { marginTop: "4%" },
+                    ]}
+                  >
+                    <View style={{ width: "50%" }}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white, opacity: Opacity.opacity },
+                        ]}
+                      >
+                        Email address
+                      </Text>
+                    </View>
+                    <View style={{ width: "50%" }}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white, textAlign: "right" },
+                        ]}
+                      >
+                        {profile?.email || "--"}
+                      </Text>
+                    </View>
+                  </View>
+                  <Divider style={{ marginTop: "4%" }} />
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      Layout.alignItemsCenter,
+                      { marginTop: "4%" },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Parents/Guardian number
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {profile?.guardianNumber || "--"}
+                    </Text>
+                  </View>
+                  <Divider style={{ marginTop: "4%" }} />
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      { marginTop: "4%" },
+                    ]}
+                  >
+                    <View style={{ width: "35%" }}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white, opacity: Opacity.opacity },
+                        ]}
+                      >
+                        Address
+                      </Text>
+                    </View>
+                    <View style={{ width: "65%" }}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white, textAlign: "right" },
+                        ]}
+                      >
+                        {profile?.address || "--"}
+                      </Text>
+                    </View>
+                  </View>
+                </View>
+              </View>
+
               <View
                 style={[
                   Layout.display,
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "5%" },
+                  { marginTop: "8%" },
                 ]}
               >
                 <Text
@@ -368,9 +679,11 @@ const ProfileDetails = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                  PERSONAL{" "}
+                  ACADEMIC
                 </Text>
-                <TouchableOpacity onPress={openEditModal}>
+                <TouchableOpacity
+                  onPress={() => setEditAcademicDetailsBottomSheet(true)}
+                >
                   <Text
                     style={[
                       Fonts.fontWeightTiny,
@@ -382,6 +695,7 @@ const ProfileDetails = () => {
                   </Text>
                 </TouchableOpacity>
               </View>
+
               <View
                 style={[
                   Layout.fullWidth,
@@ -390,7 +704,7 @@ const ProfileDetails = () => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     borderRadius: 14,
-                    marginTop: "3%",
+                    marginTop: "5%",
                   },
                 ]}
               >
@@ -399,126 +713,9 @@ const ProfileDetails = () => {
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
-                    Layout.alignItemsCenter,
                   ]}
                 >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white, opacity: Opacity.opacity },
-                    ]}
-                  >
-                    Full Name
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {profile?.fullName || "--"}
-                  </Text>
-                </View>
-                <Divider style={{ marginTop: "4%" }} />
-                <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.justifyContentBetween,
-                    Layout.alignItemsCenter,
-                    { marginTop: "4%" },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white, opacity: Opacity.opacity },
-                    ]}
-                  >
-                    DOB
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {formattedDate || "--"}
-                  </Text>
-                </View>
-                <Divider style={{ marginTop: "4%" }} />
-                <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.justifyContentBetween,
-                    Layout.alignItemsCenter,
-                    { marginTop: "4%" },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white, opacity: Opacity.opacity },
-                    ]}
-                  >
-                    Gender
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {profile?.gender || "--"}
-                  </Text>
-                </View>
-                <Divider style={{ marginTop: "4%" }} />
-                <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.justifyContentBetween,
-                    Layout.alignItemsCenter,
-                    { marginTop: "4%" },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white, opacity: Opacity.opacity },
-                    ]}
-                  >
-                    City
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {profile?.city || "--"}
-                  </Text>
-                </View>
-                <Divider style={{ marginTop: "4%" }} />
-                <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.justifyContentBetween,
-                    Layout.alignItemsCenter,
-                    { marginTop: "4%" },
-                  ]}
-                >
-                  <View style={{ width: "50%" }}>
+                  <View style={{ width: "55%" }}>
                     <Text
                       style={[
                         Fonts.fontSizeTiny,
@@ -526,10 +723,10 @@ const ProfileDetails = () => {
                         { color: Colors.white, opacity: Opacity.opacity },
                       ]}
                     >
-                      Email address
+                      School
                     </Text>
                   </View>
-                  <View style={{ width: "50%" }}>
+                  <View style={{ width: "45%" }}>
                     <Text
                       style={[
                         Fonts.fontSizeTiny,
@@ -537,7 +734,7 @@ const ProfileDetails = () => {
                         { color: Colors.white, textAlign: "right" },
                       ]}
                     >
-                      {profile?.email || "--"}
+                      {profile?.academic.school || "--"}
                     </Text>
                   </View>
                 </View>
@@ -558,7 +755,7 @@ const ProfileDetails = () => {
                       { color: Colors.white, opacity: Opacity.opacity },
                     ]}
                   >
-                    Parents/Guardian number
+                    Coaching Class{" "}
                   </Text>
                   <Text
                     style={[
@@ -567,7 +764,7 @@ const ProfileDetails = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {profile?.guardianNumber || "--"}
+                    {profile?.academic.coachingClass || "--"}
                   </Text>
                 </View>
                 <Divider style={{ marginTop: "4%" }} />
@@ -576,88 +773,10 @@ const ProfileDetails = () => {
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
                     { marginTop: "4%" },
                   ]}
                 >
-                  <View style={{ width: "35%" }}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white, opacity: Opacity.opacity },
-                      ]}
-                    >
-                      Address
-                    </Text>
-                  </View>
-                  <View style={{ width: "65%" }}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white, textAlign: "right" },
-                      ]}
-                    >
-                      {profile?.address || "--"}
-                    </Text>
-                  </View>
-                </View>
-              </View>
-            </View>
-
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { marginTop: "8%" },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                ACADEMIC
-              </Text>
-              <TouchableOpacity
-                onPress={() => setEditAcademicDetailsBottomSheet(true)}
-              >
-                <Text
-                  style={[
-                    Fonts.fontWeightTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.buttonTextColor },
-                  ]}
-                >
-                  EDIT
-                </Text>
-              </TouchableOpacity>
-            </View>
-
-            <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                Layout.autoHeight,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  borderRadius: 14,
-                  marginTop: "5%",
-                },
-              ]}
-            >
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                ]}
-              >
-                <View style={{ width: "55%" }}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -665,112 +784,53 @@ const ProfileDetails = () => {
                       { color: Colors.white, opacity: Opacity.opacity },
                     ]}
                   >
-                    School
+                    Target Year
                   </Text>
-                </View>
-                <View style={{ width: "45%" }}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightSmall,
-                      { color: Colors.white, textAlign: "right" },
+                      { color: Colors.white },
                     ]}
                   >
-                    {profile?.academic.school || "--"}
+                    {profile?.academic.targetYear || "--"}
+                  </Text>
+                </View>
+                <Divider style={{ marginTop: "4%" }} />
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "4%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Current grade
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {profile?.academic.currentGrade || "--"}
                   </Text>
                 </View>
               </View>
-              <Divider style={{ marginTop: "4%" }} />
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  { marginTop: "4%" },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Coaching Class{" "}
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  {profile?.academic.coachingClass || "--"}
-                </Text>
-              </View>
-              <Divider style={{ marginTop: "4%" }} />
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  { marginTop: "4%" },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Target Year
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  {profile?.academic.targetYear || "--"}
-                </Text>
-              </View>
-              <Divider style={{ marginTop: "4%" }} />
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  { marginTop: "4%" },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Current grade
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  {profile?.academic.currentGrade || "--"}
-                </Text>
-              </View>
             </View>
-          </View>
-        </ScrollView>
-      )}
+          )}
+        </View>
+      </ScrollView>
+
       <EditProfileDetailsBottomSheet
         setEditProfileDetailsBottomSheet={setEditProfileDetailsBottomSheet}
         editProfileDetailsBottomSheet={editProfileDetailsBottomSheet}
@@ -826,12 +886,12 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     alignItems: "center",
   },
-  loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-  },
+  // loader: {
+  //   minHeight: "100%",
+  //   display: "flex",
+  //   justifyContent: "center",
+  //   alignItems: "center",
+  // },
 });
 
 // 'https://cdn3.iconfinder.com/data/icons/3d-printing-icon-set/512/User.png'

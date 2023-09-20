@@ -224,7 +224,7 @@ const Solution = () => {
   const questionsSolutions = allQuestionsSolutions();
   return (
     <View style={[Layout.container]}>
-      <ScrollView>
+      <ScrollView overScrollMode="never">
         <View style={[Layout.paddingForFullScreen]}>
           <View
             style={[
