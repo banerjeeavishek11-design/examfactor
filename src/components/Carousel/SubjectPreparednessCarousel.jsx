@@ -14,45 +14,6 @@ import { useSelector } from "react-redux";
 import { useTheme } from "../../hooks";
 import { useIsFocused } from "@react-navigation/native";
 
-const DATA = [
-  {
-    completionPercentage: 0,
-    achievableScore: 0,
-    subjectCode: "CUET_CHEMISTRY",
-    subject: "CHEMISTRY",
-  },
-  {
-    completionPercentage: 0,
-    achievableScore: 0,
-    subjectCode: "CUET_PHYSICS",
-    subject: "PHYSICS",
-  },
-  {
-    completionPercentage: 0,
-    achievableScore: 0,
-    subjectCode: "CUET_ENGLISH",
-    subject: "ENGLISH",
-  },
-  {
-    completionPercentage: 0,
-    achievableScore: 0,
-    subjectCode: "CUET_MATH",
-    subject: "MATHEMATICS",
-  },
-  {
-    completionPercentage: 0,
-    achievableScore: 0,
-    subjectCode: "CUET_BIOLOGY",
-    subject: "BIOLOGY",
-  },
-  {
-    completionPercentage: 0,
-    achievableScore: 0,
-    subjectCode: "CUET_GT",
-    subject: "GENERAL TEST",
-  },
-];
-
 // const SLIDER_WIDTH = Dimensions.get("window").width;
 // const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
 const { width } = Dimensions.get("window");

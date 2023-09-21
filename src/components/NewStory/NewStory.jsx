@@ -212,13 +212,13 @@ const NewStory = ({ refresh }) => {
       setLoader(false);
     } catch (error) {
       console.log("story list error", error);
+      setLoader(false);
       if (error.response.status === 401) {
         navigation.reset({
           index: 0,
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
-        setLoader(false);
       } else notifyMessage("Something went wrong whule fetching stories");
     }
   };
@@ -272,7 +272,7 @@ const NewStory = ({ refresh }) => {
         <View style={{ paddingBottom: 10 }}>
           <ActivityIndicator />
         </View>
-      ) : (
+      ) : story.length ? (
         <InstaStory
           data={story}
           duration={5}
@@ -304,7 +304,7 @@ const NewStory = ({ refresh }) => {
           )}
           style={{ marginTop: -10, marginLeft: -12 }}
         />
-      )}
+      ) : null}
     </View>
   );
 };
