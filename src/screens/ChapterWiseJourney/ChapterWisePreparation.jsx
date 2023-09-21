@@ -1,13 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  ActivityIndicator,
-  Platform,
-  ToastAndroid,
-  AlertIOS,
-} from "react-native";
+import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState, useEffect, useRef } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -24,6 +15,7 @@ import { chaptersList } from "../../services/practiceService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getMyPurchasedProducts } from "../../services/studentService";
 import Toast from "react-native-toast-message";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const ChapterWisePreparation = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
@@ -92,6 +84,7 @@ const ChapterWisePreparation = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
+        notifyMessage("Token Expired");
       } else {
         notifyMessage("Something went wrong while fetching chapters");
         navigation.goBack();
@@ -129,18 +122,11 @@ const ChapterWisePreparation = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
+        notifyMessage("Token Expired");
       } else {
         notifyMessage("Something went wrong while fetching chapters");
         navigation.goBack();
       }
-    }
-  };
-
-  const notifyMessage = (msg) => {
-    if (Platform.OS === "android") {
-      ToastAndroid.show(msg, ToastAndroid.SHORT);
-    } else {
-      AlertIOS.alert(msg);
     }
   };
 
@@ -196,7 +182,7 @@ const ChapterWisePreparation = () => {
   const openToast = () => {
     Toast.show({
       type: "error",
-      text1: "Something cool",
+      text2: "Something went wrong while fetching product details",
       position: "bottom",
     });
   };

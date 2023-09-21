@@ -9,7 +9,7 @@ import {
   Image,
   ScrollView,
   ActivityIndicator,
-  Alert
+  Alert,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -24,6 +24,7 @@ import {
   saveGoalsByStudent,
 } from "../../services/studentSelectedGoalService";
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const ReferandearnBottomsheet = (props) => {
   const {
@@ -53,13 +54,16 @@ const ReferandearnBottomsheet = (props) => {
       })
       .catch((error) => {
         console.log("consolefromCategoryforallgoal", error);
-        Alert.alert('Network Error', error.message);
+        Alert.alert("Network Error", error.message);
         if (error.response.status === 401) {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching goals");
         }
       });
   };
@@ -96,6 +100,9 @@ const ReferandearnBottomsheet = (props) => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
+        notifyMessage("Token Expired");
+      } else {
+        notifyMessage("Something went wrong while fetching goals");
       }
     }
   };
@@ -107,7 +114,10 @@ const ReferandearnBottomsheet = (props) => {
         const subjects = response.data.selectedGoals[0].exams[0].subjects;
         subjects.sort((a, b) => a.displaySequence - b.displaySequence);
         dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
-        AsyncStorage.setItem("selectedGoals",JSON.stringify(response.data.selectedGoals));
+        AsyncStorage.setItem(
+          "selectedGoals",
+          JSON.stringify(response.data.selectedGoals)
+        );
       })
       .catch((error) => {
         console.log("finalselectedgoalbystudent", error);
@@ -252,8 +262,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   bottomSheetContent: {
-    maxHeight:500,
-    height: 'auto',
+    maxHeight: 500,
+    height: "auto",
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
   },

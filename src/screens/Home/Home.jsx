@@ -3,7 +3,6 @@ import {
   Text,
   View,
   StatusBar,
-  Dimensions,
   TouchableOpacity,
   ScrollView,
   Image,
@@ -20,8 +19,6 @@ import {
   SubjectDetailsCarousel,
   TestimonialsCarousel,
   Blogscarousel,
-  Concentrix,
-  Progressbar,
   NewStory,
   ReferandearnBottomsheet,
   ChangeYourCategoryBottomSheet,
@@ -40,6 +37,7 @@ import LinearGradient from "react-native-linear-gradient";
 import { getDayStreak } from "../../services/streakService";
 import { useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const Home = () => {
   const progressPercentage = 20;
@@ -80,7 +78,7 @@ const Home = () => {
   //   (state) => state.allSubscriptionPlan.subscriptionPlanContainer
   // );
 
-// console.log('getPlanRedux',getPlanRedux)
+  // console.log('getPlanRedux',getPlanRedux)
 
   const [refreshing, setRefreshing] = React.useState(false);
   const [planOptions, setPlansOptions] = useState([]);
@@ -96,7 +94,7 @@ const Home = () => {
   useEffect(() => {
     getCouponDetailsByToken();
     getDayStreakDetailsByToken();
-    loadPlans()
+    loadPlans();
   }, []);
 
   useEffect(() => {
@@ -158,6 +156,9 @@ const Home = () => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching coupon details");
         }
       });
   };
@@ -176,6 +177,9 @@ const Home = () => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching day streak");
         }
       });
   };
@@ -220,6 +224,7 @@ const Home = () => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
+        notifyMessage("Token Expired");
       } else {
         notifyMessage("Something went wrong while fetching prices");
         setmakePaymentBottomSheetVisible(false);
@@ -227,13 +232,9 @@ const Home = () => {
     }
   };
 
-
   const openMakePaymentBottomSheet = () => {
     setmakePaymentBottomSheetVisible(true);
   };
-
-
-
 
   return (
     <View style={[Layout.container]}>

@@ -37,6 +37,10 @@ const toastConfig = {
         fontFamily: "poppins",
         color: "#3DD598",
       }}
+      text2Style={{
+        fontFamily: "poppins",
+        color: "#3DD598",
+      }}
     />
   ),
   /*
@@ -63,6 +67,10 @@ const toastConfig = {
         fontFamily: "poppins",
         color: "#FF3A44",
       }}
+      text2Style={{
+        fontFamily: "poppins",
+        color: "#FF3A44",
+      }}
     />
   ),
   /*
@@ -86,6 +94,10 @@ const toastConfig = {
       text1Style={{
         fontSize: 14,
         fontWeight: "400",
+        fontFamily: "poppins",
+        color: "#FFC727",
+      }}
+      text2Style={{
         fontFamily: "poppins",
         color: "#FFC727",
       }}

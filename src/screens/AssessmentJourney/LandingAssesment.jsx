@@ -28,6 +28,7 @@ import { getProductsData } from "../../services/productService";
 import { showProductsData } from "../../store/productData";
 import { getMyPurchasedProducts } from "../../services/studentService";
 import { showPurchasedProduct } from "../../store/purchasedProduct";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 let getProductWithSUbjectId;
 
@@ -148,6 +149,10 @@ const LandingAssesment = () => {
             index: 0,
             routes: [{ name: "Login" }],
           });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching products");
         }
       });
   };
@@ -173,6 +178,12 @@ const LandingAssesment = () => {
             index: 0,
             routes: [{ name: "Login" }],
           });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage(
+            "Something went wrong while fetching purchased product"
+          );
         }
         console.log("purchasedProduct", error);
       });
@@ -202,7 +213,9 @@ const LandingAssesment = () => {
         j < getProductWithSUbjectId[i].productLineItems.length;
         j++
       ) {
-       let id = getProductWithSUbjectId[i].productLineItems[j].subjects.filter((id) =>id.id === element.subjectId);
+        let id = getProductWithSUbjectId[i].productLineItems[j].subjects.filter(
+          (id) => id.id === element.subjectId
+        );
         console.log(id);
       }
     }

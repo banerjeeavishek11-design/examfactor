@@ -1,10 +1,6 @@
 import { StyleSheet, Text, View, Image, ImageBackground } from "react-native";
 import React, { useState, useEffect } from "react";
-import {
-  DrawerContent,
-  DrawerContentScrollView,
-  DrawerItem,
-} from "@react-navigation/drawer";
+import { DrawerContentScrollView } from "@react-navigation/drawer";
 import { DrawerActions } from "@react-navigation/native";
 import { useTheme } from "../../hooks";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -24,22 +20,23 @@ import {
 import { getMyProfile } from "../../services/myProfileService";
 import { useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();
   const navigation = useNavigation();
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
     React.useState(false);
-    const [
-      coinRedemptionBottomSheetVisible,
-      setCoinRedemptionBottomSheetVisible,
-    ] = useState(false);
+  const [
+    coinRedemptionBottomSheetVisible,
+    setCoinRedemptionBottomSheetVisible,
+  ] = useState(false);
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   const [profile, setprofile] = useState();
   const [planOptions, setPlansOptions] = useState([]);
   const [loading, setLoading] = useState(false);
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
-  useState(false);
+    useState(false);
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
@@ -49,7 +46,7 @@ const SidebarUnAuthed = (props) => {
   );
   useEffect(() => {
     getMyProfileDetails();
-    loadPlans()
+    loadPlans();
   }, []);
 
   const closeDrawer = () => {
@@ -57,7 +54,7 @@ const SidebarUnAuthed = (props) => {
   };
 
   const goToProfileDetailsScreen = () => {
-    navigation.navigate("ProfileDetails",{profile});
+    navigation.navigate("ProfileDetails", { profile });
   };
 
   // const goToSupportScreen = () => {
@@ -127,6 +124,7 @@ const SidebarUnAuthed = (props) => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
+        notifyMessage("Token Expired");
       } else {
         notifyMessage("Something went wrong while fetching prices");
         setmakePaymentBottomSheetVisible(false);
@@ -574,7 +572,7 @@ const SidebarUnAuthed = (props) => {
             </View>
           </View>
         </TouchableOpacity> */}
-{/* 
+        {/* 
         <TouchableOpacity
           style={[
             Layout.fullWidth,
@@ -681,16 +679,16 @@ const SidebarUnAuthed = (props) => {
           APP VERSION 1.2.43432{" "}
         </Text>
         <CoinRedemptionBottomSheet
-        setCoinRedemptionBottomSheetVisible={
-          setCoinRedemptionBottomSheetVisible
-        }
-        coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
-      />
-       <MakepaymentBottomSheet
-        setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
-        makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
-        keyFeature={"PRACTICE"}
-      />
+          setCoinRedemptionBottomSheetVisible={
+            setCoinRedemptionBottomSheetVisible
+          }
+          coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
+        />
+        <MakepaymentBottomSheet
+          setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
+          makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
+          keyFeature={"PRACTICE"}
+        />
       </DrawerContentScrollView>
     </View>
   );

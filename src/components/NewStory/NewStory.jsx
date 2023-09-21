@@ -16,7 +16,8 @@ import { Colors } from "../../theme/Variables";
 import { useSelector } from "react-redux";
 import { storyList } from "../../services/storyService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useIsFocused } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const story1 =
   "data:image/png;base64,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";
@@ -190,6 +191,7 @@ const NewStory = ({ refresh }) => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
+  const navigation = useNavigation();
 
   useEffect(() => {
     loadStories();
@@ -214,20 +216,13 @@ const NewStory = ({ refresh }) => {
       console.log("story list error", error);
       setLoader(false);
       if (error.response.status === 401) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Login" }],
-        });
-        AsyncStorage.removeItem("accessToken");
-      } else notifyMessage("Something went wrong whule fetching stories");
-    }
-  };
-
-  const notifyMessage = (msg) => {
-    if (Platform.OS === "android") {
-      ToastAndroid.show(msg, ToastAndroid.SHORT);
-    } else {
-      AlertIOS.alert(msg);
+        // navigation.reset({
+        //   index: 0,
+        //   routes: [{ name: "Login" }],
+        // });
+        // AsyncStorage.removeItem("accessToken");
+        notifyMessage("Token Expired");
+      } else notifyMessage("Something went wrong while fetching stories");
     }
   };
 

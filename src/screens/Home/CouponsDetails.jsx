@@ -9,6 +9,7 @@ import { subjectType } from "./SubjectDetails";
 import { getCouponByCouponCode } from "../../services/couponService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import LinearGradient from "react-native-linear-gradient";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const CouponsDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -47,6 +48,9 @@ const CouponsDetails = () => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching coupons");
         }
       });
   };
