@@ -8,17 +8,23 @@ const ProgressBar = ({ percentage }) => {
   const progressWidth = `${percentage}%`;
   return (
     <View style={styles.progressBarContainer}>
-      <View style={[Layout.display, Layout.row]}>
+      <View
+        style={[
+          Layout.display,
+          Layout.row,
+          Layout.justifyContentBetween,
+          {
+            position: "absolute",
+            top: -30,
+            width: "100%",
+          },
+        ]}
+      >
         <Text
           style={[
             Fonts.fontSizeSmall,
             Fonts.fontWeightSmall,
-            {
-              color: Colors.white,
-              position: "absolute",
-              top: -30,
-              fontFamily: "Poppins-Medium",
-            },
+            styles.progressText,
           ]}
         >
           Practice Journey
@@ -27,13 +33,7 @@ const ProgressBar = ({ percentage }) => {
           style={[
             Fonts.fontSizeSmall,
             Fonts.fontWeightSmall,
-            {
-              color: Colors.white,
-              position: "absolute",
-              top: -30,
-              fontFamily: "Poppins-Medium",
-              marginLeft: "74%",
-            },
+            styles.progressText,
           ]}
         >{`${percentage}% Complete`}</Text>
       </View>
@@ -54,6 +54,10 @@ const styles = StyleSheet.create({
     backgroundColor: "#474752",
     borderRadius: 5,
     position: "relative",
+  },
+  progressText: {
+    color: Colors.white,
+    fontFamily: "Poppins-Medium",
   },
   progressBarBackground: {
     flex: 1,
