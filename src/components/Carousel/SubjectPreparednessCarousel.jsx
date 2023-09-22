@@ -132,6 +132,7 @@ const SubjectPreparednessCarousel = ({ refresh }) => {
             renderItem={({ item, index }) => {
               return (
                 <View
+                  key={index}
                   style={{
                     width: ITEM_LENGTH,
                     justifyContent: "center",
