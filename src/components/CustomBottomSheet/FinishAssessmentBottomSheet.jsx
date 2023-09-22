@@ -6,9 +6,9 @@ import {
   TouchableOpacity,
   Image,
   Alert,
+  ActivityIndicator,
 } from "react-native";
-import React from "react";
-// import { TouchableOpacity } from "react-native-gesture-handler";
+import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -16,9 +16,6 @@ import { Divider } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 import { useDispatch } from "react-redux";
 import { PrimaryGradient } from "../../components";
-import { assessmentSubmit } from "../../services/studentService";
-import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const FinishAssessmentBottomSheet = (props) => {
   const {
@@ -28,66 +25,34 @@ const FinishAssessmentBottomSheet = (props) => {
     sectionQustions,
     setSubmittedManually,
     submitting,
-    // sectionId,
-    // answers,
-    // assessmentId,
-    // productId,
   } = props;
-  // console.log("answers",answers)
   const { Layout, Images, Fonts } = useTheme();
-  const navigation = useNavigation();
-  const dispatch = useDispatch();
   const handleSlideDown = () => {
     setFinishAssessmentBottomSheet(false);
   };
+  const [loading, setLoading] = useState(true);
 
-  // const goToFinishTestSuccessScreen = async () => {
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   let submitBody = {
-  //     sectionAnswers: [
-  //       {
-  //         sectionId: sectionId,
-  //         answers,
-  //       },
-  //     ],
-  //   };
-  //   await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
-  //     .then((res) => {
-  //       dispatch(storeAssessmentSubmitData(res.data));
-  //       navigation.navigate("FinishTestSuccess");
-  //       answers = [];
-  //     })
-  //     .catch((error) => {
-  //       console.log("submitAssessment", error);
-  //       if (error.response.status === 401) {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: "Login" }],
-  //         });
-  //         Alert.alert("Network issue", "Please log in again");
-  //         AsyncStorage.removeItem("accessToken");
-  //       } else {
-  //         Alert.alert(
-  //           "Error",
-  //           "An error occurred while submitting the assessment"
-  //         );
-  //       }
-  //     });
-  // };
+  useEffect(() => {
+    if (finishAssessmentBottomSheet && sectionQustions) {
+      setTimeout(() => {
+        setLoading(false);
+      }, 2000);
+    }
+  }, [finishAssessmentBottomSheet,sectionQustions]);
 
-  let answered = sectionQustions.filter(
+  let answered = sectionQustions?.filter(
     (ele) => ele.status === "SAVE_AND_NEXT"
   );
-  let notAnswered = sectionQustions.filter(
+  let notAnswered = sectionQustions?.filter(
     (ele) => ele.status === "NOt_Answered"
   );
-  let markedForReview = sectionQustions.filter(
+  let markedForReview = sectionQustions?.filter(
     (ele) => ele.status === "MARK_FOR_REVIEW_AND_NEXT"
   );
-  let markedAndAnswered = sectionQustions.filter(
+  let markedAndAnswered = sectionQustions?.filter(
     (ele) => ele.status === "SAVE_AND_MARK_FOR_REVIEW"
   );
-  let notVisited = sectionQustions.filter((ele) => !ele.status);
+  let notVisited = sectionQustions?.filter((ele) => !ele.status);
   return (
     <View style={styles.container}>
       <Modal
@@ -139,231 +104,241 @@ const FinishAssessmentBottomSheet = (props) => {
                 OVERALL
               </Text>
             </View>
-            <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                Layout.autoHeight,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  borderRadius: 14,
-                  marginTop: "3%",
-                },
-              ]}
-            >
-              {/* Answered */}
-              <View
-                style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
-              >
-                <Image
-                  style={{ width: 20, height: 20, marginRight: "5%" }}
-                  source={Images.instructions.attempted}
-                  resizeMode="contain"
-                />
-                <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.justifyContentBetween,
-                    { width: "88%" },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white, opacity: Opacity.opacity },
-                    ]}
-                  >
-                    Answered
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {answered.length}
-                  </Text>
-                </View>
+            {loading ? (
+              <View style={styles.loader}>
+                <ActivityIndicator size="large" color="white" />
               </View>
-              <Divider style={{ marginTop: "2%" }} />
+            ) : (
+              <View
+                style={[
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  Layout.autoHeight,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    borderRadius: 14,
+                    marginTop: "3%",
+                  },
+                ]}
+              >
+                {/* Answered */}
+                <View
+                  style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
+                >
+                  <Image
+                    style={{ width: 20, height: 20, marginRight: "5%" }}
+                    source={Images.instructions.attempted}
+                    resizeMode="contain"
+                  />
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      { width: "88%" },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Answered
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {answered?.length || "-"}
+                    </Text>
+                  </View>
+                </View>
+                <Divider style={{ marginTop: "2%" }} />
 
-              {/* Not Answered */}
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { marginTop: "3%" },
-                ]}
-              >
-                <Image
-                  style={{ width: 20, height: 20, marginRight: "5%" }}
-                  source={Images.instructions.notAnswered}
-                  resizeMode="contain"
-                />
+                {/* Not Answered */}
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
-                    Layout.justifyContentBetween,
-                    { width: "88%" },
+                    Layout.alignItemsCenter,
+                    { marginTop: "3%" },
                   ]}
                 >
-                  <Text
+                  <Image
+                    style={{ width: 20, height: 20, marginRight: "5%" }}
+                    source={Images.instructions.notAnswered}
+                    resizeMode="contain"
+                  />
+                  <View
                     style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white, opacity: Opacity.opacity },
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      { width: "88%" },
                     ]}
                   >
-                    Not answered
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {notAnswered.length}
-                  </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Not answered
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {notAnswered?.length || "-"}
+                    </Text>
+                  </View>
                 </View>
-              </View>
-              <Divider style={{ marginTop: "2%" }} />
+                <Divider style={{ marginTop: "2%" }} />
 
-              {/* Not Visited */}
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { marginTop: "3%" },
-                ]}
-              >
-                <Image
-                  style={{ width: 20, height: 20, marginRight: "5%" }}
-                  source={Images.instructions.notVisited}
-                  resizeMode="contain"
-                />
+                {/* Not Visited */}
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
-                    Layout.justifyContentBetween,
-                    { width: "88%" },
+                    Layout.alignItemsCenter,
+                    { marginTop: "3%" },
                   ]}
                 >
-                  <Text
+                  <Image
+                    style={{ width: 20, height: 20, marginRight: "5%" }}
+                    source={Images.instructions.notVisited}
+                    resizeMode="contain"
+                  />
+                  <View
                     style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white, opacity: Opacity.opacity },
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      { width: "88%" },
                     ]}
                   >
-                    Not visited
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {notVisited.length}
-                  </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Not visited
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {notVisited?.length || "-"}
+                    </Text>
+                  </View>
                 </View>
-              </View>
-              <Divider style={{ marginTop: "2%" }} />
+                <Divider style={{ marginTop: "2%" }} />
 
-              {/* Marked for Review */}
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { marginTop: "3%" },
-                ]}
-              >
-                <Image
-                  style={{ width: 20, height: 20, marginRight: "5%" }}
-                  source={Images.instructions.marked}
-                  resizeMode="contain"
-                />
+                {/* Marked for Review */}
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
-                    Layout.justifyContentBetween,
-                    { width: "88%" },
+                    Layout.alignItemsCenter,
+                    { marginTop: "3%" },
                   ]}
                 >
-                  <Text
+                  <Image
+                    style={{ width: 20, height: 20, marginRight: "5%" }}
+                    source={Images.instructions.marked}
+                    resizeMode="contain"
+                  />
+                  <View
                     style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white, opacity: Opacity.opacity },
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      { width: "88%" },
                     ]}
                   >
-                    Marked for review
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {markedForReview.length}
-                  </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Marked for review
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {markedForReview?.length || "-"}
+                    </Text>
+                  </View>
                 </View>
-              </View>
-              <Divider style={{ marginTop: "2%" }} />
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { marginTop: "3%" },
-                ]}
-              >
-                <Image
-                  style={{ width: 20, height: 20, marginRight: "5%" }}
-                  source={Images.instructions.marked}
-                  resizeMode="contain"
-                />
+                <Divider style={{ marginTop: "2%" }} />
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
-                    Layout.justifyContentBetween,
-                    { width: "88%" },
+                    Layout.alignItemsCenter,
+                    { marginTop: "3%" },
                   ]}
                 >
-                  <Text
+                  <Image
+                    style={{ width: 20, height: 20, marginRight: "5%" }}
+                    source={Images.instructions.marked}
+                    resizeMode="contain"
+                  />
+                  <View
                     style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white, opacity: Opacity.opacity },
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      { width: "88%" },
                     ]}
                   >
-                    Marked & Answered
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {markedAndAnswered.length}
-                  </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Marked & Answered
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {markedAndAnswered?.length || "-"}
+                    </Text>
+                  </View>
                 </View>
               </View>
-            </View>
-            <View style={{ flex: 1, justifyContent: "flex-end" }}>
+            )}
+            {loading ? (
+              <View style={styles.loader}>
+                {/* <ActivityIndicator size="large" color="white" /> */}
+              </View>
+            ) : (
               <View style={{ flex: 1, justifyContent: "flex-end" }}>
                 <TouchableOpacity
                   onPress={() => {
@@ -380,12 +355,12 @@ const FinishAssessmentBottomSheet = (props) => {
                         { color: Colors.homeScreenSmallBtnText },
                       ]}
                     >
-                   {submitting ? 'SUBMITTING...' : 'SUBMIT TEST'}
+                      {submitting ? "SUBMITTING..." : "SUBMIT TEST"}
                     </Text>
                   </PrimaryGradient>
                 </TouchableOpacity>
               </View>
-            </View>
+            )}
           </View>
         </View>
       </Modal>

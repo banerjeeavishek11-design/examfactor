@@ -60,7 +60,6 @@ export const chapterProgress = async (
       size: 1,
       page: 0,
       sort: "rowCreatedDate dsc",
-      active: true,
     },
   });
 };

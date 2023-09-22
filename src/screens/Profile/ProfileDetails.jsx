@@ -5,6 +5,7 @@ import {
   Image,
   Modal,
   ActivityIndicator,
+  Alert,
 } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState, useEffect } from "react";
@@ -26,6 +27,7 @@ import {
   getMyProfile,
   uploadProfilePic,
 } from "../../services/myProfileService";
+import { error } from "console";
 
 const ProfileDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -68,17 +70,33 @@ const ProfileDetails = () => {
       }
     });
   };
-
+  const MAX_UPLOAD_SIZE = 2 * 1024 * 1024;
   const upload = async (imageUri, fileName, imageType) => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
+      const response = await fetch(imageUri);
+      const blob = await response.blob();
+      if (blob.size > MAX_UPLOAD_SIZE) {
+        Alert.alert(
+          "File Size Exceeded",
+          `The selected file exceeds the maximum allowed size of 2 MB. Please choose a smaller file.`
+        );
+        return;
+      }
+      if (imageType !== "jpeg" && imageType !== "png") {
+        Alert.alert(
+          "Invalid File Type",
+          "Only JPEG or PNG files are allowed. Please choose a valid image file."
+        );
+        return;
+      }
       const formData = new FormData();
       formData.append("file", {
         uri: imageUri,
         name: fileName,
         type: imageType,
       });
-      const response = await uploadProfilePic(accessToken, formData);
+      const uploadResponse = await uploadProfilePic(accessToken, formData);
       getMyProfileDetails();
       // console.log(response.data);
     } catch (error) {
@@ -233,10 +251,16 @@ const ProfileDetails = () => {
                 </View>
               ) : (
                 <View>
-                  {profile?.fileUrl && (
+                  {profile?.fileUrl ? (
                     <Image
                       style={[{ width: 80, height: 80, borderRadius: 100 }]}
                       source={{ uri: profile?.fileUrl }}
+                      resizeMode="cover"
+                    />
+                  ) : (
+                    <Image
+                      style={[{ width: 80, height: 80, borderRadius: 100 }]}
+                      source={getImage}
                       resizeMode="cover"
                     />
                   )}

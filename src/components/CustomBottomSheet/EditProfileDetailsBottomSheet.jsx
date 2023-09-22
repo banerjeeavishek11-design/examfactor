@@ -126,11 +126,13 @@ const EditProfileDetailsBottomSheet = (props) => {
               </Text>
             </View>
             <KeyboardAvoidingView
-              behavior={Platform.OS === "ios" ? "padding" : "height"}
-              style={{ flex: 1 }}
+              behavior="padding" style={{flex: 1}}
             >
               <ScrollView
-                contentContainerStyle={styles.scrollContentContainer}
+                contentContainerStyle={[
+                  styles.scrollContentContainer,
+                  { flexGrow: 1,paddingBottom:'25%'},
+                ]}
                 showsVerticalScrollIndicator={false}
               >
                 <Formik initialValues={formValues} onSubmit={handleSubmit}>

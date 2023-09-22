@@ -9,7 +9,7 @@ import {
   Image,
   ScrollView,
   ActivityIndicator,
-  Alert
+  Alert,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -24,6 +24,7 @@ import {
   saveGoalsByStudent,
 } from "../../services/studentSelectedGoalService";
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
+import GoalChangeConfirmationBottomSheet from "./GoalChangeConfirmationBottomSheet";
 
 const ReferandearnBottomsheet = (props) => {
   const {
@@ -36,6 +37,11 @@ const ReferandearnBottomsheet = (props) => {
   const [category, setCategory] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [getIndex, setGetIndex] = useState();
+  const [selectedGoalAfterConfirmation, setSelectedGoalAfterConfirmation] = useState({});
+  const [
+    GoalChangeConfirmationBottomSheetVisible,
+    SetGoalChangeConfirmationBottomSheetVisible,
+  ] = useState(false);
 
   useEffect(() => {
     getChooseYourGoal();
@@ -49,11 +55,11 @@ const ReferandearnBottomsheet = (props) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getChooseYourGoalDataByToken(accessToken)
       .then((res) => {
-        setCategory(res.data);
+        setCategory(res.data); 
       })
       .catch((error) => {
         console.log("consolefromCategoryforallgoal", error);
-        Alert.alert('Network Error', error.message);
+        Alert.alert("Network Error", error.message);
         if (error.response.status === 401) {
           navigation.reset({
             index: 0,
@@ -77,27 +83,30 @@ const ReferandearnBottomsheet = (props) => {
   };
 
   const setChangesGoal = async (chooseGoal, i) => {
-    try {
-      setIsLoading(true);
-      setGetIndex(i);
-      const accessToken = await AsyncStorage.getItem("accessToken");
-      await saveGoalsByStudent(
-        accessToken,
-        createPayloadForSetGoal(chooseGoal)
-      );
-      await getStudentSelectedGoal();
-      setIsLoading(false);
-      setchangeYourCategoryBottomsheetVisible(false);
-    } catch (error) {
-      console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
-      if (error.response.status === 401) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Login" }],
-        });
-        AsyncStorage.removeItem("accessToken");
-      }
-    }
+    // try {
+    //   setIsLoading(true);
+    //   setGetIndex(i);
+    //   const accessToken = await AsyncStorage.getItem("accessToken");
+    //   await saveGoalsByStudent(
+    //     accessToken,
+    //     createPayloadForSetGoal(chooseGoal)
+    //   );
+    //   await getStudentSelectedGoal();
+    //   setIsLoading(false);
+    //   setchangeYourCategoryBottomsheetVisible(false);
+    // } catch (error) {
+    //   console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
+    //   if (error.response.status === 401) {
+    //     navigation.reset({
+    //       index: 0,
+    //       routes: [{ name: "Login" }],
+    //     });
+    //     AsyncStorage.removeItem("accessToken");
+    //   }
+    // }
+    SetGoalChangeConfirmationBottomSheetVisible(true)
+    setSelectedGoalAfterConfirmation(createPayloadForSetGoal(chooseGoal));
+    // setchangeYourCategoryBottomsheetVisible(false)
   };
 
   const getStudentSelectedGoal = async () => {
@@ -107,12 +116,43 @@ const ReferandearnBottomsheet = (props) => {
         const subjects = response.data.selectedGoals[0].exams[0].subjects;
         subjects.sort((a, b) => a.displaySequence - b.displaySequence);
         dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
-        AsyncStorage.setItem("selectedGoals",JSON.stringify(response.data.selectedGoals));
+        AsyncStorage.setItem(
+          "selectedGoals",
+          JSON.stringify(response.data.selectedGoals)
+        );
       })
       .catch((error) => {
         console.log("finalselectedgoalbystudent", error);
       });
   };
+
+  const changeGoalAfterConfirmation = async (isChangedGoal) => {
+    if (isChangedGoal) {
+      try {
+        setIsLoading(true);
+        // setGetIndex(i);
+        const accessToken = await AsyncStorage.getItem("accessToken");
+        await saveGoalsByStudent(
+          accessToken,
+          selectedGoalAfterConfirmation
+        );
+        await getStudentSelectedGoal();
+        setIsLoading(false);
+        setchangeYourCategoryBottomsheetVisible(false);
+        SetGoalChangeConfirmationBottomSheetVisible(false)
+      } catch (error) {
+        console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
+      }
+    }
+  };
+
 
   return (
     <View style={styles.container}>
@@ -179,7 +219,7 @@ const ReferandearnBottomsheet = (props) => {
                   >
                     {ele.displayValue}
                   </Text>
-                  {ele.exams.map((item, i) => (
+                  {ele.exams.map((item,i) => (
                     <View key={i}>
                       <CommonButton
                         title={item.displayValue}
@@ -230,6 +270,17 @@ const ReferandearnBottomsheet = (props) => {
           </View>
         </View>
       </Modal>
+      <GoalChangeConfirmationBottomSheet
+        SetGoalChangeConfirmationBottomSheetVisible={
+          SetGoalChangeConfirmationBottomSheetVisible
+        }
+        GoalChangeConfirmationBottomSheetVisible={
+          GoalChangeConfirmationBottomSheetVisible
+        }
+        // selectedGoalConfirmation={selectedGoalConfirmation}
+        changeGoalAfterConfirmation={changeGoalAfterConfirmation}
+        setchangeYourCategoryBottomsheetVisible={setchangeYourCategoryBottomsheetVisible}
+      />
     </View>
   );
 };
@@ -252,8 +303,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   bottomSheetContent: {
-    maxHeight:500,
-    height: 'auto',
+    maxHeight: 500,
+    height: "auto",
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
   },

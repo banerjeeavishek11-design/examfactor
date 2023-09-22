@@ -12,7 +12,6 @@ import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { useNavigation } from "@react-navigation/native";
-import LinearGradient from "react-native-linear-gradient";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   ReferandearnBottomsheet,
@@ -24,22 +23,24 @@ import {
 import { getMyProfile } from "../../services/myProfileService";
 import { useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
+import { logout } from "react-native-app-auth";
 
 const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();
   const navigation = useNavigation();
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
     React.useState(false);
-    const [
-      coinRedemptionBottomSheetVisible,
-      setCoinRedemptionBottomSheetVisible,
-    ] = useState(false);
+  const [
+    coinRedemptionBottomSheetVisible,
+    setCoinRedemptionBottomSheetVisible,
+  ] = useState(false);
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   const [profile, setprofile] = useState();
   const [planOptions, setPlansOptions] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
-  useState(false);
+    useState(false);
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
@@ -49,7 +50,7 @@ const SidebarUnAuthed = (props) => {
   );
   useEffect(() => {
     getMyProfileDetails();
-    loadPlans()
+    loadPlans();
   }, []);
 
   const closeDrawer = () => {
@@ -57,7 +58,7 @@ const SidebarUnAuthed = (props) => {
   };
 
   const goToProfileDetailsScreen = () => {
-    navigation.navigate("ProfileDetails",{profile});
+    navigation.navigate("ProfileDetails", { profile });
   };
 
   // const goToSupportScreen = () => {
@@ -68,18 +69,31 @@ const SidebarUnAuthed = (props) => {
     // navigation.navigate('AppGuideScreen')
   };
 
-  const logout = async () => {
-    try {
-      // Remove the accessToken from AsyncStorage
-      await AsyncStorage.removeItem("accessToken");
-      console.log("Logged out successfully.");
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "Login" }],
-      });
-    } catch (error) {
-      console.log("Error logging out:", error);
-    }
+  // const logOut = async () => {
+  //   try {
+  //     // Remove the accessToken from AsyncStorage
+  //     await AsyncStorage.removeItem("accessToken");
+  //     console.log("Logged out successfully.");
+  //     navigation.reset({
+  //       index: 0,
+  //       routes: [{ name: "Login" }],
+  //     });
+  //   } catch (error) {
+  //     console.log("Error logging out:", error);
+  //   }
+  // };
+
+  const config = {
+    issuer: "https://identity.dev.examfactor.co/realms/exam-factor",
+  };
+
+  const logOut = async () => {
+    const idToken = await AsyncStorage.getItem("idToken");
+    console.log('idTokenfromlogout',idToken)
+    const result = await logout(config, {
+      idToken:idToken,
+      postLogoutRedirectUrl: "examfactor://home",
+    });
   };
 
   const getMyProfileDetails = async () => {
@@ -574,7 +588,7 @@ const SidebarUnAuthed = (props) => {
             </View>
           </View>
         </TouchableOpacity> */}
-{/* 
+        {/* 
         <TouchableOpacity
           style={[
             Layout.fullWidth,
@@ -631,7 +645,7 @@ const SidebarUnAuthed = (props) => {
             </View>
           </View>
         </TouchableOpacity> */}
-        <TouchableOpacity style={{ marginTop: "10%" }} onPress={logout}>
+        <TouchableOpacity style={{ marginTop: "10%" }} onPress={logOut}>
           <Text
             style={[
               Fonts.fontSizeLarge,
@@ -681,16 +695,16 @@ const SidebarUnAuthed = (props) => {
           APP VERSION 1.2.43432{" "}
         </Text>
         <CoinRedemptionBottomSheet
-        setCoinRedemptionBottomSheetVisible={
-          setCoinRedemptionBottomSheetVisible
-        }
-        coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
-      />
-       <MakepaymentBottomSheet
-        setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
-        makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
-        keyFeature={"PRACTICE"}
-      />
+          setCoinRedemptionBottomSheetVisible={
+            setCoinRedemptionBottomSheetVisible
+          }
+          coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
+        />
+        <MakepaymentBottomSheet
+          setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
+          makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
+          keyFeature={"PRACTICE"}
+        />
       </DrawerContentScrollView>
     </View>
   );

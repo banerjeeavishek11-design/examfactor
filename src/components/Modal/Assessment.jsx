@@ -14,7 +14,7 @@ import { Colors, Opacity } from "../../theme/Variables";
 import { useNavigation } from "@react-navigation/native";
 import { useRoute } from "@react-navigation/native";
 import { sampleQuestion } from "./SampleQuestions";
-import Timer from "../Timer/Timer";
+// import Timer from "../Timer/Timer";
 import Cross from "react-native-vector-icons/AntDesign";
 import Downarrow from "react-native-vector-icons/FontAwesome";
 import Tripledot from "react-native-vector-icons/Entypo";
@@ -35,7 +35,7 @@ import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 // import MathJax from "react-native-mathjax";
 
 import { Button, Snackbar } from "react-native-paper";
-import { PrimaryGradient, MathJax } from "../../components";
+import { PrimaryGradient, MathJax, Timer } from "../../components";
 
 let sectionId;
 // let allSectionsQuestions = []
@@ -46,8 +46,8 @@ const Questions = (props) => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const route = useRoute();
-  // const { assessmentId, assessmentName,productId } = route.params;
-  const { modalVisible, assessmentId, productId } = props;
+  const { assessmentId, assessmentName, productId } = route.params;
+  // const { modalVisible, assessmentId, productId } = props;
   const [selected, setSelected] = useState(null);
   const [sectionIndex, setSectionIndex] = useState(0);
   const [sectionQustions, setSectionQuestions] = useState();
@@ -65,6 +65,7 @@ const Questions = (props) => {
   const [scrollViewHeight, setScrollViewHeight] = useState(0);
   const [submittedManually, setSubmittedManually] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   const mmlOptions = {
     styles: {
@@ -148,12 +149,15 @@ const Questions = (props) => {
 
   //getSectionQuestionsApi
   const getAssessmentInstructionById = async () => {
+    setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
       .then((res) => {
         setAssessmentInstruction(res.data.assessmentSections);
+        setIsLoading(false);
       })
       .catch((error) => {
+        setIsLoading(true);
         console.log("assessmentInstructionError", error);
         if (error.response.status === 401) {
           navigation.reset({
@@ -270,30 +274,6 @@ const Questions = (props) => {
     setQuestionGridBottomSheet(false);
   };
 
-  // const goToFinishTestSuccessScreen = async () => {
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   allSectionAnswers.push(questionAfterAddProperty);
-  //   let submitBody = {
-  //     sectionAnswers: allSectionAnswers,
-  //   };
-  //   await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
-  //     .then((res) => {
-  //       dispatch(storeAssessmentSubmitData(res.data));
-  //       navigation.navigate("FinishTestSuccess");
-  //       allSectionAnswers = [];
-  //     })
-  //     .catch((error) => {
-  //       if (error.response.status === 401) {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: "Login" }],
-  //         });
-  //         AsyncStorage.removeItem("accessToken");
-  //       }
-  //       console.log("submitAssessment", error);
-  //     });
-  // };
-
   const goToFinishTestSuccessScreen = async () => {
     if (!submittedManually) {
       setSubmitting(true);
@@ -309,6 +289,7 @@ const Questions = (props) => {
           // console.log('afterSubmit',res.data)
           navigation.navigate("FinishTestSuccess");
           allSectionAnswers = [];
+          setFinishAssessmentBottomSheet(false);
         })
         .catch((error) => {
           setSubmitting(false);
@@ -326,46 +307,51 @@ const Questions = (props) => {
 
   const questionContent = allQuestionsContent();
   return (
-    <Modal visible={modalVisible}>
-      <View style={styles.container}>
-        <View
-          style={[
-            Layout.row,
-            Layout.justifyContentBetween,
-            Layout.alignItemsCenter,
-            Layout.paddingForFullScreen,
-            { paddingBottom: 0 },
-          ]}
-        >
-          <Cross
-            name="close"
-            color={"gray"}
-            size={28}
-            onPress={goToInstructionsScreen}
-          />
+    // <Modal visible={modalVisible}>
+    <View style={styles.container}>
+      {isLoading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator size="large" color="white" />
+        </View>
+      ) : (
+        <View>
           <View
             style={[
-              Layout.alignItemsCenter,
-              Layout.justifyContentBetween,
               Layout.row,
-              {
-                width: "57%",
-                height: "auto",
-                backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-                borderRadius: 16,
-                padding: 8,
-              },
+              Layout.justifyContentBetween,
+              Layout.alignItemsCenter,
+              Layout.paddingForFullScreen,
+              { paddingBottom: 0 },
             ]}
           >
-            {assessmentInstruction && assessmentInstruction.length && (
-              <Timer
-                totalDuration={
-                  +assessmentInstruction[sectionIndex].timeDuration
-                }
-                goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
-              />
-            )}
-            <View>
+            <Cross
+              name="close"
+              color={"gray"}
+              size={28}
+              onPress={goToInstructionsScreen}
+            />
+            <View
+              style={[
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                Layout.row,
+                {
+                  width: "57%",
+                  height: "auto",
+                  backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                  borderRadius: 16,
+                  padding: 8,
+                },
+              ]}
+            >
+              {assessmentInstruction && assessmentInstruction.length ? (
+                <Timer
+                  totalDuration={
+                    assessmentInstruction[sectionIndex]?.timeDuration
+                  }
+                  goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
+                />
+              ) : null}
               <TouchableOpacity
                 onPress={() => setFinishAssessmentBottomSheet(true)}
               >
@@ -383,250 +369,274 @@ const Questions = (props) => {
               </TouchableOpacity>
             </View>
           </View>
-        </View>
 
-        {assessmentInstruction?.map((ele, i) => (
-          <View key={i}>
-            <Text
-              style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                Layout.paddingForFullScreen,
-                {
-                  color: Colors.white,
-                  marginTop: "8%",
-                  paddingTop: 0,
-                  paddingBottom: 0,
-                  opacity: Opacity.opacity,
-                },
-              ]}
-            >
-              {ele.sectionName}
-            </Text>
-            <View
-              style={[
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                Layout.paddingForFullScreen,
-                { marginTop: "2%", paddingTop: 0, paddingBottom: 0 },
-              ]}
-            >
-              <TouchableOpacity onPress={openQuestionGridBottomSheet}>
-                <View style={[Layout.row]}>
+          {assessmentInstruction?.map((ele, i) => (
+            <View key={i}>
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  Layout.paddingForFullScreen,
+                  {
+                    color: Colors.white,
+                    marginTop: "8%",
+                    paddingTop: 0,
+                    paddingBottom: 0,
+                    opacity: Opacity.opacity,
+                  },
+                ]}
+              >
+                {ele.sectionName}
+              </Text>
+              <View
+                style={[
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  Layout.paddingForFullScreen,
+                  { marginTop: "2%", paddingTop: 0, paddingBottom: 0 },
+                ]}
+              >
+                <TouchableOpacity onPress={openQuestionGridBottomSheet}>
+                  <View style={[Layout.row]}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightRegular,
+                        { color: "#27D4FA" },
+                      ]}
+                    >
+                      Section {ele.sectionName} - Question{" "}
+                      {currentQuestionIndex + 1}/
+                      {sectionQustions && sectionQustions.length}
+                    </Text>
+                    <Downarrow
+                      name="angle-down"
+                      color={"#27D4FA"}
+                      size={20}
+                      style={{ marginLeft: "3%", top: -3 }}
+                    />
+                  </View>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  onPress={() => setbookmarkAndReportBottomSheet(true)}
+                >
+                  <Tripledot
+                    name="dots-three-vertical"
+                    color={"#FFFFFF"}
+                    size={20}
+                  />
+                </TouchableOpacity>
+              </View>
+              <View
+                style={[
+                  Layout.row,
+                  Layout.paddingForFullScreen,
+                  {
+                    margin: 12,
+                    marginLeft: 0,
+                    paddingTop: 0,
+                    paddingBottom: 0,
+                  },
+                ]}
+              >
+                <View
+                  style={[
+                    Layout.alignItemsCenter,
+                    {
+                      width: "22%",
+                      height: 25,
+                      backgroundColor:
+                        Colors.categoryScreenbuttonBackgroundColor,
+                      borderRadius: 8,
+                      padding: 5,
+                    },
+                  ]}
+                >
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
-                      Fonts.fontWeightRegular,
-                      { color: "#27D4FA" },
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.white,
+                        opacity: Opacity.opacity,
+                        top: -1,
+                      },
                     ]}
                   >
-                    Section {ele.sectionName} - Question{" "}
-                    {currentQuestionIndex + 1}/
-                    {sectionQustions && sectionQustions.length}
+                    + {ele.positive} mark
                   </Text>
-                  <Downarrow
-                    name="angle-down"
-                    color={"#27D4FA"}
-                    size={20}
-                    style={{ marginLeft: "3%", top: -3 }}
-                  />
                 </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                onPress={() => setbookmarkAndReportBottomSheet(true)}
-              >
-                <Tripledot
-                  name="dots-three-vertical"
-                  color={"#FFFFFF"}
-                  size={20}
-                />
-              </TouchableOpacity>
-            </View>
-            <View
-              style={[
-                Layout.row,
-                Layout.paddingForFullScreen,
-                { margin: 12, marginLeft: 0, paddingTop: 0, paddingBottom: 0 },
-              ]}
-            >
-              <View
-                style={[
-                  Layout.alignItemsCenter,
-                  {
-                    width: "22%",
-                    height: 25,
-                    backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-                    borderRadius: 8,
-                    padding: 5,
-                  },
-                ]}
-              >
-                <Text
+                <View
                   style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity, top: -1 },
+                    Layout.alignItemsCenter,
+                    {
+                      width: "22%",
+                      height: 25,
+                      backgroundColor:
+                        Colors.categoryScreenbuttonBackgroundColor,
+                      borderRadius: 8,
+                      padding: 5,
+                      marginLeft: "2%",
+                    },
                   ]}
                 >
-                  + {ele.positive} mark
-                </Text>
-              </View>
-              <View
-                style={[
-                  Layout.alignItemsCenter,
-                  {
-                    width: "22%",
-                    height: 25,
-                    backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-                    borderRadius: 8,
-                    padding: 5,
-                    marginLeft: "2%",
-                  },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity, top: -1 },
-                  ]}
-                >
-                  - {ele.negative} mark
-                </Text>
-              </View>
-            </View>
-          </View>
-        ))}
-
-        <ScrollView
-          style={[
-            Layout.paddingForFullScreen,
-            { height: scrollViewHeight, paddingTop: 0, paddingBottom: "100%" },
-          ]}
-          overScrollMode="never"
-        >
-          {sectionQustions &&
-            questionContent &&
-            questionContent.map((qcon, index) => (
-              <View
-                key={index}
-                onLayout={(event) => handleContentLayout(event)}
-              >
-                {qcon.startsWith("https:") ? (
-                  <Image
-                    source={{ uri: qcon }}
-                    style={{
-                      width: "100%",
-                      height: 215,
-                      borderRadius: 12,
-                      backgroundColor: "white",
-                      padding: 3,
-                    }}
-                  />
-                ) : (
-                  <MathJax
-                    mathJaxOptions={mmlOptions}
-                    html={`<div>${qcon}</div>`}
-                    style={[mathjaxStyles.mathjaxContainer]}
-                  />
-                )}
-              </View>
-            ))}
-
-          {sectionQustions &&
-            sectionQustions.length > currentQuestionIndex &&
-            sectionQustions[currentQuestionIndex].optionChoices.map(
-              (item, index) => {
-                return (
-                  <TouchableOpacity
-                    key={index}
-                    onPress={() => handleClick(item.id)}
-                    style={{ marginTop: "0%" }}
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.white,
+                        opacity: Opacity.opacity,
+                        top: -1,
+                      },
+                    ]}
                   >
-                    <View
-                      style={[
-                        styles.SectionStyle,
-                        {
-                          borderColor: isRadioSelected(item.id)
-                            ? "#27D4FA"
-                            : "1px solid rgba(255, 255, 255, 0.2);",
-                        },
-                      ]}
+                    - {ele.negative} mark
+                  </Text>
+                </View>
+              </View>
+            </View>
+          ))}
+
+          <ScrollView
+            style={[
+              Layout.paddingForFullScreen,
+              {
+                height: scrollViewHeight,
+                paddingTop: 0,
+                paddingBottom: "100%",
+              },
+            ]}
+            overScrollMode="never"
+          >
+            {sectionQustions &&
+              questionContent &&
+              questionContent.map((qcon, index) => (
+                <View
+                  key={index}
+                  onLayout={(event) => handleContentLayout(event)}
+                >
+                  {qcon.startsWith("https:") ? (
+                    <Image
+                      source={{ uri: qcon }}
+                      style={{
+                        width: "100%",
+                        height: 215,
+                        borderRadius: 12,
+                        backgroundColor: "white",
+                        padding: 3,
+                      }}
+                    />
+                  ) : (
+                    <MathJax
+                      mathJaxOptions={mmlOptions}
+                      html={`<div>${qcon}</div>`}
+                      style={[mathjaxStyles.mathjaxContainer]}
+                    />
+                  )}
+                </View>
+              ))}
+
+            {sectionQustions &&
+              sectionQustions.length > currentQuestionIndex &&
+              sectionQustions[currentQuestionIndex].optionChoices.map(
+                (item, index) => {
+                  return (
+                    <TouchableOpacity
+                      key={index}
+                      onPress={() => handleClick(item.id)}
+                      style={{ marginTop: "0%" }}
                     >
-                      <View style={[Layout.rowHCenter]}>
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            {
-                              color: Colors.white,
-                              flex: 1,
-                              marginLeft: "5%",
-                            },
-                          ]}
-                        >
-                          {index === 0
-                            ? "A"
-                            : index === 1
-                            ? "B"
-                            : index === 2
-                            ? "C"
-                            : "D"}
-                        </Text>
-                        <View
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightSmall,
-                            {
-                              color: Colors.white,
-                              flex: 11,
-                            },
-                          ]}
-                        >
-                          <MathJax
-                            mathJaxOptions={mmlOptions}
-                            html={`<div>${item.answerChoiceContents[0].data}</div>`}
-                            style={[mathjaxStyles.mathjaxContainer]}
-                          />
+                      <View
+                        style={[
+                          styles.SectionStyle,
+                          {
+                            borderColor: isRadioSelected(item.id)
+                              ? "#27D4FA"
+                              : "1px solid rgba(255, 255, 255, 0.2);",
+                          },
+                        ]}
+                      >
+                        <View style={[Layout.rowHCenter]}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              {
+                                color: Colors.white,
+                                flex: 1,
+                                marginLeft: "5%",
+                              },
+                            ]}
+                          >
+                            {index === 0
+                              ? "A"
+                              : index === 1
+                              ? "B"
+                              : index === 2
+                              ? "C"
+                              : "D"}
+                          </Text>
+                          <View
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                flex: 11,
+                              },
+                            ]}
+                          >
+                            <MathJax
+                              mathJaxOptions={mmlOptions}
+                              html={`<div>${item.answerChoiceContents[0].data}</div>`}
+                              style={[mathjaxStyles.mathjaxContainer]}
+                            />
+                          </View>
                         </View>
                       </View>
-                    </View>
-                  </TouchableOpacity>
-                );
-              }
-            )}
-        </ScrollView>
+                    </TouchableOpacity>
+                  );
+                }
+              )}
+          </ScrollView>
 
-        <FinishAssessmentBottomSheet
-          finishAssessmentBottomSheet={finishAssessmentBottomSheet}
-          setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
-          goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
-          sectionQustions={sectionQustions}
-          sectionId={sectionId}
-          answers={answers}
-          assessmentId={assessmentId}
-          productId={productId}
-          setSubmittedManually={setSubmittedManually}
-          setSubmitting={setSubmitting}
-          submitting={submitting}
-        />
-        <QuestionGridBottomSheet
-          questionGridBottomSheet={questionGridBottomSheet}
-          setQuestionGridBottomSheet={setQuestionGridBottomSheet}
-          sectionQustions={sectionQustions}
-          currentQuestionIndex={currentQuestionIndex}
-          getSectionIndex={getSectionIndex}
-          openFrom={"assessment"}
-        />
-        <BookmarkAndReportBottomSheet
-          bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
-          setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
-          visible={visible}
-          setVisible={setVisible}
-        />
-
+          <FinishAssessmentBottomSheet
+            finishAssessmentBottomSheet={finishAssessmentBottomSheet}
+            setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
+            goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
+            sectionQustions={sectionQustions}
+            sectionId={sectionId}
+            answers={answers}
+            assessmentId={assessmentId}
+            productId={productId}
+            setSubmittedManually={setSubmittedManually}
+            setSubmitting={setSubmitting}
+            submitting={submitting}
+          />
+          <QuestionGridBottomSheet
+            questionGridBottomSheet={questionGridBottomSheet}
+            setQuestionGridBottomSheet={setQuestionGridBottomSheet}
+            sectionQustions={sectionQustions}
+            currentQuestionIndex={currentQuestionIndex}
+            getSectionIndex={getSectionIndex}
+            openFrom={"assessment"}
+          />
+          <BookmarkAndReportBottomSheet
+            bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
+            setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
+            visible={visible}
+            setVisible={setVisible}
+          />
+        </View>
+      )}
+      {isLoading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator size="large" color="white" />
+        </View>
+      ) : (
         <View style={{ flex: 1, justifyContent: "flex-end" }}>
           <View
             style={{
@@ -753,8 +763,9 @@ const Questions = (props) => {
             </View>
           </View>
         </View>
-      </View>
-    </Modal>
+      )}
+    </View>
+    // </Modal>
   );
 };
 export default Questions;
@@ -765,6 +776,12 @@ const styles = StyleSheet.create({
     width: "100%",
     backgroundColor: Colors.screenBackgroundColor,
     // padding: '4%'
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   header: {
     height: 50,

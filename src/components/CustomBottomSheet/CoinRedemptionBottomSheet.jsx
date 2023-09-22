@@ -42,8 +42,10 @@ const CoinRedemptionBottomsheet = (props) => {
   };
 
   const openAssessmentScreen = () => {
-    navigation.navigate("AssessmentTab");
     setCoinRedemptionBottomSheetVisible(false);
+    setTimeout(() => {
+      navigation.navigate("AssessmentTab");
+    },0);
   };
   return (
     <View style={styles.container}>

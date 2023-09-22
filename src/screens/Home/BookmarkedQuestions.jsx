@@ -6,15 +6,38 @@ import { useRoute, useNavigation } from "@react-navigation/native";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
 import Tripledot from "react-native-vector-icons/Entypo";
 import { ScrollView } from "react-native-gesture-handler";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { BookmarkQuestionsFilterBottomsheet } from "../../components";
+import { getChaptersWithTopics } from "../../services/filterChapterService";
 
 const BookmarkedQuestions = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const route = useRoute();
+  const { allBookmarkedQuestionsDetails } = route.params;
   const [
     bookmarkQuestionsFilterBottomsheetVisible,
     setBookmarkQuestionsFilterBottomsheetVisible,
   ] = useState(false);
+const [allChapterWithTopics,setAllChapterWithTopics] = useState([])
+
+
+  let subjectIdOfBookmarkSubject =
+    allBookmarkedQuestionsDetails[0]?.question.subjectCode;
+
+  const goToFilterScreen = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getChaptersWithTopics(accessToken, subjectIdOfBookmarkSubject)
+      .then((res) => {
+        // console.log(res.data.chapters);
+        setAllChapterWithTopics(res.data.chapters)
+        setBookmarkQuestionsFilterBottomsheetVisible(true);
+      })
+      .catch((error) => {
+        console.log("error_From_Chapter_Filter", error);
+      });
+  };
+
   return (
     <View style={[Layout.container]}>
       <View style={[Layout.paddingForFullScreen, { paddingBottom: "10%" }]}>
@@ -47,258 +70,15 @@ const BookmarkedQuestions = () => {
                   { color: Colors.streakTextColor, marginLeft: "2%" },
                 ]}
               >
-                Bookmarked Questions (Physics)
+                Bookmarked Questions
               </Text>
             </View>
           </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => setBookmarkQuestionsFilterBottomsheetVisible(true)}
-          >
-            {/* <Image
-                            style={{ width: 7, height: 11, tintColor: Colors.streakTextColor, top: -1 }}
-                            source={Images.header.backArrow}
-                            resizeMode={'contain'}
-                        /> */}
+          <TouchableOpacity onPress={goToFilterScreen}>
             <FontAwesome name="sliders" color={"#fff"} size={20} />
           </TouchableOpacity>
         </View>
         <ScrollView>
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.paddingForCard,
-              Layout.autoHeight,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                borderRadius: 16,
-                marginBottom: "4%",
-              },
-            ]}
-          >
-            <View style={[Layout.row, Layout.justifyContentBetween]}>
-              <Text style={[{ color: Colors.white }]}>1.</Text>
-              <View style={{ width: "85%" }}>
-                <Text style={[{ color: Colors.white }]}>
-                  A block of mass 2 kg is moving with a speed of 5 m/s on a
-                  frictionless surface. It collides with a stationary block of
-                  mass 3 kg. After the collision, the two blocks stick together.
-                  What is their common velocity?
-                </Text>
-                <TouchableOpacity
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { width: "80%", marginTop: "4%" },
-                  ]}
-                  onPress={() => navigation.navigate("ReportScreen")}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.buttonTextColor },
-                    ]}
-                  >
-                    View Solution
-                  </Text>
-                  <Image
-                    style={{
-                      width: 7,
-                      height: 9,
-                      marginLeft: "3%",
-                      top: "-1.5",
-                    }}
-                    source={Images.assessment.seeAllArrow}
-                    resizeMode={"contain"}
-                  />
-                </TouchableOpacity>
-              </View>
-              <TouchableOpacity>
-                <Tripledot
-                  name="dots-three-vertical"
-                  color={"#FFFFFF"}
-                  size={20}
-                />
-              </TouchableOpacity>
-            </View>
-          </View>
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.paddingForCard,
-              Layout.autoHeight,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                borderRadius: 16,
-                marginBottom: "4%",
-              },
-            ]}
-          >
-            <View style={[Layout.row, Layout.justifyContentBetween]}>
-              <Text style={[{ color: Colors.white }]}>1.</Text>
-              <View style={{ width: "85%" }}>
-                <Text style={[{ color: Colors.white }]}>
-                  A block of mass 2 kg is moving with a speed of 5 m/s on a
-                  frictionless surface. It collides with a stationary block of
-                  mass 3 kg. After the collision, the two blocks stick together.
-                  What is their common velocity?
-                </Text>
-                <TouchableOpacity
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { width: "80%", marginTop: "4%" },
-                  ]}
-                  onPress={() => navigation.navigate("ReportScreen")}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.buttonTextColor },
-                    ]}
-                  >
-                    View Solution
-                  </Text>
-                  <Image
-                    style={{
-                      width: 7,
-                      height: 9,
-                      marginLeft: "3%",
-                      top: "-1.5",
-                    }}
-                    source={Images.assessment.seeAllArrow}
-                    resizeMode={"contain"}
-                  />
-                </TouchableOpacity>
-              </View>
-              <TouchableOpacity>
-                <Tripledot
-                  name="dots-three-vertical"
-                  color={"#FFFFFF"}
-                  size={20}
-                />
-              </TouchableOpacity>
-            </View>
-          </View>
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.paddingForCard,
-              Layout.autoHeight,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                borderRadius: 16,
-                marginBottom: "4%",
-              },
-            ]}
-          >
-            <View style={[Layout.row, Layout.justifyContentBetween]}>
-              <Text style={[{ color: Colors.white }]}>1.</Text>
-              <View style={{ width: "85%" }}>
-                <Text style={[{ color: Colors.white }]}>
-                  A block of mass 2 kg is moving with a speed of 5 m/s on a
-                  frictionless surface. It collides with a stationary block of
-                  mass 3 kg. After the collision, the two blocks stick together.
-                  What is their common velocity?
-                </Text>
-                <TouchableOpacity
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { width: "80%", marginTop: "4%" },
-                  ]}
-                  onPress={() => navigation.navigate("ReportScreen")}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.buttonTextColor },
-                    ]}
-                  >
-                    View Solution
-                  </Text>
-                  <Image
-                    style={{
-                      width: 7,
-                      height: 9,
-                      marginLeft: "3%",
-                      top: "-1.5",
-                    }}
-                    source={Images.assessment.seeAllArrow}
-                    resizeMode={"contain"}
-                  />
-                </TouchableOpacity>
-              </View>
-              <TouchableOpacity>
-                <Tripledot
-                  name="dots-three-vertical"
-                  color={"#FFFFFF"}
-                  size={20}
-                />
-              </TouchableOpacity>
-            </View>
-          </View>
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.paddingForCard,
-              Layout.autoHeight,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                borderRadius: 16,
-                marginBottom: "4%",
-              },
-            ]}
-          >
-            <View style={[Layout.row, Layout.justifyContentBetween]}>
-              <Text style={[{ color: Colors.white }]}>1.</Text>
-              <View style={{ width: "85%" }}>
-                <Text style={[{ color: Colors.white }]}>
-                  A block of mass 2 kg is moving with a speed of 5 m/s on a
-                  frictionless surface. It collides with a stationary block of
-                  mass 3 kg. After the collision, the two blocks stick together.
-                  What is their common velocity?
-                </Text>
-                <TouchableOpacity
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { width: "80%", marginTop: "4%" },
-                  ]}
-                  onPress={() => navigation.navigate("ReportScreen")}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.buttonTextColor },
-                    ]}
-                  >
-                    View Solution
-                  </Text>
-                  <Image
-                    style={{
-                      width: 7,
-                      height: 9,
-                      marginLeft: "3%",
-                      top: "-1.5",
-                    }}
-                    source={Images.assessment.seeAllArrow}
-                    resizeMode={"contain"}
-                  />
-                </TouchableOpacity>
-              </View>
-              <TouchableOpacity>
-                <Tripledot
-                  name="dots-three-vertical"
-                  color={"#FFFFFF"}
-                  size={20}
-                />
-              </TouchableOpacity>
-            </View>
-          </View>
           <View
             style={[
               Layout.fullWidth,
@@ -367,6 +147,8 @@ const BookmarkedQuestions = () => {
         bookmarkQuestionsFilterBottomsheetVisible={
           bookmarkQuestionsFilterBottomsheetVisible
         }
+        
+        allChapterWithTopics={allChapterWithTopics}
       />
     </View>
   );

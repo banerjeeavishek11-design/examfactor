@@ -9,17 +9,19 @@ import Progressbar from "../Progressbar/Progressbar";
 const SubjectPreparednessCard = ({ item }) => {
   const navigation = useNavigation();
   const { Layout, Images, Fonts } = useTheme();
+
   const handleImproveScore = () => {
     navigation.navigate("ChapterWisePreparation", {
       subjectCode: item.subjectCode,
     });
   };
+  
   return (
     <View
       style={[
         styles.subjectAchieveScoreView,
         // Layout.fullWidth,
-        { height: 300, width: "92%" },
+        { height: 300, width: "100%" },
       ]}
     >
       <Text

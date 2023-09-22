@@ -141,6 +141,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
   const {
     setBookmarkQuestionsFilterBottomsheetVisible,
     bookmarkQuestionsFilterBottomsheetVisible,
+    allChapterWithTopics,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const [checkedItems, setCheckedItems] = useState([]);
@@ -149,35 +150,13 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
     setBookmarkQuestionsFilterBottomsheetVisible(false);
   };
 
+  // console.log("allChapterWithTopics", allChapterWithTopics);
+
   const handleToggle = (index) => {
     const updatedCheckedItems = [...checkedItems];
     updatedCheckedItems[index] = !updatedCheckedItems[index];
     setCheckedItems(updatedCheckedItems);
-    const selectedTopic = topics[index].title;
   };
-
-  const topics = [
-    {
-      title: "Drift of electrons & origin of resistance",
-      checked: checkedItems[0],
-    },
-    {
-      title: "Electric current and voltage",
-      checked: checkedItems[1],
-    },
-    {
-      title: "Resistivity, and Ohm's law",
-      checked: checkedItems[2],
-    },
-    {
-      title: "Electric power and DC circuits",
-      checked: checkedItems[3],
-    },
-    {
-      title: "Combination of cells",
-      checked: checkedItems[4],
-    },
-  ];
 
   return (
     <View style={styles.container}>
@@ -223,56 +202,64 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
               </Text>
             </View>
             <ScrollView showsVerticalScrollIndicator={false}>
-              <View
-                style={[
-                  Layout.fullWidth,
-                  Layout.paddingForCard,
-                  Layout.autoHeight,
-                  {
-                    backgroundColor: Colors.CardBackgroundColor,
-                    borderRadius: 14,
-                    marginTop: "5%",
-                  },
-                ]}
-              >
-                {topics.map((topic, index) => (
+              <View>
+                {allChapterWithTopics?.map((item, index) => (
                   <View
-                    key={index}
                     style={[
-                      Layout.row,
-                      Layout.alignItemsCenter,
-                      Layout.justifyContentBetween,
-                      { width: "99%" },
+                      Layout.fullWidth,
+                      Layout.paddingForCard,
+                      Layout.autoHeight,
+                      {
+                        backgroundColor: Colors.CardBackgroundColor,
+                        borderRadius: 14,
+                        marginTop: "5%",
+                      },
                     ]}
                   >
                     <Text
                       style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.streakTextColor },
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white },
                       ]}
                     >
-                      {topic.title}
+                      {item.chapterDesc}
                     </Text>
-                    <TouchableOpacity
-                      onPress={() => handleToggle(index)}
-                      activeOpacity={0.8}
-                    >
+                    {item.topics.map((topic, index) => (
                       <View
+                        key={index}
                         style={[
-                          styles.checkbox,
-                          topic.checked && styles.checkboxChecked,
+                          Layout.row,
+                          Layout.alignItemsCenter,
+                          Layout.justifyContentBetween,
+                          { width: "99%" },
                         ]}
                       >
-                        {topic.checked && (
-                          <Ionicons
-                            name="checkmark-outline"
-                            size={18}
-                            color="white"
-                          />
-                        )}
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.streakTextColor },
+                          ]}
+                        >
+                          {topic.topicDesc}
+                        </Text>
+                        <TouchableOpacity
+                          onPress={() => handleToggle(index)}
+                          activeOpacity={0.8}
+                        >
+                          <View style={[styles.checkbox]}>
+                            {topic.checked && (
+                              <Ionicons
+                                name="checkmark-outline"
+                                size={18}
+                                color="white"
+                              />
+                            )}
+                          </View>
+                        </TouchableOpacity>
                       </View>
-                    </TouchableOpacity>
+                    ))}
                   </View>
                 ))}
               </View>

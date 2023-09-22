@@ -14,6 +14,7 @@ import InstaStory from "react-native-insta-story";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Colors } from "../../theme/Variables";
 import { useSelector } from "react-redux";
+import { useNavigation } from "@react-navigation/native";
 import { storyList } from "../../services/storyService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useIsFocused } from "@react-navigation/native";
@@ -183,6 +184,7 @@ const avatars = [
 
 const NewStory = ({ refresh }) => {
   // const isFocused = useIsFocused();
+  const navigation = useNavigation();
   const [seenStories, setSeenStories] = useState(new Set());
   const [allStoriesSeen, setAllStoriesSeen] = useState(false);
   const [story, setStory] = useState([]);
@@ -213,11 +215,11 @@ const NewStory = ({ refresh }) => {
     } catch (error) {
       console.log("story list error", error);
       if (error.response.status === 401) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Login" }],
-        });
-        AsyncStorage.removeItem("accessToken");
+        // navigation.reset({
+        //   index: 0,
+        //   routes: [{ name: "Login" }],
+        // });
+        // AsyncStorage.removeItem("accessToken");
         setLoader(false);
       } else notifyMessage("Something went wrong whule fetching stories");
     }

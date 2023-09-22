@@ -40,6 +40,7 @@ import LinearGradient from "react-native-linear-gradient";
 import { getDayStreak } from "../../services/streakService";
 import { useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
+import { subjectPreparednessList } from "../../services/subjectPreparednessService";
 
 const Home = () => {
   const progressPercentage = 20;
@@ -80,11 +81,12 @@ const Home = () => {
   //   (state) => state.allSubscriptionPlan.subscriptionPlanContainer
   // );
 
-// console.log('getPlanRedux',getPlanRedux)
+  // console.log('getPlanRedux',getPlanRedux)
 
   const [refreshing, setRefreshing] = React.useState(false);
   const [planOptions, setPlansOptions] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [subjectData, setSubjectData] = React.useState([]);
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
@@ -96,7 +98,7 @@ const Home = () => {
   useEffect(() => {
     getCouponDetailsByToken();
     getDayStreakDetailsByToken();
-    loadPlans()
+    loadPlans();
   }, []);
 
   useEffect(() => {
@@ -140,9 +142,23 @@ const Home = () => {
   const goToCouponsDetailsScreen = (couponCode) => {
     navigation.navigate("CouponsDetails", { couponCode });
   };
-  // const goToSubjectInsightsScreen = () => {
-  //   navigation.navigate("SubjectInsights");
-  // };
+
+  const goToSubjectInsightsScreen = async () => {
+    // const accessToken = await AsyncStorage.getItem("accessToken");
+    // await subjectPreparednessList(accessToken)
+    //   .then((res) => {
+    //     // const modData = addDisplaySeq(res?.data);
+    //   let displaySequenceData =  res.data.sort((a, b) => a.displaySequence - b.displaySequence);
+    //     setSubjectData(displaySequenceData);
+    //     console.log("subjectData", subjectData);
+    //   })
+    //   .catch((error) => {
+    //     console.log("SubjectInsightserror", error);
+    //   });
+    navigation.navigate("SubjectInsights");
+  };
+
+
 
   const getCouponDetailsByToken = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
@@ -209,7 +225,7 @@ const Home = () => {
           };
         })
       );
-      console.log("product price", planOptions);
+      // console.log("product price", planOptions);
       setLoading(false);
     } catch (error) {
       console.log("product list error", error);
@@ -227,13 +243,9 @@ const Home = () => {
     }
   };
 
-
   const openMakePaymentBottomSheet = () => {
     setmakePaymentBottomSheetVisible(true);
   };
-
-
-
 
   return (
     <View style={[Layout.container]}>
@@ -314,7 +326,7 @@ const Home = () => {
             >
               SUBJECT LEVEL PREPAREDNESS
             </Text>
-            {/* <TouchableOpacity onPress={goToSubjectInsightsScreen}>
+            <TouchableOpacity onPress={goToSubjectInsightsScreen}>
               <View
                 style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
               >
@@ -333,7 +345,7 @@ const Home = () => {
                   resizeMode="contain"
                 />
               </View>
-            </TouchableOpacity> */}
+            </TouchableOpacity>
           </View>
           <View>
             <SubjectPreparednessCarousel refresh={refreshing} />
