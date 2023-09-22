@@ -967,7 +967,9 @@ const Home = () => {
             </TouchableOpacity> */}
           </View>
 
-          <View style={{ marginTop: "2%" }}>{/* <Blogscarousel /> */}</View>
+          <View style={{ marginTop: "2%" }}>
+            <Blogscarousel />
+          </View>
           <Text
             style={[
               Fonts.fontSizeTiny,
