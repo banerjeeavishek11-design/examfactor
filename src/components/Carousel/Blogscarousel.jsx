@@ -45,7 +45,7 @@ const CarouselCards = () => {
         }}
         horizontal
         showsHorizontalScrollIndicator={false}
-        keyExtractor={(item) => item.carouselId}
+        keyExtractor={(item) => item.id}
         pagingEnabled
         onMomentumScrollEnd={(event) => {
           const newIndex = Math.round(
@@ -139,6 +139,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.29,
     shadowRadius: 4.65,
     elevation: 7,
+    width: "100%",
   },
   header: {
     color: "#222",
@@ -161,9 +162,6 @@ const styles = StyleSheet.create({
   },
   backgroundImage: {
     resizeMode: "cover",
-  },
-  container: {
-    width: "100%",
   },
   pagination: {
     flexDirection: "row",
