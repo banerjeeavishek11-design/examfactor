@@ -21,6 +21,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
 import { setSelectedCoupon } from "../../store/coupons";
 import { showPlan } from "../../store/allSubscriptionPlan";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const MakePaymentBottomSheet = (props) => {
   const navigation = useNavigation();
@@ -87,6 +88,7 @@ const MakePaymentBottomSheet = (props) => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
+        notifyMessage("Token Expired");
       } else {
         notifyMessage("Something went wrong while fetching prices");
         setmakePaymentBottomSheetVisible(false);
@@ -251,7 +253,6 @@ const MakePaymentBottomSheet = (props) => {
                         },
                       ]}
                     >
-                      
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -269,9 +270,7 @@ const MakePaymentBottomSheet = (props) => {
                   ) : null}
                 </ScrollView>
                 {planOptions?.length ? (
-                  <View
-                  style={{flex:1,justifyContent:"flex-end"}}
-                  >
+                  <View style={{ flex: 1, justifyContent: "flex-end" }}>
                     <TouchableOpacity onPress={handleMakePayment}>
                       <PrimaryGradient styleProp={[styles.button]}>
                         <Text

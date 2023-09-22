@@ -22,6 +22,7 @@ import { Divider } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { verifyAnswer } from "../../services/practiceService";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const ReferandearnBottomsheet = (props) => {
   const {
@@ -86,18 +87,11 @@ const ReferandearnBottomsheet = (props) => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoader(false);
+        notifyMessage("Token Expired");
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();
       }
-    }
-  };
-
-  const notifyMessage = (msg) => {
-    if (Platform.OS === "android") {
-      ToastAndroid.show(msg, ToastAndroid.SHORT);
-    } else {
-      AlertIOS.alert(msg);
     }
   };
 

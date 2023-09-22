@@ -21,6 +21,7 @@ import {
   saveOrdersAfterPay,
   savePurchaseProduct,
 } from "../../services/orderService";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const PaynowAfterEnroll = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -66,6 +67,9 @@ const PaynowAfterEnroll = () => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching product details");
         }
       });
   };
@@ -85,6 +89,9 @@ const PaynowAfterEnroll = () => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while saving order");
         }
       });
   };
@@ -350,25 +357,25 @@ const PaynowAfterEnroll = () => {
               >
                 <View>
                   <View style={[Layout.row, Layout.alignItemsCenter]}>
-                      <TouchableOpacity
-                        onPress={() => handleToggle()}
-                        activeOpacity={0.8}
+                    <TouchableOpacity
+                      onPress={() => handleToggle()}
+                      activeOpacity={0.8}
+                    >
+                      <View
+                        style={[
+                          styles.checkbox,
+                          isChecked && styles.checkboxChecked,
+                        ]}
                       >
-                        <View
-                          style={[
-                            styles.checkbox,
-                            isChecked && styles.checkboxChecked,
-                          ]}
-                        >
-                          {isChecked && (
-                            <Ionicons
-                              name="checkmark-outline"
-                              size={18}
-                              color="black"
-                            />
-                          )}
-                        </View>
-                      </TouchableOpacity>
+                        {isChecked && (
+                          <Ionicons
+                            name="checkmark-outline"
+                            size={18}
+                            color="black"
+                          />
+                        )}
+                      </View>
+                    </TouchableOpacity>
                     <Text
                       style={[
                         Fonts.fontSizeTiny,

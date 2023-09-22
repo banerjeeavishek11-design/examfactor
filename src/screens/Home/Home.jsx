@@ -3,7 +3,6 @@ import {
   Text,
   View,
   StatusBar,
-  Dimensions,
   TouchableOpacity,
   ScrollView,
   Image,
@@ -20,8 +19,6 @@ import {
   SubjectDetailsCarousel,
   TestimonialsCarousel,
   Blogscarousel,
-  Concentrix,
-  Progressbar,
   NewStory,
   ReferandearnBottomsheet,
   ChangeYourCategoryBottomSheet,
@@ -41,6 +38,7 @@ import { getDayStreak } from "../../services/streakService";
 import { useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
 import { subjectPreparednessList } from "../../services/subjectPreparednessService";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const Home = () => {
   const progressPercentage = 20;
@@ -174,6 +172,9 @@ const Home = () => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching coupon details");
         }
       });
   };
@@ -192,6 +193,9 @@ const Home = () => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching day streak");
         }
       });
   };
@@ -236,6 +240,7 @@ const Home = () => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
+        notifyMessage("Token Expired");
       } else {
         notifyMessage("Something went wrong while fetching prices");
         setmakePaymentBottomSheetVisible(false);

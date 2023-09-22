@@ -889,6 +889,7 @@ import { getProductsData } from "../../services/productService";
 import { showProductsData } from "../../store/productData";
 import { getMyPurchasedProducts } from "../../services/studentService";
 import { showPurchasedProduct } from "../../store/purchasedProduct";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const LandingAssesment = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -976,6 +977,41 @@ const LandingAssesment = () => {
   //       }
   //     });
   // };
+  // const getAllProduct = async () => {
+  //   // setIsLoading(true)
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   await getProductsData(accessToken, params)
+  //     .then((res) => {
+  //       setAllProduct(res.data.content);
+  //       getProductWithSUbjectId = res.data.content;
+  //       // console.log("allProduct", res.data.content);
+  //       let recProduct = allProduct.filter((product) => {
+  //         let recommendedProduct = studentPurchasedProduct.find(
+  //           (purchaseProduct) => purchaseProduct.productId != product.id
+  //         );
+  //         if (recommendedProduct) {
+  //           return recommendedProduct;
+  //         }
+  //       });
+  //       dispatch(showProductsData(recProduct));
+  //       // console.log("allProduct",recProduct)
+  //       setAllRecommendedProduct(recProduct);
+  //       setIsLoading(false);
+  //     })
+  //     .catch((error) => {
+  //       setAllProduct([]);
+  //       if (error.response.status === 401) {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: "Login" }],
+  //         });
+  //         AsyncStorage.removeItem("accessToken");
+  //         notifyMessage("Token Expired");
+  //       } else {
+  //         notifyMessage("Something went wrong while fetching products");
+  //       }
+  //     });
+  // };
 
   // const getAllPurchseProduct = async () => {
   //   const accessToken = await AsyncStorage.getItem("accessToken");
@@ -1043,6 +1079,12 @@ const LandingAssesment = () => {
             index: 0,
             routes: [{ name: "Login" }],
           });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage(
+            "Something went wrong while fetching purchased product"
+          );
         }
         console.log("Error:", error);
       }
@@ -1069,6 +1111,21 @@ const LandingAssesment = () => {
     updatedData.forEach((ele) => (ele.isChecked = false));
     updatedData[index].isChecked = true;
     setFilterData(updatedData);
+    // let filterDataWithSubject = allProduct.productLineItems[0]
+    // for (let i = 0; i < getProductWithSUbjectId.length; i++) {
+    //   for (
+    //     let j = 0;
+    //     j < getProductWithSUbjectId[i].productLineItems.length;
+    //     j++
+    //   ) {
+    //     let id = getProductWithSUbjectId[i].productLineItems[j].subjects.filter(
+    //       (id) => id.id === element.subjectId
+    //     );
+    //     console.log(id);
+    //   }
+    // }
+    // console.log(getProductWithSUbjectId?.productLineItems);
+    // console.log("element", element.subjectId);
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {

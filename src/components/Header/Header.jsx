@@ -32,7 +32,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
       .then((res) => {
         const currentBalance = res.data.currentBalance;
         setCoinCount(currentBalance);
-        dispatch(storeAllCoin(currentBalance))
+        dispatch(storeAllCoin(currentBalance));
       })
       .catch((error) => {
         console.log("errorfromCoin", error);
@@ -60,8 +60,14 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
                   style={[
                     Fonts.fontSizeRegular,
                     Fonts.fontWeightRegular,
-                    { color: Colors.white },
+                    {
+                      color: Colors.white,
+                      maxWidth: 200,
+                      minWidth: 130,
+                    },
                   ]}
+                  numberOfLines={1}
+                  ellipsizeMode="tail"
                 >
                   {selectedGoals[0].categoryName} {capitalizedExamName}
                 </Text>
@@ -70,8 +76,8 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
                 style={{
                   width: 12,
                   height: 8,
-                  top: -3,
-                  marginLeft: "3%",
+                  // top: -3,
+                  marginLeft: 5,
                 }}
                 source={Images.loginScreenImage.dropdown}
                 resizeMode={"contain"}

@@ -1,13 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  ActivityIndicator,
-  Platform,
-  ToastAndroid,
-  AlertIOS,
-} from "react-native";
+import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -19,6 +10,7 @@ import { CurrentChapterWiseStepper, PrimaryGradient } from "../../components";
 import { chapterProgress, topicsList } from "../../services/practiceService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSelector } from "react-redux";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const CurrentChapters = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -83,18 +75,11 @@ const CurrentChapters = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
+        notifyMessage("Token Expired");
       } else {
         notifyMessage("Something went wrong while fetching chapters details");
         navigation.goBack();
       }
-    }
-  };
-
-  const notifyMessage = (msg) => {
-    if (Platform.OS === "android") {
-      ToastAndroid.show(msg, ToastAndroid.SHORT);
-    } else {
-      AlertIOS.alert(msg);
     }
   };
 

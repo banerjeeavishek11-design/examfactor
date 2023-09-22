@@ -1,13 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  ActivityIndicator,
-  Platform,
-  ToastAndroid,
-  AlertIOS,
-} from "react-native";
+import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -33,6 +24,7 @@ import {
 } from "../../services/practiceService";
 // import MathJax from "react-native-mathjax";
 import { formatSeconds } from "../../utils/date-time-utility";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 let interval;
 
@@ -142,6 +134,7 @@ const DiagnosticAssessment = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
+        notifyMessage("Token Expired");
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();
@@ -192,6 +185,7 @@ const DiagnosticAssessment = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setBtnLoader(false);
+        notifyMessage("Token Expired");
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();
@@ -219,19 +213,11 @@ const DiagnosticAssessment = () => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
+        notifyMessage("Token Expired");
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();
       }
-    }
-  };
-
-  const notifyMessage = (msg) => {
-    console.log("err msg", msg);
-    if (Platform.OS === "android") {
-      ToastAndroid.show(msg, ToastAndroid.SHORT);
-    } else {
-      AlertIOS.alert(msg);
     }
   };
 

@@ -20,6 +20,7 @@ import { PrimaryGradient } from "../../components";
 import { useSelector, useDispatch } from "react-redux";
 import { getViewReportByAssessmentSubmitId } from "../../services/studentService";
 import { showViewReport } from "../../store/viewReportData";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const FinishTestSuccess = () => {
   const { Images, Fonts, Layout } = useTheme();
@@ -37,7 +38,7 @@ const FinishTestSuccess = () => {
   const getSubmittedData = useSelector(
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
-  
+
   const goToReportScreen = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     let sumbmitId = getSubmittedData.id;
@@ -56,6 +57,9 @@ const FinishTestSuccess = () => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while submitting");
         }
       });
   };

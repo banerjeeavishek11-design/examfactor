@@ -232,6 +232,7 @@ import { useTheme } from "../../hooks";
 import { Colors, Opacity } from "../../theme/Variables";
 import Icon from "react-native-vector-icons/FontAwesome";
 import RenderHTML from "react-native-render-html";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const { width } = Dimensions.get("window");
 const SPACING = 3;
@@ -308,6 +309,9 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching testimonials");
         }
       });
   };
@@ -328,10 +332,10 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                 padding: "4%",
                 paddingTop: "0%",
                 // marginLeft: SPACING * 2,
-                marginLeft:2,
-                margin:10,
-                marginTop:0,
-                marginBottom:0
+                marginLeft: 2,
+                margin: 10,
+                marginTop: 0,
+                marginBottom: 0,
               }}
             >
               <View

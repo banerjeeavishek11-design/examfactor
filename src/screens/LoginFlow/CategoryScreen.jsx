@@ -151,6 +151,7 @@ import {
   getStudentSelectedGoalByToken,
 } from "../../services/studentSelectedGoalService";
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const CategoryScreen = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
@@ -176,6 +177,9 @@ const CategoryScreen = () => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching goals");
         }
       });
   };
@@ -228,6 +232,9 @@ const CategoryScreen = () => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
+        notifyMessage("Token Expired");
+      } else {
+        notifyMessage("Something went wrong while saving your goal");
       }
     }
   };

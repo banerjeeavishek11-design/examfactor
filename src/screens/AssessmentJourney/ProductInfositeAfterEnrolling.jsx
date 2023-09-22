@@ -21,6 +21,7 @@ import { CommonButton } from "../../theme";
 import { getProductsByProductId } from "../../services/productService";
 import moment from "moment";
 import { useSelector } from "react-redux";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const buttons = {
   DIAGNOSTIC: {
@@ -117,7 +118,11 @@ const ProductInfositeAfterEnrolling = () => {
     //     },
     //   ],
     // });
-    navigation.navigate('Instructions',{assessmentId,assessmentName,productId})
+    navigation.navigate("Instructions", {
+      assessmentId,
+      assessmentName,
+      productId,
+    });
   };
 
   // const backToDashBoard = () => {
@@ -126,7 +131,6 @@ const ProductInfositeAfterEnrolling = () => {
   //     routes: [{ name: "AssessmentTab" }],
   //   });
   // };
-
 
   const handleClick = (buttonId) => {
     // Update the active state of buttons
@@ -153,6 +157,9 @@ const ProductInfositeAfterEnrolling = () => {
             index: 0,
             routes: [{ name: "Login" }],
           });
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching product details");
         }
         console.log("productError", error);
       });
@@ -180,7 +187,7 @@ const ProductInfositeAfterEnrolling = () => {
                 { paddingBottom: "4%" },
               ]}
             >
-              <TouchableOpacity onPress={()=>navigation.goBack()}>
+              <TouchableOpacity onPress={() => navigation.goBack()}>
                 <View
                   style={[
                     Layout.row,

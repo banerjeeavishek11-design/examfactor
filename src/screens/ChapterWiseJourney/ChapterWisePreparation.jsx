@@ -1,13 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  ActivityIndicator,
-  Platform,
-  ToastAndroid,
-  AlertIOS,
-} from "react-native";
+import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState, useEffect, useRef } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -23,6 +14,8 @@ import { useSelector } from "react-redux";
 import { chaptersList } from "../../services/practiceService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getMyPurchasedProducts } from "../../services/studentService";
+import Toast from "react-native-toast-message";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const ChapterWisePreparation = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
@@ -91,6 +84,7 @@ const ChapterWisePreparation = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
+        notifyMessage("Token Expired");
       } else {
         notifyMessage("Something went wrong while fetching chapters");
         navigation.goBack();
@@ -128,18 +122,11 @@ const ChapterWisePreparation = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
+        notifyMessage("Token Expired");
       } else {
         notifyMessage("Something went wrong while fetching chapters");
         navigation.goBack();
       }
-    }
-  };
-
-  const notifyMessage = (msg) => {
-    if (Platform.OS === "android") {
-      ToastAndroid.show(msg, ToastAndroid.SHORT);
-    } else {
-      AlertIOS.alert(msg);
     }
   };
 
@@ -190,6 +177,14 @@ const ChapterWisePreparation = () => {
   //call this method to show the payment bottom sheet
   const showPaymentModal = () => {
     setmakePaymentBottomSheetVisible(true);
+  };
+
+  const openToast = () => {
+    Toast.show({
+      type: "error",
+      text2: "Something went wrong while fetching product details",
+      position: "bottom",
+    });
   };
 
   return (
@@ -249,7 +244,7 @@ const ChapterWisePreparation = () => {
           </View> */}
         </View>
         {/* this is for testing the payment functionality in practice */}
-        {/* <TouchableOpacity onPress={showPaymentModal}>
+        {/* <TouchableOpacity onPress={openToast}>
           <Text style={{ color: "white" }}>Open Payment</Text>
         </TouchableOpacity> */}
         <ScrollView

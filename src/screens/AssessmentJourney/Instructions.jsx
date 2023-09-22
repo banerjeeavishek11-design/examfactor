@@ -18,6 +18,7 @@ import { Badge, Provider } from "react-native-paper";
 import { Assessment } from "../../components";
 import HTMLView from "react-native-htmlview";
 import { getAssessmentsByAssessmentId } from "../../services/assessmentService";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const customStyles = {
   p: {
@@ -96,6 +97,9 @@ const Instructions = ({ navigation }) => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching instruction");
         }
       });
   };
@@ -212,6 +216,12 @@ const Instructions = ({ navigation }) => {
               </ScrollView>
             </View>
             {/* <Assessment setModalVisible={setModalVisible} modalVisible={modalVisible} assessmentId={assessmentId} productId={productId}/> */}
+            <Assessment
+              setModalVisible={setModalVisible}
+              modalVisible={modalVisible}
+              assessmentId={assessmentId}
+              productId={productId}
+            />
           </View>
         )}
         {isLoading ? (

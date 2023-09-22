@@ -36,6 +36,7 @@ import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 
 import { Button, Snackbar } from "react-native-paper";
 import { PrimaryGradient, MathJax, Timer } from "../../components";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 let sectionId;
 // let allSectionsQuestions = []
@@ -165,6 +166,9 @@ const Questions = (props) => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching assessment");
         }
       });
   };
@@ -299,6 +303,9 @@ const Questions = (props) => {
               routes: [{ name: "Login" }],
             });
             AsyncStorage.removeItem("accessToken");
+            notifyMessage("Token Expired");
+          } else {
+            notifyMessage("Something went wrong while finishing");
           }
           console.log("submitAssessment", error);
         });

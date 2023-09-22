@@ -1,10 +1,6 @@
 import { StyleSheet, Text, View, Image, ImageBackground } from "react-native";
 import React, { useState, useEffect } from "react";
-import {
-  DrawerContent,
-  DrawerContentScrollView,
-  DrawerItem,
-} from "@react-navigation/drawer";
+import { DrawerContentScrollView } from "@react-navigation/drawer";
 import { DrawerActions } from "@react-navigation/native";
 import { useTheme } from "../../hooks";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -24,6 +20,7 @@ import { getMyProfile } from "../../services/myProfileService";
 import { useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
 import { logout } from "react-native-app-auth";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();
@@ -141,6 +138,7 @@ const SidebarUnAuthed = (props) => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
+        notifyMessage("Token Expired");
       } else {
         notifyMessage("Something went wrong while fetching prices");
         setmakePaymentBottomSheetVisible(false);
