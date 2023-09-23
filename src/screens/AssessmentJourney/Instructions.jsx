@@ -216,6 +216,12 @@ const Instructions = ({ navigation }) => {
               </ScrollView>
             </View>
             {/* <Assessment setModalVisible={setModalVisible} modalVisible={modalVisible} assessmentId={assessmentId} productId={productId}/> */}
+            {/* <Assessment
+              setModalVisible={setModalVisible}
+              modalVisible={modalVisible}
+              assessmentId={assessmentId}
+              productId={productId}
+            /> */}
           </View>
         )}
         {isLoading ? (

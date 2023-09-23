@@ -977,6 +977,41 @@ const LandingAssesment = () => {
   //       }
   //     });
   // };
+  // const getAllProduct = async () => {
+  //   // setIsLoading(true)
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   await getProductsData(accessToken, params)
+  //     .then((res) => {
+  //       setAllProduct(res.data.content);
+  //       getProductWithSUbjectId = res.data.content;
+  //       // console.log("allProduct", res.data.content);
+  //       let recProduct = allProduct.filter((product) => {
+  //         let recommendedProduct = studentPurchasedProduct.find(
+  //           (purchaseProduct) => purchaseProduct.productId != product.id
+  //         );
+  //         if (recommendedProduct) {
+  //           return recommendedProduct;
+  //         }
+  //       });
+  //       dispatch(showProductsData(recProduct));
+  //       // console.log("allProduct",recProduct)
+  //       setAllRecommendedProduct(recProduct);
+  //       setIsLoading(false);
+  //     })
+  //     .catch((error) => {
+  //       setAllProduct([]);
+  //       if (error.response.status === 401) {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: "Login" }],
+  //         });
+  //         AsyncStorage.removeItem("accessToken");
+  //         notifyMessage("Token Expired");
+  //       } else {
+  //         notifyMessage("Something went wrong while fetching products");
+  //       }
+  //     });
+  // };
 
   // const getAllPurchseProduct = async () => {
   //   const accessToken = await AsyncStorage.getItem("accessToken");
@@ -1076,6 +1111,21 @@ const LandingAssesment = () => {
     updatedData.forEach((ele) => (ele.isChecked = false));
     updatedData[index].isChecked = true;
     setFilterData(updatedData);
+    // let filterDataWithSubject = allProduct.productLineItems[0]
+    // for (let i = 0; i < getProductWithSUbjectId.length; i++) {
+    //   for (
+    //     let j = 0;
+    //     j < getProductWithSUbjectId[i].productLineItems.length;
+    //     j++
+    //   ) {
+    //     let id = getProductWithSUbjectId[i].productLineItems[j].subjects.filter(
+    //       (id) => id.id === element.subjectId
+    //     );
+    //     console.log(id);
+    //   }
+    // }
+    // console.log(getProductWithSUbjectId?.productLineItems);
+    // console.log("element", element.subjectId);
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {
@@ -1245,6 +1295,8 @@ const LandingAssesment = () => {
                                   marginTop: "8%",
                                 },
                               ]}
+                              numberOfLines={2}
+                              ellipsizeMode="tail"
                             >
                               {item.prop.product.productName}
                             </Text>
@@ -1353,6 +1405,8 @@ const LandingAssesment = () => {
                                   Fonts.fontWeightLarge,
                                   { color: Colors.white, marginTop: "6%" },
                                 ]}
+                                numberOfLines={2}
+                                ellipsizeMode="tail"
                               >
                                 {item.productName}
                               </Text>
@@ -1385,7 +1439,7 @@ const LandingAssesment = () => {
                           <View
                             style={[Layout.rowHCenter, { marginTop: "4%" }]}
                           >
-                            <View style={[Layout.rowHCenter]}>
+                            {/* <View style={[Layout.rowHCenter]}>
                               <Image
                                 style={{
                                   width: 11,
@@ -1405,14 +1459,14 @@ const LandingAssesment = () => {
                               >
                                 120
                               </Text>
-                            </View>
+                            </View> */}
 
                             <View style={[Layout.rowHCenter]}>
                               <Image
                                 style={{
                                   width: 15,
                                   height: 15,
-                                  left: 10,
+                                  // left: 10,
                                 }}
                                 source={Images.header.coin}
                                 resizeMode="contain"
@@ -1421,7 +1475,7 @@ const LandingAssesment = () => {
                                 style={[
                                   Fonts.fontSizeTiny,
                                   Fonts.fontWeightLarge,
-                                  { left: 15, color: Colors.white },
+                                  { left: 5, color: Colors.white },
                                 ]}
                               >
                                 {Math.floor(item.totalPrice)}
@@ -1437,7 +1491,7 @@ const LandingAssesment = () => {
                                     color: Colors.white,
                                     opacity: Opacity.opacity,
                                     top: 2,
-                                    left: 20,
+                                    left: 10,
                                   },
                                 ]}
                               >
@@ -1447,7 +1501,7 @@ const LandingAssesment = () => {
                                 style={[
                                   Fonts.fontSizeTiny,
                                   Fonts.fontWeightLarge,
-                                  { left: 25, color: Colors.white },
+                                  { left: 15, color: Colors.white },
                                 ]}
                               >
                                 ₹{Math.floor(item.totalPrice)}

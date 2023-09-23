@@ -37,8 +37,8 @@ import LinearGradient from "react-native-linear-gradient";
 import { getDayStreak } from "../../services/streakService";
 import { useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
-import { notifyMessage } from "../../utils/error-toast-API";
 import { subjectPreparednessList } from "../../services/subjectPreparednessService";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const Home = () => {
   const progressPercentage = 20;

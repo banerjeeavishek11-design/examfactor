@@ -16,7 +16,6 @@ import { Colors } from "../../theme/Variables";
 import { useSelector } from "react-redux";
 import { storyList } from "../../services/storyService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { notifyMessage } from "../../utils/error-toast-API";
 
 const story1 =

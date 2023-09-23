@@ -35,8 +35,8 @@ import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 // import MathJax from "react-native-mathjax";
 
 import { Button, Snackbar } from "react-native-paper";
-import { notifyMessage } from "../../utils/error-toast-API";
 import { PrimaryGradient, MathJax, Timer } from "../../components";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 let sectionId;
 // let allSectionsQuestions = []

@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, Image, ScrollView } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState } from "react";
+import React, { useState,useEffect,useRef } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
@@ -9,23 +9,59 @@ import { useSelector } from "react-redux";
 const Assessments = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const navigation = useNavigation();
+  const scrollViewRef = useRef(null);
+  const [filterData, setFilterData] = useState([]);
   const getPurchasedProductFromRedux = useSelector(
     (state) => state.purchasedProduct.purchasedProductContainer
   );
-  console.log('getPurchasedProductFromRedux',getPurchasedProductFromRedux)
-  const [buttons, setButtons] = useState([
-    { id: 1, text: "All", active: true },
-    { id: 2, text: "Bundle", active: false },
-    { id: 3, text: "Physics", active: false },
-    { id: 4, text: "Mathematics", active: false },
-    { id: 5, text: "Chemistry", active: false },
-  ]);
 
-  const handleButtonPress = (id) => {
-    setButtons.map((button) => ({
-        ...button,
-        active: button.id === id,
-      }))
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+
+  useEffect(() => {
+    createFilterList();
+  }, [selectedGoals]);
+
+  useEffect(() => {}, [filterData]);
+
+  const createFilterList = () => {
+    let allSubjectList = selectedGoals[0].exams[0].subjects.map((ele) => {
+      let obj = { ...ele, isChecked: false };
+      return obj;
+    });
+    let filterTypeList = [
+      { subject: "ALL", isChecked: true },
+      ...allSubjectList,
+    ];
+    setFilterData(filterTypeList);
+  };
+
+  const handleButtonPress = (index, element) => {
+    const updatedData = [...filterData];
+    updatedData.forEach((ele) => (ele.isChecked = false));
+    updatedData[index].isChecked = true;
+    setFilterData(updatedData);
+    // let filterDataWithSubject = allProduct.productLineItems[0]
+    // for (let i = 0; i < getProductWithSUbjectId.length; i++) {
+    //   for (
+    //     let j = 0;
+    //     j < getProductWithSUbjectId[i].productLineItems.length;
+    //     j++
+    //   ) {
+    //     let id = getProductWithSUbjectId[i].productLineItems[j].subjects.filter(
+    //       (id) => id.id === element.subjectId
+    //     );
+    //     console.log(id);
+    //   }
+    // }
+    // console.log(getProductWithSUbjectId?.productLineItems);
+    // console.log("element", element.subjectId);
+    const buttonWidth = 100;
+    const scrollX = index * buttonWidth;
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
+    }
   };
 
   let data = getPurchasedProductFromRedux.map((ele) => ele.prop.product);
@@ -69,23 +105,43 @@ const Assessments = () => {
             </Text>
           </View>
         </TouchableOpacity>
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-          <View style={[Layout.row, { marginTop: "2%", marginBottom: "2%" }]}>
-            {buttons.map((button) => (
+        <ScrollView
+          ref={scrollViewRef}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+        >
+          <View
+            style={[
+              Layout.row,
+              {
+                marginVertical: "2%",
+              },
+            ]}
+          >
+            {filterData.map((ele, i) => (
               <TouchableOpacity
-                key={button.id}
-                style={[styles.button, button.active && styles.activeButton]}
-                onPress={() => handleButtonPress(button.id)}
+                key={i}
+                style={[
+                  styles.button,
+                  {
+                    borderColor: Colors.buttonBorderColor,
+                    borderWidth: ele.isChecked == true ? 1 : 0,
+                  },
+                ]}
+                onPress={() => {
+                  handleButtonPress(i, ele);
+                }}
               >
                 <Text
                   style={[
-                    styles.buttonText,
-                    button.active && styles.activeButtonText,
+                    ele.isChecked == true
+                      ? styles.activeButton
+                      : styles.buttonText,
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightLarge,
                   ]}
                 >
-                  {button.text}
+                  {ele.subject}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -152,23 +208,29 @@ const styles = StyleSheet.create({
   button: {
     height: 42,
     borderRadius: 12,
-    backgroundColor: "#22222F",
-    paddingLeft: 20,
-    paddingRight: 20,
+    backgroundColor: Colors.CardBackgroundColor,
+    paddingLeft: 22,
+    paddingRight: 22,
     alignItems: "center",
     justifyContent: "center",
     margin: 6,
+    marginRight: 1,
+    marginTop: 0,
     borderWidth: 1,
-    borderColor: "#22222F",
+    borderColor: Colors.CardBackgroundColor,
   },
   activeButton: {
-    borderColor: "#27D4FA",
+    color: Colors.buttonBorderColor,
   },
   buttonText: {
-    color: "#94939B",
+    color: Colors.streakTextColor,
+    opacity: Opacity.opacity,
   },
-  activeButtonText: {
-    color: "#27D4FA",
+  overlay: {
+    position: "absolute",
+    backgroundColor: "white",
+    height: 1,
+    width: "85%",
   },
   card: {
     backgroundColor: Colors.CardBackgroundColor,

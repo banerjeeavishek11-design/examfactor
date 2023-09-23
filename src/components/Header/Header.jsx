@@ -77,7 +77,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
                   width: 12,
                   height: 8,
                   // top: -3,
-                  marginLeft: 5,
+                  // marginLeft: 5,
                 }}
                 source={Images.loginScreenImage.dropdown}
                 resizeMode={"contain"}

@@ -20,6 +20,7 @@ import { getMyProfile } from "../../services/myProfileService";
 import { useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
 import { logout } from "react-native-app-auth";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();

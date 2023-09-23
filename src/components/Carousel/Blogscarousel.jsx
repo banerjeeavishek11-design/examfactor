@@ -188,7 +188,7 @@ const carouselData = [
     text: "Unlocking the Potential: The Importance of Olympiads and NTSE Exams for Class 10th Students",
   },
   {
-    id: 1,
+    id: 2,
     source: require("../../theme/assets/images/blog2.jpg"),
     type: "image",
     url: "https://www.examfactor.com/blog/A-Roadmap-to-Crack-the-CUET-2024-with-ExamFactor.html",
@@ -196,7 +196,7 @@ const carouselData = [
     text: "A Roadmap to Crack the CUET 2024 with ExamFactor",
   },
   {
-    id: 1,
+    id: 3,
     source: require("../../theme/assets/images/blog3.jpg"),
     type: "image",
     url: "https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html",
