@@ -1295,6 +1295,8 @@ const LandingAssesment = () => {
                                   marginTop: "8%",
                                 },
                               ]}
+                              numberOfLines={2}
+                              ellipsizeMode="tail"
                             >
                               {item.prop.product.productName}
                             </Text>
@@ -1403,6 +1405,8 @@ const LandingAssesment = () => {
                                   Fonts.fontWeightLarge,
                                   { color: Colors.white, marginTop: "6%" },
                                 ]}
+                                numberOfLines={2}
+                                ellipsizeMode="tail"
                               >
                                 {item.productName}
                               </Text>
@@ -1435,7 +1439,7 @@ const LandingAssesment = () => {
                           <View
                             style={[Layout.rowHCenter, { marginTop: "4%" }]}
                           >
-                            <View style={[Layout.rowHCenter]}>
+                            {/* <View style={[Layout.rowHCenter]}>
                               <Image
                                 style={{
                                   width: 11,
@@ -1455,14 +1459,14 @@ const LandingAssesment = () => {
                               >
                                 120
                               </Text>
-                            </View>
+                            </View> */}
 
                             <View style={[Layout.rowHCenter]}>
                               <Image
                                 style={{
                                   width: 15,
                                   height: 15,
-                                  left: 10,
+                                  // left: 10,
                                 }}
                                 source={Images.header.coin}
                                 resizeMode="contain"
@@ -1471,7 +1475,7 @@ const LandingAssesment = () => {
                                 style={[
                                   Fonts.fontSizeTiny,
                                   Fonts.fontWeightLarge,
-                                  { left: 15, color: Colors.white },
+                                  { left: 5, color: Colors.white },
                                 ]}
                               >
                                 {Math.floor(item.totalPrice)}
@@ -1487,7 +1491,7 @@ const LandingAssesment = () => {
                                     color: Colors.white,
                                     opacity: Opacity.opacity,
                                     top: 2,
-                                    left: 20,
+                                    left: 10,
                                   },
                                 ]}
                               >
@@ -1497,7 +1501,7 @@ const LandingAssesment = () => {
                                 style={[
                                   Fonts.fontSizeTiny,
                                   Fonts.fontWeightLarge,
-                                  { left: 25, color: Colors.white },
+                                  { left: 15, color: Colors.white },
                                 ]}
                               >
                                 ₹{Math.floor(item.totalPrice)}

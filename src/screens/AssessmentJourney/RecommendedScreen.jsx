@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, Image, ScrollView } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -9,23 +9,59 @@ import { useSelector } from "react-redux";
 const Assessments = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const navigation = useNavigation();
+  const scrollViewRef = useRef(null);
+  const [filterData, setFilterData] = useState([]);
   const getProductDataFromReduxForProduct = useSelector(
     (state) => state.productData.productsDataContainer
   );
-  const [buttons, setButtons] = useState([
-    { id: 1, text: "All", active: true },
-    { id: 3, text: "Physics", active: false },
-    { id: 4, text: "Mathematics", active: false },
-    { id: 5, text: "Chemistry", active: false },
-  ]);
 
-  const handleButtonPress = (id) => {
-    setButtons((prevButtons) =>
-      prevButtons.map((button) => ({
-        ...button,
-        active: button.id === id,
-      }))
-    );
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+
+  useEffect(() => {
+    createFilterList();
+  }, [selectedGoals]);
+
+  useEffect(() => {}, [filterData]);
+
+  const createFilterList = () => {
+    let allSubjectList = selectedGoals[0].exams[0].subjects.map((ele) => {
+      let obj = { ...ele, isChecked: false };
+      return obj;
+    });
+    let filterTypeList = [
+      { subject: "ALL", isChecked: true },
+      ...allSubjectList,
+    ];
+    setFilterData(filterTypeList);
+  };
+
+  const handleButtonPress = (index, element) => {
+    const updatedData = [...filterData];
+    updatedData.forEach((ele) => (ele.isChecked = false));
+    updatedData[index].isChecked = true;
+    setFilterData(updatedData);
+    // let filterDataWithSubject = allProduct.productLineItems[0]
+    // for (let i = 0; i < getProductWithSUbjectId.length; i++) {
+    //   for (
+    //     let j = 0;
+    //     j < getProductWithSUbjectId[i].productLineItems.length;
+    //     j++
+    //   ) {
+    //     let id = getProductWithSUbjectId[i].productLineItems[j].subjects.filter(
+    //       (id) => id.id === element.subjectId
+    //     );
+    //     console.log(id);
+    //   }
+    // }
+    // console.log(getProductWithSUbjectId?.productLineItems);
+    // console.log("element", element.subjectId);
+    const buttonWidth = 100;
+    const scrollX = index * buttonWidth;
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
+    }
   };
 
   const backToLandingAssessmentScreen = () => {
@@ -63,26 +99,43 @@ const Assessments = () => {
             </Text>
           </View>
         </TouchableOpacity>
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-          <View style={[Layout.row, { marginTop: "2%", marginBottom: "2%" }]}>
-            {buttons.map((button) => (
+        <ScrollView
+          ref={scrollViewRef}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+        >
+          <View
+            style={[
+              Layout.row,
+              {
+                marginVertical: "2%",
+              },
+            ]}
+          >
+            {filterData.map((ele, i) => (
               <TouchableOpacity
-                key={button.id}
+                key={i}
                 style={[
                   styles.button,
-                  button.active && { borderColor: Colors.buttonTextColor },
+                  {
+                    borderColor: Colors.buttonBorderColor,
+                    borderWidth: ele.isChecked == true ? 1 : 0,
+                  },
                 ]}
-                onPress={() => handleButtonPress(button.id)}
+                onPress={() => {
+                  handleButtonPress(i, ele);
+                }}
               >
                 <Text
                   style={[
-                    { color: Colors.streakTextColor },
-                    button.active && { color: Colors.buttonTextColor },
+                    ele.isChecked == true
+                      ? styles.activeButton
+                      : styles.buttonText,
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightLarge,
                   ]}
                 >
-                  {button.text}
+                  {ele.subject}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -93,9 +146,7 @@ const Assessments = () => {
             <TouchableOpacity
               key={index}
               style={[styles.card, Layout.fullWidth, Layout.paddingForCard]}
-              onPress={() =>
-                gotoProductInfositeBeforeEnrollScreen(ele.id)
-              }
+              onPress={() => gotoProductInfositeBeforeEnrollScreen(ele.id)}
             >
               <View
                 style={[
@@ -124,7 +175,7 @@ const Assessments = () => {
                     {ele.studentTenure} months
                   </Text>
                   <View style={[Layout.rowHCenter, { marginTop: "6%" }]}>
-                    <View style={[Layout.rowHCenter]}>
+                    {/* <View style={[Layout.rowHCenter]}>
                       <Image
                         style={{
                           width: 11,
@@ -141,14 +192,14 @@ const Assessments = () => {
                       >
                         120
                       </Text>
-                    </View>
+                    </View> */}
 
                     <View style={[Layout.rowHCenter]}>
                       <Image
                         style={{
                           width: 15,
                           height: 15,
-                          left: 10,
+                          // left: 10,
                         }}
                         source={Images.header.coin}
                         resizeMode="contain"
@@ -157,7 +208,7 @@ const Assessments = () => {
                         style={[
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightLarge,
-                          { left: 15, color: Colors.white },
+                          { left: 5, color: Colors.white },
                         ]}
                       >
                         {Math.floor(ele.totalPrice)}
@@ -173,7 +224,7 @@ const Assessments = () => {
                             color: Colors.white,
                             opacity: Opacity.opacity,
                             top: 2,
-                            left: 20,
+                            left: 10,
                           },
                         ]}
                       >
@@ -183,7 +234,7 @@ const Assessments = () => {
                         style={[
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightLarge,
-                          { left: 25, color: Colors.white },
+                          { left: 15, color: Colors.white },
                         ]}
                       >
                         ₹{Math.floor(ele.totalPrice)}
@@ -209,16 +260,31 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.screenBackgroundColor,
   },
   button: {
-    height: 52,
+    height: 42,
     borderRadius: 12,
-    backgroundColor: Colors.coinScreenCardColor,
-    paddingLeft: 20,
-    paddingRight: 20,
+    backgroundColor: Colors.CardBackgroundColor,
+    paddingLeft: 22,
+    paddingRight: 22,
     alignItems: "center",
     justifyContent: "center",
     margin: 6,
+    marginRight: 1,
+    marginTop: 0,
     borderWidth: 1,
-    borderColor: Colors.coinScreenCardColor,
+    borderColor: Colors.CardBackgroundColor,
+  },
+  activeButton: {
+    color: Colors.buttonBorderColor,
+  },
+  buttonText: {
+    color: Colors.streakTextColor,
+    opacity: Opacity.opacity,
+  },
+  overlay: {
+    position: "absolute",
+    backgroundColor: "white",
+    height: 1,
+    width: "85%",
   },
   card: {
     backgroundColor: Colors.CardBackgroundColor,

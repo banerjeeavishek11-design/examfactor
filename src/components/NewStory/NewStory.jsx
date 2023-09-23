@@ -17,7 +17,6 @@ import { useSelector } from "react-redux";
 import { useNavigation } from "@react-navigation/native";
 import { storyList } from "../../services/storyService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { notifyMessage } from "../../utils/error-toast-API";
 
 const story1 =
@@ -193,7 +192,7 @@ const NewStory = ({ refresh }) => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-  const navigation = useNavigation();
+
 
   useEffect(() => {
     loadStories();

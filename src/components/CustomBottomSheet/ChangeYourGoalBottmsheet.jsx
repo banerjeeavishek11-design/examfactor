@@ -111,30 +111,30 @@ const ReferandearnBottomsheet = (props) => {
     SetGoalChangeConfirmationBottomSheetVisible(true)
     setSelectedGoalAfterConfirmation(createPayloadForSetGoal(chooseGoal));
     // setchangeYourCategoryBottomsheetVisible(false)
-    try {
-      setIsLoading(true);
-      setGetIndex(i);
-      const accessToken = await AsyncStorage.getItem("accessToken");
-      await saveGoalsByStudent(
-        accessToken,
-        createPayloadForSetGoal(chooseGoal)
-      );
-      await getStudentSelectedGoal();
-      setIsLoading(false);
-      setchangeYourCategoryBottomsheetVisible(false);
-    } catch (error) {
-      console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
-      if (error.response.status === 401) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Login" }],
-        });
-        AsyncStorage.removeItem("accessToken");
-        notifyMessage("Token Expired");
-      } else {
-        notifyMessage("Something went wrong while fetching goals");
-      }
-    }
+    // try {
+    //   setIsLoading(true);
+    //   setGetIndex(i);
+    //   const accessToken = await AsyncStorage.getItem("accessToken");
+    //   await saveGoalsByStudent(
+    //     accessToken,
+    //     createPayloadForSetGoal(chooseGoal)
+    //   );
+    //   await getStudentSelectedGoal();
+    //   setIsLoading(false);
+    //   setchangeYourCategoryBottomsheetVisible(false);
+    // } catch (error) {
+    //   console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
+    //   if (error.response.status === 401) {
+    //     navigation.reset({
+    //       index: 0,
+    //       routes: [{ name: "Login" }],
+    //     });
+    //     AsyncStorage.removeItem("accessToken");
+    //     notifyMessage("Token Expired");
+    //   } else {
+    //     notifyMessage("Something went wrong while fetching goals");
+    //   }
+    // }
   };
 
   const getStudentSelectedGoal = async () => {
@@ -267,27 +267,27 @@ const ReferandearnBottomsheet = (props) => {
                             i
                           )
                         }
-                        // icon={
-                        //   <AntDesign
-                        //     name="arrowright"
-                        //     color={"#27D4FA"}
-                        //     size={20}
-                        //   />
-                        // }
                         icon={
-                          isLoading && i == getIndex ? (
-                            <ActivityIndicator
-                              size="small"
-                              color={Colors.white}
-                            />
-                          ) : (
-                            <AntDesign
-                              name="arrowright"
-                              color={"#27D4FA"}
-                              size={20}
-                            />
-                          )
+                          <AntDesign
+                            name="arrowright"
+                            color={"#27D4FA"}
+                            size={20}
+                          />
                         }
+                        // icon={
+                        //   isLoading && i == getIndex ? (
+                        //     <ActivityIndicator
+                        //       size="small"
+                        //       color={Colors.white}
+                        //     />
+                        //   ) : (
+                        //     <AntDesign
+                        //       name="arrowright"
+                        //       color={"#27D4FA"}
+                        //       size={20}
+                        //     />
+                        //   )
+                        // }
                         titleColor={Colors.white}
                       />
                     </View>
