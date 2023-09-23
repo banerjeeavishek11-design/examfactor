@@ -45,7 +45,7 @@ const SubjectPreparednessCarousel = ({ refresh }) => {
     try {
       const res = await subjectPreparednessList(accessToken);
       const modData = addDisplaySeq(res.data);
-      modData.sort((a, b) => a.displaySequence - b.displaySequence);
+      res.data.sort((a, b) => a.displaySequence - b.displaySequence);
       setSubjectData(modData);
       setLoader(false);
     } catch (error) {

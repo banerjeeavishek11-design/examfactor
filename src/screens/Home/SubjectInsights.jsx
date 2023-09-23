@@ -1,39 +1,80 @@
 import { StyleSheet, Text, View, Image, ScrollView } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Concentrix, Progressbar } from "../../components";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useRoute, useNavigation } from "@react-navigation/native";
 import { CommonButton } from "../../theme";
 import AntDesign from "react-native-vector-icons/AntDesign";
-import Feather from "react-native-vector-icons/Feather";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  subjectPreparednessList,
+  subjectInsightDetails,
+} from "../../services/subjectPreparednessService";
+import { bookMarkedQuestionsList } from "../../services/bookmarkService";
 
 const SubjectInsights = () => {
   const progressPercentage = 60;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const route = useRoute();
+  // const { subjectData } = route.params;
+  const [subjectData, setSubjectData] = React.useState([]);
+  const [getSubjectDetailsAfterClick, setGetSubjectDetailsAfterClick] =
+    useState();
+  const [selectedSubject, setSelectedSubject] = useState(subjectData[0]);
+  const [selectSubjectInsightDetails, setSelectSubjectInsightDetails] =
+    useState();
+    const [allBookmarkedQuestionsDetails,setAllBookmarkedQuestionsDetails] = useState()
 
-  const [buttons, setButtons] = useState([
-    { id: 1, text: "Physics", active: true },
-    { id: 2, text: "Mathematics", active: false },
-    { id: 3, text: "Chemistry", active: false },
-    { id: 4, text: "English", active: false },
-    { id: 5, text: "Biology", active: false },
-  ]);
+  useEffect(() => {
+    goToSubjectInsightsScreen();
+    // getSubjectInsightsDetails();
+  }, []);
+
+  useEffect(() => {
+    handleButtonPress(subjectData[0]);
+  }, [subjectData]);
 
   const backToHomeScreen = () => {
     navigation.goBack();
   };
 
-  const handleButtonPress = (id) => {
-    setButtons((prevButtons) =>
-      prevButtons.map((button) => ({
-        ...button,
-        active: button.id === id,
-      }))
-    );
+  const goToSubjectInsightsScreen = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await subjectPreparednessList(accessToken)
+      .then((res) => {
+        let displaySequenceData = res.data.sort(
+          (a, b) => a.displaySequence - b.displaySequence
+        );
+        setSubjectData(displaySequenceData);
+      })
+      .catch((error) => {
+        console.log("SubjectInsightserror", error);
+      });
   };
+  const handleButtonPress = (subject) => {
+    setGetSubjectDetailsAfterClick(subject);
+    setSelectedSubject(subject);
+    getSubjectInsightsDetails(subject?.subjectCode);
+    getBookmarkQuestions(subject?.subjectCode)
+  };
+
+  const getSubjectInsightsDetails = async (subjectCode) => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await subjectInsightDetails(accessToken, subjectCode)
+      .then((res) => {
+        // console.log("resfromsubjectinsightdetails", res.data);
+        setSelectSubjectInsightDetails(res.data);
+      })
+      .catch((error) => {
+        console.log("SubjectInsightserror", error);
+      });
+  };
+
+  const formattedAccuracy =
+    selectSubjectInsightDetails?.accuracyPercentage.toFixed(2);
 
   const goToNEOInsightsScreen = () => {
     navigation.navigate("NEOInsights");
@@ -41,6 +82,34 @@ const SubjectInsights = () => {
   const goToAssessmentInsightsScreen = () => {
     navigation.navigate("AssessmentInsights");
   };
+   
+  const getBookmarkQuestions = async (subjectCode) => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await bookMarkedQuestionsList(accessToken,subjectCode)    
+      .then((res) => {
+        // console.log("datafrombookmarkquestion",res.data.content);
+        setAllBookmarkedQuestionsDetails(res.data.content)
+      })
+      .catch((error) => {
+        console.log("errorfrombookmarkquestion", error);
+      });
+  };
+
+const goToBookMarkQuestionscreen=()=>{
+  navigation.navigate("BookmarkedQuestions",{allBookmarkedQuestionsDetails})
+}
+  // const getBookmarkQuestions = async (subjectCode) => {
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   await bookMarkedQuestionsList(accessToken,subjectCode)    
+  //     .then((res) => {
+  //       console.log("datafrombookmarkquestion",res.data.content);
+  //       setAllBookmarkedQuestionsDetails(res.data.content)
+  //         navigation.navigate("BookmarkedQuestions",{allBookmarkedQuestionsDetails})
+  //     })
+  //     .catch((error) => {
+  //       console.log("errorfrombookmarkquestion", error);
+  //     });
+  // };
 
   return (
     <View style={[Layout.container]}>
@@ -83,25 +152,30 @@ const SubjectInsights = () => {
       <View style={[Layout.paddingForFullScreen, { paddingBottom: "0%" }]}>
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
           <View style={[Layout.row]}>
-            {buttons.map((button) => (
-              <TouchableOpacity
-                key={button.id}
-                style={[styles.button, button.active && styles.activeButton]}
-                onPress={() => {
-                  handleButtonPress(button.id);
-                  // handleAnotherFunction(button.id);
-                }}
-              >
-                <Text
+            {subjectData.map((subject, i) => {
+              const isSelected = subject === selectedSubject;
+              return (
+                <TouchableOpacity
+                  key={i}
                   style={[
-                    styles.buttonText,
-                    button.active && styles.activeButtonText,
+                    styles.button,
+                    isSelected && { borderColor: Colors.buttonBorderColor },
                   ]}
+                  onPress={() => {
+                    handleButtonPress(subject);
+                  }}
                 >
-                  {button.text}
-                </Text>
-              </TouchableOpacity>
-            ))}
+                  <Text
+                    style={[
+                      styles.buttonText,
+                      isSelected && { color: Colors.buttonBorderColor },
+                    ]}
+                  >
+                    {subject.subject}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
           </View>
         </ScrollView>
       </View>
@@ -112,14 +186,31 @@ const SubjectInsights = () => {
             style={[
               styles.subjectAchiveScoreView,
               Layout.fullWidth,
-              { height: 272 },
+              { height: 300 },
             ]}
           >
+            <Text
+              style={[
+                Fonts.fontSizeLarge,
+                Fonts.fontSizeExtraSmall,
+                { color: Colors.white, marginTop: "5%" },
+              ]}
+            >
+              {getSubjectDetailsAfterClick?.subject || ""}
+            </Text>
             <View style={{ marginTop: "3%" }}>
-              <Concentrix />
+              <Concentrix
+                scorePercentage={
+                  getSubjectDetailsAfterClick?.achievableScore || "0"
+                }
+              />
             </View>
-            <Progressbar percentage={progressPercentage} />
-            <TouchableOpacity style={{ top: "-85%" }}>
+            <Progressbar
+              percentage={
+                getSubjectDetailsAfterClick?.completionPercentage || "0"
+              }
+            />
+            <TouchableOpacity style={{ top: "-100%" }}>
               <Text
                 style={[
                   Fonts.fontSizeTiny,
@@ -131,7 +222,8 @@ const SubjectInsights = () => {
               </Text>
             </TouchableOpacity>
           </View>
-          <View
+
+          {/* <View
             style={[
               Layout.display,
               Layout.row,
@@ -160,8 +252,8 @@ const SubjectInsights = () => {
                 SEE DETAILS
               </Text>
             </TouchableOpacity>
-          </View>
-          <View
+          </View> */}
+          {/* <View
             style={[
               styles.totalNoOfChaptersCard,
               Layout.fullWidth,
@@ -255,8 +347,8 @@ const SubjectInsights = () => {
                 06
               </Text>
             </View>
-          </View>
-          <View
+          </View> */}
+          {/* <View
             style={[
               styles.timeSpentCard,
               Layout.fullWidth,
@@ -383,7 +475,7 @@ const SubjectInsights = () => {
                 2h 15m
               </Text>
             </View>
-          </View>
+          </View> */}
           <View
             style={[
               Layout.display,
@@ -400,7 +492,7 @@ const SubjectInsights = () => {
                 { color: Colors.white, opacity: Opacity.opacity },
               ]}
             >
-              ASSESSMENT INSIGHTS
+              TEST INSIGHTS
             </Text>
             <TouchableOpacity onPress={goToAssessmentInsightsScreen}>
               <Text
@@ -447,7 +539,7 @@ const SubjectInsights = () => {
                   { color: Colors.white },
                 ]}
               >
-                24
+                {selectSubjectInsightDetails?.noOfTestsTaken || "-"}
               </Text>
             </View>
             <View style={styles.horizontalLine} />
@@ -476,16 +568,16 @@ const SubjectInsights = () => {
                   { color: Colors.white },
                 ]}
               >
-                55%
+                {formattedAccuracy || "-"}%
               </Text>
             </View>
           </View>
           <CommonButton
-            title={"See bookmarked questions (18)"}
+            title={`See bookmarked questions (${allBookmarkedQuestionsDetails?.length})`}
             // subTitle={ele.subTitle}
             icon={<AntDesign name="arrowright" color={"#27D4FA"} size={20} />}
             titleColor={Colors.white}
-            onPress={() => navigation.navigate("BookmarkedQuestions")}
+            onPress={goToBookMarkQuestionscreen}
             // subTitleColor={Colors.buttonTextColor}
           />
         </View>

@@ -17,7 +17,7 @@ const Logoscreen = ({ navigation }) => {
   return (
     <View style={[Layout.container]}>
       <View style={{ alignItems: 'center', justifyContent: 'center', flex:1 }}>
-        <Text style={[Fonts.fontSizeExtraRegular,Fonts.fontWeightLarge,Layout.textAlignCenter,{color:Colors.white}]}>Exam Factor</Text>
+        <Text style={[Fonts.fontSizeExtraRegular,Fonts.fontWeightLarge,Layout.textAlignCenter,{color:Colors.white}]}>ExamFactor</Text>
       </View>
     </View>
   );

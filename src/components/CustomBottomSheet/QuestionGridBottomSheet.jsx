@@ -303,7 +303,7 @@ const QuestionGridBottmsheet = (props) => {
 ))} */}
 
                 {openFrom === "assessment"
-                  ? sectionQustions.map((ele, index) => (
+                  ? sectionQustions?.map((ele, index) => (
                       <View
                         key={index}
                         style={{

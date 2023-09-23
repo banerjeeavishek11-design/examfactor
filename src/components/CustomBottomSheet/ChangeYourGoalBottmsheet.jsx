@@ -25,6 +25,7 @@ import {
 } from "../../services/studentSelectedGoalService";
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
 import { notifyMessage } from "../../utils/error-toast-API";
+import GoalChangeConfirmationBottomSheet from "./GoalChangeConfirmationBottomSheet";
 
 const ReferandearnBottomsheet = (props) => {
   const {
@@ -37,6 +38,12 @@ const ReferandearnBottomsheet = (props) => {
   const [category, setCategory] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [getIndex, setGetIndex] = useState();
+  const [selectedGoalAfterConfirmation, setSelectedGoalAfterConfirmation] =
+    useState({});
+  const [
+    GoalChangeConfirmationBottomSheetVisible,
+    SetGoalChangeConfirmationBottomSheetVisible,
+  ] = useState(false);
 
   useEffect(() => {
     getChooseYourGoal();
@@ -81,30 +88,30 @@ const ReferandearnBottomsheet = (props) => {
   };
 
   const setChangesGoal = async (chooseGoal, i) => {
-    try {
-      setIsLoading(true);
-      setGetIndex(i);
-      const accessToken = await AsyncStorage.getItem("accessToken");
-      await saveGoalsByStudent(
-        accessToken,
-        createPayloadForSetGoal(chooseGoal)
-      );
-      await getStudentSelectedGoal();
-      setIsLoading(false);
-      setchangeYourCategoryBottomsheetVisible(false);
-    } catch (error) {
-      console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
-      if (error.response.status === 401) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Login" }],
-        });
-        AsyncStorage.removeItem("accessToken");
-        notifyMessage("Token Expired");
-      } else {
-        notifyMessage("Something went wrong while fetching goals");
-      }
-    }
+    // try {
+    //   setIsLoading(true);
+    //   setGetIndex(i);
+    //   const accessToken = await AsyncStorage.getItem("accessToken");
+    //   await saveGoalsByStudent(
+    //     accessToken,
+    //     createPayloadForSetGoal(chooseGoal)
+    //   );
+    //   await getStudentSelectedGoal();
+    //   setIsLoading(false);
+    //   setchangeYourCategoryBottomsheetVisible(false);
+    // } catch (error) {
+    //   console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
+    //   if (error.response.status === 401) {
+    //     navigation.reset({
+    //       index: 0,
+    //       routes: [{ name: "Login" }],
+    //     });
+    //     AsyncStorage.removeItem("accessToken");
+    //   }
+    // }
+    SetGoalChangeConfirmationBottomSheetVisible(true);
+    setSelectedGoalAfterConfirmation(createPayloadForSetGoal(chooseGoal));
+    // setchangeYourCategoryBottomsheetVisible(false)
   };
 
   const getStudentSelectedGoal = async () => {
@@ -122,6 +129,30 @@ const ReferandearnBottomsheet = (props) => {
       .catch((error) => {
         console.log("finalselectedgoalbystudent", error);
       });
+  };
+
+  const changeGoalAfterConfirmation = async (isChangedGoal) => {
+    if (isChangedGoal) {
+      try {
+        setIsLoading(true);
+        // setGetIndex(i);
+        const accessToken = await AsyncStorage.getItem("accessToken");
+        await saveGoalsByStudent(accessToken, selectedGoalAfterConfirmation);
+        await getStudentSelectedGoal();
+        setIsLoading(false);
+        setchangeYourCategoryBottomsheetVisible(false);
+        SetGoalChangeConfirmationBottomSheetVisible(false);
+      } catch (error) {
+        console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
+      }
+    }
   };
 
   return (
@@ -240,6 +271,19 @@ const ReferandearnBottomsheet = (props) => {
           </View>
         </View>
       </Modal>
+      <GoalChangeConfirmationBottomSheet
+        SetGoalChangeConfirmationBottomSheetVisible={
+          SetGoalChangeConfirmationBottomSheetVisible
+        }
+        GoalChangeConfirmationBottomSheetVisible={
+          GoalChangeConfirmationBottomSheetVisible
+        }
+        // selectedGoalConfirmation={selectedGoalConfirmation}
+        changeGoalAfterConfirmation={changeGoalAfterConfirmation}
+        setchangeYourCategoryBottomsheetVisible={
+          setchangeYourCategoryBottomsheetVisible
+        }
+      />
     </View>
   );
 };

@@ -8,7 +8,6 @@ import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { useNavigation } from "@react-navigation/native";
-import LinearGradient from "react-native-linear-gradient";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   ReferandearnBottomsheet,
@@ -20,7 +19,7 @@ import {
 import { getMyProfile } from "../../services/myProfileService";
 import { useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
-import { notifyMessage } from "../../utils/error-toast-API";
+import { logout } from "react-native-app-auth";
 
 const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();
@@ -35,6 +34,7 @@ const SidebarUnAuthed = (props) => {
   const [profile, setprofile] = useState();
   const [planOptions, setPlansOptions] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
 
@@ -65,18 +65,31 @@ const SidebarUnAuthed = (props) => {
     // navigation.navigate('AppGuideScreen')
   };
 
-  const logout = async () => {
-    try {
-      // Remove the accessToken from AsyncStorage
-      await AsyncStorage.removeItem("accessToken");
-      console.log("Logged out successfully.");
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "Login" }],
-      });
-    } catch (error) {
-      console.log("Error logging out:", error);
-    }
+  // const logOut = async () => {
+  //   try {
+  //     // Remove the accessToken from AsyncStorage
+  //     await AsyncStorage.removeItem("accessToken");
+  //     console.log("Logged out successfully.");
+  //     navigation.reset({
+  //       index: 0,
+  //       routes: [{ name: "Login" }],
+  //     });
+  //   } catch (error) {
+  //     console.log("Error logging out:", error);
+  //   }
+  // };
+
+  const config = {
+    issuer: "https://identity.dev.examfactor.co/realms/exam-factor",
+  };
+
+  const logOut = async () => {
+    const idToken = await AsyncStorage.getItem("idToken");
+    console.log("idTokenfromlogout", idToken);
+    const result = await logout(config, {
+      idToken: idToken,
+      postLogoutRedirectUrl: "examfactor://home",
+    });
   };
 
   const getMyProfileDetails = async () => {
@@ -629,7 +642,7 @@ const SidebarUnAuthed = (props) => {
             </View>
           </View>
         </TouchableOpacity> */}
-        <TouchableOpacity style={{ marginTop: "10%" }} onPress={logout}>
+        <TouchableOpacity style={{ marginTop: "10%" }} onPress={logOut}>
           <Text
             style={[
               Fonts.fontSizeLarge,

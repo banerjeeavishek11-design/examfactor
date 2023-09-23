@@ -184,6 +184,7 @@ const avatars = [
 
 const NewStory = ({ refresh }) => {
   // const isFocused = useIsFocused();
+  const navigation = useNavigation();
   const [seenStories, setSeenStories] = useState(new Set());
   const [allStoriesSeen, setAllStoriesSeen] = useState(false);
   const [story, setStory] = useState([]);
@@ -191,7 +192,6 @@ const NewStory = ({ refresh }) => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-  const navigation = useNavigation();
 
   useEffect(() => {
     loadStories();
@@ -216,11 +216,11 @@ const NewStory = ({ refresh }) => {
       console.log("story list error", error);
       setLoader(false);
       if (error.response.status === 401) {
-        // navigation.reset({
-        //   index: 0,
-        //   routes: [{ name: "Login" }],
-        // });
-        // AsyncStorage.removeItem("accessToken");
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
         notifyMessage("Token Expired");
       } else notifyMessage("Something went wrong while fetching stories");
     }

@@ -9,6 +9,7 @@ import {
   Image,
   ScrollView,
   TextInput,
+  KeyboardAvoidingView,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -47,7 +48,9 @@ const EditProfileDetailsBottomSheet = (props) => {
 
   useEffect(() => {
     if (profile) {
-      const formattedDate = profile.dob ? moment(profile.dob).format('DD-MM-YYYY') : '';
+      const formattedDate = profile.dob
+        ? moment(profile.dob).format("DD-MM-YYYY")
+        : "";
       setFormValues({
         fullName: profile.fullName || "",
         dob: formattedDate || "",
@@ -122,36 +125,42 @@ const EditProfileDetailsBottomSheet = (props) => {
                 Edit personal details
               </Text>
             </View>
-            <ScrollView
-              contentContainerStyle={styles.scrollContentContainer}
-              showsVerticalScrollIndicator={false}
+            <KeyboardAvoidingView
+              behavior="padding" style={{flex: 1}}
             >
-              <Formik initialValues={formValues} onSubmit={handleSubmit}>
-                {({ handleChange, handleSubmit, values, errors }) => (
-                  <View>
-                    <View style={styles.inputContainer}>
-                      <Text style={styles.label}>Full Name</Text>
-                      <TextInput
-                        style={[
-                          styles.inputField,
-                          Layout.fullWidth,
-                          Layout.justifyContentCenter,
-                          Fonts.textCenter,
-                          Fonts.fontSizeExtraSmall,
-                          {
-                            color: Colors.textGray,
-                            textAlign: "left",
-                            paddingLeft: "3%",
-                          },
-                        ]}
-                        placeholder="Enter your full name"
-                        placeholderTextColor="#94939B"
-                        onChangeText={handleChange("fullName")}
-                        value={values.fullName}
-                      />
-                    </View>
+              <ScrollView
+                contentContainerStyle={[
+                  styles.scrollContentContainer,
+                  { flexGrow: 1,paddingBottom:'25%'},
+                ]}
+                showsVerticalScrollIndicator={false}
+              >
+                <Formik initialValues={formValues} onSubmit={handleSubmit}>
+                  {({ handleChange, handleSubmit, values, errors }) => (
+                    <View>
+                      <View style={styles.inputContainer}>
+                        <Text style={styles.label}>Full Name</Text>
+                        <TextInput
+                          style={[
+                            styles.inputField,
+                            Layout.fullWidth,
+                            Layout.justifyContentCenter,
+                            Fonts.textCenter,
+                            Fonts.fontSizeExtraSmall,
+                            {
+                              color: Colors.textGray,
+                              textAlign: "left",
+                              paddingLeft: "3%",
+                            },
+                          ]}
+                          placeholder="Enter your full name"
+                          placeholderTextColor="#94939B"
+                          onChangeText={handleChange("fullName")}
+                          value={values.fullName}
+                        />
+                      </View>
 
-                    {/* <View style={styles.inputContainer}>
+                      {/* <View style={styles.inputContainer}>
                       <Text style={styles.label}>Date of Birth</Text>
                       <TextInput
                           style={[
@@ -174,9 +183,162 @@ const EditProfileDetailsBottomSheet = (props) => {
                         />
                     </View>  */}
 
-                    <View style={styles.inputContainer}>
-                      <Text style={styles.label}>Date of Birth</Text>
-                      <TouchableOpacity onPress={() => setShowDatePicker(true)}>
+                      <View style={styles.inputContainer}>
+                        <Text style={styles.label}>Date of Birth</Text>
+                        <TouchableOpacity
+                          onPress={() => setShowDatePicker(true)}
+                        >
+                          <TextInput
+                            style={[
+                              styles.inputField,
+                              Layout.fullWidth,
+                              Layout.justifyContentCenter,
+                              Fonts.textCenter,
+                              Fonts.fontSizeExtraSmall,
+                              {
+                                color: Colors.textGray,
+                                textAlign: "left",
+                                paddingLeft: "3%",
+                              },
+                            ]}
+                            keyboardType="phone-pad"
+                            placeholder="Select your date of birth"
+                            placeholderTextColor="#94939B"
+                            value={moment(selectedDate).format("DD-MM-YYYY")}
+                            editable={false}
+                          />
+                        </TouchableOpacity>
+                        {showDatePicker && (
+                          <DateTimePicker
+                            value={selectedDate}
+                            mode="date"
+                            display="calendar"
+                            onChange={(event, selectedDate) => {
+                              if (event.type === "set") {
+                                setSelectedDate(selectedDate);
+                                setShowDatePicker(false);
+                                handleChange("dob")(
+                                  moment(selectedDate).format("DD-MM-YYYY")
+                                );
+                              } else {
+                                setShowDatePicker(false);
+                              }
+                            }}
+                          />
+                        )}
+                      </View>
+
+                      <View style={styles.footerContainer}>
+                        <Text style={styles.label}>Gender</Text>
+                        <View
+                          style={{
+                            flexDirection: "row",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <TouchableOpacity
+                            style={[
+                              styles.previousAndNextBtn,
+                              values.gender === "MALE" && {
+                                borderColor: Colors.buttonBorderColor,
+                                borderWidth: 1,
+                              },
+                            ]}
+                            onPress={() => handleChange("gender")("MALE")}
+                          >
+                            <Text
+                              style={[
+                                values.gender === "MALE" &&
+                                  styles.selectedOptionText,
+                                {
+                                  textAlign: "center",
+                                  color:
+                                    values.gender === "MALE"
+                                      ? Colors.buttonTextColor
+                                      : "white",
+                                },
+                              ]}
+                            >
+                              Male
+                            </Text>
+                          </TouchableOpacity>
+                          <TouchableOpacity
+                            style={[
+                              styles.previousAndNextBtn,
+                              values.gender === "FEMALE" && {
+                                borderColor: Colors.buttonBorderColor,
+                                borderWidth: 1,
+                              },
+                              { marginLeft: "3%" },
+                            ]}
+                            onPress={() => handleChange("gender")("FEMALE")}
+                          >
+                            <Text
+                              style={[
+                                values.gender === "FEMALE" &&
+                                  styles.selectedOptionText,
+                                {
+                                  textAlign: "center",
+                                  color:
+                                    values.gender === "FEMALE"
+                                      ? Colors.buttonTextColor
+                                      : "white",
+                                },
+                              ]}
+                            >
+                              Female
+                            </Text>
+                          </TouchableOpacity>
+                        </View>
+                      </View>
+                      <View style={styles.inputContainer}>
+                        <Text style={styles.label}>City</Text>
+                        <TextInput
+                          style={[
+                            styles.inputField,
+                            Layout.fullWidth,
+                            Layout.justifyContentCenter,
+                            Fonts.textCenter,
+                            Fonts.fontSizeExtraSmall,
+                            {
+                              color: Colors.textGray,
+                              textAlign: "left",
+                              paddingLeft: "3%",
+                            },
+                          ]}
+                          placeholder="City"
+                          placeholderTextColor="#94939B"
+                          onChangeText={handleChange("city")}
+                          value={values.city}
+                        />
+                      </View>
+
+                      <View style={styles.inputContainer}>
+                        <Text style={styles.label}>Email</Text>
+                        <TextInput
+                          style={[
+                            styles.inputField,
+                            Layout.fullWidth,
+                            Layout.justifyContentCenter,
+                            Fonts.textCenter,
+                            Fonts.fontSizeExtraSmall,
+                            {
+                              color: Colors.textGray,
+                              textAlign: "left",
+                              paddingLeft: "3%",
+                            },
+                          ]}
+                          placeholder="Email"
+                          placeholderTextColor="#94939B"
+                          onChangeText={handleChange("email")}
+                          value={values.email}
+                        />
+                      </View>
+
+                      <View style={styles.inputContainer}>
+                        <Text style={styles.label}>
+                          Parents/Guardian number
+                        </Text>
                         <TextInput
                           style={[
                             styles.inputField,
@@ -191,226 +353,78 @@ const EditProfileDetailsBottomSheet = (props) => {
                             },
                           ]}
                           keyboardType="phone-pad"
-                          placeholder="Select your date of birth"
+                          placeholder="Parents/Guardian number"
                           placeholderTextColor="#94939B"
-                          value={moment(selectedDate).format("DD-MM-YYYY")}
-                          editable={false}
+                          onChangeText={handleChange("guardianNumber")}
+                          value={values.guardianNumber}
                         />
-                      </TouchableOpacity>
-                      {showDatePicker && (
-                        <DateTimePicker
-                          value={selectedDate}
-                          mode="date"
-                          display="calendar"
-                          onChange={(event, selectedDate) => {
-                            if (event.type === "set") {
-                              setSelectedDate(selectedDate);
-                              setShowDatePicker(false);
-                              handleChange("dob")(
-                                moment(selectedDate).format("DD-MM-YYYY")
-                              );
-                            } else {
-                              setShowDatePicker(false);
-                            }
-                          }}
-                        />
-                      )}
-                    </View>
-
-                    <View style={styles.footerContainer}>
-                      <Text style={styles.label}>Gender</Text>
-                      <View
-                        style={{
-                          flexDirection: "row",
-                          justifyContent: "space-between",
-                        }}
-                      >
-                        <TouchableOpacity
+                      </View>
+                      <View style={styles.inputContainer}>
+                        <Text style={styles.label}>Address</Text>
+                        <TextInput
                           style={[
-                            styles.previousAndNextBtn,
-                            values.gender === "MALE" && {
-                              borderColor: Colors.buttonBorderColor,
-                              borderWidth: 1,
+                            styles.inputField,
+                            Layout.fullWidth,
+                            Layout.justifyContentCenter,
+                            Fonts.textCenter,
+                            Fonts.fontSizeExtraSmall,
+                            {
+                              color: Colors.textGray,
+                              textAlign: "left",
+                              paddingLeft: "3%",
                             },
                           ]}
-                          onPress={() => handleChange("gender")("MALE")}
-                        >
-                          <Text
-                            style={[
-                              values.gender === "MALE" &&
-                                styles.selectedOptionText,
-                              {
-                                textAlign: "center",
-                                color:
-                                  values.gender === "MALE"
-                                    ? Colors.buttonTextColor
-                                    : "white",
-                              },
-                            ]}
-                          >
-                            Male
-                          </Text>
-                        </TouchableOpacity>
+                          placeholder="Address"
+                          placeholderTextColor="#94939B"
+                          onChangeText={handleChange("address")}
+                          value={values.address}
+                        />
+                      </View>
+                      <View>
                         <TouchableOpacity
                           style={[
-                            styles.previousAndNextBtn,
-                            values.gender === "FEMALE" && {
-                              borderColor: Colors.buttonBorderColor,
-                              borderWidth: 1,
+                            styles.submitButton,
+                            Layout.justifyContentCenter,
+                            {
+                              height: 48,
+                              borderRadius: 12,
+                              flex: 1,
+                              justifyContent: "flex-end",
+                              top: 5,
                             },
-                            { marginLeft: "3%" },
                           ]}
-                          onPress={() => handleChange("gender")("FEMALE")}
+                          onPress={handleSubmit}
                         >
-                          <Text
+                          <View
                             style={[
-                              values.gender === "FEMALE" &&
-                                styles.selectedOptionText,
-                              {
-                                textAlign: "center",
-                                color:
-                                  values.gender === "FEMALE"
-                                    ? Colors.buttonTextColor
-                                    : "white",
-                              },
+                              Layout.display,
+                              Layout.row,
+                              Layout.alignItemsCenter,
                             ]}
                           >
-                            Female
-                          </Text>
+                            <Text
+                              style={[
+                                Layout.textAlignCenter,
+                                Fonts.fontSizeExtraSmall,
+                                Fonts.fontWeightLarge,
+                                { color: Colors.homeScreenSmallBtnText },
+                              ]}
+                            >
+                              SAVE
+                            </Text>
+                            <AntDesign
+                              name="arrowright"
+                              size={20}
+                              style={{ marginLeft: "2%" }}
+                            />
+                          </View>
                         </TouchableOpacity>
                       </View>
                     </View>
-                    <View style={styles.inputContainer}>
-                      <Text style={styles.label}>City</Text>
-                      <TextInput
-                        style={[
-                          styles.inputField,
-                          Layout.fullWidth,
-                          Layout.justifyContentCenter,
-                          Fonts.textCenter,
-                          Fonts.fontSizeExtraSmall,
-                          {
-                            color: Colors.textGray,
-                            textAlign: "left",
-                            paddingLeft: "3%",
-                          },
-                        ]}
-                        placeholder="City"
-                        placeholderTextColor="#94939B"
-                        onChangeText={handleChange("city")}
-                        value={values.city}
-                      />
-                    </View>
-
-                    <View style={styles.inputContainer}>
-                      <Text style={styles.label}>Email</Text>
-                      <TextInput
-                        style={[
-                          styles.inputField,
-                          Layout.fullWidth,
-                          Layout.justifyContentCenter,
-                          Fonts.textCenter,
-                          Fonts.fontSizeExtraSmall,
-                          {
-                            color: Colors.textGray,
-                            textAlign: "left",
-                            paddingLeft: "3%",
-                          },
-                        ]}
-                        placeholder="Email"
-                        placeholderTextColor="#94939B"
-                        onChangeText={handleChange("email")}
-                        value={values.email}
-                      />
-                    </View>
-
-                    <View style={styles.inputContainer}>
-                      <Text style={styles.label}>Parents/Guardian number</Text>
-                      <TextInput
-                        style={[
-                          styles.inputField,
-                          Layout.fullWidth,
-                          Layout.justifyContentCenter,
-                          Fonts.textCenter,
-                          Fonts.fontSizeExtraSmall,
-                          {
-                            color: Colors.textGray,
-                            textAlign: "left",
-                            paddingLeft: "3%",
-                          },
-                        ]}
-                        keyboardType="phone-pad"
-                        placeholder="Parents/Guardian number"
-                        placeholderTextColor="#94939B"
-                        onChangeText={handleChange("guardianNumber")}
-                        value={values.guardianNumber}
-                      />
-                    </View>
-                    <View style={styles.inputContainer}>
-                      <Text style={styles.label}>Address</Text>
-                      <TextInput
-                        style={[
-                          styles.inputField,
-                          Layout.fullWidth,
-                          Layout.justifyContentCenter,
-                          Fonts.textCenter,
-                          Fonts.fontSizeExtraSmall,
-                          {
-                            color: Colors.textGray,
-                            textAlign: "left",
-                            paddingLeft: "3%",
-                          },
-                        ]}
-                        placeholder="Address"
-                        placeholderTextColor="#94939B"
-                        onChangeText={handleChange("address")}
-                        value={values.address}
-                      />
-                    </View>
-                    <View>
-                      <TouchableOpacity
-                        style={[
-                          styles.submitButton,
-                          Layout.justifyContentCenter,
-                          {
-                            height: 48,
-                            borderRadius: 12,
-                            flex: 1,
-                            justifyContent: "flex-end",
-                            top: 5,
-                          },
-                        ]}
-                        onPress={handleSubmit}
-                      >
-                        <View
-                          style={[
-                            Layout.display,
-                            Layout.row,
-                            Layout.alignItemsCenter,
-                          ]}
-                        >
-                          <Text
-                            style={[
-                              Layout.textAlignCenter,
-                              Fonts.fontSizeExtraSmall,
-                              Fonts.fontWeightLarge,
-                              { color: Colors.homeScreenSmallBtnText },
-                            ]}
-                          >
-                            SAVE
-                          </Text>
-                          <AntDesign
-                            name="arrowright"
-                            size={20}
-                            style={{ marginLeft: "2%" }}
-                          />
-                        </View>
-                      </TouchableOpacity>
-                    </View>
-                  </View>
-                )}
-              </Formik>
-            </ScrollView>
+                  )}
+                </Formik>
+              </ScrollView>
+            </KeyboardAvoidingView>
           </View>
         </View>
       </Modal>

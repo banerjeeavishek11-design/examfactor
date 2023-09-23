@@ -8,6 +8,7 @@ const Timer = ({ totalDuration,goToFinishTestSuccessScreen, }) => {
   const [seconds, setSeconds] = useState(0);
   const navigation = useNavigation();
 
+
   useEffect(() => {
       const interval = setInterval(() => {
         if (seconds === 0) {
@@ -80,3 +81,18 @@ export default Timer;
 
   //   return () => clearInterval(interval);
   // }, [seconds, minutes, hours]);
+
+// import { StyleSheet, Text, View } from 'react-native'
+// import React from 'react'
+
+// const Timer = () => {
+//   return (
+//     <View>
+//       <Text>Timer</Text>
+//     </View>
+//   )
+// }
+
+// export default Timer
+
+// const styles = StyleSheet.create({})

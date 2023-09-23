@@ -12,3 +12,15 @@ export const subjectPreparednessList = async (token) => {
     },
   });
 };
+
+export const subjectInsightDetails = async (token,subjectCode) => {
+  return await axios.get(`${studentService}/v1/my-subject-insight/${subjectCode}`, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    params: {
+      active: true,
+    },
+  });
+};

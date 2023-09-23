@@ -78,8 +78,8 @@ const Instructions = ({ navigation }) => {
     navigation.navigate("Coins");
   };
   const openModal = () => {
-    // navigation.navigate("Assessment", { assessmentId, productId });
-    setModalVisible(true);
+    navigation.navigate("Assessment", { assessmentId, productId });
+    // setModalVisible(true);
   };
 
   const getAssessmentInstructionById = async () => {
@@ -215,12 +215,7 @@ const Instructions = ({ navigation }) => {
                 </View>
               </ScrollView>
             </View>
-            <Assessment
-              setModalVisible={setModalVisible}
-              modalVisible={modalVisible}
-              assessmentId={assessmentId}
-              productId={productId}
-            />
+            {/* <Assessment setModalVisible={setModalVisible} modalVisible={modalVisible} assessmentId={assessmentId} productId={productId}/> */}
           </View>
         )}
         {isLoading ? (

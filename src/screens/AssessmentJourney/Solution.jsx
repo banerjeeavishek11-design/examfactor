@@ -60,8 +60,7 @@ const Solution = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
-  console.log("viewReportsubmitfromsolution", getSubmittedData);
-
+  
   let allANswersAfterSubmit = getSubmittedData.sections[sectionIndex].answers;
 
   const viewReportDetails = useSelector(
@@ -401,7 +400,6 @@ const Solution = () => {
                 <View key={index}>
                   <View
                     // onPress={() => handleClick(item.id)}
-                    style={{ marginTop: "0%" }}
                   >
                     <View
                       style={[
@@ -493,8 +491,10 @@ const Solution = () => {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
                 marginTop: "3%",
+                
               },
             ]}
+            pointerEvents="none"
           >
             {viewReportDetails.sections[sectionIndex].questions[
               currentQuestionIndexFromSolution

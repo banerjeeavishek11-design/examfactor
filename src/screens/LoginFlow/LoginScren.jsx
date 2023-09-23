@@ -69,7 +69,9 @@ const Loginscreen = () => {
     // }
     try {
       const result = await authorize(config);
+      console.log('result',result)
       await AsyncStorage.setItem("accessToken", result.accessToken)
+      await AsyncStorage.setItem("idToken", result.idToken)
         .then(() => {
           console.log("Login token stored successfully.", result.accessToken);
           if (selectedGoals.length > 0 && selectedGoals[0].categoryId) {

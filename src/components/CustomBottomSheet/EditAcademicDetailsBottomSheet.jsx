@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Button,
@@ -10,6 +10,7 @@ import {
   ScrollView,
   TextInput,
   Picker,
+  KeyboardAvoidingView,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -30,7 +31,7 @@ const EditProfileDetailsBottomSheet = (props) => {
   const [selectedTargetYear, setSelectedTargetYear] = useState("");
   const targetYearOptions = ["2024", "2025", "2026"];
 
-// console.log('selectedTargetYear',selectedTargetYear)
+  // console.log('selectedTargetYear',selectedTargetYear)
 
   const handleSlideDown = () => {
     setEditAcademicDetailsBottomSheet(false);
@@ -44,7 +45,7 @@ const EditProfileDetailsBottomSheet = (props) => {
   });
 
   const handleSubmit = async (values) => {
-    let obj = {...profile,academic:values}
+    let obj = { ...profile, academic: values };
     const accessToken = await AsyncStorage.getItem("accessToken");
     await editMyProfile(accessToken, obj)
       .then((res) => {
@@ -54,8 +55,8 @@ const EditProfileDetailsBottomSheet = (props) => {
       .catch((error) => {
         console.log("errorFromEditProfile", error);
       });
-      console.log("Selected Year:", selectedTargetYear); 
-    setEditAcademicDetailsBottomSheet(false)
+    console.log("Selected Year:", selectedTargetYear);
+    setEditAcademicDetailsBottomSheet(false);
   };
 
   useEffect(() => {
@@ -109,56 +110,60 @@ const EditProfileDetailsBottomSheet = (props) => {
                 Edit academic details
               </Text>
             </View>
-            <ScrollView
-              contentContainerStyle={styles.scrollContentContainer}
-              showsVerticalScrollIndicator={false}
+            <KeyboardAvoidingView
+              behavior={Platform.OS === "ios" ? "padding" : "height"}
+              enabled={true}
             >
-              <Formik initialValues={formValues} onSubmit={handleSubmit}>
-                {({ handleChange, handleSubmit, values }) => (
-                  <View>
-                    <View style={styles.inputContainer}>
-                      <Text style={styles.label}>School Name</Text>
-                      <TextInput
-                        style={[
-                          styles.inputField,
-                          Layout.fullWidth,
-                          Layout.justifyContentCenter,
-                          Fonts.textCenter,
-                          Fonts.fontSizeExtraSmall,
-                          {
-                            color: Colors.textGray,
-                            textAlign: "left",
-                            paddingLeft: "3%",
-                          },
-                        ]}
-                        placeholder="Enter your School Name"
-                        placeholderTextColor="#94939B"
-                        onChangeText={handleChange("school")}
-                        value={values.school}
-                      />
-                    </View>
-                    <View style={styles.inputContainer}>
-                      <Text style={styles.label}>Coaching class</Text>
-                      <TextInput
-                        style={[
-                          styles.inputField,
-                          Layout.fullWidth,
-                          Layout.justifyContentCenter,
-                          Fonts.textCenter,
-                          Fonts.fontSizeExtraSmall,
-                          {
-                            color: Colors.textGray,
-                            textAlign: "left",
-                            paddingLeft: "3%",
-                          },
-                        ]}
-                        placeholder="Coaching class"
-                        placeholderTextColor="#94939B"
-                        onChangeText={handleChange("coachingClass")}
-                        value={values.coachingClass}
-                      />
-                    </View>
-                    {/* <View style={styles.inputContainer}>
+              <ScrollView
+                contentContainerStyle={styles.scrollContentContainer}
+                showsVerticalScrollIndicator={false}
+              >
+                <Formik initialValues={formValues} onSubmit={handleSubmit}>
+                  {({ handleChange, handleSubmit, values }) => (
+                    <View>
+                      <View style={styles.inputContainer}>
+                        <Text style={styles.label}>School Name</Text>
+                        <TextInput
+                          style={[
+                            styles.inputField,
+                            Layout.fullWidth,
+                            Layout.justifyContentCenter,
+                            Fonts.textCenter,
+                            Fonts.fontSizeExtraSmall,
+                            {
+                              color: Colors.textGray,
+                              textAlign: "left",
+                              paddingLeft: "3%",
+                            },
+                          ]}
+                          placeholder="Enter your School Name"
+                          placeholderTextColor="#94939B"
+                          onChangeText={handleChange("school")}
+                          value={values.school}
+                        />
+                      </View>
+                      <View style={styles.inputContainer}>
+                        <Text style={styles.label}>Coaching class</Text>
+                        <TextInput
+                          style={[
+                            styles.inputField,
+                            Layout.fullWidth,
+                            Layout.justifyContentCenter,
+                            Fonts.textCenter,
+                            Fonts.fontSizeExtraSmall,
+                            {
+                              color: Colors.textGray,
+                              textAlign: "left",
+                              paddingLeft: "3%",
+                            },
+                          ]}
+                          placeholder="Coaching class"
+                          placeholderTextColor="#94939B"
+                          onChangeText={handleChange("coachingClass")}
+                          value={values.coachingClass}
+                        />
+                      </View>
+                      {/* <View style={styles.inputContainer}>
                                             <Text style={styles.label}>Target year</Text>
                                             <TextInput
                                                 style={[
@@ -181,108 +186,111 @@ const EditProfileDetailsBottomSheet = (props) => {
                                             />
                                         </View> */}
 
-                    <View style={styles.inputContainer}>
-                      <Text style={styles.label}>Target year</Text>
-                      <TextInput
-                        style={[
-                          styles.inputField,
-                          Layout.fullWidth,
-                          Layout.justifyContentCenter,
-                          Fonts.textCenter,
-                          Fonts.fontSizeExtraSmall,
-                          {
-                            color: Colors.textGray,
-                            textAlign: "left",
-                            paddingLeft: "3%",
-                          },
-                        ]}
-                        keyboardType="phone-pad"
-                        placeholder="Target year"
-                        placeholderTextColor="#94939B"
-                        onChangeText={handleChange("targetYear")}
-                        value={selectedTargetYear}
-                        onFocus={() => setShowDropdown(true)}
-                      />
-                    </View>
-                    {showDropdown && (
-                      <View style={styles.dropdownContainer}>
-                        {targetYearOptions.map((option) => (
-                          <TouchableOpacity
-                            key={option}
-                            style={styles.dropdownOption}
-                            onPress={() => {
-                              setSelectedTargetYear(option);
-                              setShowDropdown(false);
-                            }}
-                          >
-                            <Text style={styles.dropdownOptionText}>
-                              {option}
-                            </Text>
-                          </TouchableOpacity>
-                        ))}
-                      </View>
-                    )}
-
-                    <View style={styles.inputContainer}>
-                      <Text style={styles.label}>Current grade</Text>
-                      <TextInput
-                        style={[
-                          styles.inputField,
-                          Layout.fullWidth,
-                          Layout.justifyContentCenter,
-                          Fonts.textCenter,
-                          Fonts.fontSizeExtraSmall,
-                          {
-                            color: Colors.textGray,
-                            textAlign: "left",
-                            paddingLeft: "3%",
-                          },
-                        ]}
-                        placeholder="Current grade"
-                        placeholderTextColor="#94939B"
-                        onChangeText={handleChange("currentGrade")}
-                        value={values.currentGrade}
-                      />
-                    </View>
-
-                    <View style={{flex:1,justifyContent:'flex-end',top:5}}> 
-                      <TouchableOpacity
-                        style={[
-                          styles.submitButton,
-                          // Layout.justifyContentCenter,
-                          { height: 48, borderRadius: 12,},
-                        ]}
-                        onPress={handleSubmit}
-                      >
-                        <View
+                      <View style={styles.inputContainer}>
+                        <Text style={styles.label}>Target year</Text>
+                        <TextInput
                           style={[
-                            Layout.display,
-                            Layout.row,
-                            Layout.alignItemsCenter,
+                            styles.inputField,
+                            Layout.fullWidth,
+                            Layout.justifyContentCenter,
+                            Fonts.textCenter,
+                            Fonts.fontSizeExtraSmall,
+                            {
+                              color: Colors.textGray,
+                              textAlign: "left",
+                              paddingLeft: "3%",
+                            },
                           ]}
+                          keyboardType="phone-pad"
+                          placeholder="Target year"
+                          placeholderTextColor="#94939B"
+                          onChangeText={handleChange("targetYear")}
+                          value={selectedTargetYear}
+                          onFocus={() => setShowDropdown(true)}
+                        />
+                      </View>
+                      {showDropdown && (
+                        <View style={styles.dropdownContainer}>
+                          {targetYearOptions.map((option) => (
+                            <TouchableOpacity
+                              key={option}
+                              style={styles.dropdownOption}
+                              onPress={() => {
+                                setSelectedTargetYear(option);
+                                setShowDropdown(false);
+                              }}
+                            >
+                              <Text style={styles.dropdownOptionText}>
+                                {option}
+                              </Text>
+                            </TouchableOpacity>
+                          ))}
+                        </View>
+                      )}
+
+                      <View style={styles.inputContainer}>
+                        <Text style={styles.label}>Current grade</Text>
+                        <TextInput
+                          style={[
+                            styles.inputField,
+                            Layout.fullWidth,
+                            Layout.justifyContentCenter,
+                            Fonts.textCenter,
+                            Fonts.fontSizeExtraSmall,
+                            {
+                              color: Colors.textGray,
+                              textAlign: "left",
+                              paddingLeft: "3%",
+                            },
+                          ]}
+                          placeholder="Current grade"
+                          placeholderTextColor="#94939B"
+                          onChangeText={handleChange("currentGrade")}
+                          value={values.currentGrade}
+                        />
+                      </View>
+
+                      <View
+                        style={{ flex: 1, justifyContent: "flex-end", top: 5 }}
+                      >
+                        <TouchableOpacity
+                          style={[
+                            styles.submitButton,
+                            // Layout.justifyContentCenter,
+                            { height: 48, borderRadius: 12 },
+                          ]}
+                          onPress={handleSubmit}
                         >
-                          <Text
+                          <View
                             style={[
-                              Layout.textAlignCenter,
-                              Fonts.fontSizeExtraSmall,
-                              Fonts.fontWeightLarge,
-                              { color: Colors.homeScreenSmallBtnText },
+                              Layout.display,
+                              Layout.row,
+                              Layout.alignItemsCenter,
                             ]}
                           >
-                            SAVE
-                          </Text>
-                          <AntDesign
-                            name="arrowright"
-                            size={20}
-                            style={{ marginLeft: "2%" }}
-                          />
-                        </View>
-                      </TouchableOpacity>
+                            <Text
+                              style={[
+                                Layout.textAlignCenter,
+                                Fonts.fontSizeExtraSmall,
+                                Fonts.fontWeightLarge,
+                                { color: Colors.homeScreenSmallBtnText },
+                              ]}
+                            >
+                              SAVE
+                            </Text>
+                            <AntDesign
+                              name="arrowright"
+                              size={20}
+                              style={{ marginLeft: "2%" }}
+                            />
+                          </View>
+                        </TouchableOpacity>
+                      </View>
                     </View>
-                  </View>
-                )}
-              </Formik>
-            </ScrollView>
+                  )}
+                </Formik>
+              </ScrollView>
+            </KeyboardAvoidingView>
           </View>
         </View>
       </Modal>
@@ -302,7 +310,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    height: 'auto',
+    height: "auto",
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
   },

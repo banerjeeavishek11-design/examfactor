@@ -27,7 +27,7 @@ const ProgressBar = ({ percentage }) => {
             styles.progressText,
           ]}
         >
-          Practice Journey
+          Overall Progress
         </Text>
         <Text
           style={[
