@@ -60,7 +60,6 @@ const Solution = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
-  
   let allANswersAfterSubmit = getSubmittedData.sections[sectionIndex].answers;
 
   const viewReportDetails = useSelector(
@@ -399,7 +398,7 @@ const Solution = () => {
               return (
                 <View key={index}>
                   <View
-                    // onPress={() => handleClick(item.id)}
+                  // onPress={() => handleClick(item.id)}
                   >
                     <View
                       style={[
@@ -409,7 +408,7 @@ const Solution = () => {
                         },
                       ]}
                     >
-                      <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                      <View style={[Layout.rowHCenter]}>
                         <Text
                           style={[
                             Fonts.fontSizeTiny,
@@ -491,7 +490,6 @@ const Solution = () => {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
                 marginTop: "3%",
-                
               },
             ]}
             pointerEvents="none"
@@ -777,10 +775,13 @@ const styles = StyleSheet.create({
   },
   SectionStyle: {
     borderWidth: 1,
-    height: 57,
+    minHeight: 57,
+    maxHeight: "auto",
+    flex: 1,
     borderRadius: 10,
     margin: 6,
     marginLeft: 0,
+    justifyContent: "center",
   },
   button2: {
     height: 42,
