@@ -112,7 +112,7 @@ const SidebarUnAuthed = (props) => {
         active: true,
         catagoryCode: selectedGoals[0].categoryName,
         examId: selectedGoals[0].exams[0].examId,
-        // keyFeature,
+        keyFeature:"PRACTICE",
         state: "PUBLISHED",
         sort: "rowCreatedDate dsc",
       });

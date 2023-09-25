@@ -83,13 +83,13 @@ const ProfileDetails = () => {
         );
         return;
       }
-      if (imageType !== "jpeg" && imageType !== "png") {
-        Alert.alert(
-          "Invalid File Type",
-          "Only JPEG or PNG files are allowed. Please choose a valid image file."
-        );
-        return;
-      }
+      // if (imageType !== "jpeg" && imageType !== "png") {
+      //   Alert.alert(
+      //     "Invalid File Type",
+      //     "Only JPEG or PNG files are allowed. Please choose a valid image file."
+      //   );
+      //   return;
+      // }
       const formData = new FormData();
       formData.append("file", {
         uri: imageUri,

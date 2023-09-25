@@ -56,7 +56,7 @@ const ReferandearnBottomsheet = (props) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getChooseYourGoalDataByToken(accessToken)
       .then((res) => {
-        setCategory(res.data); 
+        setCategory(res.data);
       })
       .catch((error) => {
         console.log("consolefromCategoryforallgoal", error);

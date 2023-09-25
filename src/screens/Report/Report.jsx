@@ -27,7 +27,6 @@ const Report = () => {
   );
 
 
-
   const [buttons, setButtons] = useState([
     { id: 1, text: "All", active: true },
     { id: 2, text: "Mathematics", active: false },

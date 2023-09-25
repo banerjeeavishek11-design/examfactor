@@ -60,7 +60,6 @@ const Solution = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
-  
   let allANswersAfterSubmit = getSubmittedData.sections[sectionIndex].answers;
 
   const viewReportDetails = useSelector(
