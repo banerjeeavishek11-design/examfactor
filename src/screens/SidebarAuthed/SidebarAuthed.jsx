@@ -86,9 +86,9 @@ const SidebarUnAuthed = (props) => {
 
   const logOut = async () => {
     const idToken = await AsyncStorage.getItem("idToken");
-    console.log('idTokenfromlogout',idToken)
+    console.log("idTokenfromlogout", idToken);
     const result = await logout(config, {
-      idToken:idToken,
+      idToken: idToken,
       postLogoutRedirectUrl: "examfactor://home",
     });
   };

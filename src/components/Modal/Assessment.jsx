@@ -67,6 +67,7 @@ const Questions = (props) => {
   const [submittedManually, setSubmittedManually] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [totalTime, setTotalTime] = useState(0);
 
   const mmlOptions = {
     styles: {
@@ -154,7 +155,9 @@ const Questions = (props) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
       .then((res) => {
+        console.log("assessment data", res.data);
         setAssessmentInstruction(res.data.assessmentSections);
+        setTotalTime(res.data.totalTime);
         setIsLoading(false);
       })
       .catch((error) => {
@@ -290,8 +293,10 @@ const Questions = (props) => {
         .then((res) => {
           setSubmitting(false);
           dispatch(storeAssessmentSubmitData(res.data));
-          // console.log('afterSubmit',res.data)
-          navigation.navigate("FinishTestSuccess");
+          console.log("afterSubmit", res.data);
+          navigation.navigate("FinishTestSuccess", {
+            totalTime,
+          });
           allSectionAnswers = [];
           setFinishAssessmentBottomSheet(false);
         })

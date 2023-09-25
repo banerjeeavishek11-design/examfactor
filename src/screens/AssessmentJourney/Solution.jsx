@@ -396,9 +396,9 @@ const Solution = () => {
               currentQuestionIndexFromSolution
             ].answerChoices.map((item, index) => {
               return (
-                <View key={index}>
+                <View key={Math.random() + ""}>
                   <View
-                    // onPress={() => handleClick(item.id)}
+                  // onPress={() => handleClick(item.id)}
                   >
                     <View
                       style={[
@@ -408,15 +408,16 @@ const Solution = () => {
                         },
                       ]}
                     >
-                      <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                      <View style={[Layout.rowHCenter]}>
                         <Text
                           style={[
                             Fonts.fontSizeTiny,
                             Fonts.fontWeightLarge,
                             {
                               color: Colors.white,
-                              flex: 1,
+                              // flex: 1,
                               marginLeft: "5%",
+                              marginRight: 3,
                             },
                           ]}
                         >
@@ -434,7 +435,8 @@ const Solution = () => {
                             Fonts.fontWeightSmall,
                             {
                               color: Colors.white,
-                              flex: 11,
+                              flex: 1,
+                              justifyContent: "center",
                             },
                           ]}
                         >
@@ -490,7 +492,6 @@ const Solution = () => {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
                 marginTop: "3%",
-                
               },
             ]}
             pointerEvents="none"
@@ -776,10 +777,13 @@ const styles = StyleSheet.create({
   },
   SectionStyle: {
     borderWidth: 1,
-    height: 57,
+    minHeight: 57,
+    maxHeight: "auto",
+    flex: 1,
     borderRadius: 10,
     margin: 6,
     marginLeft: 0,
+    justifyContent: "center",
   },
   button2: {
     height: 42,

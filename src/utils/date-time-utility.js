@@ -21,3 +21,22 @@ export function formatSeconds(seconds) {
 
   return parts.join(" ");
 }
+
+export function formatSecond2(seconds) {
+  if (seconds < 0) {
+    return "Invalid input";
+  }
+
+  const hours = Math.floor(seconds / 3600);
+  const remainingSeconds = seconds % 3600;
+  const minutes = Math.floor(remainingSeconds / 60);
+  const remainingSecondsAfterMinutes = remainingSeconds % 60;
+
+  if (hours > 0) {
+    return `${hours}h ${minutes}m`;
+  } else if (minutes > 0) {
+    return `${minutes}m ${remainingSecondsAfterMinutes}s`;
+  } else {
+    return `${remainingSecondsAfterMinutes}s`;
+  }
+}

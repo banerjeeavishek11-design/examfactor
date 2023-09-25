@@ -12,7 +12,7 @@ import {
 import React, { useState, useEffect } from "react";
 import { useTheme } from "../../hooks";
 import { Colors, Opacity } from "../../theme/Variables";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Divider } from "react-native-paper";
 import { TouchableOpacity } from "react-native-gesture-handler";
@@ -27,6 +27,7 @@ const FinishTestSuccess = () => {
   const { height, width } = useWindowDimensions();
   const [isLoading, setIsLoading] = useState(true);
   const navigation = useNavigation();
+  const { totalTime } = useRoute().params;
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -44,8 +45,9 @@ const FinishTestSuccess = () => {
     let sumbmitId = getSubmittedData.id;
     await getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
       .then((res) => {
+        console.log("report screen", res.data);
         dispatch(showViewReport(res.data));
-        navigation.navigate("ReportScreen");
+        navigation.navigate("ReportScreen", { totalTime });
       })
       .catch((error) => {
         setIsLoading(false);

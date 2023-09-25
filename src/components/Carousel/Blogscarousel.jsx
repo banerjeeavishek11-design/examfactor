@@ -28,7 +28,7 @@ const CarouselCards = () => {
   const { Layout, Images, Fonts } = useTheme();
 
   return (
-    <View style={styles.container}>
+    <View>
       <FlatList
         data={subjectCarouselData}
         renderItem={({ item, index }) => {
@@ -67,7 +67,6 @@ const CarouselCards = () => {
             <View
               key={index}
               style={{
-                marginTop: "5%",
                 width: selectedIndex == index ? 20 : 8,
                 height: selectedIndex == index ? 10 : 8,
                 borderRadius: selectedIndex == index ? 5 : 4,
@@ -134,12 +133,10 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: "#22222D",
     borderRadius: 16,
-    width: "92%",
-    height: 210,
+    width: "100%",
     shadowOpacity: 0.29,
     shadowRadius: 4.65,
     elevation: 7,
-    width: "100%",
   },
   header: {
     color: "#222",

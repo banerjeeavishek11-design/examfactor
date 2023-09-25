@@ -157,8 +157,6 @@ const Home = () => {
     navigation.navigate("SubjectInsights");
   };
 
-
-
   const getCouponDetailsByToken = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getCouponDetails(accessToken, params)
@@ -551,7 +549,7 @@ const Home = () => {
             </TouchableOpacity>
           </View>
 
-           <View
+          <View
             style={[
               styles.daystreakView,
               Layout.fullWidth,
@@ -677,7 +675,7 @@ const Home = () => {
                 Earn 50 coins on 7 day streak
               </Text>
             </View>
-          </View> 
+          </View>
           <View
             style={[
               styles.planCard,

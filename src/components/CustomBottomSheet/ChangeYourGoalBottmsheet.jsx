@@ -38,7 +38,8 @@ const ReferandearnBottomsheet = (props) => {
   const [category, setCategory] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [getIndex, setGetIndex] = useState();
-  const [selectedGoalAfterConfirmation, setSelectedGoalAfterConfirmation] = useState({});
+  const [selectedGoalAfterConfirmation, setSelectedGoalAfterConfirmation] =
+    useState({});
   const [
     GoalChangeConfirmationBottomSheetVisible,
     SetGoalChangeConfirmationBottomSheetVisible,
@@ -108,7 +109,7 @@ const ReferandearnBottomsheet = (props) => {
     //     AsyncStorage.removeItem("accessToken");
     //   }
     // }
-    SetGoalChangeConfirmationBottomSheetVisible(true)
+    SetGoalChangeConfirmationBottomSheetVisible(true);
     setSelectedGoalAfterConfirmation(createPayloadForSetGoal(chooseGoal));
     // setchangeYourCategoryBottomsheetVisible(false)
     // try {
@@ -160,14 +161,11 @@ const ReferandearnBottomsheet = (props) => {
         setIsLoading(true);
         // setGetIndex(i);
         const accessToken = await AsyncStorage.getItem("accessToken");
-        await saveGoalsByStudent(
-          accessToken,
-          selectedGoalAfterConfirmation
-        );
+        await saveGoalsByStudent(accessToken, selectedGoalAfterConfirmation);
         await getStudentSelectedGoal();
         setIsLoading(false);
         setchangeYourCategoryBottomsheetVisible(false);
-        SetGoalChangeConfirmationBottomSheetVisible(false)
+        SetGoalChangeConfirmationBottomSheetVisible(false);
       } catch (error) {
         console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
         if (error.response.status === 401) {
@@ -180,7 +178,6 @@ const ReferandearnBottomsheet = (props) => {
       }
     }
   };
-
 
   return (
     <View style={styles.container}>
@@ -247,7 +244,7 @@ const ReferandearnBottomsheet = (props) => {
                   >
                     {ele.displayValue}
                   </Text>
-                  {ele.exams.map((item,i) => (
+                  {ele.exams.map((item, i) => (
                     <View key={i}>
                       <CommonButton
                         title={item.displayValue}
@@ -307,7 +304,9 @@ const ReferandearnBottomsheet = (props) => {
         }
         // selectedGoalConfirmation={selectedGoalConfirmation}
         changeGoalAfterConfirmation={changeGoalAfterConfirmation}
-        setchangeYourCategoryBottomsheetVisible={setchangeYourCategoryBottomsheetVisible}
+        setchangeYourCategoryBottomsheetVisible={
+          setchangeYourCategoryBottomsheetVisible
+        }
       />
     </View>
   );
