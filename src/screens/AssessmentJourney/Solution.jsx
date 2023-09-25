@@ -396,7 +396,7 @@ const Solution = () => {
               currentQuestionIndexFromSolution
             ].answerChoices.map((item, index) => {
               return (
-                <View key={index}>
+                <View key={Math.random() + ""}>
                   <View
                   // onPress={() => handleClick(item.id)}
                   >
@@ -415,8 +415,9 @@ const Solution = () => {
                             Fonts.fontWeightLarge,
                             {
                               color: Colors.white,
-                              flex: 1,
+                              // flex: 1,
                               marginLeft: "5%",
+                              marginRight: 3,
                             },
                           ]}
                         >
@@ -434,7 +435,8 @@ const Solution = () => {
                             Fonts.fontWeightSmall,
                             {
                               color: Colors.white,
-                              flex: 11,
+                              flex: 1,
+                              justifyContent: "center",
                             },
                           ]}
                         >
