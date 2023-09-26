@@ -169,6 +169,7 @@ const ProductInfositeAfterEnrolling = () => {
     (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
   );
 
+
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />

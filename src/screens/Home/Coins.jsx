@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, Pressable } from "react-native";
+import { StyleSheet, Text, View, Image, Pressable,ActivityIndicator } from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors } from "../../theme/Variables";
 import { TouchableOpacity } from "react-native-gesture-handler";
@@ -31,25 +31,30 @@ const Coins = () => {
     setCoinRedemptionBottomSheetVisible,
   ] = useState(false);
   const [getCoinScreenDetails, setGetConScreenDetails] = useState();
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     getCoinDetailsByUserName();
   }, []);
 
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
+  useEffect(() => {
+    // console.log("getCoinScreenDetails", getCoinScreenDetails);
+  }, [getCoinScreenDetails]);
 
   const getCoinDetailsByUserName = async () => {
+    setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     const storedStudentId = await AsyncStorage.getItem("studentId");
     await coinGetLevelByUsername(accessToken, storedStudentId)
       .then((res) => {
         // console.log(res.data);
+        // console.log("API Response:", res.data);
         setGetConScreenDetails(res.data);
+        setIsLoading(false);
       })
       .catch((error) => {
         console.log("errorFromCoinScreen", error);
+        setIsLoading(true);
       });
   };
 
@@ -63,492 +68,540 @@ const Coins = () => {
   };
 
   return (
-    // <ScrollView>
     <View style={[Layout.container]}>
-      <View style={[Layout.paddingForFullScreen]}>
-        <View
-          style={[
-            Layout.row,
-            Layout.justifyContentBetween,
-            Layout.alignItemsCenter,
-            { display: "flex" },
-          ]}
-        >
-          <TouchableOpacity onPress={backToHomeScreen}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
-            >
-              <Image
-                style={{
-                  width: 7,
-                  height: 11,
-                  tintColor: Colors.streakTextColor,
-                  // top:2,
-                }}
-                source={Images.header.backArrow}
-                resizeMode={"contain"}
-              />
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: "10%" },
-                ]}
-              >
-                Coins
-              </Text>
-            </View>
-          </TouchableOpacity>
-          <Text
-            style={[
-              Fonts.fontWeightTiny,
-              Fonts.fontWeightLarge,
-              { color: Colors.buttonTextColor },
-            ]}
-          >
-            SHARE
-          </Text>
+      {isLoading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator size="large" color="white" />
         </View>
-      </View>
-      <ScrollView>
-        <View style={[Layout.paddingForFullScreen]}>
-          <View style={[Layout.alignItemsCenter]}>
-            <Text
-              style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontSizeTiny,
-                Layout.textAlignCenter,
-                { color: Colors.white },
-              ]}
-            >
-              Welcome!
-            </Text>
+      ) : (
+        <ScrollView>
+          <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
-                Layout.alignItemsCenter,
-                Layout.justifyContentCenter,
-                {
-                  width: 61,
-                  height: 61,
-                  marginTop: "1%",
-                  backgroundColor: Colors.CardBackgroundColor,
-                  borderRadius: 50,
-                  borderColor:Colors.buttonBorderColor,
-                  borderWidth:1
-                },
-              ]}
-            >
-              <Image
-                style={{ width: 61, height: 61, }}
-                source={Images.profile.adduserImage}
-                resizeMode={"contain"}
-              />
-            </View>
-          </View>
-          <View style={{ marginTop: "5%" }}>
-            <Text
-              style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              {`${getCoinScreenDetails?.currentLevel} Member`}
-            </Text>
-            <Text
-              style={[
-                Fonts.fontSizeSmall,
-                Fonts.fontWeightSmall,
-                { color: Colors.streakTextColor },
-              ]}
-            >
-              {`Member Since ${formattedDate}`}
-            </Text>
-          </View>
-
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.autoHeight,
-              {
-                backgroundColor: Colors.coinScreenCardColor,
-                marginTop: "5%",
-                borderRadius: 12,
-                padding: "4%",
-              },
-            ]}
-          >
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              Earn{" "}
-              <Text style={{ color: Colors.buttonTextColor }}>
-                {getCoinScreenDetails?.targetCoins}
-              </Text>{" "}
-              Coins to Become a {getCoinScreenDetails?.targetLevel} Member
-            </Text>
-            <Text
-              style={[
-                Fonts.fontSizeSmall,
-                Fonts.fontWeightSmall,
-                { color: Colors.streakTextColor, marginTop: "2%" },
-              ]}
-            >
-              And you can even use them along the way!!
-            </Text>
-
-            <View
-              style={[
-                Layout.display,
                 Layout.row,
+                Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "12%" },
+                { display: "flex" },
               ]}
             >
-              <Image
-                style={{ width: 31, height: 31 }}
-                source={Images.homeScreen.beginnermember}
-                resizeMode={"contain"}
-              />
-              <View style={styles.progressBarContainer}>
-                <View style={styles.progressBarBackground}>
-                  {/* <PrimaryGradient> */}
-                  <View
-                    style={[styles.progressBar, { width: `${progress}%` }]}
-                  />
-                  {/* </PrimaryGradient> */}
-                </View>
-              </View>
-
-              <View style={[styles.calloutContainer, { left: `${progress}%` }]}>
-                <View style={styles.calloutArrow} />
-                <View style={styles.calloutArrow2} />
+              <TouchableOpacity onPress={backToHomeScreen}>
                 <View
-                  style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { display: "flex" },
+                  ]}
                 >
                   <Image
-                    style={{ width: 18, height: 18 }}
-                    source={Images.header.coin}
+                    style={{
+                      width: 7,
+                      height: 11,
+                      tintColor: Colors.streakTextColor,
+                      // top:2,
+                    }}
+                    source={Images.header.backArrow}
                     resizeMode={"contain"}
                   />
                   <Text
                     style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { marginLeft: "5%" },
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.streakTextColor, marginLeft: "10%" },
                     ]}
                   >
-                    {getCoinScreenDetails?.currentCoins}
+                    Coins
                   </Text>
                 </View>
+              </TouchableOpacity>
+              <Text
+                style={[
+                  Fonts.fontWeightTiny,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.buttonTextColor },
+                ]}
+              >
+                SHARE
+              </Text>
+            </View>
+          </View>
+          <ScrollView>
+            <View style={[Layout.paddingForFullScreen]}>
+              <View style={[Layout.alignItemsCenter]}>
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontSizeTiny,
+                    Layout.textAlignCenter,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Welcome!
+                </Text>
+                <View
+                  style={[
+                    Layout.alignItemsCenter,
+                    Layout.justifyContentCenter,
+                    {
+                      width: 61,
+                      height: 61,
+                      marginTop: "1%",
+                      backgroundColor: Colors.CardBackgroundColor,
+                      borderRadius: 50,
+                      borderColor: Colors.buttonBorderColor,
+                      borderWidth: 1,
+                    },
+                  ]}
+                >
+                  <Image
+                    style={{ width: 61, height: 61 }}
+                    source={Images.profile.adduserImage}
+                    resizeMode={"contain"}
+                  />
+                </View>
+              </View>
+              <View style={{ marginTop: "5%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  {`${getCoinScreenDetails?.currentLevel} Member`}
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.streakTextColor },
+                  ]}
+                >
+                  {`Member Since ${formattedDate}`}
+                </Text>
               </View>
 
-              <Image
-                style={{
-                  width: 31,
-                  height: 31,
-                  position: "absolute",
-                  right: -6,
-                }}
-                source={Images.homeScreen.starmember}
-                resizeMode={"contain"}
-              />
-            </View>
-
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                { marginTop: "3%" },
-              ]}
-            >
-              <Text
+              <View
                 style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
+                  Layout.fullWidth,
+                  Layout.autoHeight,
+                  {
+                    backgroundColor: Colors.coinScreenCardColor,
+                    marginTop: "5%",
+                    borderRadius: 12,
+                    padding: "4%",
+                  },
                 ]}
-              >
-                {getCoinScreenDetails?.currentLevel}
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, marginRight: "0%" },
-                ]}
-              >
-                {getCoinScreenDetails?.targetLevel}
-              </Text>
-            </View>
-            {getCoinScreenDetails?.currentCoins >=
-            getCoinScreenDetails?.targetCoins ? (
-              <TouchableOpacity
-                onPress={() => setGetVoucherBottomSheetVisible(true)}
               >
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightLarge,
-                    Layout.textAlignCenter,
-                    { color: Colors.buttonBackgroundColor },
+                    { color: Colors.white },
                   ]}
                 >
-                  CLAIM REWARD
+                  Earn{" "}
+                  <Text style={{ color: Colors.buttonTextColor }}>
+                    {getCoinScreenDetails?.targetCoins}
+                  </Text>{" "}
+                  Coins to Become a {getCoinScreenDetails?.targetLevel} Member
                 </Text>
-              </TouchableOpacity>
-            ) : null}
-          </View>
-
-          <View style={[Layout.display, Layout.row, { marginTop: "5%" }]}>
-            <View style={[Layout.display, Layout.row]}>
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.becomeAMemberText },
-                ]}
-              >
-                {`Become a ${getCoinScreenDetails?.targetLevel} member`}
-              </Text>
-              <AntDesign
-                name="staro"
-                size={18}
-                style={{ color: Colors.smallStarColor, marginLeft: "5%" }}
-              />
-            </View>
-          </View>
-
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.autoHeight,
-              Layout.paddingForCard,
-              {
-                backgroundColor: Colors.coinScreenCardColor,
-                marginTop: "5%",
-                borderRadius: 12,
-              },
-            ]}
-          >
-            <Text
-              style={[
-                Fonts.fontSizeSmall,
-                Fonts.fontWeightRegular,
-                Layout.textAlignCenter,
-                { color: Colors.white, marginTop: "5%" },
-              ]}
-            >
-              What you will get?
-            </Text>
-
-            <View
-              style={[Layout.display, Layout.row, Layout.justifyContentAround]}
-            >
-              <Image
-                style={{ width: 50, height: 50, borderRadius: 50 }}
-                source={{ uri: getCoinScreenDetails?.targetPrize[0]?.iconData }}
-                resizeMode={"contain"}
-              />
-              <View style={styles.line} />
-              <Image
-                style={{ width: 50, height: 50, borderRadius: 50 }}
-                source={{ uri: getCoinScreenDetails?.targetPrize[1]?.iconData }}
-                resizeMode={"contain"}
-              />
-            </View>
-            <View
-              style={[Layout.display, Layout.row, Layout.justifyContentAround]}
-            >
-              <View style={{ marginLeft: "10%" }}>
                 <Text
                   style={[
-                    Fonts.fontSizeTooSmall,
-                    Fonts.fontWeightTiny,
-                    { color: Colors.coinsScreenMembersText, marginTop: "-1%" },
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.streakTextColor, marginTop: "2%" },
                   ]}
                 >
-                  {getCoinScreenDetails?.targetPrize[0].prizeDesc}
+                  And you can even use them along the way!!
                 </Text>
-              </View>
-              <View style={{ marginLeft: "30%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTooSmall,
-                    Fonts.fontWeightTiny,
-                    { color: Colors.coinsScreenMembersText, marginTop: "-1%" },
-                  ]}
-                >
-                  {getCoinScreenDetails?.targetPrize[1].prizeDesc}
-                </Text>
-              </View>
-            </View>
-          </View>
 
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.autoHeight,
-              Layout.paddingForCard,
-              {
-                backgroundColor: Colors.coinScreenCardColor,
-                marginTop: "5%",
-                borderRadius: 12,
-              },
-            ]}
-          >
-            <Text
-              style={[
-                Fonts.fontSizeSmall,
-                Fonts.fontWeightRegular,
-                { color: Colors.white, marginTop: "3%" },
-              ]}
-            >
-              What you can do to reach quickly to Star?
-            </Text>
-            {getCoinScreenDetails?.targetTerms.map((ele, i) => {
-              return (
                 <View
-                  key={i}
                   style={[
                     Layout.display,
                     Layout.row,
                     Layout.alignItemsCenter,
-                    { marginTop: "3%" },
+                    { marginTop: "12%" },
                   ]}
                 >
                   <Image
-                    style={{ width: 11, height: 10 }}
-                    source={Images.homeScreen.quickStarTick}
+                    style={{ width: 31, height: 31 }}
+                    source={Images.homeScreen.beginnermember}
                     resizeMode={"contain"}
                   />
+                  <View style={styles.progressBarContainer}>
+                    <View style={styles.progressBarBackground}>
+                      {/* <PrimaryGradient> */}
+                      <View
+                        style={[styles.progressBar, { width: `${progress}%` }]}
+                      />
+                      {/* </PrimaryGradient> */}
+                    </View>
+                  </View>
+
+                  <View
+                    style={[styles.calloutContainer, { left: `${progress}%` }]}
+                  >
+                    <View style={styles.calloutArrow} />
+                    <View style={styles.calloutArrow2} />
+                    <View
+                      style={[
+                        Layout.display,
+                        Layout.row,
+                        Layout.alignItemsCenter,
+                      ]}
+                    >
+                      <Image
+                        style={{ width: 18, height: 18 }}
+                        source={Images.header.coin}
+                        resizeMode={"contain"}
+                      />
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightTiny,
+                          { marginLeft: "5%" },
+                        ]}
+                      >
+                        {getCoinScreenDetails?.currentCoins}
+                      </Text>
+                    </View>
+                  </View>
+
+                  <Image
+                    style={{
+                      width: 31,
+                      height: 31,
+                      position: "absolute",
+                      right: -6,
+                    }}
+                    source={Images.homeScreen.starmember}
+                    resizeMode={"contain"}
+                  />
+                </View>
+
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    { marginTop: "3%" },
+                  ]}
+                >
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
                       Fonts.fontWeightSmall,
-                      { color: Colors.white, marginLeft: "3%" },
+                      { color: Colors.white },
                     ]}
                   >
-                    {ele}
+                    {getCoinScreenDetails?.currentLevel}
                   </Text>
-                </View>
-              );
-            })}
-          </View>
-
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.autoHeight,
-              Layout.paddingForCard,
-              {
-                backgroundColor: Colors.coinScreenCardColor,
-                marginTop: "5%",
-                borderRadius: 14,
-              },
-            ]}
-          >
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                Layout.justifyContentBetween,
-              ]}
-            >
-              <View style={{ width: "60%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Redeem your coins to buy assessment tests!
-                </Text>
-              </View>
-              <TouchableOpacity
-                onPress={() => setCoinRedemptionBottomSheetVisible(true)}
-              >
-                <PrimaryGradient styleProp={[styles.button]}>
                   <Text
                     style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.homeScreenSmallBtnText },
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, marginRight: "0%" },
                     ]}
                   >
-                    REDEEM
+                    {getCoinScreenDetails?.targetLevel}
                   </Text>
-                </PrimaryGradient>
-              </TouchableOpacity>
-            </View>
-          </View>
-          <View style={[{ marginTop: "5%" }]}>
-            <TouchableOpacity
-              onPress={() => setreferAndEarnBottomsheetVisible(true)}
-            >
-              <LinearGradient
-                start={{ x: 0.0, y: 0.0 }}
-                end={{ x: 1.0, y: 0.0 }}
-                colors={["#F0C654", "#F3D678", "#D6BDA6"]}
+                </View>
+                {getCoinScreenDetails?.currentCoins >=
+                getCoinScreenDetails?.targetCoins ? (
+                  <TouchableOpacity
+                    onPress={() => setGetVoucherBottomSheetVisible(true)}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        Layout.textAlignCenter,
+                        { color: Colors.buttonBackgroundColor },
+                      ]}
+                    >
+                      CLAIM REWARD
+                    </Text>
+                  </TouchableOpacity>
+                ) : null}
+              </View>
+
+              <View style={[Layout.display, Layout.row, { marginTop: "5%" }]}>
+                <View style={[Layout.display, Layout.row]}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.becomeAMemberText },
+                    ]}
+                  >
+                    {`Become a ${getCoinScreenDetails?.targetLevel} member`}
+                  </Text>
+                  <AntDesign
+                    name="staro"
+                    size={18}
+                    style={{ color: Colors.smallStarColor, marginLeft: "5%" }}
+                  />
+                </View>
+              </View>
+
+              <View
                 style={[
                   Layout.fullWidth,
+                  Layout.autoHeight,
                   Layout.paddingForCard,
                   {
-                    borderRadius: 16,
-                    height: 67,
-                    paddingTop: "2%",
+                    backgroundColor: Colors.coinScreenCardColor,
+                    marginTop: "5%",
+                    borderRadius: 12,
+                  },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightRegular,
+                    Layout.textAlignCenter,
+                    { color: Colors.white, marginTop: "5%" },
+                  ]}
+                >
+                  What you will get?
+                </Text>
+
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentAround,
+                  ]}
+                >
+                  <Image
+                    style={{ width: 50, height: 50, borderRadius: 50 }}
+                    source={{
+                      uri: getCoinScreenDetails?.targetPrize[0]?.iconData,
+                    }}
+                    resizeMode={"contain"}
+                  />
+                  <View style={styles.line} />
+                  <Image
+                    style={{ width: 50, height: 50, borderRadius: 50 }}
+                    source={{
+                      uri: getCoinScreenDetails?.targetPrize[1]?.iconData,
+                    }}
+                    resizeMode={"contain"}
+                  />
+                </View>
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentAround,
+                  ]}
+                >
+                  <View style={{ marginLeft: "10%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTooSmall,
+                        Fonts.fontWeightTiny,
+                        {
+                          color: Colors.coinsScreenMembersText,
+                          marginTop: "-1%",
+                        },
+                      ]}
+                    >
+                      {getCoinScreenDetails?.targetPrize[0].prizeDesc}
+                    </Text>
+                  </View>
+                  <View style={{ marginLeft: "30%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTooSmall,
+                        Fonts.fontWeightTiny,
+                        {
+                          color: Colors.coinsScreenMembersText,
+                          marginTop: "-1%",
+                        },
+                      ]}
+                    >
+                      {getCoinScreenDetails?.targetPrize[1].prizeDesc}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+
+              <View
+                style={[
+                  Layout.fullWidth,
+                  Layout.autoHeight,
+                  Layout.paddingForCard,
+                  {
+                    backgroundColor: Colors.coinScreenCardColor,
+                    marginTop: "5%",
+                    borderRadius: 12,
+                  },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightRegular,
+                    { color: Colors.white, marginTop: "3%" },
+                  ]}
+                >
+                  What you can do to reach quickly to Star?
+                </Text>
+                {getCoinScreenDetails?.targetTerms.map((ele, i) => {
+                  return (
+                    <View
+                      key={i}
+                      style={[
+                        Layout.display,
+                        Layout.row,
+                        Layout.alignItemsCenter,
+                        { marginTop: "3%" },
+                      ]}
+                    >
+                      <Image
+                        style={{ width: 11, height: 10 }}
+                        source={Images.homeScreen.quickStarTick}
+                        resizeMode={"contain"}
+                      />
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white, marginLeft: "3%" },
+                        ]}
+                      >
+                        {ele}
+                      </Text>
+                    </View>
+                  );
+                })}
+              </View>
+
+              <View
+                style={[
+                  Layout.fullWidth,
+                  Layout.autoHeight,
+                  Layout.paddingForCard,
+                  {
+                    backgroundColor: Colors.coinScreenCardColor,
+                    marginTop: "5%",
+                    borderRadius: 14,
                   },
                 ]}
               >
                 <View
                   style={[
+                    Layout.display,
                     Layout.row,
                     Layout.alignItemsCenter,
                     Layout.justifyContentBetween,
                   ]}
                 >
-                  <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-                    Refer & Earn 100 coins
-                  </Text>
-                  <FontAwesome5 name="arrow-right" color={"black"} size={20} />
+                  <View style={{ width: "60%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      Redeem your coins to buy assessment tests!
+                    </Text>
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => setCoinRedemptionBottomSheetVisible(true)}
+                  >
+                    <PrimaryGradient styleProp={[styles.button]}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                        REDEEM
+                      </Text>
+                    </PrimaryGradient>
+                  </TouchableOpacity>
                 </View>
-                <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
-                  Invite your friends today!
-                </Text>
-              </LinearGradient>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </ScrollView>
-      <ReferandearnBottomsheet
-        setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible}
-        referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible}
-      />
-      <GetVoucherBottomSheet
-        setGetVoucherBottomSheetVisible={setGetVoucherBottomSheetVisible}
-        getVoucherBottomSheetVisible={getVoucherBottomSheetVisible}
-      />
-      <CoinRedemptionBottomSheet
-        setCoinRedemptionBottomSheetVisible={
-          setCoinRedemptionBottomSheetVisible
-        }
-        coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
-      />
+              </View>
+              <View style={[{ marginTop: "5%" }]}>
+                <TouchableOpacity
+                  onPress={() => setreferAndEarnBottomsheetVisible(true)}
+                >
+                  <LinearGradient
+                    start={{ x: 0.0, y: 0.0 }}
+                    end={{ x: 1.0, y: 0.0 }}
+                    colors={["#F0C654", "#F3D678", "#D6BDA6"]}
+                    style={[
+                      Layout.fullWidth,
+                      Layout.paddingForCard,
+                      {
+                        borderRadius: 16,
+                        height: 67,
+                        paddingTop: "2%",
+                      },
+                    ]}
+                  >
+                    <View
+                      style={[
+                        Layout.row,
+                        Layout.alignItemsCenter,
+                        Layout.justifyContentBetween,
+                      ]}
+                    >
+                      <Text
+                        style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}
+                      >
+                        Refer & Earn 100 coins
+                      </Text>
+                      <FontAwesome5
+                        name="arrow-right"
+                        color={"black"}
+                        size={20}
+                      />
+                    </View>
+                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
+                      Invite your friends today!
+                    </Text>
+                  </LinearGradient>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </ScrollView>
+          <ReferandearnBottomsheet
+            setreferAndEarnBottomsheetVisible={
+              setreferAndEarnBottomsheetVisible
+            }
+            referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible}
+          />
+          <GetVoucherBottomSheet
+            setGetVoucherBottomSheetVisible={setGetVoucherBottomSheetVisible}
+            getVoucherBottomSheetVisible={getVoucherBottomSheetVisible}
+          />
+          <CoinRedemptionBottomSheet
+            setCoinRedemptionBottomSheetVisible={
+              setCoinRedemptionBottomSheetVisible
+            }
+            coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
+          />
+        </ScrollView>
+      )}
     </View>
-    // </ScrollView >
   );
 };
 
 export default Coins;
 
 const styles = StyleSheet.create({
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  },
   progressBarContainer: {
     width: "90%",
     height: 13,

@@ -15,7 +15,7 @@ const SubjectPreparednessCard = ({ item }) => {
       subjectCode: item.subjectCode,
     });
   };
-  
+
   return (
     <View
       style={[
@@ -31,12 +31,12 @@ const SubjectPreparednessCard = ({ item }) => {
           { color: Colors.white, marginTop: "5%" },
         ]}
       >
-        {item.subject}
+        {item ? item.subject : null}
       </Text>
       <View style={{ marginTop: "3%" }}>
-        <Concentrix scorePercentage={item.achievableScore} />
+        <Concentrix scorePercentage={item ? item.achievableScore : null} />
       </View>
-      <Progressbar percentage={item.completionPercentage} />
+      <Progressbar percentage={item ? item.completionPercentage : null} />
       <TouchableOpacity style={{ top: "-12%" }} onPress={handleImproveScore}>
         <Text
           style={[
