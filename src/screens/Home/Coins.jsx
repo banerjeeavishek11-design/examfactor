@@ -7,6 +7,7 @@ import { useNavigation } from "@react-navigation/native";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import { ScrollView } from "react-native-gesture-handler";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import LinearGradient from "react-native-linear-gradient";
 import {
   ReferandearnBottomsheet,
@@ -15,6 +16,8 @@ import {
   CoinRedemptionBottomSheet,
 } from "../../components";
 import { useSelector } from "react-redux";
+import { coinGetLevelByUsername } from "../../services/coinService";
+import moment from "moment";
 
 const Coins = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -27,11 +30,33 @@ const Coins = () => {
     coinRedemptionBottomSheetVisible,
     setCoinRedemptionBottomSheetVisible,
   ] = useState(false);
+  const [getCoinScreenDetails, setGetConScreenDetails] = useState();
+
+  useEffect(() => {
+    getCoinDetailsByUserName();
+  }, []);
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
-  const progress = (getCoinFromRedux / 2000) * 100;
+
+  const getCoinDetailsByUserName = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    const storedStudentId = await AsyncStorage.getItem("studentId");
+    await coinGetLevelByUsername(accessToken, storedStudentId)
+      .then((res) => {
+        // console.log(res.data);
+        setGetConScreenDetails(res.data);
+      })
+      .catch((error) => {
+        console.log("errorFromCoinScreen", error);
+      });
+  };
+
+  const progress = (getCoinScreenDetails?.currentCoins / 2000) * 100;
+  const originalDate = getCoinScreenDetails?.membershipDate;
+  const formattedDate = moment(originalDate).format("Do MMM, YYYY");
+  // console.log("Formatted Date:", formattedDate);
 
   const backToHomeScreen = () => {
     navigation.goBack();
@@ -108,11 +133,13 @@ const Coins = () => {
                   marginTop: "1%",
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 50,
+                  borderColor:Colors.buttonBorderColor,
+                  borderWidth:1
                 },
               ]}
             >
               <Image
-                style={{ width: 61, height: 61 }}
+                style={{ width: 61, height: 61, }}
                 source={Images.profile.adduserImage}
                 resizeMode={"contain"}
               />
@@ -126,7 +153,7 @@ const Coins = () => {
                 { color: Colors.white },
               ]}
             >
-              Beginner Member
+              {`${getCoinScreenDetails?.currentLevel} Member`}
             </Text>
             <Text
               style={[
@@ -135,7 +162,7 @@ const Coins = () => {
                 { color: Colors.streakTextColor },
               ]}
             >
-              Member since 6th June, 2023
+              {`Member Since ${formattedDate}`}
             </Text>
           </View>
 
@@ -158,8 +185,11 @@ const Coins = () => {
                 { color: Colors.white },
               ]}
             >
-              Earn <Text style={{ color: Colors.buttonTextColor }}>2000</Text>{" "}
-              Coins to Become a Star Member
+              Earn{" "}
+              <Text style={{ color: Colors.buttonTextColor }}>
+                {getCoinScreenDetails?.targetCoins}
+              </Text>{" "}
+              Coins to Become a {getCoinScreenDetails?.targetLevel} Member
             </Text>
             <Text
               style={[
@@ -212,7 +242,7 @@ const Coins = () => {
                       { marginLeft: "5%" },
                     ]}
                   >
-                    {getCoinFromRedux}
+                    {getCoinScreenDetails?.currentCoins}
                   </Text>
                 </View>
               </View>
@@ -244,19 +274,20 @@ const Coins = () => {
                   { color: Colors.white },
                 ]}
               >
-                Beginner
+                {getCoinScreenDetails?.currentLevel}
               </Text>
               <Text
                 style={[
                   Fonts.fontSizeSmall,
                   Fonts.fontWeightSmall,
-                  { color: Colors.white, marginRight: "2%" },
+                  { color: Colors.white, marginRight: "0%" },
                 ]}
               >
-                Star
+                {getCoinScreenDetails?.targetLevel}
               </Text>
             </View>
-            {getCoinFromRedux >= 200 ? (
+            {getCoinScreenDetails?.currentCoins >=
+            getCoinScreenDetails?.targetCoins ? (
               <TouchableOpacity
                 onPress={() => setGetVoucherBottomSheetVisible(true)}
               >
@@ -283,7 +314,7 @@ const Coins = () => {
                   { color: Colors.becomeAMemberText },
                 ]}
               >
-                Become a star member
+                {`Become a ${getCoinScreenDetails?.targetLevel} member`}
               </Text>
               <AntDesign
                 name="staro"
@@ -315,25 +346,26 @@ const Coins = () => {
             >
               What you will get?
             </Text>
+
             <View
               style={[Layout.display, Layout.row, Layout.justifyContentAround]}
             >
               <Image
-                style={{ width: 50, height: 50 }}
-                source={Images.homeScreen.cap}
+                style={{ width: 50, height: 50, borderRadius: 50 }}
+                source={{ uri: getCoinScreenDetails?.targetPrize[0]?.iconData }}
                 resizeMode={"contain"}
               />
               <View style={styles.line} />
               <Image
-                style={{ width: 50, height: 50 }}
-                source={Images.homeScreen.hand}
+                style={{ width: 50, height: 50, borderRadius: 50 }}
+                source={{ uri: getCoinScreenDetails?.targetPrize[1]?.iconData }}
                 resizeMode={"contain"}
               />
             </View>
             <View
               style={[Layout.display, Layout.row, Layout.justifyContentAround]}
             >
-              <View style={{ marginLeft: "5%" }}>
+              <View style={{ marginLeft: "10%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTooSmall,
@@ -341,7 +373,7 @@ const Coins = () => {
                     { color: Colors.coinsScreenMembersText, marginTop: "-1%" },
                   ]}
                 >
-                  ExamFactor Cap
+                  {getCoinScreenDetails?.targetPrize[0].prizeDesc}
                 </Text>
               </View>
               <View style={{ marginLeft: "30%" }}>
@@ -352,11 +384,12 @@ const Coins = () => {
                     { color: Colors.coinsScreenMembersText, marginTop: "-1%" },
                   ]}
                 >
-                  Amazon Voucher worth Rs 150
+                  {getCoinScreenDetails?.targetPrize[1].prizeDesc}
                 </Text>
               </View>
             </View>
           </View>
+
           <View
             style={[
               Layout.fullWidth,
@@ -378,75 +411,34 @@ const Coins = () => {
             >
               What you can do to reach quickly to Star?
             </Text>
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: "3%" },
-              ]}
-            >
-              <Image
-                style={{ width: 11, height: 10 }}
-                source={Images.homeScreen.quickStarTick}
-                resizeMode={"contain"}
-              />
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, marginLeft: "3%" },
-                ]}
-              >
-                ExamFactor Cap
-              </Text>
-            </View>
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: "3%" },
-              ]}
-            >
-              <Image
-                style={{ width: 11, height: 10 }}
-                source={Images.homeScreen.quickStarTick}
-                resizeMode={"contain"}
-              />
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, marginLeft: "3%" },
-                ]}
-              >
-                Complete 5 Chapters & 1 Units
-              </Text>
-            </View>
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: "3%" },
-              ]}
-            >
-              <Image
-                style={{ width: 11, height: 10 }}
-                source={Images.homeScreen.quickStarTick}
-                resizeMode={"contain"}
-              />
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, marginLeft: "3%" },
-                ]}
-              >
-                Give 5 practice test
-              </Text>
-            </View>
+            {getCoinScreenDetails?.targetTerms.map((ele, i) => {
+              return (
+                <View
+                  key={i}
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { marginTop: "3%" },
+                  ]}
+                >
+                  <Image
+                    style={{ width: 11, height: 10 }}
+                    source={Images.homeScreen.quickStarTick}
+                    resizeMode={"contain"}
+                  />
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, marginLeft: "3%" },
+                    ]}
+                  >
+                    {ele}
+                  </Text>
+                </View>
+              );
+            })}
           </View>
 
           <View

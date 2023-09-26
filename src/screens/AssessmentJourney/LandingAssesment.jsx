@@ -871,6 +871,7 @@ import {
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
+  RefreshControl,
 } from "react-native";
 import React, { useState, useEffect, useRef } from "react";
 import { Badge, Provider } from "react-native-paper";
@@ -911,6 +912,7 @@ const LandingAssesment = () => {
   const [studentPurchasedProduct, setStudentPurchasedProduct] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [filterData, setFilterData] = useState([]);
+  const [refreshing, setRefreshing] = React.useState(false);
 
   // useEffect(() => {
   //   // getAllProduct();
@@ -922,6 +924,13 @@ const LandingAssesment = () => {
   //   // getAllPurchseProduct();
   //   createFilterList();
   // }, [selectedGoals]);
+
+  const onRefresh = React.useCallback(() => {
+    setRefreshing(true);
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 2000);
+  }, []);
 
   useEffect(() => {}, [filterData]);
 
@@ -1191,147 +1200,33 @@ const LandingAssesment = () => {
                 </View>
               </ScrollView>
             </View>
-            {studentPurchasedProduct.length === 0 && allProduct.length === 0 ? (
-              <Text
-                style={{
-                  textAlign: "center",
-                  marginTop: "50%",
-                  fontSize: 18,
-                  fontWeight: "700",
-                  color: "white",
-                }}
-              >
-                Product not found
-              </Text>
-            ) : (
-              <ScrollView>
-                <View
-                  style={[
-                    Layout.paddingForFullScreen,
-                    { paddingBottom: "10%" },
-                  ]}
+            <ScrollView
+              refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+              }
+            >
+              {studentPurchasedProduct.length === 0 &&
+              allProduct.length === 0 ? (
+                <Text
+                  style={{
+                    textAlign: "center",
+                    marginTop: "50%",
+                    fontSize: 18,
+                    fontWeight: "700",
+                    color: "white",
+                  }}
                 >
-                  {studentPurchasedProduct.length > 0 ? (
-                    <View
-                      style={[
-                        Layout.display,
-                        Layout.row,
-                        Layout.justifyContentBetween,
-                      ]}
-                    >
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          Fonts.textUppercase,
-                          { color: Colors.textGray },
-                        ]}
-                      >
-                        PRODUCT PURCHASED
-                      </Text>
-                      <TouchableOpacity onPress={goToProductPurchasedScreen}>
-                        <View
-                          style={[
-                            Layout.display,
-                            Layout.row,
-                            Layout.alignItemsCenter,
-                          ]}
-                        >
-                          <Text
-                            style={[
-                              Fonts.fontWeightTiny,
-                              Fonts.fontWeightLarge,
-                              {
-                                color: Colors.buttonTextColor,
-                                marginRight: 5,
-                              },
-                            ]}
-                          >
-                            SEE ALL
-                          </Text>
-                          <Image
-                            style={{ width: 7, height: 11, top: -1 }}
-                            source={Images.assessment.seeAllArrow}
-                            resizeMode="contain"
-                          />
-                        </View>
-                      </TouchableOpacity>
-                    </View>
-                  ) : null}
-
-                  <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                    {studentPurchasedProduct?.map((item, i) => (
-                      <TouchableOpacity
-                        key={i}
-                        onPress={() =>
-                          gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct(
-                            item.productId
-                          )
-                        }
-                        style={[
-                          Layout.fullHeight,
-                          {
-                            backgroundColor: Colors.CardBackgroundColor,
-                            height: 100,
-                            borderRadius: 14,
-                            width: 241,
-                            margin: 12,
-                            marginTop: 6,
-                            paddingBottom: "4%",
-                            marginBottom: 5,
-                            marginLeft: 0,
-                          },
-                        ]}
-                      >
-                        <View style={[Layout.row]}>
-                          <View style={[{ width: "60%" }]}>
-                            <Text
-                              style={[
-                                Fonts.fontSizeTiny,
-                                Fonts.fontWeightLarge,
-                                {
-                                  color: Colors.white,
-                                  marginLeft: "8%",
-                                  marginTop: "8%",
-                                },
-                              ]}
-                              numberOfLines={2}
-                              ellipsizeMode="tail"
-                            >
-                              {item.prop.product.productName}
-                            </Text>
-                            <Text
-                              style={[
-                                Fonts.fontSizeSmall,
-                                Fonts.fontWeightSmall,
-                                {
-                                  color: Colors.streakTextColor,
-                                  top: 5,
-                                  marginLeft: "8%",
-                                },
-                              ]}
-                            >
-                              {item.prop.product.studentTenure} months
-                            </Text>
-                          </View>
-                          <View
-                            style={[
-                              Layout.alignItemsEnd,
-                              { width: "36%", marginTop: "5%" },
-                            ]}
-                          >
-                            <Image
-                              source={{ uri: item.prop.product.imageUrl }}
-                              style={styles.image}
-                            />
-                          </View>
-                        </View>
-                      </TouchableOpacity>
-                    ))}
-                  </ScrollView>
-
-                  <View style={{ marginTop: "6%" }}>
-                    {allProduct.length > 0 && (
+                  Product not found
+                </Text>
+              ) : (
+                <ScrollView>
+                  <View
+                    style={[
+                      Layout.paddingForFullScreen,
+                      { paddingBottom: "10%" },
+                    ]}
+                  >
+                    {studentPurchasedProduct.length > 0 ? (
                       <View
                         style={[
                           Layout.display,
@@ -1347,10 +1242,9 @@ const LandingAssesment = () => {
                             { color: Colors.textGray },
                           ]}
                         >
-                          RECOMMENDED
+                          PRODUCT PURCHASED
                         </Text>
-
-                        <TouchableOpacity onPress={goToRecommendedScreen}>
+                        <TouchableOpacity onPress={goToProductPurchasedScreen}>
                           <View
                             style={[
                               Layout.display,
@@ -1371,30 +1265,40 @@ const LandingAssesment = () => {
                               SEE ALL
                             </Text>
                             <Image
-                              style={{ width: 7, height: 11 }}
+                              style={{ width: 7, height: 11, top: -1 }}
                               source={Images.assessment.seeAllArrow}
                               resizeMode="contain"
                             />
                           </View>
                         </TouchableOpacity>
                       </View>
-                    )}
-                  </View>
+                    ) : null}
 
-                  <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                    {allProduct.map((item, index) => (
-                      <TouchableOpacity
-                        style={{ top: 5 }}
-                        key={index}
-                        onPress={() =>
-                          gotoProductInfositeBeforeEnrollScreen(item.id)
-                        }
-                      >
-                        <View
+                    <ScrollView
+                      horizontal
+                      showsHorizontalScrollIndicator={false}
+                    >
+                      {studentPurchasedProduct?.map((item, i) => (
+                        <TouchableOpacity
+                          key={i}
+                          onPress={() =>
+                            gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct(
+                              item.productId
+                            )
+                          }
                           style={[
-                            styles.card,
-                            Layout.paddingForCard,
-                            { paddingBottom: "10%" },
+                            Layout.fullHeight,
+                            {
+                              backgroundColor: Colors.CardBackgroundColor,
+                              height: 100,
+                              borderRadius: 14,
+                              width: 241,
+                              margin: 12,
+                              marginTop: 6,
+                              paddingBottom: "4%",
+                              marginBottom: 5,
+                              marginLeft: 0,
+                            },
                           ]}
                         >
                           <View style={[Layout.row]}>
@@ -1403,12 +1307,16 @@ const LandingAssesment = () => {
                                 style={[
                                   Fonts.fontSizeTiny,
                                   Fonts.fontWeightLarge,
-                                  { color: Colors.white, marginTop: "6%" },
+                                  {
+                                    color: Colors.white,
+                                    marginLeft: "8%",
+                                    marginTop: "8%",
+                                  },
                                 ]}
                                 numberOfLines={2}
                                 ellipsizeMode="tail"
                               >
-                                {item.productName}
+                                {item.prop.product.productName}
                               </Text>
                               <Text
                                 style={[
@@ -1417,29 +1325,142 @@ const LandingAssesment = () => {
                                   {
                                     color: Colors.streakTextColor,
                                     top: 5,
+                                    marginLeft: "8%",
                                   },
                                 ]}
                               >
-                                {item.studentTenure} months
+                                {item.prop.product.studentTenure} months
                               </Text>
                             </View>
                             <View
                               style={[
                                 Layout.alignItemsEnd,
-                                { width: "40%", marginTop: "3%" },
+                                { width: "36%", marginTop: "5%" },
                               ]}
                             >
                               <Image
-                                source={{ uri: item.imageUrl }}
+                                source={{ uri: item.prop.product.imageUrl }}
                                 style={styles.image}
                               />
                             </View>
                           </View>
+                        </TouchableOpacity>
+                      ))}
+                    </ScrollView>
 
-                          <View
-                            style={[Layout.rowHCenter, { marginTop: "4%" }]}
+                    <View style={{ marginTop: "6%" }}>
+                      {allProduct.length > 0 && (
+                        <View
+                          style={[
+                            Layout.display,
+                            Layout.row,
+                            Layout.justifyContentBetween,
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              Fonts.textUppercase,
+                              { color: Colors.textGray },
+                            ]}
                           >
-                            {/* <View style={[Layout.rowHCenter]}>
+                            RECOMMENDED
+                          </Text>
+
+                          <TouchableOpacity onPress={goToRecommendedScreen}>
+                            <View
+                              style={[
+                                Layout.display,
+                                Layout.row,
+                                Layout.alignItemsCenter,
+                              ]}
+                            >
+                              <Text
+                                style={[
+                                  Fonts.fontWeightTiny,
+                                  Fonts.fontWeightLarge,
+                                  {
+                                    color: Colors.buttonTextColor,
+                                    marginRight: 5,
+                                  },
+                                ]}
+                              >
+                                SEE ALL
+                              </Text>
+                              <Image
+                                style={{ width: 7, height: 11 }}
+                                source={Images.assessment.seeAllArrow}
+                                resizeMode="contain"
+                              />
+                            </View>
+                          </TouchableOpacity>
+                        </View>
+                      )}
+                    </View>
+
+                    <ScrollView
+                      horizontal
+                      showsHorizontalScrollIndicator={false}
+                    >
+                      {allProduct.map((item, index) => (
+                        <TouchableOpacity
+                          style={{ top: 5 }}
+                          key={index}
+                          onPress={() =>
+                            gotoProductInfositeBeforeEnrollScreen(item.id)
+                          }
+                        >
+                          <View
+                            style={[
+                              styles.card,
+                              Layout.paddingForCard,
+                              { paddingBottom: "10%" },
+                            ]}
+                          >
+                            <View style={[Layout.row]}>
+                              <View style={[{ width: "60%" }]}>
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeTiny,
+                                    Fonts.fontWeightLarge,
+                                    { color: Colors.white, marginTop: "6%" },
+                                  ]}
+                                  numberOfLines={2}
+                                  ellipsizeMode="tail"
+                                >
+                                  {item.productName}
+                                </Text>
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeSmall,
+                                    Fonts.fontWeightSmall,
+                                    {
+                                      color: Colors.streakTextColor,
+                                      top: 5,
+                                    },
+                                  ]}
+                                >
+                                  {item.studentTenure} months
+                                </Text>
+                              </View>
+                              <View
+                                style={[
+                                  Layout.alignItemsEnd,
+                                  { width: "40%", marginTop: "3%" },
+                                ]}
+                              >
+                                <Image
+                                  source={{ uri: item.imageUrl }}
+                                  style={styles.image}
+                                />
+                              </View>
+                            </View>
+
+                            <View
+                              style={[Layout.rowHCenter, { marginTop: "4%" }]}
+                            >
+                              {/* <View style={[Layout.rowHCenter]}>
                               <Image
                                 style={{
                                   width: 11,
@@ -1461,62 +1482,64 @@ const LandingAssesment = () => {
                               </Text>
                             </View> */}
 
-                            <View style={[Layout.rowHCenter]}>
-                              <Image
-                                style={{
-                                  width: 15,
-                                  height: 15,
-                                  // left: 10,
-                                }}
-                                source={Images.header.coin}
-                                resizeMode="contain"
-                              />
-                              <Text
-                                style={[
-                                  Fonts.fontSizeTiny,
-                                  Fonts.fontWeightLarge,
-                                  { left: 5, color: Colors.white },
-                                ]}
-                              >
-                                {Math.floor(item.totalPrice)}
-                              </Text>
-                            </View>
+                              <View style={[Layout.rowHCenter]}>
+                                <Image
+                                  style={{
+                                    width: 15,
+                                    height: 15,
+                                    // left: 10,
+                                  }}
+                                  source={Images.header.coin}
+                                  resizeMode="contain"
+                                />
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeTiny,
+                                    Fonts.fontWeightLarge,
+                                    { left: 5, color: Colors.white },
+                                  ]}
+                                >
+                                  {Math.floor(item.totalPrice)}
+                                </Text>
+                              </View>
 
-                            <View style={[Layout.rowHCenter]}>
-                              <Text
-                                style={[
-                                  Fonts.fontSizeSmall,
-                                  Fonts.fontWeightSmall,
-                                  {
-                                    color: Colors.white,
-                                    opacity: Opacity.opacity,
-                                    top: 2,
-                                    left: 10,
-                                  },
-                                ]}
-                              >
-                                or
-                              </Text>
-                              <Text
-                                style={[
-                                  Fonts.fontSizeTiny,
-                                  Fonts.fontWeightLarge,
-                                  { left: 15, color: Colors.white },
-                                ]}
-                              >
-                                ₹{Math.floor(item.totalPrice)}
-                              </Text>
+                              <View style={[Layout.rowHCenter]}>
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeSmall,
+                                    Fonts.fontWeightSmall,
+                                    {
+                                      color: Colors.white,
+                                      opacity: Opacity.opacity,
+                                      top: 2,
+                                      left: 10,
+                                    },
+                                  ]}
+                                >
+                                  or
+                                </Text>
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeTiny,
+                                    Fonts.fontWeightLarge,
+                                    { left: 15, color: Colors.white },
+                                  ]}
+                                >
+                                  ₹{Math.floor(item.totalPrice)}
+                                </Text>
+                              </View>
                             </View>
                           </View>
-                        </View>
-                      </TouchableOpacity>
-                    ))}
-                  </ScrollView>
-                </View>
-              </ScrollView>
-            )}
+                        </TouchableOpacity>
+                      ))}
+                    </ScrollView>
+                  </View>
+                </ScrollView>
+              )}
+            </ScrollView>
           </View>
         )}
+
         <ChangeYourCategoryBottomSheet
           setchangeYourCategoryBottomsheetVisible={
             setchangeYourCategoryBottomsheetVisible

@@ -10,3 +10,13 @@ export const getCoin = async (token) => {
         }
     })
 }
+
+export const coinGetLevelByUsername = async (token,userName) => {
+    return await axios.get(`${studentService}/v1/coin/get-level/${userName}`, {
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+        }
+    })
+}
+

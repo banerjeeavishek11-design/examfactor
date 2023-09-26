@@ -69,8 +69,8 @@ const Loginscreen = () => {
     // }
     try {
       const result = await authorize(config);
-      console.log('result',result)
-      await AsyncStorage.setItem("accessToken", result.accessToken)
+      console.log("result", result);
+      await AsyncStorage.setItem("accessToken", result.accessToken);
       await AsyncStorage.setItem("idToken", result.idToken)
         .then(() => {
           console.log("Login token stored successfully.", result.accessToken);
@@ -101,6 +101,10 @@ const Loginscreen = () => {
       let selectedGoalsByStudent = await getStudentSelectedGoalByToken(
         accessToken
       );
+      // console.log('selectedGoalsByStudent',selectedGoalsByStudent.data.studentId)
+      const studentId = selectedGoalsByStudent.data.studentId;
+      await AsyncStorage.setItem("studentId", studentId);
+      console.log("studentId stored in AsyncStorage:", studentId);
       if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
         const subjects =
           selectedGoalsByStudent.data.selectedGoals[0].exams[0].subjects;
@@ -139,7 +143,7 @@ const Loginscreen = () => {
               source={Images.logo}
               resizeMode={"contain"}
             /> */}
-            <Brand leftAlign = {true}/>
+            <Brand leftAlign={true} />
             <View style={{ width: "70%" }}>
               <Text
                 style={[
@@ -537,7 +541,7 @@ const Loginscreen = () => {
                 Layout.row,
                 {
                   marginTop: "10%",
-                  width:'97%',
+                  width: "97%",
                   justifyContent: "center",
                   alignItems: "center",
                 },

@@ -669,6 +669,8 @@ const Questions = (props) => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                    borderColor:Colors.white,
+                    borderWidth:1
                   },
                   clickedButton === "SaveAndMarkForReview" &&
                     styles.clickedButton,
@@ -685,7 +687,7 @@ const Questions = (props) => {
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white, marginLeft: "6%" },
+                    { color: Colors.buttonTextColor, marginLeft: "6%" },
                   ]}
                 >
                   Save & mark for review
@@ -700,6 +702,8 @@ const Questions = (props) => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                    borderColor:Colors.white,
+                    borderWidth:1
                   },
                 ]}
                 disabled={!isCheckAnswerEnabled()}
@@ -714,7 +718,7 @@ const Questions = (props) => {
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white },
+                    { color: Colors.buttonTextColor },
                   ]}
                 >
                   Mark for review & next
@@ -731,6 +735,8 @@ const Questions = (props) => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                    borderColor:Colors.white,
+                    borderWidth:1
                   },
                 ]}
                 disabled={!isCheckAnswerEnabled()}
@@ -740,7 +746,7 @@ const Questions = (props) => {
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { marginLeft: "6%", color: Colors.white },
+                    { marginLeft: "6%", color: Colors.buttonTextColor },
                   ]}
                 >
                   Clear Response
@@ -755,6 +761,8 @@ const Questions = (props) => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                    borderColor:Colors.white,
+                    borderWidth:1
                   },
                 ]}
                 disabled={!isCheckAnswerEnabled()}
@@ -766,7 +774,7 @@ const Questions = (props) => {
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { marginLeft: "6%", color: Colors.white },
+                    { marginLeft: "6%", color: Colors.buttonTextColor },
                   ]}
                 >
                   Save & Next

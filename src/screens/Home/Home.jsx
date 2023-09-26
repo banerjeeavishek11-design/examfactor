@@ -107,6 +107,7 @@ const Home = () => {
     if (refreshing) {
       getCouponDetailsByToken();
       getDayStreakDetailsByToken();
+      loadPlans();
     }
   }, [refreshing]);
 
@@ -138,7 +139,7 @@ const Home = () => {
     navigation.navigate("Coins");
   };
   const goToCouponsDetailsScreen = (couponCode) => {
-    navigation.navigate("CouponsDetails", { couponCode });
+    // navigation.navigate("CouponsDetails", { couponCode });
   };
 
   const goToSubjectInsightsScreen = async () => {
@@ -182,6 +183,7 @@ const Home = () => {
     await getDayStreak(accessToken)
       .then((res) => {
         setDayStreak(res.data);
+        // console.log('datStreak',res.data)
       })
       .catch((error) => {
         console.log("consolefromHomeForCoupons", error);
@@ -211,7 +213,7 @@ const Home = () => {
         active: true,
         catagoryCode: selectedGoals[0].categoryName,
         examId: selectedGoals[0].exams[0].examId,
-        // keyFeature,
+        keyFeature:"PRACTICE",
         state: "PUBLISHED",
         sort: "rowCreatedDate dsc",
       });
@@ -227,7 +229,7 @@ const Home = () => {
           };
         })
       );
-      // console.log("product price", planOptions);
+      console.log("product price", planOptions);
       setLoading(false);
     } catch (error) {
       console.log("product list error", error);
@@ -989,7 +991,7 @@ const Home = () => {
               Fonts.fontSizeTiny,
               Fonts.fontWeightSmall,
               Layout.textAlignCenter,
-              { color: Colors.white, opacity: Opacity.opacity },
+              { color: Colors.white, opacity: Opacity.opacity,marginTop:'5%' },
             ]}
           >
             Made with ❤️ in India
