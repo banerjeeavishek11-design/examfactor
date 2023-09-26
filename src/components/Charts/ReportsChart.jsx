@@ -5,7 +5,6 @@ import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useSelector } from "react-redux";
 const ReportsChart = () => {
-  
   const { Layout, Images, Fonts } = useTheme();
   const viewReportDetails = useSelector(
     (state) => state.viewReportData.viewReportContainer
@@ -82,47 +81,49 @@ const ReportsChart = () => {
 
   return (
     <View style={[Layout.row]}>
-      <View style={{ width: "60%",}}>
+      <View style={{ width: "60%" }}>
         <Svg width={200} height={200}>
           {renderSegments()}
-          <Text
-            x={100}
-            y={100}
-            fill="#000"
-            style={[
-              Fonts.fontSizeSmall,
-              Fonts.fontWeightSmall,
-              {
-                textAlign: "center",
-                justifyContent: "center",
-                marginTop: "40%",
-                color: Colors.white,
-                opacity: Opacity.opacity,
-              },
-            ]}
-          >
-            {viewReportDetails.numberOfQuestions}
-          </Text>
-          <Text
-            style={[
-              Fonts.fontSizeSmall,
-              Fonts.fontWeightSmall,
-              {
-                textAlign: "center",
-                justifyContent: "center",
-                color: Colors.white,
-                opacity: Opacity.opacity,
-              },
-            ]}
-          >
-            Questions
-          </Text>
+          <View>
+            <Text
+              x={100}
+              y={100}
+              fill="#000"
+              style={[
+                Fonts.fontSizeSmall,
+                Fonts.fontWeightSmall,
+                {
+                  textAlign: "center",
+                  justifyContent: "center",
+                  marginTop: "40%",
+                  color: Colors.white,
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              {viewReportDetails.numberOfQuestions}
+            </Text>
+            <Text
+              style={[
+                Fonts.fontSizeSmall,
+                Fonts.fontWeightSmall,
+                {
+                  textAlign: "center",
+                  justifyContent: "center",
+                  color: Colors.white,
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              Questions
+            </Text>
+          </View>
         </Svg>
       </View>
       <View
         style={[{ marginTop: "0%", justifyContent: "center", width: "40%" }]}
       >
-        <View style={[Layout.rowHCenter,{left:10}]}>
+        <View style={[Layout.rowHCenter, { left: 10 }]}>
           <View
             style={[
               {
@@ -140,14 +141,14 @@ const ReportsChart = () => {
               {
                 color: Colors.white,
                 opacity: Opacity.opacity,
-                left:10
+                left: 10,
               },
             ]}
           >
             Correct ({viewReportDetails.correctCount})
           </Text>
         </View>
-        <View style={[Layout.rowHCenter,{left:10,marginTop:'20%'}]}>
+        <View style={[Layout.rowHCenter, { left: 10, marginTop: "20%" }]}>
           <View
             style={[
               {
@@ -165,14 +166,14 @@ const ReportsChart = () => {
               {
                 color: Colors.white,
                 opacity: Opacity.opacity,
-                left:10
+                left: 10,
               },
             ]}
           >
             Incorrect ({viewReportDetails.incorrectCount})
           </Text>
         </View>
-        <View style={[Layout.rowHCenter,{left:10,marginTop:'20%'}]}>
+        <View style={[Layout.rowHCenter, { left: 10, marginTop: "20%" }]}>
           <View
             style={[
               {
@@ -190,8 +191,7 @@ const ReportsChart = () => {
               {
                 color: Colors.white,
                 opacity: Opacity.opacity,
-                left:10
-                
+                left: 10,
               },
             ]}
           >

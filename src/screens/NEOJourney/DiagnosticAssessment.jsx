@@ -85,11 +85,11 @@ const DiagnosticAssessment = () => {
     getQuestionsList();
   }, []);
 
-  useEffect(() => {
-    if (status === "COMPLETED") {
-      setfinishNEOJourneyBottomSheetVisible(true);
-    }
-  }, [status]);
+  // useEffect(() => {
+  //   if (status === "COMPLETED") {
+  //     setfinishNEOJourneyBottomSheetVisible(true);
+  //   }
+  // }, [status]);
 
   useEffect(() => {
     if (viewSolution && sView.current) {
@@ -288,7 +288,8 @@ const DiagnosticAssessment = () => {
   const handleNextQuestion = () => {
     setViewSolution(false);
     if (status === "COMPLETED") {
-      navigation.navigate("ChapterWisePreparation");
+      // navigation.navigate("ChapterWisePreparation");
+      setfinishNEOJourneyBottomSheetVisible(true);
     } else {
       startTimer();
       setQuestion({ ...nextQuestion });
@@ -473,91 +474,95 @@ const DiagnosticAssessment = () => {
               )}
 
               {question &&
-                question.answerChoices.map((ans) => (
-                  <View key={ans.id}>
-                    <TouchableOpacity
-                      onPress={() => handleClick(ans.id)}
-                      style={{ marginTop: "3%" }}
-                    >
-                      <View
-                        style={[
-                          styles.SectionStyle,
-                          {
-                            borderColor: getBorderColor(
-                              isRadioSelected(ans.id) ? optionType : "normal",
-                              ans.id
-                            ),
-                          },
-                        ]}
+                question.answerChoices.map((ans) => {
+                  const id = ans.id + question.id;
+                  return (
+                    <View key={id}>
+                      <TouchableOpacity
+                        onPress={() => handleClick(ans.id)}
+                        style={{ marginTop: "3%" }}
                       >
-                        <View style={[Layout.rowHCenter]}>
-                          <Text
-                            style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightLarge,
-                              {
-                                color: Colors.white,
-                                flex: 1,
-                                marginLeft: "5%",
-                              },
-                            ]}
-                          >
-                            {ans.id}
-                          </Text>
-                          <View
-                            style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightSmall,
-                              {
-                                color: Colors.white,
-                                flex: 11,
-                              },
-                            ]}
-                            pointerEvents="none"
-                          >
-                            <MathJax
-                              mathJaxOptions={mmlOptions}
-                              html={getCompleteText(ans.answerChoiceContents)}
-                              style={[mathjaxStyles.mathjaxContainer]}
-                            />
+                        <View
+                          style={[
+                            styles.SectionStyle,
+                            {
+                              borderColor: getBorderColor(
+                                isRadioSelected(ans.id) ? optionType : "normal",
+                                ans.id
+                              ),
+                            },
+                          ]}
+                        >
+                          <View style={[Layout.rowHCenter]}>
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightLarge,
+                                {
+                                  color: Colors.white,
+                                  flex: 1,
+                                  marginLeft: "5%",
+                                },
+                              ]}
+                            >
+                              {ans.id}
+                            </Text>
+                            <View
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.white,
+                                  flex: 11,
+                                },
+                              ]}
+                              pointerEvents="none"
+                            >
+                              <MathJax
+                                mathJaxOptions={mmlOptions}
+                                html={getCompleteText(ans.answerChoiceContents)}
+                                style={[mathjaxStyles.mathjaxContainer]}
+                              />
+                            </View>
+                            {checkEdAnswer &&
+                              (isRadioSelected(ans.id) ||
+                                correct.id === ans.id) && (
+                                <View>
+                                  <Image
+                                    style={[styles.imageStyle]}
+                                    source={getCorrectIncorrectImage(
+                                      optionType,
+                                      ans.id
+                                    )}
+                                    resizeMode={"contain"}
+                                  />
+                                </View>
+                              )}
                           </View>
-                          {checkEdAnswer &&
-                            (isRadioSelected(ans.id) ||
-                              correct.id === ans.id) && (
-                              <View>
-                                <Image
-                                  style={[styles.imageStyle]}
-                                  source={getCorrectIncorrectImage(
-                                    optionType,
-                                    ans.id
-                                  )}
-                                  resizeMode={"contain"}
-                                />
-                              </View>
-                            )}
                         </View>
-                      </View>
-                    </TouchableOpacity>
-                    {checkEdAnswer &&
-                    (checkEdAnswer === ans.id || correct.id === ans.id) ? (
-                      <Text
-                        style={[
-                          {
-                            color:
-                              optionType === "correct" || correct.id === ans.id
-                                ? Colors.correctAnswerColor
-                                : Colors.othersProgressbarColor,
-                            textAlign: "right",
-                          },
-                        ]}
-                      >
-                        {optionType === "correct" || correct.id === ans.id
-                          ? "Correct Answer"
-                          : "Incorrect Answer"}
-                      </Text>
-                    ) : null}
-                  </View>
-                ))}
+                      </TouchableOpacity>
+                      {checkEdAnswer &&
+                      (checkEdAnswer === ans.id || correct.id === ans.id) ? (
+                        <Text
+                          style={[
+                            {
+                              color:
+                                optionType === "correct" ||
+                                correct.id === ans.id
+                                  ? Colors.correctAnswerColor
+                                  : Colors.othersProgressbarColor,
+                              textAlign: "right",
+                            },
+                          ]}
+                        >
+                          {optionType === "correct" || correct.id === ans.id
+                            ? "Correct Answer"
+                            : "Incorrect Answer"}
+                        </Text>
+                      ) : null}
+                    </View>
+                  );
+                })}
               <>
                 {/* {currentQuestion.answerChoices.map((item, index) => (
                 <View key={item.id}>
@@ -747,7 +752,9 @@ const DiagnosticAssessment = () => {
                       { marginLeft: "6%", color: Colors.buttonBackgroundColor },
                     ]}
                   >
-                    {status === "COMPLETED" ? "Exit Journey" : "Next Question"}
+                    {status === "COMPLETED"
+                      ? "Finish Practice"
+                      : "Next Question"}
                   </Text>
                 </TouchableOpacity>
               </View>

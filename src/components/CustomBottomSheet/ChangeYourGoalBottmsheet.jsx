@@ -37,13 +37,13 @@ const ReferandearnBottomsheet = (props) => {
   const navigation = useNavigation();
   const [category, setCategory] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [getIndex, setGetIndex] = useState();
+  // const [getIndex, setGetIndex] = useState();
   const [selectedGoalAfterConfirmation, setSelectedGoalAfterConfirmation] =
     useState({});
-  const [
-    GoalChangeConfirmationBottomSheetVisible,
-    SetGoalChangeConfirmationBottomSheetVisible,
-  ] = useState(false);
+  // const [
+  //   GoalChangeConfirmationBottomSheetVisible,
+  //   SetGoalChangeConfirmationBottomSheetVisible,
+  // ] = useState(false);
 
   useEffect(() => {
     getChooseYourGoal();
@@ -109,8 +109,14 @@ const ReferandearnBottomsheet = (props) => {
     //     AsyncStorage.removeItem("accessToken");
     //   }
     // }
-    SetGoalChangeConfirmationBottomSheetVisible(true);
     setSelectedGoalAfterConfirmation(createPayloadForSetGoal(chooseGoal));
+    Alert.alert("Are you sure to change the goal?", "", [
+      {
+        text: "No",
+      },
+      { text: "Yes", onPress: () => changeGoalAfterConfirmation(true) },
+    ]);
+
     // setchangeYourCategoryBottomsheetVisible(false)
     // try {
     //   setIsLoading(true);
@@ -165,7 +171,7 @@ const ReferandearnBottomsheet = (props) => {
         await getStudentSelectedGoal();
         setIsLoading(false);
         setchangeYourCategoryBottomsheetVisible(false);
-        SetGoalChangeConfirmationBottomSheetVisible(false);
+        // SetGoalChangeConfirmationBottomSheetVisible(false);
       } catch (error) {
         console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
         if (error.response.status === 401) {
@@ -295,19 +301,18 @@ const ReferandearnBottomsheet = (props) => {
           </View>
         </View>
       </Modal>
-      <GoalChangeConfirmationBottomSheet
+      {/* <GoalChangeConfirmationBottomSheet
         SetGoalChangeConfirmationBottomSheetVisible={
           SetGoalChangeConfirmationBottomSheetVisible
         }
         GoalChangeConfirmationBottomSheetVisible={
           GoalChangeConfirmationBottomSheetVisible
         }
-        // selectedGoalConfirmation={selectedGoalConfirmation}
         changeGoalAfterConfirmation={changeGoalAfterConfirmation}
         setchangeYourCategoryBottomsheetVisible={
           setchangeYourCategoryBottomsheetVisible
         }
-      />
+      /> */}
     </View>
   );
 };
