@@ -7,7 +7,7 @@ import FontAwesome from "react-native-vector-icons/FontAwesome";
 import Tripledot from "react-native-vector-icons/Entypo";
 import { ScrollView } from "react-native-gesture-handler";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { BookmarkQuestionsFilterBottomsheet } from "../../components";
+import { BookmarkQuestionsFilterBottomsheet, MathJax } from "../../components";
 import { getChaptersWithTopics } from "../../services/filterChapterService";
 
 const BookmarkedQuestions = () => {
@@ -19,8 +19,27 @@ const BookmarkedQuestions = () => {
     bookmarkQuestionsFilterBottomsheetVisible,
     setBookmarkQuestionsFilterBottomsheetVisible,
   ] = useState(false);
-const [allChapterWithTopics,setAllChapterWithTopics] = useState([])
+  const [allChapterWithTopics, setAllChapterWithTopics] = useState([]);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
+  console.log("allBookmarkedQuestionsDetails", allBookmarkedQuestionsDetails);
+
+  const mmlOptions = {
+    styles: {
+      "#formula": {
+        color: "white",
+        fontFamily: "Poppins-SemiBold",
+        fontSize: 24,
+      },
+    },
+    jax: ["input/MathML"],
+  };
+  const mathjaxStyles = {
+    mathjaxContainer: {
+      backgroundColor: "transparent",
+      fontFamily: "Poppins-SemiBold",
+    },
+  };
 
   let subjectIdOfBookmarkSubject =
     allBookmarkedQuestionsDetails[0]?.question.subjectCode;
@@ -30,13 +49,48 @@ const [allChapterWithTopics,setAllChapterWithTopics] = useState([])
     await getChaptersWithTopics(accessToken, subjectIdOfBookmarkSubject)
       .then((res) => {
         // console.log(res.data.chapters);
-        setAllChapterWithTopics(res.data.chapters)
+        setAllChapterWithTopics(res.data.chapters);
         setBookmarkQuestionsFilterBottomsheetVisible(true);
       })
       .catch((error) => {
         console.log("error_From_Chapter_Filter", error);
       });
   };
+
+  const allQuestionsContent = () => {
+    const qcs = allBookmarkedQuestionsDetails
+      ? allBookmarkedQuestionsDetails?.map(
+          (ele, i) => ele.question.questionContents
+        )
+      : null;
+    console.log("qcs", qcs);
+    if (!qcs) return [];
+
+    let questionparts = [];
+    let currentQc = "";
+
+    for (const qc of qcs) {
+      if (qc.startPosition === "NEW_LINE") {
+        if (currentQc.trim()) {
+          questionparts.push(currentQc.trim());
+        }
+        currentQc = "";
+      }
+
+      if (qc.contentType === "TEXT") {
+        currentQc += ` ${qc.data}`;
+      } else if (qc.contentType === "IMAGE") {
+        currentQc = qc.data;
+      }
+    }
+    if (currentQc.trim()) {
+      questionparts.push(currentQc.trim());
+    }
+    return questionparts;
+  };
+
+  const questionContent = allQuestionsContent();
+  console.log("questionContent", questionContent);
 
   return (
     <View style={[Layout.container]}>
@@ -93,14 +147,14 @@ const [allChapterWithTopics,setAllChapterWithTopics] = useState([])
           >
             <View style={[Layout.row, Layout.justifyContentBetween]}>
               <Text style={[{ color: Colors.white }]}>1.</Text>
-              <View style={{ width: "85%" }}>
-                <Text style={[{ color: Colors.white }]}>
+              <View style={{ width: "85%", height: "auto" }}>
+                {/* <Text style={[{ color: Colors.white }]}>
                   A block of mass 2 kg is moving with a speed of 5 m/s on a
                   frictionless surface. It collides with a stationary block of
                   mass 3 kg. After the collision, the two blocks stick together.
                   What is their common velocity?
-                </Text>
-                <TouchableOpacity
+                </Text> */}
+                {/* <TouchableOpacity
                   style={[
                     Layout.row,
                     Layout.alignItemsCenter,
@@ -110,7 +164,7 @@ const [allChapterWithTopics,setAllChapterWithTopics] = useState([])
                 >
                   <Text
                     style={[
-                      Fonts.fontSizeTiny,
+                      Fonts.fontSizeTiny, 
                       Fonts.fontWeightSmall,
                       { color: Colors.buttonTextColor },
                     ]}
@@ -127,7 +181,71 @@ const [allChapterWithTopics,setAllChapterWithTopics] = useState([])
                     source={Images.assessment.seeAllArrow}
                     resizeMode={"contain"}
                   />
-                </TouchableOpacity>
+                </TouchableOpacity> */}
+                {allBookmarkedQuestionsDetails &&
+                  allBookmarkedQuestionsDetails?.map((item) =>
+                    item.question.answerChoices?.map((ele, i) => (
+                      <TouchableOpacity key={i} style={{ marginTop: "0%" }}>
+                        <View
+                          style={[
+                            styles.SectionStyle,
+                            {
+                              borderColor: "white",
+                            },
+                          ]}
+                        >
+                          <View style={[Layout.rowHCenter]}>
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightLarge,
+                                {
+                                  color: Colors.white,
+                                  flex: 1,
+                                  marginLeft: "5%",
+                                },
+                              ]}
+                            >
+                              {i === 0
+                                ? "A"
+                                : i === 1
+                                ? "B"
+                                : i === 2
+                                ? "C"
+                                : "D"}
+                            </Text>
+                            <View
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.white,
+                                  flex: 11,
+                                },
+                              ]}
+                            >
+                              <MathJax
+                                mathJaxOptions={mmlOptions}
+                                html={`<div>${ele.answerChoiceContents[0].data}</div>`}
+                                style={[mathjaxStyles.mathjaxContainer]}
+                              />
+                            </View>
+                          </View>
+                        </View>
+                      </TouchableOpacity>
+                    ))
+                  )}
+                <Text style={{ color: "white" }}>Solution</Text>
+                {allBookmarkedQuestionsDetails &&
+                  allBookmarkedQuestionsDetails?.map((element) => {
+                    element.question.solution?.map((item) => {
+                      <MathJax
+                        mathJaxOptions={mmlOptions}
+                        html={`<div>${item.data}</div>`}
+                        style={[mathjaxStyles.mathjaxContainer]}
+                      />;
+                    });
+                  })}
               </View>
               <TouchableOpacity>
                 <Tripledot
@@ -147,7 +265,6 @@ const [allChapterWithTopics,setAllChapterWithTopics] = useState([])
         bookmarkQuestionsFilterBottomsheetVisible={
           bookmarkQuestionsFilterBottomsheetVisible
         }
-        
         allChapterWithTopics={allChapterWithTopics}
       />
     </View>
@@ -156,4 +273,17 @@ const [allChapterWithTopics,setAllChapterWithTopics] = useState([])
 
 export default BookmarkedQuestions;
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  SectionStyle: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: 1,
+    width: "100%",
+    height: "auto",
+    minHeight: 50,
+    borderRadius: 10,
+    margin: 6,
+    marginLeft: 0,
+  },
+});

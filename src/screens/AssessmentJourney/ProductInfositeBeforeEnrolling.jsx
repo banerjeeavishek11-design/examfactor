@@ -43,6 +43,7 @@ const buttons = {
 
 const htmlstyle = {
   p: { color: "white" },
+  div: { color: "white" },
 };
 
 var buttonId;
@@ -99,9 +100,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     navigation.navigate("PaynowAfterEnroll", { productId });
   };
 
-  let allIndiaMockData = productInfo.linkedAssessment?.filter(
+  let allIndiaMockData = productInfo?.linkedAssessment?.filter(
     (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
   );
+console.log('allIndiaMockData',productInfo)
 
   return (
     <View style={styles.container}>
@@ -244,7 +246,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
           </View>
           <ScrollView showsVerticalScrollIndicator={false}>
             <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
-              {productInfo.imageUrl ? (
+              {productInfo?.imageUrl ? (
                 <Image
                   style={{
                     width: "100%",
@@ -252,7 +254,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     borderRadius: 6,
                     marginTop: "0%",
                   }}
-                  source={{ uri: productInfo.imageUrl }}
+                  source={{ uri: productInfo?.imageUrl }}
                   resizeMode={"cover"}
                 />
               ) : null}
@@ -264,7 +266,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     { color: Colors.white },
                   ]}
                 >
-                  {productInfo.productName}
+                  {productInfo?.productName}
                 </Text>
                 <Text
                   style={[
@@ -277,7 +279,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     },
                   ]}
                 >
-                  {productInfo.studentTenure} months Course • English
+                  {productInfo?.studentTenure} months Course • English
                 </Text>
                 {/* <View style={[Layout.row, Layout.alignItemsCenter]}>
                   <Star name="star" color={"#FFAB48"} size={10} />
@@ -327,15 +329,22 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 </Text> */}
               </View>
               <View>
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, marginTop: "2%" },
-                  ]}
-                >
-                  {productInfo.summary}
-                </Text>
+                {/<[a-z][\s\S]*>/i.test(productInfo?.summary) ? (
+                  <HTMLView
+                    value={productInfo?.summary}
+                    stylesheet={htmlstyle}
+                  />
+                ) : (
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, marginTop: "2%" },
+                    ]}
+                  >
+                    {productInfo?.summary}
+                  </Text>
+                )}
               </View>
               <View
                 style={[
@@ -349,14 +358,24 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   },
                 ]}
               >
-                {/* <HTMLView
-                  value={productInfo.tableofContents}
-                  stylesheet={htmlstyle}
-                /> */}
-                {console.log(productInfo.tableofContents)}
-                <Text style={{ color: "white" }}>
-                  {productInfo.tableofContents}
-                </Text>
+                <View>
+                  {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
+                    <HTMLView
+                      value={productInfo?.tableofContents}
+                      stylesheet={htmlstyle}
+                    />
+                  ) : (
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, marginTop: "2%" },
+                      ]}
+                    >
+                      {productInfo?.tableofContents}
+                    </Text>
+                  )}
+                </View>
               </View>
               <View
                 style={[
@@ -398,7 +417,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 </View> */}
               </View>
               <View style={{ marginTop: "2%" }}>
-                {productInfo.serviceMapping?.map((ele, i) =>
+                {productInfo?.serviceMapping?.map((ele, i) =>
                   ele.serviceItems.map((item) => (
                     <View key={i} style={[Layout.row, { width: "92%" }]}>
                       <View style={[Layout.rowCenter, { width: "92%" }]}>
@@ -636,7 +655,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   },
                 ]}
               >
-                ₹ {Math.floor(productInfo.totalPrice)}
+                ₹ {Math.floor(productInfo?.totalPrice)}
               </Text>
             </View>
             <TouchableOpacity
