@@ -17,6 +17,7 @@ import AntDesign from "react-native-vector-icons/AntDesign";
 import { useRoute } from "@react-navigation/native";
 import { Reportcharts } from "../../components";
 import { formatSecond2 } from "../../utils/date-time-utility";
+import TopicWiseTable from "./TopicWiseTable";
 
 const Report = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -27,7 +28,6 @@ const Report = () => {
   const viewReportDetails = useSelector(
     (state) => state.viewReportData.viewReportContainer
   );
-
 
   const [buttons, setButtons] = useState([
     { id: 1, text: "All", active: true },
@@ -416,7 +416,7 @@ const Report = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {viewReportDetails?.percentage || "-"}%
+                    {Math.round(viewReportDetails?.percentage) || "-"}%
                   </Text>
                 </View>
               </View>
@@ -671,7 +671,7 @@ const Report = () => {
                           },
                         ]}
                       >
-                        {viewReportDetails.percentage}%
+                        {Math.round(viewReportDetails.percentage)}%
                       </Text>
                     </View>
                     <View
@@ -853,13 +853,11 @@ const Report = () => {
             </View>
 
             {/* topic wise analysis  */}
-            <View>
-              <ScrollView horizontal>
-                <DataTable></DataTable>
-              </ScrollView>
-            </View>
-
-            {/* <Text
+            <TopicWiseTable
+              assessmentStats={viewReportDetails.assessmentTopicWiseReports}
+            />
+            <>
+              {/* <Text
               style={[
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightLarge,
@@ -872,7 +870,7 @@ const Report = () => {
             >
               CHAPTER-WISE REPORT
             </Text> */}
-            {/* <View
+              {/* <View
               style={[
                 Layout.fullWidth,
                 Layout.paddingForCard,
@@ -922,7 +920,7 @@ const Report = () => {
                 </View>
               </View>
             </View> */}
-            {/* <View
+              {/* <View
               style={[
                 Layout.display,
                 Layout.row,
@@ -961,7 +959,7 @@ const Report = () => {
                 </View>
               </TouchableOpacity>
             </View> */}
-            {/* <View style={styles.content}>
+              {/* <View style={styles.content}>
               <View style={styles.header}>
                 <Text
                   style={[
@@ -1012,6 +1010,7 @@ const Report = () => {
                 </View>
               ))}
             </View> */}
+            </>
           </View>
         </ScrollView>
       )}
@@ -1085,7 +1084,22 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  tableHeading: {
+
+  dotContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  dot: {
+    width: 10,
+    height: 10,
+    borderRadius: 999,
+    marginRight: 5,
+  },
+
+  tableTitle: {
     color: "white",
+    backgroundColor: "pink",
+    fontSize: 14,
+    opacity: 0.7,
   },
 });

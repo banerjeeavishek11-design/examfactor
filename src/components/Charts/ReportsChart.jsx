@@ -84,38 +84,40 @@ const ReportsChart = () => {
       <View style={{ width: "60%" }}>
         <Svg width={200} height={200}>
           {renderSegments()}
-          <Text
-            x={100}
-            y={100}
-            fill="#000"
-            style={[
-              Fonts.fontSizeSmall,
-              Fonts.fontWeightSmall,
-              {
-                textAlign: "center",
-                justifyContent: "center",
-                marginTop: "40%",
-                color: Colors.white,
-                opacity: Opacity.opacity,
-              },
-            ]}
-          >
-            {viewReportDetails.numberOfQuestions}
-          </Text>
-          <Text
-            style={[
-              Fonts.fontSizeSmall,
-              Fonts.fontWeightSmall,
-              {
-                textAlign: "center",
-                justifyContent: "center",
-                color: Colors.white,
-                opacity: Opacity.opacity,
-              },
-            ]}
-          >
-            Questions
-          </Text>
+          <View>
+            <Text
+              x={100}
+              y={100}
+              fill="#000"
+              style={[
+                Fonts.fontSizeSmall,
+                Fonts.fontWeightSmall,
+                {
+                  textAlign: "center",
+                  justifyContent: "center",
+                  marginTop: "40%",
+                  color: Colors.white,
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              {viewReportDetails.numberOfQuestions}
+            </Text>
+            <Text
+              style={[
+                Fonts.fontSizeSmall,
+                Fonts.fontWeightSmall,
+                {
+                  textAlign: "center",
+                  justifyContent: "center",
+                  color: Colors.white,
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              Questions
+            </Text>
+          </View>
         </Svg>
       </View>
       <View
