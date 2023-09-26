@@ -1084,22 +1084,4 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-
-  dotContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  dot: {
-    width: 10,
-    height: 10,
-    borderRadius: 999,
-    marginRight: 5,
-  },
-
-  tableTitle: {
-    color: "white",
-    backgroundColor: "pink",
-    fontSize: 14,
-    opacity: 0.7,
-  },
 });

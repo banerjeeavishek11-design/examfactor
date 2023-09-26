@@ -395,8 +395,13 @@ const Solution = () => {
             viewReportDetails.sections[sectionIndex].questions[
               currentQuestionIndexFromSolution
             ].answerChoices.map((item, index) => {
+              const id =
+                item.id +
+                viewReportDetails.sections[sectionIndex].questions[
+                  currentQuestionIndexFromSolution
+                ].id;
               return (
-                <View key={Math.random() + ""}>
+                <View key={id}>
                   <View
                   // onPress={() => handleClick(item.id)}
                   >

@@ -555,9 +555,10 @@ const Questions = (props) => {
               sectionQustions.length > currentQuestionIndex &&
               sectionQustions[currentQuestionIndex].optionChoices.map(
                 (item, index) => {
+                  const id = item.id + sectionQustions[currentQuestionIndex].id;
                   return (
                     <TouchableOpacity
-                      key={index}
+                      key={id}
                       onPress={() => handleClick(item.id)}
                       style={{ marginTop: "0%" }}
                     >
@@ -669,8 +670,8 @@ const Questions = (props) => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     opacity: isCheckAnswerEnabled() ? 1 : 0.5,
-                    borderColor:Colors.white,
-                    borderWidth:1
+                    borderColor: Colors.white,
+                    borderWidth: 1,
                   },
                   clickedButton === "SaveAndMarkForReview" &&
                     styles.clickedButton,
@@ -702,8 +703,8 @@ const Questions = (props) => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     opacity: isCheckAnswerEnabled() ? 1 : 0.5,
-                    borderColor:Colors.white,
-                    borderWidth:1
+                    borderColor: Colors.white,
+                    borderWidth: 1,
                   },
                 ]}
                 disabled={!isCheckAnswerEnabled()}
@@ -735,8 +736,8 @@ const Questions = (props) => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     opacity: isCheckAnswerEnabled() ? 1 : 0.5,
-                    borderColor:Colors.white,
-                    borderWidth:1
+                    borderColor: Colors.white,
+                    borderWidth: 1,
                   },
                 ]}
                 disabled={!isCheckAnswerEnabled()}
@@ -761,8 +762,8 @@ const Questions = (props) => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     opacity: isCheckAnswerEnabled() ? 1 : 0.5,
-                    borderColor:Colors.white,
-                    borderWidth:1
+                    borderColor: Colors.white,
+                    borderWidth: 1,
                   },
                 ]}
                 disabled={!isCheckAnswerEnabled()}
