@@ -270,7 +270,7 @@ const MakePaymentBottomSheet = (props) => {
                   ) : null}
                 </ScrollView>
                 {planOptions?.length ? (
-                  <View style={{ flex: 1, justifyContent: "flex-end" }}>
+                  <View style={{ flex: 1, justifyContent: "flex-end", paddingBottom: '5%' }}>
                     <TouchableOpacity onPress={handleMakePayment}>
                       <PrimaryGradient styleProp={[styles.button]}>
                         <Text

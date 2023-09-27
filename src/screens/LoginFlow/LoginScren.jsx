@@ -18,7 +18,7 @@ import { TextInput } from "react-native-gesture-handler";
 import { authorize } from "react-native-app-auth";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useForm, Controller } from "react-hook-form";
-import { Brand, PrimaryGradient } from "../../components";
+import { Brand, PrimaryGradient,TermsAndConditions } from "../../components";
 import { useSelector, useDispatch } from "react-redux";
 // import { ReferandearnBottomsheet, ResendOTPBotomSheet } from '../../components';
 import { getStudentSelectedGoalByToken } from "../../services/studentSelectedGoalService";
@@ -38,6 +38,7 @@ const Loginscreen = () => {
     React.useState(false);
   const [resendOTPBottomSheetVisible, setResendOTPBottomSheetVisible] =
     React.useState(false);
+    const [modalVisible, setModalVisible] = React.useState(false);
   const {
     control,
     handleSubmit,
@@ -560,7 +561,7 @@ const Loginscreen = () => {
               >
                 By logging in, you agree to
               </Text>
-              <TouchableOpacity style={{ marginLeft: "2%" }}>
+              <TouchableOpacity style={{ marginLeft: "2%" }}  onPress={() => setModalVisible(true)}>
                 <Text
                   style={[
                     Fonts.fontSizeSmall,
@@ -633,6 +634,10 @@ const Loginscreen = () => {
           </ScrollView>
         </View>
       )}
+      <TermsAndConditions
+        setModalVisible={setModalVisible}
+        modalVisible={modalVisible}
+      />
     </View>
   );
 };
