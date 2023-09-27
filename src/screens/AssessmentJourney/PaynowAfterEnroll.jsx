@@ -34,6 +34,8 @@ const PaynowAfterEnroll = () => {
   const [productInfo, setProductInfo] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
+
+  console.log('productInfo', productInfo)
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
@@ -76,10 +78,11 @@ const PaynowAfterEnroll = () => {
 
   const goToProductInfositeAfterEnrollment = async (orderDetails) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
+    console.log('saveOrdersAfterPay', orderDetails)
     await saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
         savePurchasedProductAfterPay(accessToken, res.data.id);
-        console.log("51", res.data.id);
+        console.log("savePurchasedProductAfterPay", res.data.id);
       })
       .catch((error) => {
         console.log("saveOrdersAfterPay", error);
@@ -96,22 +99,22 @@ const PaynowAfterEnroll = () => {
       });
   };
 
-  // const savePurchasedProductAfterPay = async (token, orderId) => {
-  //   await savePurchaseProduct(token, orderId)
-  //     .then((response) => {
-  //       navigation.navigate("ProductInfositeAfterEnroll", { productId });
-  //     })
-  //     .catch((error) => {
-  //       console.log("savePurchasedProductAfterPay", error);
-  //       if (error.response.status === 401) {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: "Login" }],
-  //         });
-  //         AsyncStorage.removeItem("accessToken");
-  //       }
-  //     });
-  // };
+  const savePurchasedProductAfterPay = async (token, orderId) => {
+    await savePurchaseProduct(token, orderId)
+      .then((response) => {
+        navigation.navigate("ProductInfositeAfterEnroll", { productId });
+      })
+      .catch((error) => {
+        console.log("savePurchasedProductAfterPay", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
+      });
+  };
 
   return (
     <View style={[Layout.container]}>
@@ -265,7 +268,7 @@ const PaynowAfterEnroll = () => {
                   marginTop: "3%",
                 },
               ]}
-              // onPress={() => navigation.navigate("CouponsScreen")}
+            // onPress={() => navigation.navigate("CouponsScreen")}
             >
               <View
                 style={[
@@ -437,18 +440,18 @@ const PaynowAfterEnroll = () => {
                   Layout.justifyContentCenter,
                   { backgroundColor: Colors.buttonBackgroundColor },
                 ]}
-                // onPress={() =>
-                //   goToProductInfositeAfterEnrollment({
-                //     couponId: "",
-                //     orderItems: [
-                //       {
-                //         type: "products",
-                //         id: productInfo.id,
-                //         quantity: 1,
-                //       },
-                //     ],
-                //   })
-                // }
+                onPress={() =>
+                  goToProductInfositeAfterEnrollment({
+                    couponId: "",
+                    orderItems: [
+                      {
+                        type: "PRODUCT",
+                        id: productInfo.id,
+                        quantity: 1,
+                      },
+                    ],
+                  })
+                }
               >
                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
                   PAY NOW

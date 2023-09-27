@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   Text,
   Image,
+  TextInput
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -34,10 +35,10 @@ const ReportQuestionBottomSheet = (props) => {
     setOpenQuestionReportBottomSheetVisible(false);
   };
 
-const handleRadioSelected=(value)=>{
+  const handleRadioSelected = (value) => {
     setChecked(value)
     console.log(value)
-}
+  }
 
 
   return (
@@ -46,7 +47,7 @@ const handleRadioSelected=(value)=>{
         visible={openQuestionReportBottomSheetVisible}
         animationType="slide"
         transparent={true}
-        // onRequestClose={closeBottomSheet}
+      // onRequestClose={closeBottomSheet}
       >
         <View style={styles.modalContainer}>
           {/* Content of the bottom sheet */}
@@ -96,8 +97,65 @@ const handleRadioSelected=(value)=>{
                 </View>
               ))}
             </View>
-            <View>
-                <Text style={{color:'white'}}>Feedback*</Text>
+            <View style={{ marginTop: '5%' }}>
+              <Text style={{ color: 'white' }}>Feedback*</Text>
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  styles.inputField,
+                  { paddingHorizontal: 10, marginTop: "5%" },
+                ]}
+              >
+                <TextInput
+                  style={[
+                    Layout.fullWidth,
+                    Layout.justifyContentCenter,
+                    Fonts.textCenter,
+                    Fonts.fontSizeExtraSmall,
+                    {
+                      color: Colors.inputFieldTextColor,
+                      textAlign: "left",
+                      paddingLeft: "0%",
+                      top: ".6%",
+                    },
+                  ]}
+                  placeholder="Please briefly describe the issue*"
+                  placeholderTextColor="#94939B"
+                  multiline={true}
+                />
+              </View>
+            </View>
+            <View style={{alignItems:'flex-end',marginTop:'2%'}}>
+              <TouchableOpacity
+                style={[
+                  styles.previousAndNextBtn,
+                  Layout.alignItemsCenter,
+                  Layout.row,
+                  Layout.justifyContentCenter,
+                  {
+                    backgroundColor: Colors.buttonBorderColor,
+                    // opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                    borderColor: Colors.CardBackgroundColor,
+                    borderWidth: 1,
+                  },
+                ]}
+              // disabled={!isCheckAnswerEnabled()}
+              // onPress={() =>
+              //   saveAndNextQuestion("SAVE_AND_NEXT", currentQuestionIndex)
+              // }
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeLarge,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.CardBackgroundColor,textAlign:'center' },
+                  ]}
+                >
+                  Submit
+                </Text>
+              </TouchableOpacity>
             </View>
           </View>
         </View>
@@ -118,7 +176,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    height: 350,
+    height: 500,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
   },
@@ -147,6 +205,20 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
+    alignItems: "center",
+  },
+  inputField: {
+    height: 48,
+    borderWidth: 1,
+    borderColor: "rgba(255, 255, 255, 0.3)",
+    borderRadius: 12,
+  },
+  previousAndNextBtn: {
+    width: "45%",
+    height: 48,
+    borderRadius: 9,
+    marginTop: "2%",
+    justifyContent: "center",
     alignItems: "center",
   },
 });
