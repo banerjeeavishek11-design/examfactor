@@ -91,6 +91,12 @@ const SidebarUnAuthed = (props) => {
       idToken: idToken,
       postLogoutRedirectUrl: "examfactor://home",
     });
+   await AsyncStorage.removeItem("accessToken");
+   await AsyncStorage.removeItem("idToken");
+   navigation.reset({
+    index: 0,
+    routes: [{ name: "Login" }],
+  });
   };
 
   const getMyProfileDetails = async () => {
