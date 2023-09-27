@@ -378,7 +378,6 @@
 
 // export default ApplicationNavigator;
 
-
 import React from "react";
 import { SafeAreaView, StatusBar } from "react-native";
 import { createStackNavigator } from "@react-navigation/stack";
@@ -445,11 +444,19 @@ const ApplicationNavigator = () => {
 
   useFlipper(navigationRef);
 
+  const linking = {
+    prefixes: ["examfactor://"],
+  };
+
   return (
     <SafeAreaView
       style={[Layout.fill, { backgroundColor: Colors.screenBackgroundColor }]}
     >
-      <NavigationContainer theme={DarkTheme} ref={navigationRef}>
+      <NavigationContainer
+        linking={linking}
+        theme={DarkTheme}
+        ref={navigationRef}
+      >
         <StatusBar barStyle={darkMode ? "light-content" : "dark-content"} />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen name="Startup" component={Startup} />

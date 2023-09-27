@@ -23,9 +23,13 @@
 		<key>CFBundleURLTypes</key>
 		<array>
 			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLName</key>
+				<string>co.abp.Examfactor</string>
 				<key>CFBundleURLSchemes</key>
 				<array>
-					<string>examfactor://home</string>
+					<string>examfactor</string>
 				</array>
 			</dict>
 		</array>
