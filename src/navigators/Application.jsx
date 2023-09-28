@@ -412,6 +412,7 @@ import {
   NEOJourney,
   NEOJourneyInstructions,
   PayNowScreen,
+  PaymentCompleted,
   PaynowAfterEnroll,
   ProductInfositeAfterEnroll,
   ProductInfositeBeforeEnroll,
@@ -696,6 +697,14 @@ const ApplicationNavigator = () => {
           <Stack.Screen
             name="CouponsScreen"
             component={CouponsScreen}
+            options={{
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+          <Stack.Screen
+            name="PaymentCompleted"
+            component={PaymentCompleted}
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
