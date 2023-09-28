@@ -40,6 +40,7 @@ const PayNowScreen = () => {
   };
 
   const handleApplyCoupon = () => {
+    // console.log(coupons);
     navigation.navigate("CouponsScreen", {
       coupons,
     });

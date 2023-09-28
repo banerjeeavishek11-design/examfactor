@@ -170,15 +170,21 @@ const CouponsScreen = () => {
             </PrimaryGradient>
           </TouchableOpacity>
         </View>
-        <Text
-          style={[
-            Fonts.fontSizeTiny,
-            Fonts.fontWeightLarge,
-            { color: Colors.white, opacity: Opacity.opacity, marginTop: "10%" },
-          ]}
-        >
-          AVAILABLE COUPONS
-        </Text>
+        {coupons.length > 0 && (
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              {
+                color: Colors.white,
+                opacity: Opacity.opacity,
+                marginTop: "10%",
+              },
+            ]}
+          >
+            AVAILABLE COUPONS
+          </Text>
+        )}
         <ScrollView>
           {coupons.length === 0 ? (
             <Text
@@ -186,7 +192,7 @@ const CouponsScreen = () => {
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightLarge,
                 Layout.textAlignCenter,
-                {color:Colors.textGray,}
+                { color: Colors.textGray, marginTop: "50%" },
               ]}
             >
               No Available Coupons

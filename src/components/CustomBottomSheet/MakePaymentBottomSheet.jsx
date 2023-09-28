@@ -64,7 +64,7 @@ const MakePaymentBottomSheet = (props) => {
         state: "PUBLISHED",
         sort: "rowCreatedDate dsc",
       });
-      // console.log("product price", res.data);
+      console.log("product price", res.data);
       res.data.content.sort((a, b) => a.displayOrder - b.displayOrder);
       setPlansOptions(
         res.data.content.map((val) => {
@@ -270,7 +270,13 @@ const MakePaymentBottomSheet = (props) => {
                   ) : null}
                 </ScrollView>
                 {planOptions?.length ? (
-                  <View style={{ flex: 1, justifyContent: "flex-end", paddingBottom: '5%' }}>
+                  <View
+                    style={{
+                      flex: 1,
+                      justifyContent: "flex-end",
+                      paddingBottom: "5%",
+                    }}
+                  >
                     <TouchableOpacity onPress={handleMakePayment}>
                       <PrimaryGradient styleProp={[styles.button]}>
                         <Text
