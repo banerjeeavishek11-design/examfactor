@@ -13,6 +13,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { Linking } from "react-native";
 import { Colors, Opacity } from "../../theme/Variables";
+import { Fonts } from "mobile-app-rn/src/theme";
 
 const { width } = Dimensions.get("window");
 const SPACING = 3;
@@ -84,6 +85,8 @@ const CarouselCards = () => {
 export default CarouselCards;
 
 const CarouselCardItem = ({ item }) => {
+  const { Layout, Images, Fonts } = useTheme();
+  
   const handlePress = () => {
     Linking.openURL(item.url);
   };
@@ -120,7 +123,7 @@ const CarouselCardItem = ({ item }) => {
           {item.duration}
         </Text>
         <View style={{ width: "80%", marginTop: "3%" }}>
-          <Text style={[{ color: "white", fontSize: 14, fontWeight: "700" }]}>
+          <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightLarge,{color:Colors.white}]}>
             {item.text}
           </Text>
         </View>

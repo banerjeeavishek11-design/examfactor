@@ -15,6 +15,7 @@ import {
   PrimaryGradient,
   CoinRedemptionBottomSheet,
   MakepaymentBottomSheet,
+  TermsAndConditions
 } from "../../components";
 import { getMyProfile } from "../../services/myProfileService";
 import { useSelector } from "react-redux";
@@ -38,6 +39,7 @@ const SidebarUnAuthed = (props) => {
   const [isLoading, setIsLoading] = useState(false);
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
+    const [modalVisible, setModalVisible] = React.useState(false);
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
@@ -91,6 +93,12 @@ const SidebarUnAuthed = (props) => {
       idToken: idToken,
       postLogoutRedirectUrl: "examfactor://home",
     });
+   await AsyncStorage.removeItem("accessToken");
+   await AsyncStorage.removeItem("idToken");
+   navigation.reset({
+    index: 0,
+    routes: [{ name: "Login" }],
+  });
   };
 
   const getMyProfileDetails = async () => {
@@ -112,7 +120,7 @@ const SidebarUnAuthed = (props) => {
         active: true,
         catagoryCode: selectedGoals[0].categoryName,
         examId: selectedGoals[0].exams[0].examId,
-        keyFeature:"PRACTICE",
+        keyFeature: "PRACTICE",
         state: "PUBLISHED",
         sort: "rowCreatedDate dsc",
       });
@@ -654,34 +662,37 @@ const SidebarUnAuthed = (props) => {
             LOGOUT
           </Text>
         </TouchableOpacity>
-        <TouchableOpacity
-          style={[Layout.rowCenter, Layout.justifyContentCenter]}
-        >
-          <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              Layout.textAlignCenter,
-              { color: Colors.buttonTextColor, marginTop: "5%" },
-            ]}
+        <View style={[Layout.rowHCenter, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
+          <TouchableOpacity onPress={() => setModalVisible(true)}
+            style={[Layout.rowCenter, Layout.justifyContentCenter]}
+
           >
-            Terms of use
-          </Text>
-          <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              Layout.textAlignCenter,
-              {
-                color: Colors.buttonTextColor,
-                marginTop: "5%",
-                marginLeft: "6%",
-              },
-            ]}
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                Layout.textAlignCenter,
+                { color: Colors.buttonTextColor, marginTop: "5%", marginRight: "4%" },
+              ]}
+            >
+              Terms of use
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[Layout.rowCenter, Layout.justifyContentCenter]}
           >
-            Privacy policy
-          </Text>
-        </TouchableOpacity>
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                Layout.textAlignCenter,
+                { color: Colors.buttonTextColor, marginTop: "5%", marginLeft: '4%' },
+              ]}
+            >
+              Privacy policy
+            </Text>
+          </TouchableOpacity>
+        </View>
         <Text
           style={[
             Fonts.fontSizeTiny,
@@ -702,6 +713,10 @@ const SidebarUnAuthed = (props) => {
           setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
           makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
           keyFeature={"PRACTICE"}
+        />
+        <TermsAndConditions
+          setModalVisible={setModalVisible}
+          modalVisible={modalVisible}
         />
       </DrawerContentScrollView>
     </View>

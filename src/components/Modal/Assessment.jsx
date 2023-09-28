@@ -432,7 +432,7 @@ const Questions = (props) => {
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  onPress={() => setbookmarkAndReportBottomSheet(true)}
+                  onPress={() => setbookmarkAndReportBottomSheet(true) }
                 >
                   <Tripledot
                     name="dots-three-vertical"
@@ -642,6 +642,7 @@ const Questions = (props) => {
             setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
             visible={visible}
             setVisible={setVisible}
+
           />
         </View>
       )}

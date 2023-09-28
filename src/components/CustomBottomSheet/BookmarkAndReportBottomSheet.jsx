@@ -15,6 +15,7 @@ import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityI
 import { Divider } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 import AssessmentGeneralInstructions from "./AssessmentGeneralInstructionsBottomSheet";
+import ReportQuestionBottomSheet from "./ReportQuestionBottomSheet";
 
 const FinishAssessmentBottomSheet = (props) => {
   const {
@@ -29,6 +30,10 @@ const FinishAssessmentBottomSheet = (props) => {
     assessmentGeneralInstrucitionsBottomSheetVisible,
     setAssessmentGeneralInstrucitionsBottomSheetVisible,
   ] = useState(false);
+  const [
+    openQuestionReportBottomSheetVisible,
+    setOpenQuestionReportBottomSheetVisible,
+  ] = useState(false);
 
   const handleSlideDown = () => {
     setbookmarkAndReportBottomSheet(false);
@@ -42,6 +47,10 @@ const FinishAssessmentBottomSheet = (props) => {
   const onToggleSnackBar = () => {
     setVisible(!visible);
     setbookmarkAndReportBottomSheet(false);
+  };
+
+  const openReportQuestionBottomSheet = () => {
+    setOpenQuestionReportBottomSheetVisible(true);
   };
 
   return (
@@ -145,7 +154,7 @@ const FinishAssessmentBottomSheet = (props) => {
                   marginTop: "3%",
                 },
               ]}
-              // onPress={() => openBookMarkToaster("error")}
+              onPress={openReportQuestionBottomSheet}
             >
               <View style={[Layout.row, Layout.alignItemsCenter]}>
                 <MaterialCommunityIcons
@@ -174,6 +183,14 @@ const FinishAssessmentBottomSheet = (props) => {
         }
         assessmentGeneralInstrucitionsBottomSheetVisible={
           assessmentGeneralInstrucitionsBottomSheetVisible
+        }
+      />
+      <ReportQuestionBottomSheet
+        setOpenQuestionReportBottomSheetVisible={
+          setOpenQuestionReportBottomSheetVisible
+        }
+        openQuestionReportBottomSheetVisible={
+          openQuestionReportBottomSheetVisible
         }
       />
     </View>
