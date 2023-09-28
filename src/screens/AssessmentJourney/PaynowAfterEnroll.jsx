@@ -26,19 +26,25 @@ import { notifyMessage } from "../../utils/error-toast-API";
 const PaynowAfterEnroll = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const route = useRoute();
-  const { productId } = route.params;
-  const [coinCount, setCoinCount] = useState();
+  const { productId } = useRoute().params;
   const [isChecked, setIsChecked] = useState(false);
-  const [coinDeduction, setCoinDeduction] = useState(0);
   const [productInfo, setProductInfo] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-
-
-  console.log('productInfo', productInfo)
+  const [couponDiscount, setCouponDiscount] = useState(0);
+  const [coupons, setCoupons] = useState([]);
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
+  const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
+  const coinCount = useSelector((state) => state.coinStore.coinContainer);
+
+  useEffect(() => {
+    if (selectedCoupon) {
+      setCouponDiscount(selectedCoupon.discountValue.maximumDiscountedAmount);
+    } else {
+      setCouponDiscount(0);
+    }
+  }, [selectedCoupon]);
 
   useEffect(() => {
     getProductById();
@@ -48,17 +54,34 @@ const PaynowAfterEnroll = () => {
     navigation.navigate("Coins");
   };
 
+  const handleApplyCoupon = () => {
+    // console.log(coupons);
+    navigation.navigate("CouponsScreen", {
+      coupons,
+    });
+  };
+
   const handleToggle = () => {
     setIsChecked(!isChecked);
-    const coinAmount = isChecked ? 0 : getCoinFromRedux;
-    setCoinDeduction(coinAmount);
-    // console.log(data)
+  };
+
+  const getTotalAmount = (price) => {
+    let total = price;
+    if (selectedCoupon && couponDiscount) {
+      total -= couponDiscount;
+    }
+    if (isChecked && coinCount) {
+      total -= coinCount;
+    }
+    return total;
   };
 
   const getProductById = async () => {
     await getProductsByProductId(productId)
       .then((res) => {
+        console.log("product details", res.data);
         setProductInfo(res.data);
+        setCoupons(res.data.coupons);
         setIsLoading(false);
       })
       .catch((error) => {
@@ -78,7 +101,7 @@ const PaynowAfterEnroll = () => {
 
   const goToProductInfositeAfterEnrollment = async (orderDetails) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
-    console.log('saveOrdersAfterPay', orderDetails)
+    console.log("saveOrdersAfterPay", orderDetails);
     await saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
         savePurchasedProductAfterPay(accessToken, res.data.id);
@@ -268,7 +291,7 @@ const PaynowAfterEnroll = () => {
                   marginTop: "3%",
                 },
               ]}
-            // onPress={() => navigation.navigate("CouponsScreen")}
+              onPress={handleApplyCoupon}
             >
               <View
                 style={[
@@ -349,6 +372,41 @@ const PaynowAfterEnroll = () => {
                 </Text>
               </View>
               <View style={styles.horizontalLine} />
+              {selectedCoupon && (
+                <>
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      Layout.alignItemsCenter,
+                      {
+                        marginTop: 10,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      Applied Coupon - {selectedCoupon.code}
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      ₹ {couponDiscount}
+                    </Text>
+                  </View>
+                  <View style={styles.horizontalLine} />
+                </>
+              )}
               <View
                 style={[
                   Layout.display,
@@ -426,7 +484,7 @@ const PaynowAfterEnroll = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  ₹ {Math.floor(productInfo.totalPrice - coinDeduction)}.00
+                  ₹ {getTotalAmount(productInfo.totalPrice)}
                 </Text>
               </View>
             </View>
