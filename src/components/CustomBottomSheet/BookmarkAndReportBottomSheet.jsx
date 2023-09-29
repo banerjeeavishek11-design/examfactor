@@ -17,12 +17,13 @@ import { useNavigation } from "@react-navigation/native";
 import AssessmentGeneralInstructions from "./AssessmentGeneralInstructionsBottomSheet";
 import ReportQuestionBottomSheet from "./ReportQuestionBottomSheet";
 
-const FinishAssessmentBottomSheet = (props) => {
+const BookmarkAndReportBottomSheet = (props) => {
   const {
     bookmarkAndReportbottomSheet,
     setbookmarkAndReportBottomSheet,
     visible,
     setVisible,
+    questionIdForReportQuestion
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -51,6 +52,7 @@ const FinishAssessmentBottomSheet = (props) => {
 
   const openReportQuestionBottomSheet = () => {
     setOpenQuestionReportBottomSheetVisible(true);
+    setbookmarkAndReportBottomSheet(false);
   };
 
   return (
@@ -192,12 +194,13 @@ const FinishAssessmentBottomSheet = (props) => {
         openQuestionReportBottomSheetVisible={
           openQuestionReportBottomSheetVisible
         }
+        questionIdForReportQuestion={questionIdForReportQuestion}
       />
     </View>
   );
 };
 
-export default FinishAssessmentBottomSheet;
+export default BookmarkAndReportBottomSheet;
 
 const styles = StyleSheet.create({
   container: {

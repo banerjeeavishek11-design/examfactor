@@ -116,9 +116,7 @@ const Solution = () => {
     //   .join(" ");
     // data = data.replace(/,/g, "");
     const qcs = viewReportDetails.sections[sectionIndex].questions
-      ? viewReportDetails.sections[sectionIndex].questions[
-          currentQuestionIndexFromSolution
-        ]?.questionContents
+      ? viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]?.questionContents
       : null;
     if (!qcs) return [];
 

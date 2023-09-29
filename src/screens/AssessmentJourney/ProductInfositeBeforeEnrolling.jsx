@@ -103,14 +103,17 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   let allIndiaMockData = productInfo?.linkedAssessment?.filter(
     (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
   );
-console.log('allIndiaMockData',productInfo)
+  console.log("allIndiaMockData", productInfo);
 
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color="white" />
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
         </View>
       ) : (
         <View style={{ flex: 1 }}>

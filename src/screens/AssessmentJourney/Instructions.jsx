@@ -110,7 +110,7 @@ const Instructions = ({ navigation }) => {
       <View style={[{ display: "flex", flex: 1 }]}>
         {isLoading ? (
           <View style={styles.loader}>
-            <ActivityIndicator size="large" color="white" />
+            <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
             {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
           </View>
         ) : (
@@ -226,7 +226,7 @@ const Instructions = ({ navigation }) => {
         )}
         {isLoading ? (
           <View style={styles.loader}>
-            <ActivityIndicator size="large" color="white" />
+            <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
             {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
           </View>
         ) : (

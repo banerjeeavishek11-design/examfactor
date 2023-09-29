@@ -43,11 +43,35 @@ const EditProfileDetailsBottomSheet = (props) => {
     targetYear: "",
     currentGrade: "",
   });
+  // const handleSubmit = async (values) => {
+  //   let obj = { ...profile, academic: values };
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   await editMyProfile(accessToken, obj)
+  //     .then((res) => {
+  //       console.log(res.data);  
+  //       getMyProfileDetails();
+  //     })
+  //     .catch((error) => {
+  //       console.log("errorFromEditProfile", error);
+  //     });
+  //   console.log("Selected Year:", selectedTargetYear);
+  //   setEditAcademicDetailsBottomSheet(false);
+  // };
 
   const handleSubmit = async (values) => {
-    let obj = { ...profile, academic: values };
+    // Create a new academic object with all updated values from the form
+    const updatedAcademic = {
+      school: values.school,
+      coachingClass: values.coachingClass,
+      targetYear: selectedTargetYear, // Use the selected target year
+      currentGrade: values.currentGrade,
+    };
+  
+    // Create a new profile object with the updated academic data
+    const updatedProfile = { ...profile, academic: updatedAcademic };
+  
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await editMyProfile(accessToken, obj)
+    await editMyProfile(accessToken, updatedProfile)
       .then((res) => {
         console.log(res.data);
         getMyProfileDetails();
@@ -55,9 +79,13 @@ const EditProfileDetailsBottomSheet = (props) => {
       .catch((error) => {
         console.log("errorFromEditProfile", error);
       });
-    console.log("Selected Year:", selectedTargetYear);
+  
     setEditAcademicDetailsBottomSheet(false);
   };
+  
+  
+
+
 
   useEffect(() => {
     if (profile) {

@@ -69,7 +69,7 @@ const FinishTestSuccess = () => {
     <View style={[Layout.container, { flex: 1 }]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color="white" />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <View style={[Layout.paddingForFullScreen, { flex: 1 }]}>

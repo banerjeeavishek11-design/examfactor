@@ -1,5 +1,395 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image } from "react-native";
-import React, { useState } from "react";
+// import { StyleSheet, Text, View, TouchableOpacity, Image } from "react-native";
+// import React, { useState } from "react";
+// import { Colors, Opacity } from "../../theme/Variables";
+// import { useTheme } from "../../hooks";
+// import { useRoute, useNavigation } from "@react-navigation/native";
+// import FontAwesome from "react-native-vector-icons/FontAwesome";
+// import Tripledot from "react-native-vector-icons/Entypo";
+// import { ScrollView } from "react-native-gesture-handler";
+// import AsyncStorage from "@react-native-async-storage/async-storage";
+// import { BookmarkQuestionsFilterBottomsheet, MathJax } from "../../components";
+// import { getChaptersWithTopics } from "../../services/filterChapterService";
+
+// const BookmarkedQuestions = () => {
+//   const { Layout, Images, Fonts } = useTheme();
+//   const navigation = useNavigation();
+//   const route = useRoute();
+//   const { allBookmarkedQuestionsDetails } = route.params;
+//   const [
+//     bookmarkQuestionsFilterBottomsheetVisible,
+//     setBookmarkQuestionsFilterBottomsheetVisible,
+//   ] = useState(false);
+//   const [allChapterWithTopics, setAllChapterWithTopics] = useState([]);
+//   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+//   const [scrollViewHeight, setScrollViewHeight] = useState(0);
+
+//   console.log("allBookmarkedQuestionsDetails", allBookmarkedQuestionsDetails);
+
+//   const mmlOptions = {
+//     styles: {
+//       "#formula": {
+//         color: "white",
+//         fontFamily: "Poppins-SemiBold",
+//         fontSize: 24,
+//       },
+//     },
+//     jax: ["input/MathML"],
+//   };
+//   const mathjaxStyles = {
+//     mathjaxContainer: {
+//       backgroundColor: "transparent",
+//       fontFamily: "Poppins-SemiBold",
+//     },
+//   };
+
+//   let subjectIdOfBookmarkSubject =
+//     allBookmarkedQuestionsDetails[0]?.question.subjectCode;
+
+//   const goToFilterScreen = async () => {
+//     const accessToken = await AsyncStorage.getItem("accessToken");
+//     await getChaptersWithTopics(accessToken, subjectIdOfBookmarkSubject)
+//       .then((res) => {
+//         // console.log(res.data.chapters);
+//         setAllChapterWithTopics(res.data.chapters);
+//         setBookmarkQuestionsFilterBottomsheetVisible(true);
+//       })
+//       .catch((error) => {
+//         console.log("error_From_Chapter_Filter", error);
+//       });
+//   };
+
+//   const handleContentLayout = (event) => {
+//     const { height } = event.nativeEvent.layout;
+//     // Set the height of the ScrollView based on the content's height
+//     setScrollViewHeight(height);
+//   };
+
+//   const allQuestionsContent = () => {
+//     const qcs = allBookmarkedQuestionsDetails
+//       ? allBookmarkedQuestionsDetails[currentQuestionIndex].question
+//           .questionContents
+//       : null;
+//     console.log("qcs", qcs);
+//     if (!qcs) return [];
+
+//     let questionparts = [];
+//     let currentQc = "";
+
+//     for (const qc of qcs) {
+//       if (qc.startPosition === "NEW_LINE") {
+//         if (currentQc.trim()) {
+//           questionparts.push(currentQc.trim());
+//         }
+//         currentQc = "";
+//       }
+
+//       if (qc.contentType === "TEXT") {
+//         currentQc += ` ${qc.data}`;
+//       } else if (qc.contentType === "IMAGE") {
+//         currentQc = qc.data;
+//       }
+//     }
+//     if (currentQc.trim()) {
+//       questionparts.push(currentQc.trim());
+//     }
+//     return questionparts;
+//   };
+
+//   const allQuestionsSolutions = () => {
+//     const qcs = allBookmarkedQuestionsDetails[currentQuestionIndex].question
+//       .solution
+//       ? allBookmarkedQuestionsDetails[currentQuestionIndex].question.solution
+//       : null;
+//     if (!qcs) return [];
+
+//     let questionparts = [];
+//     let currentQc = "";
+
+//     for (const qc of qcs) {
+//       if (qc.startPosition === "NEW_LINE") {
+//         if (currentQc.trim()) {
+//           questionparts.push(currentQc.trim());
+//         }
+//         currentQc = "";
+//       }
+
+//       if (qc.contentType === "TEXT") {
+//         currentQc += ` ${qc.data}`;
+//       } else if (qc.contentType === "IMAGE") {
+//         currentQc = qc.data;
+//       }
+//     }
+//     if (currentQc.trim()) {
+//       questionparts.push(currentQc.trim());
+//     }
+//     return questionparts;
+//   };
+
+//   const goToNextQuestion = () => {
+//     if (currentQuestionIndex < allBookmarkedQuestionsDetails.length - 1) {
+//       setCurrentQuestionIndex(currentQuestionIndex + 1);
+//     }
+//   };
+
+//   // Function to navigate to the previous question
+//   const goToPreviousQuestion = () => {
+//     if (currentQuestionIndex > 0) {
+//       setCurrentQuestionIndex(currentQuestionIndex - 1);
+//     }
+//   };
+
+//   const questionContent = allQuestionsContent();
+//   const questionsSolutions = allQuestionsSolutions();
+
+//   return (
+//     <View style={[Layout.container]}>
+//       <View style={[Layout.paddingForFullScreen, { paddingBottom: "10%" }]}>
+//         <View
+//           style={[
+//             Layout.row,
+//             Layout.alignItemsCenter,
+//             Layout.justifyContentBetween,
+//             { paddingBottom: "3%" },
+//           ]}
+//         >
+//           <TouchableOpacity onPress={() => navigation.goBack()}>
+//             <View
+//               style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
+//             >
+//               <Image
+//                 style={{
+//                   width: 7,
+//                   height: 11,
+//                   tintColor: Colors.streakTextColor,
+//                   top: -1,
+//                 }}
+//                 source={Images.header.backArrow}
+//                 resizeMode={"contain"}
+//               />
+//               <Text
+//                 style={[
+//                   Fonts.fontSizeExtraSmall,
+//                   Fonts.fontWeightLarge,
+//                   { color: Colors.streakTextColor, marginLeft: "2%" },
+//                 ]}
+//               >
+//                 Bookmarked Questions
+//               </Text>
+//             </View>
+//           </TouchableOpacity>
+//           <TouchableOpacity onPress={goToFilterScreen}>
+//             <FontAwesome name="sliders" color={"#fff"} size={20} />
+//           </TouchableOpacity>
+//         </View>
+//         <ScrollView>
+//           <View
+//             style={[
+//               Layout.fullWidth,
+//               Layout.paddingForCard,
+//               Layout.autoHeight,
+//               {
+//                 backgroundColor: Colors.CardBackgroundColor,
+//                 borderRadius: 16,
+//                 marginBottom: "4%",
+//               },
+//             ]}
+//           >
+//             <Text style={[{ color: Colors.white }]}>
+//               Question {currentQuestionIndex + 1}/
+//               {allBookmarkedQuestionsDetails.length}
+//             </Text>
+//             <View style={[Layout.row, Layout.justifyContentBetween]}>
+//               <View style={{ width: "85%", height: "auto" }}>
+//                 {allBookmarkedQuestionsDetails &&
+//                   questionContent &&
+//                   questionContent?.map((qcon, index) => (
+//                     <View
+//                       key={index}
+//                       onLayout={(event) => handleContentLayout(event)}
+//                     >
+//                       {qcon.startsWith("https:") ? (
+//                         <Image
+//                           source={{ uri: qcon }}
+//                           style={{
+//                             width: "100%",
+//                             height: 215,
+//                             borderRadius: 12,
+//                             backgroundColor: "white",
+//                             padding: 3,
+//                           }}
+//                         />
+//                       ) : (
+//                         <MathJax
+//                           mathJaxOptions={mmlOptions}
+//                           html={`<div>${qcon}</div>`}
+//                           style={[mathjaxStyles.mathjaxContainer]}
+//                         />
+//                       )}
+//                     </View>
+//                   ))}
+//                 {allBookmarkedQuestionsDetails &&
+//                   allBookmarkedQuestionsDetails[
+//                     currentQuestionIndex
+//                   ].question?.answerChoices?.map((item, index) => {
+//                     const id =
+//                       item.id +
+//                       allBookmarkedQuestionsDetails[currentQuestionIndex]
+//                         .question.id;
+//                     return (
+//                       <TouchableOpacity
+//                         key={id}
+//                         // onPress={() => handleClick(item.id)}
+//                         style={{ marginTop: "0%" }}
+//                       >
+//                         <View
+//                           style={[
+//                             styles.SectionStyle,
+//                             // {
+//                             //   borderColor: isRadioSelected(item.id)
+//                             //     ? "#27D4FA"
+//                             //     : "1px solid rgba(255, 255, 255, 0.2);",
+//                             // },
+//                           ]}
+//                         >
+//                           <View style={[Layout.rowHCenter]}>
+//                             <Text
+//                               style={[
+//                                 Fonts.fontSizeTiny,
+//                                 Fonts.fontWeightLarge,
+//                                 {
+//                                   color: Colors.white,
+//                                   flex: 1,
+//                                   marginLeft: "5%",
+//                                 },
+//                               ]}
+//                             >
+//                               {index === 0
+//                                 ? "A"
+//                                 : index === 1
+//                                 ? "B"
+//                                 : index === 2
+//                                 ? "C"
+//                                 : "D"}
+//                             </Text>
+//                             <View
+//                               style={[
+//                                 Fonts.fontSizeTiny,
+//                                 Fonts.fontWeightSmall,
+//                                 {
+//                                   color: Colors.white,
+//                                   flex: 11,
+//                                 },
+//                               ]}
+//                             >
+//                               <MathJax
+//                                 mathJaxOptions={mmlOptions}
+//                                 html={`<div>${item.answerChoiceContents[0].data}</div>`}
+//                                 style={[mathjaxStyles.mathjaxContainer]}
+//                               />
+//                             </View>
+//                           </View>
+//                         </View>
+//                       </TouchableOpacity>
+//                     );
+//                   })}
+
+//                 <Text style={{ color: "white" }}>Solution</Text>
+//                 {allBookmarkedQuestionsDetails[currentQuestionIndex].question
+//                   .solution &&
+//                   questionsSolutions &&
+//                   questionsSolutions.map((qcon, index) => (
+//                     <View key={index}>
+//                       {qcon.startsWith("https:") ? (
+//                         <Image
+//                           source={{ uri: qcon }}
+//                           style={{
+//                             width: "100%",
+//                             height: 215,
+//                             borderRadius: 12,
+//                             backgroundColor: "white",
+//                             padding: 3,
+//                           }}
+//                         />
+//                       ) : (
+//                         <MathJax
+//                           mathJaxOptions={mmlOptions}
+//                           html={`<div>${qcon}</div>`}
+//                           style={[mathjaxStyles.mathjaxContainer]}
+//                         />
+//                       )}
+//                     </View>
+//                   ))}
+//               </View>
+//               <TouchableOpacity>
+//                 <Tripledot
+//                   name="dots-three-vertical"
+//                   color={"#FFFFFF"}
+//                   size={20}
+//                 />
+//               </TouchableOpacity>
+//             </View>
+//           </View>
+//         </ScrollView>
+//         <TouchableOpacity onPress={goToPreviousQuestion}>
+//           <View style={styles.previousAndNextBtn}>
+//             <Text>Previous</Text>
+//           </View>
+//         </TouchableOpacity>
+
+//         <TouchableOpacity onPress={goToNextQuestion}>
+//           <View style={styles.previousAndNextBtn}>
+//             <Text>Next</Text>
+//           </View>
+//         </TouchableOpacity>
+//       </View>
+//       <BookmarkQuestionsFilterBottomsheet
+//         setBookmarkQuestionsFilterBottomsheetVisible={
+//           setBookmarkQuestionsFilterBottomsheetVisible
+//         }
+//         bookmarkQuestionsFilterBottomsheetVisible={
+//           bookmarkQuestionsFilterBottomsheetVisible
+//         }
+//         allChapterWithTopics={allChapterWithTopics}
+//       />
+//     </View>
+//   );
+// };
+
+// export default BookmarkedQuestions;
+
+// const styles = StyleSheet.create({
+//   SectionStyle: {
+//     flexDirection: "row",
+//     justifyContent: "center",
+//     alignItems: "center",
+//     borderWidth: 1,
+//     width: "100%",
+//     height: "auto",
+//     minHeight: 50,
+//     borderRadius: 10,
+//     margin: 6,
+//     marginLeft: 0,
+//   },
+//   previousAndNextBtn: {
+//     width: "49%",
+//     height: 48,
+//     borderRadius: 9,
+//     marginTop: "2%",
+//     justifyContent: "center",
+//     alignItems: "center",
+//     backgroundColor:'red'
+//   },
+// });
+
+import {
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+  Image,
+  ActivityIndicator,
+} from "react-native";
+import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useRoute, useNavigation } from "@react-navigation/native";
@@ -7,7 +397,11 @@ import FontAwesome from "react-native-vector-icons/FontAwesome";
 import Tripledot from "react-native-vector-icons/Entypo";
 import { ScrollView } from "react-native-gesture-handler";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { BookmarkQuestionsFilterBottomsheet, MathJax } from "../../components";
+import {
+  BookmarkQuestionsFilterBottomsheet,
+  MathJax,
+  PrimaryGradient,
+} from "../../components";
 import { getChaptersWithTopics } from "../../services/filterChapterService";
 
 const BookmarkedQuestions = () => {
@@ -21,8 +415,17 @@ const BookmarkedQuestions = () => {
   ] = useState(false);
   const [allChapterWithTopics, setAllChapterWithTopics] = useState([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [scrollViewHeight, setScrollViewHeight] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
 
-  console.log("allBookmarkedQuestionsDetails", allBookmarkedQuestionsDetails);
+  // console.log("allBookmarkedQuestionsDetails", allBookmarkedQuestionsDetails);
+
+  useEffect(() => {
+    const delay = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+    return () => clearTimeout(delay);
+  }, []);
 
   const mmlOptions = {
     styles: {
@@ -57,13 +460,17 @@ const BookmarkedQuestions = () => {
       });
   };
 
+  const handleContentLayout = (event) => {
+    const { height } = event.nativeEvent.layout;
+    // Set the height of the ScrollView based on the content's height
+    setScrollViewHeight(height);
+  };
+
   const allQuestionsContent = () => {
     const qcs = allBookmarkedQuestionsDetails
-      ? allBookmarkedQuestionsDetails?.map(
-          (ele, i) => ele.question.questionContents
-        )
+      ? allBookmarkedQuestionsDetails[currentQuestionIndex]?.question
+          .questionContents
       : null;
-    console.log("qcs", qcs);
     if (!qcs) return [];
 
     let questionparts = [];
@@ -89,191 +496,404 @@ const BookmarkedQuestions = () => {
     return questionparts;
   };
 
+  const allQuestionsSolutions = () => {
+    const qcs = allBookmarkedQuestionsDetails[currentQuestionIndex]?.question
+      .solution
+      ? allBookmarkedQuestionsDetails[currentQuestionIndex]?.question.solution
+      : null;
+    if (!qcs) return [];
+
+    let questionparts = [];
+    let currentQc = "";
+
+    for (const qc of qcs) {
+      if (qc.startPosition === "NEW_LINE") {
+        if (currentQc.trim()) {
+          questionparts.push(currentQc.trim());
+        }
+        currentQc = "";
+      }
+
+      if (qc.contentType === "TEXT") {
+        currentQc += ` ${qc.data}`;
+      } else if (qc.contentType === "IMAGE") {
+        currentQc = qc.data;
+      }
+    }
+    if (currentQc.trim()) {
+      questionparts.push(currentQc.trim());
+    }
+    return questionparts;
+  };
+
+  const goToNextQuestion = () => {
+    if (currentQuestionIndex < allBookmarkedQuestionsDetails.length - 1) {
+      setCurrentQuestionIndex(currentQuestionIndex + 1);
+    }
+  };
+
+  // Function to navigate to the previous question
+  const goToPreviousQuestion = () => {
+    if (currentQuestionIndex > 0) {
+      setCurrentQuestionIndex(currentQuestionIndex - 1);
+    }
+  };
+
   const questionContent = allQuestionsContent();
-  console.log("questionContent", questionContent);
+  const questionsSolutions = allQuestionsSolutions();
 
   return (
-    <View style={[Layout.container]}>
-      <View style={[Layout.paddingForFullScreen, { paddingBottom: "10%" }]}>
-        <View
+    <View
+      style={[
+        styles.container,
+        { justifyContent: "center", alignItems: "center" },
+      ]}
+    >
+      {isLoading ? (
+        <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+      ) : allBookmarkedQuestionsDetails?.length === 0 ? (
+        <Text
           style={[
-            Layout.row,
-            Layout.alignItemsCenter,
-            Layout.justifyContentBetween,
-            { paddingBottom: "3%" },
+            Fonts.fontSizeTiny,
+            Fonts.fontWeightLarge,
+            { color: Colors.white },
           ]}
         >
-          <TouchableOpacity onPress={() => navigation.goBack()}>
+          No Questions Found
+        </Text>
+      ) : (
+        <View style={{ flex: 1, justifyContent: "space-between" }}>
+          <View style={[Layout.paddingForFullScreen, {}]}>
             <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
+              style={[
+                Layout.row,
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                // { paddingBottom: "3%" },
+              ]}
             >
-              <Image
-                style={{
-                  width: 7,
-                  height: 11,
-                  tintColor: Colors.streakTextColor,
-                  top: -1,
-                }}
-                source={Images.header.backArrow}
-                resizeMode={"contain"}
-              />
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: "2%" },
-                ]}
-              >
-                Bookmarked Questions
-              </Text>
-            </View>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={goToFilterScreen}>
-            <FontAwesome name="sliders" color={"#fff"} size={20} />
-          </TouchableOpacity>
-        </View>
-        <ScrollView>
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.paddingForCard,
-              Layout.autoHeight,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                borderRadius: 16,
-                marginBottom: "4%",
-              },
-            ]}
-          >
-            <View style={[Layout.row, Layout.justifyContentBetween]}>
-              <Text style={[{ color: Colors.white }]}>1.</Text>
-              <View style={{ width: "85%", height: "auto" }}>
-                {/* <Text style={[{ color: Colors.white }]}>
-                  A block of mass 2 kg is moving with a speed of 5 m/s on a
-                  frictionless surface. It collides with a stationary block of
-                  mass 3 kg. After the collision, the two blocks stick together.
-                  What is their common velocity?
-                </Text> */}
-                {/* <TouchableOpacity
+              <TouchableOpacity onPress={() => navigation.goBack()}>
+                <View
                   style={[
                     Layout.row,
                     Layout.alignItemsCenter,
-                    { width: "80%", marginTop: "4%" },
+                    { display: "flex" },
                   ]}
-                  onPress={() => navigation.navigate("ReportScreen")}
                 >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny, 
-                      Fonts.fontWeightSmall,
-                      { color: Colors.buttonTextColor },
-                    ]}
-                  >
-                    View Solution
-                  </Text>
                   <Image
                     style={{
                       width: 7,
-                      height: 9,
-                      marginLeft: "3%",
-                      top: "-1.5",
+                      height: 11,
+                      tintColor: Colors.streakTextColor,
+                      top: -1,
                     }}
-                    source={Images.assessment.seeAllArrow}
+                    source={Images.header.backArrow}
                     resizeMode={"contain"}
                   />
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.streakTextColor, marginLeft: "2%" },
+                    ]}
+                  >
+                    Bookmarked Questions
+                  </Text>
+                </View>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={goToFilterScreen}>
+                <FontAwesome name="sliders" color={"#fff"} size={20} />
+              </TouchableOpacity>
+            </View>
+          </View>
+          <ScrollView
+            contentContainerStyle={[
+              Layout.paddingForFullScreen,
+              { paddingBottom: "15%" },
+            ]}
+            overScrollMode="never"
+          >
+            <View
+              style={[
+                Layout.fullWidth,
+                Layout.paddingForCard,
+                Layout.autoHeight,
+                {
+                  backgroundColor: Colors.CardBackgroundColor,
+                  borderRadius: 16,
+                  marginBottom: "4%",
+                },
+              ]}
+            >
+              <View
+                style={[
+                  Layout.rowHCenter,
+                  Layout.justifyContentBetween,
+                  { width: "98%" },
+                ]}
+              >
+                <Text style={[{ color: Colors.white }]}>
+                  Question {currentQuestionIndex + 1}/
+                  {allBookmarkedQuestionsDetails.length}
+                </Text>
+                {/* <TouchableOpacity>
+                  <Tripledot
+                    name="dots-three-vertical"
+                    color={"#FFFFFF"}
+                    size={20}
+                  />
                 </TouchableOpacity> */}
-                {allBookmarkedQuestionsDetails &&
-                  allBookmarkedQuestionsDetails?.map((item) =>
-                    item.question.answerChoices?.map((ele, i) => (
-                      <TouchableOpacity key={i} style={{ marginTop: "0%" }}>
-                        <View
-                          style={[
-                            styles.SectionStyle,
-                            {
-                              borderColor: "white",
-                            },
-                          ]}
-                        >
-                          <View style={[Layout.rowHCenter]}>
+              </View>
+              <View style={[Layout.row, Layout.justifyContentBetween]}>
+                <View style={{ width: "100%", height: "auto" }}>
+                  {allBookmarkedQuestionsDetails &&
+                    questionContent &&
+                    questionContent?.map((qcon, index) => (
+                      <View
+                        key={index}
+                        onLayout={(event) => handleContentLayout(event)}
+                      >
+                        {qcon.startsWith("https:") ? (
+                          <Image
+                            source={{ uri: qcon }}
+                            style={{
+                              width: "100%",
+                              height: 215,
+                              borderRadius: 12,
+                              backgroundColor: "white",
+                              padding: 3,
+                            }}
+                          />
+                        ) : (
+                          <MathJax
+                            mathJaxOptions={mmlOptions}
+                            html={`<div>${qcon}</div>`}
+                            style={[mathjaxStyles.mathjaxContainer]}
+                          />
+                        )}
+                      </View>
+                    ))}
+                  {allBookmarkedQuestionsDetails &&
+                    allBookmarkedQuestionsDetails[
+                      currentQuestionIndex
+                    ]?.question?.answerChoices?.map((item, index) => {
+                      // console.log("item", item);
+                      const id =
+                        item.id +
+                        allBookmarkedQuestionsDetails[currentQuestionIndex]
+                          .question.id;
+                      const choiceStyle = {
+                        ...styles.SectionStyle,
+                        borderColor: item.correct
+                          ? "green"
+                          : "rgba(255, 255, 255, 0.2)",
+                      };
+                      return (
+                        <TouchableOpacity key={id} style={{ marginTop: "0%" }}>
+                          <View style={choiceStyle} pointerEvents="none">
+                            <View style={[Layout.rowHCenter]}>
+                              <Text
+                                style={[
+                                  Fonts.fontSizeTiny,
+                                  Fonts.fontWeightLarge,
+                                  {
+                                    color: Colors.white,
+                                    flex: 1,
+                                    marginLeft: "5%",
+                                  },
+                                ]}
+                              >
+                                {index === 0
+                                  ? "A"
+                                  : index === 1
+                                  ? "B"
+                                  : index === 2
+                                  ? "C"
+                                  : "D"}
+                              </Text>
+                              <View
+                                style={[
+                                  Fonts.fontSizeTiny,
+                                  Fonts.fontWeightSmall,
+                                  {
+                                    color: Colors.white,
+                                    flex: 11,
+                                  },
+                                ]}
+                              >
+                                <MathJax
+                                  mathJaxOptions={mmlOptions}
+                                  html={`<div>${item.answerChoiceContents[0].data}</div>`}
+                                  style={[mathjaxStyles.mathjaxContainer]}
+                                />
+                              </View>
+                            </View>
+                          </View>
+                          {item.correct && (
                             <Text
                               style={[
                                 Fonts.fontSizeTiny,
                                 Fonts.fontWeightLarge,
-                                {
-                                  color: Colors.white,
-                                  flex: 1,
-                                  marginLeft: "5%",
-                                },
+                                { textAlign: "left", color: "green" },
                               ]}
                             >
-                              {i === 0
-                                ? "A"
-                                : i === 1
-                                ? "B"
-                                : i === 2
-                                ? "C"
-                                : "D"}
+                              This is the correct answer
                             </Text>
-                            <View
-                              style={[
-                                Fonts.fontSizeTiny,
-                                Fonts.fontWeightSmall,
-                                {
-                                  color: Colors.white,
-                                  flex: 11,
-                                },
-                              ]}
-                            >
-                              <MathJax
-                                mathJaxOptions={mmlOptions}
-                                html={`<div>${ele.answerChoiceContents[0].data}</div>`}
-                                style={[mathjaxStyles.mathjaxContainer]}
-                              />
-                            </View>
-                          </View>
+                          )}
+                        </TouchableOpacity>
+                      );
+                    })}
+
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.streakTextColor, marginTop: "3%" },
+                    ]}
+                  >
+                    SOLUTION
+                  </Text>
+                  <View
+                    style={[
+                      Layout.fullWidth,
+                      Layout.paddingForCard,
+                      Layout.autoHeight,
+                      {
+                        backgroundColor: Colors.bottomTabBackgroundColor,
+                        borderRadius: 16,
+                        marginTop: "2%",
+                      },
+                    ]}
+                    pointerEvents="none"
+                  >
+                    {allBookmarkedQuestionsDetails[currentQuestionIndex]
+                      ?.question.solution &&
+                      questionsSolutions &&
+                      questionsSolutions.map((qcon, index) => (
+                        <View key={index}>
+                          {qcon.startsWith("https:") ? (
+                            <Image
+                              source={{ uri: qcon }}
+                              style={{
+                                width: "100%",
+                                height: 215,
+                                borderRadius: 12,
+                                backgroundColor: "white",
+                                padding: 3,
+                              }}
+                            />
+                          ) : (
+                            <MathJax
+                              mathJaxOptions={mmlOptions}
+                              html={`<div>${qcon}</div>`}
+                              style={[mathjaxStyles.mathjaxContainer]}
+                            />
+                          )}
                         </View>
-                      </TouchableOpacity>
-                    ))
-                  )}
-                <Text style={{ color: "white" }}>Solution</Text>
-                {allBookmarkedQuestionsDetails &&
-                  allBookmarkedQuestionsDetails?.map((element) => {
-                    element.question.solution?.map((item) => {
-                      <MathJax
-                        mathJaxOptions={mmlOptions}
-                        html={`<div>${item.data}</div>`}
-                        style={[mathjaxStyles.mathjaxContainer]}
-                      />;
-                    });
-                  })}
+                      ))}
+                  </View>
+                </View>
               </View>
-              <TouchableOpacity>
-                <Tripledot
-                  name="dots-three-vertical"
-                  color={"#FFFFFF"}
-                  size={20}
-                />
-              </TouchableOpacity>
+            </View>
+          </ScrollView>
+          <BookmarkQuestionsFilterBottomsheet
+            setBookmarkQuestionsFilterBottomsheetVisible={
+              setBookmarkQuestionsFilterBottomsheetVisible
+            }
+            bookmarkQuestionsFilterBottomsheetVisible={
+              bookmarkQuestionsFilterBottomsheetVisible
+            }
+            allChapterWithTopics={allChapterWithTopics}
+          />
+          <View style={{ flex: 1, justifyContent: "flex-end" }}>
+            <View
+              style={{
+                backgroundColor: "#100C17",
+                paddingTop: "2%",
+                paddingLeft: "2%",
+                paddingRight: "2%",
+                height: 60,
+              }}
+            >
+              <View style={[Layout.rowHCenter, Layout.justifyContentBetween]}>
+                <TouchableOpacity
+                  style={[
+                    styles.previousAndNextBtn,
+                    Layout.alignItemsCenter,
+                    Layout.row,
+                    Layout.justifyContentCenter,
+                    {
+                      backgroundColor: Colors.buttonBackgroundColor,
+                    },
+                  ]}
+                  onPress={goToPreviousQuestion}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { marginLeft: "6%", color: Colors.black },
+                    ]}
+                  >
+                    Previous Question
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[
+                    styles.previousAndNextBtn,
+                    Layout.alignItemsCenter,
+                    Layout.row,
+                    Layout.justifyContentCenter,
+                    {
+                      backgroundColor: Colors.buttonBackgroundColor,
+                    },
+                  ]}
+                  onPress={goToNextQuestion}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { marginLeft: "6%", color: Colors.black },
+                    ]}
+                  >
+                    {`NEXT QUESTION`}
+                  </Text>
+                </TouchableOpacity>
+              </View>
             </View>
           </View>
-        </ScrollView>
-      </View>
-      <BookmarkQuestionsFilterBottomsheet
-        setBookmarkQuestionsFilterBottomsheetVisible={
-          setBookmarkQuestionsFilterBottomsheetVisible
-        }
-        bookmarkQuestionsFilterBottomsheetVisible={
-          bookmarkQuestionsFilterBottomsheetVisible
-        }
-        allChapterWithTopics={allChapterWithTopics}
-      />
+        </View>
+      )}
     </View>
   );
 };
-
 export default BookmarkedQuestions;
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    width: "100%",
+    backgroundColor: Colors.screenBackgroundColor,
+    // padding: '4%'
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  header: {
+    height: 50,
+    backgroundColor: "lightblue",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  contentText: {
+    fontSize: 16,
+  },
+
   SectionStyle: {
     flexDirection: "row",
     justifyContent: "center",
@@ -285,5 +905,46 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     margin: 6,
     marginLeft: 0,
+  },
+  ImageStyle: {
+    padding: 10,
+    margin: 5,
+    height: 25,
+    width: 25,
+    resizeMode: "stretch",
+    alignItems: "center",
+  },
+  // button: {
+  //     backgroundColor: '#F26D0C',
+  //     padding: "10%",
+  //     borderRadius: 5,
+  //     left: '10%'
+  // },
+  touchablebutton: {
+    alignItems: "center",
+    backgroundColor: "#DDDDDD",
+    padding: 10,
+    // fontFamily
+    // fontSize
+  },
+  button: {
+    backgroundColor: Colors.buttonBackgroundColor,
+    padding: 5,
+    paddingTop: 7,
+    borderRadius: 9,
+    paddingLeft: 25,
+    paddingRight: 25,
+    alignItems: "center",
+  },
+  previousAndNextBtn: {
+    width: "49%",
+    height: 48,
+    borderRadius: 9,
+    // margin: 5,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  clickedButton: {
+    backgroundColor: "red", // Change the background color for clicked button
   },
 });

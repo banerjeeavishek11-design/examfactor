@@ -3,15 +3,15 @@ import { ActivityIndicator, View } from "react-native";
 import { useTheme } from "../../hooks";
 import { Brand } from "../../components";
 import { setDefaultTheme } from "../../store/theme";
-import { ApplicationScreenProps } from "../../../@types/navigation";
+import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSelector, useDispatch } from "react-redux";
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
 
-const Startup = ({ navigation }) => {
+const Startup = () => {
   const { Layout, Gutters } = useTheme();
   const dispatch = useDispatch();
-
+  const navigation = useNavigation();
   const init = async () => {
     await new Promise((resolve) =>
       setTimeout(() => {

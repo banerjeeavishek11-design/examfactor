@@ -77,8 +77,8 @@ const PaynowAfterEnroll = () => {
   };
 
   const goToProductInfositeAfterEnrollment = async (orderDetails) => {
+    console.log("savePurchasedProductAfterPay", orderDetails);
     const accessToken = await AsyncStorage.getItem("accessToken");
-    console.log('saveOrdersAfterPay', orderDetails)
     await saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
         savePurchasedProductAfterPay(accessToken, res.data.id);
@@ -120,7 +120,7 @@ const PaynowAfterEnroll = () => {
     <View style={[Layout.container]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color="white" />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <View style={{ flex: 1 }}>

@@ -321,6 +321,7 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
       <FlatList
         data={subjectCarouselData}
         renderItem={({ item, index }) => {
+          result = item.summary?.replace(/(<([^>]+)>)/ig, "");
           return (
             <View
               style={{
@@ -385,14 +386,15 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                   marginTop: "3%",
                 }}
               >
+                <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightLarge,{color:Colors.white}]}>{result}</Text>
                 {/* <HTMLView value={item.summary} stylesheet={customStyles} /> */}
-                <RenderHTML
+                {/* <RenderHTML
                   source={{
-                    html: item.summary,
+                    html: result,
                   }}
                   baseStyle={styles.htmlContent}
                   contentWidth={300}
-                />
+                /> */}
               </View>
             </View>
           );

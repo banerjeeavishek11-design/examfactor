@@ -134,7 +134,7 @@ const Loginscreen = () => {
       {/* <ScrollView contentContainerStyle={{ flexGrow: 2, justifyContent: 'space-between',flex:1 }}> */}
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color="white" />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor}/>
         </View>
       ) : (
         <View style={[{ padding: "6%", paddingTop: "4%" }]}>

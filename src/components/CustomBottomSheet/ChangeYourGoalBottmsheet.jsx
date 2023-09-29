@@ -39,7 +39,7 @@ const ReferandearnBottomsheet = (props) => {
   const [isLoading, setIsLoading] = useState(false);
   // const [getIndex, setGetIndex] = useState();
   const [selectedGoalAfterConfirmation, setSelectedGoalAfterConfirmation] =
-    useState({});
+    useState();
   // const [
   //   GoalChangeConfirmationBottomSheetVisible,
   //   SetGoalChangeConfirmationBottomSheetVisible,
@@ -47,7 +47,23 @@ const ReferandearnBottomsheet = (props) => {
 
   useEffect(() => {
     getChooseYourGoal();
+    return(()=>{
+      setSelectedGoalAfterConfirmation(null)
+    })
   }, []);
+
+useEffect(()=>{
+if(selectedGoalAfterConfirmation){
+  Alert.alert("Are you sure to change the goal?", "", [
+    {
+      text: "No",
+    },
+    { text: "Yes", onPress: () => changeGoalAfterConfirmation(true) },
+  ]);
+
+}
+},[selectedGoalAfterConfirmation])
+
 
   const handleSlideDown = () => {
     setchangeYourCategoryBottomsheetVisible(false);
@@ -110,12 +126,6 @@ const ReferandearnBottomsheet = (props) => {
     //   }
     // }
     setSelectedGoalAfterConfirmation(createPayloadForSetGoal(chooseGoal));
-    Alert.alert("Are you sure to change the goal?", "", [
-      {
-        text: "No",
-      },
-      { text: "Yes", onPress: () => changeGoalAfterConfirmation(true) },
-    ]);
 
     // setchangeYourCategoryBottomsheetVisible(false)
     // try {

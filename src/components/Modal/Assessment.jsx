@@ -42,6 +42,7 @@ let sectionId;
 // let allSectionsQuestions = []
 let allSectionAnswers = [];
 let answers = [];
+let questionIdForReportQuestion;
 const Questions = (props) => {
   const { Images, Fonts, Layout } = useTheme();
   const navigation = useNavigation();
@@ -155,7 +156,7 @@ const Questions = (props) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
       .then((res) => {
-        console.log("assessment data", res.data);
+        // console.log("assessment data", res.data);
         setAssessmentInstruction(res.data.assessmentSections);
         setTotalTime(res.data.totalTime);
         setIsLoading(false);
@@ -247,6 +248,7 @@ const Questions = (props) => {
       setQuestionAfterAddProperty(questionAfterAddProperty);
     }
 
+    // console.log("questionIdForReportQuestion", questionIdForReportQuestion);
     // let answerObj = {
     //   questionId: sectionQustions[currentQuestionIndex].id,
     //   answers: [selected],
@@ -317,13 +319,21 @@ const Questions = (props) => {
     }
   };
 
+  if (sectionQustions) {
+     questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
+    // console.log('questionIdForReportQuestion',questionIdForReportQuestion)
+  }
+
   const questionContent = allQuestionsContent();
   return (
     // <Modal visible={modalVisible}>
     <View style={styles.container}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color="white" />
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
         </View>
       ) : (
         <View>
@@ -432,7 +442,7 @@ const Questions = (props) => {
                 </TouchableOpacity>
 
                 <TouchableOpacity
-                  onPress={() => setbookmarkAndReportBottomSheet(true) }
+                  onPress={() => setbookmarkAndReportBottomSheet(true)}
                 >
                   <Tripledot
                     name="dots-three-vertical"
@@ -642,13 +652,16 @@ const Questions = (props) => {
             setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
             visible={visible}
             setVisible={setVisible}
-
+            questionIdForReportQuestion={questionIdForReportQuestion}
           />
         </View>
       )}
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color="white" />
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
         </View>
       ) : (
         <View style={{ flex: 1, justifyContent: "flex-end" }}>
