@@ -5,7 +5,6 @@ import {
   Image,
   TouchableOpacity,
   ActivityIndicator,
-  Linking,
   ScrollView,
 } from "react-native";
 import React, { useState, useEffect } from "react";
@@ -24,7 +23,6 @@ import {
   savePurchaseProduct,
 } from "../../services/orderService";
 import { notifyMessage } from "../../utils/error-toast-API";
-import WebView from "react-native-webview";
 
 const PaynowAfterEnroll = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -139,17 +137,6 @@ const PaynowAfterEnroll = () => {
           notifyMessage("Something went wrong while saving order");
         }
       });
-  };
-
-  const openLink = (url) => {
-    Linking.openURL(url)
-      .then(() => {
-        console.log(`Opened URL: ${url}`);
-      })
-      .catch((err) => {
-        console.error(`Error opening URL: ${url}`, err);
-      });
-    // navigation.navigate("PaymentCompleted");
   };
 
   const savePurchasedProductAfterPay = async (token, orderId) => {

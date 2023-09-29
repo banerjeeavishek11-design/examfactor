@@ -65,238 +65,246 @@ export default function PaymentCompleted() {
           <ActivityIndicator size="large" color="white" />
         </View>
       ) : (
-        <View style={[Layout.paddingForFullScreen, { flex: 1 }]}>
-          <View style={[Layout.alignItemsCenter]}>
-            {order.paymentStatus === "FAILED" ? (
-              <Image
-                style={[{ width: 80, height: 80, marginTop: "20%" }]}
-                source={Images.payment.paymentFailed}
-                resizeMode={"contain"}
-              />
-            ) : (
-              <Image
-                style={[{ width: 80, height: 80, marginTop: "20%" }]}
-                source={Images.assessment.finishTestTick}
-                resizeMode={"contain"}
-              />
-            )}
-          </View>
-          <View style={[Layout.alignItemsCenter]}>
-            <View
-              style={[
-                Layout.alignItemsCenter,
-                { width: "60%", marginTop: "5%" },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  Layout.textAlignCenter,
-                  { color: Colors.white },
-                ]}
-              >
-                {order.paymentStatus === "FAILED"
-                  ? "Payment Failure!"
-                  : "Payment successful!"}
-              </Text>
-            </View>
-            <View style={[Layout.alignItemsCenter]}>
-              <View
-                style={[
-                  Layout.alignItemsCenter,
-                  { width: "70%", marginTop: 10 },
-                ]}
-              >
+        <>
+          {order && order.paymentStatus && (
+            <View style={[Layout.paddingForFullScreen, { flex: 1 }]}>
+              <View style={[Layout.alignItemsCenter]}>
                 {order.paymentStatus === "FAILED" ? (
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      Layout.textAlignCenter,
-                      { color: Colors.white, opacity: Opacity.opacity },
-                    ]}
-                  >
-                    Please try again with a different mode of payment
-                  </Text>
+                  <Image
+                    style={[{ width: 80, height: 80, marginTop: "20%" }]}
+                    source={Images.payment.paymentFailed}
+                    resizeMode={"contain"}
+                  />
                 ) : (
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      Layout.textAlignCenter,
-                      { color: Colors.white, opacity: Opacity.opacity },
-                    ]}
-                  >
-                    Enjoy unlimited access to NEO and Chapter-wise journey
-                  </Text>
+                  <Image
+                    style={[{ width: 80, height: 80, marginTop: "20%" }]}
+                    source={Images.assessment.finishTestTick}
+                    resizeMode={"contain"}
+                  />
                 )}
               </View>
-            </View>
-          </View>
-          {order.paymentStatus === "FAILED" ? (
-            <>
-              <View
-                style={[
-                  Layout.fullWidth,
-                  Layout.paddingForCard,
-                  Layout.autoHeight,
-                  styles.statsContainer,
-                ]}
-              >
+              <View style={[Layout.alignItemsCenter]}>
                 <View
                   style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
+                    { width: "60%", marginTop: "5%" },
                   ]}
                 >
                   <Text
                     style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      Layout.textAlignCenter,
                       { color: Colors.white },
                     ]}
                   >
-                    To Pay
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    ₹{order.totalPrice}
+                    {order.paymentStatus === "FAILED"
+                      ? "Payment Failure!"
+                      : "Payment successful!"}
                   </Text>
                 </View>
+                <View style={[Layout.alignItemsCenter]}>
+                  <View
+                    style={[
+                      Layout.alignItemsCenter,
+                      { width: "70%", marginTop: 10 },
+                    ]}
+                  >
+                    {order.paymentStatus === "FAILED" ? (
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          Layout.textAlignCenter,
+                          { color: Colors.white, opacity: Opacity.opacity },
+                        ]}
+                      >
+                        Please try again with a different mode of payment
+                      </Text>
+                    ) : (
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          Layout.textAlignCenter,
+                          { color: Colors.white, opacity: Opacity.opacity },
+                        ]}
+                      >
+                        Enjoy unlimited access to Chapter-wise journey
+                      </Text>
+                    )}
+                  </View>
+                </View>
               </View>
-              <View style={[Layout.alignItemsCenter]}>
-                <View style={[Layout.alignItemsCenter, { marginTop: 15 }]}>
-                  <View style={[Layout.alignItemsCenter, { marginTop: 10 }]}>
-                    <Text
+              {order.paymentStatus === "FAILED" ? (
+                <>
+                  <View
+                    style={[
+                      Layout.fullWidth,
+                      Layout.paddingForCard,
+                      Layout.autoHeight,
+                      styles.statsContainer,
+                    ]}
+                  >
+                    <View
                       style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        Layout.textAlignCenter,
-                        { color: Colors.white, opacity: Opacity.opacity },
+                        Layout.display,
+                        Layout.row,
+                        Layout.justifyContentBetween,
+                        Layout.alignItemsCenter,
                       ]}
                     >
-                      In case your payment has been deducted please mail to
-                      <TouchableOpacity
-                        style={{
-                          marginLeft: 5,
-                          borderBottomWidth: 1,
-                          borderColor: Colors.white,
-                        }}
-                        activeOpacity={1}
-                        onPress={() =>
-                          Linking.openURL("mailto:support@examfactor.com")
-                        }
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white },
+                        ]}
+                      >
+                        To Pay
+                      </Text>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white },
+                        ]}
+                      >
+                        ₹{order.totalPrice}
+                      </Text>
+                    </View>
+                  </View>
+                  <View style={[Layout.alignItemsCenter]}>
+                    <View style={[Layout.alignItemsCenter, { marginTop: 15 }]}>
+                      <View
+                        style={[Layout.alignItemsCenter, { marginTop: 10 }]}
                       >
                         <Text
                           style={[
                             Fonts.fontSizeTiny,
                             Fonts.fontWeightSmall,
                             Layout.textAlignCenter,
-                            {
-                              color: Colors.white,
-                            },
+                            { color: Colors.white, opacity: Opacity.opacity },
                           ]}
                         >
-                          support@examfactor.com
+                          In case your payment has been deducted please mail to
+                          <TouchableOpacity
+                            style={{
+                              marginLeft: 5,
+                              borderBottomWidth: 1,
+                              borderColor: Colors.white,
+                            }}
+                            activeOpacity={1}
+                            onPress={() =>
+                              Linking.openURL("mailto:support@examfactor.com")
+                            }
+                          >
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightSmall,
+                                Layout.textAlignCenter,
+                                {
+                                  color: Colors.white,
+                                },
+                              ]}
+                            >
+                              support@examfactor.com
+                            </Text>
+                          </TouchableOpacity>
                         </Text>
-                      </TouchableOpacity>
+                      </View>
+                    </View>
+                  </View>
+                </>
+              ) : (
+                <View
+                  style={[
+                    Layout.fullWidth,
+                    Layout.paddingForCard,
+                    Layout.autoHeight,
+                    styles.statsContainer,
+                  ]}
+                >
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      Layout.alignItemsCenter,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      Amount paid
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      ₹{order.totalPrice}
+                    </Text>
+                  </View>
+                  <Divider style={{ marginVertical: 15 }} />
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      Layout.alignItemsCenter,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      Valid till
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {formatDate(order.orderItems[0].expiryDate)}
                     </Text>
                   </View>
                 </View>
-              </View>
-            </>
-          ) : (
-            <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                Layout.autoHeight,
-                styles.statsContainer,
-              ]}
-            >
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Amount paid
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  ₹{order.totalPrice}
-                </Text>
-              </View>
-              <Divider style={{ marginVertical: 15 }} />
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Valid till
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  {formatDate(order.orderItems[0].expiryDate)}
-                </Text>
+              )}
+              <View style={{ flex: 1, justifyContent: "flex-end" }}>
+                <View style={[Layout.fullWidth]}>
+                  <TouchableOpacity
+                    onPress={() => navigation.navigate("HomeTab")}
+                  >
+                    <PrimaryGradient styleProp={[styles.previousAndNextBtn]}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeExtraSmall,
+                          Fonts.fontWeightRegular,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                        Go to home
+                      </Text>
+                    </PrimaryGradient>
+                  </TouchableOpacity>
+                </View>
               </View>
             </View>
           )}
-          <View style={{ flex: 1, justifyContent: "flex-end" }}>
-            <View style={[Layout.fullWidth]}>
-              <TouchableOpacity onPress={() => navigation.navigate("HomeTab")}>
-                <PrimaryGradient styleProp={[styles.previousAndNextBtn]}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeExtraSmall,
-                      Fonts.fontWeightRegular,
-                      { color: Colors.homeScreenSmallBtnText },
-                    ]}
-                  >
-                    Go to home
-                  </Text>
-                </PrimaryGradient>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
+        </>
       )}
     </View>
   );
