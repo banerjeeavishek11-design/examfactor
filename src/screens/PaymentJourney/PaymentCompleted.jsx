@@ -188,7 +188,8 @@ export default function PaymentCompleted() {
                           ]}
                         >
                           In case your payment has been deducted please mail to
-                          <TouchableOpacity
+                          support@examfactor.com
+                          {/* <TouchableOpacity
                             style={{
                               marginLeft: 5,
                               borderBottomWidth: 1,
@@ -211,7 +212,7 @@ export default function PaymentCompleted() {
                             >
                               support@examfactor.com
                             </Text>
-                          </TouchableOpacity>
+                          </TouchableOpacity> */}
                         </Text>
                       </View>
                     </View>

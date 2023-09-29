@@ -276,9 +276,7 @@ const MakePaymentBottomSheet = (props) => {
                 {planOptions?.length ? (
                   <View
                     style={{
-                      flex: 1,
                       justifyContent: "flex-end",
-                      paddingBottom: "5%",
                     }}
                   >
                     <TouchableOpacity onPress={handleMakePayment}>
@@ -344,7 +342,6 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
-    paddingTop: 11,
     borderRadius: 9,
     alignItems: "center",
   },
