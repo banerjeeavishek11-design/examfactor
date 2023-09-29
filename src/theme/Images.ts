@@ -131,6 +131,7 @@ export default function ({}: ThemeVariables) {
     },
     payment: {
       couponDiscount: require("./assets/images/discount_icon.png"),
+      paymentFailed: require("./assets/images/payment_failed.png"),
     },
   };
 }

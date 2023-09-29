@@ -703,6 +703,14 @@ const ApplicationNavigator = () => {
             }}
           />
           <Stack.Screen
+            name="PaymentGateway"
+            component={PaymentGateway}
+            options={{
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+          <Stack.Screen
             name="PaymentCompleted"
             component={PaymentCompleted}
             options={{

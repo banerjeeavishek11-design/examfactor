@@ -5,6 +5,8 @@ import {
   Image,
   TouchableOpacity,
   ActivityIndicator,
+  Linking,
+  ScrollView,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -22,6 +24,7 @@ import {
   savePurchaseProduct,
 } from "../../services/orderService";
 import { notifyMessage } from "../../utils/error-toast-API";
+import WebView from "react-native-webview";
 
 const PaynowAfterEnroll = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -99,13 +102,29 @@ const PaynowAfterEnroll = () => {
       });
   };
 
-  const goToProductInfositeAfterEnrollment = async (orderDetails) => {
+  const goToProductInfositeAfterEnrollment = async (productId) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
+    const orderDetails = {
+      couponId: selectedCoupon?.code ? selectedCoupon.code : "",
+      orderItems: [
+        {
+          type: "PRODUCT",
+          id: productId,
+          quantity: 1,
+        },
+      ],
+      paymentGateway: "CCAVENUE",
+      redeemCoin: couponDiscount,
+      redirectUrl: "examfactor://PaymentCompleted",
+    };
     console.log("saveOrdersAfterPay", orderDetails);
     await saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
-        savePurchasedProductAfterPay(accessToken, res.data.id);
-        console.log("savePurchasedProductAfterPay", res.data.id);
+        // savePurchasedProductAfterPay(accessToken, res.data.id);
+        console.log("savePurchasedProductAfterPay", res.data);
+        navigation.navigate("PaymentGateway", {
+          payment: res.data,
+        });
       })
       .catch((error) => {
         console.log("saveOrdersAfterPay", error);
@@ -120,6 +139,17 @@ const PaynowAfterEnroll = () => {
           notifyMessage("Something went wrong while saving order");
         }
       });
+  };
+
+  const openLink = (url) => {
+    Linking.openURL(url)
+      .then(() => {
+        console.log(`Opened URL: ${url}`);
+      })
+      .catch((err) => {
+        console.error(`Error opening URL: ${url}`, err);
+      });
+    // navigation.navigate("PaymentCompleted");
   };
 
   const savePurchasedProductAfterPay = async (token, orderId) => {
@@ -147,7 +177,10 @@ const PaynowAfterEnroll = () => {
         </View>
       ) : (
         <View style={{ flex: 1 }}>
-          <View style={[Layout.paddingForFullScreen]}>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[Layout.paddingForFullScreen]}
+          >
             <View
               style={[
                 Layout.rowHCenter,
@@ -488,7 +521,7 @@ const PaynowAfterEnroll = () => {
                 </Text>
               </View>
             </View>
-          </View>
+          </ScrollView>
           <View style={{ justifyContent: "flex-end", flex: 1 }}>
             <View style={[styles.buttomView, { backgroundColor: "#1C1827" }]}>
               <TouchableOpacity
@@ -499,16 +532,7 @@ const PaynowAfterEnroll = () => {
                   { backgroundColor: Colors.buttonBackgroundColor },
                 ]}
                 onPress={() =>
-                  goToProductInfositeAfterEnrollment({
-                    couponId: "",
-                    orderItems: [
-                      {
-                        type: "PRODUCT",
-                        id: productInfo.id,
-                        quantity: 1,
-                      },
-                    ],
-                  })
+                  goToProductInfositeAfterEnrollment(productInfo.id)
                 }
               >
                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>

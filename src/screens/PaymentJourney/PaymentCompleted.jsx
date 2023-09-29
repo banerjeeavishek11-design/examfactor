@@ -1,14 +1,62 @@
-import { ActivityIndicator, Image, StyleSheet, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  Image,
+  Linking,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { Divider } from "react-native-paper";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { PrimaryGradient } from "../../components";
+import { useNavigation, useRoute } from "@react-navigation/native";
+import { paymentStatus } from "../../services/orderService";
+import { notifyMessage } from "../../utils/error-toast-API";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function PaymentCompleted() {
   const { Layout, Images, Fonts } = useTheme();
   const [isLoading, setIsLoading] = useState(false);
+  const navigation = useNavigation();
+  const { orderId } = useRoute().params;
+  const [order, setOrder] = useState();
+
+  useEffect(() => {
+    console.log("orderId", orderId);
+    checkPaymentStatus();
+  }, []);
+
+  const checkPaymentStatus = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    setIsLoading(true);
+    try {
+      const res = await paymentStatus(accessToken, orderId);
+      console.log("payment status", res.data);
+      setOrder(res.data);
+      setIsLoading(false);
+    } catch (error) {
+      console.log("payment status", error);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Token Expired");
+      } else {
+        notifyMessage("Something went wrong while fetching payment status");
+      }
+    }
+  };
+
+  const formatDate = (inputDate) => {
+    const options = { year: "numeric", month: "short", day: "numeric" };
+    const date = new Date(inputDate);
+    return date.toLocaleDateString("en-US", options);
+  };
 
   return (
     <View style={[Layout.container]}>
@@ -19,11 +67,19 @@ export default function PaymentCompleted() {
       ) : (
         <View style={[Layout.paddingForFullScreen, { flex: 1 }]}>
           <View style={[Layout.alignItemsCenter]}>
-            <Image
-              style={[{ width: 80, height: 80, marginTop: "20%" }]}
-              source={Images.assessment.finishTestTick}
-              resizeMode={"contain"}
-            />
+            {order.paymentStatus === "FAILED" ? (
+              <Image
+                style={[{ width: 80, height: 80, marginTop: "20%" }]}
+                source={Images.payment.paymentFailed}
+                resizeMode={"contain"}
+              />
+            ) : (
+              <Image
+                style={[{ width: 80, height: 80, marginTop: "20%" }]}
+                source={Images.assessment.finishTestTick}
+                resizeMode={"contain"}
+              />
+            )}
           </View>
           <View style={[Layout.alignItemsCenter]}>
             <View
@@ -40,7 +96,9 @@ export default function PaymentCompleted() {
                   { color: Colors.white },
                 ]}
               >
-                Payment successful!
+                {order.paymentStatus === "FAILED"
+                  ? "Payment Failure!"
+                  : "Payment successful!"}
               </Text>
             </View>
             <View style={[Layout.alignItemsCenter]}>
@@ -50,87 +108,177 @@ export default function PaymentCompleted() {
                   { width: "70%", marginTop: 10 },
                 ]}
               >
+                {order.paymentStatus === "FAILED" ? (
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      Layout.textAlignCenter,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Please try again with a different mode of payment
+                  </Text>
+                ) : (
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      Layout.textAlignCenter,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Enjoy unlimited access to NEO and Chapter-wise journey
+                  </Text>
+                )}
+              </View>
+            </View>
+          </View>
+          {order.paymentStatus === "FAILED" ? (
+            <>
+              <View
+                style={[
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  Layout.autoHeight,
+                  styles.statsContainer,
+                ]}
+              >
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    To Pay
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    ₹{order.totalPrice}
+                  </Text>
+                </View>
+              </View>
+              <View style={[Layout.alignItemsCenter]}>
+                <View style={[Layout.alignItemsCenter, { marginTop: 15 }]}>
+                  <View style={[Layout.alignItemsCenter, { marginTop: 10 }]}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        Layout.textAlignCenter,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      In case your payment has been deducted please mail to
+                      <TouchableOpacity
+                        style={{
+                          marginLeft: 5,
+                          borderBottomWidth: 1,
+                          borderColor: Colors.white,
+                        }}
+                        activeOpacity={1}
+                        onPress={() =>
+                          Linking.openURL("mailto:support@examfactor.com")
+                        }
+                      >
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightSmall,
+                            Layout.textAlignCenter,
+                            {
+                              color: Colors.white,
+                            },
+                          ]}
+                        >
+                          support@examfactor.com
+                        </Text>
+                      </TouchableOpacity>
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            </>
+          ) : (
+            <View
+              style={[
+                Layout.fullWidth,
+                Layout.paddingForCard,
+                Layout.autoHeight,
+                styles.statsContainer,
+              ]}
+            >
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                ]}
+              >
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightSmall,
-                    Layout.textAlignCenter,
-                    { color: Colors.white, opacity: Opacity.opacity },
+                    { color: Colors.white },
                   ]}
                 >
-                  Enjoy unlimited access to NEO and Chapter-wise journey
+                  Amount paid
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  ₹{order.totalPrice}
+                </Text>
+              </View>
+              <Divider style={{ marginVertical: 15 }} />
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Valid till
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  {formatDate(order.orderItems[0].expiryDate)}
                 </Text>
               </View>
             </View>
-          </View>
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.paddingForCard,
-              Layout.autoHeight,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                borderRadius: 14,
-                marginTop: "5%",
-              },
-            ]}
-          >
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
-                Amount paid
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
-                ₹5500
-              </Text>
-            </View>
-            <Divider style={{ marginVertical: 15 }} />
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
-                Valid till
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
-                Aug 20, 2023
-              </Text>
-            </View>
-          </View>
+          )}
           <View style={{ flex: 1, justifyContent: "flex-end" }}>
             <View style={[Layout.fullWidth]}>
               <TouchableOpacity onPress={() => navigation.navigate("HomeTab")}>
@@ -167,5 +315,11 @@ const styles = StyleSheet.create({
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
+  },
+
+  statsContainer: {
+    backgroundColor: Colors.CardBackgroundColor,
+    borderRadius: 14,
+    marginTop: 30,
   },
 });

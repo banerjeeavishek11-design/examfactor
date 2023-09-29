@@ -43,3 +43,4 @@ export { default as ChapterwiseReport } from "./Report/ChapterwiseReport";
 export { default as ApiScreen } from "./Report/ApiScreen";
 export { default as CouponsScreen } from "./PaymentJourney/CouponsScreen";
 export { default as PaymentCompleted } from "./PaymentJourney/PaymentCompleted";
+export { default as PaymentGateway } from "./PaymentJourney/PaymentGateway";
