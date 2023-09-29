@@ -360,7 +360,7 @@ const DiagnosticAssessment = () => {
     <View style={[Layout.container]}>
       {loading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color="white" />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <View

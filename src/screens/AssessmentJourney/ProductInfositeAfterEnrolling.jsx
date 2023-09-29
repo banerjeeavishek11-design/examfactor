@@ -176,7 +176,7 @@ const ProductInfositeAfterEnrolling = () => {
       <View style={[Layout.paddingForFullScreen, { paddingBottom: "15%" }]}>
         {isLoading ? (
           <View style={styles.loader}>
-            <ActivityIndicator size="large" color="white" />
+            <ActivityIndicator size="large"color={Colors.buttonBackgroundColor} />
           </View>
         ) : (
           <View>

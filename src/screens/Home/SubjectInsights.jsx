@@ -90,7 +90,7 @@ const SubjectInsights = () => {
     navigation.navigate("NEOInsights");
   };
   const goToAssessmentInsightsScreen = () => {
-    // navigation.navigate("AssessmentInsights");
+    navigation.navigate("AssessmentInsights");
   };
 
   const getBookmarkQuestions = async (subjectCode) => {
@@ -127,7 +127,7 @@ const SubjectInsights = () => {
     <View style={[Layout.container]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color="white" />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <View>

@@ -150,13 +150,11 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
     setBookmarkQuestionsFilterBottomsheetVisible(false);
   };
 
-  // console.log("allChapterWithTopics", allChapterWithTopics);
-
-  const handleToggle = (index) => {
-    const updatedCheckedItems = [...checkedItems];
-    updatedCheckedItems[index] = !updatedCheckedItems[index];
-    setCheckedItems(updatedCheckedItems);
+  const handleToggle = (topic) => {
+    topic.checked = !topic.checked;
+    console.log(topic);
   };
+
 
   return (
     <View style={styles.container}>
@@ -205,6 +203,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
               <View>
                 {allChapterWithTopics?.map((item, index) => (
                   <View
+                    key={index}
                     style={[
                       Layout.fullWidth,
                       Layout.paddingForCard,
@@ -245,7 +244,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                           {topic.topicDesc}
                         </Text>
                         <TouchableOpacity
-                          onPress={() => handleToggle(index)}
+                          onPress={() => handleToggle(topic.topicDesc)}
                           activeOpacity={0.8}
                         >
                           <View style={[styles.checkbox]}>
