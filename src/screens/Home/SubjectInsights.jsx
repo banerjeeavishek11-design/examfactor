@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, Image, ScrollView,ActivityIndicator } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect,useRef } from "react";
 import {
   Concentrix,
   Progressbar,
@@ -22,6 +22,7 @@ const SubjectInsights = () => {
   const progressPercentage = 60;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const scrollViewRef = useRef(null);
   const route = useRoute();
   // const { subjectData } = route.params;
   const [subjectData, setSubjectData] = React.useState([]);
@@ -64,11 +65,16 @@ const SubjectInsights = () => {
       });
   };
 
-  const handleButtonPress = (subject) => {
+  const handleButtonPress = (subject,index) => {
     setGetSubjectDetailsAfterClick(subject);
     setSelectedSubject(subject);
     getSubjectInsightsDetails(subject?.subjectCode);
     getBookmarkQuestions(subject?.subjectCode);
+    const buttonWidth = 100;
+    const scrollX = index * buttonWidth;
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
+    }
   };
 
   const getSubjectInsightsDetails = async (subjectCode) => {
@@ -173,6 +179,7 @@ const SubjectInsights = () => {
           </View>
           <View style={[Layout.paddingForFullScreen, { paddingBottom: "0%" }]}>
             <ScrollView
+             ref={scrollViewRef}
               horizontal={true}
               showsHorizontalScrollIndicator={false}
             >
@@ -187,7 +194,7 @@ const SubjectInsights = () => {
                         isSelected && { borderColor: Colors.buttonBorderColor },
                       ]}
                       onPress={() => {
-                        handleButtonPress(subject);
+                        handleButtonPress(subject,i);
                       }}
                     >
                       <Text
