@@ -27,6 +27,7 @@ const CouponsScreen = () => {
   const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
 
   useEffect(() => {
+    console.log("coupons", coupons);
     if (selectedCoupon) {
       const index = coupons.findIndex(
         (val) => val.code === selectedCoupon.code
@@ -125,9 +126,6 @@ const CouponsScreen = () => {
             </TouchableOpacity>
           </View>
         </View>
-        {/* <View style={[Layout.fullWidth,{height:50,borderWidth:1,borderColor:Colors.white,borderRadius:16,opacity:Opacity.opacity,marginTop:'8%'}]}>
-
-        </View> */}
         <View
           style={[
             Layout.display,
@@ -200,6 +198,7 @@ const CouponsScreen = () => {
           ) : (
             coupons.map((val, idx) => (
               <View
+                key={val.code}
                 style={[
                   Layout.fullWidth,
                   Layout.paddingForCard,

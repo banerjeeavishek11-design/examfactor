@@ -22,7 +22,8 @@ import HTMLView from "react-native-htmlview";
 import { Badge } from "react-native-paper";
 import { object } from "yup";
 import { PrimaryGradient } from "../../components";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { setSelectedCoupon } from "../../store/coupons";
 
 const buttons = {
   Frequently_Asked_Question: {
@@ -57,6 +58,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const [isLoading, setIsLoading] = useState(true);
   const { productId } = route.params;
   const launchDate = moment(productInfo.launchDate).format("LL");
+  const dispatch = useDispatch();
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
@@ -97,6 +99,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   };
 
   const goToProductInfositeAfterEnrollScreen = () => {
+    dispatch(setSelectedCoupon(null));
     navigation.navigate("PaynowAfterEnroll", { productId });
   };
 

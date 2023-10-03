@@ -325,7 +325,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-
   statsContainer: {
     backgroundColor: Colors.CardBackgroundColor,
     borderRadius: 14,

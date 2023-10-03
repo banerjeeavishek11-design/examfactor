@@ -104,9 +104,7 @@ const MakePaymentBottomSheet = (props) => {
   const selectPlan = (index) => {
     setSelectedPlan(index);
     setShowPlanDetails(true);
-    if (coupon) {
-      dispatch(setSelectedCoupon(null));
-    }
+    dispatch(setSelectedCoupon(null));
   };
 
   const handleMakePayment = () => {
