@@ -9,6 +9,9 @@ import Ionicons from "react-native-vector-icons/Ionicons";
 import { MakepaymentBottomSheet } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { useSelector } from "react-redux";
+import { saveOrdersAfterPay } from "../../services/orderService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const PayNowScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -16,7 +19,7 @@ const PayNowScreen = () => {
   const [isChecked, setIsChecked] = useState(false);
   const [paymentModal, setPaymentModal] = useState(false);
   const [couponDiscount, setCouponDiscount] = useState(0);
-  const { keyFeature, coupons, price } = useRoute().params;
+  const { keyFeature, coupons, price, productId } = useRoute().params;
   const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
   useEffect(() => {
@@ -40,6 +43,7 @@ const PayNowScreen = () => {
   };
 
   const handleApplyCoupon = () => {
+    // console.log(coupons);
     navigation.navigate("CouponsScreen", {
       coupons,
     });
@@ -56,9 +60,42 @@ const PayNowScreen = () => {
     return total;
   };
 
-  const handleBuyNow = () => {
-    /*Todo: complete the payment process and
-    navigate to payment success page*/
+  const handleBuyNow = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    const orderDetails = {
+      couponId: selectedCoupon?.code ? selectedCoupon.code : "",
+      orderItems: [
+        {
+          type: "PRODUCT",
+          id: productId,
+          quantity: 1,
+        },
+      ],
+      paymentGateway: "CCAVENUE",
+      redeemCoin: couponDiscount,
+      redirectUrl: "examfactor://PaymentCompleted",
+    };
+    console.log("saveOrdersAfterPay", orderDetails);
+    await saveOrdersAfterPay(accessToken, orderDetails)
+      .then((res) => {
+        console.log("savePurchasedProductAfterPay", res.data);
+        navigation.navigate("PaymentGateway", {
+          payment: res.data,
+        });
+      })
+      .catch((error) => {
+        console.log("saveOrdersAfterPay", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while saving order");
+        }
+      });
   };
 
   return (

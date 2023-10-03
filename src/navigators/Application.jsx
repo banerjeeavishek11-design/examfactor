@@ -378,7 +378,6 @@
 
 // export default ApplicationNavigator;
 
-
 import React from "react";
 import { SafeAreaView, StatusBar } from "react-native";
 import { createStackNavigator } from "@react-navigation/stack";
@@ -413,6 +412,7 @@ import {
   NEOJourney,
   NEOJourneyInstructions,
   PayNowScreen,
+  PaymentCompleted,
   PaynowAfterEnroll,
   ProductInfositeAfterEnroll,
   ProductInfositeBeforeEnroll,
@@ -445,11 +445,19 @@ const ApplicationNavigator = () => {
 
   useFlipper(navigationRef);
 
+  const linking = {
+    prefixes: ["examfactor://"],
+  };
+
   return (
     <SafeAreaView
       style={[Layout.fill, { backgroundColor: Colors.screenBackgroundColor }]}
     >
-      <NavigationContainer theme={DarkTheme} ref={navigationRef}>
+      <NavigationContainer
+        linking={linking}
+        theme={DarkTheme}
+        ref={navigationRef}
+      >
         <StatusBar barStyle={darkMode ? "light-content" : "dark-content"} />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen name="Startup" component={Startup} />
@@ -689,6 +697,22 @@ const ApplicationNavigator = () => {
           <Stack.Screen
             name="CouponsScreen"
             component={CouponsScreen}
+            options={{
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+          <Stack.Screen
+            name="PaymentGateway"
+            component={PaymentGateway}
+            options={{
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+          <Stack.Screen
+            name="PaymentCompleted"
+            component={PaymentCompleted}
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },

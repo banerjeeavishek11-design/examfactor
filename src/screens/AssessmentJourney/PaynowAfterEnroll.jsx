@@ -5,6 +5,7 @@ import {
   Image,
   TouchableOpacity,
   ActivityIndicator,
+  ScrollView,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -26,19 +27,25 @@ import { notifyMessage } from "../../utils/error-toast-API";
 const PaynowAfterEnroll = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const route = useRoute();
-  const { productId } = route.params;
-  const [coinCount, setCoinCount] = useState();
+  const { productId } = useRoute().params;
   const [isChecked, setIsChecked] = useState(false);
-  const [coinDeduction, setCoinDeduction] = useState(0);
   const [productInfo, setProductInfo] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-
-
-  console.log('productInfo', productInfo)
+  const [couponDiscount, setCouponDiscount] = useState(0);
+  const [coupons, setCoupons] = useState([]);
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
+  const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
+  const coinCount = useSelector((state) => state.coinStore.coinContainer);
+
+  useEffect(() => {
+    if (selectedCoupon) {
+      setCouponDiscount(selectedCoupon.discountValue.maximumDiscountedAmount);
+    } else {
+      setCouponDiscount(0);
+    }
+  }, [selectedCoupon]);
 
   useEffect(() => {
     getProductById();
@@ -48,17 +55,34 @@ const PaynowAfterEnroll = () => {
     navigation.navigate("Coins");
   };
 
+  const handleApplyCoupon = () => {
+    // console.log(coupons);
+    navigation.navigate("CouponsScreen", {
+      coupons,
+    });
+  };
+
   const handleToggle = () => {
     setIsChecked(!isChecked);
-    const coinAmount = isChecked ? 0 : getCoinFromRedux;
-    setCoinDeduction(coinAmount);
-    // console.log(data)
+  };
+
+  const getTotalAmount = (price) => {
+    let total = price;
+    if (selectedCoupon && couponDiscount) {
+      total -= couponDiscount;
+    }
+    if (isChecked && coinCount) {
+      total -= coinCount;
+    }
+    return total;
   };
 
   const getProductById = async () => {
     await getProductsByProductId(productId)
       .then((res) => {
+        console.log("product details", res.data);
         setProductInfo(res.data);
+        setCoupons(res.data.coupons);
         setIsLoading(false);
       })
       .catch((error) => {
@@ -76,13 +100,29 @@ const PaynowAfterEnroll = () => {
       });
   };
 
-  const goToProductInfositeAfterEnrollment = async (orderDetails) => {
-    console.log("savePurchasedProductAfterPay", orderDetails);
+  const goToProductInfositeAfterEnrollment = async (productId) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
+    const orderDetails = {
+      couponId: selectedCoupon?.code ? selectedCoupon.code : "",
+      orderItems: [
+        {
+          type: "PRODUCT",
+          id: productId,
+          quantity: 1,
+        },
+      ],
+      paymentGateway: "CCAVENUE",
+      redeemCoin: couponDiscount,
+      redirectUrl: "examfactor://PaymentCompleted",
+    };
+    console.log("saveOrdersAfterPay", orderDetails);
     await saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
-        savePurchasedProductAfterPay(accessToken, res.data.id);
-        console.log("savePurchasedProductAfterPay", res.data.id);
+        // savePurchasedProductAfterPay(accessToken, res.data.id);
+        console.log("savePurchasedProductAfterPay", res.data);
+        navigation.navigate("PaymentGateway", {
+          payment: res.data,
+        });
       })
       .catch((error) => {
         console.log("saveOrdersAfterPay", error);
@@ -120,11 +160,17 @@ const PaynowAfterEnroll = () => {
     <View style={[Layout.container]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
         </View>
       ) : (
         <View style={{ flex: 1 }}>
-          <View style={[Layout.paddingForFullScreen]}>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[Layout.paddingForFullScreen]}
+          >
             <View
               style={[
                 Layout.rowHCenter,
@@ -268,7 +314,7 @@ const PaynowAfterEnroll = () => {
                   marginTop: "3%",
                 },
               ]}
-            // onPress={() => navigation.navigate("CouponsScreen")}
+              onPress={handleApplyCoupon}
             >
               <View
                 style={[
@@ -349,6 +395,41 @@ const PaynowAfterEnroll = () => {
                 </Text>
               </View>
               <View style={styles.horizontalLine} />
+              {selectedCoupon && (
+                <>
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      Layout.alignItemsCenter,
+                      {
+                        marginTop: 10,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      Applied Coupon - {selectedCoupon.code}
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      ₹ {couponDiscount}
+                    </Text>
+                  </View>
+                  <View style={styles.horizontalLine} />
+                </>
+              )}
               <View
                 style={[
                   Layout.display,
@@ -426,11 +507,11 @@ const PaynowAfterEnroll = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  ₹ {Math.floor(productInfo.totalPrice - coinDeduction)}.00
+                  ₹ {getTotalAmount(productInfo.totalPrice)}
                 </Text>
               </View>
             </View>
-          </View>
+          </ScrollView>
           <View style={{ justifyContent: "flex-end", flex: 1 }}>
             <View style={[styles.buttomView, { backgroundColor: "#1C1827" }]}>
               <TouchableOpacity
@@ -441,16 +522,7 @@ const PaynowAfterEnroll = () => {
                   { backgroundColor: Colors.buttonBackgroundColor },
                 ]}
                 onPress={() =>
-                  goToProductInfositeAfterEnrollment({
-                    couponId: "",
-                    orderItems: [
-                      {
-                        type: "PRODUCT",
-                        id: productInfo.id,
-                        quantity: 1,
-                      },
-                    ],
-                  })
+                  goToProductInfositeAfterEnrollment(productInfo.id)
                 }
               >
                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>

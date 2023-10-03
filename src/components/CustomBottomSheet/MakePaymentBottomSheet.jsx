@@ -32,7 +32,7 @@ const MakePaymentBottomSheet = (props) => {
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const dispatch = useDispatch();
-  const [selectedPlan, setSelectedPlan] = useState(0);
+  const [selectedPlan, setSelectedPlan] = useState(-1);
   const [showPlanDetails, setShowPlanDetails] = useState(false);
   const [loading, setLoading] = useState(false);
   const selectedGoals = useSelector(
@@ -64,11 +64,12 @@ const MakePaymentBottomSheet = (props) => {
         state: "PUBLISHED",
         sort: "rowCreatedDate dsc",
       });
-      // console.log("product price", res.data);
+      console.log("product price", res.data);
       res.data.content.sort((a, b) => a.displayOrder - b.displayOrder);
       setPlansOptions(
         res.data.content.map((val) => {
           return {
+            id: val.id,
             months: val.studentTenure,
             price: val.totalPriceAfterDiscount,
             summary: val.faqs,
@@ -109,12 +110,15 @@ const MakePaymentBottomSheet = (props) => {
   };
 
   const handleMakePayment = () => {
-    navigation.navigate("PayNowScreen", {
-      keyFeature,
-      coupons: planOptions[selectedPlan].coupons,
-      price: planOptions[selectedPlan].price,
-    });
-    handleSlideDown();
+    if (selectedPlan >= 0) {
+      navigation.navigate("PayNowScreen", {
+        keyFeature,
+        coupons: planOptions[selectedPlan].coupons,
+        price: planOptions[selectedPlan].price,
+        productId: planOptions[selectedPlan].id,
+      });
+      handleSlideDown();
+    }
   };
 
   return (
@@ -270,7 +274,11 @@ const MakePaymentBottomSheet = (props) => {
                   ) : null}
                 </ScrollView>
                 {planOptions?.length ? (
-                  <View style={{ flex: 1, justifyContent: "flex-end", paddingBottom: '5%' }}>
+                  <View
+                    style={{
+                      justifyContent: "flex-end",
+                    }}
+                  >
                     <TouchableOpacity onPress={handleMakePayment}>
                       <PrimaryGradient styleProp={[styles.button]}>
                         <Text
@@ -334,7 +342,6 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
-    paddingTop: 11,
     borderRadius: 9,
     alignItems: "center",
   },
