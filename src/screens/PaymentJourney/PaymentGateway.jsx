@@ -1,5 +1,5 @@
-import { StyleSheet, View } from "react-native";
-import React from "react";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import React, { useState } from "react";
 import WebView from "react-native-webview";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import { Colors } from "../../theme/Variables";
@@ -7,6 +7,7 @@ import { Colors } from "../../theme/Variables";
 export default PaymentGateway = () => {
   const { payment } = useRoute().params;
   const navigation = useNavigation();
+  const [loading, setLoading] = useState(false);
 
   const checkUrlChange = (getUrl) => {
     console.log("getUrl", getUrl);
@@ -21,6 +22,7 @@ export default PaymentGateway = () => {
       }
     }
   };
+
   return (
     <>
       {payment && (
@@ -31,11 +33,20 @@ export default PaymentGateway = () => {
             width: "100%",
           }}
         >
+          {loading && (
+            <View style={styles.loader}>
+              <ActivityIndicator size="large" />
+            </View>
+          )}
           <WebView
+            startInLoadingState={true}
+            onLoadStart={() => setLoading(true)}
+            onLoad={() => setLoading(false)}
             source={{
               html: `
               <body
               style="background-color: #09070E"
+              onload="document.forms[0].submit();"
               >
               <form
               name="myFormPost"
@@ -71,8 +82,9 @@ export default PaymentGateway = () => {
               font-size: 40px;
               border-radius: 10px;
               padding: 20px;
+              pointer-events: none;
               "
-              type="submit">Proceed to payment</button>
+              type="submit">Loading...</button>
               </form>
               </body>
               `,
@@ -87,4 +99,11 @@ export default PaymentGateway = () => {
   );
 };
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+});
