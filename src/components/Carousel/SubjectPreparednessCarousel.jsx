@@ -33,7 +33,7 @@ const SubjectPreparednessCarousel = ({ refresh }) => {
 
   React.useEffect(() => {
     getSubjectPreparednessList();
-  }, []);
+  }, [selectedGoals]);
 
   React.useEffect(() => {
     if (refresh) getSubjectPreparednessList();
@@ -45,7 +45,7 @@ const SubjectPreparednessCarousel = ({ refresh }) => {
     try {
       const res = await subjectPreparednessList(accessToken);
       const modData = addDisplaySeq(res.data);
-      res.data.sort((a, b) => a.displaySequence - b.displaySequence);
+      modData.sort((a, b) => a.displaySequence - b.displaySequence);
       setSubjectData(modData);
       setLoader(false);
     } catch (error) {
