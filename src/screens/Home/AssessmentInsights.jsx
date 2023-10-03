@@ -10,6 +10,9 @@ import { ScrollView } from "react-native-gesture-handler";
 const AssessmentInsights = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const route = useRoute();
+  const { mySubjectInsight } = route.params;
+  console.log("testinsight", mySubjectInsight);
 
   const backToHomeScreen = () => {
     navigation.goBack();
@@ -62,9 +65,9 @@ const AssessmentInsights = () => {
               { color: Colors.white, opacity: Opacity.opacity },
             ]}
           >
-            {assessmentInsights.PRODUCT_PURCHASED.name}
+            {/* {mySubjectInsight?.productName} */} The Beginner Mathematics Kit
           </Text>
-          {assessmentInsights.PRODUCT_PURCHASED.card.map((ele, index) => (
+          {mySubjectInsight?.map((ele, index) => (
             <View
               key={index}
               style={[
@@ -85,7 +88,7 @@ const AssessmentInsights = () => {
                   { color: Colors.white },
                 ]}
               >
-                {ele.title}
+                {ele.assessmentName || "-"}
               </Text>
               <Text
                 style={[
@@ -94,7 +97,7 @@ const AssessmentInsights = () => {
                   { color: Colors.white, marginTop: "2%" },
                 ]}
               >
-                {ele.subtitle}
+                {ele.subtitle || "-"}
               </Text>
               <View style={styles.box}>
                 <View
@@ -112,7 +115,7 @@ const AssessmentInsights = () => {
                       { color: Colors.white, opacity: Opacity.opacity },
                     ]}
                   >
-                    {ele.content}
+                    {ele.content || "Accuracy Percentagessd"} 
                   </Text>
                   <Text
                     style={[
@@ -121,7 +124,7 @@ const AssessmentInsights = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {ele.percentege}
+                    {ele.percentage || "-"}.00%
                   </Text>
                 </View>
                 <View style={styles.line} />
@@ -140,7 +143,7 @@ const AssessmentInsights = () => {
                       { color: Colors.white, opacity: Opacity.opacity },
                     ]}
                   >
-                    {ele.scoretext}
+                    Score
                   </Text>
                   <Text
                     style={[
@@ -149,7 +152,7 @@ const AssessmentInsights = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {ele.scorepercentage}
+                   {ele.score || "-"}/ {ele.fullMark || "-"}
                   </Text>
                 </View>
               </View>
@@ -182,140 +185,6 @@ const AssessmentInsights = () => {
               </TouchableOpacity>
             </View>
           ))}
-
-          <View style={{ marginTop: "5%" }}>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                { color: Colors.white, opacity: Opacity.opacity },
-              ]}
-            >
-              {assessmentInsights.MATHS_PRACTICE_BUNDLE.name}
-            </Text>
-            {assessmentInsights.PRODUCT_PURCHASED.card.map((ele, index) => (
-              <View
-                key={index}
-                style={[
-                  Layout.fullWidth,
-                  Layout.paddingForCard,
-                  Layout.autoHeight,
-                  {
-                    backgroundColor: Colors.black,
-                    borderRadius: 12,
-                    marginTop: "4%",
-                  },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
-                  {ele.title}
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    {
-                      color: Colors.white,
-                      marginTop: "2%",
-                      opacity: Opacity.opacity,
-                    },
-                  ]}
-                >
-                  {ele.subtitle}
-                </Text>
-                <View style={styles.box}>
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.justifyContentBetween,
-                      { paddingHorizontal: 10, top: "4%" },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightTiny,
-                        { color: Colors.white, opacity: Opacity.opacity },
-                      ]}
-                    >
-                      {ele.content}
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightTiny,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      {ele.percentege}
-                    </Text>
-                  </View>
-                  <View style={styles.line} />
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.justifyContentBetween,
-                      { paddingHorizontal: 10, top: "13%" },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightTiny,
-                        { color: Colors.white, opacity: Opacity.opacity },
-                      ]}
-                    >
-                      {ele.scoretext}
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightTiny,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      {ele.scorepercentage}
-                    </Text>
-                  </View>
-                </View>
-                <TouchableOpacity
-                  onPress={() => navigation.navigate("ReportScreen")}
-                >
-                  <View
-                    style={[
-                      Layout.row,
-                      Layout.alignItemsCenter,
-                      { marginTop: "4%" },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        Layout.textAlignCenter,
-                        { color: Colors.seeAllTextColor },
-                      ]}
-                    >
-                      View Complete Report{" "}
-                    </Text>
-                    <Image
-                      style={{ width: 7, height: 9 }}
-                      source={Images.assessment.seeAllArrow}
-                      resizeMode={"contain"}
-                    />
-                  </View>
-                </TouchableOpacity>
-              </View>
-            ))}
-          </View>
         </View>
       </ScrollView>
     </View>

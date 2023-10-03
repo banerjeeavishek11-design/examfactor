@@ -19,11 +19,14 @@ const CommonButton = ({
   concepts,
   conceptsColor,
   subTitleFontFamily,
+  borderColor,
 }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
   return (
     <TouchableOpacity
-      style={[Common.button.commonButton, {}]}
+      style={[
+        Common.button.commonButton
+      ]}
       onPress={onPress}
     >
       <View

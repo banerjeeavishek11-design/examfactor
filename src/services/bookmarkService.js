@@ -15,3 +15,13 @@ export const bookMarkedQuestionsList = async (token,subjectCode) => {
     }
   });
 };
+
+export const bookmarkIndividualQuestions = async (token,quesId) => {
+    return await axios.post(`${studentService}/v1/my-bookmark`,quesId, 
+    {
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+        }
+    })
+}

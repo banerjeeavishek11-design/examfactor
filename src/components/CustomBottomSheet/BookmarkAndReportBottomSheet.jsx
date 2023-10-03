@@ -14,8 +14,10 @@ import FontAwesome from "react-native-vector-icons/FontAwesome";
 import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
 import { Divider } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import AssessmentGeneralInstructions from "./AssessmentGeneralInstructionsBottomSheet";
 import ReportQuestionBottomSheet from "./ReportQuestionBottomSheet";
+import { bookmarkIndividualQuestions } from "../../services/bookmarkService";
 
 const BookmarkAndReportBottomSheet = (props) => {
   const {
@@ -23,7 +25,7 @@ const BookmarkAndReportBottomSheet = (props) => {
     setbookmarkAndReportBottomSheet,
     visible,
     setVisible,
-    questionIdForReportQuestion
+    questionIdForReportQuestion,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -44,10 +46,17 @@ const BookmarkAndReportBottomSheet = (props) => {
     setbookmarkAndReportBottomSheet(false);
   };
 
-  // const onToggleSnackBar = () =>
-  const onToggleSnackBar = () => {
-    setVisible(!visible);
-    setbookmarkAndReportBottomSheet(false);
+  const questionBookmark = async (quesId) => {
+    console.log("quesId", quesId);
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await bookmarkIndividualQuestions(accessToken,quesId)
+      .then((res) => {
+        console.log(res.data)
+      })
+      .catch((error) => {
+        console.log("error", error);
+      });
+      setbookmarkAndReportBottomSheet(false);
   };
 
   const openReportQuestionBottomSheet = () => {
@@ -125,7 +134,12 @@ const BookmarkAndReportBottomSheet = (props) => {
                   marginTop: "3%",
                 },
               ]}
-              onPress={() => (onPress = { onToggleSnackBar })}
+              onPress={() =>
+                questionBookmark({
+                  questionIds: [questionIdForReportQuestion],
+                  // "studentId": "string"
+                })
+              }
             >
               <View style={[Layout.row, Layout.alignItemsCenter]}>
                 <FontAwesome
