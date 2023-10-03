@@ -1,6 +1,13 @@
-import { StyleSheet, Text, View, Image, ScrollView,ActivityIndicator } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  ScrollView,
+  ActivityIndicator,
+} from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState, useEffect,useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Concentrix,
   Progressbar,
@@ -17,6 +24,7 @@ import {
   subjectInsightDetails,
 } from "../../services/subjectPreparednessService";
 import { bookMarkedQuestionsList } from "../../services/bookmarkService";
+import { mySubjectInsightDetails } from "../../services/mySubjectInsightsService";
 
 const SubjectInsights = () => {
   const progressPercentage = 60;
@@ -34,6 +42,7 @@ const SubjectInsights = () => {
   const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] =
     useState();
   const [isLoading, setIsLoading] = useState(true);
+  const [mySubjectInsight, setMySubjectInsight] = useState();
 
   useEffect(() => {
     goToSubjectInsightsScreen();
@@ -65,7 +74,7 @@ const SubjectInsights = () => {
       });
   };
 
-  const handleButtonPress = (subject,index) => {
+  const handleButtonPress = (subject, index) => {
     setGetSubjectDetailsAfterClick(subject);
     setSelectedSubject(subject);
     getSubjectInsightsDetails(subject?.subjectCode);
@@ -76,6 +85,8 @@ const SubjectInsights = () => {
       scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
     }
   };
+
+  // console.log("selectedSubject", selectedSubject);
 
   const getSubjectInsightsDetails = async (subjectCode) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
@@ -95,8 +106,17 @@ const SubjectInsights = () => {
   const goToNEOInsightsScreen = () => {
     navigation.navigate("NEOInsights");
   };
-  const goToAssessmentInsightsScreen = () => {
-    navigation.navigate("AssessmentInsights");
+  const goToAssessmentInsightsScreen = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken")
+    await mySubjectInsightDetails(accessToken, selectedSubject?.subjectCode)
+      .then((res) => {
+        console.log('cxcxcxc',res.data);
+        setMySubjectInsight(res.data);
+        navigation.navigate("AssessmentInsights",{mySubjectInsight:res.data});
+      })
+      .catch((error) => {
+        console.log("error", error);
+      });
   };
 
   const getBookmarkQuestions = async (subjectCode) => {
@@ -133,7 +153,10 @@ const SubjectInsights = () => {
     <View style={[Layout.container]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
         </View>
       ) : (
         <View>
@@ -179,7 +202,7 @@ const SubjectInsights = () => {
           </View>
           <View style={[Layout.paddingForFullScreen, { paddingBottom: "0%" }]}>
             <ScrollView
-             ref={scrollViewRef}
+              ref={scrollViewRef}
               horizontal={true}
               showsHorizontalScrollIndicator={false}
             >
@@ -194,7 +217,7 @@ const SubjectInsights = () => {
                         isSelected && { borderColor: Colors.buttonBorderColor },
                       ]}
                       onPress={() => {
-                        handleButtonPress(subject,i);
+                        handleButtonPress(subject, i);
                       }}
                     >
                       <Text

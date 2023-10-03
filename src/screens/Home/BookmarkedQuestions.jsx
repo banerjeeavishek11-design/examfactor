@@ -416,6 +416,7 @@ const BookmarkedQuestions = () => {
   const [allChapterWithTopics, setAllChapterWithTopics] = useState([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [scrollViewHeight, setScrollViewHeight] = useState(0);
+  const [isLastQuestion, setIsLastQuestion] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   // console.log("allBookmarkedQuestionsDetails", allBookmarkedQuestionsDetails);
@@ -426,6 +427,11 @@ const BookmarkedQuestions = () => {
     }, 2000);
     return () => clearTimeout(delay);
   }, []);
+
+  useEffect(() => {
+    setIsLastQuestion(currentQuestionIndex >= allBookmarkedQuestionsDetails.length - 1);
+  }, [currentQuestionIndex, allBookmarkedQuestionsDetails]);
+
 
   const mmlOptions = {
     styles: {
@@ -532,7 +538,6 @@ const BookmarkedQuestions = () => {
     }
   };
 
-  // Function to navigate to the previous question
   const goToPreviousQuestion = () => {
     if (currentQuestionIndex > 0) {
       setCurrentQuestionIndex(currentQuestionIndex - 1);
@@ -846,9 +851,11 @@ const BookmarkedQuestions = () => {
                     Layout.justifyContentCenter,
                     {
                       backgroundColor: Colors.buttonBackgroundColor,
+                      opacity: isLastQuestion ? 0.5 : 1,
                     },
                   ]}
                   onPress={goToNextQuestion}
+                  disabled={isLastQuestion}
                 >
                   <Text
                     style={[
