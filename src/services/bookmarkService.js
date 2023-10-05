@@ -10,7 +10,7 @@ export const bookMarkedQuestionsList = async (token,subjectCode) => {
     params:{
         subjectCode,
         active: true,
-        size: 5,
+        // size: 5,
         page: 0,
     }
   });

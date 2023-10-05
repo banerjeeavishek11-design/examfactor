@@ -105,24 +105,7 @@ const ProductInfositeAfterEnrolling = () => {
   const goToInstructionsScreen = (element) => {
     let assessmentId = element.assessmentId;
     let assessmentName = element.assessmentName;
-    // navigation.reset({
-    //   index: 0,
-    //   routes: [
-    //     {
-    //       name: "Instructions",
-    //       params: {
-    //         assessmentId: assessmentId,
-    //         assessmentName: assessmentName,
-    //         productId: productId,
-    //       },
-    //     },
-    //   ],
-    // });
-    navigation.navigate("Instructions", {
-      assessmentId,
-      assessmentName,
-      productId,
-    });
+    navigation.navigate("Instructions", {assessmentId,assessmentName,productId,});
   };
 
   // const backToDashBoard = () => {

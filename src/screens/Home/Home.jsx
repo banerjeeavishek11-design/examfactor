@@ -39,6 +39,7 @@ import { useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
 import { subjectPreparednessList } from "../../services/subjectPreparednessService";
 import { notifyMessage } from "../../utils/error-toast-API";
+import { getAssessmentsData } from "../../services/assessmentService";
 
 const Home = () => {
   const progressPercentage = 20;
@@ -85,6 +86,8 @@ const Home = () => {
   const [planOptions, setPlansOptions] = useState([]);
   const [loading, setLoading] = useState(false);
   const [subjectData, setSubjectData] = React.useState([]);
+  // const [assessmentIdForScholarShipTest,setAssessmentIdForScholarShipTest] = useState()
+  const [assessmentId, setAssessmentId] = useState();
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
@@ -109,6 +112,30 @@ const Home = () => {
       getDayStreakDetailsByToken();
       loadPlans();
     }
+  }, [refreshing]);
+
+  let parameters = {
+    page: 0,
+    size: 1,
+    summary: true,
+    mode: "ALL",
+    assessmentType: "SCHOLARSHIP_TEST",
+    state: "PUBLISHED",
+  };
+
+  useEffect(() => {
+    const getAssessments = async () => {
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      await getAssessmentsData(accessToken, parameters)
+        .then((res) => {
+          // console.log("assessments", res.data.content[0].id);
+          setAssessmentId(res.data.content[0]?.id);
+        })
+        .catch((error) => {
+          console.log("assessmentsError", error);
+        });
+    };
+    getAssessments();
   }, [refreshing]);
 
   const startTextAnimation = () => {
@@ -213,7 +240,7 @@ const Home = () => {
         active: true,
         catagoryCode: selectedGoals[0].categoryName,
         examId: selectedGoals[0].exams[0].examId,
-        keyFeature:"PRACTICE",
+        keyFeature: "PRACTICE",
         state: "PUBLISHED",
         sort: "rowCreatedDate dsc",
       });
@@ -229,7 +256,7 @@ const Home = () => {
           };
         })
       );
-      console.log("product price", planOptions);
+      // console.log("product price", planOptions);
       setLoading(false);
     } catch (error) {
       console.log("product list error", error);
@@ -492,22 +519,27 @@ const Home = () => {
                 </Text>
               </View>
               <View style={[{ width: "32%" }]}>
-                {/* <TouchableOpacity
-                  style={[styles.button]}
-                  onPress={() => navigation.navigate("")}
-                > */}
-                <PrimaryGradient styleProp={[styles.button]}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.homeScreenSmallBtnText },
-                    ]}
-                  >
-                    Coming Soon
-                  </Text>
-                </PrimaryGradient>
-                {/* </TouchableOpacity> */}
+                <TouchableOpacity
+                  onPress={() =>
+                    navigation.navigate("Instructions", {
+                      scholarShipName: "Scholarship Test",
+                      assessmentId,
+                      productId: "",
+                    })
+                  }
+                >
+                  <PrimaryGradient styleProp={[styles.button]}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.homeScreenSmallBtnText },
+                      ]}
+                    >
+                      START NOW
+                    </Text>
+                  </PrimaryGradient>
+                </TouchableOpacity>
               </View>
             </View>
           </View>
@@ -991,7 +1023,11 @@ const Home = () => {
               Fonts.fontSizeTiny,
               Fonts.fontWeightSmall,
               Layout.textAlignCenter,
-              { color: Colors.white, opacity: Opacity.opacity,marginTop:'5%' },
+              {
+                color: Colors.white,
+                opacity: Opacity.opacity,
+                marginTop: "5%",
+              },
             ]}
           >
             Made with ❤️ in India

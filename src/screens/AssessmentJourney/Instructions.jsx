@@ -17,7 +17,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Badge, Provider } from "react-native-paper";
 import { Assessment } from "../../components";
 import HTMLView from "react-native-htmlview";
-import { getAssessmentsByAssessmentId } from "../../services/assessmentService";
+import {
+  getAssessmentsByAssessmentId,
+  getAssessmentsByAssessmentIdAndProductId,
+} from "../../services/assessmentService";
 import { notifyMessage } from "../../utils/error-toast-API";
 
 const customStyles = {
@@ -51,7 +54,8 @@ const windowWidth = Dimensions.get("window").width;
 const Instructions = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
-  const { assessmentId, assessmentName, productId } = route.params;
+  const { assessmentId, assessmentName, productId,scholarShipName, } = route.params;
+  console.log('assessmentIdForScholarShipTest',assessmentId)
   const [isLoading, setIsLoading] = useState(true);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
   const [modalVisible, setModalVisible] = React.useState(false);
@@ -65,21 +69,6 @@ const Instructions = ({ navigation }) => {
 
   let queryParams = {
     mode: "INSTRUCTION",
-  };
-
-  // const backToDashBoard = () => {
-  //   navigation.reset({
-  //     index: 0,
-  //     routes: [{ name: "HomeTab" }],
-  //   });
-  // };
-
-  const goToCoinScreen = () => {
-    navigation.navigate("Coins");
-  };
-  const openModal = () => {
-    navigation.navigate("Assessment", { assessmentId, productId });
-    // setModalVisible(true);
   };
 
   const getAssessmentInstructionById = async () => {
@@ -104,13 +93,70 @@ const Instructions = ({ navigation }) => {
       });
   };
 
+  // const goToAssessmentScreen = async (assessmentIdAndProductId) => {
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   await getAssessmentsByAssessmentIdAndProductId(
+  //     accessToken,
+  //     assessmentIdAndProductId
+  //   )
+  //     .then((res) => {
+  //       console.log("resultAssessment", res.data);
+  //       navigation.navigate("Assessment", {
+  //         assessmentDetails: res.data,
+  //         assessmentId,
+  //         productId,
+  //       });
+  //     })
+  //     .catch((error) => {
+  //       console.log("errorFromInstruction", error);
+  //     });
+  // };
+
+  const goToAssessmentScreen = async (assessmentIdAndProductId) => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    const { assessmentId, productId } = assessmentIdAndProductId;
+  
+    if (!assessmentId) {
+      console.error("Assessment ID is missing.");
+      return;
+    }
+  
+    try {
+      // If productId is available, use it in the API call; otherwise, omit it.
+      const apiParams = productId
+        ? assessmentIdAndProductId
+        : { assessmentId };
+  
+      const res = await getAssessmentsByAssessmentIdAndProductId(
+        accessToken,
+        apiParams
+      );
+      console.log("resultAssessment", res.data);
+      navigation.navigate("Assessment", {
+        assessmentDetails: res.data,
+        assessmentId,
+        productId,
+        scholarShipName,
+      });
+    } catch (error) {
+      console.error("Error from Instruction", error.message);
+    }
+  };
+  
+  
+  
+
+
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       <View style={[{ display: "flex", flex: 1 }]}>
         {isLoading ? (
           <View style={styles.loader}>
-            <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+            <ActivityIndicator
+              size="large"
+              color={Colors.buttonBackgroundColor}
+            />
             {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
           </View>
         ) : (
@@ -170,16 +216,27 @@ const Instructions = ({ navigation }) => {
                 </TouchableOpacity>
               </View> */}
             </View>
-
-            <Text
-              style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              {assessmentName}
-            </Text>
+            {scholarShipName === "Scholarship Test" ? (
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
+                ]}
+              >
+                {scholarShipName}
+              </Text>
+            ) : (
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
+                ]}
+              >
+                {assessmentName}
+              </Text>
+            )}
             <Text
               style={[
                 Fonts.fontSizeTiny,
@@ -226,7 +283,10 @@ const Instructions = ({ navigation }) => {
         )}
         {isLoading ? (
           <View style={styles.loader}>
-            <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+            <ActivityIndicator
+              size="large"
+              color={Colors.buttonBackgroundColor}
+            />
             {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
           </View>
         ) : (
@@ -239,7 +299,12 @@ const Instructions = ({ navigation }) => {
                 { backgroundColor: Colors.buttonBackgroundColor },
                 { width: windowWidth - 32 },
               ]}
-              onPress={openModal}
+              onPress={() =>
+                goToAssessmentScreen({
+                  assessmentId: assessmentId,
+                  productId: productId,
+                })
+              }
             >
               {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
               <Text

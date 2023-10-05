@@ -15,7 +15,7 @@ import {
   PrimaryGradient,
   CoinRedemptionBottomSheet,
   MakepaymentBottomSheet,
-  TermsAndConditions
+  TermsAndConditions,
 } from "../../components";
 import { getMyProfile } from "../../services/myProfileService";
 import { useSelector } from "react-redux";
@@ -39,7 +39,7 @@ const SidebarUnAuthed = (props) => {
   const [isLoading, setIsLoading] = useState(false);
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
-    const [modalVisible, setModalVisible] = React.useState(false);
+  const [modalVisible, setModalVisible] = React.useState(false);
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
@@ -93,12 +93,12 @@ const SidebarUnAuthed = (props) => {
       idToken: idToken,
       postLogoutRedirectUrl: "examfactor://home",
     });
-   await AsyncStorage.removeItem("accessToken");
-   await AsyncStorage.removeItem("idToken");
-   navigation.reset({
-    index: 0,
-    routes: [{ name: "Login" }],
-  });
+    await AsyncStorage.removeItem("accessToken");
+    await AsyncStorage.removeItem("idToken");
+    navigation.reset({
+      index: 0,
+      routes: [{ name: "Login" }],
+    });
   };
 
   const getMyProfileDetails = async () => {
@@ -481,7 +481,7 @@ const SidebarUnAuthed = (props) => {
           HELP & SUPPORT
         </Text> */}
 
-        {/* <TouchableOpacity
+        <TouchableOpacity
           style={[
             Layout.fullWidth,
             Layout.paddingForCard,
@@ -536,7 +536,7 @@ const SidebarUnAuthed = (props) => {
               />
             </View>
           </View>
-        </TouchableOpacity> */}
+        </TouchableOpacity>
 
         {/* <TouchableOpacity
           style={[
@@ -662,17 +662,27 @@ const SidebarUnAuthed = (props) => {
             LOGOUT
           </Text>
         </TouchableOpacity>
-        <View style={[Layout.rowHCenter, Layout.alignItemsCenter, Layout.justifyContentCenter]}>
-          <TouchableOpacity onPress={() => setModalVisible(true)}
+        <View
+          style={[
+            Layout.rowHCenter,
+            Layout.alignItemsCenter,
+            Layout.justifyContentCenter,
+          ]}
+        >
+          <TouchableOpacity
+            onPress={() => setModalVisible(true)}
             style={[Layout.rowCenter, Layout.justifyContentCenter]}
-
           >
             <Text
               style={[
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightLarge,
                 Layout.textAlignCenter,
-                { color: Colors.buttonTextColor, marginTop: "5%", marginRight: "4%" },
+                {
+                  color: Colors.buttonTextColor,
+                  marginTop: "5%",
+                  marginRight: "4%",
+                },
               ]}
             >
               Terms of use
@@ -686,7 +696,11 @@ const SidebarUnAuthed = (props) => {
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightLarge,
                 Layout.textAlignCenter,
-                { color: Colors.buttonTextColor, marginTop: "5%", marginLeft: '4%' },
+                {
+                  color: Colors.buttonTextColor,
+                  marginTop: "5%",
+                  marginLeft: "4%",
+                },
               ]}
             >
               Privacy policy

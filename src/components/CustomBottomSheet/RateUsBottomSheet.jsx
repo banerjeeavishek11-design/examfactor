@@ -12,6 +12,8 @@ import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { ratingApp } from "../../services/ratingService";
 
 const starRatings = [
   { id: 1, selected: false },
@@ -37,8 +39,15 @@ const RateUsBottomSheet = (props) => {
     setSelectedRating(0);
   };
 
-  const submitRating = () => {
-    setSubmittedRating(selectedRating);
+  const submitRating = async (rating) => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await ratingApp(accessToken,rating)
+      .then((res) => {
+        setSubmittedRating(res.data);
+      })
+      .catch((error) => {
+        console.log("errorFromRating", error);
+      });
   };
 
   return (
@@ -96,7 +105,15 @@ const RateUsBottomSheet = (props) => {
                     >
                       Thanks for your feedback!
                     </Text>
-                    <TouchableOpacity style={[styles.button]}>
+                    <TouchableOpacity
+                      style={[
+                        styles.button,
+                        {
+                          backgroundColor: Colors.buttonBackgroundColor,
+                          marginTop: "8%",
+                        },
+                      ]}
+                    >
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -173,10 +190,14 @@ const RateUsBottomSheet = (props) => {
                 </View>
 
                 {selectedRating > 0 && (
-                  <View>
+                  <View style={{ marginTop: "8%" }}>
                     <TouchableOpacity
                       style={styles.buttonContainer}
-                      onPress={() => submitRating()}
+                      onPress={() => submitRating(
+                        {
+                          rating: selectedRating
+                        }
+                      )}
                     >
                       <PrimaryGradient styleProp={[styles.button]}>
                         <Text

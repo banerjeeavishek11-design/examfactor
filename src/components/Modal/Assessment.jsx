@@ -48,7 +48,8 @@ const Questions = (props) => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const route = useRoute();
-  const { assessmentId, assessmentName, productId } = route.params;
+  const { assessmentId, assessmentName, productId, scholarShipName } =
+    route.params;
   // const { modalVisible, assessmentId, productId } = props;
   const [selected, setSelected] = useState(null);
   const [sectionIndex, setSectionIndex] = useState(0);
@@ -103,10 +104,24 @@ const Questions = (props) => {
   const goToInstructionsScreen = () => {
     navigation.goBack();
   };
-  useEffect(() => {
-    getAssessmentInstructionById();
-  }, []);
+  // useEffect(() => {
+  //   getAssessmentInstructionById();
+  // }, []);
 
+  useEffect(() => {
+    setIsLoading(true);
+    if (
+      route.params &&
+      route.params.assessmentDetails.assessment.assessmentSections
+    ) {
+      setAssessmentInstruction(
+        route.params.assessmentDetails.assessment.assessmentSections
+      );
+      setIsLoading(false);
+    }
+  }, [route.params]);
+
+  // console.log('assessmentInstruction',assessmentInstruction)
   useEffect(() => {}, [selected]);
   /// for setsection question index
   useEffect(() => {
@@ -151,31 +166,33 @@ const Questions = (props) => {
   };
 
   //getSectionQuestionsApi
-  const getAssessmentInstructionById = async () => {
-    setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
-      .then((res) => {
-        // console.log("assessment data", res.data);
-        setAssessmentInstruction(res.data.assessmentSections);
-        setTotalTime(res.data.totalTime);
-        setIsLoading(false);
-      })
-      .catch((error) => {
-        setIsLoading(true);
-        console.log("assessmentInstructionError", error);
-        if (error.response.status === 401) {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Login" }],
-          });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Token Expired");
-        } else {
-          notifyMessage("Something went wrong while fetching assessment");
-        }
-      });
-  };
+  // const getAssessmentInstructionById = async () => {
+  //   setIsLoading(true);
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
+  //     .then((res) => {
+  //       // console.log("assessment data", res.data);
+  //       setAssessmentInstruction(res.data.assessmentSections);
+  //       console.log('assessmentSections',res.data.assessmentSections)
+  //       setTotalTime(res.data.totalTime);
+  //       setIsLoading(false);
+  //     })
+  //     .catch((error) => {
+  //       setIsLoading(true);
+  //       console.log("assessmentInstructionError", error);
+  //       if (error.response.status === 401) {
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: "Login" }],
+  //         });
+  //         AsyncStorage.removeItem("accessToken");
+  //         notifyMessage("Token Expired");
+  //       } else {
+  //         notifyMessage("Something went wrong while fetching assessment");
+  //       }
+  //     });
+  // };
+
   //OpenQuestionGridBottomsheet
   const openQuestionGridBottomSheet = () => {
     setQuestionGridBottomSheet(true);
@@ -320,7 +337,7 @@ const Questions = (props) => {
   };
 
   if (sectionQustions) {
-     questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
+    questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
     // console.log('questionIdForReportQuestion',questionIdForReportQuestion)
   }
 
@@ -394,22 +411,42 @@ const Questions = (props) => {
 
           {assessmentInstruction?.map((ele, i) => (
             <View key={i}>
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  Layout.paddingForFullScreen,
-                  {
-                    color: Colors.white,
-                    marginTop: "8%",
-                    paddingTop: 0,
-                    paddingBottom: 0,
-                    opacity: Opacity.opacity,
-                  },
-                ]}
-              >
-                {ele.sectionName}
-              </Text>
+              {scholarShipName === "Scholarship Test" ? (
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    Layout.paddingForFullScreen,
+                    {
+                      color: Colors.white,
+                      marginTop: "8%",
+                      paddingTop: 0,
+                      paddingBottom: 0,
+                      opacity: Opacity.opacity,
+                    },
+                  ]}
+                >
+                 Scholarship Test
+                </Text>
+              ) : (
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    Layout.paddingForFullScreen,
+                    {
+                      color: Colors.white,
+                      marginTop: "8%",
+                      paddingTop: 0,
+                      paddingBottom: 0,
+                      opacity: Opacity.opacity,
+                    },
+                  ]}
+                >
+                  {ele.sectionName}
+                </Text>
+              )}
+
               <View
                 style={[
                   Layout.row,
@@ -674,72 +711,75 @@ const Questions = (props) => {
               height: 120,
             }}
           >
-            <View style={[Layout.row, Layout.justifyContentBetween]}>
-              <TouchableOpacity
-                style={[
-                  styles.previousAndNextBtn,
-                  Layout.alignItemsCenter,
-                  Layout.row,
-                  Layout.justifyContentCenter,
-                  {
-                    backgroundColor: Colors.CardBackgroundColor,
-                    opacity: isCheckAnswerEnabled() ? 1 : 0.5,
-                    borderColor: Colors.white,
-                    borderWidth: 1,
-                  },
-                  clickedButton === "SaveAndMarkForReview" &&
-                    styles.clickedButton,
-                ]}
-                disabled={!isCheckAnswerEnabled()}
-                onPress={() =>
-                  saveAndNextQuestion(
-                    "SAVE_AND_MARK_FOR_REVIEW",
-                    currentQuestionIndex
-                  )
-                }
-              >
-                <Text
+            {scholarShipName === "Scholarship Test" ? null : (
+              <View style={[Layout.row, Layout.justifyContentBetween]}>
+                <TouchableOpacity
                   style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.buttonTextColor, marginLeft: "6%" },
+                    styles.previousAndNextBtn,
+                    Layout.alignItemsCenter,
+                    Layout.row,
+                    Layout.justifyContentCenter,
+                    {
+                      backgroundColor: Colors.CardBackgroundColor,
+                      opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                      borderColor: Colors.white,
+                      borderWidth: 1,
+                    },
+                    clickedButton === "SaveAndMarkForReview" &&
+                      styles.clickedButton,
                   ]}
+                  disabled={!isCheckAnswerEnabled()}
+                  onPress={() =>
+                    saveAndNextQuestion(
+                      "SAVE_AND_MARK_FOR_REVIEW",
+                      currentQuestionIndex
+                    )
+                  }
                 >
-                  Save & mark for review
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[
-                  styles.previousAndNextBtn,
-                  Layout.alignItemsCenter,
-                  Layout.row,
-                  Layout.justifyContentCenter,
-                  {
-                    backgroundColor: Colors.CardBackgroundColor,
-                    opacity: isCheckAnswerEnabled() ? 1 : 0.5,
-                    borderColor: Colors.white,
-                    borderWidth: 1,
-                  },
-                ]}
-                disabled={!isCheckAnswerEnabled()}
-                onPress={() =>
-                  saveAndNextQuestion(
-                    "MARK_FOR_REVIEW_AND_NEXT",
-                    currentQuestionIndex
-                  )
-                }
-              >
-                <Text
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.buttonTextColor, marginLeft: "6%" },
+                    ]}
+                  >
+                    Save & mark for review
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
                   style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.buttonTextColor },
+                    styles.previousAndNextBtn,
+                    Layout.alignItemsCenter,
+                    Layout.row,
+                    Layout.justifyContentCenter,
+                    {
+                      backgroundColor: Colors.CardBackgroundColor,
+                      opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                      borderColor: Colors.white,
+                      borderWidth: 1,
+                    },
                   ]}
+                  disabled={!isCheckAnswerEnabled()}
+                  onPress={() =>
+                    saveAndNextQuestion(
+                      "MARK_FOR_REVIEW_AND_NEXT",
+                      currentQuestionIndex
+                    )
+                  }
                 >
-                  Mark for review & next
-                </Text>
-              </TouchableOpacity>
-            </View>
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.buttonTextColor },
+                    ]}
+                  >
+                    Mark for review & next
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            )}
+
             <View style={[Layout.row, Layout.justifyContentBetween]}>
               <TouchableOpacity
                 style={[

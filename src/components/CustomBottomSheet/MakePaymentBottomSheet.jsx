@@ -64,7 +64,7 @@ const MakePaymentBottomSheet = (props) => {
         state: "PUBLISHED",
         sort: "rowCreatedDate dsc",
       });
-      console.log("product price", res.data);
+      // console.log("product price", res.data);
       res.data.content.sort((a, b) => a.displayOrder - b.displayOrder);
       setPlansOptions(
         res.data.content.map((val) => {
@@ -224,6 +224,7 @@ const MakePaymentBottomSheet = (props) => {
                               { color: Colors.white, flex: 10 },
                             ]}
                           >
+                            {/* {console.log(option.price)} */}
                             ₹ {option.price}{" "}
                             <Text
                               style={[
