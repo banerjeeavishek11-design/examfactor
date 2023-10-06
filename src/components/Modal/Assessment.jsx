@@ -48,9 +48,8 @@ const Questions = (props) => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const route = useRoute();
-  const { assessmentId, assessmentName, productId, scholarShipName } =
+  const { assessmentId, assessmentName, productId, scholarShipName,submittedId } =
     route.params;
-  // const { modalVisible, assessmentId, productId } = props;
   const [selected, setSelected] = useState(null);
   const [sectionIndex, setSectionIndex] = useState(0);
   const [sectionQustions, setSectionQuestions] = useState();
@@ -300,6 +299,42 @@ const Questions = (props) => {
     setQuestionGridBottomSheet(false);
   };
 
+  // const goToFinishTestSuccessScreen = async () => {
+  //   if (!submittedManually) {
+  //     setSubmitting(true);
+  //     const accessToken = await AsyncStorage.getItem("accessToken");
+  //     allSectionAnswers.push(questionAfterAddProperty);
+  //     let submitBody = {
+  //       sectionAnswers: allSectionAnswers,
+  //     };
+  //     await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
+  //       .then((res) => {
+  //         setSubmitting(false);
+  //         dispatch(storeAssessmentSubmitData(res.data));
+  //         console.log("afterSubmit", res.data);
+  //         navigation.navigate("FinishTestSuccess", {
+  //           totalTime,
+  //         });
+  //         allSectionAnswers = [];
+  //         setFinishAssessmentBottomSheet(false);
+  //       })
+  //       .catch((error) => {
+  //         setSubmitting(false);
+  //         if (error.response.status === 401) {
+  //           navigation.reset({
+  //             index: 0,
+  //             routes: [{ name: "Login" }],
+  //           });
+  //           AsyncStorage.removeItem("accessToken");
+  //           notifyMessage("Token Expired");
+  //         } else {
+  //           notifyMessage("Something went wrong while finishing");
+  //         }
+  //         console.log("submitAssessment", error);
+  //       });
+  //   }
+  // };
+
   const goToFinishTestSuccessScreen = async () => {
     if (!submittedManually) {
       setSubmitting(true);
@@ -308,11 +343,10 @@ const Questions = (props) => {
       let submitBody = {
         sectionAnswers: allSectionAnswers,
       };
-      await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
+      await assessmentSubmit(accessToken,submittedId,submitBody)
         .then((res) => {
           setSubmitting(false);
           dispatch(storeAssessmentSubmitData(res.data));
-          console.log("afterSubmit", res.data);
           navigation.navigate("FinishTestSuccess", {
             totalTime,
           });
@@ -336,9 +370,10 @@ const Questions = (props) => {
     }
   };
 
+
+
   if (sectionQustions) {
     questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
-    // console.log('questionIdForReportQuestion',questionIdForReportQuestion)
   }
 
   const questionContent = allQuestionsContent();
@@ -708,7 +743,7 @@ const Questions = (props) => {
               paddingTop: "0%",
               paddingLeft: "2%",
               paddingRight: "2%",
-              height: 120,
+              height: scholarShipName === "Scholarship Test" ? 70 : 120,
             }}
           >
             {scholarShipName === "Scholarship Test" ? null : (

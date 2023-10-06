@@ -23,6 +23,7 @@ const Report = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const { totalTime } = useRoute().params;
+  // const { totalTime } = useRoute().params || {};
   const [isLoading, setIsLoading] = useState(true);
 
   const viewReportDetails = useSelector(
@@ -93,6 +94,18 @@ const Report = () => {
   const findTimePercent = (seconds) => {
     return Math.floor((seconds / totalTime) * 100);
   };
+
+  // const findTimePercent = (seconds) => {
+  //   const calculatedTotalTime = totalTime !== undefined ? totalTime : 0; // Use 0 as a default value if totalTime is undefined
+  
+  //   if (calculatedTotalTime > 0) {
+  //     return Math.floor((seconds / calculatedTotalTime) * 100);
+  //   } else {
+  //     // Handle the case where totalTime is zero or not defined
+  //     return 0; // or any other suitable default value
+  //   }
+  // };
+  
 
   return (
     <View style={[Layout.container]}>

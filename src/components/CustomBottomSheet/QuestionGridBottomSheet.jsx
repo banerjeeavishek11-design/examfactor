@@ -91,114 +91,181 @@ const QuestionGridBottmsheet = (props) => {
                   },
                 ]}
               >
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.justifyContentBetween,
-                    { paddingLeft: "3%", paddingRight: "3%" },
-                  ]}
-                >
+                {openFrom === "assessment" ? (
                   <View>
-                    <View style={[Layout.rowHCenter]}>
-                      <Image
-                        style={{ width: 20, height: 20, marginRight: "5%" }}
-                        source={Images.instructions.notAnswered}
-                        resizeMode={"contain"}
-                      />
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightTiny,
-                          { color: Colors.white, opacity: Opacity.opacity },
-                        ]}
-                      >
-                        Not answered
-                      </Text>
-                    </View>
-                    <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
-                      <Image
-                        style={{ width: 20, height: 20, marginRight: "5%" }}
-                        source={Images.instructions.notVisited}
-                        resizeMode={"contain"}
-                      />
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightTiny,
-                          { color: Colors.white, opacity: Opacity.opacity },
-                        ]}
-                      >
-                        Not visited
-                      </Text>
-                    </View>
-                    <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
-                      <Image
-                        style={{ width: 20, height: 20, marginRight: "5%" }}
-                        source={Images.instructions.current}
-                        resizeMode={"contain"}
-                      />
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightTiny,
-                          { color: Colors.white, opacity: Opacity.opacity },
-                        ]}
-                      >
-                        Current
-                      </Text>
+                    <View
+                      style={[
+                        Layout.row,
+                        Layout.justifyContentBetween,
+                        { paddingLeft: "3%", paddingRight: "3%" },
+                      ]}
+                    >
+                      <View>
+                        <View style={[Layout.rowHCenter]}>
+                          <Image
+                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            source={Images.instructions.notAnswered}
+                            resizeMode={"contain"}
+                          />
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightTiny,
+                              { color: Colors.white, opacity: Opacity.opacity },
+                            ]}
+                          >
+                            Not answered
+                          </Text>
+                        </View>
+                        <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                          <Image
+                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            source={Images.instructions.notVisited}
+                            resizeMode={"contain"}
+                          />
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightTiny,
+                              { color: Colors.white, opacity: Opacity.opacity },
+                            ]}
+                          >
+                            Not visited
+                          </Text>
+                        </View>
+                        <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                          <Image
+                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            source={Images.instructions.current}
+                            resizeMode={"contain"}
+                          />
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightTiny,
+                              { color: Colors.white, opacity: Opacity.opacity },
+                            ]}
+                          >
+                            Current
+                          </Text>
+                        </View>
+                      </View>
+                      <View>
+                        <View style={[Layout.rowHCenter]}>
+                          <Image
+                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            source={Images.instructions.attempted}
+                            resizeMode={"contain"}
+                          />
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightTiny,
+                              { color: Colors.white, opacity: Opacity.opacity },
+                            ]}
+                          >
+                            Correct Answered
+                          </Text>
+                        </View>
+                        <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                          <Image
+                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            source={Images.instructions.markedAndAnswered}
+                            resizeMode={"contain"}
+                          />
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightTiny,
+                              { color: Colors.white, opacity: Opacity.opacity },
+                            ]}
+                          >
+                            Marked & answered
+                          </Text>
+                        </View>
+                        <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                          <Image
+                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            source={Images.instructions.marked}
+                            resizeMode={"contain"}
+                          />
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightTiny,
+                              { color: Colors.white, opacity: Opacity.opacity },
+                            ]}
+                          >
+                            Marked for review
+                          </Text>
+                        </View>
+                      </View>
                     </View>
                   </View>
+                ) : (
                   <View>
-                    <View style={[Layout.rowHCenter]}>
-                      <Image
-                        style={{ width: 20, height: 20, marginRight: "5%" }}
-                        source={Images.instructions.attempted}
-                        resizeMode={"contain"}
-                      />
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightTiny,
-                          { color: Colors.white, opacity: Opacity.opacity },
-                        ]}
-                      >
-                        Answered
-                      </Text>
-                    </View>
-                    <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
-                      <Image
-                        style={{ width: 20, height: 20, marginRight: "5%" }}
-                        source={Images.instructions.markedAndAnswered}
-                        resizeMode={"contain"}
-                      />
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightTiny,
-                          { color: Colors.white, opacity: Opacity.opacity },
-                        ]}
-                      >
-                        Marked & answered
-                      </Text>
-                    </View>
-                    <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
-                      <Image
-                        style={{ width: 20, height: 20, marginRight: "5%" }}
-                        source={Images.instructions.marked}
-                        resizeMode={"contain"}
-                      />
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightTiny,
-                          { color: Colors.white, opacity: Opacity.opacity },
-                        ]}
-                      >
-                        Marked for review
-                      </Text>
+                    <View
+                      style={[
+                        Layout.row,
+                        Layout.justifyContentBetween,
+                        { paddingLeft: "3%", paddingRight: "3%" },
+                      ]}
+                    >
+                      <View>
+                        <View style={[Layout.rowHCenter]}>
+                          <Image
+                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            source={Images.instructions.notAnswered}
+                            resizeMode={"contain"}
+                          />
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightTiny,
+                              { color: Colors.white, opacity: Opacity.opacity },
+                            ]}
+                          >
+                            Incorrect answered
+                          </Text>
+                        </View>
+                        <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                          <Image
+                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            source={Images.instructions.current}
+                            resizeMode={"contain"}
+                          />
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightTiny,
+                              { color: Colors.white, opacity: Opacity.opacity },
+                            ]}
+                          >
+                            Current
+                          </Text>
+                        </View>
+                      </View>
+                      <View>
+                        <View style={[Layout.rowHCenter]}>
+                          <Image
+                            style={{ width: 20, height: 20, marginRight: "5%" }}
+                            source={Images.instructions.attempted}
+                            resizeMode={"contain"}
+                          />
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightTiny,
+                              { color: Colors.white, opacity: Opacity.opacity },
+                            ]}
+                          >
+                            Correct Answered
+                          </Text>
+                        </View>
+                      </View>
                     </View>
                   </View>
-                </View>
+                )}
               </View>
 
               <View>
@@ -451,20 +518,20 @@ const QuestionGridBottmsheet = (props) => {
                           }}
                           style={[
                             styles.questionsGridBox,
-                            // {
-                            //   borderColor:
-                            //     currentQuestionIndex === index
-                            //       ? "#6696E0"
-                            //       : ele.true === "SAVE_AND_MARK_FOR_REVIEW"
-                            //       ? "#B98A23"
-                            //       : ele.status === "MARK_FOR_REVIEW_AND_NEXT"
-                            //       ? "#B98A23"
-                            //       : ele?.correct === true
-                            //       ? "#007A4B"
-                            //       : ele.status === "NOt_Answered"
-                            //       ? "red"
-                            //       : "#69788C",
-                            // },
+                            {
+                              borderColor:
+                                currentQuestionIndexFromSolution === i
+                                  ? "#6696E0"
+                                  : item?.true === "SAVE_AND_MARK_FOR_REVIEW"
+                                  ? "#B98A23"
+                                  : item?.status === "MARK_FOR_REVIEW_AND_NEXT"
+                                  ? "#B98A23"
+                                  : item?.correct === true
+                                  ? "green"
+                                  : item?.correct === false
+                                  ? "red"
+                                  : "#69788C",
+                            },
                           ]}
                         >
                           <Text

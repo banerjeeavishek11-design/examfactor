@@ -47,7 +47,7 @@ const FinishTestSuccess = () => {
       .then((res) => {
         console.log("report screen", res.data);
         dispatch(showViewReport(res.data));
-        navigation.navigate("ReportScreen", { totalTime });
+        navigation.navigate("ReportScreen",);
       })
       .catch((error) => {
         setIsLoading(false);

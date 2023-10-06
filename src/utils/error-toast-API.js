@@ -8,3 +8,11 @@ export const notifyMessage = (msg) => {
     position: "bottom",
   });
 };
+export const notifyWarningMessage = (msg) => {
+  Toast.show({
+    type: "success",
+    text1: "Success",
+    text2: msg,
+    position: "bottom",
+  });
+};

@@ -277,7 +277,7 @@ const PaynowAfterEnroll = () => {
                     },
                   ]}
                 >
-                  {productInfo.productName}
+                  {productInfo?.productName}
                 </Text>
                 <Text
                   style={[
@@ -286,7 +286,7 @@ const PaynowAfterEnroll = () => {
                     { color: Colors.buttonTextColor, marginRight: 5 },
                   ]}
                 >
-                  ₹ {Math.floor(productInfo.totalPrice)}
+                  ₹ {Math.floor(productInfo?.totalPriceAfterDiscount)}
                 </Text>
               </View>
             </View>
@@ -391,7 +391,7 @@ const PaynowAfterEnroll = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  ₹ {Math.floor(productInfo.totalPrice)}
+                  ₹ {Math.floor(productInfo?.totalPriceAfterDiscount)}
                 </Text>
               </View>
               <View style={styles.horizontalLine} />
@@ -507,7 +507,7 @@ const PaynowAfterEnroll = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  ₹ {getTotalAmount(productInfo.totalPrice)}
+                  ₹ {getTotalAmount(productInfo?.totalPriceAfterDiscount)}.00
                 </Text>
               </View>
             </View>
@@ -522,7 +522,7 @@ const PaynowAfterEnroll = () => {
                   { backgroundColor: Colors.buttonBackgroundColor },
                 ]}
                 onPress={() =>
-                  goToProductInfositeAfterEnrollment(productInfo.id)
+                  goToProductInfositeAfterEnrollment(productInfo?.id)
                 }
               >
                 <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>

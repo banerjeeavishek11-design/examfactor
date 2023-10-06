@@ -194,7 +194,7 @@ const Assessments = () => {
                       </Text>
                     </View> */}
 
-                    <View style={[Layout.rowHCenter]}>
+                    {/* <View style={[Layout.rowHCenter]}>
                       <Image
                         style={{
                           width: 15,
@@ -213,10 +213,10 @@ const Assessments = () => {
                       >
                         {Math.floor(ele.totalPrice)}
                       </Text>
-                    </View>
+                    </View> */}
 
                     <View style={[Layout.rowHCenter]}>
-                      <Text
+                      {/* <Text
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightSmall,
@@ -229,15 +229,15 @@ const Assessments = () => {
                         ]}
                       >
                         or
-                      </Text>
+                      </Text> */}
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightLarge,
-                          { left: 15, color: Colors.white },
+                          { left: 0, color: Colors.white },
                         ]}
                       >
-                        ₹{Math.floor(ele.totalPrice)}
+                        ₹ {Math.floor(ele.totalPrice)}
                       </Text>
                     </View>
                   </View>

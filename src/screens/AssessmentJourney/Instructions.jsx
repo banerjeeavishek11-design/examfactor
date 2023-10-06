@@ -6,6 +6,7 @@ import {
   Image,
   Dimensions,
   ActivityIndicator,
+  Alert,
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -21,7 +22,7 @@ import {
   getAssessmentsByAssessmentId,
   getAssessmentsByAssessmentIdAndProductId,
 } from "../../services/assessmentService";
-import { notifyMessage } from "../../utils/error-toast-API";
+import { notifyMessage,notifyWarningMessage } from "../../utils/error-toast-API";
 
 const customStyles = {
   p: {
@@ -54,8 +55,8 @@ const windowWidth = Dimensions.get("window").width;
 const Instructions = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
-  const { assessmentId, assessmentName, productId,scholarShipName, } = route.params;
-  console.log('assessmentIdForScholarShipTest',assessmentId)
+  const { assessmentId, assessmentName, productId, scholarShipName } =
+    route.params;
   const [isLoading, setIsLoading] = useState(true);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
   const [modalVisible, setModalVisible] = React.useState(false);
@@ -115,37 +116,32 @@ const Instructions = ({ navigation }) => {
   const goToAssessmentScreen = async (assessmentIdAndProductId) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     const { assessmentId, productId } = assessmentIdAndProductId;
-  
     if (!assessmentId) {
       console.error("Assessment ID is missing.");
       return;
     }
-  
     try {
-      // If productId is available, use it in the API call; otherwise, omit it.
-      const apiParams = productId
-        ? assessmentIdAndProductId
-        : { assessmentId };
-  
+      const apiParams = productId ? assessmentIdAndProductId : { assessmentId };
+
       const res = await getAssessmentsByAssessmentIdAndProductId(
         accessToken,
         apiParams
       );
-      console.log("resultAssessment", res.data);
       navigation.navigate("Assessment", {
-        assessmentDetails: res.data,
+        assessmentDetails: res?.data,
         assessmentId,
         productId,
         scholarShipName,
+        submittedId:res?.data?.id
       });
     } catch (error) {
-      console.error("Error from Instruction", error.message);
+      if(error.response.status === 400){
+        notifyWarningMessage("Assessment already submitted");
+        // navigation.navigate("ReportScreen");
+      }
+      console.error("Error from Instruction", error);
     }
   };
-  
-  
-  
-
 
   return (
     <View style={styles.container}>

@@ -57,7 +57,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const [coinCount, setCoinCount] = useState();
   const [isLoading, setIsLoading] = useState(true);
   const { productId } = route.params;
-  const launchDate = moment(productInfo.launchDate).format("LL");
+  const launchDate = moment(productInfo?.launchDate).format("LL");
   const dispatch = useDispatch();
 
   const getCoinFromRedux = useSelector(
@@ -285,7 +285,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     },
                   ]}
                 >
-                  {productInfo?.studentTenure} months Course • English
+                  {/* {productInfo?.studentTenure} months Course • English */}
                 </Text>
                 {/* <View style={[Layout.row, Layout.alignItemsCenter]}>
                   <Star name="star" color={"#FFAB48"} size={10} />
@@ -623,45 +623,68 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             ]}
           >
             <View style={[Layout.rowCenter]}>
-              {/* <Image
+              <View style={[Layout.rowCenter,{top:1}]}>
+                <Image
+                  style={{ width: 12, height: 12,right:2 }}
+                  source={Images.header.coin}
+                  resizeMode={"contain"}
+                />
+                <View style={styles.overlay} />
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    {
+                      color: Colors.white,
+                      marginLeft: "2%",
+                      marginRight: "4%",
+                      // textDecorationLine: 'line-through',
+                    },
+                  ]}
+                >
+                  {Math.floor(productInfo?.totalPrice)}
+                </Text>
+              </View>
+
+              <Image
                 style={{ width: 14, height: 14 }}
                 source={Images.header.coin}
                 resizeMode={"contain"}
-              /> */}
-              {/* <Text
+              />
+              <Text
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightSmall,
-                  { color: Colors.white, marginLeft: "4%" },
+                  { color: Colors.white, marginLeft: "2%" },
                 ]}
               >
-                {Math.floor(productInfo.totalPrice)}
-              </Text> */}
-              {/* <Text
+                {Math.floor(productInfo?.totalPriceAfterDiscount)}
+              </Text>
+              <Text
                 style={[
                   Fonts.fontSizeSmall,
                   Fonts.fontWeightSmall,
                   {
                     color: Colors.white,
                     opacity: Opacity.opacity,
-                    marginRight: "4%",
-                    marginLeft: "6%",
+                    marginRight: "2%",
+                    marginLeft: "2%",
                   },
                 ]}
               >
                 or
-              </Text> */}
+              </Text>
               <Text
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightSmall,
                   {
                     color: Colors.white,
-                    marginRight: "4%",
+                    marginRight: "2%",
                   },
                 ]}
               >
-                ₹ {Math.floor(productInfo?.totalPrice)}
+                ₹ {Math.floor(productInfo?.totalPriceAfterDiscount)}
               </Text>
             </View>
             <TouchableOpacity
@@ -749,5 +772,11 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "600",
     color: "white",
+  },
+  overlay: {
+    position: "absolute",
+    backgroundColor: "white",
+    height: 1,
+    width: "80%",
   },
 });

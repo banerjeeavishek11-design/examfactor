@@ -62,9 +62,7 @@ const SubjectInsights = () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await subjectPreparednessList(accessToken)
       .then((res) => {
-        let displaySequenceData = res.data.sort(
-          (a, b) => a.displaySequence - b.displaySequence
-        );
+        let displaySequenceData = res.data.sort((a, b) => a.displaySeq - b.displaySeq);
         setSubjectData(displaySequenceData);
         setIsLoading(false);
       })
@@ -110,7 +108,6 @@ const SubjectInsights = () => {
     const accessToken = await AsyncStorage.getItem("accessToken")
     await mySubjectInsightDetails(accessToken, selectedSubject?.subjectCode)
       .then((res) => {
-        console.log('cxcxcxc',res.data);
         setMySubjectInsight(res.data);
         navigation.navigate("AssessmentInsights",{mySubjectInsight:res.data});
       })

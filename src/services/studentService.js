@@ -10,23 +10,32 @@ export const getMyPurchasedProducts = async (token) => {
   });
 };
 
-export const assessmentSubmit = async (
-  token,
-  productId,
-  assessmentId,
-  submitBody
-) => {
-  return await axios.post(
-    `${studentService}/v1/my-products/${productId}/assessments/${assessmentId}`,
-    submitBody,
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+// export const assessmentSubmit = async (
+//   token,
+//   productId,
+//   assessmentId,
+//   submitBody
+// ) => {
+//   return await axios.post(
+//     `${studentService}/v1/my-products/${productId}/assessments/${assessmentId}`,
+//     submitBody,
+//     {
+//       headers: {
+//         "Content-Type": "application/json",
+//         Authorization: `Bearer ${token}`,
+//       },
+//     }
+//   );
+// };
+export const assessmentSubmit = async (token, submittedId,submitBody) => {
+  return await axios.put(`${studentService}/v1/my-assessments/${submittedId}`,submitBody, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
 };
+
 
 export const getViewReportByAssessmentSubmitId = async (token, submittedId) => {
   return await axios.get(`${studentService}/v1/my-assessments/${submittedId}`, {
@@ -36,3 +45,4 @@ export const getViewReportByAssessmentSubmitId = async (token, submittedId) => {
     },
   });
 };
+

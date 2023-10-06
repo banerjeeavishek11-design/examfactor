@@ -38,6 +38,9 @@ const Solution = () => {
   const [sectionIndex, setSectionIndex] = useState(0);
   const [questionSolution, setQuestionsolution] = useState([]);
   const [scrollViewHeight, setScrollViewHeight] = useState(0);
+
+
+
   const mmlOptions = {
     styles: {
       "#formula": {
@@ -66,7 +69,9 @@ const Solution = () => {
     (state) => state.viewReportData.viewReportContainer
   );
 
-  console.log("viewReportDetailsfromsolution", viewReportDetails);
+  // console.log("viewReportDetailsfromsolution", viewReportDetails);
+
+  const [questions, setQuestions] = useState(viewReportDetails.sections[sectionIndex].questions);
 
   const [buttons, setButtons] = useState([
     { id: 1, text: "All", active: true },
@@ -83,14 +88,6 @@ const Solution = () => {
     );
   };
 
-  // const handleStepButtonPress = (id) => {
-  //   setStepButtons((prevButtons) =>
-  //     prevButtons.map((button) => ({
-  //       ...button,
-  //       active: button.id === id,
-  //     }))
-  //   );
-  // };
 
   // const getTestQuestionsSolution = async () => {
   //   const accessToken = await AsyncStorage.getItem("accessToken");
@@ -111,12 +108,10 @@ const Solution = () => {
   };
 
   const allQuestionsContent = () => {
-    // let data = sectionQustions[currentQuestionIndex].questionContents
-    //   .map((ele) => ele.data)
-    //   .join(" ");
-    // data = data.replace(/,/g, "");
     const qcs = viewReportDetails.sections[sectionIndex].questions
-      ? viewReportDetails.sections[sectionIndex].questions[currentQuestionIndexFromSolution]?.questionContents
+      ? viewReportDetails.sections[sectionIndex].questions[
+          currentQuestionIndexFromSolution
+        ]?.questionContents
       : null;
     if (!qcs) return [];
 
@@ -215,6 +210,9 @@ const Solution = () => {
     }
     return questionparts;
   };
+
+const filterData =  viewReportDetails.sections[sectionIndex].answers.filter((ele)=>ele.correct === true)
+console.log('filterData',filterData)
 
   const questionContent = allQuestionsContent();
   const questionsSolutions = allQuestionsSolutions();
@@ -339,7 +337,7 @@ const Solution = () => {
                   { color: Colors.white },
                 ]}
               >
-                + 2 marks
+                + 4 marks
               </Text>
             </View>
             <View
@@ -359,6 +357,17 @@ const Solution = () => {
             </View>
           </View>
 
+          <View>
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                { color: Colors.white },
+              ]}
+            >
+              Choose the correct option
+            </Text>
+          </View>
           {viewReportDetails.sections[sectionIndex].questions &&
             questionContent &&
             questionContent.map((qcon, index) => (
@@ -750,7 +759,7 @@ export default Solution;
 
 const styles = StyleSheet.create({
   button: {
-    height: 52,
+    height: 42,
     borderRadius: 12,
     backgroundColor: "#22222F",
     paddingLeft: 20,

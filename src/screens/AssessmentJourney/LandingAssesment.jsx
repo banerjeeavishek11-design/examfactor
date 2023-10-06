@@ -1482,7 +1482,7 @@ const LandingAssesment = () => {
                               </Text>
                             </View> */}
 
-                              <View style={[Layout.rowHCenter]}>
+                              {/* <View style={[Layout.rowHCenter]}>
                                 <Image
                                   style={{
                                     width: 15,
@@ -1501,10 +1501,10 @@ const LandingAssesment = () => {
                                 >
                                   {Math.floor(item.totalPrice)}
                                 </Text>
-                              </View>
+                              </View> */}
 
                               <View style={[Layout.rowHCenter]}>
-                                <Text
+                                {/* <Text
                                   style={[
                                     Fonts.fontSizeSmall,
                                     Fonts.fontWeightSmall,
@@ -1517,15 +1517,15 @@ const LandingAssesment = () => {
                                   ]}
                                 >
                                   or
-                                </Text>
+                                </Text> */}
                                 <Text
                                   style={[
                                     Fonts.fontSizeTiny,
                                     Fonts.fontWeightLarge,
-                                    { left: 15, color: Colors.white },
+                                    { left: 0, color: Colors.white },
                                   ]}
                                 >
-                                  ₹{Math.floor(item.totalPrice)}
+                                  ₹ {Math.floor(item.totalPrice)}
                                 </Text>
                               </View>
                             </View>
