@@ -42,7 +42,7 @@ export const chapterProgress = async (
   unitCode,
   chapterCode
 ) => {
-  return await axios.get(`${studentService}/v1/my-products/NA/practices`, {
+  return await axios.get(`${studentService}/v1/practices`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
