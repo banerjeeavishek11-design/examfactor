@@ -103,7 +103,7 @@ const ReferandearnBottomsheet = (props) => {
       });
 
       console.log("finished ", res.data);
-      navigation.navigate("ChapterWisePreparation");
+      navigation.navigate("ChapterWiseFinish");
       setfinishNEOJourneyBottomSheetVisible(false);
       setBtnLoader(false);
     } catch (error) {

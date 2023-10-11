@@ -393,6 +393,7 @@ import {
   BlogsScreen,
   BookmarkedQuestions,
   Category,
+  ChapterWiseFinish,
   ChapterWiseJourneyInstructions,
   ChapterWisePreparation,
   ChapterwiseReport,
@@ -681,6 +682,14 @@ const ApplicationNavigator = () => {
           <Stack.Screen
             name="ChapterWiseJourneyInstructions"
             component={ChapterWiseJourneyInstructions}
+            options={{
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+          <Stack.Screen
+            name="ChapterWiseFinish"
+            component={ChapterWiseFinish}
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },

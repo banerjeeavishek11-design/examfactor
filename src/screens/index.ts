@@ -33,6 +33,7 @@ export { default as FinishNEOTestSuccess } from "./NEOJourney/FinishNEOTestSucce
 export { default as ChapterWisePreparation } from "./ChapterWiseJourney/ChapterWisePreparation";
 export { default as CurrentChapters } from "./ChapterWiseJourney/CurrentChapters";
 export { default as ChapterWiseJourneyInstructions } from "./ChapterWiseJourney/ChapterWiseJourneyInstruction";
+export { default as ChapterWiseFinish } from "./ChapterWiseJourney/ChapterWiseFinish";
 export { default as PayNowScreen } from "./PaymentJourney/PayNowScreen";
 export { default as ProfileDetails } from "./Profile/ProfileDetails";
 export { default as SuppportScreen } from "./Profile/SupportScreen";
