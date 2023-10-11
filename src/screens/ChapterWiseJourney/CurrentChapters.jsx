@@ -97,6 +97,7 @@ const CurrentChapters = () => {
         id: topic.topicId,
         completedStatus: false,
         displaySeq: topic.displaySeq,
+        isSelected: false,
       };
       time += topic.topicDuration;
       const subTemp = topic.subTopics.map((subTopic) => {
@@ -124,9 +125,9 @@ const CurrentChapters = () => {
       for (let i = 0; i < progress.practiceSubTopics.length; i++) {
         for (let j = 0; j < val.data.length; j++) {
           const prog = progress.practiceSubTopics[i];
-          // if (val.data[j].id === prog.topicId && prog.completed) {
-          //   val.data[j].completedStatus = true;
-          // }
+          if (val.data[j].id === prog.topicId && prog.completed) {
+            val.data[j].completedStatus = true;
+          }
           if (val.data[j].id === prog.subTopicId && prog.completed) {
             val.data[j].completedStatus = true;
           }
@@ -139,10 +140,10 @@ const CurrentChapters = () => {
   };
 
   const handleCheckbox = (topicId) => {
-    const temp = [...topicData];
+    const temp = JSON.parse(JSON.stringify(topicData));
     const modTemp = temp.map((val) => {
       if (val.data[0].id === topicId) {
-        val.data[0].completedStatus = !val.data[0].completedStatus;
+        val.data[0].isSelected = !val.data[0].isSelected;
       }
       return val;
     });
@@ -154,7 +155,7 @@ const CurrentChapters = () => {
     const practiceId =
       progress.id && progress.state === "INPROGRESS" ? progress.id : 0;
     const selectedTopics = topicData
-      .filter((val) => val.data[0].completedStatus)
+      .filter((val) => val.data[0].isSelected)
       .map((val) => val.id);
     navigation.navigate("DiagnosticAssessment", {
       categoryId: selectedGoals[0].categoryId,

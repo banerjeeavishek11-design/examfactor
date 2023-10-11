@@ -36,12 +36,10 @@ const ChapterWiseStepper = (props) => {
                     <TouchableOpacity
                       onPress={() => handleCheckbox(ele.id)}
                       style={[
-                        ele.completedStatus
-                          ? styles.checkBox
-                          : styles.uncheckBox,
+                        ele.isSelected ? styles.checkBox : styles.uncheckBox,
                       ]}
                     >
-                      {ele.completedStatus && (
+                      {ele.isSelected && (
                         <AntDesign name="check" color={"black"} size={15} />
                       )}
                     </TouchableOpacity>

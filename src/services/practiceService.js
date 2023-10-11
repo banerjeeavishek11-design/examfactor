@@ -48,7 +48,7 @@ export const chapterProgress = async (
       Authorization: `Bearer ${token}`,
     },
     params: {
-      practiceType: "ADDAPTIVE",
+      // practiceType: "ADDAPTIVE",
       categoryCode,
       examCode,
       gradeCode: "CBSE_CLASS_12",
