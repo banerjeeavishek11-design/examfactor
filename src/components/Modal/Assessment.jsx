@@ -347,8 +347,9 @@ const Questions = (props) => {
         .then((res) => {
           setSubmitting(false);
           dispatch(storeAssessmentSubmitData(res.data));
+          console.log('assessmentSubmit',res.data)
           navigation.navigate("FinishTestSuccess", {
-            totalTime,
+            totalTime,scholarShipName
           });
           allSectionAnswers = [];
           setFinishAssessmentBottomSheet(false);

@@ -155,7 +155,7 @@ const TopicWiseTable = ({ assessmentStats }) => {
           </View>
 
           {/* Table row */}
-          {assessmentStats.map((stats, index) => {
+          {assessmentStats?.map((stats, index) => {
             const correct = stats.countStatus?.CORRECT
               ? stats.countStatus?.CORRECT
               : {};

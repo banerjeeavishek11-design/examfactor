@@ -95,6 +95,7 @@ const SidebarUnAuthed = (props) => {
     });
     await AsyncStorage.removeItem("accessToken");
     await AsyncStorage.removeItem("idToken");
+    await AsyncStorage.removeItem("selectedGoals");
     navigation.reset({
       index: 0,
       routes: [{ name: "Login" }],

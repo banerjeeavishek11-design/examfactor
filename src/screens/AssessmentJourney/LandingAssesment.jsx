@@ -861,6 +861,108 @@
 //     fontWeight: "400",
 //   },
 // });
+// const getAllProduct = async () => {
+//   const accessToken = await AsyncStorage.getItem("accessToken");
+//   await getProductsData(accessToken, params)
+//     .then((res) => {
+//       setAllProduct(res.data.content);
+//       console.log("allProduct", res.data.content);
+//       setIsLoading(false);
+//     })
+//     .catch((error) => {
+//       setAllProduct([]);
+//       if (error.response.status === 401) {
+//         navigation.reset({
+//           index: 0,
+//           routes: [{ name: "Login" }],
+//         });
+//       }
+//     });
+// };
+// const getAllProduct = async () => {
+//   // setIsLoading(true)
+//   const accessToken = await AsyncStorage.getItem("accessToken");
+//   await getProductsData(accessToken, params)
+//     .then((res) => {
+//       setAllProduct(res.data.content);
+//       getProductWithSUbjectId = res.data.content;
+//       // console.log("allProduct", res.data.content);
+//       let recProduct = allProduct.filter((product) => {
+//         let recommendedProduct = studentPurchasedProduct.find(
+//           (purchaseProduct) => purchaseProduct.productId != product.id
+//         );
+//         if (recommendedProduct) {
+//           return recommendedProduct;
+//         }
+//       });
+//       dispatch(showProductsData(recProduct));
+//       // console.log("allProduct",recProduct)
+//       setAllRecommendedProduct(recProduct);
+//       setIsLoading(false);
+//     })
+//     .catch((error) => {
+//       setAllProduct([]);
+//       if (error.response.status === 401) {
+//         navigation.reset({
+//           index: 0,
+//           routes: [{ name: "Login" }],
+//         });
+//         AsyncStorage.removeItem("accessToken");
+//         notifyMessage("Token Expired");
+//       } else {
+//         notifyMessage("Something went wrong while fetching products");
+//       }
+//     });
+// };
+
+// const getAllPurchseProduct = async () => {
+//   const accessToken = await AsyncStorage.getItem("accessToken");
+//   await getMyPurchasedProducts(accessToken)
+//     .then((res) => {
+//       console.log('purchaseproduct',res.data)
+//       let purchaseProductAfterFilter = res.data.filter(
+//         (ele) => ele.prop.product.keyFeature === "ASSESSMENT"
+//       );
+//       setStudentPurchasedProduct(purchaseProductAfterFilter);
+//       setIsLoading(false);
+//       dispatch(showPurchasedProduct(purchaseProductAfterFilter));
+//     })
+//     .catch((error) => {
+//       if (error.response.status === 401) {
+//         navigation.reset({
+//           index: 0,
+//           routes: [{ name: "Login" }],
+//         });
+//       }
+//       console.log("purchasedProduct", error);
+//     });
+// };
+// useEffect(() => {
+//   // getAllProduct();
+//   // getAllPurchseProduct();
+// }, []);
+
+// useEffect(() => {
+//   // getAllProduct();
+//   // getAllPurchseProduct();
+//   createFilterList();
+// }, [selectedGoals]);
+
+// let filterDataWithSubject = allProduct.productLineItems[0]
+// for (let i = 0; i < getProductWithSUbjectId.length; i++) {
+//   for (
+//     let j = 0;
+//     j < getProductWithSUbjectId[i].productLineItems.length;
+//     j++
+//   ) {
+//     let id = getProductWithSUbjectId[i].productLineItems[j].subjects.filter(
+//       (id) => id.id === element.subjectId
+//     );
+//     console.log(id);
+//   }
+// }
+// console.log(getProductWithSUbjectId?.productLineItems);
+// console.log("element", element.subjectId);
 
 import {
   StyleSheet,
@@ -908,22 +1010,10 @@ const LandingAssesment = () => {
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
     React.useState(false);
   const [allProduct, setAllProduct] = useState([]);
-  const [allRecommendedProduct, setAllRecommendedProduct] = useState([]);
   const [studentPurchasedProduct, setStudentPurchasedProduct] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [filterData, setFilterData] = useState([]);
   const [refreshing, setRefreshing] = React.useState(false);
-
-  // useEffect(() => {
-  //   // getAllProduct();
-  //   // getAllPurchseProduct();
-  // }, []);
-
-  // useEffect(() => {
-  //   // getAllProduct();
-  //   // getAllPurchseProduct();
-  //   createFilterList();
-  // }, [selectedGoals]);
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
@@ -968,96 +1058,17 @@ const LandingAssesment = () => {
     setchangeYourCategoryBottomsheetVisible(true);
   };
 
-  // const getAllProduct = async () => {
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   await getProductsData(accessToken, params)
-  //     .then((res) => {
-  //       setAllProduct(res.data.content);
-  //       console.log("allProduct", res.data.content);
-  //       setIsLoading(false);
-  //     })
-  //     .catch((error) => {
-  //       setAllProduct([]);
-  //       if (error.response.status === 401) {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: "Login" }],
-  //         });
-  //       }
-  //     });
-  // };
-  // const getAllProduct = async () => {
-  //   // setIsLoading(true)
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   await getProductsData(accessToken, params)
-  //     .then((res) => {
-  //       setAllProduct(res.data.content);
-  //       getProductWithSUbjectId = res.data.content;
-  //       // console.log("allProduct", res.data.content);
-  //       let recProduct = allProduct.filter((product) => {
-  //         let recommendedProduct = studentPurchasedProduct.find(
-  //           (purchaseProduct) => purchaseProduct.productId != product.id
-  //         );
-  //         if (recommendedProduct) {
-  //           return recommendedProduct;
-  //         }
-  //       });
-  //       dispatch(showProductsData(recProduct));
-  //       // console.log("allProduct",recProduct)
-  //       setAllRecommendedProduct(recProduct);
-  //       setIsLoading(false);
-  //     })
-  //     .catch((error) => {
-  //       setAllProduct([]);
-  //       if (error.response.status === 401) {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: "Login" }],
-  //         });
-  //         AsyncStorage.removeItem("accessToken");
-  //         notifyMessage("Token Expired");
-  //       } else {
-  //         notifyMessage("Something went wrong while fetching products");
-  //       }
-  //     });
-  // };
-
-  // const getAllPurchseProduct = async () => {
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   await getMyPurchasedProducts(accessToken)
-  //     .then((res) => {
-  //       console.log('purchaseproduct',res.data)
-  //       let purchaseProductAfterFilter = res.data.filter(
-  //         (ele) => ele.prop.product.keyFeature === "ASSESSMENT"
-  //       );
-  //       setStudentPurchasedProduct(purchaseProductAfterFilter);
-  //       setIsLoading(false);
-  //       dispatch(showPurchasedProduct(purchaseProductAfterFilter));
-  //     })
-  //     .catch((error) => {
-  //       if (error.response.status === 401) {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: "Login" }],
-  //         });
-  //       }
-  //       console.log("purchasedProduct", error);
-  //     });
-  // };
-
   useEffect(() => {
+    setIsLoading(true);
     const fetchData = async () => {
       try {
         const accessToken = await AsyncStorage.getItem("accessToken");
-
-        // Fetch recommended products
         const recommendedProductsResponse = await getProductsData(
           accessToken,
           params
         );
         const recommendedProducts = recommendedProductsResponse.data.content;
-
-        // Fetch purchased products
+        console.log('recommendedProducts',recommendedProducts)
         const purchasedProductsResponse = await getMyPurchasedProducts(
           accessToken
         );
@@ -1065,7 +1076,6 @@ const LandingAssesment = () => {
         let purchasedProductsAfterFilter = purchasedProducts.filter(
           (ele) => ele.prop.product.keyFeature === "ASSESSMENT"
         );
-        // Filter out purchased products from recommended products
         const recommendedProductsNotPurchased = recommendedProducts.filter(
           (recommendedProduct) => {
             return !purchasedProductsAfterFilter.some(
@@ -1120,26 +1130,13 @@ const LandingAssesment = () => {
     updatedData.forEach((ele) => (ele.isChecked = false));
     updatedData[index].isChecked = true;
     setFilterData(updatedData);
-    // let filterDataWithSubject = allProduct.productLineItems[0]
-    // for (let i = 0; i < getProductWithSUbjectId.length; i++) {
-    //   for (
-    //     let j = 0;
-    //     j < getProductWithSUbjectId[i].productLineItems.length;
-    //     j++
-    //   ) {
-    //     let id = getProductWithSUbjectId[i].productLineItems[j].subjects.filter(
-    //       (id) => id.id === element.subjectId
-    //     );
-    //     console.log(id);
-    //   }
-    // }
-    // console.log(getProductWithSUbjectId?.productLineItems);
-    // console.log("element", element.subjectId);
+
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {
       scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
     }
+    console.log('elementFromHandlebutton',element.subjectId)
   };
 
   return (
@@ -1148,7 +1145,10 @@ const LandingAssesment = () => {
         <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
         {isLoading ? (
           <View style={styles.loader}>
-            <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+            <ActivityIndicator
+              size="large"
+              color={Colors.buttonBackgroundColor}
+            />
           </View>
         ) : (
           <View>

@@ -27,7 +27,7 @@ const FinishTestSuccess = () => {
   const { height, width } = useWindowDimensions();
   const [isLoading, setIsLoading] = useState(true);
   const navigation = useNavigation();
-  const { totalTime } = useRoute().params;
+  const { totalTime, scholarShipName } = useRoute().params;
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -47,7 +47,7 @@ const FinishTestSuccess = () => {
       .then((res) => {
         console.log("report screen", res.data);
         dispatch(showViewReport(res.data));
-        navigation.navigate("ReportScreen",);
+        navigation.navigate("ReportScreen", { totalTime });
       })
       .catch((error) => {
         setIsLoading(false);
@@ -69,7 +69,10 @@ const FinishTestSuccess = () => {
     <View style={[Layout.container, { flex: 1 }]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
         </View>
       ) : (
         <View style={[Layout.paddingForFullScreen, { flex: 1 }]}>
@@ -87,16 +90,30 @@ const FinishTestSuccess = () => {
                 { width: "60%", marginTop: "5%" },
               ]}
             >
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  Layout.textAlignCenter,
-                  { color: Colors.white },
-                ]}
-              >
-                Assessment submitted successfully!
-              </Text>
+              {scholarShipName === "Scholarship Test" ? (
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    Layout.textAlignCenter,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Scholarship Test submitted successfully!
+                </Text>
+              ) : (
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    Layout.textAlignCenter,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Test submitted successfully!
+                </Text>
+              )}
+
               {/* <Text
               style={[
                 Fonts.fontSizeTiny,
