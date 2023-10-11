@@ -42,13 +42,12 @@ export const chapterProgress = async (
   unitCode,
   chapterCode
 ) => {
-  return await axios.get(`${studentService}/v1/my-products/NA/practices`, {
+  return await axios.get(`${studentService}/v1/practices`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
     params: {
-      practiceType: "ADDAPTIVE",
       categoryCode,
       examCode,
       gradeCode: "CBSE_CLASS_12",
@@ -70,18 +69,20 @@ export const questionList = async (
   examCode,
   subjectCode,
   unitCode,
-  chapterCode
+  chapterCode,
+  selectedTopicCodes
 ) => {
   return await axios.post(
-    `${studentService}/v1/my-products/NA/practices`,
+    `${studentService}/v1/practices`,
     {
-      practiceType: "ADDAPTIVE",
+      // practiceType: "ADDAPTIVE",
       categoryCode,
       examCode,
       gradeCode: "CBSE_CLASS_12",
       subjectCode,
       unitCode,
       chapterCode,
+      selectedTopicCodes,
     },
     {
       headers: {
@@ -95,9 +96,10 @@ export const questionList = async (
   );
 };
 
-export const resumeQuestion = async (token, practiceId) => {
-  return await axios.get(
-    `${studentService}/v1/my-products/NA/practices/${practiceId}`,
+export const resumeQuestion = async (token, practiceId, topicIds) => {
+  return await axios.patch(
+    `${studentService}/v1/practices/${practiceId}`,
+    topicIds,
     {
       headers: {
         "Content-Type": "application/json",
@@ -113,7 +115,7 @@ export const resumeQuestion = async (token, practiceId) => {
 
 export const verifyAnswer = async (token, practiceId, action, update) => {
   return await axios.patch(
-    `${studentService}/v1/my-products/NA/practices/${practiceId}`,
+    `${studentService}/v1/practices/${practiceId}`,
     { ...update },
     {
       headers: {
@@ -126,4 +128,22 @@ export const verifyAnswer = async (token, practiceId, action, update) => {
       },
     }
   );
+};
+
+export const practiceById = async (token, practiceId) => {
+  return await axios.get(`${studentService}/v1/practices/${practiceId}`, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+};
+
+export const summaryReport = async (token) => {
+  return await axios.get(`${studentService}/v1/my-summary-report`, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
 };

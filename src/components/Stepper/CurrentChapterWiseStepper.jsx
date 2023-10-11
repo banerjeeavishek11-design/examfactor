@@ -8,7 +8,7 @@ import { Colors } from "../../theme/Variables";
 
 const ChapterWiseStepper = (props) => {
   const { Layout, Fonts } = useTheme();
-  const { data } = props;
+  const { data, handleCheckbox } = props;
 
   return (
     <View>
@@ -33,17 +33,16 @@ const ChapterWiseStepper = (props) => {
               <View style={[{ display: "flex", width: "95%" }, Layout.row]}>
                 <View style={{ alignItems: "center" }}>
                   {index == 0 ? (
-                    <View
+                    <TouchableOpacity
+                      onPress={() => handleCheckbox(ele.id)}
                       style={[
-                        ele.completedStatus
-                          ? styles.checkBox
-                          : styles.uncheckBox,
+                        ele.isSelected ? styles.checkBox : styles.uncheckBox,
                       ]}
                     >
-                      {ele.completedStatus && (
+                      {ele.isSelected && (
                         <AntDesign name="check" color={"black"} size={15} />
                       )}
-                    </View>
+                    </TouchableOpacity>
                   ) : (
                     <View
                       style={[

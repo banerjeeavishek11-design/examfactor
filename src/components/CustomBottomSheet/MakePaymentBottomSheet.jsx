@@ -64,7 +64,7 @@ const MakePaymentBottomSheet = (props) => {
         state: "PUBLISHED",
         sort: "rowCreatedDate dsc",
       });
-      // console.log("product price", res.data);
+      console.log("product price", res.data);
       res.data.content.sort((a, b) => a.displayOrder - b.displayOrder);
       setPlansOptions(
         res.data.content.map((val) => {
@@ -76,6 +76,7 @@ const MakePaymentBottomSheet = (props) => {
             coupons: val.coupons.sort(
               (a, b) => a.displayOrder - b.displayOrder
             ),
+            productVisibility: val.productVisibility,
           };
         })
       );
@@ -205,43 +206,46 @@ const MakePaymentBottomSheet = (props) => {
                     SELECT PLAN
                   </Text>
                   <View>
-                    {planOptions.map((option, index) => (
-                      <TouchableOpacity
-                        key={index}
-                        style={[
-                          styles.SectionStyle,
-                          selectedPlan === index && {
-                            borderColor: Colors.buttonBackgroundColor,
-                          },
-                        ]}
-                        onPress={() => selectPlan(index)}
-                      >
-                        <View style={[Layout.row]}>
-                          <Text
+                    {planOptions.map(
+                      (option, index) =>
+                        option.productVisibility === "YES" && (
+                          <TouchableOpacity
+                            key={index}
                             style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightSmall,
-                              { color: Colors.white, flex: 10 },
+                              styles.SectionStyle,
+                              selectedPlan === index && {
+                                borderColor: Colors.buttonBackgroundColor,
+                              },
                             ]}
+                            onPress={() => selectPlan(index)}
                           >
-                            {/* {console.log(option.price)} */}
-                            ₹ {option.price}{" "}
-                            <Text
-                              style={[
-                                Fonts.fontSizeSmall,
-                                Fonts.fontWeightSmall,
-                                {
-                                  color: Colors.streakTextColor,
-                                  opacity: Opacity.opacity,
-                                },
-                              ]}
-                            >
-                              {option.months} -months plan
-                            </Text>
-                          </Text>
-                        </View>
-                      </TouchableOpacity>
-                    ))}
+                            <View style={[Layout.row]}>
+                              <Text
+                                style={[
+                                  Fonts.fontSizeTiny,
+                                  Fonts.fontWeightSmall,
+                                  { color: Colors.white, flex: 10 },
+                                ]}
+                              >
+                                {/* {console.log(option.price)} */}₹{" "}
+                                {option.price}{" "}
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeSmall,
+                                    Fonts.fontWeightSmall,
+                                    {
+                                      color: Colors.streakTextColor,
+                                      opacity: Opacity.opacity,
+                                    },
+                                  ]}
+                                >
+                                  {option.months} -months plan
+                                </Text>
+                              </Text>
+                            </View>
+                          </TouchableOpacity>
+                        )
+                    )}
                   </View>
                   {showPlanDetails && planOptions?.length ? (
                     <View

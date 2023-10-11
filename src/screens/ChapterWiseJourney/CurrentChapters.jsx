@@ -32,6 +32,10 @@ const CurrentChapters = () => {
   }, []);
 
   useEffect(() => {
+    console.log("topic data", topicData);
+  }, [topicData]);
+
+  useEffect(() => {
     if (topicData.length && progress.practiceSubTopics) {
       updateTopicsProgress();
       updateBtnText();
@@ -61,8 +65,9 @@ const CurrentChapters = () => {
         chapterId
       );
       loadTopicsList(topicsData.data);
+      console.log("progress: ", progressData.data);
       if (progressData.data.content[0]) {
-        // console.log("progress: ", progressData.data.content[0]);
+        console.log("progress data: ", progressData.data.content[0]);
         setProgress(progressData.data.content[0]);
       }
       setLoading(false);
@@ -92,6 +97,7 @@ const CurrentChapters = () => {
         id: topic.topicId,
         completedStatus: false,
         displaySeq: topic.displaySeq,
+        isSelected: false,
       };
       time += topic.topicDuration;
       const subTemp = topic.subTopics.map((subTopic) => {
@@ -133,10 +139,24 @@ const CurrentChapters = () => {
     setTopicData(modTemp);
   };
 
+  const handleCheckbox = (topicId) => {
+    const temp = JSON.parse(JSON.stringify(topicData));
+    const modTemp = temp.map((val) => {
+      if (val.data[0].id === topicId) {
+        val.data[0].isSelected = !val.data[0].isSelected;
+      }
+      return val;
+    });
+    setTopicData(modTemp);
+  };
+
   const handleStartPractice = () => {
     // navigation.navigate("ChapterWiseJourneyInstructions");
     const practiceId =
       progress.id && progress.state === "INPROGRESS" ? progress.id : 0;
+    const selectedTopics = topicData
+      .filter((val) => val.data[0].isSelected)
+      .map((val) => val.id);
     navigation.navigate("DiagnosticAssessment", {
       categoryId: selectedGoals[0].categoryId,
       examId: selectedGoals[0].exams[0].examId,
@@ -145,6 +165,7 @@ const CurrentChapters = () => {
       chapterId,
       chapterName,
       practiceId,
+      selectedTopics,
     });
   };
 
@@ -152,7 +173,10 @@ const CurrentChapters = () => {
     <View style={[Layout.container]}>
       {loading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
           {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
         </View>
       ) : (
@@ -232,7 +256,10 @@ const CurrentChapters = () => {
           >
             {topicData.map((topic) => (
               <View key={topic.id} style={{ marginBottom: 10 }}>
-                <CurrentChapterWiseStepper data={topic.data} />
+                <CurrentChapterWiseStepper
+                  data={topic.data}
+                  handleCheckbox={handleCheckbox}
+                />
               </View>
             ))}
           </ScrollView>

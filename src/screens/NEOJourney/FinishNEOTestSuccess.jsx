@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
 import React from "react";
 import { useTheme } from "../../hooks";
 import { Colors, Opacity } from "../../theme/Variables";
-import { Progressbar, Concentrix } from "../../components";
+import { Progressbar, Concentrix, PrimaryGradient } from "../../components";
 import { Divider } from "react-native-paper";
 import { ScrollView } from "react-native-gesture-handler";
 import { useNavigation } from "@react-navigation/native";
@@ -190,26 +190,26 @@ const FinishNEOTestSuccess = () => {
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={[
-                styles.previousAndNextBtn,
-                Layout.alignItemsCenter,
-                Layout.row,
-                Layout.justifyContentCenter,
-                {
-                  backgroundColor: Colors.buttonBackgroundColor,
-                },
-              ]}
               onPress={() => navigation.navigate("ChapterWisePreparation")}
             >
-              <Text
+              <PrimaryGradient
                 style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightRegular,
-                  { marginLeft: "6%", color: Colors.black },
+                  styles.previousAndNextBtn,
+                  Layout.alignItemsCenter,
+                  Layout.row,
+                  Layout.justifyContentCenter,
                 ]}
               >
-                See Chapter-Wise
-              </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightRegular,
+                    { marginLeft: "6%", color: Colors.black },
+                  ]}
+                >
+                  See Chapter-Wise
+                </Text>
+              </PrimaryGradient>
             </TouchableOpacity>
           </View>
         </View>
