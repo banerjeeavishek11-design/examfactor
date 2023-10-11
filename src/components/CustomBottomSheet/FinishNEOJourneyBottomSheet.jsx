@@ -28,6 +28,7 @@ const ReferandearnBottomsheet = (props) => {
     ansStats,
     practiceId,
     status,
+    subjectId,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -103,7 +104,7 @@ const ReferandearnBottomsheet = (props) => {
       });
 
       console.log("finished ", res.data);
-      navigation.navigate("ChapterWiseFinish");
+      navigation.navigate("ChapterWiseFinish", { subjectId });
       setfinishNEOJourneyBottomSheetVisible(false);
       setBtnLoader(false);
     } catch (error) {

@@ -67,6 +67,8 @@ export default function ({}: ThemeVariables) {
       neoInstructions: require("../theme/assets/images/neoinstructions.png"),
       practiceActive: require("../theme/assets/images/practiceactive.png"),
       practiceInActive: require("../theme/assets/images/practiceinactive.png"),
+      practiceGreen: require("../theme/assets/images/practiceGreen.png"),
+      practiceYellow: require("../theme/assets/images/practiceYellow.png"),
       lockedIcon: require("../theme/assets/images/locked_icon.png"),
       completedIcon: require("../theme/assets/images/completed_icon.png"),
       startLine: require("../theme/assets/images/start_line.png"),

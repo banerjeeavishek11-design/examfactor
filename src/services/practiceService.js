@@ -138,3 +138,12 @@ export const practiceById = async (token, practiceId) => {
     },
   });
 };
+
+export const summaryReport = async (token) => {
+  return await axios.get(`${studentService}/v1/my-summary-report`, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+};

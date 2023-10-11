@@ -852,6 +852,7 @@ const DiagnosticAssessment = () => {
         practiceId={pracId}
         ansStats={ansStats}
         status={status}
+        subjectId={subjectId}
       />
       {/* <ViewSolutionBottomSheet
         visible={viewSolution}
