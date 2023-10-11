@@ -1,4 +1,11 @@
-import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  ActivityIndicator,
+  TouchableOpacity,
+} from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -11,7 +18,7 @@ import {
 } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Tripledot from "react-native-vector-icons/Entypo";
-import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
+import { ScrollView } from "react-native-gesture-handler";
 import {
   FinishNEOJourneyBottomSheet,
   ViewSolutionBottomSheet,
@@ -64,6 +71,7 @@ const DiagnosticAssessment = () => {
     chapterId,
     chapterName,
     practiceId,
+    selectedTopics,
   } = useRoute().params;
 
   const mmlOptions = {
@@ -108,7 +116,11 @@ const DiagnosticAssessment = () => {
       console.log("practiceId:", practiceId);
       // if (false) {
       if (practiceId) {
-        quizData = await resumeQuestion(accessToken, practiceId);
+        quizData = await resumeQuestion(
+          accessToken,
+          practiceId,
+          selectedTopics
+        );
       } else {
         quizData = await questionList(
           accessToken,
@@ -116,7 +128,8 @@ const DiagnosticAssessment = () => {
           examId,
           subjectId,
           unitId,
-          chapterId
+          chapterId,
+          selectedTopics
         );
       }
       console.log("quiz data:", quizData.data);
@@ -360,7 +373,10 @@ const DiagnosticAssessment = () => {
     <View style={[Layout.container]}>
       {loading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
         </View>
       ) : (
         <View

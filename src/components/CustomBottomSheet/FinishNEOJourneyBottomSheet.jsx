@@ -4,11 +4,7 @@ import {
   Modal,
   StyleSheet,
   Text,
-  Image,
   ActivityIndicator,
-  Platform,
-  ToastAndroid,
-  AlertIOS,
   // TouchableOpacity,
 } from "react-native";
 import {
@@ -21,7 +17,7 @@ import AntDesign from "react-native-vector-icons/AntDesign";
 import { Divider } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { verifyAnswer } from "../../services/practiceService";
+import { practiceById, verifyAnswer } from "../../services/practiceService";
 import { notifyMessage } from "../../utils/error-toast-API";
 
 const ReferandearnBottomsheet = (props) => {
@@ -36,6 +32,7 @@ const ReferandearnBottomsheet = (props) => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const [loader, setLoader] = useState(false);
+  const [btnLoader, setBtnLoader] = useState(false);
   const [stats, setStats] = useState({
     answered: 0,
     correctCount: 0,
@@ -50,30 +47,32 @@ const ReferandearnBottomsheet = (props) => {
 
   useEffect(() => {
     if (finishNEOJourneyBottomSheetVisible && status !== "COMPLETED")
-      finishPractice();
+      finishStats();
   }, [finishNEOJourneyBottomSheetVisible, status]);
 
   useEffect(() => {
     if (status === "COMPLETED" && ansStats?.answered) setStats({ ...ansStats });
   }, [status, ansStats]);
 
-  const handleFinish = () => {
-    navigation.navigate("ChapterWisePreparation");
-    setfinishNEOJourneyBottomSheetVisible(false);
-  };
+  // const handleFinish = () => {
+  //   navigation.navigate("ChapterWisePreparation");
+  //   setfinishNEOJourneyBottomSheetVisible(false);
+  // };
 
   const handleReAttempt = () => {
     setfinishNEOJourneyBottomSheetVisible(false);
     reAttempt();
   };
 
-  const finishPractice = async () => {
+  const handleResume = () => {
+    setfinishNEOJourneyBottomSheetVisible(false);
+  };
+
+  const finishStats = async () => {
     setLoader(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
-      const res = await verifyAnswer(accessToken, practiceId, "finish", {
-        duration: 0,
-      });
+      const res = await practiceById(accessToken, practiceId);
 
       console.log("finish data", res.data);
       setStats(res.data);
@@ -87,6 +86,35 @@ const ReferandearnBottomsheet = (props) => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoader(false);
+        notifyMessage("Token Expired");
+      } else {
+        notifyMessage(error.response.data.message);
+        navigation.goBack();
+      }
+    }
+  };
+
+  const finishPractice = async () => {
+    setBtnLoader(true);
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const res = await verifyAnswer(accessToken, practiceId, "finish", {
+        duration: 0,
+      });
+
+      console.log("finished ", res.data);
+      navigation.navigate("ChapterWisePreparation");
+      setfinishNEOJourneyBottomSheetVisible(false);
+      setBtnLoader(false);
+    } catch (error) {
+      console.log("finished", error);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        setBtnLoader(false);
         notifyMessage("Token Expired");
       } else {
         notifyMessage(error.response.data.message);
@@ -292,7 +320,7 @@ const ReferandearnBottomsheet = (props) => {
                     { marginVertical: "10%", flex: 1, width: "50%" },
                   ]}
                 >
-                  {stats.reattemptedAllowed && (
+                  {/* {stats.reattemptedAllowed && (
                     <TouchableOpacity
                       style={[
                         styles.previousAndNextBtn,
@@ -313,27 +341,59 @@ const ReferandearnBottomsheet = (props) => {
                         Reattempt
                       </Text>
                     </TouchableOpacity>
-                  )}
+                  )} */}
                   <TouchableOpacity
                     style={[
                       styles.previousAndNextBtn,
-                      !stats.reattemptedAllowed && Layout.fullWidth,
-                      {
-                        backgroundColor: Colors.buttonBackgroundColor,
-                        marginLeft: stats.reattemptedAllowed ? 10 : 0,
-                      },
+                      { backgroundColor: Colors.CardBackgroundColor },
                     ]}
-                    onPress={handleFinish}
+                    onPress={handleResume}
                   >
                     <Text
                       style={[
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightRegular,
-                        { marginLeft: "6%", color: Colors.black },
+                        {
+                          marginLeft: "6%",
+                          color: Colors.buttonBackgroundColor,
+                        },
                       ]}
                     >
-                      Exit Journey
+                      Resume
                     </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    // style={[
+                    //   styles.previousAndNextBtn,
+                    //   !stats.reattemptedAllowed && Layout.fullWidth,
+                    //   {
+                    //     backgroundColor: Colors.buttonBackgroundColor,
+                    //     marginLeft: stats.reattemptedAllowed ? 10 : 0,
+                    //   },
+                    // ]}
+                    style={[
+                      styles.previousAndNextBtn,
+                      {
+                        backgroundColor: Colors.buttonBackgroundColor,
+                        marginLeft: 10,
+                      },
+                    ]}
+                    onPress={finishPractice}
+                    disabled={btnLoader}
+                  >
+                    {btnLoader ? (
+                      <ActivityIndicator />
+                    ) : (
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightRegular,
+                          { marginLeft: "6%", color: Colors.black },
+                        ]}
+                      >
+                        Finish
+                      </Text>
+                    )}
                   </TouchableOpacity>
                 </View>
               </>
