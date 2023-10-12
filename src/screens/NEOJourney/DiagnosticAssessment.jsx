@@ -32,7 +32,8 @@ import {
 // import MathJax from "react-native-mathjax";
 import { formatSeconds } from "../../utils/date-time-utility";
 import { notifyMessage } from "../../utils/error-toast-API";
-import RadioOption from "../ChapterWiseJourney/RadioOption";
+import RadioOptions from "../ChapterWiseJourney/RadioOptions";
+import CheckBoxOptions from "../ChapterWiseJourney/CheckBoxOptions";
 
 let interval;
 
@@ -431,8 +432,15 @@ const DiagnosticAssessment = () => {
                 </View>
               )}
 
-              {options && (
-                <RadioOption
+              {options && question.answerRenderType === "RDOBTN" && (
+                <RadioOptions
+                  options={options}
+                  setOptions={setOptions}
+                  isSubmitted={checkEdAnswer}
+                />
+              )}
+              {options && question.answerRenderType === "CHKBOX" && (
+                <CheckBoxOptions
                   options={options}
                   setOptions={setOptions}
                   isSubmitted={checkEdAnswer}

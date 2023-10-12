@@ -4,18 +4,6 @@ import { useTheme } from "../../hooks";
 import { Colors } from "../../theme/Variables";
 import { MathJax } from "../../components";
 
-//new data structure for ans options
-const ansOptions = [
-  {
-    id: "A398728376020",
-    ansId: "A",
-    ansContent: "Computer",
-    isSelected: false,
-    correct: true,
-    borderColor: "",
-  },
-];
-
 const mmlOptions = {
   styles: {
     "#formula": {
@@ -31,7 +19,7 @@ const mathjaxStyles = {
   },
 };
 
-const RadioOption = ({ options, setOptions, isSubmitted }) => {
+const RadioOptions = ({ options, setOptions, isSubmitted }) => {
   const { Layout, Images, Fonts } = useTheme();
 
   useEffect(() => {
@@ -105,8 +93,8 @@ const RadioOption = ({ options, setOptions, isSubmitted }) => {
                       Fonts.fontWeightLarge,
                       {
                         color: Colors.white,
-                        flex: 1,
                         marginLeft: "5%",
+                        marginRight: 10,
                       },
                     ]}
                   >
@@ -130,7 +118,12 @@ const RadioOption = ({ options, setOptions, isSubmitted }) => {
                     />
                   </View>
                   {isSubmitted && (ans.isSelected || ans.correct) && (
-                    <View>
+                    <View
+                      style={{
+                        marginLeft: 5,
+                        marginRight: 10,
+                      }}
+                    >
                       <Image
                         style={[styles.imageStyle]}
                         source={
@@ -164,7 +157,7 @@ const RadioOption = ({ options, setOptions, isSubmitted }) => {
   );
 };
 
-export default RadioOption;
+export default RadioOptions;
 
 const styles = StyleSheet.create({
   SectionStyle: {
@@ -176,10 +169,10 @@ const styles = StyleSheet.create({
     height: "auto",
     minHeight: 50,
     borderRadius: 10,
-    margin: 6,
-    marginLeft: 0,
-    paddingRight: "6%",
-    overflow: "hidden",
+    // margin: 6,
+    // marginLeft: 0,
+    // paddingRight: "6%",
+    // overflow: "hidden",
   },
   imageStyle: {
     width: 25,
