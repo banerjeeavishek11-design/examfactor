@@ -218,7 +218,7 @@ const SubjectDetailsCarousel = ({ refresh }) => {
             <View
               style={{
                 width: ITEM_LENGTH,
-                /* backgroundColor: "red" */
+        
               }}
             >
               {item.imgMobile ? (

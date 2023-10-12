@@ -63,6 +63,7 @@ const SubjectInsights = () => {
     await subjectPreparednessList(accessToken)
       .then((res) => {
         let displaySequenceData = res.data.sort((a, b) => a.displaySeq - b.displaySeq);
+        // console.log(res.data)
         setSubjectData(displaySequenceData);
         setIsLoading(false);
       })

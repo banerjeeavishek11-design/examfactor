@@ -213,6 +213,15 @@
 //   },
 // });
 
+
+
+
+
+
+
+
+
+
 import {
   StyleSheet,
   Text,
@@ -333,10 +342,10 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                 padding: "4%",
                 paddingTop: "0%",
                 // marginLeft: SPACING * 2,
-                marginLeft: 2,
-                margin: 10,
-                marginTop: 0,
-                marginBottom: 0,
+                // marginLeft: 2,
+                // margin: 10,
+                // marginTop: 0,
+                // marginBottom: 0,
               }}
             >
               <View
@@ -465,3 +474,8 @@ const styles = StyleSheet.create({
     // width:'95%'
   },
 });
+
+
+
+
+

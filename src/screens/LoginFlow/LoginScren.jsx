@@ -31,6 +31,7 @@ const Loginscreen = () => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
+  console.log('selectedGoalsfromLogin',selectedGoals)
   const [isChecked, setIsChecked] = useState(true);
   const [loginMode, setLoginMode] = useState("UserName and Password");
   const [isLoading, setIsLoading] = useState(false);
@@ -60,26 +61,19 @@ const Loginscreen = () => {
 
   const loginSubmit = async () => {
     setIsLoading(true);
-    // if (loginMode === "Mobile") {
-    //   console.log({
-    //     mobileNumber: data.mobileNumber,
-    //     referralCode: data.referralCode ? data.referralCode : "",
-    //   });
-    // } else {
-    //   console.log({ username: data.username, password: data.password });
-    // }
     try {
       const result = await authorize(config);
-      console.log("result", result);
+      // console.log("result", result);
       await AsyncStorage.setItem("accessToken", result.accessToken);
       await AsyncStorage.setItem("idToken", result.idToken)
         .then(() => {
           console.log("Login token stored successfully.", result.accessToken);
           if (selectedGoals.length > 0 && selectedGoals[0].categoryId) {
-            navigation.reset({
-              index: 0,
-              routes: [{ name: "AuthorizecStack" }],
-            });
+            // navigation.reset({
+            //   index: 0,
+            //   routes: [{ name: "AuthorizecStack" }],
+            // });
+            getStudentSelectedGoal();
           } else {
             getStudentSelectedGoal();
           }
@@ -102,7 +96,6 @@ const Loginscreen = () => {
       let selectedGoalsByStudent = await getStudentSelectedGoalByToken(
         accessToken
       );
-      // console.log('selectedGoalsByStudent',selectedGoalsByStudent.data.studentId)
       const studentId = selectedGoalsByStudent.data.studentId;
       await AsyncStorage.setItem("studentId", studentId);
       console.log("studentId stored in AsyncStorage:", studentId);

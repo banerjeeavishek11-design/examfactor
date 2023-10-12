@@ -135,7 +135,7 @@
 
 // })
 
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View,ActivityIndicator } from "react-native";
 import React, { useEffect, useState } from "react";
 import { useTheme } from "../../hooks";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -152,12 +152,15 @@ import {
 } from "../../services/studentSelectedGoalService";
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
 import { notifyMessage } from "../../utils/error-toast-API";
+import AntDesign from "react-native-vector-icons/AntDesign";
 
 const CategoryScreen = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const [category, setCategory] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [getIndex, setGetIndex] = useState();
 
   useEffect(() => {
     getChooseYourGoal();
@@ -216,7 +219,8 @@ const CategoryScreen = () => {
   //   setchangeYourCategoryBottomsheetVisible(false);
   // };
 
-  const storeStudentSelectedGoals = async (chooseGoal) => {
+  const storeStudentSelectedGoals = async (chooseGoal,i) => {
+    setGetIndex(i);
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
       await saveGoalsByStudent(
@@ -239,6 +243,7 @@ const CategoryScreen = () => {
     }
   };
   const getStudentSelectedGoal = async () => {
+    setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getStudentSelectedGoalByToken(accessToken)
       .then((response) => {
@@ -250,6 +255,7 @@ const CategoryScreen = () => {
           "selectedGoals",
           JSON.stringify(response.data.selectedGoals)
         );
+        setIsLoading(false);
         navigation.reset({
           index: 0,
           routes: [{ name: "AuthorizecStack" }],
@@ -292,23 +298,40 @@ const CategoryScreen = () => {
               <View key={i}>
                 <CommonButton
                   title={item.displayValue}
-                  onPress={() =>
-                    storeStudentSelectedGoals({
-                      categoryId: ele.categoryId,
-                      categoryName: ele.displayValue,
-                      exams: [
-                        {
-                          examId: item.examId,
-                          exam: item.displayValue,
-                          subjects: [...item.subjects],
-                        },
-                      ],
-                    })
-                  }
-                  icon={
-                    <Rightarrow name="arrowright" color={"#27D4FA"} size={20} />
-                  }
                   titleColor={Colors.white}
+                  onPress={() =>
+                    storeStudentSelectedGoals(
+                      {
+                        categoryId: ele.categoryId,
+                        categoryName: ele.displayValue,
+                        exams: [
+                          {
+                            examId: item.examId,
+                            exam: item.displayValue,
+                            subjects: [...item.subjects],
+                          },
+                        ],
+                      },
+                      i
+                    )
+                  }
+                  // icon={
+                  //   <Rightarrow name="arrowright" color={"#27D4FA"} size={20} />
+                  // }
+                  icon={
+                    isLoading && i == getIndex ? (
+                      <ActivityIndicator
+                        size="small"
+                        color={Colors.buttonBorderColor}
+                      />
+                    ) : (
+                      <AntDesign
+                        name="arrowright"
+                        color={"#27D4FA"}
+                        size={20}
+                      />
+                    )
+                  }
                 />
               </View>
             ))}

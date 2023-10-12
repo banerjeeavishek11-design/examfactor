@@ -27,12 +27,14 @@ import {
   getMyProfile,
   uploadProfilePic,
 } from "../../services/myProfileService";
-import { error } from "console";
+import { showProfileDetails } from "../../store/profileDetails";
+import { useDispatch } from "react-redux";
 
 const ProfileDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
   const getImage = Images.profile.adduserImage;
   const navigation = useNavigation();
+  const dispatch = useDispatch();
   const route = useRoute();
   // const { profile } = route.params;
 
@@ -136,7 +138,7 @@ const ProfileDetails = () => {
     await getMyProfile(accessToken)
       .then((res) => {
         setprofile(res.data);
-        // console.log("profiledetails", res.data);
+        dispatch(showProfileDetails(res.data));
       })
       .catch((error) => {
         console.log("errorfromprofile", error);

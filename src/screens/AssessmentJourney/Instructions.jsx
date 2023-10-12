@@ -22,7 +22,10 @@ import {
   getAssessmentsByAssessmentId,
   getAssessmentsByAssessmentIdAndProductId,
 } from "../../services/assessmentService";
-import { notifyMessage,notifyWarningMessage } from "../../utils/error-toast-API";
+import {
+  notifyMessage,
+  notifyWarningMessage,
+} from "../../utils/error-toast-API";
 
 const customStyles = {
   p: {
@@ -132,10 +135,10 @@ const Instructions = ({ navigation }) => {
         assessmentId,
         productId,
         scholarShipName,
-        submittedId:res?.data?.id
+        submittedId: res?.data?.id,
       });
     } catch (error) {
-      if(error.response.status === 400){
+      if (error.response.status === 400) {
         notifyWarningMessage("Assessment already submitted");
         // navigation.navigate("ReportScreen");
       }
@@ -303,15 +306,28 @@ const Instructions = ({ navigation }) => {
               }
             >
               {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.homeScreenSmallBtnText },
-                ]}
-              >
-                START TEST
-              </Text>
+              {scholarShipName === "Scholarship Test" ? (
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.homeScreenSmallBtnText },
+                  ]}
+                >
+                  START SCHOLARSHIP TEST
+                </Text>
+              ) : (
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.homeScreenSmallBtnText },
+                  ]}
+                >
+                  START TEST
+                </Text>
+              )}
+
               {/* </PrimaryGradient> */}
             </TouchableOpacity>
           </View>
