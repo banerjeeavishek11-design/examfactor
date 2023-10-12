@@ -51,6 +51,7 @@ const Questions = (props) => {
   const { assessmentId, assessmentName, productId, scholarShipName,submittedId } =
     route.params;
   const [selected, setSelected] = useState(null);
+  const [selectedCheckboxes, setSelectedCheckboxes] = useState([]);
   const [sectionIndex, setSectionIndex] = useState(0);
   const [sectionQustions, setSectionQuestions] = useState();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -124,7 +125,7 @@ const Questions = (props) => {
   useEffect(() => {}, [selected]);
   /// for setsection question index
   useEffect(() => {
-    if (assessmentInstruction && assessmentInstruction.length) {
+    if (assessmentInstruction && assessmentInstruction.length) { 
       setSectionQuestions(assessmentInstruction[sectionIndex].questions);
       sectionId = assessmentInstruction[sectionIndex].sectionName;
     }
@@ -231,13 +232,36 @@ const Questions = (props) => {
   };
 
   //OptionSelected
-  const handleClick = (id) => {
-    setSelected(id);
+  // const handleClick = (id) => {
+  //   setSelected(id);
+  //   console.log('consoleIdFromAnswers',id)
+  // };
+
+  const handleClick = (answerId, answerType) => {
+    if (answerType === 'RDOBTN') {
+      setSelected(answerId);
+      console.log('selected',selected)
+    } else if (answerType === 'CHKBOX') {
+      const selectedAnswers = selectedCheckboxes.includes(answerId)
+        ? selectedCheckboxes.filter((item) => item !== answerId)
+        : [...selectedCheckboxes, answerId];
+      setSelectedCheckboxes(selectedAnswers);
+      console.log('selectedCheckboxes',selectedCheckboxes)
+    }
   };
+  
+  const isRadioSelected = (answerId) => {
+    return selected === answerId;
+  };
+
+  // const isCheckboxSelected = (answerId) => {
+  //   return selectedCheckboxes.includes(answerId);
+  // };
+
   //answerBottonBorderColor
-  const isRadioSelected = (value) => {
-    return selected === value;
-  };
+  // const isRadioSelected = (value) => {
+  //   return selected === value;
+  // };
   //enableDisable
   const isCheckAnswerEnabled = () => {
     return selected !== null;
@@ -246,6 +270,7 @@ const Questions = (props) => {
   //saveQuestionsButton
   const saveAndNextQuestion = async (status, currentIndex) => {
     const updatedSectionQuestions = [...sectionQustions];
+    console.log('updatedSectionQuestions',updatedSectionQuestions)
     updatedSectionQuestions[currentQuestionIndex].status = status;
     setSectionQuestions(updatedSectionQuestions);
     if (status === "MARK_FOR_REVIEW_AND_NEXT") {
@@ -263,21 +288,14 @@ const Questions = (props) => {
       questionAfterAddProperty.answers[currentQuestionIndex].marked = false;
       setQuestionAfterAddProperty(questionAfterAddProperty);
     }
-
-    // console.log("questionIdForReportQuestion", questionIdForReportQuestion);
-    // let answerObj = {
-    //   questionId: sectionQustions[currentQuestionIndex].id,
-    //   answers: [selected],
-    // };
-
-    // answers.push(answerObj);
     if (sectionQustions.length - 1 == currentIndex) {
       setFinishAssessmentBottomSheet(true);
     } else {
       setCurrentQuestionIndex(currentIndex + 1);
     }
     setClickedButton(status);
-    setSelected(null);
+    setSelected({});
+    console.log('questionAfterAddProperty',questionAfterAddProperty)
   };
 
   //notAnsweredPropertyAdded
@@ -298,42 +316,6 @@ const Questions = (props) => {
     setCurrentQuestionIndex(index);
     setQuestionGridBottomSheet(false);
   };
-
-  // const goToFinishTestSuccessScreen = async () => {
-  //   if (!submittedManually) {
-  //     setSubmitting(true);
-  //     const accessToken = await AsyncStorage.getItem("accessToken");
-  //     allSectionAnswers.push(questionAfterAddProperty);
-  //     let submitBody = {
-  //       sectionAnswers: allSectionAnswers,
-  //     };
-  //     await assessmentSubmit(accessToken, productId, assessmentId, submitBody)
-  //       .then((res) => {
-  //         setSubmitting(false);
-  //         dispatch(storeAssessmentSubmitData(res.data));
-  //         console.log("afterSubmit", res.data);
-  //         navigation.navigate("FinishTestSuccess", {
-  //           totalTime,
-  //         });
-  //         allSectionAnswers = [];
-  //         setFinishAssessmentBottomSheet(false);
-  //       })
-  //       .catch((error) => {
-  //         setSubmitting(false);
-  //         if (error.response.status === 401) {
-  //           navigation.reset({
-  //             index: 0,
-  //             routes: [{ name: "Login" }],
-  //           });
-  //           AsyncStorage.removeItem("accessToken");
-  //           notifyMessage("Token Expired");
-  //         } else {
-  //           notifyMessage("Something went wrong while finishing");
-  //         }
-  //         console.log("submitAssessment", error);
-  //       });
-  //   }
-  // };
 
   const goToFinishTestSuccessScreen = async () => {
     if (!submittedManually) {
@@ -639,10 +621,11 @@ const Questions = (props) => {
               sectionQustions[currentQuestionIndex].optionChoices.map(
                 (item, index) => {
                   const id = item.id + sectionQustions[currentQuestionIndex].id;
+                  const answerType = sectionQustions[currentQuestionIndex].answerRenderType;
                   return (
                     <TouchableOpacity
                       key={id}
-                      onPress={() => handleClick(item.id)}
+                      onPress={() => handleClick(item.id,answerType)}
                       style={{ marginTop: "0%" }}
                     >
                       <View
@@ -653,6 +636,11 @@ const Questions = (props) => {
                               ? "#27D4FA"
                               : "1px solid rgba(255, 255, 255, 0.2);",
                           },
+                          // {
+                          //   borderColor: answerType === 'RDOBTN'
+                          //     ? (isRadioSelected(item.id) ? '#27D4FA' : '1px solid rgba(255, 255, 255, 0.2)')
+                          //     : '1px solid rgba(255, 255, 255, 0.2)',
+                          // },
                         ]}
                       >
                         <View style={[Layout.rowHCenter]}>
