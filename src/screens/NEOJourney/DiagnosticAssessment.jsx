@@ -32,6 +32,7 @@ import {
 // import MathJax from "react-native-mathjax";
 import { formatSeconds } from "../../utils/date-time-utility";
 import { notifyMessage } from "../../utils/error-toast-API";
+import RadioOption from "../ChapterWiseJourney/RadioOption";
 
 let interval;
 
@@ -40,10 +41,9 @@ const DiagnosticAssessment = () => {
   const navigation = useNavigation();
 
   const sView = useRef();
-  const [selected, setSelected] = useState(null);
-  const [optionType, setOptionType] = useState("normal");
-  const [checkEdAnswer, setCheckedAnswer] = useState();
+  const [checkEdAnswer, setCheckedAnswer] = useState(false);
   const [question, setQuestion] = useState();
+  const [options, setOptions] = useState();
   const [loading, setLoading] = useState(false);
   const [pauseTime, setPauseTime] = useState(false);
   const [timeSpent, setTimeSpent] = useState(0);
@@ -52,8 +52,6 @@ const DiagnosticAssessment = () => {
   const [solution, setSolution] = useState("");
   const [status, setStatus] = useState("");
   const [pracId, setPracId] = useState(0);
-  const [correct, setCorrect] = useState(null);
-  const [incorrect, setIncorrect] = useState(null);
   const [insight, setInsight] = useState([]);
   const [ansStats, setAnsStatus] = useState();
   const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] =
@@ -93,12 +91,6 @@ const DiagnosticAssessment = () => {
     getQuestionsList();
   }, []);
 
-  // useEffect(() => {
-  //   if (status === "COMPLETED") {
-  //     setfinishNEOJourneyBottomSheetVisible(true);
-  //   }
-  // }, [status]);
-
   useEffect(() => {
     if (viewSolution && sView.current) {
       console.log("solution", solution);
@@ -114,7 +106,6 @@ const DiagnosticAssessment = () => {
     try {
       let quizData;
       console.log("practiceId:", practiceId);
-      // if (false) {
       if (practiceId) {
         quizData = await resumeQuestion(
           accessToken,
@@ -134,8 +125,8 @@ const DiagnosticAssessment = () => {
       }
       console.log("quiz data:", quizData.data);
       setQuestion(quizData.data.question);
+      createOptionStructure(quizData.data.question);
       setPracId(practiceId ? practiceId : quizData.data.practiceId);
-      // setPracId(quizData.data.practiceId);
       setLoading(false);
       startTimer();
     } catch (error) {
@@ -160,27 +151,21 @@ const DiagnosticAssessment = () => {
     setPauseTime(true);
     stopTimer();
     const accessToken = await AsyncStorage.getItem("accessToken");
+    const ansIds = options
+      .filter((option) => option.isSelected)
+      .map((option) => option.ansId);
     try {
       const res = await verifyAnswer(accessToken, pracId, "", {
-        answers: [ansId],
+        answers: [...ansIds],
         duration: timeSpent,
       });
       console.log("verify answer", res.data);
-      const selectedAns = question.answerChoices.filter(
-        (ans) => ans.id === ansId
-      )[0];
-      if (selectedAns.correct) {
-        setOptionType("correct");
-      } else {
-        setOptionType("incorrect");
-      }
       setNextQuestion(res.data.question);
       setSolution(getCompleteText(res.data.lastQuestion.solution));
       setStatus(res.data.status);
-      setCorrectIncorrect();
       setBtnLoader(false);
       setPauseTime(false);
-      setCheckedAnswer(ansId);
+      setCheckedAnswer(true);
       setInsight(getInsights());
       setAnsStatus({
         answered: res.data.answered,
@@ -234,25 +219,20 @@ const DiagnosticAssessment = () => {
     }
   };
 
-  const setCorrectIncorrect = () => {
-    if (!selected) return;
-
-    //setting correct option
-    const correctAns = question.answerChoices.filter((ans) => ans.correct)[0];
-    setCorrect({
-      id: correctAns.id,
-      value: getCompleteText(correctAns.answerChoiceContents),
+  const createOptionStructure = (question) => {
+    const id = question.id;
+    const answerChoices = question.answerChoices;
+    const modified = answerChoices.map((ans) => {
+      return {
+        id: ans.id + id,
+        ansId: ans.id,
+        correct: ans.correct,
+        borderColor: "#ffffff33",
+        isSelected: false,
+        ansContent: getCompleteText(ans.answerChoiceContents),
+      };
     });
-
-    if (selected === correctAns.id) return;
-
-    const incorrectAns = question.answerChoices.filter(
-      (ans) => ans.id === selected
-    )[0];
-    setIncorrect({
-      id: incorrectAns.id,
-      value: getCompleteText(incorrectAns.answerChoiceContents),
-    });
+    setOptions(modified);
   };
 
   // to start the timer
@@ -268,48 +248,36 @@ const DiagnosticAssessment = () => {
     clearInterval(interval);
   };
 
-  const handleClick = (id) => {
-    if (optionType === "correct" || optionType === "incorrect" || btnLoader)
-      return;
-    setSelected(id);
-    setOptionType("selected");
-  };
-
   const handleClearResponse = () => {
-    setSelected("");
-    setCheckedAnswer("");
-    setOptionType("normal");
+    const temp = [...options];
+    const mod = temp.map((option) => {
+      option.isSelected = false;
+      option.borderColor = "#ffffff33";
+      return option;
+    });
+    setOptions(mod);
+    setCheckedAnswer(false);
   };
-
-  const isRadioSelected = (value) => {
-    return selected === value;
-  };
-
-  // const saveAndNextQuestion = () => {
-  // let lastQuestionIndex = sampleQuestion.questionsData.length - 1;
-  // if (lastQuestionIndex == currentQuestionIndex) {
-  //   setCurrentQuestionIndex(currentQuestionIndex);
-  // } else {
-  //   setCurrentQuestionIndex(currentQuestionIndex + 1);
-  // }
-  // };
 
   const isCheckAnswerEnabled = () => {
-    return selected;
+    if (options?.length) {
+      const isSelected = options.find((option) => option.isSelected);
+      return isSelected ? true : false;
+    } else {
+      return false;
+    }
   };
 
   const handleNextQuestion = () => {
     setViewSolution(false);
     if (status === "COMPLETED") {
-      // navigation.navigate("ChapterWisePreparation");
       setfinishNEOJourneyBottomSheetVisible(true);
     } else {
       startTimer();
       setQuestion({ ...nextQuestion });
-      setCheckedAnswer("");
-      setSelected(null);
+      createOptionStructure(nextQuestion);
+      setCheckedAnswer(false);
       isCheckAnswerEnabled();
-      setOptionType("normal");
     }
   };
 
@@ -341,32 +309,6 @@ const DiagnosticAssessment = () => {
       return data;
     }
     return "";
-  };
-
-  const getBorderColor = (type, ansId) => {
-    let opType = type;
-    if (checkEdAnswer && correct.id === ansId) {
-      opType = "correct";
-    }
-    switch (opType) {
-      case "normal":
-        return "1px solid rgba(255, 255, 255, 0.2);";
-      case "selected":
-        return Colors.buttonTextColor;
-      case "correct":
-        return Colors.correctAnswerColor;
-      case "incorrect":
-        return Colors.othersProgressbarColor;
-      default:
-        return "1px solid rgba(255, 255, 255, 0.2);";
-    }
-  };
-
-  const getCorrectIncorrectImage = (type, ansId) => {
-    if (type === "correct" || correct.id === ansId) {
-      return Images.report.tick;
-    }
-    return Images.report.cross;
   };
 
   return (
@@ -489,137 +431,19 @@ const DiagnosticAssessment = () => {
                 </View>
               )}
 
-              {question &&
-                question.answerChoices.map((ans) => {
-                  const id = ans.id + question.id;
-                  return (
-                    <View key={id}>
-                      <TouchableOpacity
-                        onPress={() => handleClick(ans.id)}
-                        style={{ marginTop: "3%" }}
-                      >
-                        <View
-                          style={[
-                            styles.SectionStyle,
-                            {
-                              borderColor: getBorderColor(
-                                isRadioSelected(ans.id) ? optionType : "normal",
-                                ans.id
-                              ),
-                            },
-                          ]}
-                        >
-                          <View style={[Layout.rowHCenter]}>
-                            <Text
-                              style={[
-                                Fonts.fontSizeTiny,
-                                Fonts.fontWeightLarge,
-                                {
-                                  color: Colors.white,
-                                  flex: 1,
-                                  marginLeft: "5%",
-                                },
-                              ]}
-                            >
-                              {ans.id}
-                            </Text>
-                            <View
-                              style={[
-                                Fonts.fontSizeTiny,
-                                Fonts.fontWeightSmall,
-                                {
-                                  color: Colors.white,
-                                  flex: 11,
-                                },
-                              ]}
-                              pointerEvents="none"
-                            >
-                              <MathJax
-                                mathJaxOptions={mmlOptions}
-                                html={getCompleteText(ans.answerChoiceContents)}
-                                style={[mathjaxStyles.mathjaxContainer]}
-                              />
-                            </View>
-                            {checkEdAnswer &&
-                              (isRadioSelected(ans.id) ||
-                                correct.id === ans.id) && (
-                                <View>
-                                  <Image
-                                    style={[styles.imageStyle]}
-                                    source={getCorrectIncorrectImage(
-                                      optionType,
-                                      ans.id
-                                    )}
-                                    resizeMode={"contain"}
-                                  />
-                                </View>
-                              )}
-                          </View>
-                        </View>
-                      </TouchableOpacity>
-                      {checkEdAnswer &&
-                      (checkEdAnswer === ans.id || correct.id === ans.id) ? (
-                        <Text
-                          style={[
-                            {
-                              color:
-                                optionType === "correct" ||
-                                correct.id === ans.id
-                                  ? Colors.correctAnswerColor
-                                  : Colors.othersProgressbarColor,
-                              textAlign: "right",
-                            },
-                          ]}
-                        >
-                          {optionType === "correct" || correct.id === ans.id
-                            ? "Correct Answer"
-                            : "Incorrect Answer"}
-                        </Text>
-                      ) : null}
-                    </View>
-                  );
-                })}
-              <>
-                {/* {currentQuestion.answerChoices.map((item, index) => (
-                <View key={item.id}>
-                  <TouchableOpacity
-                    onPress={() => handleClick(item.id)}
-                    style={{ marginTop: "3%" }}
-                  >
-                    <OptionCard
-                      type={isRadioSelected(item.id) ? optionType : "normal"}
-                      optionNum={getOptionNum(index)}
-                      optionValue={item.answerChoiceContents[0].data}
-                    />
-                  </TouchableOpacity>
-                  {checkEdAnswer === item.id ? (
-                    <Text
-                      style={[
-                        {
-                          color:
-                            optionType === "correct"
-                              ? Colors.correctAnswerColor
-                              : Colors.othersProgressbarColor,
-                          textAlign: "right",
-                        },
-                      ]}
-                    >
-                      {optionType === "correct"
-                        ? "Correct Answer"
-                        : "Incorrect Answer"}
-                    </Text>
-                  ) : null}
-                </View>
-              ))} */}
-              </>
+              {options && (
+                <RadioOption
+                  options={options}
+                  setOptions={setOptions}
+                  isSubmitted={checkEdAnswer}
+                />
+              )}
             </ScrollView>
             <View
               style={[
                 Layout.row,
                 { margin: 12, marginLeft: 0, paddingTop: 0, paddingBottom: 0 },
-                // { opacity: checkEdAnswer ? 1 : 0.4 },
               ]}
-              // pointerEvents={checkEdAnswer ? "auto" : "none"}
             >
               <TouchableOpacity
                 style={[
@@ -658,10 +482,10 @@ const DiagnosticAssessment = () => {
                   Layout.alignItemsCenter,
                   { marginLeft: "6%" },
                   {
-                    opacity: selected && !checkEdAnswer ? 1 : 0.4,
+                    opacity: isCheckAnswerEnabled() && !checkEdAnswer ? 1 : 0.4,
                   },
                 ]}
-                disabled={!(selected && !checkEdAnswer)}
+                disabled={!(isCheckAnswerEnabled() && !checkEdAnswer)}
                 onPress={handleClearResponse}
               >
                 <Image
@@ -815,7 +639,7 @@ const DiagnosticAssessment = () => {
                     },
                   ]}
                   disabled={!isCheckAnswerEnabled() || btnLoader}
-                  onPress={() => handleCheckAnswer(selected)}
+                  onPress={() => handleCheckAnswer()}
                 >
                   {btnLoader ? (
                     <ActivityIndicator />

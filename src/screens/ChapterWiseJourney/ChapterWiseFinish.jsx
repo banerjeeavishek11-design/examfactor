@@ -46,7 +46,7 @@ const ChapterWiseFinish = () => {
     try {
       const res = await summaryReport(accessToken);
 
-      //   console.log("practice summary ", res.data);
+      console.log("practice summary ", res.data);
       const subjectSummary = res.data.find(
         (val) => val.subjectCode === subjectId
       );

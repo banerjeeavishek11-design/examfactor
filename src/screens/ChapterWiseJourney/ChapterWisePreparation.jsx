@@ -68,11 +68,12 @@ const ChapterWisePreparation = () => {
       const res = await getMyPurchasedProducts(accessToken);
       console.log("product data", res.data);
       res.data.forEach((ele) => {
-        ele.prop.product.serviceMapping.forEach((val) => {
-          if (val.type === "PRACTICE") {
-            setLocked(false);
-          }
-        });
+        if (ele.prop)
+          ele.prop.product.serviceMapping.forEach((val) => {
+            if (val.type === "PRACTICE") {
+              setLocked(false);
+            }
+          });
       });
       manageSelectedSubject();
     } catch (error) {
