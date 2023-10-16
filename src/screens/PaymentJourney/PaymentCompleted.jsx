@@ -69,7 +69,8 @@ export default function PaymentCompleted() {
           {order && order.paymentStatus && (
             <View style={[Layout.paddingForFullScreen, { flex: 1 }]}>
               <View style={[Layout.alignItemsCenter]}>
-                {order.paymentStatus === "FAILED" ? (
+                {order.paymentStatus === "FAILED" ||
+                order.paymentStatus === "ABORTED" ? (
                   <Image
                     style={[{ width: 80, height: 80, marginTop: "20%" }]}
                     source={Images.payment.paymentFailed}
@@ -98,7 +99,8 @@ export default function PaymentCompleted() {
                       { color: Colors.white },
                     ]}
                   >
-                    {order.paymentStatus === "FAILED"
+                    {order.paymentStatus === "FAILED" ||
+                    order.paymentStatus === "ABORTED"
                       ? "Payment Failure!"
                       : "Payment successful!"}
                   </Text>
@@ -110,7 +112,8 @@ export default function PaymentCompleted() {
                       { width: "70%", marginTop: 10 },
                     ]}
                   >
-                    {order.paymentStatus === "FAILED" ? (
+                    {order.paymentStatus === "FAILED" ||
+                    order.paymentStatus === "ABORTED" ? (
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -136,7 +139,8 @@ export default function PaymentCompleted() {
                   </View>
                 </View>
               </View>
-              {order.paymentStatus === "FAILED" ? (
+              {order.paymentStatus === "FAILED" ||
+              order.paymentStatus === "ABORTED" ? (
                 <>
                   <View
                     style={[
