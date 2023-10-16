@@ -994,6 +994,8 @@ import { getMyPurchasedProducts } from "../../services/studentService";
 import { showPurchasedProduct } from "../../store/purchasedProduct";
 import { notifyMessage } from "../../utils/error-toast-API";
 
+let recommendedProducts;
+
 const LandingAssesment = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -1014,6 +1016,8 @@ const LandingAssesment = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [filterData, setFilterData] = useState([]);
   const [refreshing, setRefreshing] = React.useState(false);
+  const [filteredRecommendedProducts, setFilteredRecommendedProducts] =
+    useState([]);
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
@@ -1067,21 +1071,20 @@ const LandingAssesment = () => {
           accessToken,
           params
         );
-        const recommendedProducts = recommendedProductsResponse.data.content;
-        console.log('recommendedProducts',recommendedProducts)
+        recommendedProducts = recommendedProductsResponse.data.content;
         const purchasedProductsResponse = await getMyPurchasedProducts(
           accessToken
         );
         const purchasedProducts = purchasedProductsResponse.data;
         let purchasedProductsAfterFilter = purchasedProducts.filter(
-          (ele) => ele.prop.product.keyFeature === "ASSESSMENT"
+          (ele) => ele.prop.product?.keyFeature === "ASSESSMENT"
         );
         const recommendedProductsNotPurchased = recommendedProducts.filter(
           (recommendedProduct) => {
             return !purchasedProductsAfterFilter.some(
               (purchasedProduct) =>
-                purchasedProduct.prop.product.keyFeature === "ASSESSMENT" &&
-                purchasedProduct.prop.product.id === recommendedProduct.id
+                purchasedProduct.prop.product?.keyFeature === "ASSESSMENT" &&
+                purchasedProduct.prop.product?.id === recommendedProduct.id
             );
           }
         );
@@ -1108,7 +1111,6 @@ const LandingAssesment = () => {
         console.log("Error:", error);
       }
     };
-
     fetchData();
     createFilterList();
   }, [selectedGoals]);
@@ -1119,7 +1121,7 @@ const LandingAssesment = () => {
       return obj;
     });
     let filterTypeList = [
-      { subject: "ALL", isChecked: true },
+      { subject: "ALL", isChecked: true, subjectId: "ALL" },
       ...allSubjectList,
     ];
     setFilterData(filterTypeList);
@@ -1130,13 +1132,21 @@ const LandingAssesment = () => {
     updatedData.forEach((ele) => (ele.isChecked = false));
     updatedData[index].isChecked = true;
     setFilterData(updatedData);
-
+    if (element.subjectId === "ALL") {
+      setFilteredRecommendedProducts(recommendedProducts);
+    } else {
+      const filteredProducts = recommendedProducts.filter((product) => {
+        return product.productLineItems[0].subjects.some(
+          (subject) => subject.id === element.subjectId
+        );
+      });
+      setFilteredRecommendedProducts(filteredProducts);
+    }
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {
       scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
     }
-    console.log('elementFromHandlebutton',element.subjectId)
   };
 
   return (
@@ -1316,7 +1326,7 @@ const LandingAssesment = () => {
                                 numberOfLines={2}
                                 ellipsizeMode="tail"
                               >
-                                {item.prop.product.productName}
+                                {item.prop.product?.productName}
                               </Text>
                               <Text
                                 style={[
@@ -1329,7 +1339,7 @@ const LandingAssesment = () => {
                                   },
                                 ]}
                               >
-                                {item.prop.product.studentTenure} months
+                                {item.prop.product?.studentTenure} months
                               </Text>
                             </View>
                             <View
@@ -1339,7 +1349,7 @@ const LandingAssesment = () => {
                               ]}
                             >
                               <Image
-                                source={{ uri: item.prop.product.imageUrl }}
+                                source={{ uri: item.prop.product?.imageUrl }}
                                 style={styles.image}
                               />
                             </View>
@@ -1349,7 +1359,7 @@ const LandingAssesment = () => {
                     </ScrollView>
 
                     <View style={{ marginTop: "6%" }}>
-                      {allProduct.length > 0 && (
+                      {filteredRecommendedProducts?.length > 0 && (
                         <View
                           style={[
                             Layout.display,
@@ -1403,7 +1413,7 @@ const LandingAssesment = () => {
                       horizontal
                       showsHorizontalScrollIndicator={false}
                     >
-                      {allProduct.map((item, index) => (
+                      {filteredRecommendedProducts?.map((item, index) => (
                         <TouchableOpacity
                           style={{ top: 5 }}
                           key={index}

@@ -240,7 +240,6 @@ const Questions = (props) => {
   const handleClick = (answerId, answerType) => {
     if (answerType === 'RDOBTN') {
       setSelected(answerId);
-      console.log('selected',selected)
     } else if (answerType === 'CHKBOX') {
       const selectedAnswers = selectedCheckboxes.includes(answerId)
         ? selectedCheckboxes.filter((item) => item !== answerId)

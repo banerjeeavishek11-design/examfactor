@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, Image, ScrollView } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState,useEffect,useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
@@ -11,10 +11,13 @@ const Assessments = () => {
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
   const [filterData, setFilterData] = useState([]);
+  const [filteredRecommendedProducts, setFilteredRecommendedProducts] =
+    useState([]);
+
   const getPurchasedProductFromRedux = useSelector(
     (state) => state.purchasedProduct.purchasedProductContainer
   );
-
+  let data = getPurchasedProductFromRedux.map((ele) => ele.prop.product);
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
@@ -31,7 +34,7 @@ const Assessments = () => {
       return obj;
     });
     let filterTypeList = [
-      { subject: "ALL", isChecked: true },
+      { subject: "ALL", isChecked: true, subjectId: "ALL" },
       ...allSubjectList,
     ];
     setFilterData(filterTypeList);
@@ -42,21 +45,16 @@ const Assessments = () => {
     updatedData.forEach((ele) => (ele.isChecked = false));
     updatedData[index].isChecked = true;
     setFilterData(updatedData);
-    // let filterDataWithSubject = allProduct.productLineItems[0]
-    // for (let i = 0; i < getProductWithSUbjectId.length; i++) {
-    //   for (
-    //     let j = 0;
-    //     j < getProductWithSUbjectId[i].productLineItems.length;
-    //     j++
-    //   ) {
-    //     let id = getProductWithSUbjectId[i].productLineItems[j].subjects.filter(
-    //       (id) => id.id === element.subjectId
-    //     );
-    //     console.log(id);
-    //   }
-    // }
-    // console.log(getProductWithSUbjectId?.productLineItems);
-    // console.log("element", element.subjectId);
+    if (element.subjectId === "ALL") {
+      setFilteredRecommendedProducts(data);
+    } else {
+      const filteredProducts = data.filter((product) => {
+        return product.productLineItems[0].subjects.some(
+          (subject) => subject.id === element.subjectId
+        );
+      });
+      setFilteredRecommendedProducts(filteredProducts);
+    }
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {
@@ -64,10 +62,7 @@ const Assessments = () => {
     }
   };
 
-  let data = getPurchasedProductFromRedux.map((ele) => ele.prop.product);
-  // console.log("data", data);
   const backToLandingAssessmentScreen = () => {
-    // navigation.navigate('LandingAssessment')
     navigation.goBack();
   };
 
@@ -148,7 +143,7 @@ const Assessments = () => {
           </View>
         </ScrollView>
         <ScrollView style={{ marginTop: "3%" }}>
-          {data.map((ele, index) => (
+          {filteredRecommendedProducts?.map((ele, index) => (
             <View
               key={index}
               style={[styles.card, Layout.fullWidth, Layout.paddingForCard]}

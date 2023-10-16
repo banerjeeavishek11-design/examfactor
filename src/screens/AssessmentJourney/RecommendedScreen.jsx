@@ -11,6 +11,9 @@ const Assessments = () => {
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
   const [filterData, setFilterData] = useState([]);
+  const [filteredRecommendedProducts, setFilteredRecommendedProducts] =
+  useState([]);
+  
   const getProductDataFromReduxForProduct = useSelector(
     (state) => state.productData.productsDataContainer
   );
@@ -31,38 +34,46 @@ const Assessments = () => {
       return obj;
     });
     let filterTypeList = [
-      { subject: "ALL", isChecked: true },
+      { subject: "ALL", isChecked: true, subjectId: "ALL" },
       ...allSubjectList,
     ];
     setFilterData(filterTypeList);
   };
 
+  // const handleButtonPress = (index, element) => {
+  //   const updatedData = [...filterData];
+  //   updatedData.forEach((ele) => (ele.isChecked = false));
+  //   updatedData[index].isChecked = true;
+  //   setFilterData(updatedData);
+  //   const buttonWidth = 100;
+  //   const scrollX = index * buttonWidth;
+  //   if (scrollViewRef.current) {
+  //     scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
+  //   }
+  // };
   const handleButtonPress = (index, element) => {
     const updatedData = [...filterData];
     updatedData.forEach((ele) => (ele.isChecked = false));
     updatedData[index].isChecked = true;
     setFilterData(updatedData);
-    // let filterDataWithSubject = allProduct.productLineItems[0]
-    // for (let i = 0; i < getProductWithSUbjectId.length; i++) {
-    //   for (
-    //     let j = 0;
-    //     j < getProductWithSUbjectId[i].productLineItems.length;
-    //     j++
-    //   ) {
-    //     let id = getProductWithSUbjectId[i].productLineItems[j].subjects.filter(
-    //       (id) => id.id === element.subjectId
-    //     );
-    //     console.log(id);
-    //   }
-    // }
-    // console.log(getProductWithSUbjectId?.productLineItems);
-    // console.log("element", element.subjectId);
+    if (element.subjectId === "ALL") {
+      setFilteredRecommendedProducts(getProductDataFromReduxForProduct);
+    } else {
+      const filteredProducts = getProductDataFromReduxForProduct.filter((product) => {
+        return product.productLineItems[0].subjects.some(
+          (subject) => subject.id === element.subjectId
+        );
+      });
+      setFilteredRecommendedProducts(filteredProducts);
+    }
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {
       scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
     }
   };
+
+
 
   const backToLandingAssessmentScreen = () => {
     // navigation.navigate('LandingAssessment')
@@ -142,7 +153,7 @@ const Assessments = () => {
           </View>
         </ScrollView>
         <ScrollView style={{ marginTop: "5%" }}>
-          {getProductDataFromReduxForProduct.map((ele, index) => (
+          {filteredRecommendedProducts?.map((ele, index) => (
             <TouchableOpacity
               key={index}
               style={[styles.card, Layout.fullWidth, Layout.paddingForCard]}
