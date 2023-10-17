@@ -8,14 +8,13 @@ const Timer = ({ totalDuration,goToFinishTestSuccessScreen, }) => {
   const [seconds, setSeconds] = useState(0);
   const navigation = useNavigation();
 
-
   useEffect(() => {
       const interval = setInterval(() => {
         if (seconds === 0) {
           if (minutes === 0) {
             if (hours === 0) {
               clearInterval(interval); // Stop the timer
-              // goToFinishTestSuccessScreen() // submitFuncationCall
+              goToFinishTestSuccessScreen() // submitFuncationCall
               console.log('timercalled')
 
             } else {

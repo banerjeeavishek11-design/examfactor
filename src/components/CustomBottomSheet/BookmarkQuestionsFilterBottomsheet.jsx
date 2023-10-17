@@ -144,17 +144,28 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
     allChapterWithTopics,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
-  const [checkedItems, setCheckedItems] = useState([]);
+  const [selectedTopics, setSelectedTopics] = useState([]);
 
   const handleSlideDown = () => {
     setBookmarkQuestionsFilterBottomsheetVisible(false);
   };
 
-  const handleToggle = (topic) => {
-    topic.checked = !topic.checked;
-    console.log(topic);
-  };
+  // const handleToggle = (topic) => {
+  //   topic.checked = !topic.checked;
+  //   console.log(topic);
+  // };
 
+  const handleToggle = (topic) => {
+    const updatedTopics = [...selectedTopics];
+    const existingIndex = updatedTopics.indexOf(topic);
+
+    if (existingIndex !== -1) {
+      updatedTopics.splice(existingIndex, 1); // Remove topic if already selected
+    } else {
+      updatedTopics.push(topic); // Add topic if not selected
+    }
+    setSelectedTopics(updatedTopics);
+  };
 
   return (
     <View style={styles.container}>
@@ -248,7 +259,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                           activeOpacity={0.8}
                         >
                           <View style={[styles.checkbox]}>
-                            {topic.checked && (
+                            {selectedTopics.includes(topic.topicDesc) && ( // Check if topic is selected
                               <Ionicons
                                 name="checkmark-outline"
                                 size={18}
@@ -263,6 +274,21 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                 ))}
               </View>
             </ScrollView>
+            <View style={[styles.buttonContainer]}>
+              <TouchableOpacity
+                style={[
+                  styles.button,
+                ]}
+                // onPress={() => handleSearch()}
+              >
+                <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightLarge,{color:Colors.buttonBackgroundColor}]}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.searchButton}
+              // onPress={() => handleSearch()}
+              >
+                <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightLarge,{color:Colors.CardBackgroundColor}]}>Search</Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       </Modal>
@@ -307,6 +333,27 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.white,
     marginTop: 10,
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 15,
+  },
+  button: {
+    flex: 1,
+    padding: 15,
+    alignItems: 'center',
+    borderRadius: 10,
+    backgroundColor:Colors.CardBackgroundColor,
+    marginRight:3
+  },
+  searchButton: {
+    flex: 1,
+    padding: 15,
+    alignItems: 'center',
+    borderRadius: 10,
+    backgroundColor:Colors.buttonBackgroundColor,
+    marginLeft:3
   },
 });
 

@@ -706,6 +706,8 @@ const Questions = (props) => {
             currentQuestionIndex={currentQuestionIndex}
             getSectionIndex={getSectionIndex}
             openFrom={"assessment"}
+            assessmentInstruction={assessmentInstruction}
+
           />
           <BookmarkAndReportBottomSheet
             bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}

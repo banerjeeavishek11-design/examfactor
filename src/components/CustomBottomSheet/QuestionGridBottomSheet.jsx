@@ -27,8 +27,10 @@ const QuestionGridBottmsheet = (props) => {
     getCurrentQuestionIndex,
     openFrom,
     allANswersAfterSubmit,
+    assessmentInstruction
   } = props;
   const { Layout, Images, Fonts } = useTheme();
+ 
   // const getQuestionGridDataFromRedux = useSelector(
   //   (state) => state.questionGridBottomSheetData.allQuestionsGridContainer
   // );

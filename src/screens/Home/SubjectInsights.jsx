@@ -43,6 +43,7 @@ const SubjectInsights = () => {
     useState();
   const [isLoading, setIsLoading] = useState(true);
   const [mySubjectInsight, setMySubjectInsight] = useState();
+  const [subjectCodeForGetBookmarkData,setSubjectCodeForGetBookmarkData] = useState()
 
   useEffect(() => {
     goToSubjectInsightsScreen();
@@ -63,7 +64,7 @@ const SubjectInsights = () => {
     await subjectPreparednessList(accessToken)
       .then((res) => {
         let displaySequenceData = res.data.sort((a, b) => a.displaySeq - b.displaySeq);
-        // console.log(res.data)
+        console.log('subject',res.data)
         setSubjectData(displaySequenceData);
         setIsLoading(false);
       })
@@ -78,6 +79,7 @@ const SubjectInsights = () => {
     setSelectedSubject(subject);
     getSubjectInsightsDetails(subject?.subjectCode);
     getBookmarkQuestions(subject?.subjectCode);
+    setSubjectCodeForGetBookmarkData(subject?.subjectCode)
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {
@@ -131,21 +133,10 @@ const SubjectInsights = () => {
 
   const goToBookMarkQuestionscreen = () => {
     navigation.navigate("BookmarkedQuestions", {
-      allBookmarkedQuestionsDetails,
+      subjectCodeForGetBookmarkData
+      
     });
   };
-  // const getBookmarkQuestions = async (subjectCode) => {
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   await bookMarkedQuestionsList(accessToken,subjectCode)
-  //     .then((res) => {
-  //       console.log("datafrombookmarkquestion",res.data.content);
-  //       setAllBookmarkedQuestionsDetails(res.data.content)
-  //         navigation.navigate("BookmarkedQuestions",{allBookmarkedQuestionsDetails})
-  //     })
-  //     .catch((error) => {
-  //       console.log("errorfrombookmarkquestion", error);
-  //     });
-  // };
 
   return (
     <View style={[Layout.container]}>

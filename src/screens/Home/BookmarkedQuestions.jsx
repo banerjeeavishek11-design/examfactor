@@ -388,6 +388,7 @@ import {
   TouchableOpacity,
   Image,
   ActivityIndicator,
+  Alert,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -403,12 +404,13 @@ import {
   PrimaryGradient,
 } from "../../components";
 import { getChaptersWithTopics } from "../../services/filterChapterService";
+import { bookMarkedQuestionsList } from "../../services/bookmarkService";
 
 const BookmarkedQuestions = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const { allBookmarkedQuestionsDetails } = route.params;
+  const { subjectCodeForGetBookmarkData } = route.params;
   const [
     bookmarkQuestionsFilterBottomsheetVisible,
     setBookmarkQuestionsFilterBottomsheetVisible,
@@ -418,10 +420,11 @@ const BookmarkedQuestions = () => {
   const [scrollViewHeight, setScrollViewHeight] = useState(0);
   const [isLastQuestion, setIsLastQuestion] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-
-  // console.log("allBookmarkedQuestionsDetails", allBookmarkedQuestionsDetails);
+  const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] =
+    useState([]);
 
   useEffect(() => {
+    getBookmarkQuestions();
     const delay = setTimeout(() => {
       setIsLoading(false);
     }, 2000);
@@ -429,9 +432,10 @@ const BookmarkedQuestions = () => {
   }, []);
 
   useEffect(() => {
-    setIsLastQuestion(currentQuestionIndex >= allBookmarkedQuestionsDetails.length - 1);
+    setIsLastQuestion(
+      currentQuestionIndex >= allBookmarkedQuestionsDetails.length - 1
+    );
   }, [currentQuestionIndex, allBookmarkedQuestionsDetails]);
-
 
   const mmlOptions = {
     styles: {
@@ -450,8 +454,18 @@ const BookmarkedQuestions = () => {
     },
   };
 
-  let subjectIdOfBookmarkSubject =
-    allBookmarkedQuestionsDetails[0]?.question.subjectCode;
+  const getBookmarkQuestions = async (subjectCodeForGetBookmarkData) => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await bookMarkedQuestionsList(accessToken, subjectCodeForGetBookmarkData)
+      .then((res) => {
+        setAllBookmarkedQuestionsDetails(res.data.content);
+      })
+      .catch((error) => {
+        console.log("errorfrombookmarkquestion", error);
+      });
+  };
+
+  console.log("allBookmarkedQuestionsDetails", allBookmarkedQuestionsDetails);
 
   const goToFilterScreen = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
@@ -471,6 +485,36 @@ const BookmarkedQuestions = () => {
     // Set the height of the ScrollView based on the content's height
     setScrollViewHeight(height);
   };
+
+  const removeFromBookmark = (questionId) => {
+    Alert.alert(
+      "Remove Question From Bookamrk",
+      "Are you sure you want to remove this question from bookmarks?",
+      [
+        {
+          text: "No",
+          onPress: () => console.log("Canceled"),
+          style: "cancel",
+        },
+        {
+          text: "Yes",
+          onPress: () => {
+            console.log("Question removed from bookmarks", questionId);
+            const updatedBookmarkedQuestions =
+              allBookmarkedQuestionsDetails.filter(
+                (question) => question.questionId !== questionId
+              );
+
+            setAllBookmarkedQuestionsDetails(updatedBookmarkedQuestions);
+          },
+        },
+      ],
+      { cancelable: false }
+    );
+  };
+
+  let subjectIdOfBookmarkSubject =
+    allBookmarkedQuestionsDetails[0]?.question.subjectCode;
 
   const allQuestionsContent = () => {
     const qcs = allBookmarkedQuestionsDetails
@@ -641,13 +685,20 @@ const BookmarkedQuestions = () => {
                   Question {currentQuestionIndex + 1}/
                   {allBookmarkedQuestionsDetails.length}
                 </Text>
-                {/* <TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() =>
+                    removeFromBookmark(
+                      allBookmarkedQuestionsDetails[currentQuestionIndex]
+                        .questionId
+                    )
+                  }
+                >
                   <Tripledot
                     name="dots-three-vertical"
                     color={"#FFFFFF"}
                     size={20}
                   />
-                </TouchableOpacity> */}
+                </TouchableOpacity>
               </View>
               <View style={[Layout.row, Layout.justifyContentBetween]}>
                 <View style={{ width: "100%", height: "auto" }}>
