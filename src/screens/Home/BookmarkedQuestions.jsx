@@ -404,7 +404,10 @@ import {
   PrimaryGradient,
 } from "../../components";
 import { getChaptersWithTopics } from "../../services/filterChapterService";
-import { bookMarkedQuestionsList } from "../../services/bookmarkService";
+import {
+  bookMarkedQuestionsList,
+  removeBookmarksQuestions,
+} from "../../services/bookmarkService";
 
 const BookmarkedQuestions = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -454,7 +457,7 @@ const BookmarkedQuestions = () => {
     },
   };
 
-  const getBookmarkQuestions = async (subjectCodeForGetBookmarkData) => {
+  const getBookmarkQuestions = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await bookMarkedQuestionsList(accessToken, subjectCodeForGetBookmarkData)
       .then((res) => {
@@ -486,7 +489,12 @@ const BookmarkedQuestions = () => {
     setScrollViewHeight(height);
   };
 
-  const removeFromBookmark = (questionId) => {
+  // let params = {
+  //   action: "undoBookmark"
+  // };
+
+  const removeFromBookmark = async(questionId) => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
     Alert.alert(
       "Remove Question From Bookamrk",
       "Are you sure you want to remove this question from bookmarks?",
@@ -498,14 +506,16 @@ const BookmarkedQuestions = () => {
         },
         {
           text: "Yes",
-          onPress: () => {
+          onPress: async () => {
             console.log("Question removed from bookmarks", questionId);
-            const updatedBookmarkedQuestions =
-              allBookmarkedQuestionsDetails.filter(
-                (question) => question.questionId !== questionId
-              );
-
-            setAllBookmarkedQuestionsDetails(updatedBookmarkedQuestions);
+            await removeBookmarksQuestions(accessToken,questionId)
+              .then((res) => {
+                console.log(res);
+                getBookmarkQuestions(res)
+              })
+              .catch((error) => {
+                console.log("errroFromRemoveAPI", error);
+              });
           },
         },
       ],
