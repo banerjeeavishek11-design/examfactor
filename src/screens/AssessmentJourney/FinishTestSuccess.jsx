@@ -27,7 +27,7 @@ const FinishTestSuccess = () => {
   const { height, width } = useWindowDimensions();
   const [isLoading, setIsLoading] = useState(true);
   const navigation = useNavigation();
-  const { totalTime, scholarShipName } = useRoute().params;
+  const { totalTime,timeSpentForEachQuestion, scholarShipName } = useRoute().params;
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -47,7 +47,7 @@ const FinishTestSuccess = () => {
       .then((res) => {
         console.log("report screen", res.data);
         dispatch(showViewReport(res.data));
-        navigation.navigate("ReportScreen", { totalTime });
+        navigation.navigate("ReportScreen", { totalTime,timeSpentForEachQuestion });
       })
       .catch((error) => {
         setIsLoading(false);

@@ -7,19 +7,30 @@ import {
   TouchableOpacity,
   Text,
   Image,
+  Clipboard,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
+// import Clipboard from '@react-native-clipboard/clipboard';
 
 const ReferandearnBottomsheet = (props) => {
   const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } =
     props;
   const { Layout, Images, Fonts } = useTheme();
+  const [isCodeCopied, setIsCodeCopied] = useState(false);
 
   const handleSlideDown = () => {
     setreferAndEarnBottomsheetVisible(false);
+  };
+
+  const handleCopyCode = (code) => {
+    setIsCodeCopied(true);
+    setTimeout(() => {
+      setIsCodeCopied(false);
+    }, 3000);
+    console.log(code);
   };
 
   return (
@@ -180,7 +191,7 @@ const ReferandearnBottomsheet = (props) => {
                 >
                   VIN2424
                 </Text>
-                <TouchableOpacity>
+                <TouchableOpacity onPress={() => handleCopyCode("VIN2424")}>
                   <PrimaryGradient styleProp={[styles.button]}>
                     <Text
                       style={[
@@ -194,6 +205,13 @@ const ReferandearnBottomsheet = (props) => {
                   </PrimaryGradient>
                 </TouchableOpacity>
               </View>
+              {isCodeCopied && (
+                <Text
+                  style={{ color: Colors.buttonBackgroundColor, marginTop: 10 }}
+                >
+                  Code copied!
+                </Text>
+              )}
             </View>
             <View style={{ flex: 1, justifyContent: "flex-end" }}>
               <TouchableOpacity>

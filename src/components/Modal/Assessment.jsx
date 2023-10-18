@@ -48,8 +48,13 @@ const Questions = (props) => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const route = useRoute();
-  const { assessmentId, assessmentName, productId, scholarShipName,submittedId } =
-    route.params;
+  const {
+    assessmentId,
+    assessmentName,
+    productId,
+    scholarShipName,
+    submittedId,
+  } = route.params;
   const [selected, setSelected] = useState(null);
   const [selectedCheckboxes, setSelectedCheckboxes] = useState([]);
   const [sectionIndex, setSectionIndex] = useState(0);
@@ -70,6 +75,7 @@ const Questions = (props) => {
   const [submitting, setSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [totalTime, setTotalTime] = useState(0);
+  const [timeSpentForEachQuestion, setTimeSpentForEachQuestion] = useState(0);
 
   const mmlOptions = {
     styles: {
@@ -119,13 +125,14 @@ const Questions = (props) => {
       );
       setIsLoading(false);
     }
+    setTotalTime(route.params.assessmentDetails.assessment.totalTime);
   }, [route.params]);
 
-  // console.log('assessmentInstruction',assessmentInstruction)
+  // console.log(' route.params.assessmentDetails', route.params.assessmentDetails)
   useEffect(() => {}, [selected]);
   /// for setsection question index
   useEffect(() => {
-    if (assessmentInstruction && assessmentInstruction.length) { 
+    if (assessmentInstruction && assessmentInstruction.length) {
       setSectionQuestions(assessmentInstruction[sectionIndex].questions);
       sectionId = assessmentInstruction[sectionIndex].sectionName;
     }
@@ -155,6 +162,22 @@ const Questions = (props) => {
     }
   }, [sectionIndex, assessmentInstruction]);
 
+  useEffect(() => {
+    let interval;
+    if (assessmentInstruction[sectionIndex]?.timeDuration) {
+      interval = setInterval(() => {
+        setTimeSpentForEachQuestion((prevTime) => prevTime + 1);
+      }, 1000);
+    }
+    return () => {
+      clearInterval(interval);
+    };
+  }, [assessmentInstruction[sectionIndex]?.timeDuration]);
+
+  const resetTimer = () => {
+    setTimeSpentForEachQuestion(0);
+  };
+  // console.log("totaltimeForEachQuestion", totalTime);
   // useEffect(() => {
   //   setQuestionContent(allQuestionsContent());
   // }, [sectionQustions]);
@@ -165,15 +188,15 @@ const Questions = (props) => {
     setScrollViewHeight(height);
   };
 
-  //getSectionQuestionsApi
+  // getSectionQuestionsApi
   // const getAssessmentInstructionById = async () => {
   //   setIsLoading(true);
   //   const accessToken = await AsyncStorage.getItem("accessToken");
   //   await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
   //     .then((res) => {
   //       // console.log("assessment data", res.data);
-  //       setAssessmentInstruction(res.data.assessmentSections);
-  //       console.log('assessmentSections',res.data.assessmentSections)
+  //       // setAssessmentInstruction(res.data.assessmentSections);
+  //       console.log('assessmentSectionsfrom',res.data.totalTime)
   //       setTotalTime(res.data.totalTime);
   //       setIsLoading(false);
   //     })
@@ -231,24 +254,24 @@ const Questions = (props) => {
     return questionparts;
   };
 
-  //OptionSelected
-  // const handleClick = (id) => {
-  //   setSelected(id);
-  //   console.log('consoleIdFromAnswers',id)
+  // OptionSelected
+  const handleClick = (id) => {
+    setSelected(id);
+    console.log("consoleIdFromAnswers", id);
+  };
+
+  // const handleClick = (answerId, answerType) => {
+  //   if (answerType === 'RDOBTN') {
+  //     setSelected(answerId);
+  //   } else if (answerType === 'CHKBOX') {
+  //     const selectedAnswers = selectedCheckboxes.includes(answerId)
+  //       ? selectedCheckboxes.filter((item) => item !== answerId)
+  //       : [...selectedCheckboxes, answerId];
+  //     setSelectedCheckboxes(selectedAnswers);
+  //     console.log('selectedCheckboxes',selectedCheckboxes)
+  //   }
   // };
 
-  const handleClick = (answerId, answerType) => {
-    if (answerType === 'RDOBTN') {
-      setSelected(answerId);
-    } else if (answerType === 'CHKBOX') {
-      const selectedAnswers = selectedCheckboxes.includes(answerId)
-        ? selectedCheckboxes.filter((item) => item !== answerId)
-        : [...selectedCheckboxes, answerId];
-      setSelectedCheckboxes(selectedAnswers);
-      console.log('selectedCheckboxes',selectedCheckboxes)
-    }
-  };
-  
   const isRadioSelected = (answerId) => {
     return selected === answerId;
   };
@@ -257,10 +280,6 @@ const Questions = (props) => {
   //   return selectedCheckboxes.includes(answerId);
   // };
 
-  //answerBottonBorderColor
-  // const isRadioSelected = (value) => {
-  //   return selected === value;
-  // };
   //enableDisable
   const isCheckAnswerEnabled = () => {
     return selected !== null;
@@ -269,7 +288,7 @@ const Questions = (props) => {
   //saveQuestionsButton
   const saveAndNextQuestion = async (status, currentIndex) => {
     const updatedSectionQuestions = [...sectionQustions];
-    console.log('updatedSectionQuestions',updatedSectionQuestions)
+    console.log("updatedSectionQuestions", updatedSectionQuestions);
     updatedSectionQuestions[currentQuestionIndex].status = status;
     setSectionQuestions(updatedSectionQuestions);
     if (status === "MARK_FOR_REVIEW_AND_NEXT") {
@@ -278,6 +297,8 @@ const Questions = (props) => {
       ];
       questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
       questionAfterAddProperty.answers[currentQuestionIndex].marked = true;
+      questionAfterAddProperty.answers[currentQuestionIndex].timeSpent =
+        timeSpentForEachQuestion;
       setQuestionAfterAddProperty(questionAfterAddProperty);
     } else {
       questionAfterAddProperty.answers[currentQuestionIndex].answers = [
@@ -285,6 +306,8 @@ const Questions = (props) => {
       ];
       questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
       questionAfterAddProperty.answers[currentQuestionIndex].marked = false;
+      questionAfterAddProperty.answers[currentQuestionIndex].timeSpent =
+        timeSpentForEachQuestion;
       setQuestionAfterAddProperty(questionAfterAddProperty);
     }
     if (sectionQustions.length - 1 == currentIndex) {
@@ -294,7 +317,8 @@ const Questions = (props) => {
     }
     setClickedButton(status);
     setSelected({});
-    console.log('questionAfterAddProperty',questionAfterAddProperty)
+    resetTimer();
+    console.log("questionAfterAddProperty", questionAfterAddProperty);
   };
 
   //notAnsweredPropertyAdded
@@ -324,13 +348,15 @@ const Questions = (props) => {
       let submitBody = {
         sectionAnswers: allSectionAnswers,
       };
-      await assessmentSubmit(accessToken,submittedId,submitBody)
+      await assessmentSubmit(accessToken, submittedId, submitBody)
         .then((res) => {
           setSubmitting(false);
           dispatch(storeAssessmentSubmitData(res.data));
-          console.log('assessmentSubmit',res.data)
+          console.log("assessmentSubmit", res.data);
           navigation.navigate("FinishTestSuccess", {
-            totalTime,scholarShipName
+            totalTime,
+            timeSpentForEachQuestion,
+            scholarShipName,
           });
           allSectionAnswers = [];
           setFinishAssessmentBottomSheet(false);
@@ -351,8 +377,6 @@ const Questions = (props) => {
         });
     }
   };
-
-
 
   if (sectionQustions) {
     questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
@@ -443,7 +467,7 @@ const Questions = (props) => {
                     },
                   ]}
                 >
-                 Scholarship Test
+                  Scholarship Test
                 </Text>
               ) : (
                 <Text
@@ -620,11 +644,12 @@ const Questions = (props) => {
               sectionQustions[currentQuestionIndex].optionChoices.map(
                 (item, index) => {
                   const id = item.id + sectionQustions[currentQuestionIndex].id;
-                  const answerType = sectionQustions[currentQuestionIndex].answerRenderType;
+                  const answerType =
+                    sectionQustions[currentQuestionIndex].answerRenderType;
                   return (
                     <TouchableOpacity
                       key={id}
-                      onPress={() => handleClick(item.id,answerType)}
+                      onPress={() => handleClick(item.id, answerType)}
                       style={{ marginTop: "0%" }}
                     >
                       <View
@@ -672,11 +697,28 @@ const Questions = (props) => {
                               },
                             ]}
                           >
-                            <MathJax
-                              mathJaxOptions={mmlOptions}
-                              html={`<div>${item.answerChoiceContents[0].data}</div>`}
-                              style={[mathjaxStyles.mathjaxContainer]}
-                            />
+                            {item.answerChoiceContents[0].data.startsWith(
+                              "https:"
+                            ) ? (
+                              <Image
+                                source={{
+                                  uri: item.answerChoiceContents[0].data,
+                                }}
+                                style={{
+                                  width: "100%",
+                                  height: 300,
+                                  borderRadius: 12,
+                                  backgroundColor: "white",
+                                  padding: 3,
+                                }}
+                              />
+                            ) : (
+                              <MathJax
+                                mathJaxOptions={mmlOptions}
+                                html={`<div>${item.answerChoiceContents[0].data}</div>`}
+                                style={[mathjaxStyles.mathjaxContainer]}
+                              />
+                            )}
                           </View>
                         </View>
                       </View>
@@ -707,7 +749,6 @@ const Questions = (props) => {
             getSectionIndex={getSectionIndex}
             openFrom={"assessment"}
             assessmentInstruction={assessmentInstruction}
-
           />
           <BookmarkAndReportBottomSheet
             bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
