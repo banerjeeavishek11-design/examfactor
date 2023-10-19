@@ -1088,7 +1088,6 @@ const LandingAssesment = () => {
             );
           }
         );
-
         setAllProduct(recommendedProductsNotPurchased);
         dispatch(showProductsData(recommendedProductsNotPurchased));
         setStudentPurchasedProduct(purchasedProductsAfterFilter);
@@ -1133,9 +1132,9 @@ const LandingAssesment = () => {
     updatedData[index].isChecked = true;
     setFilterData(updatedData);
     if (element.subjectId === "ALL") {
-      setFilteredRecommendedProducts(recommendedProducts);
+      setFilteredRecommendedProducts(allProduct);
     } else {
-      const filteredProducts = recommendedProducts.filter((product) => {
+      const filteredProducts = allProduct.filter((product) => {
         return product.productLineItems[0].subjects.some(
           (subject) => subject.id === element.subjectId
         );
