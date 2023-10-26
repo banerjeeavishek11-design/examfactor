@@ -19,6 +19,7 @@ import Star from "react-native-vector-icons/FontAwesome";
 import { getProductsByProductId } from "../../services/productService";
 import moment from "moment";
 import HTMLView from "react-native-htmlview";
+import Rightarrow from "react-native-vector-icons/AntDesign";
 import { Badge } from "react-native-paper";
 import { object } from "yup";
 import { PrimaryGradient } from "../../components";
@@ -56,8 +57,15 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const [linkedAssessmentData, setLinkedAssessmentData] = useState({});
   const [coinCount, setCoinCount] = useState();
   const [isLoading, setIsLoading] = useState(true);
+  const [tabButtons, setTabButtons] = useState([
+    { id: 1, text: "To do", active: true },
+    { id: 2, text: "Completed", active: false },
+    // { id: 3, text: "In evaluation", active: false },
+  ]);
+
   const { productId } = route.params;
   const launchDate = moment(productInfo?.launchDate).format("LL");
+
   const dispatch = useDispatch();
 
   const getCoinFromRedux = useSelector(
@@ -67,6 +75,18 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   useEffect(() => {
     getProductById();
   }, []);
+
+  const handleClick = (buttonId) => {
+    // Update the active state of buttons
+    const updatedButtons = tabButtons.map((button) => {
+      if (button.id === buttonId) {
+        return { ...button, active: true };
+      } else {
+        return { ...button, active: false };
+      }
+    });
+    setTabButtons(updatedButtons);
+  };
 
   const toggleExpanded = (id) => {
     setExpanded(!expanded);
@@ -103,10 +123,27 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     navigation.navigate("PaynowAfterEnroll", { productId });
   };
 
+  // const mockDetails = useSelector(
+  //   (state) => state.purchasedProduct.purchasedProductContainer
+  // );
+  // console.log("mockDetails", mockDetails);
+
   let allIndiaMockData = productInfo?.linkedAssessment?.filter(
     (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
   );
   console.log("allIndiaMockData", productInfo);
+
+  // const filteredInprogressAssessments = allIndiaMockData?.filter((ele) => {
+  //   const assessmentState = mockDetails[0]?.assessmentsState[ele.assessmentId];
+  //   return assessmentState && assessmentState.state === "INPROGRESS";
+  // });
+  // console.log("filteredInprogressAssessments", filteredInprogressAssessments);
+
+  // const filteredCompletedAssessments = allIndiaMockData?.filter((ele) => {
+  //   const assessmentState = mockDetails[0]?.assessmentsState[ele.assessmentId];
+  //   return assessmentState && assessmentState.state === "COMPLETED";
+  // });
+  // console.log("filteredCompletedAssessments", filteredCompletedAssessments);
 
   return (
     <View style={styles.container}>
@@ -450,6 +487,19 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   ))
                 )}
               </View>
+
+              <View style={{ marginTop: "4%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.textGray },
+                  ]}
+                >
+                  ALL INDIA MOCK
+                </Text>
+              </View>
+
               {/* <View>
             <View style={{ marginTop: "5%" }}>
               <Text
@@ -508,40 +558,22 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
           })} */}
 
               <View>
-                <View style={{ marginTop: "2%" }}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.textGray },
-                    ]}
-                  >
-                    {/* {allIndiaMockData[0].assessmentType.replace(/_/g, " ")} */}
-                    ALL INDIA MOCK
-                  </Text>
-                </View>
-                <View>
-                  {allIndiaMockData?.map((ele, i) => (
-                    <View key={i}>
-                      <CommonButton
-                        title={ele.assessmentName}
-                        subTitle={ele.totalNoOfQuestions}
-                        Question={<Text>Questions • </Text>}
-                        time={ele.totalTime}
-                        icon={
-                          <Lock
-                            name="lock-outline"
-                            color={"#27D4FA"}
-                            size={18}
-                          />
-                        }
-                        titleColor={Colors.white}
-                        subTitleColor={Colors.white}
-                        subTitleOpacity={Opacity.opacity}
-                      />
-                    </View>
-                  ))}
-                </View>
+                {allIndiaMockData?.map((ele, i) => (
+                  <View key={i}>
+                    <CommonButton
+                      title={ele.assessmentName}
+                      subTitle={ele.totalNoOfQuestions}
+                      Question={<Text>Questions • </Text>}
+                      time={ele.totalTime}
+                      icon={
+                        <Lock name="lock-outline" color={"#27D4FA"} size={18} />
+                      }
+                      titleColor={Colors.white}
+                      subTitleColor={Colors.white}
+                      subTitleOpacity={Opacity.opacity}
+                    />
+                  </View>
+                ))}
               </View>
 
               {/* <View style={{ marginTop: "5%" }}>
@@ -623,9 +655,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             ]}
           >
             <View style={[Layout.rowCenter]}>
-              <View style={[Layout.rowCenter,{top:1}]}>
+              <View style={[Layout.rowCenter, { top: 1 }]}>
                 <Image
-                  style={{ width: 12, height: 12,right:2 }}
+                  style={{ width: 12, height: 12, right: 2 }}
                   source={Images.header.coin}
                   resizeMode={"contain"}
                 />
@@ -645,21 +677,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   {Math.floor(productInfo?.totalPrice)}
                 </Text>
               </View>
-
-              <Image
-                style={{ width: 14, height: 14 }}
-                source={Images.header.coin}
-                resizeMode={"contain"}
-              />
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, marginLeft: "2%" },
-                ]}
-              >
-                {Math.floor(productInfo?.totalPriceAfterDiscount)}
-              </Text>
               <Text
                 style={[
                   Fonts.fontSizeSmall,
@@ -737,6 +754,17 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: "4%",
     marginTop: "3%",
+  },
+  TabButton: {
+    height: 42,
+    borderRadius: 12,
+    paddingLeft: 22,
+    paddingRight: 22,
+    margin: 10,
+    marginTop: 0,
+    marginLeft: 0,
+    marginBottom: 0,
+    borderWidth: 1,
   },
   buttomView: {
     height: 90,

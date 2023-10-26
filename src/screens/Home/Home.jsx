@@ -40,6 +40,7 @@ import { getProductsData } from "../../services/productService";
 import { subjectPreparednessList } from "../../services/subjectPreparednessService";
 import { notifyMessage } from "../../utils/error-toast-API";
 import { getAssessmentsData } from "../../services/assessmentService";
+import { getSocialProofText } from "../../services/studentService";
 
 const Home = () => {
   const progressPercentage = 20;
@@ -64,11 +65,8 @@ const Home = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [dayStreak, setDayStreak] = useState();
   const fadeAnim = useState(new Animated.Value(0))[0];
-  const texts = [
-    "150k questions attempted in 30 days",
-    "1024 tests attempted by learns in last 90 days",
-    "1500 subscriptions sold in last 90 days",
-  ];
+  const [socialProofText, setSocialProofText] = useState({});
+
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
@@ -97,6 +95,7 @@ const Home = () => {
   }, []);
 
   useEffect(() => {
+    showSocialProofText();
     getCouponDetailsByToken();
     getDayStreakDetailsByToken();
     loadPlans();
@@ -122,6 +121,13 @@ const Home = () => {
     assessmentType: "SCHOLARSHIP_TEST",
     state: "PUBLISHED",
   };
+
+  const texts = [
+    `${socialProofText?.questionAttempted} learners attempted question`,
+    `${socialProofText?.subscriptionPurchased} learners bought subscriptions`,
+    `${socialProofText?.testAttempted} learners took a test today`,
+  ];
+
 
   useEffect(() => {
     const getAssessments = async () => {
@@ -182,6 +188,18 @@ const Home = () => {
     //     console.log("SubjectInsightserror", error);
     //   });
     navigation.navigate("SubjectInsights");
+  };
+
+  const showSocialProofText = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getSocialProofText(accessToken)
+      .then((res) => {
+        console.log("socialProof", res.data);
+        setSocialProofText(res.data);
+      })
+      .catch((error) => {
+        console.log("errorFromSocialProof", error);
+      });
   };
 
   const getCouponDetailsByToken = async () => {

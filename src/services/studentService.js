@@ -46,3 +46,11 @@ export const getViewReportByAssessmentSubmitId = async (token, submittedId) => {
   });
 };
 
+export const getSocialProofText = async (token) => {
+  return await axios.get(`${studentService}/v1/social-proof-text`, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+};
