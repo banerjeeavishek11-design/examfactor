@@ -83,13 +83,12 @@ const ProductInfositeAfterEnrolling = () => {
   const [tabButtons, setTabButtons] = useState([
     { id: 1, text: "To do", active: true },
     { id: 2, text: "Completed", active: false },
-    { id: 3, text: "In evaluation", active: false },
+    // { id: 3, text: "In evaluation", active: false },
   ]);
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
-
   useEffect(() => {
     getProductById();
   }, []);
@@ -105,7 +104,11 @@ const ProductInfositeAfterEnrolling = () => {
   const goToInstructionsScreen = (element) => {
     let assessmentId = element.assessmentId;
     let assessmentName = element.assessmentName;
-    navigation.navigate("Instructions", {assessmentId,assessmentName,productId,});
+    navigation.navigate("Instructions", {
+      assessmentId,
+      assessmentName,
+      productId,
+    });
   };
 
   // const backToDashBoard = () => {
@@ -148,10 +151,27 @@ const ProductInfositeAfterEnrolling = () => {
       });
   };
 
+  const mockDetails = useSelector(
+    (state) => state.purchasedProduct.purchasedProductContainer
+  );
+  console.log("mockDetails", mockDetails);
   let allIndiaMockData = productInfo.linkedAssessment?.filter(
     (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
   );
+  console.log("allIndiaMockData", allIndiaMockData);
 
+  const filteredInprogressAssessments = allIndiaMockData?.filter((ele) => {
+    const assessmentState = mockDetails[0]?.assessmentsState[ele.assessmentId];
+    return assessmentState && assessmentState.state === "INPROGRESS";
+  });
+  console.log("filteredInprogressAssessments", filteredInprogressAssessments);
+
+
+  const filteredCompletedAssessments = allIndiaMockData?.filter((ele) => {
+    const assessmentState = mockDetails[0]?.assessmentsState[ele.assessmentId];
+    return assessmentState && assessmentState.state === "COMPLETED";
+  });
+  console.log("filteredCompletedAssessments", filteredCompletedAssessments);
 
   return (
     <View style={styles.container}>
@@ -159,7 +179,10 @@ const ProductInfositeAfterEnrolling = () => {
       <View style={[Layout.paddingForFullScreen, { paddingBottom: "15%" }]}>
         {isLoading ? (
           <View style={styles.loader}>
-            <ActivityIndicator size="large"color={Colors.buttonBackgroundColor} />
+            <ActivityIndicator
+              size="large"
+              color={Colors.buttonBackgroundColor}
+            />
           </View>
         ) : (
           <View>
@@ -408,7 +431,7 @@ const ProductInfositeAfterEnrolling = () => {
                   ))
                 )}
               </View>
-              {/* <View style={[Layout.row, { marginTop: "4%" }]}>
+              <View style={[Layout.row, { marginTop: "4%" }]}>
                 {tabButtons.map((button) => (
                   <TouchableOpacity
                     key={button.id}
@@ -446,7 +469,18 @@ const ProductInfositeAfterEnrolling = () => {
                     </Text>
                   </TouchableOpacity>
                 ))}
-              </View> */}
+              </View>
+              <View style={{ marginTop: "4%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.textGray },
+                  ]}
+                >
+                  ALL INDIA MOCK
+                </Text>
+              </View>
               {tabButtons[0].active ? (
                 <View>
                   {/* <View style={{ marginTop: "5%" }}>
@@ -516,20 +550,8 @@ const ProductInfositeAfterEnrolling = () => {
                 ))}
               </View> */}
 
-                  <View style={{ marginTop: "4%" }}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.textGray },
-                      ]}
-                    >
-                      ALL INDIA MOCK
-                    </Text>
-                  </View>
-
                   <View>
-                    {allIndiaMockData?.map((ele, i) => (
+                    {filteredInprogressAssessments?.map((ele, i) => (
                       <View key={i}>
                         <CommonButton
                           title={ele.assessmentName}
@@ -549,162 +571,47 @@ const ProductInfositeAfterEnrolling = () => {
                           subTitleOpacity={Opacity.opacity}
                           onPress={() => goToInstructionsScreen(ele)}
                         />
-                        {/* <View style={styles.progressBar}></View> */}
                       </View>
                     ))}
                   </View>
                 </View>
               ) : tabButtons[1].active ? (
                 <View>
-                  <View style={{ marginTop: "5%" }}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white, opacity: Opacity.opacity },
-                      ]}
-                    >
-                      {buttons.DIAGNOSTIC.name}
-                    </Text>
-                  </View>
-                  <View
-                    style={{
-                      backgroundColor: "#22222D",
-                      width: "100%",
-                      height: "auto",
-                      padding: 20,
-                      paddingTop: 10,
-                      borderRadius: 16,
-                      marginTop: 10,
-                    }}
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      Science - Thermodynamics
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        {
-                          color: Colors.white,
-                          marginTop: "3%",
-                          opacity: Opacity.opacity,
-                          fontFamily: "Poppins-Italic",
-                        },
-                      ]}
-                    >
-                      Completed on May 5, 2023
-                    </Text>
-                    <View
-                      style={[
-                        Layout.row,
-                        Layout.alignItemsCenter,
-                        { display: "flex", marginTop: "3%" },
-                      ]}
-                    >
-                      <TouchableOpacity
-                        style={[Layout.row, Layout.alignItemsCenter]}
-                        onPress={() => navigation.navigate("ReportScreen")}
-                      >
-                        <Text
-                          style={[
-                            Fonts.fontSizeSmall,
-                            Fonts.fontWeightSmall,
-                            { color: "#27D4FA" },
-                          ]}
-                        >
-                          View Reports
-                        </Text>
-                        <Arrow
-                          name="right"
-                          color={"#27D4FA"}
-                          size={10}
-                          style={{ marginLeft: "2%" }}
-                        />
-                      </TouchableOpacity>
+                  {filteredCompletedAssessments?.map((ele, i) => (
+                    <View key={i}>
+                      <CommonButton
+                        title={ele.assessmentName}
+                        subTitle={ele.totalNoOfQuestions}
+                        Question={<Text>Questions • </Text>}
+                        time={ele.totalTime}
+                        icon={
+                          <Rightarrow
+                            name="arrowright"
+                            color={"#27D4FA"}
+                            size={25}
+                            style={{ marginTop: "2%" }}
+                          />
+                        }
+                        titleColor={Colors.white}
+                        subTitleColor={Colors.white}
+                        subTitleOpacity={Opacity.opacity}
+                        onPress={() => goToInstructionsScreen(ele)}
+                      />
                     </View>
-                  </View>
-                  <View
-                    style={{
-                      backgroundColor: "#22222D",
-                      width: "100%",
-                      height: "auto",
-                      padding: 20,
-                      paddingTop: 10,
-                      borderRadius: 16,
-                      marginTop: 10,
-                    }}
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      Conductors and insulators
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        {
-                          color: Colors.white,
-                          marginTop: "3%",
-                          opacity: Opacity.opacity,
-                          fontFamily: "Poppins-Italic",
-                        },
-                      ]}
-                    >
-                      Completed on May 10, 2023
-                    </Text>
-                    <View
-                      style={[
-                        Layout.row,
-                        Layout.alignItemsCenter,
-                        { display: "flex", marginTop: "3%" },
-                      ]}
-                    >
-                      <TouchableOpacity
-                        style={[Layout.row, Layout.alignItemsCenter]}
-                        onPress={() => navigation.navigate("ReportScreen")}
-                      >
-                        <Text
-                          style={[
-                            Fonts.fontSizeSmall,
-                            Fonts.fontWeightSmall,
-                            { color: "#27D4FA" },
-                          ]}
-                        >
-                          View Reports
-                        </Text>
-                        <Arrow
-                          name="right"
-                          color={"#27D4FA"}
-                          size={10}
-                          style={{ marginLeft: "2%" }}
-                        />
-                      </TouchableOpacity>
-                    </View>
-                  </View>
+                  ))}
                 </View>
-              ) : tabButtons[2].active ? (
-                <Text
-                  style={{
-                    textAlign: "center",
-                    marginVertical: "20%",
-                    color: "white",
-                  }}
-                >
-                  Blank Screen
-                </Text>
-              ) : null}
+              ) : //  tabButtons[2].active ? (
+              //   <Text
+              //     style={{
+              //       textAlign: "center",
+              //       marginVertical: "20%",
+              //       color: "white",
+              //     }}
+              //   >
+              //     Blank Screen
+              //   </Text>
+              // ) :
+              null}
             </ScrollView>
           </View>
         )}
