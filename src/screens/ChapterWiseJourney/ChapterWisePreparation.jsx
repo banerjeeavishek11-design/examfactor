@@ -252,41 +252,44 @@ const ChapterWisePreparation = () => {
           ref={scrollViewRef}
           horizontal={true}
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{
-            paddingBottom: "2%",
-            marginTop: 10,
-            marginBottom: 5,
-            flexDirection: "row",
-          }}
         >
-          {selectedSubject?.subjectId &&
-            selectedGoals[0].exams[0].subjects.map((ele, i) => (
-              <TouchableOpacity
-                key={i}
-                style={[
-                  styles.button,
-                  {
-                    borderColor: Colors.buttonBorderColor,
-                    borderWidth:
-                      ele.subjectId === selectedSubject.subjectId ? 1 : 0,
-                  },
-                ]}
-                onPress={() => {
-                  handleButtonPress(ele, i);
-                }}
-              >
-                <Text
+          <View
+            style={{
+              paddingBottom: "2%",
+              marginTop: 10,
+              marginBottom: 5,
+              flexDirection: "row",
+            }}
+          >
+            {selectedSubject?.subjectId &&
+              selectedGoals[0].exams[0].subjects.map((ele, i) => (
+                <TouchableOpacity
+                  key={i}
                   style={[
-                    ele.subjectId === selectedSubject.subjectId
-                      ? styles.activeButton
-                      : styles.buttonText,
-                    Fonts.fontWeightLarge,
+                    styles.button,
+                    {
+                      borderColor: Colors.buttonBorderColor,
+                      borderWidth:
+                        ele.subjectId === selectedSubject.subjectId ? 1 : 0,
+                    },
                   ]}
+                  onPress={() => {
+                    handleButtonPress(ele, i);
+                  }}
                 >
-                  {ele.subject}
-                </Text>
-              </TouchableOpacity>
-            ))}
+                  <Text
+                    style={[
+                      ele.subjectId === selectedSubject.subjectId
+                        ? styles.activeButton
+                        : styles.buttonText,
+                      Fonts.fontWeightLarge,
+                    ]}
+                  >
+                    {ele.subject}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+          </View>
         </ScrollView>
         <View
           style={{
@@ -310,13 +313,17 @@ const ChapterWisePreparation = () => {
           />
         </View>
         {loading ? (
-          <View style={styles.loader}>
+          <View style={[styles.loader]}>
             <ActivityIndicator size="large" color="white" />
           </View>
         ) : (
           <ScrollView showsVerticalScrollIndicator={false}>
-            <View style={{ paddingBottom: "60%" }}>
-              <View style={[{ paddingTop: "0%" }]}>
+            <View
+              style={{
+                paddingBottom: "60%",
+              }}
+            >
+              <View>
                 {chapterList &&
                   chapterList.map((ele, i) => (
                     <View key={ele.chapterId}>
