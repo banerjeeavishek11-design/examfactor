@@ -16,6 +16,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getMyPurchasedProducts } from "../../services/studentService";
 import Toast from "react-native-toast-message";
 import { notifyMessage } from "../../utils/error-toast-API";
+import Cross from "react-native-vector-icons/AntDesign";
 
 const ChapterWisePreparation = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
@@ -28,6 +29,7 @@ const ChapterWisePreparation = () => {
   const [lockedChapList, setLockedChapList] = useState([]);
   const [locked, setLocked] = useState(true);
   const [loading, setLoading] = useState(true);
+  const [searchText, setSearchText] = useState("");
   const routeParams = useRoute().params;
 
   const selectedGoals = useSelector(
@@ -156,6 +158,7 @@ const ChapterWisePreparation = () => {
   };
 
   const onSearchChapters = (search) => {
+    setSearchText(search);
     const searchItem = mainChapList.filter((val) =>
       val.chapterDesc.toLowerCase().includes(search.toLowerCase())
     );
@@ -253,43 +256,45 @@ const ChapterWisePreparation = () => {
           horizontal={true}
           showsHorizontalScrollIndicator={false}
         >
-          <View
-            style={{
-              paddingBottom: "2%",
-              marginTop: 10,
-              marginBottom: 5,
-              flexDirection: "row",
-            }}
-          >
-            {selectedSubject?.subjectId &&
-              selectedGoals[0].exams[0].subjects.map((ele, i) => (
-                <TouchableOpacity
-                  key={i}
-                  style={[
-                    styles.button,
-                    {
-                      borderColor: Colors.buttonBorderColor,
-                      borderWidth:
-                        ele.subjectId === selectedSubject.subjectId ? 1 : 0,
-                    },
-                  ]}
-                  onPress={() => {
-                    handleButtonPress(ele, i);
-                  }}
-                >
-                  <Text
+          {!searchText && (
+            <View
+              style={{
+                paddingBottom: "2%",
+                marginTop: 10,
+                marginBottom: 5,
+                flexDirection: "row",
+              }}
+            >
+              {selectedSubject?.subjectId &&
+                selectedGoals[0].exams[0].subjects.map((ele, i) => (
+                  <TouchableOpacity
+                    key={i}
                     style={[
-                      ele.subjectId === selectedSubject.subjectId
-                        ? styles.activeButton
-                        : styles.buttonText,
-                      Fonts.fontWeightLarge,
+                      styles.button,
+                      {
+                        borderColor: Colors.buttonBorderColor,
+                        borderWidth:
+                          ele.subjectId === selectedSubject.subjectId ? 1 : 0,
+                      },
                     ]}
+                    onPress={() => {
+                      handleButtonPress(ele, i);
+                    }}
                   >
-                    {ele.subject}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-          </View>
+                    <Text
+                      style={[
+                        ele.subjectId === selectedSubject.subjectId
+                          ? styles.activeButton
+                          : styles.buttonText,
+                        Fonts.fontWeightLarge,
+                      ]}
+                    >
+                      {ele.subject}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+            </View>
+          )}
         </ScrollView>
         <View
           style={{
@@ -310,6 +315,15 @@ const ChapterWisePreparation = () => {
               borderRadius: 8,
               fontSize: 20,
             }}
+            clearButtonMode="while-editing"
+            clearIcon={() =>
+              searchText ? (
+                <Cross name="close" color={"gray"} size={20} />
+              ) : (
+                <></>
+              )
+            }
+            selectionColor={Colors.buttonTextColor}
           />
         </View>
         {loading ? (
