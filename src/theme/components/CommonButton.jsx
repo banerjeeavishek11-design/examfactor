@@ -19,13 +19,16 @@ const CommonButton = ({
   concepts,
   conceptsColor,
   subTitleFontFamily,
-  borderColor,
+  index,
+  selectedIndex
 }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
+  const borderColor = index === selectedIndex ? { borderColor: '#27D4FA', borderWidth: 1 } : {};
   return (
     <TouchableOpacity
       style={[
-        Common.button.commonButton
+        Common.button.commonButton,
+        borderColor
       ]}
       onPress={onPress}
     >

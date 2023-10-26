@@ -4,6 +4,7 @@ import { DrawerContentScrollView } from "@react-navigation/drawer";
 import { DrawerActions } from "@react-navigation/native";
 import { useTheme } from "../../hooks";
 import { Colors, Opacity } from "../../theme/Variables";
+import LinearGradient from "react-native-linear-gradient";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { TouchableOpacity } from "react-native-gesture-handler";
@@ -418,7 +419,9 @@ const SidebarUnAuthed = (props) => {
                 </Text>
               </View>
               <View style={{ width: "40%", marginTop: "3%" }}>
-                <TouchableOpacity  onPress={()=>setCoinRedemptionBottomSheetVisible(true)}>
+                <TouchableOpacity
+                  onPress={() => setCoinRedemptionBottomSheetVisible(true)}
+                >
                   <PrimaryGradient styleProp={[styles.button]}>
                     <Text
                       style={[
@@ -435,7 +438,8 @@ const SidebarUnAuthed = (props) => {
             </View>
           </View>
         </View> */}
-        {/* <View style={[{ marginTop: "5%" }]}>
+
+        <View style={{ marginTop: "3%" }}>
           <TouchableOpacity
             onPress={() => setreferAndEarnBottomsheetVisible(true)}
           >
@@ -470,9 +474,9 @@ const SidebarUnAuthed = (props) => {
               </Text>
             </LinearGradient>
           </TouchableOpacity>
-        </View> */}
+        </View>
 
-        {/* <Text
+        <Text
           style={[
             Fonts.fontWeightTiny,
             Fonts.fontWeightLarge,
@@ -480,7 +484,7 @@ const SidebarUnAuthed = (props) => {
           ]}
         >
           HELP & SUPPORT
-        </Text> */}
+        </Text>
 
         <TouchableOpacity
           style={[

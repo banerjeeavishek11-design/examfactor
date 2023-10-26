@@ -229,10 +229,10 @@ const styles = StyleSheet.create({
   },
   bottomSheetContent: {
     height: 300,
-    // borderTopWidth: 1,
-    // borderTopColor: Colors.white,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
+    borderTopWidth: 2,
+    borderColor: Colors.textGray,
   },
   center: {
     display: "flex",

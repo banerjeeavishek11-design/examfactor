@@ -627,7 +627,7 @@ const SubjectInsights = () => {
                 icon={
                   <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
                 }
-                titleColor={Colors.white}
+                titleColor={Colors.textGray}
                 onPress={goToBookMarkQuestionscreen}
                 // subTitleColor={Colors.buttonTextColor}
               />
@@ -685,7 +685,7 @@ const styles = StyleSheet.create({
   horizontalLine: {
     width: "100%",
     height: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor:Colors.textGray,
     marginTop: "3%",
   },
   timeSpentCard: {

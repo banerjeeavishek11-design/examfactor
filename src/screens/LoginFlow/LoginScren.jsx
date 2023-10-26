@@ -131,7 +131,7 @@ const Loginscreen = () => {
         </View>
       ) : (
         <View style={[{ padding: "6%", paddingTop: "4%" }]}>
-          <ScrollView>
+          {/* <ScrollView> */}
             {/* <Image
               style={{ width: 140, height: 113 }}
               source={Images.logo}
@@ -624,7 +624,7 @@ const Loginscreen = () => {
                 </PrimaryGradient>
               </TouchableOpacity>
             </View>
-          </ScrollView>
+          {/* </ScrollView> */}
         </View>
       )}
       <TermsAndConditions

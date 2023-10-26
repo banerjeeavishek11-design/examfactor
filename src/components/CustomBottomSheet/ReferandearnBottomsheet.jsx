@@ -109,7 +109,7 @@ const ReferandearnBottomsheet = (props) => {
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightTiny,
-                      { color: Colors.white },
+                      { color: Colors.textGray },
                     ]}
                   >
                     Coins earned
@@ -118,7 +118,7 @@ const ReferandearnBottomsheet = (props) => {
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightTiny,
-                      { color: Colors.white },
+                      { color: Colors.textGray },
                     ]}
                   >
                     300
@@ -144,7 +144,7 @@ const ReferandearnBottomsheet = (props) => {
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightTiny,
-                      { color: Colors.white },
+                      { color: Colors.textGray },
                     ]}
                   >
                     Referrals
@@ -153,7 +153,7 @@ const ReferandearnBottomsheet = (props) => {
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightTiny,
-                      { color: Colors.white },
+                      { color: Colors.textGray },
                     ]}
                   >
                     3
@@ -250,6 +250,8 @@ const styles = StyleSheet.create({
     height: 350,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
+    borderTopWidth: 2,
+    borderColor: Colors.textGray,
   },
   center: {
     display: "flex",
@@ -269,7 +271,7 @@ const styles = StyleSheet.create({
     left: 18,
     right: 18,
     borderBottomWidth: 1,
-    borderBottomColor: "white",
+    borderBottomColor: Colors.textGray,
   },
   button: {
     backgroundColor: Colors.buttonBackgroundColor,

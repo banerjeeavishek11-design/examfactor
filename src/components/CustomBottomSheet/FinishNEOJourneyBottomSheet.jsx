@@ -422,6 +422,8 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     paddingBottom: "10%",
+    borderTopWidth: 2,
+    borderColor: Colors.textGray,
   },
   center: {
     display: "flex",

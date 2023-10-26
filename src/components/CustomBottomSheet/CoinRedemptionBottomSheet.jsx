@@ -103,7 +103,7 @@ const CoinRedemptionBottomsheet = (props) => {
             >
               <View>
                 <CommonButton
-                  title={"Buy Assessments"}
+                  title={"Buy Test"}
                   // onPress={() => }
                   onPress={openAssessmentScreen}
                   icon={
@@ -114,7 +114,7 @@ const CoinRedemptionBottomsheet = (props) => {
               </View>
               <View>
                 <CommonButton
-                  title={"Subscribe to practice module"}
+                  title={"Subscribe to practice tools"}
                   onPress={openMakePaymentBottomSheet}
                   icon={
                     <Rightarrow name="arrowright" color={"#27D4FA"} size={20} />
@@ -151,6 +151,8 @@ const styles = StyleSheet.create({
     height: 250,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
+    borderTopWidth: 2,
+    borderColor: Colors.textGray,
   },
   center: {
     display: "flex",

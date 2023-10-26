@@ -104,6 +104,7 @@ const ReferandearnBottomsheet = (props) => {
   const setChangesGoal = async (chooseGoal, i) => {
     setGetIndex(i);
     setSelectedGoalAfterConfirmation(createPayloadForSetGoal(chooseGoal));
+    console.log('chooseGoal',i)
   };
 
   const getStudentSelectedGoal = async () => {
@@ -217,6 +218,8 @@ const ReferandearnBottomsheet = (props) => {
                       <CommonButton
                         title={item.displayValue}
                         titleColor={Colors.white}
+                        index={i}
+                        selectedIndex={getIndex}
                         onPress={() =>
                           setChangesGoal(
                             {
@@ -294,6 +297,8 @@ const styles = StyleSheet.create({
     height: "auto",
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
+    borderTopWidth: 2,
+    borderColor: Colors.textGray,
   },
   center: {
     display: "flex",

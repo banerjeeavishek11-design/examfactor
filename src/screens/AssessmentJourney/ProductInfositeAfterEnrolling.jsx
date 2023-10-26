@@ -166,7 +166,6 @@ const ProductInfositeAfterEnrolling = () => {
   });
   console.log("filteredInprogressAssessments", filteredInprogressAssessments);
 
-
   const filteredCompletedAssessments = allIndiaMockData?.filter((ele) => {
     const assessmentState = mockDetails[0]?.assessmentsState[ele.assessmentId];
     return assessmentState && assessmentState.state === "COMPLETED";
@@ -243,7 +242,7 @@ const ProductInfositeAfterEnrolling = () => {
               </View>
             </View>
 
-            <ScrollView showsVerticalScrollIndicator={false}>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom:'25%'}}>
               {productInfo.imageUrl ? (
                 <Image
                   style={{ width: "100%", height: 140, borderRadius: 6 }}
@@ -611,7 +610,7 @@ const ProductInfositeAfterEnrolling = () => {
               //     Blank Screen
               //   </Text>
               // ) :
-              null}
+              null} 
             </ScrollView>
           </View>
         )}

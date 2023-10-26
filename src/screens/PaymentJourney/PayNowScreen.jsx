@@ -19,9 +19,11 @@ const PayNowScreen = () => {
   const [isChecked, setIsChecked] = useState(false);
   const [paymentModal, setPaymentModal] = useState(false);
   const [couponDiscount, setCouponDiscount] = useState(0);
-  const { keyFeature, coupons, price, productId } = useRoute().params;
+  const { keyFeature, coupons, price, productId, month } = useRoute().params;
   const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
+
+  console.log("month", month);
   useEffect(() => {
     if (selectedCoupon) {
       setCouponDiscount(selectedCoupon.discountValue.maximumDiscountedAmount);
@@ -194,15 +196,27 @@ const PayNowScreen = () => {
               Layout.alignItemsCenter,
             ]}
           >
-            <Text
-              style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                { color: Colors.white, opacity: Opacity.opacity },
-              ]}
-            >
-              ₹ {price ? price : 0}
-            </Text>
+            <View>
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                ₹ {price ? price : 0}
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                {month} months
+              </Text>
+            </View>
+
             <TouchableOpacity onPress={handleSwitchPlan}>
               <Text
                 style={[

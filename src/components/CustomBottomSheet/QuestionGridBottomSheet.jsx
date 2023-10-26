@@ -618,6 +618,8 @@ const styles = StyleSheet.create({
     height: 450,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
+    borderTopWidth: 2,
+    borderColor: Colors.textGray,
   },
   scrollContentContainer: {
     flexGrow: 1,

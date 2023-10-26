@@ -50,7 +50,7 @@ const AssessmentInsights = () => {
                   { color: Colors.streakTextColor, marginLeft: "3%" },
                 ]}
               >
-                Assessment Insights
+                Test Insights
               </Text>
             </View>
           </TouchableOpacity>
@@ -65,7 +65,7 @@ const AssessmentInsights = () => {
               { color: Colors.white, opacity: Opacity.opacity },
             ]}
           >
-            {/* {mySubjectInsight?.productName} */} The Beginner Mathematics Kit
+            {/* {mySubjectInsight?.productName} */}
           </Text>
           {mySubjectInsight?.map((ele, index) => (
             <View

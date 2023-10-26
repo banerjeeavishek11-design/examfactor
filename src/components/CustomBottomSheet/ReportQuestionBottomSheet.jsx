@@ -251,6 +251,8 @@ const styles = StyleSheet.create({
     height: 500,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
+    borderTopWidth: 2,
+    borderColor: Colors.textGray,
   },
   center: {
     display: "flex",

@@ -115,6 +115,7 @@ const MakePaymentBottomSheet = (props) => {
         coupons: planOptions[selectedPlan].coupons,
         price: planOptions[selectedPlan].price,
         productId: planOptions[selectedPlan].id,
+        month: planOptions[selectedPlan].months,
       });
       handleSlideDown();
     }
@@ -171,7 +172,10 @@ const MakePaymentBottomSheet = (props) => {
               </View>
             ) : (
               <>
-                <ScrollView>
+                <ScrollView
+                  showsVerticalScrollIndicator={false}
+                  showsHorizontalScrollIndicator={false}
+                >
                   <View style={styles.center}>
                     <TouchableOpacity
                       style={styles.slideIndicator}
@@ -321,6 +325,8 @@ const styles = StyleSheet.create({
     height: 600,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
+    borderTopWidth: 2,
+    borderColor: Colors.textGray,
   },
   center: {
     display: "flex",

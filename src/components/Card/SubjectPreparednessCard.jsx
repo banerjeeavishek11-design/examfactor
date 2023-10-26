@@ -38,15 +38,27 @@ const SubjectPreparednessCard = ({ item }) => {
       </View>
       <Progressbar percentage={item ? item.completionPercentage : null} />
       <TouchableOpacity style={{ top: "-12%" }} onPress={handleImproveScore}>
-        <Text
-          style={[
-            Fonts.fontSizeTiny,
-            Fonts.fontWeightLarge,
-            { color: Colors.buttonTextColor },
-          ]}
-        >
-          IMPROVE YOUR SCORE
-        </Text>
+        {item.achievableScore === 0 ? (
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              { color: Colors.buttonTextColor },
+            ]}
+          >
+            CHECK YOUR SCORE
+          </Text>
+        ) : (
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              { color: Colors.buttonTextColor },
+            ]}
+          >
+            IMPROVE YOUR SCORE
+          </Text>
+        )}
       </TouchableOpacity>
     </View>
   );
