@@ -25,6 +25,8 @@ import {
 } from "../../services/subjectPreparednessService";
 import { bookMarkedQuestionsList } from "../../services/bookmarkService";
 import { mySubjectInsightDetails } from "../../services/mySubjectInsightsService";
+import Feather from "react-native-vector-icons/Feather";
+import { formatSecond2 } from "../../utils/date-time-utility";
 
 const SubjectInsights = () => {
   const progressPercentage = 60;
@@ -43,7 +45,12 @@ const SubjectInsights = () => {
     useState();
   const [isLoading, setIsLoading] = useState(true);
   const [mySubjectInsight, setMySubjectInsight] = useState();
-  const [subjectCodeForGetBookmarkData,setSubjectCodeForGetBookmarkData] = useState()
+  const [subjectCodeForGetBookmarkData, setSubjectCodeForGetBookmarkData] =
+    useState();
+  const [maxTime, setMaxTime] = useState(1000);
+  const [thisWeek, setThisWeek] = useState(564);
+  const [lastWeek, setLastWeek] = useState(675);
+  const [peers, setPeers] = useState(1000);
 
   useEffect(() => {
     goToSubjectInsightsScreen();
@@ -63,8 +70,10 @@ const SubjectInsights = () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await subjectPreparednessList(accessToken)
       .then((res) => {
-        let displaySequenceData = res.data.sort((a, b) => a.displaySeq - b.displaySeq);
-        console.log('subject',res.data)
+        let displaySequenceData = res.data.sort(
+          (a, b) => a.displaySeq - b.displaySeq
+        );
+        console.log("subject", res.data);
         setSubjectData(displaySequenceData);
         setIsLoading(false);
       })
@@ -79,7 +88,7 @@ const SubjectInsights = () => {
     setSelectedSubject(subject);
     getSubjectInsightsDetails(subject?.subjectCode);
     getBookmarkQuestions(subject?.subjectCode);
-    setSubjectCodeForGetBookmarkData(subject?.subjectCode)
+    setSubjectCodeForGetBookmarkData(subject?.subjectCode);
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {
@@ -108,11 +117,13 @@ const SubjectInsights = () => {
     navigation.navigate("NEOInsights");
   };
   const goToAssessmentInsightsScreen = async () => {
-    const accessToken = await AsyncStorage.getItem("accessToken")
+    const accessToken = await AsyncStorage.getItem("accessToken");
     await mySubjectInsightDetails(accessToken, selectedSubject?.subjectCode)
       .then((res) => {
         setMySubjectInsight(res.data);
-        navigation.navigate("AssessmentInsights",{mySubjectInsight:res.data});
+        navigation.navigate("AssessmentInsights", {
+          mySubjectInsight: res.data,
+        });
       })
       .catch((error) => {
         console.log("error", error);
@@ -133,9 +144,12 @@ const SubjectInsights = () => {
 
   const goToBookMarkQuestionscreen = () => {
     navigation.navigate("BookmarkedQuestions", {
-      subjectCodeForGetBookmarkData
-      
+      subjectCodeForGetBookmarkData,
     });
+  };
+
+  const findTimePercent = (seconds) => {
+    return Math.floor((seconds / maxTime) * 100);
   };
 
   return (
@@ -226,309 +240,315 @@ const SubjectInsights = () => {
 
           <ScrollView>
             <View style={[Layout.paddingForFullScreen]}>
-              {/* <View
-            style={[
-              styles.subjectAchiveScoreView,
-              Layout.fullWidth,
-              { height: 300 },
-            ]}
-          >
-            <Text
-              style={[
-                Fonts.fontSizeLarge,
-                Fonts.fontSizeExtraSmall,
-                { color: Colors.white, marginTop: "5%" },
-              ]}
-            >
-              {getSubjectDetailsAfterClick?.subject || ""}
-            </Text>
-            <View style={{ marginTop: "3%" }}>
-              <Concentrix
-                scorePercentage={
-                  getSubjectDetailsAfterClick?.achievableScore || "0"
-                }
-              />
-            </View>
-            <Progressbar
-              percentage={
-                getSubjectDetailsAfterClick?.completionPercentage || "0"
-              }
-            />
-            <TouchableOpacity style={{ top: "-100%" }}>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.buttonTextColor },
-                ]}
-              >
-                IMPROVE YOUR SCORE
-              </Text>
-            </TouchableOpacity>
-          </View> */}
-
               <SubjectPreparednessCard item={getSubjectDetailsAfterClick} />
-
-              {/* <View
-            style={[
-              Layout.display,
-              Layout.row,
-              Layout.justifyContentBetween,
-              Layout.alignItemsCenter,
-              { marginTop: "4%" },
-            ]}
-          >
-            <Text
-              style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                { color: Colors.white, opacity: Opacity.opacity },
-              ]}
-            >
-              NEO INSIGHTS
-            </Text>
-            <TouchableOpacity onPress={goToNEOInsightsScreen}>
-              <Text
-                style={[
-                  Fonts.fontWeightTiny,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.buttonTextColor },
-                ]}
-              >
-                SEE DETAILS
-              </Text>
-            </TouchableOpacity>
-          </View> */}
-              {/* <View
-            style={[
-              styles.totalNoOfChaptersCard,
-              Layout.fullWidth,
-              Layout.autoHeight,
-              { backgroundColor: Colors.CardBackgroundColor, padding: "4%" },
-            ]}
-          >
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                {},
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.tinyOpacity },
-                ]}
-              >
-                Number of chapters covered
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
-                24
-              </Text>
-            </View>
-            <View style={styles.horizontalLine} />
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { marginTop: "3%" },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.tinyOpacity },
-                ]}
-              >
-                Strong areas
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
-                18
-              </Text>
-            </View>
-            <View style={styles.horizontalLine} />
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { marginTop: "3%" },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.tinyOpacity },
-                ]}
-              >
-                Weak areas
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white },
-                ]}
-              >
-                06
-              </Text>
-            </View>
-          </View> */}
-              {/* <View
-            style={[
-              styles.timeSpentCard,
-              Layout.fullWidth,
-              Layout.autoHeight,
-              { backgroundColor: Colors.CardBackgroundColor, height: 200 },
-            ]}
-          >
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              Time spent
-            </Text>
-
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: "3%" },
-              ]}
-            >
-              <Feather name="arrow-down" color={"#FFAB48"} size={18} />
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  {
-                    color: Colors.lastWeekProgressBarColor,
-                    top: 2,
-                    marginLeft: "1%",
-                  },
-                ]}
-              >
-                44% down from previous week
-              </Text>
-            </View>
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: "3%" },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                This week
-              </Text>
-              <View style={styles.timeLine1} />
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, marginLeft: "3%" },
-                ]}
-              >
-                2h 5m
-              </Text>
-            </View>
-
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: "3%" },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                Last week
-              </Text>
-              <View style={styles.timeLine2} />
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, marginLeft: "3%" },
-                ]}
-              >
-                1h 50m
-              </Text>
-            </View>
-
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                { marginTop: "3%" },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                Others
-              </Text>
-              <View style={styles.timeLine3} />
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, marginLeft: "3%" },
-                ]}
-              >
-                2h 15m
-              </Text>
-            </View>
-          </View> */}
               <View
                 style={[
                   Layout.display,
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "4%" },
+                  { marginTop: 20 },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  NEO INSIGHTS
+                </Text>
+                {/* <TouchableOpacity onPress={goToNEOInsightsScreen}>
+                  <Text
+                    style={[
+                      Fonts.fontWeightTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.buttonTextColor },
+                    ]}
+                  >
+                    SEE DETAILS
+                  </Text>
+                </TouchableOpacity> */}
+              </View>
+              <View
+                style={[
+                  styles.totalNoOfChaptersCard,
+                  Layout.fullWidth,
+                  Layout.autoHeight,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    padding: "4%",
+                  },
+                ]}
+              >
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    {},
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.tinyOpacity },
+                    ]}
+                  >
+                    Number of chapters covered
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    -
+                  </Text>
+                </View>
+                <View style={styles.horizontalLine} />
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "3%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.tinyOpacity },
+                    ]}
+                  >
+                    Strong areas
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    -
+                  </Text>
+                </View>
+                <View style={styles.horizontalLine} />
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "3%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.tinyOpacity },
+                    ]}
+                  >
+                    Weak areas
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    -
+                  </Text>
+                </View>
+              </View>
+              <View
+                style={[
+                  styles.timeSpentCard,
+                  Layout.fullWidth,
+                  Layout.autoHeight,
+                  { backgroundColor: Colors.CardBackgroundColor, height: 170 },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Time spent
+                </Text>
+
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { marginTop: "3%" },
+                  ]}
+                >
+                  <Feather name="arrow-down" color={"#FFAB48"} size={18} />
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.lastWeekProgressBarColor,
+                        top: 2,
+                        marginLeft: "1%",
+                      },
+                    ]}
+                  >
+                    44% down from previous week
+                  </Text>
+                </View>
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { marginTop: "3%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    This week
+                  </Text>
+                  <View
+                    style={{
+                      marginLeft: "4%",
+                      width: "60%",
+                      flexDirection: "row",
+                      alignItems: "center",
+                    }}
+                  >
+                    <View
+                      style={[
+                        styles.timeLine1,
+                        { width: `${findTimePercent(thisWeek)}%` },
+                      ]}
+                    />
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, marginLeft: "3%" },
+                      ]}
+                    >
+                      {formatSecond2(thisWeek)}
+                    </Text>
+                  </View>
+                </View>
+
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { marginTop: "3%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Last week
+                  </Text>
+                  <View
+                    style={{
+                      marginLeft: "4%",
+                      width: "60%",
+                      flexDirection: "row",
+                      alignItems: "center",
+                    }}
+                  >
+                    <View
+                      style={[
+                        styles.timeLine2,
+                        { width: `${findTimePercent(lastWeek)}%` },
+                      ]}
+                    />
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, marginLeft: "3%" },
+                      ]}
+                    >
+                      {formatSecond2(lastWeek)}
+                    </Text>
+                  </View>
+                </View>
+
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { marginTop: "3%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Peers
+                  </Text>
+                  <View
+                    style={{
+                      marginLeft: "13%",
+                      width: "60%",
+                      flexDirection: "row",
+                      alignItems: "center",
+                    }}
+                  >
+                    <View
+                      style={[
+                        styles.timeLine3,
+                        { width: `${findTimePercent(peers)}%` },
+                      ]}
+                    />
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        {
+                          color: Colors.white,
+                          marginLeft: "3%",
+                        },
+                      ]}
+                    >
+                      {formatSecond2(peers)}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+              <View
+                style={[
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: 20 },
                 ]}
               >
                 <Text
@@ -694,25 +714,19 @@ const styles = StyleSheet.create({
     padding: "4%",
   },
   timeLine1: {
-    width: "50%",
     height: 8,
     backgroundColor: Colors.thisWeekProgressbarColor,
     borderRadius: 6,
-    marginLeft: "4%",
   },
   timeLine2: {
-    width: "40%",
     height: 8,
     backgroundColor: Colors.lastWeekProgressBarColor,
     borderRadius: 6,
-    marginLeft: "4%",
   },
   timeLine3: {
-    width: "60%",
     height: 8,
     backgroundColor: Colors.othersProgressbarColor,
     borderRadius: 6,
-    marginLeft: "11%",
   },
   assessmentInsightCard: {
     marginTop: "4%",

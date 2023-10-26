@@ -30,7 +30,7 @@ const LandingPractice = () => {
   };
 
   const handleStartChapterWise = () => {
-    webengage.track("ChapterWise", { clicked: true });
+    // webengage.track("ChapterWise", { clicked: true });
     navigation.navigate("ChapterWisePreparation");
   };
 
