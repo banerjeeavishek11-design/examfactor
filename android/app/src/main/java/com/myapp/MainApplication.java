@@ -56,7 +56,7 @@ public class MainApplication extends Application implements ReactApplication {
   public void onCreate() {
     super.onCreate();
     WebEngageConfig webEngageConfig = new WebEngageConfig.Builder()
-        .setWebEngageKey("d3a49bb6")
+        .setWebEngageKey("in~d3a49bb6")
         .setDebugMode(true) // only in development mode
         .build();
     registerActivityLifecycleCallbacks(new WebEngageActivityLifeCycleCallbacks(this, webEngageConfig));
