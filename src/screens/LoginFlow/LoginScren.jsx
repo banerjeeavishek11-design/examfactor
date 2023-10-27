@@ -18,11 +18,14 @@ import { TextInput } from "react-native-gesture-handler";
 import { authorize } from "react-native-app-auth";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useForm, Controller } from "react-hook-form";
-import { Brand, PrimaryGradient,TermsAndConditions } from "../../components";
+import { Brand, PrimaryGradient, TermsAndConditions } from "../../components";
 import { useSelector, useDispatch } from "react-redux";
 // import { ReferandearnBottomsheet, ResendOTPBotomSheet } from '../../components';
 import { getStudentSelectedGoalByToken } from "../../services/studentSelectedGoalService";
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
+import WebEngage from "react-native-webengage";
+
+var webengage = new WebEngage();
 
 const Loginscreen = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -31,7 +34,7 @@ const Loginscreen = () => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-  console.log('selectedGoalsfromLogin',selectedGoals)
+  console.log("selectedGoalsfromLogin", selectedGoals);
   const [isChecked, setIsChecked] = useState(true);
   const [loginMode, setLoginMode] = useState("UserName and Password");
   const [isLoading, setIsLoading] = useState(false);
@@ -39,7 +42,7 @@ const Loginscreen = () => {
     React.useState(false);
   const [resendOTPBottomSheetVisible, setResendOTPBottomSheetVisible] =
     React.useState(false);
-    const [modalVisible, setModalVisible] = React.useState(false);
+  const [modalVisible, setModalVisible] = React.useState(false);
   const {
     control,
     handleSubmit,
@@ -64,6 +67,7 @@ const Loginscreen = () => {
     try {
       const result = await authorize(config);
       // console.log("result", result);
+
       await AsyncStorage.setItem("accessToken", result.accessToken);
       await AsyncStorage.setItem("idToken", result.idToken)
         .then(() => {
@@ -99,6 +103,7 @@ const Loginscreen = () => {
       const studentId = selectedGoalsByStudent.data.studentId;
       await AsyncStorage.setItem("studentId", studentId);
       console.log("studentId stored in AsyncStorage:", studentId);
+      webengage.user.login(studentId);
       if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
         const subjects =
           selectedGoalsByStudent.data.selectedGoals[0].exams[0].subjects;
@@ -127,7 +132,10 @@ const Loginscreen = () => {
       {/* <ScrollView contentContainerStyle={{ flexGrow: 2, justifyContent: 'space-between',flex:1 }}> */}
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor}/>
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
         </View>
       ) : (
         <View style={[{ padding: "6%", paddingTop: "4%" }]}>
@@ -554,7 +562,10 @@ const Loginscreen = () => {
               >
                 By logging in, you agree to
               </Text>
-              <TouchableOpacity style={{ marginLeft: "2%" }}  onPress={() => setModalVisible(true)}>
+              <TouchableOpacity
+                style={{ marginLeft: "2%" }}
+                onPress={() => setModalVisible(true)}
+              >
                 <Text
                   style={[
                     Fonts.fontSizeSmall,

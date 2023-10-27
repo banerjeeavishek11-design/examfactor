@@ -9,6 +9,9 @@ import AntDesign from "react-native-vector-icons/AntDesign";
 import BottomTabNavigator from "../../navigators/TabNavigator/BottomTabNavigator";
 import LinearGradient from "react-native-linear-gradient";
 import { ChangeYourCategoryBottomSheet } from "../../components";
+import WebEngage from "react-native-webengage";
+
+var webengage = new WebEngage();
 
 const LandingPractice = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -24,6 +27,11 @@ const LandingPractice = () => {
 
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
+  };
+
+  const handleStartChapterWise = () => {
+    // webengage.track("ChapterWise", { clicked: true });
+    navigation.navigate("ChapterWisePreparation");
   };
 
   return (
@@ -204,7 +212,7 @@ const LandingPractice = () => {
                 Layout.paddingForCard,
                 { backgroundColor: Colors.CardBackgroundColor },
               ]}
-              onPress={() => navigation.navigate("ChapterWisePreparation")}
+              onPress={handleStartChapterWise}
             >
               <Text
                 style={[
