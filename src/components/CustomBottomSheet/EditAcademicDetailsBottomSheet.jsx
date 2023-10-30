@@ -90,10 +90,10 @@ const EditProfileDetailsBottomSheet = (props) => {
   useEffect(() => {
     if (profile) {
       setFormValues({
-        school: profile.academic.school || "",
-        coachingClass: profile.academic.coachingClass || "",
+        school: profile.academic?.school || "",
+        coachingClass: profile.academic?.coachingClass || "",
         targetYear: selectedTargetYear || "",
-        currentGrade: profile.academic.currentGrade || "",
+        currentGrade: profile.academic?.currentGrade || "",
       });
     }
   }, [profile]);
@@ -117,7 +117,7 @@ const EditProfileDetailsBottomSheet = (props) => {
               onPress={handleSlideDown}
               style={{ position: "absolute", top: -35, left: "98%" }}
             >
-              <AntDesign name="close" size={24} color="white" />
+              <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity

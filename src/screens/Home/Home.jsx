@@ -38,7 +38,10 @@ import { getDayStreak } from "../../services/streakService";
 import { useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
 import { subjectPreparednessList } from "../../services/subjectPreparednessService";
-import { notifyMessage } from "../../utils/error-toast-API";
+import {
+  notifyMessage,
+  notifyWarningMessage,
+} from "../../utils/error-toast-API";
 import { getAssessmentsData } from "../../services/assessmentService";
 import { getSocialProofText } from "../../services/studentService";
 
@@ -86,6 +89,7 @@ const Home = () => {
   const [subjectData, setSubjectData] = React.useState([]);
   // const [assessmentIdForScholarShipTest,setAssessmentIdForScholarShipTest] = useState()
   const [assessmentId, setAssessmentId] = useState();
+  const [isCodeCopied, setIsCodeCopied] = useState(false);
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
@@ -127,7 +131,6 @@ const Home = () => {
     `${socialProofText?.subscriptionPurchased} learners bought subscriptions`,
     `${socialProofText?.testAttempted} learners took a test today`,
   ];
-
 
   useEffect(() => {
     const getAssessments = async () => {
@@ -295,6 +298,14 @@ const Home = () => {
 
   const openMakePaymentBottomSheet = () => {
     setmakePaymentBottomSheetVisible(true);
+  };
+
+  const handleCopyCode = (code) => {
+    setIsCodeCopied(true);
+    setTimeout(() => {
+      setIsCodeCopied(false);
+    }, 3000);
+    console.log(code);
   };
 
   return (
@@ -828,9 +839,7 @@ const Home = () => {
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             {couponsDetails.map((item, i) => (
               <View style={styles.offersCard} key={i}>
-                <TouchableOpacity
-                  onPress={() => goToCouponsDetailsScreen(item.code)}
-                >
+                <View onPress={() => goToCouponsDetailsScreen(item.code)}>
                   {/* <View style={[styles.offersSmallCard, Layout.autoWidth]}>
                     <Text
                       style={[
@@ -878,10 +887,20 @@ const Home = () => {
                           >
                             {item.code}
                           </Text>
-                          <Image
-                            source={require("../../theme/assets/images/copy.png")}
-                            style={{ width: 20, height: 20, marginRight: "2%" }}
-                          />
+                          <TouchableOpacity
+                            onPress={() => handleCopyCode(item.code)}
+                          >
+                            <Image
+                              source={require("../../theme/assets/images/copy.png")}
+                              style={{
+                                width: 20,
+                                height: 20,
+                                marginRight: "2%",
+                              }}
+                            />
+                          </TouchableOpacity>
+                          {isCodeCopied &&
+                            notifyWarningMessage("Code Copied!!!")}
                         </View>
                         <View style={{ width: "85%", marginTop: "3%" }}>
                           <Text
@@ -899,7 +918,7 @@ const Home = () => {
                       </View>
                     </View>
                   </LinearGradient>
-                </TouchableOpacity>
+                </View>
               </View>
             ))}
           </ScrollView>

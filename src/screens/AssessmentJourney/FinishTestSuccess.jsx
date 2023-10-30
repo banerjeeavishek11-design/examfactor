@@ -41,6 +41,7 @@ const FinishTestSuccess = () => {
   );
 
   const goToReportScreen = async () => {
+    // navigation.navigate("ReportScreen", { totalTime,timeSpentForEachQuestion,getSubmittedData });
     const accessToken = await AsyncStorage.getItem("accessToken");
     let sumbmitId = getSubmittedData.id;
     await getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
@@ -65,6 +66,7 @@ const FinishTestSuccess = () => {
         }
       });
   };
+
   return (
     <View style={[Layout.container, { flex: 1 }]}>
       {isLoading ? (

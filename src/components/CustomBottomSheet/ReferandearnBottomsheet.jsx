@@ -13,6 +13,7 @@ import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
+import { notifyWarningMessage } from "../../utils/error-toast-API/";
 // import Clipboard from '@react-native-clipboard/clipboard';
 
 const ReferandearnBottomsheet = (props) => {
@@ -56,7 +57,7 @@ const ReferandearnBottomsheet = (props) => {
               onPress={handleSlideDown}
               style={{ position: "absolute", top: -35, left: "98%" }}
             >
-              <AntDesign name="close" size={24} color="white" />
+              <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
@@ -205,15 +206,15 @@ const ReferandearnBottomsheet = (props) => {
                   </PrimaryGradient>
                 </TouchableOpacity>
               </View>
-              {isCodeCopied && (
-                <Text
-                  style={{ color: Colors.buttonBackgroundColor, marginTop: 10 }}
-                >
-                  Code copied!
-                </Text>
-              )}
+              {isCodeCopied &&
+                // <Text
+                //   style={{ color: Colors.buttonBackgroundColor, marginTop: 10 }}
+                // >
+                //   Code copied!
+                // </Text>
+                notifyWarningMessage("Code Copied!!!")}
             </View>
-            <View style={{ flex: 1, justifyContent: "flex-end" }}>
+            {/* <View style={{ flex: 1, justifyContent: "flex-end" }}>
               <TouchableOpacity>
                 <PrimaryGradient styleProp={[styles.button]}>
                   <Text
@@ -227,7 +228,7 @@ const ReferandearnBottomsheet = (props) => {
                   </Text>
                 </PrimaryGradient>
               </TouchableOpacity>
-            </View>
+            </View> */}
           </View>
         </View>
       </Modal>
@@ -247,7 +248,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    height: 350,
+    minHeight: 350,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,

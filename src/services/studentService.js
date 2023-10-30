@@ -37,8 +37,9 @@ export const assessmentSubmit = async (token, submittedId,submitBody) => {
 };
 
 
-export const getViewReportByAssessmentSubmitId = async (token, submittedId) => {
-  return await axios.get(`${studentService}/v1/my-assessments/${submittedId}`, {
+export const getViewReportByAssessmentSubmitId = async (token, sumbmitId) => {
+  console.log('submittedId',sumbmitId)
+  return await axios.get(`${studentService}/v1/my-assessments/${sumbmitId}`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,

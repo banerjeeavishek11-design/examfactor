@@ -19,11 +19,10 @@ const CommonButton = ({
   concepts,
   conceptsColor,
   subTitleFontFamily,
-  index,
-  selectedIndex
+  hasBorder
 }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
-  const borderColor = index === selectedIndex ? { borderColor: '#27D4FA', borderWidth: 1 } : {};
+  const borderColor = hasBorder ? { borderColor: 'blue', borderWidth: 1 } : '';
   return (
     <TouchableOpacity
       style={[

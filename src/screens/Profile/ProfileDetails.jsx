@@ -426,7 +426,7 @@ const ProfileDetails = () => {
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightLarge,
                   {
-                    color: Colors.white,
+                    color: Colors.streakTextColor,
                     marginTop: "2%",
                     // opacity: Opacity.opacity,
                   },
@@ -760,7 +760,7 @@ const ProfileDetails = () => {
                         { color: Colors.white, textAlign: "right" },
                       ]}
                     >
-                      {profile?.academic.school || "--"}
+                      {profile?.academic?.school || "--"}
                     </Text>
                   </View>
                 </View>
@@ -790,7 +790,7 @@ const ProfileDetails = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {profile?.academic.coachingClass || "--"}
+                    {profile?.academic?.coachingClass || "--"}
                   </Text>
                 </View>
                 <Divider style={{ marginTop: "4%" }} />
@@ -819,7 +819,7 @@ const ProfileDetails = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {profile?.academic.targetYear || "--"}
+                    {profile?.academic?.targetYear || "--"}
                   </Text>
                 </View>
                 <Divider style={{ marginTop: "4%" }} />
@@ -848,7 +848,7 @@ const ProfileDetails = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {profile?.academic.currentGrade || "--"}
+                    {profile?.academic?.currentGrade || "--"}
                   </Text>
                 </View>
               </View>

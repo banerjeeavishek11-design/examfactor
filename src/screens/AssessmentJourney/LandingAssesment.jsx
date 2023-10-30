@@ -1018,6 +1018,8 @@ const LandingAssesment = () => {
   const [refreshing, setRefreshing] = React.useState(false);
   const [filteredRecommendedProducts, setFilteredRecommendedProducts] =
     useState([]);
+    const [isInitialLoad, setIsInitialLoad] = useState(true);
+
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
@@ -1025,8 +1027,6 @@ const LandingAssesment = () => {
       setRefreshing(false);
     }, 2000);
   }, []);
-
-  useEffect(() => {}, [filterData]);
 
   let params = {
     active: true,
@@ -1112,7 +1112,15 @@ const LandingAssesment = () => {
     };
     fetchData();
     createFilterList();
+    // handleButtonPress(0, filterData[0]);
   }, [selectedGoals]);
+
+  // useEffect(() => {}, [filterData]);
+  // useEffect(() => {
+  //   if (filterData.length > 0) {
+  //     handleButtonPress(0, filterData[0]);
+  //   }
+  // }, [filterData]);
 
   const createFilterList = () => {
     let allSubjectList = selectedGoals[0].exams[0].subjects.map((ele) => {
@@ -1126,7 +1134,7 @@ const LandingAssesment = () => {
     setFilterData(filterTypeList);
   };
 
-  const handleButtonPress = (index, element) => {
+  const handleButtonPress = (index, element,) => {
     const updatedData = [...filterData];
     updatedData.forEach((ele) => (ele.isChecked = false));
     updatedData[index].isChecked = true;
@@ -1147,6 +1155,13 @@ const LandingAssesment = () => {
       scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
     }
   };
+
+  useEffect(() => {
+    if (isInitialLoad && filterData.length > 0) {
+      handleButtonPress(0, filterData[0]);
+      setIsInitialLoad(false);
+    }
+  }, [filterData, isInitialLoad]);
 
   return (
     <Provider>
