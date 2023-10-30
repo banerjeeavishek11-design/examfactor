@@ -275,6 +275,7 @@ const NewStory = ({ refresh }) => {
           unPressedBorderColor={
             allStoriesSeen ? "white" : Colors.othersProgressbarColor
           }
+          swipeText={" "}
           onStart={(item) => console.log(item)}
           onStorySeen={updateSeenStories}
           renderCloseComponent={({ item, onPress }) => (
