@@ -101,7 +101,7 @@ const ReportQuestionBottomSheet = (props) => {
                   onPress={handleSlideDown}
                   style={{ position: "absolute", top: -35, left: "98%" }}
                 >
-                  <AntDesign name="close" size={24} color="white" />
+                  <AntDesign name="close" size={24} color="gray" />
                 </TouchableOpacity>
                 <View style={styles.center}>
                   <TouchableOpacity

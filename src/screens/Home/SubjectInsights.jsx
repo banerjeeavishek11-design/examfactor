@@ -238,7 +238,7 @@ const SubjectInsights = () => {
             </ScrollView>
           </View>
 
-          <ScrollView>
+          <ScrollView contentContainerStyle={{paddingBottom:"35%"}}>
             <View style={[Layout.paddingForFullScreen]}>
               <SubjectPreparednessCard item={getSubjectDetailsAfterClick} />
               <View

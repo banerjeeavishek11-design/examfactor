@@ -7,6 +7,7 @@ import {
   TextInput,
   Modal,
   ActivityIndicator,
+  Alert
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { useTheme } from "../../hooks";
@@ -288,7 +289,7 @@ const Questions = (props) => {
   //saveQuestionsButton
   const saveAndNextQuestion = async (status, currentIndex) => {
     const updatedSectionQuestions = [...sectionQustions];
-    console.log("updatedSectionQuestions", updatedSectionQuestions);
+    // console.log("updatedSectionQuestions", updatedSectionQuestions);
     updatedSectionQuestions[currentQuestionIndex].status = status;
     setSectionQuestions(updatedSectionQuestions);
     if (status === "MARK_FOR_REVIEW_AND_NEXT") {
@@ -310,16 +311,33 @@ const Questions = (props) => {
         timeSpentForEachQuestion;
       setQuestionAfterAddProperty(questionAfterAddProperty);
     }
+    // if (sectionQustions.length - 1 == currentIndex) {
+    //   setFinishAssessmentBottomSheet(true);
+    // } else {
+    //   setCurrentQuestionIndex(currentIndex + 1);
+    // }
     if (sectionQustions.length - 1 == currentIndex) {
       setFinishAssessmentBottomSheet(true);
     } else {
-      setCurrentQuestionIndex(currentIndex + 1);
+      // Check if the maximum questions have been attempted, don't increment currentIndex.
+      if (currentIndex <assessmentInstruction[sectionIndex]?.maxQuestionToAttempt) { // 40 questions (0-39)
+        setCurrentQuestionIndex(currentIndex + 1);
+      } else {
+        // Display a modal indicating the maximum questions have been attempted.
+        Alert.alert('Maximum Questions Attempted', 'You have attempted the maximum number of questions.');
+        console.log('Maximum Questions Attempted', 'You have attempted the maximum number of questions.')
+      }
     }
+
     setClickedButton(status);
     setSelected({});
     resetTimer();
-    console.log("questionAfterAddProperty", questionAfterAddProperty);
   };
+
+  // console.log(
+  //   "assessmentInstruction",
+  //   assessmentInstruction[sectionIndex]?.maxQuestionToAttempt
+  // );
 
   //notAnsweredPropertyAdded
   const getSectionIndex = (index) => {

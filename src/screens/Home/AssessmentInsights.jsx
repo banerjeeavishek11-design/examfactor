@@ -58,131 +58,130 @@ const AssessmentInsights = () => {
       </View>
       <ScrollView>
         <View style={[Layout.paddingForFullScreen, { paddingTop: "2%" }]}>
-          <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              { color: Colors.white, opacity: Opacity.opacity },
-            ]}
-          >
-            {/* {mySubjectInsight?.productName} */}
-          </Text>
           {mySubjectInsight?.map((ele, index) => (
-            <View
-              key={index}
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                Layout.autoHeight,
-                {
-                  backgroundColor: Colors.black,
-                  borderRadius: 12,
-                  marginTop: "2%",
-                },
-              ]}
-            >
+            <View key={index} style={{paddingTop: "2%"}}>
               <Text
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightLarge,
-                  { color: Colors.white },
+                  { color: Colors.white, opacity: Opacity.opacity },
                 ]}
-              >
-                {ele.assessmentName || "-"}
-              </Text>
-              <Text
+              > {ele?.productName || "-"}</Text>
+              <View
                 style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, marginTop: "2%" },
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  Layout.autoHeight,
+                  {
+                    backgroundColor: Colors.black,
+                    borderRadius: 12,
+                    marginTop: "2%",
+                  },
                 ]}
               >
-                {ele.subtitle || "-"}
-              </Text>
-              <View style={styles.box}>
-                <View
+                <Text
                   style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.justifyContentBetween,
-                    { paddingHorizontal: 10, top: "4%" },
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
                   ]}
                 >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white, opacity: Opacity.opacity },
-                    ]}
-                  >
-                    {ele.content || "Accuracy Percentagessd"} 
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {ele.percentage || "-"}.00%
-                  </Text>
-                </View>
-                <View style={styles.line} />
-                <View
+                  {ele?.assessmentName || "-"}
+                </Text>
+                <Text
                   style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.justifyContentBetween,
-                    { paddingHorizontal: 10, top: "13%" },
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, marginTop: "2%" },
                   ]}
                 >
-                  <Text
+                  {ele?.subtitle || "-"}
+                </Text>
+                <View style={styles.box}>
+                  <View
                     style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white, opacity: Opacity.opacity },
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      { paddingHorizontal: 10, top: "4%" },
                     ]}
                   >
-                    Score
-                  </Text>
-                  <Text
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      {ele?.content || "Accuracy Percentagessd"}
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {ele?.percentage || "0.00"}%
+                    </Text>
+                  </View>
+                  <View style={styles.line} />
+                  <View
                     style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white },
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      { paddingHorizontal: 10, top: "13%" },
                     ]}
                   >
-                   {ele.score || "-"}/ {ele.fullMark || "-"}
-                  </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white, opacity: Opacity.opacity },
+                      ]}
+                    >
+                      Score
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {ele?.score || "0"}/ {ele.fullMark || "-"}
+                    </Text>
+                  </View>
                 </View>
+                <TouchableOpacity
+                  onPress={() => navigation.navigate("")}
+                >
+                  <View
+                    style={[
+                      Layout.row,
+                      Layout.alignItemsCenter,
+                      { marginTop: "4%" },
+                    ]}
+                  > 
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        Layout.textAlignCenter,
+                        { color: Colors.seeAllTextColor },
+                      ]}
+                    >
+                      View Complete Report{" "}
+                    </Text>
+                    <Image
+                      style={{ width: 7, height: 9 }}
+                      source={Images.assessment.seeAllArrow}
+                      resizeMode={"contain"}
+                    />
+                  </View>
+                </TouchableOpacity>
               </View>
-              <TouchableOpacity
-                onPress={() => navigation.navigate("ReportScreen")}
-              >
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { marginTop: "4%" },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      Layout.textAlignCenter,
-                      { color: Colors.seeAllTextColor },
-                    ]}
-                  >
-                    View Complete Report{" "}
-                  </Text>
-                  <Image
-                    style={{ width: 7, height: 9 }}
-                    source={Images.assessment.seeAllArrow}
-                    resizeMode={"contain"}
-                  />
-                </View>
-              </TouchableOpacity>
             </View>
           ))}
         </View>
