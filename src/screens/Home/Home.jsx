@@ -44,6 +44,9 @@ import {
 } from "../../utils/error-toast-API";
 import { getAssessmentsData } from "../../services/assessmentService";
 import { getSocialProofText } from "../../services/studentService";
+import WebEngage from "react-native-webengage";
+
+var webengage = new WebEngage();
 
 const Home = () => {
   const progressPercentage = 20;
@@ -298,6 +301,9 @@ const Home = () => {
 
   const openMakePaymentBottomSheet = () => {
     setmakePaymentBottomSheetVisible(true);
+    webengage.track("select_plan_button_clicked", {
+      select_plan_button_clicked: "clicked",
+    });
   };
 
   const handleCopyCode = (code) => {
