@@ -705,7 +705,7 @@ const styles = StyleSheet.create({
   horizontalLine: {
     width: "100%",
     height: 1,
-    backgroundColor:Colors.textGray,
+    backgroundColor: Colors.textGray,
     marginTop: "3%",
   },
   timeSpentCard: {
@@ -725,7 +725,7 @@ const styles = StyleSheet.create({
   },
   timeLine3: {
     height: 8,
-    backgroundColor: Colors.othersProgressbarColor,
+    backgroundColor: Colors.purple,
     borderRadius: 6,
   },
   assessmentInsightCard: {
