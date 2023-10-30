@@ -11,6 +11,9 @@ import { chapterProgress, topicsList } from "../../services/practiceService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSelector } from "react-redux";
 import { notifyMessage } from "../../utils/error-toast-API";
+import WebEngage from "react-native-webengage";
+
+var webengage = new WebEngage();
 
 const CurrentChapters = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -166,6 +169,12 @@ const CurrentChapters = () => {
       chapterName,
       practiceId,
       selectedTopics,
+    });
+    webengage.track("start_practice_clicked", {
+      chapter_name: chapterName,
+      course_name: subjectId,
+      course_url: "",
+      time: new Date(),
     });
   };
 

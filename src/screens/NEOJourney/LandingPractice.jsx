@@ -30,8 +30,13 @@ const LandingPractice = () => {
   };
 
   const handleStartChapterWise = () => {
-    // webengage.track("ChapterWise", { clicked: true });
+    webengage.track("practice_tools", { module_name: "chapter wise" });
     navigation.navigate("ChapterWisePreparation");
+  };
+
+  const handleStartNeoJourney = () => {
+    webengage.track("practice_tools", { module_name: "neo journey" });
+    navigation.navigate("NEOJourney");
   };
 
   return (
@@ -134,7 +139,7 @@ const LandingPractice = () => {
                 Layout.paddingForCard,
                 { backgroundColor: Colors.CardBackgroundColor },
               ]}
-              onPress={() => navigation.navigate("NEOJourney")}
+              onPress={handleStartNeoJourney}
             >
               <Text
                 style={[

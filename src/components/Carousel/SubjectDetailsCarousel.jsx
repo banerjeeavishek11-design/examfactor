@@ -155,7 +155,9 @@ import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { carouselList } from "../../services/carouselService";
 import { useTheme } from "../../hooks";
+import WebEngage from "react-native-webengage";
 
+var webengage = new WebEngage();
 const { width } = Dimensions.get("window");
 const SPACING = 3;
 const ITEM_LENGTH = width * 0.92;
@@ -209,6 +211,13 @@ const SubjectDetailsCarousel = ({ refresh }) => {
       });
   };
 
+  const bannerPress = (item) => {
+    webengage.track("banner_clicked", {
+      banner_name: item.carouselId,
+      banner_url: item.carouselUrl,
+    });
+  };
+
   return (
     <View style={styles.container}>
       <FlatList
@@ -218,16 +227,19 @@ const SubjectDetailsCarousel = ({ refresh }) => {
             <View
               style={{
                 width: ITEM_LENGTH,
-        
               }}
             >
               {item.imgMobile ? (
-                <View style={styles.itemContent}>
+                <TouchableOpacity
+                  style={styles.itemContent}
+                  onPress={() => bannerPress(item)}
+                  activeOpacity={1}
+                >
                   <Image
                     source={{ uri: item.imgMobile }}
                     style={styles.itemImage}
                   />
-                </View>
+                </TouchableOpacity>
               ) : null}
             </View>
           );

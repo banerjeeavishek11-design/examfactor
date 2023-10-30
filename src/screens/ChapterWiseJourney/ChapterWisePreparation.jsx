@@ -17,6 +17,9 @@ import { getMyPurchasedProducts } from "../../services/studentService";
 import Toast from "react-native-toast-message";
 import { notifyMessage } from "../../utils/error-toast-API";
 import Cross from "react-native-vector-icons/AntDesign";
+import WebEngage from "react-native-webengage";
+
+var webengage = new WebEngage();
 
 const ChapterWisePreparation = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
@@ -149,6 +152,11 @@ const ChapterWisePreparation = () => {
   };
 
   const handleButtonPress = (subject, index) => {
+    console.log("subject", subject);
+    webengage.track("course_selected", {
+      course_name: subject.subjectId,
+      course_url: "",
+    });
     setSelectedSubject(subject);
     const buttonWidth = 100; // Adjust this value as needed for your button width
     const scrollX = index * buttonWidth; // Calculate the position to scroll to
@@ -175,6 +183,12 @@ const ChapterWisePreparation = () => {
       unitId: chapter.unitId,
       chapterId: chapter.chapterId,
       chapterName,
+    });
+    webengage.track("assessment_initiated", {
+      chapter_name: chapterName,
+      course_name: chapter.subjectId,
+      course_url: "",
+      time: new Date(),
     });
   };
 
