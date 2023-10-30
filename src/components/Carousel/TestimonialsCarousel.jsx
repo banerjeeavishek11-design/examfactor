@@ -213,15 +213,6 @@
 //   },
 // });
 
-
-
-
-
-
-
-
-
-
 import {
   StyleSheet,
   Text,
@@ -330,7 +321,7 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
       <FlatList
         data={subjectCarouselData}
         renderItem={({ item, index }) => {
-          result = item.summary?.replace(/(<([^>]+)>)/ig, "");
+          result = item.summary?.replace(/(<([^>]+)>)/gi, "");
           return (
             <View
               style={{
@@ -354,7 +345,6 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                     display: "flex",
                     flexDirection: "row",
                     alignItems: "center",
-                    top: "-5%",
                   },
                 ]}
               >
@@ -395,7 +385,15 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                   marginTop: "3%",
                 }}
               >
-                <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightLarge,{color:Colors.white}]}>{result}</Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  {result}
+                </Text>
                 {/* <HTMLView value={item.summary} stylesheet={customStyles} /> */}
                 {/* <RenderHTML
                   source={{
@@ -470,12 +468,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "400",
     color: "white",
-    fontFamily:'Poppins-Regular'
+    fontFamily: "Poppins-Regular",
     // width:'95%'
   },
 });
-
-
-
-
-

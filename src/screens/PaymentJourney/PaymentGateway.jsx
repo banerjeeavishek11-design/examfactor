@@ -39,7 +39,7 @@ export default PaymentGateway = () => {
             </View>
           )}
           <WebView
-            scrollEnabled={false}
+            // scrollEnabled={false}
             startInLoadingState={true}
             onLoadStart={() => setLoading(true)}
             onLoad={() => setLoading(false)}

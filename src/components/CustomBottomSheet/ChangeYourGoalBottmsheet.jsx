@@ -26,6 +26,9 @@ import {
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
 import GoalChangeConfirmationBottomSheet from "./GoalChangeConfirmationBottomSheet";
 import { notifyMessage } from "../../utils/error-toast-API";
+import WebEngage from "react-native-webengage";
+
+var webengage = new WebEngage();
 
 const ReferandearnBottomsheet = (props) => {
   const {
@@ -104,7 +107,7 @@ const ReferandearnBottomsheet = (props) => {
   const setChangesGoal = async (chooseGoal, i) => {
     setGetIndex(i);
     setSelectedGoalAfterConfirmation(createPayloadForSetGoal(chooseGoal));
-    console.log('chooseGoal',i)
+    console.log("chooseGoal", chooseGoal);
   };
 
   const getStudentSelectedGoal = async () => {
@@ -134,6 +137,10 @@ const ReferandearnBottomsheet = (props) => {
         await getStudentSelectedGoal();
         setIsLoading(false);
         setchangeYourCategoryBottomsheetVisible(false);
+        webengage.track("set_your_goal_clicked", {
+          goal_name: selectedGoalAfterConfirmation.exams[0].examId,
+          page_url: "",
+        });
         // SetGoalChangeConfirmationBottomSheetVisible(false);
       } catch (error) {
         console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
