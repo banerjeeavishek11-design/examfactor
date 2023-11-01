@@ -975,7 +975,8 @@ import {
   ActivityIndicator,
   RefreshControl,
 } from "react-native";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef,} from "react";
+import { useFocusEffect } from "@react-navigation/native";
 import { Badge, Provider } from "react-native-paper";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -1018,8 +1019,6 @@ const LandingAssesment = () => {
   const [refreshing, setRefreshing] = React.useState(false);
   const [filteredRecommendedProducts, setFilteredRecommendedProducts] =
     useState([]);
-    const [isInitialLoad, setIsInitialLoad] = useState(true);
-
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
@@ -1062,65 +1061,66 @@ const LandingAssesment = () => {
     setchangeYourCategoryBottomsheetVisible(true);
   };
 
+  useFocusEffect(
+    React.useCallback(() => {
+      fetchAllProducts();
+      createFilterList();
+    }, [])
+  );
+
   useEffect(() => {
-    setIsLoading(true);
-    const fetchData = async () => {
-      try {
-        const accessToken = await AsyncStorage.getItem("accessToken");
-        const recommendedProductsResponse = await getProductsData(
-          accessToken,
-          params
-        );
-        recommendedProducts = recommendedProductsResponse.data.content;
-        const purchasedProductsResponse = await getMyPurchasedProducts(
-          accessToken
-        );
-        const purchasedProducts = purchasedProductsResponse.data;
-        let purchasedProductsAfterFilter = purchasedProducts.filter(
-          (ele) => ele.prop.product?.keyFeature === "ASSESSMENT"
-        );
-        const recommendedProductsNotPurchased = recommendedProducts.filter(
-          (recommendedProduct) => {
-            return !purchasedProductsAfterFilter.some(
-              (purchasedProduct) =>
-                purchasedProduct.prop.product?.keyFeature === "ASSESSMENT" &&
-                purchasedProduct.prop.product?.id === recommendedProduct.id
-            );
-          }
-        );
-        setAllProduct(recommendedProductsNotPurchased);
-        dispatch(showProductsData(recommendedProductsNotPurchased));
-        setStudentPurchasedProduct(purchasedProductsAfterFilter);
-        setIsLoading(false);
-        dispatch(showPurchasedProduct(purchasedProductsAfterFilter));
-      } catch (error) {
-        setAllProduct([]);
-        if (error.response && error.response.status === 401) {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Login" }],
-          });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Token Expired");
-        } else {
-          notifyMessage(
-            "Something went wrong while fetching purchased product"
-          );
-        }
-        console.log("Error:", error);
-      }
-    };
-    fetchData();
+    fetchAllProducts();
     createFilterList();
-    // handleButtonPress(0, filterData[0]);
   }, [selectedGoals]);
 
-  // useEffect(() => {}, [filterData]);
-  // useEffect(() => {
-  //   if (filterData.length > 0) {
-  //     handleButtonPress(0, filterData[0]);
-  //   }
-  // }, [filterData]);
+  const fetchAllProducts = async () => {
+    setIsLoading(true);
+    try {
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      const recommendedProductsResponse = await getProductsData(
+        accessToken,
+        params
+      );
+      recommendedProducts = recommendedProductsResponse.data.content;
+      console.log("recommendedProducts", recommendedProducts);
+      const purchasedProductsResponse = await getMyPurchasedProducts(
+        accessToken
+      );
+      const purchasedProducts = purchasedProductsResponse.data;
+      let purchasedProductsAfterFilter = purchasedProducts.filter(
+        (ele) => ele.prop.product?.keyFeature === "ASSESSMENT"
+      );
+      const recommendedProductsNotPurchased = recommendedProducts.filter(
+        (recommendedProduct) => {
+          return !purchasedProductsAfterFilter.some(
+            (purchasedProduct) =>
+              purchasedProduct.prop.product?.keyFeature === "ASSESSMENT" &&
+              purchasedProduct.prop.product?.id === recommendedProduct.id
+          );
+        }
+      );
+      setAllProduct(recommendedProductsNotPurchased);
+      setFilteredRecommendedProducts(recommendedProductsNotPurchased);
+      dispatch(showProductsData(recommendedProductsNotPurchased));
+      setStudentPurchasedProduct(purchasedProductsAfterFilter);
+      setIsLoading(false);
+      dispatch(showPurchasedProduct(purchasedProductsAfterFilter));
+    } catch (error) {
+      setIsLoading(false);
+      setAllProduct([]);
+      if (error.response && error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Token Expired");
+      } else {
+        notifyMessage("Something went wrong while fetching purchased product");
+      }
+      console.log("Error:", error);
+    }
+  };
 
   const createFilterList = () => {
     let allSubjectList = selectedGoals[0].exams[0].subjects.map((ele) => {
@@ -1134,7 +1134,7 @@ const LandingAssesment = () => {
     setFilterData(filterTypeList);
   };
 
-  const handleButtonPress = (index, element,) => {
+  const handleButtonPress = (index, element) => {
     const updatedData = [...filterData];
     updatedData.forEach((ele) => (ele.isChecked = false));
     updatedData[index].isChecked = true;
@@ -1155,13 +1155,6 @@ const LandingAssesment = () => {
       scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
     }
   };
-
-  useEffect(() => {
-    if (isInitialLoad && filterData.length > 0) {
-      handleButtonPress(0, filterData[0]);
-      setIsInitialLoad(false);
-    }
-  }, [filterData, isInitialLoad]);
 
   return (
     <Provider>

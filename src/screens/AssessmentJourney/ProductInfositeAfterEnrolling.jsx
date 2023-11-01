@@ -162,7 +162,8 @@ const ProductInfositeAfterEnrolling = () => {
 
   const filteredInprogressAssessments = allIndiaMockData?.filter((ele) => {
     const assessmentState = mockDetails[0]?.assessmentsState[ele.assessmentId];
-    return assessmentState && assessmentState.state === "INPROGRESS";
+    console.log("assessmentState", assessmentState);
+    return assessmentState && assessmentState.state === "INPROGRESS" || assessmentState.state ===  "NOT_STARTED";
   });
   console.log("filteredInprogressAssessments", filteredInprogressAssessments);
 

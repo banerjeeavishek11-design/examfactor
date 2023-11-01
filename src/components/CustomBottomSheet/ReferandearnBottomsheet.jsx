@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Button,
@@ -14,13 +14,26 @@ import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
 import { notifyWarningMessage } from "../../utils/error-toast-API/";
-// import Clipboard from '@react-native-clipboard/clipboard';
+import Toast from "react-native-toast-message";
+import { toastConfig } from "../../utils/toast.config";
 
 const ReferandearnBottomsheet = (props) => {
   const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } =
     props;
   const { Layout, Images, Fonts } = useTheme();
   const [isCodeCopied, setIsCodeCopied] = useState(false);
+
+  useEffect(() => {
+    if (isCodeCopied) {
+      setIsCodeCopied(false);
+      Toast.show({
+        type: "success",
+        text1: "Success",
+        text2: "Coupon Copied",
+        position: "bottom",
+      });
+    }
+  }, [isCodeCopied]);
 
   const handleSlideDown = () => {
     setreferAndEarnBottomsheetVisible(false);
@@ -206,13 +219,15 @@ const ReferandearnBottomsheet = (props) => {
                   </PrimaryGradient>
                 </TouchableOpacity>
               </View>
-              {isCodeCopied &&
+              {/* {isCodeCopied && (
                 // <Text
                 //   style={{ color: Colors.buttonBackgroundColor, marginTop: 10 }}
                 // >
                 //   Code copied!
                 // </Text>
-                notifyWarningMessage("Code Copied!!!")}
+                // notifyWarningMessage("Coupon Copied!!!")}
+                <Toast config={toastConfig} />
+              )} */}
             </View>
             {/* <View style={{ flex: 1, justifyContent: "flex-end" }}>
               <TouchableOpacity>
@@ -231,6 +246,7 @@ const ReferandearnBottomsheet = (props) => {
             </View> */}
           </View>
         </View>
+        <Toast config={toastConfig} />
       </Modal>
     </View>
   );

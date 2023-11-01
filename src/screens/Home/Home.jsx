@@ -10,6 +10,7 @@ import {
   Animated,
   Easing,
   RefreshControl,
+  Alert,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -26,6 +27,7 @@ import {
   SubjectPreparednessCarousel,
   CoinRedemptionBottomSheet,
   MakepaymentBottomSheet,
+  CoinEarnModal,
 } from "../../components";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -93,6 +95,27 @@ const Home = () => {
   // const [assessmentIdForScholarShipTest,setAssessmentIdForScholarShipTest] = useState()
   const [assessmentId, setAssessmentId] = useState();
   const [isCodeCopied, setIsCodeCopied] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+
+  useEffect(() => {
+    AsyncStorage.getItem("firstLogin").then((value) => {
+      const storedData = JSON.parse(value);
+      const firstLogin = storedData.firstLogin;
+      if (firstLogin === true) {
+        setShowModal(true);
+        AsyncStorage.setItem("firstLogin", "false");
+        setTimeout(() => {
+          setShowModal(false);
+        }, 5000);
+      }
+      // } else {
+      //   setShowModal(true);
+      //   setTimeout(() => {
+      //     setShowModal(false);
+      //   }, 2000);
+      // }
+    });
+  }, []);
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
@@ -130,9 +153,11 @@ const Home = () => {
   };
 
   const texts = [
-    `${socialProofText?.questionAttempted} learners attempted question`,
-    `${socialProofText?.subscriptionPurchased} learners bought subscriptions`,
-    `${socialProofText?.testAttempted} learners took a test today`,
+    `${socialProofText?.questionAttempted || ""}  learners attempted question`,
+    `${
+      socialProofText?.subscriptionPurchased || ""
+    } learners bought subscriptions`,
+    `${socialProofText?.testAttempted || ""} learners took a test today`,
   ];
 
   useEffect(() => {
@@ -323,6 +348,7 @@ const Home = () => {
           openCategoryBottomSheet={openCategoryBottomSheet}
         />
       </View>
+      <CoinEarnModal visible={showModal} onClose={() => setShowModal(false)} />
       <ScrollView
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -906,7 +932,7 @@ const Home = () => {
                             />
                           </TouchableOpacity>
                           {isCodeCopied &&
-                            notifyWarningMessage("Code Copied!!!")}
+                            notifyWarningMessage("Coupon Copied!!!")}
                         </View>
                         <View style={{ width: "85%", marginTop: "3%" }}>
                           <Text
