@@ -411,7 +411,7 @@ const DiagnosticAssessment = () => {
                   </Text>
                 </View>
               )}
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 onPress={() => setbookmarkAndReportBottomSheet(true)}
               >
                 <Tripledot
@@ -419,7 +419,7 @@ const DiagnosticAssessment = () => {
                   color={"#FFFFFF"}
                   size={20}
                 />
-              </TouchableOpacity>
+              </TouchableOpacity> */}
             </View>
             <ScrollView>
               {question && (

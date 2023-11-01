@@ -135,7 +135,7 @@
 
 // })
 
-import { StyleSheet, Text, View,ActivityIndicator } from "react-native";
+import { StyleSheet, Text, View, ActivityIndicator } from "react-native";
 import React, { useEffect, useState } from "react";
 import { useTheme } from "../../hooks";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -199,13 +199,15 @@ const CategoryScreen = () => {
     return setGoal;
   };
 
-  // const storeStudentSelectedGoals = async (chooseGoal) => {
+  // const storeStudentSelectedGoals = async (chooseGoal,i) => {
+  //   setGetIndex(i);
   //   try {
   //     const accessToken = await AsyncStorage.getItem("accessToken");
-  //     await saveGoalsByStudent(accessToken, createPayloadForSetGoal(chooseGoal)
+  //     await saveGoalsByStudent(
+  //       accessToken,
+  //       createPayloadForSetGoal(chooseGoal)
   //     );
-  //     dispatch(showStudentSelectedGoalData(chooseGoal));
-  //     // setchangeYourCategoryBottomsheetVisible(false);
+  //     await getStudentSelectedGoal();
   //   } catch (error) {
   //     console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
   //     if (error.response.status === 401) {
@@ -214,34 +216,39 @@ const CategoryScreen = () => {
   //         routes: [{ name: "Login" }],
   //       });
   //       AsyncStorage.removeItem("accessToken");
+  //       notifyMessage("Token Expired");
+  //     } else {
+  //       notifyMessage("Something went wrong while saving your goal");
   //     }
   //   }
-  //   setchangeYourCategoryBottomsheetVisible(false);
   // };
 
-  const storeStudentSelectedGoals = async (chooseGoal,i) => {
+  const storeStudentSelectedGoals = async (chooseGoal, i) => {
     setGetIndex(i);
-    try {
-      const accessToken = await AsyncStorage.getItem("accessToken");
-      await saveGoalsByStudent(
-        accessToken,
-        createPayloadForSetGoal(chooseGoal)
-      );
-      await getStudentSelectedGoal();
-    } catch (error) {
-      console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
-      if (error.response.status === 401) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Login" }],
-        });
-        AsyncStorage.removeItem("accessToken");
-        notifyMessage("Token Expired");
-      } else {
-        notifyMessage("Something went wrong while saving your goal");
-      }
-    }
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await saveGoalsByStudent(accessToken, createPayloadForSetGoal(chooseGoal))
+      .then((res) => {
+        // console.log("resFromSelectGoalpostcall", res.data);
+        const responseData = res.data;
+        AsyncStorage.setItem("firstLogin", JSON.stringify(responseData));
+        console.log("Stored selected goals data in AsyncStorage:",responseData.firstLogin);
+        getStudentSelectedGoal();
+      })
+      .catch((error) => {
+        console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
+        if (error.response.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while saving your goal");
+        }
+      });
   };
+
   const getStudentSelectedGoal = async () => {
     setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
