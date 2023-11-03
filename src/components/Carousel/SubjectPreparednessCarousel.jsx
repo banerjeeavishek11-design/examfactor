@@ -20,7 +20,7 @@ import { notifyMessage } from "../../utils/error-toast-API";
 const { width } = Dimensions.get("window");
 const ITEM_LENGTH = width * 0.92;
 
-const SubjectPreparednessCarousel = ({ refresh }) => {
+const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
   // const isFocused = useIsFocused();
   const [subjectData, setSubjectData] = React.useState([]);
   const [loader, setLoader] = React.useState(true);
@@ -29,6 +29,7 @@ const SubjectPreparednessCarousel = ({ refresh }) => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
+  
   const { Layout } = useTheme();
 
   React.useEffect(() => {
@@ -38,6 +39,10 @@ const SubjectPreparednessCarousel = ({ refresh }) => {
   React.useEffect(() => {
     if (refresh) getSubjectPreparednessList();
   }, [refresh]);
+
+  React.useEffect(() => {
+    setSelectedSubjectCode(selectedGoals[0].exams[0].subjects[selectedIndex].subjectId)
+  }, [selectedIndex]);
 
   const getSubjectPreparednessList = async () => {
     setLoader(true);

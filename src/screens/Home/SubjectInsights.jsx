@@ -27,6 +27,7 @@ import { bookMarkedQuestionsList } from "../../services/bookmarkService";
 import { mySubjectInsightDetails } from "../../services/mySubjectInsightsService";
 import Feather from "react-native-vector-icons/Feather";
 import { formatSecond2 } from "../../utils/date-time-utility";
+import { useSelector } from "react-redux";
 
 const SubjectInsights = () => {
   const progressPercentage = 60;
@@ -34,16 +35,22 @@ const SubjectInsights = () => {
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
   const route = useRoute();
-  // const { subjectData } = route.params;
-  const [subjectData, setSubjectData] = React.useState([]);
+  const { subjectId } = route.params;
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+
+  const [subjectData, setSubjectData] = React.useState(
+    selectedGoals[0].exams[0].subjects
+  );
   const [getSubjectDetailsAfterClick, setGetSubjectDetailsAfterClick] =
     useState();
-  const [selectedSubject, setSelectedSubject] = useState(subjectData[0]);
+  const [selectedSubject, setSelectedSubject] = useState(subjectData.find((sub) => sub.subjectId === subjectId));
   const [selectSubjectInsightDetails, setSelectSubjectInsightDetails] =
     useState();
   const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] =
     useState();
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [mySubjectInsight, setMySubjectInsight] = useState();
   const [subjectCodeForGetBookmarkData, setSubjectCodeForGetBookmarkData] =
     useState();
@@ -53,42 +60,36 @@ const SubjectInsights = () => {
   const [peers, setPeers] = useState(1000);
 
   useEffect(() => {
-    goToSubjectInsightsScreen();
-    // getSubjectInsightsDetails();
-  }, []);
+    setIsLoading(true);
+    const subject = subjectData.find((sub) => sub.subjectId === subjectId);
+    if (subject) {
+      getSubjectInsightsDetails(subject.subjectId);
+      getBookmarkQuestions(subject.subjectId)
+      setSelectedSubject(subject);
+    } else {
+      getSubjectInsightsDetails(subjectData[0].subjectId);
+      getBookmarkQuestions(subjectData[0].subjectId)
+      setSelectedSubject(subjectData[0]);
+    }
+  }, [subjectId]);
 
   useEffect(() => {
-    handleButtonPress(subjectData[0]);
-  }, [subjectData]);
+  }, [selectedSubject]);
+
+  // useEffect(() => {
+  //   handleButtonPress(subjectData[0]);
+  // }, [subjectData]);
 
   const backToHomeScreen = () => {
     navigation.goBack();
   };
 
-  const goToSubjectInsightsScreen = async () => {
-    setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    await subjectPreparednessList(accessToken)
-      .then((res) => {
-        let displaySequenceData = res.data.sort(
-          (a, b) => a.displaySeq - b.displaySeq
-        );
-        console.log("subject", res.data);
-        setSubjectData(displaySequenceData);
-        setIsLoading(false);
-      })
-      .catch((error) => {
-        setIsLoading(true);
-        console.log("SubjectInsightserror", error);
-      });
-  };
-
   const handleButtonPress = (subject, index) => {
     setGetSubjectDetailsAfterClick(subject);
     setSelectedSubject(subject);
-    getSubjectInsightsDetails(subject?.subjectCode);
-    getBookmarkQuestions(subject?.subjectCode);
-    setSubjectCodeForGetBookmarkData(subject?.subjectCode);
+    getSubjectInsightsDetails(subject?.subjectId);
+    getBookmarkQuestions(subject?.subjectId);
+    setSubjectCodeForGetBookmarkData(subject?.subjectId);
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {
@@ -96,18 +97,21 @@ const SubjectInsights = () => {
     }
   };
 
-  // console.log("selectedSubject", selectedSubject);
 
   const getSubjectInsightsDetails = async (subjectCode) => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    await subjectInsightDetails(accessToken, subjectCode)
-      .then((res) => {
-        // console.log("resfromsubjectinsightdetails", res.data);
-        setSelectSubjectInsightDetails(res.data);
-      })
-      .catch((error) => {
-        console.log("SubjectInsightserror", error);
-      });
+    if (subjectCode) {
+      setIsLoading(true);
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      await subjectInsightDetails(accessToken, subjectCode)
+        .then((res) => {
+          setSelectSubjectInsightDetails(res.data);
+          setIsLoading(false);
+        })
+        .catch((error) => {
+          setIsLoading(false);
+          console.log("SubjectInsightserror", error);
+        });
+    }
   };
 
   const formattedAccuracy =
@@ -118,7 +122,7 @@ const SubjectInsights = () => {
   };
   const goToAssessmentInsightsScreen = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await mySubjectInsightDetails(accessToken, selectedSubject?.subjectCode)
+    await mySubjectInsightDetails(accessToken, selectedSubject?.subjectId)
       .then((res) => {
         setMySubjectInsight(res.data);
         navigation.navigate("AssessmentInsights", {
@@ -134,7 +138,6 @@ const SubjectInsights = () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await bookMarkedQuestionsList(accessToken, subjectCode)
       .then((res) => {
-        // console.log("datafrombookmarkquestion",res.data.content);
         setAllBookmarkedQuestionsDetails(res.data.content);
       })
       .catch((error) => {
@@ -210,37 +213,43 @@ const SubjectInsights = () => {
               showsHorizontalScrollIndicator={false}
             >
               <View style={[Layout.row]}>
-                {subjectData.map((subject, i) => {
-                  const isSelected = subject === selectedSubject;
-                  return (
-                    <TouchableOpacity
-                      key={i}
-                      style={[
-                        styles.button,
-                        isSelected && { borderColor: Colors.buttonBorderColor },
-                      ]}
-                      onPress={() => {
-                        handleButtonPress(subject, i);
-                      }}
-                    >
-                      <Text
+                {selectedSubject &&
+                  subjectData.map((subject, i) => {
+                    const isSelected =
+                      subject.subjectId === selectedSubject.subjectId;
+                    return (
+                      <TouchableOpacity
+                        key={subject.subjectId}
                         style={[
-                          styles.buttonText,
-                          isSelected && { color: Colors.buttonBorderColor },
+                          styles.button,
+                          isSelected && {
+                            borderColor: Colors.buttonBorderColor,
+                          },
                         ]}
+                        onPress={() => {
+                          handleButtonPress(subject, i);
+                        }}
                       >
-                        {subject.subject}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
+                        <Text
+                          style={[
+                            styles.buttonText,
+                            isSelected && { color: Colors.buttonBorderColor },
+                          ]}
+                        >
+                          {subject.subject}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
               </View>
             </ScrollView>
           </View>
 
-          <ScrollView contentContainerStyle={{paddingBottom:"35%"}}>
+          <ScrollView contentContainerStyle={{ paddingBottom: "35%" }}>
             <View style={[Layout.paddingForFullScreen]}>
-              <SubjectPreparednessCard item={getSubjectDetailsAfterClick} />
+              <SubjectPreparednessCard
+                item={selectSubjectInsightDetails?.summary}
+              />
               <View
                 style={[
                   Layout.display,

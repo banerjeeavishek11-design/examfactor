@@ -82,20 +82,14 @@ const Home = () => {
     (state) => state.coinStore.coinContainer
   );
 
-  // const getPlanRedux = useSelector(
-  //   (state) => state.allSubscriptionPlan.subscriptionPlanContainer
-  // );
-
-  // console.log('getPlanRedux',getPlanRedux)
-
   const [refreshing, setRefreshing] = React.useState(false);
   const [planOptions, setPlansOptions] = useState([]);
   const [loading, setLoading] = useState(false);
   const [subjectData, setSubjectData] = React.useState([]);
-  // const [assessmentIdForScholarShipTest,setAssessmentIdForScholarShipTest] = useState()
   const [assessmentId, setAssessmentId] = useState();
   const [isCodeCopied, setIsCodeCopied] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const[selectedSubjectCode,setSelectedSubjectCode] = useState('')
 
   useEffect(() => {
     AsyncStorage.getItem("firstLogin").then((value) => {
@@ -165,7 +159,6 @@ const Home = () => {
       const accessToken = await AsyncStorage.getItem("accessToken");
       await getAssessmentsData(accessToken, parameters)
         .then((res) => {
-          // console.log("assessments", res.data.content[0].id);
           setAssessmentId(res.data.content[0]?.id);
         })
         .catch((error) => {
@@ -178,13 +171,13 @@ const Home = () => {
   const startTextAnimation = () => {
     Animated.timing(fadeAnim, {
       toValue: 1,
-      duration: 2000, // Duration of the animation in milliseconds
+      duration: 2000, 
       easing: Easing.linear,
-      useNativeDriver: false, // Make sure to set this to false when using Text
+      useNativeDriver: false,
     }).start(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % texts.length); // Move to the next text
-      fadeAnim.setValue(0); // Reset the animation value
-      startTextAnimation(); // Start the animation again
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % texts.length);
+      fadeAnim.setValue(0); 
+      startTextAnimation();
     });
   };
 
@@ -207,18 +200,7 @@ const Home = () => {
   };
 
   const goToSubjectInsightsScreen = async () => {
-    // const accessToken = await AsyncStorage.getItem("accessToken");
-    // await subjectPreparednessList(accessToken)
-    //   .then((res) => {
-    //     // const modData = addDisplaySeq(res?.data);
-    //   let displaySequenceData =  res.data.sort((a, b) => a.displaySequence - b.displaySequence);
-    //     setSubjectData(displaySequenceData);
-    //     console.log("subjectData", subjectData);
-    //   })
-    //   .catch((error) => {
-    //     console.log("SubjectInsightserror", error);
-    //   });
-    navigation.navigate("SubjectInsights");
+    navigation.navigate("SubjectInsights",{subjectId:selectedSubjectCode});
   };
 
   const showSocialProofText = async () => {
@@ -259,7 +241,6 @@ const Home = () => {
     await getDayStreak(accessToken)
       .then((res) => {
         setDayStreak(res.data);
-        // console.log('datStreak',res.data)
       })
       .catch((error) => {
         console.log("consolefromHomeForCoupons", error);
@@ -305,7 +286,6 @@ const Home = () => {
           };
         })
       );
-      // console.log("product price", planOptions);
       setLoading(false);
     } catch (error) {
       console.log("product list error", error);
@@ -441,7 +421,7 @@ const Home = () => {
             </TouchableOpacity>
           </View>
           <View>
-            <SubjectPreparednessCarousel refresh={refreshing} />
+            <SubjectPreparednessCarousel refresh={refreshing} setSelectedSubjectCode={setSelectedSubjectCode}/>
           </View>
           {/* <View
             style={[
