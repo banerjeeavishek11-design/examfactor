@@ -7,7 +7,7 @@ import {
   Alert,
 } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation, useRoute } from "@react-navigation/native";
@@ -29,12 +29,30 @@ var webengage = new WebEngage();
 const CurrentChapters = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const scrollViewRef = useRef(null);
   const [coinCount, setCoinCount] = useState();
   const [topicData, setTopicData] = useState([]);
   const [progress, setProgress] = useState([]);
   const [btnText, setBtnText] = useState("START PRACTICE");
   const [duration, setDuration] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [buttons, setButtons] = useState([
+    {
+      id: "all",
+      name: "All Areas",
+      isActive: true,
+    },
+    {
+      id: "weak",
+      name: "Weak Areas",
+      isActive: false,
+    },
+    {
+      id: "strong",
+      name: "Strong Areas",
+      isActive: false,
+    },
+  ]);
 
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
@@ -224,6 +242,28 @@ const CurrentChapters = () => {
     navigateToPracticeAssessment(practiceId, selectedTopics);
   };
 
+  const handleFilterChange = (filterType, index) => {
+    let isAlreadySelected = false;
+    const temp = buttons.map((val) => {
+      if (val.id === filterType) {
+        isAlreadySelected = val.isActive;
+        val.isActive = true;
+      } else {
+        val.isActive = false;
+      }
+      return val;
+    });
+
+    if (!isAlreadySelected) {
+      setButtons([...temp]);
+      const buttonWidth = 100; // Adjust this value as needed for your button width
+      const scrollX = index * buttonWidth; // Calculate the position to scroll to
+      if (scrollViewRef.current) {
+        scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
+      }
+    }
+  };
+
   const navigateToPracticeAssessment = (practiceId, selectedTopics) => {
     navigation.navigate("DiagnosticAssessment", {
       categoryId: selectedGoals[0].categoryId,
@@ -251,7 +291,6 @@ const CurrentChapters = () => {
             size="large"
             color={Colors.buttonBackgroundColor}
           />
-          {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
         </View>
       ) : (
         <>
@@ -293,33 +332,41 @@ const CurrentChapters = () => {
                 </View>
               </TouchableOpacity>
             </View>
-            {/* <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-          <View
-            style={[
-              Layout.row,
-              { marginTop: "2%", marginBottom: "0%", paddingBottom: "1%" },
-            ]}
-          >
-            {buttons.map((button) => (
-              <TouchableOpacity
-                key={button.id}
-                style={[styles.button, button.active && styles.activeButton]}
-                onPress={() => handleButtonPress(button.id)}
+            <ScrollView
+              horizontal={true}
+              showsHorizontalScrollIndicator={false}
+              ref={scrollViewRef}
+            >
+              <View
+                style={[
+                  Layout.row,
+                  { marginTop: "2%", marginBottom: "0%", paddingBottom: "1%" },
+                ]}
               >
-                <Text
-                  style={[
-                    styles.buttonText,
-                    button.active && styles.activeButtonText,
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                  ]}
-                >
-                  {button.text}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </ScrollView> */}
+                {buttons.map((button, index) => (
+                  <TouchableOpacity
+                    key={button.id}
+                    style={[
+                      styles.button,
+                      button.isActive && styles.activeButton,
+                    ]}
+                    onPress={() => handleFilterChange(button.id, index)}
+                  >
+                    <Text
+                      style={[
+                        button.isActive
+                          ? styles.activeButtonText
+                          : styles.buttonText,
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                      ]}
+                    >
+                      {button.name}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </ScrollView>
           </View>
 
           <ScrollView
