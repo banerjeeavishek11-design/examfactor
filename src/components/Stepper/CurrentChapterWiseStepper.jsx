@@ -119,7 +119,7 @@ const ChapterWiseStepper = (props) => {
                         {ele.name}
                       </Text>
                     </View>
-                    {ele.observation === "strong" ? (
+                    {!ele.weak ? (
                       <AntDesign
                         name="star"
                         color={"#FFAB48"}

@@ -23,8 +23,14 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSelector } from "react-redux";
 import { notifyMessage } from "../../utils/error-toast-API";
 import WebEngage from "react-native-webengage";
+import { subjectInsightDetails } from "../../services/subjectPreparednessService";
 
 var webengage = new WebEngage();
+const FILTER = {
+  ALL: "all",
+  WEAK: "weak",
+  STRONG: "strong",
+};
 
 const CurrentChapters = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -32,23 +38,24 @@ const CurrentChapters = () => {
   const scrollViewRef = useRef(null);
   const [coinCount, setCoinCount] = useState();
   const [topicData, setTopicData] = useState([]);
+  const [topicOriginal, setTopicOriginal] = useState([]);
   const [progress, setProgress] = useState([]);
   const [btnText, setBtnText] = useState("START PRACTICE");
   const [duration, setDuration] = useState(0);
   const [loading, setLoading] = useState(true);
   const [buttons, setButtons] = useState([
     {
-      id: "all",
+      id: FILTER.ALL,
       name: "All Areas",
       isActive: true,
     },
     {
-      id: "weak",
+      id: FILTER.WEAK,
       name: "Weak Areas",
       isActive: false,
     },
     {
-      id: "strong",
+      id: FILTER.STRONG,
       name: "Strong Areas",
       isActive: false,
     },
@@ -63,9 +70,9 @@ const CurrentChapters = () => {
     getTopicsList();
   }, []);
 
-  useEffect(() => {
-    console.log("topic data", topicData);
-  }, [topicData]);
+  // useEffect(() => {
+  //   console.log("topic data", topicData);
+  // }, [topicData]);
 
   useEffect(() => {
     if (topicData.length && progress.practiceSubTopics) {
@@ -96,7 +103,11 @@ const CurrentChapters = () => {
         unitId,
         chapterId
       );
-      loadTopicsList(topicsData.data);
+      const insightData = await subjectInsightDetails(accessToken, subjectId);
+      loadTopicsList(
+        topicsData.data,
+        insightData.data.summary.subjectWiseSubTopicInfos
+      );
       console.log("progress: ", progressData.data);
       if (progressData.data.content[0]) {
         console.log("progress data: ", progressData.data.content[0]);
@@ -155,11 +166,30 @@ const CurrentChapters = () => {
     }
   };
 
-  const loadTopicsList = (chap) => {
+  const loadTopicsList = (chap, insights) => {
     let time = 0;
     chap.topics.sort((a, b) => a.displaySeq - b.displaySeq);
+    console.log("chap", chap);
     const temp = chap.topics.map((topic) => {
-      let val = {
+      time += topic.topicDuration;
+      const subTemp = topic.subTopics.map((subTopic, i) => {
+        const insightTopic = insights.find(
+          (insight) => insight.subTopicId === subTopic.subTopicId
+        );
+        const weak = insightTopic ? insightTopic.weak : true;
+        return {
+          name: subTopic.displayNames[0].name,
+          id: subTopic.subTopicId,
+          topicId: "",
+          completedStatus: false,
+          displaySeq: subTopic.displaySeq,
+          weak,
+          // weak:
+          //   i === Math.floor(Math.random() * (5 - 1 + 1)) + 1 ? false : true,
+        };
+      });
+      subTemp.sort((a, b) => a.displaySeq - b.displaySeq);
+      const val = {
         name: topic.displayNames[0].name,
         id: topic.topicId,
         topicId: topic.topicId,
@@ -167,21 +197,11 @@ const CurrentChapters = () => {
         displaySeq: topic.displaySeq,
         isSelected: false,
       };
-      time += topic.topicDuration;
-      const subTemp = topic.subTopics.map((subTopic) => {
-        return {
-          name: subTopic.displayNames[0].name,
-          id: subTopic.subTopicId,
-          topicId: "",
-          completedStatus: false,
-          displaySeq: subTopic.displaySeq,
-        };
-      });
-      subTemp.sort((a, b) => a.displaySeq - b.displaySeq);
       return { id: val.id, data: [val, ...subTemp] };
     });
     setDuration(time);
     setTopicData(temp);
+    setTopicOriginal(temp);
   };
 
   const updateBtnText = () => {
@@ -206,6 +226,7 @@ const CurrentChapters = () => {
     });
     modTemp.sort((a, b) => a.id.localeCompare(b.id));
     setTopicData(modTemp);
+    setTopicOriginal(modTemp);
   };
 
   const handleCheckbox = (topicId) => {
@@ -261,7 +282,45 @@ const CurrentChapters = () => {
       if (scrollViewRef.current) {
         scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
       }
+      setFilterData(filterType);
     }
+  };
+
+  const setFilterData = (filter) => {
+    switch (filter) {
+      case FILTER.ALL:
+        setTopicData([...topicOriginal]);
+        break;
+      case FILTER.WEAK:
+        setTopicData(getFilteredData(true));
+        break;
+      case FILTER.STRONG:
+        setTopicData(getFilteredData(false));
+        break;
+      default:
+        setTopicData([...topicOriginal]);
+        break;
+    }
+    // console.log("filtered data", getFilteredData(false));
+  };
+
+  const getFilteredData = (weak) => {
+    const compData = [];
+    for (let i = 0; i < topicOriginal.length; i++) {
+      const filterData = [];
+      for (let j = 0; j < topicOriginal[i].data.length; j++) {
+        if (
+          topicOriginal[i].data[j].id === topicOriginal[i].id ||
+          topicOriginal[i].data[j].weak === weak
+        ) {
+          filterData.push(topicOriginal[i].data[j]);
+        }
+      }
+      if (filterData.length > 1) {
+        compData.push({ id: topicOriginal[i].id, data: [...filterData] });
+      }
+    }
+    return compData;
   };
 
   const navigateToPracticeAssessment = (practiceId, selectedTopics) => {
@@ -375,15 +434,31 @@ const CurrentChapters = () => {
               { paddingTop: "0%" },
             ]}
           >
-            {topicData.map((topic) => (
-              <View key={topic.id} style={{ marginBottom: 10 }}>
-                <CurrentChapterWiseStepper
-                  data={topic.data}
-                  handleCheckbox={handleCheckbox}
-                  handleReset={handleReset}
-                />
-              </View>
-            ))}
+            {topicData?.length ? (
+              topicData.map((topic) => (
+                <View key={topic.id} style={{ marginBottom: 10 }}>
+                  <CurrentChapterWiseStepper
+                    data={topic.data}
+                    handleCheckbox={handleCheckbox}
+                    handleReset={handleReset}
+                  />
+                </View>
+              ))
+            ) : (
+              <Text
+                style={[
+                  {
+                    color: Colors.white,
+                    marginTop: "60%",
+                  },
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  Fonts.textCenter,
+                ]}
+              >
+                No data Available for this filter
+              </Text>
+            )}
           </ScrollView>
           <View
             style={[
