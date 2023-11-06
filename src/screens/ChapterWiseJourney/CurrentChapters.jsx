@@ -1,4 +1,11 @@
-import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  ActivityIndicator,
+  Alert,
+} from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -7,7 +14,11 @@ import { useNavigation, useRoute } from "@react-navigation/native";
 import { Badge } from "react-native-paper";
 import { ScrollView } from "react-native-gesture-handler";
 import { CurrentChapterWiseStepper, PrimaryGradient } from "../../components";
-import { chapterProgress, topicsList } from "../../services/practiceService";
+import {
+  chapterProgress,
+  resumeQuestion,
+  topicsList,
+} from "../../services/practiceService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useSelector } from "react-redux";
 import { notifyMessage } from "../../utils/error-toast-API";
@@ -91,6 +102,41 @@ const CurrentChapters = () => {
     }
   };
 
+  const resetTopic = async (topicId) => {
+    setLoading(true);
+    const subTopicIdList = topicData
+      .filter((topic) => topic.id === topicId)[0]
+      .data.filter((val) => val.id !== topicId)
+      .map((val) => val.id);
+    const practiceId =
+      progress.id && progress.state === "INPROGRESS" ? progress.id : 0;
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const res = await resumeQuestion(
+        accessToken,
+        practiceId,
+        subTopicIdList,
+        "reset"
+      );
+      console.log("reset topic data", res);
+      navigateToPracticeAssessment(practiceId, [topicId]);
+    } catch (error) {
+      setLoading(false);
+      console.log("reset topic", error);
+      if (error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        setLoading(false);
+        notifyMessage("Token Expired");
+      } else {
+        notifyMessage(error.response.data.message);
+      }
+    }
+  };
+
   const loadTopicsList = (chap) => {
     let time = 0;
     chap.topics.sort((a, b) => a.displaySeq - b.displaySeq);
@@ -98,6 +144,7 @@ const CurrentChapters = () => {
       let val = {
         name: topic.displayNames[0].name,
         id: topic.topicId,
+        topicId: topic.topicId,
         completedStatus: false,
         displaySeq: topic.displaySeq,
         isSelected: false,
@@ -107,6 +154,7 @@ const CurrentChapters = () => {
         return {
           name: subTopic.displayNames[0].name,
           id: subTopic.subTopicId,
+          topicId: "",
           completedStatus: false,
           displaySeq: subTopic.displaySeq,
         };
@@ -153,6 +201,19 @@ const CurrentChapters = () => {
     setTopicData(modTemp);
   };
 
+  const handleReset = (topicId) => {
+    Alert.alert(
+      "Do you want to start this topic from the beginning?",
+      "Resetting will result in the loss of previous performance data.",
+      [
+        {
+          text: "No",
+        },
+        { text: "Yes Reset The Topic", onPress: () => resetTopic(topicId) },
+      ]
+    );
+  };
+
   const handleStartPractice = () => {
     // navigation.navigate("ChapterWiseJourneyInstructions");
     const practiceId =
@@ -160,6 +221,10 @@ const CurrentChapters = () => {
     const selectedTopics = topicData
       .filter((val) => val.data[0].isSelected)
       .map((val) => val.id);
+    navigateToPracticeAssessment(practiceId, selectedTopics);
+  };
+
+  const navigateToPracticeAssessment = (practiceId, selectedTopics) => {
     navigation.navigate("DiagnosticAssessment", {
       categoryId: selectedGoals[0].categoryId,
       examId: selectedGoals[0].exams[0].examId,
@@ -268,6 +333,7 @@ const CurrentChapters = () => {
                 <CurrentChapterWiseStepper
                   data={topic.data}
                   handleCheckbox={handleCheckbox}
+                  handleReset={handleReset}
                 />
               </View>
             ))}

@@ -8,7 +8,7 @@ import { Colors } from "../../theme/Variables";
 
 const ChapterWiseStepper = (props) => {
   const { Layout, Fonts } = useTheme();
-  const { data, handleCheckbox } = props;
+  const { data, handleCheckbox, handleReset } = props;
 
   return (
     <View>
@@ -90,13 +90,18 @@ const ChapterWiseStepper = (props) => {
                         {ele.name}
                       </Text>
                     </View>
-                    {/* <TouchableOpacity style={{ top: -3 }}>
-                      <SimpleLineIcons
-                        name="reload"
-                        color={Colors.white}
-                        size={22}
-                      />
-                    </TouchableOpacity> */}
+                    {ele.topicId && ele.completedStatus && (
+                      <TouchableOpacity
+                        style={{ top: -3 }}
+                        onPress={() => handleReset(ele.topicId)}
+                      >
+                        <SimpleLineIcons
+                          name="reload"
+                          color={Colors.white}
+                          size={22}
+                        />
+                      </TouchableOpacity>
+                    )}
                   </View>
                 ) : (
                   <View style={[Layout.row]}>

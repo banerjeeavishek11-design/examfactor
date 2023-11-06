@@ -111,7 +111,8 @@ const DiagnosticAssessment = () => {
         quizData = await resumeQuestion(
           accessToken,
           practiceId,
-          selectedTopics
+          selectedTopics,
+          "resume"
         );
       } else {
         quizData = await questionList(

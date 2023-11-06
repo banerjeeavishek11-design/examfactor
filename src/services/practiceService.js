@@ -96,17 +96,17 @@ export const questionList = async (
   );
 };
 
-export const resumeQuestion = async (token, practiceId, topicIds) => {
+export const resumeQuestion = async (token, practiceId, ids, action) => {
   return await axios.patch(
     `${studentService}/v1/practices/${practiceId}`,
-    topicIds,
+    ids,
     {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
       params: {
-        action: "resume",
+        action,
         active: true,
       },
     }
