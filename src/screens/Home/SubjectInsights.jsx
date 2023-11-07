@@ -378,7 +378,7 @@ const SubjectInsights = () => {
                   </Text>
                 </View>
               </View>
-              <View
+              {/* <View
                 style={[
                   styles.timeSpentCard,
                   Layout.fullWidth,
@@ -550,7 +550,7 @@ const SubjectInsights = () => {
                     </Text>
                   </View>
                 </View>
-              </View>
+              </View> */}
               <View
                 style={[
                   Layout.display,

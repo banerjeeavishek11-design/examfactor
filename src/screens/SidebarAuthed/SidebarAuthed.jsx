@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View, Image, ImageBackground } from "react-native";
+import { Linking } from "react-native";
 import React, { useState, useEffect } from "react";
 import { DrawerContentScrollView } from "@react-navigation/drawer";
 import { DrawerActions } from "@react-navigation/native";
@@ -439,43 +440,6 @@ const SidebarUnAuthed = (props) => {
           </View>
         </View> */}
 
-        <View style={{ marginTop: "3%" }}>
-          <TouchableOpacity
-            onPress={() => setreferAndEarnBottomsheetVisible(true)}
-          >
-            <LinearGradient
-              start={{ x: 0.0, y: 0.0 }}
-              end={{ x: 1.0, y: 0.0 }}
-              colors={["#F0C654", "#F3D678", "#D6BDA6"]}
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                {
-                  borderRadius: 16,
-                  height: 67,
-                  paddingTop: "2%",
-                },
-              ]}
-            >
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentBetween,
-                ]}
-              >
-                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-                  Refer & Earn 100 coins
-                </Text>
-                <FontAwesome5 name="arrow-right" color={"black"} size={20} />
-              </View>
-              <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
-                Invite your friends today!
-              </Text>
-            </LinearGradient>
-          </TouchableOpacity>
-        </View>
-
         <Text
           style={[
             Fonts.fontWeightTiny,
@@ -485,6 +449,160 @@ const SidebarUnAuthed = (props) => {
         >
           HELP & SUPPORT
         </Text>
+
+        <TouchableOpacity
+          style={[
+            Layout.fullWidth,
+            Layout.paddingForCard,
+            {
+              backgroundColor: Colors.CardBackgroundColor,
+              borderRadius: 14,
+              height: 72,
+              marginTop: "3%",
+            },
+          ]}
+          onPress={() =>
+            Linking.openURL(
+              "https://exam-factors.surveysparrow.com/s/Survey-2---Bugs-and-Errors/tt-9r4VmeXTPTwiJvpnZL3JGh?"
+            )
+          }
+        >
+          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+            <Image
+              style={{ width: 38, height: 38 }}
+              source={Images.profile.bugsAnderror}
+              resizeMode={"contain"}
+            />
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                { flex: 1 },
+              ]}
+            >
+              <View style={{ marginLeft: "6%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Bugs & Error
+                </Text>
+              </View>
+              <AntDesign
+                name="right"
+                size={20}
+                style={{ marginLeft: "2%", color: "white" }}
+              />
+            </View>
+          </View>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[
+            Layout.fullWidth,
+            Layout.paddingForCard,
+            {
+              backgroundColor: Colors.CardBackgroundColor,
+              borderRadius: 14,
+              height: 72,
+              marginTop: "3%",
+            },
+          ]}
+          onPress={() =>
+            Linking.openURL(
+              "https://exam-factors.surveysparrow.com/s/Survey-1---User-Testing/tt-vgsciFGwwnenj3fMdoLdNi?"
+            )
+          }
+        >
+          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+            <Image
+              style={{ width: 38, height: 38 }}
+              source={Images.profile.accessibility}
+              resizeMode={"contain"}
+            />
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                { flex: 1 },
+              ]}
+            >
+              <View style={{ marginLeft: "6%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Usability & Accessibility
+                </Text>
+              </View>
+              <AntDesign
+                name="right"
+                size={20}
+                style={{ marginLeft: "2%", color: "white" }}
+              />
+            </View>
+          </View>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[
+            Layout.fullWidth,
+            Layout.paddingForCard,
+            {
+              backgroundColor: Colors.CardBackgroundColor,
+              borderRadius: 14,
+              height: 72,
+              marginTop: "3%",
+            },
+          ]}
+          onPress={() =>
+            Linking.openURL(
+              "https://conjointly.online/study/503975/wxhtdskdawgbty3aamet"
+            )
+          }
+        >
+          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+            <Image
+              style={{ width: 38, height: 38 }}
+              source={Images.profile.pricing}
+              resizeMode={"contain"}
+            />
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                { flex: 1 },
+              ]}
+            >
+              <View style={{ marginLeft: "6%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Pricing
+                </Text>
+              </View>
+              <AntDesign
+                name="right"
+                size={20}
+                style={{ marginLeft: "2%", color: "white" }}
+              />
+            </View>
+          </View>
+        </TouchableOpacity>
 
         <TouchableOpacity
           style={[
@@ -543,7 +661,7 @@ const SidebarUnAuthed = (props) => {
           </View>
         </TouchableOpacity>
 
-        {/* <TouchableOpacity
+        <TouchableOpacity
           style={[
             Layout.fullWidth,
             Layout.paddingForCard,
@@ -598,8 +716,8 @@ const SidebarUnAuthed = (props) => {
               />
             </View>
           </View>
-        </TouchableOpacity> */}
-        {/* 
+        </TouchableOpacity>
+
         <TouchableOpacity
           style={[
             Layout.fullWidth,
@@ -655,8 +773,46 @@ const SidebarUnAuthed = (props) => {
               />
             </View>
           </View>
-        </TouchableOpacity> */}
-        <TouchableOpacity style={{ marginTop: "10%" }} onPress={logOut}>
+        </TouchableOpacity>
+
+        <View style={{ marginTop: "3%" }}>
+          <TouchableOpacity
+            onPress={() => setreferAndEarnBottomsheetVisible(true)}
+          >
+            <LinearGradient
+              start={{ x: 0.0, y: 0.0 }}
+              end={{ x: 1.0, y: 0.0 }}
+              colors={["#F0C654", "#F3D678", "#D6BDA6"]}
+              style={[
+                Layout.fullWidth,
+                Layout.paddingForCard,
+                {
+                  borderRadius: 16,
+                  height: 67,
+                  paddingTop: "2%",
+                },
+              ]}
+            >
+              <View
+                style={[
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  Layout.justifyContentBetween,
+                ]}
+              >
+                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
+                  Refer & Earn 100 coins
+                </Text>
+                <FontAwesome5 name="arrow-right" color={"black"} size={20} />
+              </View>
+              <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
+                Invite your friends today!
+              </Text>
+            </LinearGradient>
+          </TouchableOpacity>
+        </View>
+
+        <TouchableOpacity style={{ marginTop: "5%" }} onPress={logOut}>
           <Text
             style={[
               Fonts.fontSizeLarge,

@@ -354,7 +354,7 @@ const ProfileDetails = () => {
           >
             <View
               style={[
-                Layout.display,
+                Layout.display,s
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
