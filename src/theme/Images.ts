@@ -103,6 +103,9 @@ export default function ({}: ThemeVariables) {
     },
     profile: {
       profileIcon: require("./assets/images/profileicon.png"),
+      bugsAnderror:require('./assets/images/bugsanderror.png'),
+      accessibility:require('./assets/images/accessibility.png'),
+      pricing:require('./assets/images/pricing.png'),
       ratingUs: require("./assets/images/rateus.png"),
       supportUs: require("./assets/images/supportus.png"),
       appGuide: require("./assets/images/appguide.png"),
