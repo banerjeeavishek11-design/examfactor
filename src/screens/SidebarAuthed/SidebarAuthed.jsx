@@ -876,7 +876,7 @@ const SidebarUnAuthed = (props) => {
             { color: Colors.textGray, marginTop: "2%" },
           ]}
         >
-          APP VERSION 1.2.43432{" "}
+          APP VERSION 0.0.1{" "}
         </Text>
         <CoinRedemptionBottomSheet
           setCoinRedemptionBottomSheetVisible={
