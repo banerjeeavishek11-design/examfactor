@@ -135,10 +135,12 @@ const BookmarkAndReportBottomSheet = (props) => {
                 },
               ]}
               onPress={() =>
-                questionBookmark({
+                questionBookmark(
+                  {
                   questionIds: [questionIdForReportQuestion],
-                  // "studentId": "string"
-                })
+                  // studentId: "student1"
+                }
+                )
               }
             >
               <View style={[Layout.row, Layout.alignItemsCenter]}>

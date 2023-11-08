@@ -195,7 +195,11 @@ const RateUsBottomSheet = (props) => {
                       style={styles.buttonContainer}
                       onPress={() => submitRating(
                         {
-                          rating: selectedRating
+                          rating: selectedRating,
+                          comment: "string",
+                          feedbacks: ["string"],
+                          functionPoint: "string",
+                          functionPointId: "string"
                         }
                       )}
                     >

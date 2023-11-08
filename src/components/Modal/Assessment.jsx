@@ -54,7 +54,7 @@ const Questions = (props) => {
     assessmentName,
     productId,
     scholarShipName,
-    submittedId,
+    getIdFromInstruction,
   } = route.params;
   const [selected, setSelected] = useState(null);
   const [selectedCheckboxes, setSelectedCheckboxes] = useState([]);
@@ -138,6 +138,8 @@ const Questions = (props) => {
       sectionId = assessmentInstruction[sectionIndex].sectionName;
     }
   }, [assessmentInstruction]);
+
+// console.log('sectionQustions',sectionQustions)
 
   useEffect(() => {
     // allSectionsQuestions=[]
@@ -248,6 +250,7 @@ const Questions = (props) => {
       } else if (qc.contentType === "IMAGE") {
         currentQc = qc.data;
       }
+      
     }
     if (currentQc.trim()) {
       questionparts.push(currentQc.trim());
@@ -360,13 +363,13 @@ const Questions = (props) => {
 
   const goToFinishTestSuccessScreen = async () => {
     if (!submittedManually) {
-      setSubmitting(true);
+      // setSubmitting(true);
       const accessToken = await AsyncStorage.getItem("accessToken");
       allSectionAnswers.push(questionAfterAddProperty);
       let submitBody = {
         sectionAnswers: allSectionAnswers,
       };
-      await assessmentSubmit(accessToken, submittedId, submitBody)
+      await assessmentSubmit(accessToken, getIdFromInstruction, submitBody)
         .then((res) => {
           setSubmitting(false);
           dispatch(storeAssessmentSubmitData(res.data));
