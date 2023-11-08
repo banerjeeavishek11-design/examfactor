@@ -40,5 +40,7 @@ export { default as SubjectPreparednessCarousel } from "./Carousel/SubjectPrepar
 export { default as SubjectPreparednessCard } from "./Card/SubjectPreparednessCard";
 export { default as CoinRedemptionBottomSheet } from "./CustomBottomSheet/CoinRedemptionBottomSheet";
 export { default as MathJax } from "./mathJax/MathJax";
-export {default as GoalChangeConfirmationBottomSheet} from './CustomBottomSheet/GoalChangeConfirmationBottomSheet';
-export {default as CoinEarnModal} from './coinEarn/CoinEarnModal';
+export { default as GoalChangeConfirmationBottomSheet } from "./CustomBottomSheet/GoalChangeConfirmationBottomSheet";
+export { default as CoinEarnModal } from "./coinEarn/CoinEarnModal";
+export { default as QuestionParser } from "./QuestionParser/QuestionParser";
+export { default as QuestionTable } from "./Table/QuestionTable";
