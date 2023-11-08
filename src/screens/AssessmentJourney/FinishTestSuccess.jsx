@@ -250,7 +250,7 @@ const FinishTestSuccess = () => {
           </View>
         </View> */}
 
-          <View style={[Layout.alignItemsCenter]}>
+          {/* <View style={[Layout.alignItemsCenter]}>
             <View
               style={[
                 Layout.alignItemsCenter,
@@ -269,7 +269,7 @@ const FinishTestSuccess = () => {
                 submission.{" "}
               </Text>
             </View>
-          </View>
+          </View> */}
           <View style={{ flex: 1, justifyContent: "flex-end" }}>
             <View
               style={[Layout.rowVCenter, { justifyContent: "space-between" }]}

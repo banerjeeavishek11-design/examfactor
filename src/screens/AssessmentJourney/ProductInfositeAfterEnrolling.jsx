@@ -160,14 +160,17 @@ const ProductInfositeAfterEnrolling = () => {
   );
   console.log("allIndiaMockData", allIndiaMockData);
 
-  const filteredInprogressAssessments = allIndiaMockData?.filter((ele) => {
+  const filteredInprogressAssessments = productInfo.linkedAssessment?.filter((ele) => {
     const assessmentState = mockDetails[0]?.assessmentsState[ele.assessmentId];
     console.log("assessmentState", assessmentState);
-    return assessmentState && assessmentState.state === "INPROGRESS" || assessmentState.state ===  "NOT_STARTED";
+    return (
+      (assessmentState && assessmentState.state === "INPROGRESS") ||
+      assessmentState.state === "NOT_STARTED"
+    );
   });
   console.log("filteredInprogressAssessments", filteredInprogressAssessments);
 
-  const filteredCompletedAssessments = allIndiaMockData?.filter((ele) => {
+  const filteredCompletedAssessments = productInfo.linkedAssessment?.filter((ele) => {
     const assessmentState = mockDetails[0]?.assessmentsState[ele.assessmentId];
     return assessmentState && assessmentState.state === "COMPLETED";
   });
@@ -243,7 +246,10 @@ const ProductInfositeAfterEnrolling = () => {
               </View>
             </View>
 
-            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom:'25%'}}>
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={{ paddingBottom: "25%" }}
+            >
               {productInfo.imageUrl ? (
                 <Image
                   style={{ width: "100%", height: 140, borderRadius: 6 }}
@@ -470,16 +476,30 @@ const ProductInfositeAfterEnrolling = () => {
                   </TouchableOpacity>
                 ))}
               </View>
-              <View style={{ marginTop: "4%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.textGray },
-                  ]}
-                >
-                  ALL INDIA MOCK
-                </Text>
+
+              <View style={{ marginTop: "2%" }}>
+                {productInfo.serviceMapping?.map((ele, i) =>
+                  ele.serviceItems?.map((item) => (
+                    <View key={i} style={[Layout.row, { width: "92%" }]}>
+                      <View
+                        style={[
+                          Layout.rowCenter,
+                          { width: "92%", marginTop: "4%" },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.textGray },
+                          ]}
+                        >
+                          {item.itemCode.replace(/_/g, " ")}
+                        </Text>
+                      </View>
+                    </View>
+                  ))
+                )}
               </View>
               {tabButtons[0].active ? (
                 <View>
@@ -611,7 +631,7 @@ const ProductInfositeAfterEnrolling = () => {
               //     Blank Screen
               //   </Text>
               // ) :
-              null} 
+              null}
             </ScrollView>
           </View>
         )}

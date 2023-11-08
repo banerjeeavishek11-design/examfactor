@@ -130,12 +130,13 @@ const Instructions = ({ navigation }) => {
         accessToken,
         apiParams
       );
+      console.log('res',res.data)
       navigation.navigate("Assessment", {
         assessmentDetails: res?.data,
         assessmentId,
         productId,
         scholarShipName,
-        submittedId: res?.data?.id,
+        getIdFromInstruction: res?.data?.id,
       });
     } catch (error) {
       if (error.response.status === 400) {

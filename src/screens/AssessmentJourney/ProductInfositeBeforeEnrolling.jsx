@@ -128,10 +128,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   // );
   // console.log("mockDetails", mockDetails);
 
-  let allIndiaMockData = productInfo?.linkedAssessment?.filter(
-    (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
-  );
-  console.log("allIndiaMockData", productInfo);
+  // let allIndiaMockData = productInfo?.linkedAssessment?.filter(
+  //   (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
+  // );
+  // console.log("allIndiaMockData", productInfo);
 
   // const filteredInprogressAssessments = allIndiaMockData?.filter((ele) => {
   //   const assessmentState = mockDetails[0]?.assessmentsState[ele.assessmentId];
@@ -462,33 +462,49 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               <View style={{ marginTop: "2%" }}>
                 {productInfo?.serviceMapping?.map((ele, i) =>
                   ele.serviceItems.map((item) => (
-                    <View key={i} style={[Layout.row, { width: "92%" }]}>
-                      <View style={[Layout.rowCenter, { width: "92%" }]}>
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightSmall,
-                            { color: Colors.streakTextColor },
-                          ]}
-                        >
-                          {item.itemCount}
-                        </Text>
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightSmall,
-                            { color: Colors.streakTextColor, marginLeft: "2%" },
-                          ]}
-                        >
-                          {item.itemCode.replace(/_/g, " ")} •
-                        </Text>
+                    <View key={i}>
+                      <View style={[Layout.row, { width: "92%" }]}>
+                        <View style={[Layout.rowCenter, { width: "92%" }]}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              { color: Colors.streakTextColor },
+                            ]}
+                          >
+                            {item.itemCount}
+                          </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.streakTextColor,
+                                marginLeft: "2%",
+                              },
+                            ]}
+                          >
+                            {item.itemCode.replace(/_/g, " ")} •
+                          </Text>
+                        </View>
                       </View>
+                        <View style={{ marginTop: "4%" }}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.textGray },
+                            ]}
+                          >
+                            {item.itemCode.replace(/_/g, " ")}
+                          </Text>
+                        </View>
                     </View>
                   ))
                 )}
               </View>
 
-              <View style={{ marginTop: "4%" }}>
+              {/* <View style={{ marginTop: "4%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -498,7 +514,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 >
                   ALL INDIA MOCK
                 </Text>
-              </View>
+              </View> */}
 
               {/* <View>
             <View style={{ marginTop: "5%" }}>
@@ -558,7 +574,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
           })} */}
 
               <View>
-                {allIndiaMockData?.map((ele, i) => (
+                {productInfo?.linkedAssessment?.map((ele, i) => (
                   <View key={i}>
                     <CommonButton
                       title={ele.assessmentName}
