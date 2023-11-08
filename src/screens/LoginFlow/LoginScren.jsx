@@ -55,8 +55,8 @@ const Loginscreen = () => {
   };
 
   const config = {
-    issuer: "https://identity.dev.examfactor.co/realms/exam-factor",
-    // issuer: "https://identity.examfactor.com/realms/exam-factor",
+    // issuer: "https://identity.dev.examfactor.co/realms/exam-factor",
+    issuer: "https://identity.examfactor.com/realms/exam-factor",
     clientId: "lms-client",
     redirectUrl: "examfactor://home",
     scopes: ["openid", "profile"],
@@ -141,177 +141,177 @@ const Loginscreen = () => {
       ) : (
         <View style={[{ padding: "6%", paddingTop: "4%" }]}>
           {/* <ScrollView> */}
-            {/* <Image
+          {/* <Image
               style={{ width: 140, height: 113 }}
               source={Images.logo}
               resizeMode={"contain"}
             /> */}
-            <Brand leftAlign={true} />
+          <Brand leftAlign={true} />
+          <View style={{ width: "70%" }}>
+            <Text
+              style={[
+                Fonts.fontSizeExtraLarge,
+                Fonts.fontWeightLarge,
+                { color: Colors.white },
+              ]}
+            >
+              Welcome to Examfactor!
+            </Text>
+          </View>
+          {loginMode === "Mobile" ? (
             <View style={{ width: "70%" }}>
               <Text
                 style={[
-                  Fonts.fontSizeExtraLarge,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.shareText },
                 ]}
               >
-                Welcome to Examfactor!
+                Share your basic details for a personalised experience
               </Text>
             </View>
-            {loginMode === "Mobile" ? (
-              <View style={{ width: "70%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.shareText },
-                  ]}
-                >
-                  Share your basic details for a personalised experience
-                </Text>
-              </View>
-            ) : (
-              <View style={{ marginTop: "3%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.textGray },
-                  ]}
-                >
-                  Login with username & password
-                </Text>
-              </View>
-            )}
+          ) : (
+            <View style={{ marginTop: "3%" }}>
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.textGray },
+                ]}
+              >
+                Login with username & password
+              </Text>
+            </View>
+          )}
 
-            {loginMode === "Mobile" ? (
-              <View style={{ marginTop: "4%" }}>
-                <Controller
-                  control={control}
-                  rules={{
-                    required: true,
-                    pattern: /^[0-9]{10}$/, // Regular expression pattern for 10-digit numeric mobile number
-                  }}
-                  render={({ field: { onChange, onBlur, value } }) => (
+          {loginMode === "Mobile" ? (
+            <View style={{ marginTop: "4%" }}>
+              <Controller
+                control={control}
+                rules={{
+                  required: true,
+                  pattern: /^[0-9]{10}$/, // Regular expression pattern for 10-digit numeric mobile number
+                }}
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.alignItemsCenter,
+                      styles.inputField,
+                      { paddingHorizontal: 10 },
+                    ]}
+                  >
                     <View
                       style={[
                         Layout.display,
                         Layout.row,
                         Layout.alignItemsCenter,
-                        styles.inputField,
-                        { paddingHorizontal: 10 },
+                        { marginRight: 10 },
                       ]}
                     >
-                      <View
+                      <Text style={styles.flag}>🇮🇳</Text>
+                      <Text
                         style={[
-                          Layout.display,
-                          Layout.row,
-                          Layout.alignItemsCenter,
-                          { marginRight: 10 },
+                          Fonts.fontSizeExtraSmall,
+                          Fonts.fontWeightRegular,
+                          { color: Colors.white, marginTop: "5%" },
                         ]}
                       >
-                        <Text style={styles.flag}>🇮🇳</Text>
-                        <Text
-                          style={[
-                            Fonts.fontSizeExtraSmall,
-                            Fonts.fontWeightRegular,
-                            { color: Colors.white, marginTop: "5%" },
-                          ]}
-                        >
-                          +91
-                        </Text>
-                      </View>
-                      <TextInput
-                        style={[
-                          Layout.fullWidth,
-                          Layout.justifyContentCenter,
-                          Fonts.textCenter,
-                          Fonts.fontSizeExtraSmall,
-                          {
-                            color: Colors.inputFieldTextColor,
-                            textAlign: "left",
-                            paddingLeft: "0%",
-                            top: ".6%",
-                          },
-                        ]}
-                        // keyboardType="phone-pad"
-                        keyboardType="numeric"
-                        placeholder="Mobile Number"
-                        placeholderTextColor="#94939B"
-                        onChangeText={onChange}
-                        onBlur={onBlur}
-                        // value={value}
-                      />
+                        +91
+                      </Text>
                     </View>
-                  )}
-                  name="mobileNumber"
-                />
-                {/* {errors.mobileNumber && <Text style={{ color: 'red', marginTop: '2%', marginLeft: '1%' }}>This is required.</Text>} */}
-                {errors.mobileNumber &&
-                  errors.mobileNumber.type === "required" && (
-                    <Text
-                      style={{
-                        color: "red",
-                        marginTop: "2%",
-                        marginLeft: "1%",
-                      }}
-                    >
-                      This is required.
-                    </Text>
-                  )}
-                {errors.mobileNumber &&
-                  errors.mobileNumber.type === "pattern" && (
-                    <Text
-                      style={{
-                        color: "red",
-                        marginTop: "2%",
-                        marginLeft: "1%",
-                      }}
-                    >
-                      Invalid mobile number. Please enter a 10-digit numeric
-                      mobile number.
-                    </Text>
-                  )}
-                {/* Referral Code */}
-                <Controller
-                  control={control}
-                  render={({ field: { onChange, onBlur, value } }) => (
-                    <View
+                    <TextInput
                       style={[
-                        Layout.display,
-                        Layout.row,
-                        Layout.alignItemsCenter,
-                        styles.inputField,
-                        { paddingHorizontal: 10, marginTop: "5%" },
+                        Layout.fullWidth,
+                        Layout.justifyContentCenter,
+                        Fonts.textCenter,
+                        Fonts.fontSizeExtraSmall,
+                        {
+                          color: Colors.inputFieldTextColor,
+                          textAlign: "left",
+                          paddingLeft: "0%",
+                          top: ".6%",
+                        },
                       ]}
-                    >
-                      <TextInput
-                        style={[
-                          Layout.fullWidth,
-                          Layout.justifyContentCenter,
-                          Fonts.textCenter,
-                          Fonts.fontSizeExtraSmall,
-                          {
-                            color: Colors.inputFieldTextColor,
-                            textAlign: "left",
-                            paddingLeft: "0%",
-                            top: ".6%",
-                          },
-                        ]}
-                        placeholder="Enter referral code (optional)"
-                        placeholderTextColor="#94939B"
-                        onChangeText={onChange}
-                        onBlur={onBlur}
-                      />
-                    </View>
-                  )}
-                  name="referralCode"
-                />
-              </View>
-            ) : (
-              <View style={{ marginTop: "4%" }}>
-                {/* Username */}
-                {/* <Controller
+                      // keyboardType="phone-pad"
+                      keyboardType="numeric"
+                      placeholder="Mobile Number"
+                      placeholderTextColor="#94939B"
+                      onChangeText={onChange}
+                      onBlur={onBlur}
+                      // value={value}
+                    />
+                  </View>
+                )}
+                name="mobileNumber"
+              />
+              {/* {errors.mobileNumber && <Text style={{ color: 'red', marginTop: '2%', marginLeft: '1%' }}>This is required.</Text>} */}
+              {errors.mobileNumber &&
+                errors.mobileNumber.type === "required" && (
+                  <Text
+                    style={{
+                      color: "red",
+                      marginTop: "2%",
+                      marginLeft: "1%",
+                    }}
+                  >
+                    This is required.
+                  </Text>
+                )}
+              {errors.mobileNumber &&
+                errors.mobileNumber.type === "pattern" && (
+                  <Text
+                    style={{
+                      color: "red",
+                      marginTop: "2%",
+                      marginLeft: "1%",
+                    }}
+                  >
+                    Invalid mobile number. Please enter a 10-digit numeric
+                    mobile number.
+                  </Text>
+                )}
+              {/* Referral Code */}
+              <Controller
+                control={control}
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.alignItemsCenter,
+                      styles.inputField,
+                      { paddingHorizontal: 10, marginTop: "5%" },
+                    ]}
+                  >
+                    <TextInput
+                      style={[
+                        Layout.fullWidth,
+                        Layout.justifyContentCenter,
+                        Fonts.textCenter,
+                        Fonts.fontSizeExtraSmall,
+                        {
+                          color: Colors.inputFieldTextColor,
+                          textAlign: "left",
+                          paddingLeft: "0%",
+                          top: ".6%",
+                        },
+                      ]}
+                      placeholder="Enter referral code (optional)"
+                      placeholderTextColor="#94939B"
+                      onChangeText={onChange}
+                      onBlur={onBlur}
+                    />
+                  </View>
+                )}
+                name="referralCode"
+              />
+            </View>
+          ) : (
+            <View style={{ marginTop: "4%" }}>
+              {/* Username */}
+              {/* <Controller
                   control={control}
                   rules={{
                     required: true,
@@ -350,15 +350,15 @@ const Loginscreen = () => {
                   )}
                   name="username"
                 /> */}
-                {/* {errors.username && <Text style={{ color: 'red', marginTop: '2%', marginLeft: '1%' }}>This is required.</Text>} */}
-                {/* {errors.username && errors.username.type === "required" && (
+              {/* {errors.username && <Text style={{ color: 'red', marginTop: '2%', marginLeft: '1%' }}>This is required.</Text>} */}
+              {/* {errors.username && errors.username.type === "required" && (
                   <Text
                     style={{ color: "red", marginTop: "2%", marginLeft: "1%" }}
                   >
                     This is required.
                   </Text>
                 )} */}
-                {/* {errors.username && errors.username.type === "pattern" && (
+              {/* {errors.username && errors.username.type === "pattern" && (
                   <Text
                     style={{ color: "red", marginTop: "2%", marginLeft: "1%" }}
                   >
@@ -367,8 +367,8 @@ const Loginscreen = () => {
                   </Text>
                 )} */}
 
-                {/* Password */}
-                {/* <Controller
+              {/* Password */}
+              {/* <Controller
                   control={control}
                   rules={{
                     required: true,
@@ -414,9 +414,9 @@ const Loginscreen = () => {
                     This is required.
                   </Text>
                 )} */}
-              </View>
-            )}
-            {/* <View style={{ marginTop: "5%" }}>
+            </View>
+          )}
+          {/* <View style={{ marginTop: "5%" }}>
               {loginMode === "UserName and Password" ? (
                 <TouchableOpacity onPress={() => navigation.navigate("Forgot")}>
                   <Text
@@ -432,8 +432,8 @@ const Loginscreen = () => {
               ) : null}
             </View> */}
 
-            <View style={{ marginTop: "1%" }}>
-              {/* <TouchableOpacity
+          <View style={{ marginTop: "1%" }}>
+            {/* <TouchableOpacity
                 onPress={() =>
                   setLoginMode(
                     loginMode === "Mobile" ? "UserName and Password" : "Mobile"
@@ -452,9 +452,9 @@ const Loginscreen = () => {
                     : "Login with phone number"}
                 </Text>
               </TouchableOpacity> */}
-            </View>
-            <View>
-              {/* <View>
+          </View>
+          <View>
+            {/* <View>
                 <View
                   style={[
                     Layout.row,
@@ -489,8 +489,8 @@ const Loginscreen = () => {
                   </Text>
                 </View>
               </View> */}
-            </View>
-            {/* <View
+          </View>
+          {/* <View
               style={[
                 Layout.row,
                 { marginTop: "10%", justifyContent: "center", width: "98%" },
@@ -539,103 +539,93 @@ const Loginscreen = () => {
               </TouchableOpacity>
             </View> */}
 
-            <View
+          <View
+            style={[
+              Layout.row,
+              {
+                marginTop: "10%",
+                width: "97%",
+                justifyContent: "center",
+                alignItems: "center",
+              },
+            ]}
+          >
+            <Text
               style={[
-                Layout.row,
+                Fonts.fontSizeSmall,
+                Fonts.fontWeightSmall,
                 {
-                  marginTop: "10%",
-                  width: "97%",
-                  justifyContent: "center",
-                  alignItems: "center",
+                  color: Colors.white,
+                  textAlign: "center",
+                  marginRight: "2%",
                 },
               ]}
             >
+              By logging in, you agree to
+            </Text>
+            <TouchableOpacity
+              style={{ marginLeft: "2%" }}
+              onPress={() => setModalVisible(true)}
+            >
               <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  {
-                    color: Colors.white,
-                    textAlign: "center",
-                    marginRight: "2%",
-                  },
-                ]}
+                style={[Fonts.fontSizeSmall, { color: Colors.buttonTextColor }]}
               >
-                By logging in, you agree to
+                T&C
               </Text>
-              <TouchableOpacity
-                style={{ marginLeft: "2%" }}
-                onPress={() => setModalVisible(true)}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    { color: Colors.buttonTextColor },
-                  ]}
-                >
-                  T&C
-                </Text>
-              </TouchableOpacity>
+            </TouchableOpacity>
+            <Text
+              style={[
+                Fonts.fontSizeSmall,
+                { color: Colors.white, marginRight: "2%" },
+              ]}
+            >
+              and
+            </Text>
+            <TouchableOpacity>
               <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  { color: Colors.white, marginRight: "2%" },
-                ]}
+                style={[Fonts.fontSizeSmall, { color: Colors.buttonTextColor }]}
               >
-                and
+                Privacy policy
               </Text>
-              <TouchableOpacity>
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    { color: Colors.buttonTextColor },
-                  ]}
-                >
-                  Privacy policy
-                </Text>
-              </TouchableOpacity>
-            </View>
+            </TouchableOpacity>
+          </View>
 
-            <View style={{ justifyContent: "flex-end" }}>
-              <TouchableOpacity onPress={handleSubmit(loginSubmit)}>
-                <PrimaryGradient
-                  styleProp={[
-                    styles.smallBtn,
-                    Layout.justifyContentCenter,
-                    { height: 48, borderRadius: 12, marginTop: "4%" },
-                  ]}
+          <View style={{ justifyContent: "flex-end" }}>
+            <TouchableOpacity onPress={handleSubmit(loginSubmit)}>
+              <PrimaryGradient
+                styleProp={[
+                  styles.smallBtn,
+                  Layout.justifyContentCenter,
+                  { height: 48, borderRadius: 12, marginTop: "4%" },
+                ]}
+              >
+                <View
+                  style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
                 >
-                  <View
+                  <Text
+                    // style={[
+                    //   Layout.textAlignCenter,
+                    //   Fonts.fontSizeExtraSmall,
+                    //   Fonts.fontWeightLarge,
+                    //   { color: Colors.homeScreenSmallBtnText },
+                    // ]}
                     style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.alignItemsCenter,
+                      Fonts.fontSizeRegular,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.homeScreenSmallBtnText },
                     ]}
                   >
-                    <Text
-                      // style={[
-                      //   Layout.textAlignCenter,
-                      //   Fonts.fontSizeExtraSmall,
-                      //   Fonts.fontWeightLarge,
-                      //   { color: Colors.homeScreenSmallBtnText },
-                      // ]}
-                      style={[
-                        Fonts.fontSizeRegular,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.homeScreenSmallBtnText },
-                      ]}
-                    >
-                      LOGIN WITH OAUTH
-                    </Text>
-                    <AntDesign
-                      name="arrowright"
-                      size={20}
-                      style={{ marginLeft: "2%", top: -1 }}
-                    />
-                  </View>
-                </PrimaryGradient>
-              </TouchableOpacity>
-            </View>
+                    LOGIN WITH OAUTH
+                  </Text>
+                  <AntDesign
+                    name="arrowright"
+                    size={20}
+                    style={{ marginLeft: "2%", top: -1 }}
+                  />
+                </View>
+              </PrimaryGradient>
+            </TouchableOpacity>
+          </View>
           {/* </ScrollView> */}
         </View>
       )}
