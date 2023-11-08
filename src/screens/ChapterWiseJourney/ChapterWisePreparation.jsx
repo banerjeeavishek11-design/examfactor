@@ -377,115 +377,64 @@ const ChapterWisePreparation = () => {
                       />
                     </View>
                   ))}
-                {lockedChapList &&
-                  lockedChapList.map((ele) => {
-                    lockedIndex += 1;
-                    return (
-                      <View key={ele.chapterId}>
-                        <CommonButton
-                          title={`C${lockedIndex}: ${ele.chapterDesc}`}
-                          timeSubTitle={`Estimated time: ${ele.estimatedDuration} mins `}
-                          icon={
-                            <Fontisto
-                              name="locked"
-                              color={"#27D4FA"}
-                              size={15}
-                              // style={{ top: -14 }}
-                            />
-                          }
-                          titleColor={Colors.white}
-                          timeSubTitleColor={Colors.streakTextColor}
-                          onPress={showPaymentModal}
-                        />
-                      </View>
-                    );
-                  })}
               </View>
-
-              {/* <View>
-                    <View
+              {lockedChapList?.length ? (
+                <View>
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.justifyContentBetween,
+                      Layout.alignItemsCenter,
+                      { marginTop: "5%" },
+                    ]}
+                  >
+                    <Text
                       style={[
-                        Layout.display,
-                        Layout.row,
-                        Layout.justifyContentBetween,
-                        Layout.alignItemsCenter,
-                        { marginTop: "5%" },
+                        Fonts.fontSizeExtraSmall,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white, opacity: Opacity.opacity },
                       ]}
                     >
+                      GET UNLIMITED ACCESS
+                    </Text>
+                    <TouchableOpacity onPress={showPaymentModal}>
                       <Text
                         style={[
-                          Fonts.fontSizeExtraSmall,
+                          Fonts.fontWeightTiny,
                           Fonts.fontWeightLarge,
-                          { color: Colors.white, opacity: Opacity.opacity },
+                          { color: Colors.buttonTextColor, marginRight: 5 },
                         ]}
                       >
-                        GET UNLIMITED ACCESS
+                        UPGRADE NOW
                       </Text>
-                      <TouchableOpacity
-                        onPress={() => setmakePaymentBottomSheetVisible(true)}
-                      >
-                        <Text
-                          style={[
-                            Fonts.fontWeightTiny,
-                            Fonts.fontWeightLarge,
-                            { color: Colors.buttonTextColor, marginRight: 5 },
-                          ]}
-                        >
-                          UPGRADE NOW
-                        </Text>
-                      </TouchableOpacity>
-                    </View>
-                    {lockChapters.chapters.buttonDetails.map((ele, i) => (
-                      <TouchableOpacity
-                        key={i}
-                        style={[Common.button.commonButton, {}]}
-                      >
-                        <View
-                          style={[
-                            { display: "flex", flex: 12 },
-                            Layout.col,
-                            Layout.justifyContentCenter,
-                          ]}
-                        >
-                          <Text
-                            style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightLarge,
-                              { color: Colors.white, marginTop: "3%" },
-                            ]}
-                          >
-                            {ele.title}
-                          </Text>
-                          <Text
-                            style={[
-                              Fonts.fontSizeSmall,
-                              Fonts.fontWeightSmall,
-                              { color: Colors.streakTextColor, marginTop: "2%" },
-                            ]}
-                          >
-                            {ele.timeSubTitle}
-                          </Text>
-                          <Text
-                            style={[
-                              Fonts.fontSizeSmall,
-                              Fonts.fontWeightSmall,
-                              { color: Colors.mocksSubTitleColor, marginTop: "2%" },
-                            ]}
-                          >
-                            4 strong & 5 weak concepts identified with NEO
-                          </Text>
-                        </View>
-                        <View style={{ flex: 1, marginTop: "2%" }}>
-                          <Fontisto
-                            name="locked"
-                            color={"#27D4FA"}
-                            size={20}
-                            style={{ top: -14 }}
+                    </TouchableOpacity>
+                  </View>
+                  {lockedChapList &&
+                    lockedChapList.map((ele) => {
+                      lockedIndex += 1;
+                      return (
+                        <View key={ele.chapterId}>
+                          <CommonButton
+                            title={`C${lockedIndex}: ${ele.chapterDesc}`}
+                            timeSubTitle={`Estimated time: ${ele.estimatedDuration} mins `}
+                            icon={
+                              <Fontisto
+                                name="locked"
+                                color={"#27D4FA"}
+                                size={15}
+                                // style={{ top: -14 }}
+                              />
+                            }
+                            titleColor={Colors.white}
+                            timeSubTitleColor={Colors.streakTextColor}
+                            onPress={showPaymentModal}
                           />
                         </View>
-                      </TouchableOpacity>
-                    ))}
-                  </View> */}
+                      );
+                    })}
+                </View>
+              ) : null}
             </View>
           </ScrollView>
         )}

@@ -37,7 +37,12 @@ import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 import { ExperienceBottomSheet } from "../../components";
 
 import { Button, Snackbar } from "react-native-paper";
-import { PrimaryGradient, MathJax, Timer } from "../../components";
+import {
+  PrimaryGradient,
+  MathJax,
+  Timer,
+  QuestionTable,
+} from "../../components";
 import { notifyMessage } from "../../utils/error-toast-API";
 
 let sectionId;
@@ -79,6 +84,7 @@ const Questions = (props) => {
   const [totalTime, setTotalTime] = useState(0);
   const [timeSpentForEachQuestion, setTimeSpentForEachQuestion] = useState(0);
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
+  const [questionContent, setQuestionContent] = useState([]);
 
   const mmlOptions = {
     styles: {
@@ -135,7 +141,12 @@ const Questions = (props) => {
   }, [route.params]);
 
   // console.log(' route.params.assessmentDetails', route.params.assessmentDetails)
-  useEffect(() => {}, [selected]);
+  useEffect(() => {
+    console.log("section question", sectionQustions);
+    if (sectionQustions) {
+      setQuestionContent(allQuestionsContent());
+    }
+  }, [sectionQustions, currentQuestionIndex]);
   /// for setsection question index
   useEffect(() => {
     if (assessmentInstruction && assessmentInstruction.length) {
@@ -240,24 +251,29 @@ const Questions = (props) => {
     if (!qcs) return [];
 
     let questionparts = [];
-    let currentQc = "";
+    let currentQc = { contentType: "TEXT", data: "" };
 
     for (const qc of qcs) {
       if (qc.startPosition === "NEW_LINE") {
-        if (currentQc.trim()) {
-          questionparts.push(currentQc.trim());
+        if (currentQc.data) {
+          questionparts.push(currentQc);
         }
-        currentQc = "";
+        currentQc = { contentType: "TEXT", data: "" };
       }
 
-      if (qc.contentType === "TEXT") {
-        currentQc += ` ${qc.data}`;
-      } else if (qc.contentType === "IMAGE") {
-        currentQc = qc.data;
+      if (qc.contentType === "TEXT" && qc.data) {
+        currentQc.contentType = "TEXT";
+        currentQc.data += ` ${qc.data}`;
+      } else if (qc.contentType === "IMAGE" && qc.data) {
+        currentQc.contentType = "IMAGE";
+        currentQc.data = qc.data;
+      } else if (qc.contentType === "TABLE" && qc.dataTableContent) {
+        currentQc.contentType = "TABLE";
+        currentQc.data = qc.dataTableContent;
       }
     }
-    if (currentQc.trim()) {
-      questionparts.push(currentQc.trim());
+    if (currentQc.data) {
+      questionparts.push(currentQc);
     }
     return questionparts;
   };
@@ -413,7 +429,8 @@ const Questions = (props) => {
     questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
   }
 
-  const questionContent = allQuestionsContent();
+  // const questionContent = allQuestionsContent();
+  // console.log("question content", questionContent);
   return (
     // <Modal visible={modalVisible}>
     <View style={styles.container}>
@@ -642,33 +659,37 @@ const Questions = (props) => {
             ]}
             overScrollMode="never"
           >
-            {sectionQustions &&
-              questionContent &&
-              questionContent.map((qcon, index) => (
-                <View
-                  key={index}
-                  onLayout={(event) => handleContentLayout(event)}
-                >
-                  {qcon.startsWith("https:") ? (
-                    <Image
-                      source={{ uri: qcon }}
-                      style={{
-                        width: "100%",
-                        height: 215,
-                        borderRadius: 12,
-                        backgroundColor: "white",
-                        padding: 3,
-                      }}
-                    />
-                  ) : (
-                    <MathJax
-                      mathJaxOptions={mmlOptions}
-                      html={`<div>${qcon}</div>`}
-                      style={[mathjaxStyles.mathjaxContainer]}
-                    />
-                  )}
-                </View>
-              ))}
+            {sectionQustions && questionContent?.length
+              ? questionContent.map((qcon, index) => (
+                  <View
+                    key={index}
+                    onLayout={(event) => handleContentLayout(event)}
+                  >
+                    {qcon.contentType === "IMAGE" && (
+                      <Image
+                        source={{ uri: qcon.data }}
+                        style={{
+                          width: "100%",
+                          height: 215,
+                          borderRadius: 12,
+                          backgroundColor: "white",
+                          padding: 3,
+                        }}
+                      />
+                    )}
+                    {qcon.contentType === "TEXT" && (
+                      <MathJax
+                        mathJaxOptions={mmlOptions}
+                        html={`<div>${qcon.data}</div>`}
+                        style={[mathjaxStyles.mathjaxContainer]}
+                      />
+                    )}
+                    {qcon.contentType === "TABLE" && (
+                      <QuestionTable content={qcon.data} />
+                    )}
+                  </View>
+                ))
+              : null}
 
             {sectionQustions &&
               sectionQustions.length > currentQuestionIndex &&
