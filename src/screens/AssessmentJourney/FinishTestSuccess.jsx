@@ -39,6 +39,7 @@ const FinishTestSuccess = () => {
   const getSubmittedData = useSelector(
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
+console.log('getSubmittedData',getSubmittedData)
 
   const goToReportScreen = async () => {
     // navigation.navigate("ReportScreen", { totalTime,timeSpentForEachQuestion,getSubmittedData });
@@ -53,7 +54,7 @@ const FinishTestSuccess = () => {
       .catch((error) => {
         setIsLoading(false);
         Alert.alert(error.message, "showing error");
-        console.log("errorgetingfromfimishtest", error);
+        console.log("errorgetingfromfinishtest", error);
         if (error.response.status === 401) {
           navigation.reset({
             index: 0,

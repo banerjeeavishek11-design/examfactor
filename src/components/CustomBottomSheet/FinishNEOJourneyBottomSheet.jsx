@@ -19,6 +19,7 @@ import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { practiceById, verifyAnswer } from "../../services/practiceService";
 import { notifyMessage } from "../../utils/error-toast-API";
+import ExperienceBottomSheet from "./ExperienceBottomSheet";
 
 const ReferandearnBottomsheet = (props) => {
   const {
@@ -41,7 +42,7 @@ const ReferandearnBottomsheet = (props) => {
     reattemptedAllowed: true,
     skippedCount: 0,
   });
-
+  const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   // const handleSlideDown = () => {
   //   setfinishNEOJourneyBottomSheetVisible(false);
   // };
@@ -74,7 +75,6 @@ const ReferandearnBottomsheet = (props) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       const res = await practiceById(accessToken, practiceId);
-
       console.log("finish data", res.data);
       setStats(res.data);
       setLoader(false);
@@ -102,10 +102,10 @@ const ReferandearnBottomsheet = (props) => {
       const res = await verifyAnswer(accessToken, practiceId, "finish", {
         duration: 0,
       });
-
       console.log("finished ", res.data);
-      navigation.navigate("ChapterWiseFinish", { subjectId });
+      // navigation.navigate("ChapterWiseFinish", { subjectId });
       setfinishNEOJourneyBottomSheetVisible(false);
+      setRateUsBottomsheet(true)
       setBtnLoader(false);
     } catch (error) {
       console.log("finished", error);
@@ -402,6 +402,13 @@ const ReferandearnBottomsheet = (props) => {
           </View>
         </GestureHandlerRootView>
       </Modal>
+      <ExperienceBottomSheet
+        setRateUsBottomsheet={setRateUsBottomsheet}
+        rateUsBottomSheet={rateUsBottomSheet}
+        assessmentId={practiceId}
+        type={"PRACTICE"}
+        subjectId={subjectId}
+      />
     </View>
   );
 };

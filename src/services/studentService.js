@@ -10,14 +10,14 @@ export const getMyPurchasedProducts = async (token) => {
   });
 };
 
-// export const assessmentSubmit = async (token, idFromInstruction,submitBody) => {
-//   return await axios.put(`${studentService}/v1/my-assessments/${idFromInstruction}`,submitBody, {
-//     headers: {
-//       "Content-Type": "application/json",
-//       Authorization: `Bearer ${token}`,
-//     },
-//   });
-// };
+export const assessmentSubmit = async (token, idFromInstruction,submitBody) => {
+  return await axios.put(`${studentService}/v1/my-assessments/${idFromInstruction}`,submitBody, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+};
 
 export const getViewReportByAssessmentSubmitId = async (token, sumbmitId) => {
   console.log('submittedId',sumbmitId)

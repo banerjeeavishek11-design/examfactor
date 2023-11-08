@@ -155,17 +155,17 @@ const ProductInfositeAfterEnrolling = () => {
     (state) => state.purchasedProduct.purchasedProductContainer
   );
   console.log("mockDetails", mockDetails);
-  let allIndiaMockData = productInfo.linkedAssessment?.filter(
-    (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
-  );
-  console.log("allIndiaMockData", allIndiaMockData);
+  // let allIndiaMockData = productInfo.linkedAssessment?.filter(
+  //   (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
+  // );
+  // console.log("allIndiaMockData", allIndiaMockData);
 
   const filteredInprogressAssessments = productInfo.linkedAssessment?.filter((ele) => {
-    const assessmentState = mockDetails[0]?.assessmentsState[ele.assessmentId];
+    const assessmentState = mockDetails[0]?.assessmentsState[ele?.assessmentId];
     console.log("assessmentState", assessmentState);
     return (
-      (assessmentState && assessmentState.state === "INPROGRESS") ||
-      assessmentState.state === "NOT_STARTED"
+      (assessmentState && assessmentState?.state === "INPROGRESS") ||
+      assessmentState?.state === "NOT_STARTED"
     );
   });
   console.log("filteredInprogressAssessments", filteredInprogressAssessments);

@@ -7,7 +7,7 @@ import {
   TextInput,
   Modal,
   ActivityIndicator,
-  Alert
+  Alert,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { useTheme } from "../../hooks";
@@ -34,6 +34,7 @@ import { getAssessmentsByAssessmentId } from "../../services/assessmentService";
 import { assessmentSubmit } from "../../services/studentService";
 import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 // import MathJax from "react-native-mathjax";
+import { ExperienceBottomSheet } from "../../components";
 
 import { Button, Snackbar } from "react-native-paper";
 import { PrimaryGradient, MathJax, Timer } from "../../components";
@@ -77,6 +78,7 @@ const Questions = (props) => {
   const [isLoading, setIsLoading] = useState(true);
   const [totalTime, setTotalTime] = useState(0);
   const [timeSpentForEachQuestion, setTimeSpentForEachQuestion] = useState(0);
+  const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
 
   const mmlOptions = {
     styles: {
@@ -115,6 +117,9 @@ const Questions = (props) => {
   //   getAssessmentInstructionById();
   // }, []);
 
+
+
+
   useEffect(() => {
     setIsLoading(true);
     if (
@@ -139,7 +144,7 @@ const Questions = (props) => {
     }
   }, [assessmentInstruction]);
 
-// console.log('sectionQustions',sectionQustions)
+  // console.log('sectionQustions',sectionQustions)
 
   useEffect(() => {
     // allSectionsQuestions=[]
@@ -250,7 +255,6 @@ const Questions = (props) => {
       } else if (qc.contentType === "IMAGE") {
         currentQc = qc.data;
       }
-      
     }
     if (currentQc.trim()) {
       questionparts.push(currentQc.trim());
@@ -323,12 +327,21 @@ const Questions = (props) => {
       setFinishAssessmentBottomSheet(true);
     } else {
       // Check if the maximum questions have been attempted, don't increment currentIndex.
-      if (currentIndex <assessmentInstruction[sectionIndex]?.maxQuestionToAttempt) { // 40 questions (0-39)
+      if (
+        currentIndex < assessmentInstruction[sectionIndex]?.maxQuestionToAttempt
+      ) {
+        // 40 questions (0-39)
         setCurrentQuestionIndex(currentIndex + 1);
       } else {
         // Display a modal indicating the maximum questions have been attempted.
-        Alert.alert('Maximum Questions Attempted', 'You have attempted the maximum number of questions.');
-        console.log('Maximum Questions Attempted', 'You have attempted the maximum number of questions.')
+        Alert.alert(
+          "Maximum Questions Attempted",
+          "You have attempted the maximum number of questions."
+        );
+        console.log(
+          "Maximum Questions Attempted",
+          "You have attempted the maximum number of questions."
+        );
       }
     }
 
@@ -374,13 +387,10 @@ const Questions = (props) => {
           setSubmitting(false);
           dispatch(storeAssessmentSubmitData(res.data));
           console.log("assessmentSubmit", res.data);
-          navigation.navigate("FinishTestSuccess", {
-            totalTime,
-            timeSpentForEachQuestion,
-            scholarShipName,
-          });
+          setRateUsBottomsheet(true)
           allSectionAnswers = [];
           setFinishAssessmentBottomSheet(false);
+          
         })
         .catch((error) => {
           setSubmitting(false);
@@ -665,12 +675,12 @@ const Questions = (props) => {
               sectionQustions[currentQuestionIndex].optionChoices.map(
                 (item, index) => {
                   const id = item.id + sectionQustions[currentQuestionIndex].id;
-                  const answerType =
-                    sectionQustions[currentQuestionIndex].answerRenderType;
+                  // const answerType =
+                  //   sectionQustions[currentQuestionIndex].answerRenderType;
                   return (
                     <TouchableOpacity
                       key={id}
-                      onPress={() => handleClick(item.id, answerType)}
+                      onPress={() => handleClick(item.id)}
                       style={{ marginTop: "0%" }}
                     >
                       <View
@@ -761,6 +771,15 @@ const Questions = (props) => {
             setSubmittedManually={setSubmittedManually}
             setSubmitting={setSubmitting}
             submitting={submitting}
+          />
+          <ExperienceBottomSheet
+            setRateUsBottomsheet={setRateUsBottomsheet}
+            rateUsBottomSheet={rateUsBottomSheet}
+            assessmentId={assessmentId}
+            type={"ASSESSMENT"}
+            totalTime={totalTime}
+            timeSpentForEachQuestion={timeSpentForEachQuestion}
+            scholarShipName={scholarShipName}
           />
           <QuestionGridBottomSheet
             questionGridBottomSheet={questionGridBottomSheet}
@@ -1010,3 +1029,5 @@ const styles = StyleSheet.create({
     backgroundColor: "red", // Change the background color for clicked button
   },
 });
+
+
