@@ -110,6 +110,16 @@ const ProductInfositeAfterEnrolling = () => {
       productId,
     });
   };
+  const goToReportScreen = (totalTime,timeSpentForEachQuestion) => {
+    if (totalTime && timeSpentForEachQuestion) {
+      navigation.navigate("ReportScreen", {
+        totalTime,
+        timeSpentForEachQuestion,
+      });
+    } else {
+      navigation.navigate("ReportScreen");
+    }
+  };
 
   // const backToDashBoard = () => {
   //   navigation.reset({
@@ -160,20 +170,26 @@ const ProductInfositeAfterEnrolling = () => {
   // );
   // console.log("allIndiaMockData", allIndiaMockData);
 
-  const filteredInprogressAssessments = productInfo.linkedAssessment?.filter((ele) => {
-    const assessmentState = mockDetails[0]?.assessmentsState[ele?.assessmentId];
-    console.log("assessmentState", assessmentState);
-    return (
-      (assessmentState && assessmentState?.state === "INPROGRESS") ||
-      assessmentState?.state === "NOT_STARTED"
-    );
-  });
+  const filteredInprogressAssessments = productInfo.linkedAssessment?.filter(
+    (ele) => {
+      const assessmentState =
+        mockDetails[0]?.assessmentsState[ele?.assessmentId];
+      console.log("assessmentState", assessmentState);
+      return (
+        (assessmentState && assessmentState?.state === "INPROGRESS") ||
+        assessmentState?.state === "NOT_STARTED"
+      );
+    }
+  );
   console.log("filteredInprogressAssessments", filteredInprogressAssessments);
 
-  const filteredCompletedAssessments = productInfo.linkedAssessment?.filter((ele) => {
-    const assessmentState = mockDetails[0]?.assessmentsState[ele.assessmentId];
-    return assessmentState && assessmentState.state === "COMPLETED";
-  });
+  const filteredCompletedAssessments = productInfo.linkedAssessment?.filter(
+    (ele) => {
+      const assessmentState =
+        mockDetails[0]?.assessmentsState[ele.assessmentId];
+      return assessmentState && assessmentState.state === "COMPLETED";
+    }
+  );
   console.log("filteredCompletedAssessments", filteredCompletedAssessments);
 
   return (
@@ -604,18 +620,29 @@ const ProductInfositeAfterEnrolling = () => {
                         subTitle={ele.totalNoOfQuestions}
                         Question={<Text>Questions • </Text>}
                         time={ele.totalTime}
-                        icon={
-                          <Rightarrow
-                            name="arrowright"
-                            color={"#27D4FA"}
-                            size={25}
-                            style={{ marginTop: "2%" }}
-                          />
+                        // icon={
+                        //   <Rightarrow
+                        //     name="arrowright"
+                        //     color={"#27D4FA"}
+                        //     size={25}
+                        //     style={{ marginTop: "2%" }}
+                        //   />
+                        // }
+                        text={
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              { color: Colors.buttonBackgroundColor },
+                            ]}
+                          >
+                            View Report
+                          </Text>
                         }
                         titleColor={Colors.white}
                         subTitleColor={Colors.white}
                         subTitleOpacity={Opacity.opacity}
-                        onPress={() => goToInstructionsScreen(ele)}
+                        onPress={() => goToReportScreen()}
                       />
                     </View>
                   ))}

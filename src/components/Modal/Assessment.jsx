@@ -124,8 +124,6 @@ const Questions = (props) => {
   // }, []);
 
 
-
-
   useEffect(() => {
     setIsLoading(true);
     if (

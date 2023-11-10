@@ -89,6 +89,7 @@ const ExperienceBottomSheet = (props) => {
         } else {
           navigation.navigate("ChapterWiseFinish", { subjectId });
         }
+        setRateUsBottomsheet(false)
       })
       .catch((error) => {
         console.log("errorFromRating", error);
