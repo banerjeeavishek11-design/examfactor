@@ -1,12 +1,16 @@
 import axios from "axios";
-import { assessmentService, studentService } from "../environment/Environment";
+import {
+  assessmentService,
+  host,
+  studentService,
+} from "../environment/Environment";
 
 export const getAssessmentsData = async (token, parameters) => {
-  return await axios.get(`${assessmentService}/v1/assessments`, 
-  {
+  return await axios.get(`${assessmentService}/v1/assessments`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
+      Host: host,
     },
     params: parameters,
   });
@@ -24,6 +28,7 @@ export const getAssessmentsByAssessmentId = async (
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
+        Host: host,
       },
     }
   );
@@ -40,6 +45,7 @@ export const getAssessmentsByAssessmentIdAndProductId = async (
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
+        Host: host,
       },
     }
   );

@@ -1,6 +1,4 @@
 {
-    "cSpell.words": [
-        "Gamify"
-    ],
-    "java.configuration.updateBuildConfiguration": "interactive"
+  "cSpell.words": ["Gamify"],
+  "java.configuration.updateBuildConfiguration": "disabled"
 }

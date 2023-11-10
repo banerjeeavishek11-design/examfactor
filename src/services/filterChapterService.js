@@ -1,11 +1,15 @@
 import axios from "axios";
-import { chooseYourGoalServive } from "../environment/Environment";
+import { chooseYourGoalServive, host } from "../environment/Environment";
 
-export const getChaptersWithTopics = async (token,subjectId) => {
-    return await axios.get(`${chooseYourGoalServive}/v1/subjects/${subjectId}/chapters`, {
+export const getChaptersWithTopics = async (token, subjectId) => {
+  return await axios.get(
+    `${chooseYourGoalServive}/v1/subjects/${subjectId}/chapters`,
+    {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
+        Host: host,
       },
-    });
-  };
+    }
+  );
+};

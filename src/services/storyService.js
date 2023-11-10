@@ -1,11 +1,12 @@
 import axios from "axios";
-import { storyService } from "../environment/Environment";
+import { host, storyService } from "../environment/Environment";
 
 export const storyList = async (token, categoryId, examId) => {
   return await axios.get(`${storyService}/v1/stories`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
+      Host: host,
     },
     params: {
       size: 10,

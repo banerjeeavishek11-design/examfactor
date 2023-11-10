@@ -1,5 +1,5 @@
 import axios from "axios";
-import { studentService } from "../environment/Environment";
+import { host, studentService } from "../environment/Environment";
 
 export const mySubjectInsightDetails = async (token, subjectId) => {
   return await axios.get(
@@ -8,6 +8,7 @@ export const mySubjectInsightDetails = async (token, subjectId) => {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
+        Host: host,
       },
     }
   );
