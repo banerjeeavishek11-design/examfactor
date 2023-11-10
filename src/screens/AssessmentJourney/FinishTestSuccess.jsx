@@ -27,7 +27,8 @@ const FinishTestSuccess = () => {
   const { height, width } = useWindowDimensions();
   const [isLoading, setIsLoading] = useState(true);
   const navigation = useNavigation();
-  const { totalTime,timeSpentForEachQuestion, scholarShipName } = useRoute().params;
+  const { totalTime, timeSpentForEachQuestion, scholarShipName } =
+    useRoute().params;
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -39,17 +40,24 @@ const FinishTestSuccess = () => {
   const getSubmittedData = useSelector(
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
-console.log('getSubmittedData',getSubmittedData)
+  console.log("getSubmittedData", getSubmittedData);
 
   const goToReportScreen = async () => {
-    // navigation.navigate("ReportScreen", { totalTime,timeSpentForEachQuestion,getSubmittedData });
     const accessToken = await AsyncStorage.getItem("accessToken");
     let sumbmitId = getSubmittedData.id;
     await getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
       .then((res) => {
         console.log("report screen", res.data);
         dispatch(showViewReport(res.data));
-        navigation.navigate("ReportScreen", { totalTime,timeSpentForEachQuestion });
+        // navigation.navigate("ReportScreen", { totalTime,timeSpentForEachQuestion });
+        if (totalTime && timeSpentForEachQuestion) {
+          navigation.navigate("ReportScreen", {
+            totalTime,
+            timeSpentForEachQuestion,
+          });
+        } else {
+          navigation.navigate("ReportScreen");
+        }
       })
       .catch((error) => {
         setIsLoading(false);

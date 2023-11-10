@@ -9,6 +9,7 @@ const CommonButton = ({
   Question,
   onPress,
   icon,
+  text,
   titleColor,
   textItalic,
   subTitleColor,
@@ -19,16 +20,13 @@ const CommonButton = ({
   concepts,
   conceptsColor,
   subTitleFontFamily,
-  hasBorder
+  hasBorder,
 }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
-  const borderColor = hasBorder ? { borderColor: 'blue', borderWidth: 1 } : '';
+  const borderColor = hasBorder ? { borderColor: "blue", borderWidth: 1 } : "";
   return (
     <TouchableOpacity
-      style={[
-        Common.button.commonButton,
-        borderColor
-      ]}
+      style={[Common.button.commonButton, borderColor]}
       onPress={onPress}
     >
       <View
@@ -102,7 +100,11 @@ const CommonButton = ({
           </Text>
         ) : null}
       </View>
-      <View style={{ flex: 1, marginTop: "2%" }}>{icon}</View>
+      {text ? (
+        <View style={{ flex: 4, marginTop: "2%" }}>{text}</View>
+      ) : (
+        <View style={{ flex: 1, marginTop: "2%" }}>{icon}</View>
+      )}
     </TouchableOpacity>
   );
 };
