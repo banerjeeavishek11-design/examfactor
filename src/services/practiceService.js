@@ -1,6 +1,7 @@
 import axios from "axios";
 import {
   chooseYourGoalServive,
+  host,
   studentService,
 } from "../environment/Environment";
 
@@ -11,6 +12,7 @@ export const chaptersList = async (token, subjectId) => {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
+        Host: host,
       },
       params: {
         active: true,
@@ -26,6 +28,7 @@ export const topicsList = async (token, subjectId, unitId, chapterId) => {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
+        Host: host,
       },
       params: {
         active: true,
@@ -46,6 +49,7 @@ export const chapterProgress = async (
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
+      Host: host,
     },
     params: {
       categoryCode,
@@ -88,6 +92,7 @@ export const questionList = async (
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
+        Host: host,
       },
       params: {
         active: true,
@@ -104,6 +109,7 @@ export const resumeQuestion = async (token, practiceId, ids, action) => {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
+        Host: host,
       },
       params: {
         action,
@@ -121,6 +127,7 @@ export const verifyAnswer = async (token, practiceId, action, update) => {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
+        Host: host,
       },
       params: {
         action,
@@ -135,6 +142,7 @@ export const practiceById = async (token, practiceId) => {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
+      Host: host,
     },
   });
 };
@@ -144,6 +152,7 @@ export const summaryReport = async (token) => {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
+      Host: host,
     },
   });
 };

@@ -1,11 +1,12 @@
 import axios from "axios";
-import { orderService } from "../environment/Environment";
+import { host, orderService } from "../environment/Environment";
 
 export const saveOrdersAfterPay = async (token, orderDetails) => {
   return await axios.post(`${orderService}/v1/orders`, orderDetails, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
+      Host: host,
     },
   });
 };
@@ -19,6 +20,7 @@ export const savePurchaseProduct = async (token, orderId) => {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
+        Host: host,
       },
     }
   );
@@ -32,6 +34,7 @@ export const paymentStatus = async (token, orderId) => {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
+      Host: host,
     },
   });
 };

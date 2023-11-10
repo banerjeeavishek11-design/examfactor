@@ -89,26 +89,32 @@ const Home = () => {
   const [assessmentId, setAssessmentId] = useState();
   const [isCodeCopied, setIsCodeCopied] = useState(false);
   const [showModal, setShowModal] = useState(false);
-  const[selectedSubjectCode,setSelectedSubjectCode] = useState('')
+  const [selectedSubjectCode, setSelectedSubjectCode] = useState("");
 
   useEffect(() => {
-    AsyncStorage.getItem("firstLogin").then((value) => {
-      const storedData = JSON.parse(value);
-      const firstLogin = storedData.firstLogin;
-      if (firstLogin === true) {
-        setShowModal(true);
-        AsyncStorage.setItem("firstLogin", "false");
-        setTimeout(() => {
-          setShowModal(false);
-        }, 5000);
-      }
-      // } else {
-      //   setShowModal(true);
-      //   setTimeout(() => {
-      //     setShowModal(false);
-      //   }, 2000);
-      // }
-    });
+    AsyncStorage.getItem("firstLogin")
+      .then((value) => {
+        const storedData = JSON.parse(value);
+        if (storedData) {
+          const firstLogin = storedData.firstLogin;
+          if (firstLogin === true) {
+            setShowModal(true);
+            AsyncStorage.setItem("firstLogin", "false");
+            setTimeout(() => {
+              setShowModal(false);
+            }, 5000);
+          }
+        }
+        // } else {
+        //   setShowModal(true);
+        //   setTimeout(() => {
+        //     setShowModal(false);
+        //   }, 2000);
+        // }
+      })
+      .catch((err) => {
+        console.log("first login err", err);
+      });
   }, []);
 
   const onRefresh = React.useCallback(() => {
@@ -171,12 +177,12 @@ const Home = () => {
   const startTextAnimation = () => {
     Animated.timing(fadeAnim, {
       toValue: 1,
-      duration: 2000, 
+      duration: 2000,
       easing: Easing.linear,
       useNativeDriver: false,
     }).start(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % texts.length);
-      fadeAnim.setValue(0); 
+      fadeAnim.setValue(0);
       startTextAnimation();
     });
   };
@@ -200,7 +206,7 @@ const Home = () => {
   };
 
   const goToSubjectInsightsScreen = async () => {
-    navigation.navigate("SubjectInsights",{subjectId:selectedSubjectCode});
+    navigation.navigate("SubjectInsights", { subjectId: selectedSubjectCode });
   };
 
   const showSocialProofText = async () => {
@@ -421,7 +427,10 @@ const Home = () => {
             </TouchableOpacity>
           </View>
           <View>
-            <SubjectPreparednessCarousel refresh={refreshing} setSelectedSubjectCode={setSelectedSubjectCode}/>
+            <SubjectPreparednessCarousel
+              refresh={refreshing}
+              setSelectedSubjectCode={setSelectedSubjectCode}
+            />
           </View>
           {/* <View
             style={[

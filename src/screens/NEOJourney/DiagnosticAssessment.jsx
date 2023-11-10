@@ -15,6 +15,8 @@ import {
   PrimaryGradient,
   TimeSpentTimer,
   MathJax,
+  QuestionParser,
+  ContentParser,
 } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Tripledot from "react-native-vector-icons/Entypo";
@@ -163,7 +165,7 @@ const DiagnosticAssessment = () => {
       });
       console.log("verify answer", res.data);
       setNextQuestion(res.data.question);
-      setSolution(getCompleteText(res.data.lastQuestion.solution));
+      setSolution(res.data.lastQuestion.solution);
       setStatus(res.data.status);
       setBtnLoader(false);
       setPauseTime(false);
@@ -425,11 +427,12 @@ const DiagnosticAssessment = () => {
             <ScrollView>
               {question && (
                 <View pointerEvents="none">
-                  <MathJax
+                  {/* <MathJax
                     mathJaxOptions={mmlOptions}
                     html={getCompleteText(question.questionContents)}
                     style={[mathjaxStyles.mathjaxContainer]}
-                  />
+                  /> */}
+                  <ContentParser content={question.questionContents} />
                 </View>
               )}
 
@@ -534,13 +537,13 @@ const DiagnosticAssessment = () => {
                   </View>
                   <View
                     style={[styles.cardContainer, styles.solutionContainer]}
-                    pointerEvents="none"
                   >
-                    <MathJax
+                    {/* <MathJax
                       mathJaxOptions={mmlOptions}
                       html={solution}
                       style={[mathjaxStyles.mathjaxContainer]}
-                    />
+                    /> */}
+                    <ContentParser content={solution} />
                   </View>
                 </View>
                 <View style={{ marginBottom: 10, marginTop: 31 }}>
