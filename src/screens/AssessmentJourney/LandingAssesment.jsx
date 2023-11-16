@@ -1082,13 +1082,13 @@ const LandingAssesment = () => {
         params
       );
       recommendedProducts = recommendedProductsResponse.data.content;
-      console.log("recommendedProducts", recommendedProducts);
       const purchasedProductsResponse = await getMyPurchasedProducts(
         accessToken
       );
       const purchasedProducts = purchasedProductsResponse.data;
+      console.log("purchasedProducts", purchasedProducts);
       let purchasedProductsAfterFilter = purchasedProducts.filter(
-        (ele) => ele.prop.product?.keyFeature === "ASSESSMENT"
+        (ele) => ele?.prop?.product?.keyFeature === "ASSESSMENT"
       );
       const recommendedProductsNotPurchased = recommendedProducts.filter(
         (recommendedProduct) => {
@@ -1143,7 +1143,7 @@ const LandingAssesment = () => {
       setFilteredRecommendedProducts(allProduct);
     } else {
       const filteredProducts = allProduct.filter((product) => {
-        return product.productLineItems[0].subjects.some(
+        return product?.productLineItems[0].subjects.some(
           (subject) => subject.id === element.subjectId
         );
       });

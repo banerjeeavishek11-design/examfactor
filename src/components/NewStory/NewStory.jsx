@@ -262,7 +262,7 @@ const NewStory = ({ refresh }) => {
     <View>
       {loader ? (
         <View style={{ paddingBottom: 10 }}>
-          <ActivityIndicator />
+          <ActivityIndicator  color={Colors.buttonBackgroundColor}/>
         </View>
       ) : story.length ? (
         <InstaStory

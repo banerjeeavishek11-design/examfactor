@@ -22,8 +22,9 @@ const PayNowScreen = () => {
   const { keyFeature, coupons, price, productId, month } = useRoute().params;
   const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
+  const perMonthAmount = price / month;
+  const monthlyAmount = Math.ceil(perMonthAmount*100)/100;
 
-  console.log("month", month);
   useEffect(() => {
     if (selectedCoupon) {
       setCouponDiscount(selectedCoupon.discountValue.maximumDiscountedAmount);
@@ -200,7 +201,7 @@ const PayNowScreen = () => {
                   { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
-                {month} months
+                {month ? month : 0} months (₹{monthlyAmount}/month)
               </Text>
             </View>
 

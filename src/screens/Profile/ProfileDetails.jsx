@@ -249,7 +249,7 @@ const ProfileDetails = () => {
                     alignItems: "center",
                   }}
                 >
-                  <ActivityIndicator color="white" />
+                  <ActivityIndicator color={Colors.buttonBackgroundColor} />
                 </View>
               ) : (
                 <View>

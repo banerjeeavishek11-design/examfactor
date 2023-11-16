@@ -1084,7 +1084,7 @@ const Home = () => {
               {
                 color: Colors.white,
                 opacity: Opacity.opacity,
-                marginTop: "5%",
+                // marginTop: "3%",
               },
             ]}
           >

@@ -24,7 +24,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
 
   const examName = selectedGoals[0].exams[0].exam;
   const capitalizedExamName =
-    examName.charAt(0).toUpperCase() + examName.slice(1).toLowerCase();
+    examName?.charAt(0).toUpperCase() + examName?.slice(1).toLowerCase();
 
   const getAllCoin = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");

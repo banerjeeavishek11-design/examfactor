@@ -161,6 +161,14 @@ const SidebarUnAuthed = (props) => {
     setmakePaymentBottomSheetVisible(true);
   };
 
+  const openTermsAndCondition = () => {
+    Linking.openURL("https://examfactor.com/terms-and-conditions/");
+  };
+
+  const openPrivacyPolicy = () => {
+    Linking.openURL("https://examfactor.com/privacy-policy/");
+  };
+
   return (
     <View style={[Layout.container]}>
       <View>
@@ -831,7 +839,8 @@ const SidebarUnAuthed = (props) => {
           ]}
         >
           <TouchableOpacity
-            onPress={() => setModalVisible(true)}
+            // onPress={() => setModalVisible(true)}
+            onPress={openTermsAndCondition}
             style={[Layout.rowCenter, Layout.justifyContentCenter]}
           >
             <Text
@@ -850,6 +859,7 @@ const SidebarUnAuthed = (props) => {
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
+            onPress={openPrivacyPolicy}
             style={[Layout.rowCenter, Layout.justifyContentCenter]}
           >
             <Text

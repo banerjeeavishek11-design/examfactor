@@ -158,7 +158,7 @@ const ReferandearnBottomsheet = (props) => {
                   height: "40%",
                 }}
               >
-                <ActivityIndicator size={"large"} />
+                <ActivityIndicator size={"large"} color={Colors.buttonBackgroundColor}/>
               </View>
             ) : (
               <>

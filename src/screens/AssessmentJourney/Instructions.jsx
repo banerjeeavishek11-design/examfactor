@@ -130,7 +130,7 @@ const Instructions = ({ navigation }) => {
         accessToken,
         apiParams
       );
-      console.log('res',res.data)
+      console.log("res", res.data);
       navigation.navigate("Assessment", {
         assessmentDetails: res?.data,
         assessmentId,
@@ -257,9 +257,10 @@ const Instructions = ({ navigation }) => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 12,
-                  height: 450,
+                  // maxHeight: 500,
                   marginTop: "3%",
                   paddingTop: 0,
+                  paddingBottom: "60%",
                 },
               ]}
             >
@@ -366,6 +367,8 @@ const styles = StyleSheet.create({
     paddingLeft: "4%",
     paddingRight: "4%",
     paddingBottom: "3%",
+    paddingTop: "3%",
+    backgroundColor: Colors.screenBackgroundColor,
   },
   gradientBackground: {
     flex: 1,

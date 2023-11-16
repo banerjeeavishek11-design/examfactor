@@ -24,6 +24,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { getStudentSelectedGoalByToken } from "../../services/studentSelectedGoalService";
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
 import WebEngage from "react-native-webengage";
+import { Linking } from "react-native";
 
 var webengage = new WebEngage();
 
@@ -126,6 +127,14 @@ const Loginscreen = () => {
     } catch (error) {
       console.log("consolefromCategoryforselectedgoal", error);
     }
+  };
+
+  const openPrivacyPolicy = () => {
+    Linking.openURL("https://examfactor.com/privacy-policy/");
+  };
+
+  const openTermsAndCondition = () => {
+    Linking.openURL("https://examfactor.com/terms-and-conditions/");
   };
 
   return (
@@ -565,7 +574,8 @@ const Loginscreen = () => {
             </Text>
             <TouchableOpacity
               style={{ marginLeft: "2%" }}
-              onPress={() => setModalVisible(true)}
+              // onPress={() => setModalVisible(true)}
+              onPress={openTermsAndCondition}
             >
               <Text
                 style={[Fonts.fontSizeSmall, { color: Colors.buttonTextColor }]}
@@ -581,7 +591,7 @@ const Loginscreen = () => {
             >
               and
             </Text>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={openPrivacyPolicy}>
               <Text
                 style={[Fonts.fontSizeSmall, { color: Colors.buttonTextColor }]}
               >

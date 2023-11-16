@@ -56,7 +56,7 @@ const Coins = () => {
     const storedStudentId = await AsyncStorage.getItem("studentId");
     await coinGetLevelByUsername(accessToken, storedStudentId)
       .then((res) => {
-        // console.log(res.data);
+        console.log(res.data);
         // console.log("API Response:", res.data);
         setGetConScreenDetails(res.data);
         setIsLoading(false);
@@ -82,7 +82,7 @@ const Coins = () => {
     <View style={[Layout.container]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color="white" />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <ScrollView>
@@ -158,8 +158,8 @@ const Coins = () => {
                       marginTop: "1%",
                       backgroundColor: Colors.CardBackgroundColor,
                       borderRadius: 50,
-                      borderColor: Colors.buttonBorderColor,
-                      borderWidth: 1,
+                      // borderColor: Colors.buttonBorderColor,
+                      // borderWidth: 1,
                     },
                   ]}
                 >
@@ -501,11 +501,11 @@ const Coins = () => {
                       {getCoinScreenDetails?.targetPrize[0].prizeDesc}
                     </Text>
                   </View>
-                  <View style={{ marginLeft: "30%" }}>
+                  <View style={{ marginLeft: "28%" }}>
                     <Text
                       style={[
                         Fonts.fontSizeTooSmall,
-                        Fonts.fontWeightTiny,
+                        Fonts.fontWeightSmall,
                         {
                           color: Colors.coinsScreenMembersText,
                           marginTop: "-1%",

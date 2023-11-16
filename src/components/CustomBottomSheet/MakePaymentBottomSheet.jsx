@@ -150,7 +150,7 @@ const MakePaymentBottomSheet = (props) => {
                   height: "100%",
                 }}
               >
-                <ActivityIndicator size={"large"} />
+                <ActivityIndicator size={"large"} color={Colors.buttonBackgroundColor}/>
               </View>
             ) : !planOptions.length ? (
               <View

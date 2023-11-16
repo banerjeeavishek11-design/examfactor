@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, Image, Dimensions } from 'react-native'
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect,useRef } from 'react'
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
@@ -9,6 +9,17 @@ import Swiper from 'react-native-swiper'
 const SplashScreen = () => {
     const { Layout, Images, Fonts } = useTheme();
     const navigation = useNavigation();
+    const [autoplay, setAutoplay] = useState(true);
+
+
+    const handleIndexChanged = () => {
+        setAutoplay(true); 
+    };
+
+    const handleSlidePress = () => {
+        setAutoplay(false); 
+    };
+
 
     return (
         <View style={[Layout.container]}>
@@ -17,25 +28,28 @@ const SplashScreen = () => {
                     <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>SKIP</Text>
                 </TouchableOpacity>
             </View>
-            <Swiper style={styles.wrapper}
+            <Swiper 
+             style={styles.wrapper}
                 showsButtons={false}
-                autoplay={true}
+                autoplay={autoplay}
                 autoplayTimeout={2}
-                dotColor='gray'
+                dotColor='gray' 
                 activeDotColor='#fff'
                 dotStyle={styles.dotStyle}
                 activeDotStyle={styles.activeDotStyle}
+                onIndexChanged={handleIndexChanged}
+                onTouchStart={handleSlidePress}
             >
                 <View style={styles.slide1}>
                     <Image
-                        style={{ width: 223, height: 280 }}
+                        style={{ width: 223, height: 230 }}
                         source={Images.loginScreenImage.splashScreenLogo}
                         resizeMode={'contain'}
                     />
-                    <View style={{ width: '55%', marginTop: '5%' }}>
+                    <View style={{ width: '75%', }}>
                         <Text style={[Fonts.fontSizeExtraRegular, Fonts.fontWeightLarge, { color: Colors.white, textAlign: 'center', }]}>Know yourself!</Text>
                     </View>
-                    <View style={{ width: '80%', }}>
+                    <View style={{ width: '150%', }}>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center', opacity: Opacity.opacity }]}>Unlock Your Potential through </Text>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center', opacity: Opacity.opacity }]}>Self-Awareness</Text>
                         <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, textAlign: 'center', opacity: Opacity.opacity }]}>Prepare for CUET/CBSE/ICSE </Text>
@@ -43,11 +57,11 @@ const SplashScreen = () => {
                 </View>
                 <View style={styles.slide1}>
                     <Image
-                        style={{ width: 223, height: 280 }}
+                        style={{ width: 223, height: 230 }}
                         source={Images.loginScreenImage.splashScreenLogo}
                         resizeMode={'contain'}
                     />
-                    <View style={{ width: '55%', marginTop: '5%' }}>
+                    <View style={{ width: '55%'}}>
                         <Text style={[Fonts.fontSizeExtraRegular, Fonts.fontWeightLarge, { color: Colors.white, textAlign: 'center', }]}>Welcome To ExamFactor</Text>
                     </View>
                     <View style={{ width: '80%', }}>
@@ -58,11 +72,11 @@ const SplashScreen = () => {
                 </View>
                 <View style={styles.slide1}>
                     <Image
-                        style={{ width: 223, height: 280 }}
+                      style={{ width: 223, height: 230 }}
                         source={Images.loginScreenImage.splashScreenLogo}
                         resizeMode={'contain'}
                     />
-                    <View style={{ width: '55%', marginTop: '5%' }}>
+                    <View style={{ width: '55%',}}>
                         <Text style={[Fonts.fontSizeExtraRegular, Fonts.fontWeightLarge, { color: Colors.white, textAlign: 'center', }]}>Best Online Learning App</Text>
                     </View>
                     <View style={{ width: '80%', }}>
@@ -73,11 +87,11 @@ const SplashScreen = () => {
                 </View>
                 <View style={styles.slide1}>
                     <Image
-                        style={{ width: 223, height: 280 }}
+                        style={{ width: 223, height: 230 }}
                         source={Images.loginScreenImage.splashScreenLogo}
                         resizeMode={'contain'}
                     />
-                    <View style={{ width: '55%', marginTop: '5%' }}>
+                    <View style={{ width: '55%',}}>
                         <Text style={[Fonts.fontSizeExtraRegular, Fonts.fontWeightLarge, { color: Colors.white, textAlign: 'center', }]}>Grow Your Knowledge</Text>
                     </View>
                     <View style={{ width: '80%', }}>
@@ -103,10 +117,10 @@ const styles = StyleSheet.create({
     activeDotStyle: {
         width: 15,
         height: 8,
-        marginTop: -50,
+        marginTop: -20,
     },
     dotStyle: {
-        marginTop: -50, 
+        marginTop: -20, 
     },
 })
 

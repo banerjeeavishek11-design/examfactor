@@ -41,7 +41,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
   }, [refresh]);
 
   React.useEffect(() => {
-    setSelectedSubjectCode(selectedGoals[0].exams[0].subjects[selectedIndex].subjectId)
+    setSelectedSubjectCode(selectedGoals[0].exams[0].subjects[selectedIndex]?.subjectId)
   }, [selectedIndex]);
 
   const getSubjectPreparednessList = async () => {

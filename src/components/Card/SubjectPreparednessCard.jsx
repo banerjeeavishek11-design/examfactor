@@ -10,6 +10,8 @@ const SubjectPreparednessCard = ({ item }) => {
   const navigation = useNavigation();
   const { Layout, Images, Fonts } = useTheme();
 
+// console.log('item',item?.completionPercentage)
+
   const handleImproveScore = () => {
     navigation.navigate("ChapterWisePreparation", {
       subjectCode: item.subjectCode,
@@ -36,7 +38,7 @@ const SubjectPreparednessCard = ({ item }) => {
       <View style={{ marginTop: "3%" }}>
         <Concentrix scorePercentage={item ? item?.achievableScore : null} />
       </View>
-      <Progressbar percentage={item ? item?.completionPercentage : null} />
+      <Progressbar percentage={item ? item?.completionPercentage : "0"} />
       <TouchableOpacity style={{ top: "-12%" }} onPress={handleImproveScore}>
         {item?.achievableScore === 0 ? (
           <Text
