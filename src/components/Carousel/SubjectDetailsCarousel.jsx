@@ -156,6 +156,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { carouselList } from "../../services/carouselService";
 import { useTheme } from "../../hooks";
 import WebEngage from "react-native-webengage";
+import { Linking } from "react-native";
 
 var webengage = new WebEngage();
 const { width } = Dimensions.get("window");
@@ -216,6 +217,11 @@ const SubjectDetailsCarousel = ({ refresh }) => {
       banner_name: item.carouselId,
       banner_url: item.carouselUrl,
     });
+    if (item.actionHref) {
+      navigation.navigate(item.actionHref);
+    } else {
+      Linking.openURL(item?.pageUrl);
+    }
   };
 
   return (

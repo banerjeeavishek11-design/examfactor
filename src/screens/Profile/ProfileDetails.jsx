@@ -77,6 +77,7 @@ const ProfileDetails = () => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
       const response = await fetch(imageUri);
+      console.log('response',response)
       const blob = await response.blob();
       if (blob.size > MAX_UPLOAD_SIZE) {
         Alert.alert(
@@ -139,6 +140,7 @@ const ProfileDetails = () => {
       .then((res) => {
         setprofile(res.data);
         dispatch(showProfileDetails(res.data));
+        console.log('res.data',res.data)
       })
       .catch((error) => {
         console.log("errorfromprofile", error);
