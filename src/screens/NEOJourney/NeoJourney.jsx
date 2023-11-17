@@ -79,6 +79,10 @@ const NeoJourney = () => {
     }
   };
 
+  const handleStartNeoJourney = () => {
+    // navigation.navigate("NEOJourneyInstructions")
+  };
+
   useEffect(() => {
     setCurrentChapList([...chapterList[chapListIndex]]);
   }, [chapListIndex]);
@@ -281,9 +285,7 @@ const NeoJourney = () => {
               ]}
             >
               <View>
-                <TouchableOpacity
-                  onPress={() => navigation.navigate("NEOJourneyInstructions")}
-                >
+                <TouchableOpacity onPress={handleStartNeoJourney}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -601,12 +603,6 @@ const NeoJourney = () => {
           </View>
         </View>
         <TouchableOpacity
-          style={[
-            styles.enrollBtn,
-            Layout.alignItemsCenter,
-            Layout.justifyContentCenter,
-            { backgroundColor: Colors.buttonBackgroundColor },
-          ]}
           onPress={() => setmakePaymentBottomSheetVisible(true)}
         >
           <PrimaryGradient
