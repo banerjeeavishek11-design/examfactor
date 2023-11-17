@@ -69,7 +69,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
                   numberOfLines={1}
                   ellipsizeMode="tail"
                 >
-                  {selectedGoals[0].categoryName} {capitalizedExamName}
+                  {selectedGoals[0].categoryName} {examName}
                 </Text>
               ) : null}
               <Image
