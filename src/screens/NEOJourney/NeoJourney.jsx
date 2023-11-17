@@ -7,7 +7,7 @@ import {
   ScrollView,
 } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
 import {
@@ -20,11 +20,11 @@ import {
 import { Colors, Opacity } from "../../theme/Variables";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Badge, Provider } from "react-native-paper";
+import { useSelector } from "react-redux";
 
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const [coinCount, setCoinCount] = useState();
   const progress = 10;
   const [buttons, setButtons] = useState([
     { id: 3, text: "Physics", active: true },
@@ -34,6 +34,7 @@ const NeoJourney = () => {
   const [activeButton, setActiveButton] = useState("button1");
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
+  const scrollViewRef = useRef(null);
 
   const chapterList = [
     chaptersList1,
@@ -46,13 +47,21 @@ const NeoJourney = () => {
     chapterList[chapListIndex]
   );
 
-  const handleButtonPress = (id) => {
-    setButtons((prevButtons) =>
-      prevButtons.map((button) => ({
-        ...button,
-        active: button.id === id,
-      }))
-    );
+  const coinCount = useSelector((state) => state.coinStore.coinContainer);
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+  const [selectedSubject, setSelectedSubject] = useState(
+    selectedGoals[0].exams[0].subjects[0]
+  );
+
+  const handleButtonPress = (subject, index) => {
+    setSelectedSubject(subject);
+    const buttonWidth = 100; // Adjust this value as needed for your button width
+    const scrollX = index * buttonWidth; // Calculate the position to scroll to
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
+    }
   };
 
   const handleButtonClick = (buttonName) => {
@@ -173,26 +182,40 @@ const NeoJourney = () => {
               </TouchableOpacity>
             </View>
           </View>
-          <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+          <ScrollView
+            ref={scrollViewRef}
+            horizontal={true}
+            showsHorizontalScrollIndicator={false}
+          >
             <View style={[Layout.row, { marginTop: "2%", marginBottom: "2%" }]}>
-              {buttons.map((button) => (
-                <TouchableOpacity
-                  key={button.id}
-                  style={[styles.button, button.active && styles.activeButton]}
-                  onPress={() => handleButtonPress(button.id)}
-                >
-                  <Text
+              {selectedSubject?.subjectId &&
+                selectedGoals[0].exams[0].subjects.map((ele, i) => (
+                  <TouchableOpacity
+                    key={i}
                     style={[
-                      styles.buttonText,
-                      button.active && styles.activeButtonText,
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
+                      styles.button,
+                      {
+                        borderColor: Colors.buttonBorderColor,
+                        borderWidth:
+                          ele.subjectId === selectedSubject.subjectId ? 1 : 0,
+                      },
                     ]}
+                    onPress={() => {
+                      handleButtonPress(ele, i);
+                    }}
                   >
-                    {button.text}
-                  </Text>
-                </TouchableOpacity>
-              ))}
+                    <Text
+                      style={[
+                        ele.subjectId === selectedSubject.subjectId
+                          ? styles.activeButton
+                          : styles.buttonText,
+                        Fonts.fontWeightLarge,
+                      ]}
+                    >
+                      {ele.subject}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
             </View>
           </ScrollView>
           <View
@@ -717,6 +740,13 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "600",
     color: "white",
+  },
+  activeButton: {
+    color: Colors.buttonBorderColor,
+  },
+  buttonText: {
+    color: Colors.white,
+    opacity: Opacity.opacity,
   },
 });
 
