@@ -49,6 +49,10 @@ const SidebarUnAuthed = (props) => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
+  const profileImage = useSelector(
+    (state) => state.profileDetails.profileDetailsContainer
+  );
+
   useEffect(() => {
     getMyProfileDetails();
     loadPlans();
@@ -233,18 +237,38 @@ const SidebarUnAuthed = (props) => {
           onPress={goToProfileDetailsScreen}
         >
           <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-            <View
-              style={{
-                height: 50,
-                width: 50,
-                borderRadius: 100,
-                backgroundColor: "gray",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <AntDesign name="user" size={30} style={{ color: "white" }} />
-            </View>
+            {profileImage?.fileUrl ? (
+              <View
+                style={{
+                  height: 50,
+                  width: 50,
+                  borderRadius: 100,
+                  backgroundColor: "gray",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <Image
+                  style={[{ width: 50, height: 50, borderRadius: 100 }]}
+                  source={{ uri: profileImage?.fileUrl }}
+                  resizeMode="cover"
+                />
+              </View>
+            ) : (
+              <View
+                style={{
+                  height: 50,
+                  width: 50,
+                  borderRadius: 100,
+                  backgroundColor: "gray",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <AntDesign name="user" size={30} style={{ color: "white" }} />
+              </View>
+            )}
+
             <View
               style={[
                 Layout.display,
@@ -601,6 +625,58 @@ const SidebarUnAuthed = (props) => {
                   ]}
                 >
                   Pricing
+                </Text>
+              </View>
+              <AntDesign
+                name="right"
+                size={20}
+                style={{ marginLeft: "2%", color: "white" }}
+              />
+            </View>
+          </View>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[
+            Layout.fullWidth,
+            Layout.paddingForCard,
+            {
+              backgroundColor: Colors.CardBackgroundColor,
+              borderRadius: 14,
+              height: 72,
+              marginTop: "3%",
+            },
+          ]}
+          onPress={() =>
+            Linking.openURL(
+              "https://conjointly.online/study/503975/wxhtdskdawgbty3aamet"
+            )
+          }
+        >
+          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+            <Image
+              style={{ width: 38, height: 38 }}
+              source={Images.profile.nps}
+              resizeMode={"contain"}
+            />
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                { flex: 1 },
+              ]}
+            >
+              <View style={{ marginLeft: "6%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Net Promoter Score (NPS)
                 </Text>
               </View>
               <AntDesign

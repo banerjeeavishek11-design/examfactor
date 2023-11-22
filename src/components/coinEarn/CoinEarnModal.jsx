@@ -1,93 +1,19 @@
-// import {
-//   StyleSheet,
-//   Text,
-//   View,
-//   TouchableOpacity,
-//   Modal,
-//   Button,
-// } from "react-native";
-// import React from "react";
 
-// const CoinEarnModal = ({ visible, onClose }) => {
-//   return (
-//     <Modal visible={visible} animationType="slide">
-//       <View style={styles.modal}>
-//         <View style={styles.bottomSheetContent}>
-//           <Text>Congratulations</Text>
-//           <Text>You have earned 50 coins on your successful sign-up!</Text>
-//           <TouchableOpacity onPress={onClose}>
-//             <Button title="OK" onPress={onClose} />
-//           </TouchableOpacity>
-//         </View>
-//       </View>
-//     </Modal>
-//   );
-// };
-
-// export default CoinEarnModal;
-
-// const styles = StyleSheet.create({
-//   modal: {
-//     // height: 200,
-//     // backgroundColor: "red",
-//   },
-//   bottomSheetContent: {
-//     minHeight: 450,
-//     borderRadius:20,
-//     backgroundColor:'red',
-//     marginTop:'30'
-//     // borderColor: Colors.textGray,
-//   },
-// });
-
-import React, { useEffect, useState } from "react";
+import React from "react";
 import {
   View,
-  Button,
   Modal,
   StyleSheet,
-  TouchableOpacity,
   Text,
   Image,
-  Clipboard,
+
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import PrimaryGradient from "../LinearGradient/PrimaryGradient";
-import { notifyWarningMessage } from "../../utils/error-toast-API/";
-import Toast from "react-native-toast-message";
-import { toastConfig } from "../../utils/toast.config";
 
-const ReferandearnBottomsheet = (props) => {
+const CoinEarnModal = (props) => {
   const { visible, onClose } = props;
   const { Layout, Images, Fonts } = useTheme();
-  const [isCodeCopied, setIsCodeCopied] = useState(false);
-
-  useEffect(() => {
-    if (isCodeCopied) {
-      setIsCodeCopied(false);
-      Toast.show({
-        type: "success",
-        text1: "Success",
-        text2: "Coupon Copied",
-        position: "bottom",
-      });
-    }
-  }, [isCodeCopied]);
-
-  const handleSlideDown = () => {
-    setreferAndEarnBottomsheetVisible(false);
-  };
-
-  const handleCopyCode = (code) => {
-    setIsCodeCopied(true);
-    setTimeout(() => {
-      setIsCodeCopied(false);
-    }, 3000);
-    console.log(code);
-  };
-
   return (
     <View style={styles.container}>
       <Modal visible={visible} animationType="slide" transparent={true}>
@@ -96,21 +22,15 @@ const ReferandearnBottomsheet = (props) => {
             style={[
               styles.bottomSheetContent,
               Layout.paddingForCard,
-              { backgroundColor: "rgb(240, 199, 86)" },
+              { backgroundColor: "rgb(240, 199,99)" },
             ]}
           >
-            {/* <TouchableOpacity
-              onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
-            >
-              <AntDesign name="close" size={24} color="gray" />
-            </TouchableOpacity> */}
             <View style={styles.center}>
               <Image
                 style={{
                   width: 86,
-                  height: 90,
-                  bottom: "75%",
+                  height: 86,
+                  bottom: "60%",
                   borderRadius: 100,
                   borderWidth: 4,
                   borderColor: "#87560C",
@@ -159,16 +79,17 @@ const styles = StyleSheet.create({
   },
   modalContainer: {
     justifyContent: "flex-end",
-    paddingLeft: "4%",
-    paddingRight: "4%",
-    marginTop: "30%",
+    paddingLeft: "8%",
+    paddingRight: "8%",
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    zIndex: 1,
   },
   bottomSheetContent: {
-    height: 210,
+    height: 200,
     borderRadius: 12,
     borderTopWidth: 2,
     borderColor: Colors.textGray,
-    marginTop: "50%",
+    marginTop: "90%",
   },
   center: {
     display: "flex",
@@ -177,4 +98,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ReferandearnBottomsheet;
+export default CoinEarnModal;

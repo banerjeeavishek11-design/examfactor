@@ -29,7 +29,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-  
+ 
   const { Layout } = useTheme();
 
   React.useEffect(() => {
@@ -41,7 +41,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
   }, [refresh]);
 
   React.useEffect(() => {
-    setSelectedSubjectCode(selectedGoals[0].exams[0].subjects[selectedIndex]?.subjectId)
+    // setSelectedSubjectCode(selectedGoals[0]?.exams[0]?.subjects[selectedIndex]?.subjectId)
   }, [selectedIndex]);
 
   const getSubjectPreparednessList = async () => {

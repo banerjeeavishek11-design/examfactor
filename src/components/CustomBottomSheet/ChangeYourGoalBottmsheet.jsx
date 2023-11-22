@@ -107,7 +107,6 @@ const ReferandearnBottomsheet = (props) => {
   const setChangesGoal = async (chooseGoal, i) => {
     setGetIndex(i);
     setSelectedGoalAfterConfirmation(createPayloadForSetGoal(chooseGoal));
-    console.log("chooseGoal", chooseGoal);
   };
 
   const getStudentSelectedGoal = async () => {
@@ -225,7 +224,7 @@ const ReferandearnBottomsheet = (props) => {
                       <CommonButton
                         title={item.displayValue}
                         titleColor={Colors.white}
-                        hasBorder={i === getIndex}
+                        hasBorder={item.examId === getIndex}
                         onPress={() =>
                           setChangesGoal(
                             {
@@ -239,11 +238,11 @@ const ReferandearnBottomsheet = (props) => {
                                 },
                               ],
                             },
-                            i
+                            item.examId
                           )
                         }
                         icon={
-                          isLoading && i == getIndex ? (
+                          isLoading && item.examId == getIndex ? (
                             <ActivityIndicator
                               size="small"
                               color={Colors.buttonBorderColor}

@@ -47,6 +47,7 @@ const ProfileDetails = () => {
   const [profile, setprofile] = useState();
   const [isLoading, setIsLoading] = useState(false);
 
+
   const goToProfileScreen = () => {
     navigation.goBack();
   };
@@ -68,7 +69,6 @@ const ProfileDetails = () => {
           response.assets[0].fileName,
           response.assets[0].type
         );
-        // console.log(response.assets[0]);
       }
     });
   };
@@ -151,11 +151,27 @@ const ProfileDetails = () => {
       });
   };
 
-  const formattedDate = moment(profile?.dob).format("DD-MM-YYYY");
+  const formattedDate = profile?.dob
+  ? moment(profile.dob).format("DD-MM-YYYY")
+  : "--";
 
   const openEditModal = () => {
     setEditProfileDetailsBottomSheet(true);
   };
+
+  const maskEmail = (email) => {
+    // Split the email address into local and domain parts
+    const [localPart, domainPart] = email.split('@');
+  
+    // Keep the first and last characters of the local part
+    const maskedLocalPart = localPart.length > 2 ? localPart[0] + '*'.repeat(localPart.length - 2) + localPart.slice(-1) : localPart;
+  
+    // Combine the masked local part and the domain part
+    return `${maskedLocalPart}@${domainPart}`;
+  };
+
+
+
 
   return (
     <View style={[Layout.container]}>
@@ -623,7 +639,8 @@ const ProfileDetails = () => {
                           { color: Colors.white, textAlign: "right" },
                         ]}
                       >
-                        {profile?.email || "--"}
+                        {/* {profile?.email || "--"} */}
+                        {profile?.email ? maskEmail(profile.email) : '--'}
                       </Text>
                     </View>
                   </View>
@@ -923,3 +940,4 @@ const styles = StyleSheet.create({
 });
 
 // 'https://cdn3.iconfinder.com/data/icons/3d-printing-icon-set/512/User.png'
+

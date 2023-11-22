@@ -659,6 +659,54 @@ const Coins = () => {
                   </LinearGradient>
                 </TouchableOpacity>
               </View>
+              <View
+                style={[
+                  Layout.fullWidth,
+                  Layout.autoHeight,
+                  Layout.paddingForCard,
+                  {
+                    backgroundColor: Colors.coinScreenCardColor,
+                    marginTop: "5%",
+                    borderRadius: 14,
+                  },
+                ]}
+              >
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    Layout.justifyContentBetween,
+                  ]}
+                >
+                  <View style={{ width: "60%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                     Explore your coin history by clicking here.
+                    </Text>
+                  </View>
+                  <TouchableOpacity
+                    onPress={() =>navigation.navigate('Coinhistory',)}
+                  >
+                    <PrimaryGradient styleProp={[styles.button]}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                        Check History
+                      </Text>
+                    </PrimaryGradient>
+                  </TouchableOpacity>
+                </View>
+              </View>
             </View>
           </ScrollView>
           <ReferandearnBottomsheet

@@ -425,6 +425,7 @@ import {
   Startup,
   SubjectInsights,
   SuppportScreen,
+  Coinhistory
 } from "../screens";
 import { useTheme } from "../hooks";
 import MainNavigator from "./Main";
@@ -481,6 +482,14 @@ const ApplicationNavigator = () => {
           <Stack.Screen
             name="Coins"
             component={Coins}
+            options={{
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+           <Stack.Screen
+            name="Coinhistory"
+            component={Coinhistory}
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },

@@ -102,15 +102,15 @@ const Home = () => {
             AsyncStorage.setItem("firstLogin", "false");
             setTimeout(() => {
               setShowModal(false);
-            }, 5000);
+            },5000);
           }
+          // } else {
+          //   setShowModal(true);
+          //   setTimeout(() => {
+          //     setShowModal(false);
+          //   });
+          // }
         }
-        // } else {
-        //   setShowModal(true);
-        //   setTimeout(() => {
-        //     setShowModal(false);
-        //   }, 2000);
-        // }
       })
       .catch((err) => {
         console.log("first login err", err);
@@ -153,11 +153,15 @@ const Home = () => {
   };
 
   const texts = [
-    `${socialProofText?.questionAttempted || ""}  learners attempted question`,
+    `${
+      socialProofText?.questionAttempted || ""
+    } questions attempted in last 90 days`,
     `${
       socialProofText?.subscriptionPurchased || ""
-    } learners bought subscriptions`,
-    `${socialProofText?.testAttempted || ""} learners took a test today`,
+    } subscription sold in last 90 days`,
+    `${
+      socialProofText?.testAttempted || ""
+    } tests attempted by learners in last 90 days`,
   ];
 
   useEffect(() => {
@@ -357,6 +361,7 @@ const Home = () => {
             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
               <Image
                 style={{ width: 30, height: 16 }}
+                c
                 source={Images.homeScreen.group}
                 resizeMode={"contain"}
               />

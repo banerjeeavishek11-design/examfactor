@@ -31,7 +31,7 @@ const EditProfileDetailsBottomSheet = (props) => {
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const [showDatePicker, setShowDatePicker] = useState(false);
-  const [selectedDate, setSelectedDate] = useState(new Date()); // Initialize with the current date or your default date
+  const [selectedDate, setSelectedDate] = useState(new Date());
 
   const handleSlideDown = () => {
     setEditProfileDetailsBottomSheet(false);
@@ -125,13 +125,11 @@ const EditProfileDetailsBottomSheet = (props) => {
                 Edit personal details
               </Text>
             </View>
-            <KeyboardAvoidingView
-              behavior="padding" style={{flex: 1}}
-            >
+            <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
               <ScrollView
                 contentContainerStyle={[
                   styles.scrollContentContainer,
-                  { flexGrow: 1,paddingBottom:'25%'},
+                  { flexGrow: 1, paddingBottom: "25%" },
                 ]}
                 showsVerticalScrollIndicator={false}
               >
@@ -160,54 +158,39 @@ const EditProfileDetailsBottomSheet = (props) => {
                         />
                       </View>
 
-                      {/* <View style={styles.inputContainer}>
-                      <Text style={styles.label}>Date of Birth</Text>
-                      <TextInput
-                          style={[
-                            styles.inputField,
-                            Layout.fullWidth,
-                            Layout.justifyContentCenter,
-                            Fonts.textCenter,
-                            Fonts.fontSizeExtraSmall,
-                            {
-                              color: Colors.textGray,
-                              textAlign: "left",
-                              paddingLeft: "3%",
-                            },
-                          ]}
-                          keyboardType="phone-pad"
-                          placeholder="Enter your date of birth"
-                          placeholderTextColor="#94939B"
-                          onChangeText={handleChange("dob")}
-                          value={values.dob}
-                        />
-                    </View>  */}
-
                       <View style={styles.inputContainer}>
                         <Text style={styles.label}>Date of Birth</Text>
-                        <TouchableOpacity
-                          onPress={() => setShowDatePicker(true)}
-                        >
-                          <TextInput
-                            style={[
-                              styles.inputField,
-                              Layout.fullWidth,
-                              Layout.justifyContentCenter,
-                              Fonts.textCenter,
-                              Fonts.fontSizeExtraSmall,
-                              {
-                                color: Colors.textGray,
-                                textAlign: "left",
-                                paddingLeft: "3%",
-                              },
-                            ]}
-                            keyboardType="phone-pad"
-                            placeholder="Select your date of birth"
-                            placeholderTextColor="#94939B"
-                            value={moment(selectedDate).format("DD-MM-YYYY")}
-                            editable={false}
-                          />
-                        </TouchableOpacity>
+                        <View style={[styles.inputField, Layout.rowHCenter]}>
+                          <View style={{ width: "90%" }}>
+                            <TextInput
+                              style={[
+                                Layout.fullWidth,
+                                Layout.justifyContentCenter,
+                                // Fonts.textCenter,
+                                // Fonts.fontSizeExtraSmall,
+                                {
+                                  color: Colors.textGray,
+                                  textAlign: "left",
+                                  paddingLeft: "3%",
+                                },
+                              ]}
+                              keyboardType="phone-pad"
+                              placeholder="Select your date of birth"
+                              placeholderTextColor="#94939B"
+                              value={moment(selectedDate).format("DD-MM-YYYY")}
+                              editable={false}
+                            />
+                          </View>
+                          <TouchableOpacity
+                            onPress={() => setShowDatePicker(true)}
+                          >
+                            <AntDesign
+                              name="calendar"
+                              size={20}
+                              style={{ marginLeft: "2%", color: "white" }}
+                            />
+                          </TouchableOpacity>
+                        </View>
                         {showDatePicker && (
                           <DateTimePicker
                             value={selectedDate}
@@ -355,10 +338,16 @@ const EditProfileDetailsBottomSheet = (props) => {
                           keyboardType="phone-pad"
                           placeholder="Parents/Guardian number"
                           placeholderTextColor="#94939B"
-                          onChangeText={handleChange("guardianNumber")}
+                          onChangeText={(text) => {
+                            const cleanedText = text.replace(/[^0-9]/g, "");
+                            if (cleanedText.length <= 10) {
+                              handleChange("guardianNumber")(cleanedText);
+                            }
+                          }}
                           value={values.guardianNumber}
                         />
                       </View>
+
                       <View style={styles.inputContainer}>
                         <Text style={styles.label}>Address</Text>
                         <TextInput

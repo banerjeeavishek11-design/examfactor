@@ -23,7 +23,7 @@ const CommonButton = ({
   hasBorder,
 }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
-  const borderColor = hasBorder ? { borderColor: "blue", borderWidth: 1 } : "";
+  const borderColor = hasBorder ? { borderColor: "#27D4FA", borderWidth: 1 } : "";
   return (
     <TouchableOpacity
       style={[Common.button.commonButton, borderColor]}

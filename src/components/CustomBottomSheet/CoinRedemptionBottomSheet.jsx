@@ -103,7 +103,7 @@ const CoinRedemptionBottomsheet = (props) => {
             >
               <View>
                 <CommonButton
-                  title={"Buy Test"}
+                  title={"Buy Tests"}
                   // onPress={() => }
                   onPress={openAssessmentScreen}
                   icon={

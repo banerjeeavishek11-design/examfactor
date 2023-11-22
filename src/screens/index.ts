@@ -9,6 +9,7 @@ export { default as Category } from "./LoginFlow/CategoryScreen";
 export { default as Home } from "./Home/Home";
 export { default as Story } from "./Home/Story";
 export { default as Coins } from "./Home/Coins";
+export { default as Coinhistory } from "./Home/CoinhistoryScreen";
 export { default as CouponsDetails } from "./Home/CouponsDetails";
 export { default as SubjectInsights } from "./Home/SubjectInsights";
 export { default as NEOInsights } from "./Home/NEOInsights";

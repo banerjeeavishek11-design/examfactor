@@ -218,7 +218,7 @@ const SubjectDetailsCarousel = ({ refresh }) => {
       banner_url: item.carouselUrl,
     });
     if (item.actionHref) {
-      navigation.navigate(item.actionHref);
+      navigation.navigate("AssessmentTab");
     } else {
       Linking.openURL(item?.pageUrl);
     }

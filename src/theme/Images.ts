@@ -37,6 +37,10 @@ export default function ({}: ThemeVariables) {
       user: require("./assets/images/user.png"),
       backArrow: require("./assets/images/headerback.png"),
     },
+    coin:{
+       coninreceived:require('./assets/images/coinincrease.png'),
+       coinexpenditure:require('./assets/images/coindecrease.png')
+    },
     assessment: {
       seeAllArrow: require("./assets/images/seeallarrow.png"),
       physics: require("./assets/images/physicsimage.png"),
@@ -75,7 +79,7 @@ export default function ({}: ThemeVariables) {
       finishFlag: require("../theme/assets/images/finish_flag.png"),
     },
     homeScreen: {
-      group: require("./assets/images/Group.png"),
+      group: require("./assets/images/socialgroup.png"),
       smile: require("./assets/images/smile.png"),
       streak: require("./assets/images/streak.png"),
       backgroundStreak: require("./assets/images/backgroundstreak.png"),
@@ -106,6 +110,7 @@ export default function ({}: ThemeVariables) {
       bugsAnderror:require('./assets/images/bugsanderror.png'),
       accessibility:require('./assets/images/accessibility.png'),
       pricing:require('./assets/images/pricing.png'),
+      nps:require('./assets/images/nps.png'),
       ratingUs: require("./assets/images/rateus.png"),
       supportUs: require("./assets/images/supportus.png"),
       appGuide: require("./assets/images/appguide.png"),

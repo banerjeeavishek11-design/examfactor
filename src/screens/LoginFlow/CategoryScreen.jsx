@@ -319,14 +319,11 @@ const CategoryScreen = () => {
                           },
                         ],
                       },
-                      i
+                      item.examId
                     )
                   }
-                  // icon={
-                  //   <Rightarrow name="arrowright" color={"#27D4FA"} size={20} />
-                  // }
                   icon={
-                    isLoading && i == getIndex ? (
+                    isLoading && item.examId == getIndex ? (
                       <ActivityIndicator
                         size="small"
                         color={Colors.buttonBorderColor}
