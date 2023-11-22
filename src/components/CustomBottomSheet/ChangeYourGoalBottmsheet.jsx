@@ -207,7 +207,7 @@ const ReferandearnBottomsheet = (props) => {
                   style={{
                     paddingRight: "4%",
                     paddingLeft: "4%",
-                    marginTop: "3%",
+                    marginTop: "5%",
                   }}
                 >
                   <Text

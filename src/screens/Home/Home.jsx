@@ -375,8 +375,8 @@ const Home = () => {
               >
                 <Animated.Text
                   style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightLarge,
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
                     {
                       color: Colors.memberTookTestTextColor,
                       paddingLeft: "2%",
@@ -591,7 +591,7 @@ const Home = () => {
                         { color: Colors.homeScreenSmallBtnText },
                       ]}
                     >
-                      START NOW
+                      START
                     </Text>
                   </PrimaryGradient>
                 </TouchableOpacity>
@@ -1212,11 +1212,12 @@ const styles = StyleSheet.create({
     left: 12,
   },
   button: {
-    padding: 10,
+    padding: 8,
     paddingRight: 14,
     paddingLeft: 14,
     paddingTop: 10,
     borderRadius: 9,
+    display:'flex',
     alignItems: "center",
   },
   backgroundContainerBatch: {

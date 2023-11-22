@@ -11,15 +11,13 @@ const SplashScreen = () => {
     const navigation = useNavigation();
     const [autoplay, setAutoplay] = useState(true);
 
-
     const handleIndexChanged = () => {
-        setAutoplay(true); 
+        setAutoplay(true);
     };
 
     const handleSlidePress = () => {
-        setAutoplay(false); 
+        setAutoplay(false);
     };
-
 
     return (
         <View style={[Layout.container]}>
@@ -28,21 +26,22 @@ const SplashScreen = () => {
                     <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.buttonTextColor, }]}>SKIP</Text>
                 </TouchableOpacity>
             </View>
-            <Swiper 
+            <Swiper
              style={styles.wrapper}
                 showsButtons={false}
                 autoplay={autoplay}
                 autoplayTimeout={2}
-                dotColor='gray' 
+                dotColor='gray'
                 activeDotColor='#fff'
                 dotStyle={styles.dotStyle}
                 activeDotStyle={styles.activeDotStyle}
                 onIndexChanged={handleIndexChanged}
                 onTouchStart={handleSlidePress}
+                // showsPagination={true}
             >
                 <View style={styles.slide1}>
                     <Image
-                        style={{ width: 223, height: 230 }}
+                        style={{ width: 265, height: 260 }}
                         source={Images.loginScreenImage.splashScreenLogo}
                         resizeMode={'contain'}
                     />
@@ -57,7 +56,7 @@ const SplashScreen = () => {
                 </View>
                 <View style={styles.slide1}>
                     <Image
-                        style={{ width: 223, height: 230 }}
+                         style={{ width: 265, height: 260 }}
                         source={Images.loginScreenImage.splashScreenLogo}
                         resizeMode={'contain'}
                     />
@@ -72,7 +71,7 @@ const SplashScreen = () => {
                 </View>
                 <View style={styles.slide1}>
                     <Image
-                      style={{ width: 223, height: 230 }}
+                       style={{ width: 265, height: 260 }}
                         source={Images.loginScreenImage.splashScreenLogo}
                         resizeMode={'contain'}
                     />
@@ -87,7 +86,7 @@ const SplashScreen = () => {
                 </View>
                 <View style={styles.slide1}>
                     <Image
-                        style={{ width: 223, height: 230 }}
+                        style={{ width: 265, height: 260 }}
                         source={Images.loginScreenImage.splashScreenLogo}
                         resizeMode={'contain'}
                     />
@@ -117,13 +116,10 @@ const styles = StyleSheet.create({
     activeDotStyle: {
         width: 15,
         height: 8,
-        marginTop: -20,
+        // marginTop: -20,
     },
     dotStyle: {
-        marginTop: -20, 
+        // marginTop: -5,
     },
 })
-
-
-
 

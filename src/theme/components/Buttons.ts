@@ -42,7 +42,7 @@ export default function <C>({ Colors, Gutters, Layout }: CommonParams<C>) {
     // borderWidth: 1,
     padding: '5%',
     paddingTop: '3%',
-    marginTop: '3%',
+    marginTop: '5%',
     // borderColor:'red'
   }
 
