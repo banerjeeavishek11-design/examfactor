@@ -140,6 +140,7 @@ const ProfileDetails = () => {
       .then((res) => {
         setprofile(res.data);
         dispatch(showProfileDetails(res.data));
+        AsyncStorage.setItem('userProfileData', JSON.stringify(res.data))
         console.log('res.data',res.data)
       })
       .catch((error) => {

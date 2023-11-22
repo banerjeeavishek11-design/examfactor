@@ -122,7 +122,9 @@ const Questions = (props) => {
   // useEffect(() => {
   //   getAssessmentInstructionById();
   // }, []);
-
+  useEffect(() => {
+    console.log('selected',selected)
+  }, [selected]);
 
   useEffect(() => {
     setIsLoading(true);
@@ -138,7 +140,6 @@ const Questions = (props) => {
     setTotalTime(route.params.assessmentDetails.assessment.totalTime);
   }, [route.params]);
 
-  // console.log(' route.params.assessmentDetails', route.params.assessmentDetails)
   useEffect(() => {
     console.log("section question", sectionQustions);
     if (sectionQustions) {
@@ -153,7 +154,6 @@ const Questions = (props) => {
     }
   }, [assessmentInstruction]);
 
-  // console.log('sectionQustions',sectionQustions)
 
   useEffect(() => {
     // allSectionsQuestions=[]
@@ -194,7 +194,7 @@ const Questions = (props) => {
   const resetTimer = () => {
     setTimeSpentForEachQuestion(0);
   };
-  // console.log("totaltimeForEachQuestion", totalTime);
+
   // useEffect(() => {
   //   setQuestionContent(allQuestionsContent());
   // }, [sectionQustions]);
@@ -279,33 +279,17 @@ const Questions = (props) => {
   // OptionSelected
   const handleClick = (id) => {
     setSelected(id);
-    console.log("consoleIdFromAnswers", id);
   };
 
-  // const handleClick = (answerId, answerType) => {
-  //   if (answerType === 'RDOBTN') {
-  //     setSelected(answerId);
-  //   } else if (answerType === 'CHKBOX') {
-  //     const selectedAnswers = selectedCheckboxes.includes(answerId)
-  //       ? selectedCheckboxes.filter((item) => item !== answerId)
-  //       : [...selectedCheckboxes, answerId];
-  //     setSelectedCheckboxes(selectedAnswers);
-  //     console.log('selectedCheckboxes',selectedCheckboxes)
-  //   }
-  // };
-
-  const isRadioSelected = (answerId) => {
-    return selected === answerId;
+  //answerBottonBorderColor
+  const isRadioSelected = (value) => {
+    return selected === value;
   };
-
-  // const isCheckboxSelected = (answerId) => {
-  //   return selectedCheckboxes.includes(answerId);
-  // };
-
   //enableDisable
   const isCheckAnswerEnabled = () => {
     return selected !== null;
   };
+
 
   //saveQuestionsButton
   const saveAndNextQuestion = async (status, currentIndex) => {
@@ -360,7 +344,7 @@ const Questions = (props) => {
     }
 
     setClickedButton(status);
-    setSelected({});
+    setSelected(null);
     resetTimer();
   };
 
@@ -710,11 +694,6 @@ const Questions = (props) => {
                               ? "#27D4FA"
                               : "1px solid rgba(255, 255, 255, 0.2);",
                           },
-                          // {
-                          //   borderColor: answerType === 'RDOBTN'
-                          //     ? (isRadioSelected(item.id) ? '#27D4FA' : '1px solid rgba(255, 255, 255, 0.2)')
-                          //     : '1px solid rgba(255, 255, 255, 0.2)',
-                          // },
                         ]}
                       >
                         <View style={[Layout.rowHCenter]}>

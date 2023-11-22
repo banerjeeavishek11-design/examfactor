@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, ImageBackground } from "react-native";
+import { StyleSheet, Text, View, Image, ImageBackground,PermissionsAndroid,Alert } from "react-native";
 import { Linking } from "react-native";
 import React, { useState, useEffect } from "react";
 import { DrawerContentScrollView } from "@react-navigation/drawer";
@@ -8,6 +8,7 @@ import { Colors, Opacity } from "../../theme/Variables";
 import LinearGradient from "react-native-linear-gradient";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import AntDesign from "react-native-vector-icons/AntDesign";
+import DownloadIcon from "react-native-vector-icons/Feather";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -49,9 +50,40 @@ const SidebarUnAuthed = (props) => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-  const profileImage = useSelector(
-    (state) => state.profileDetails.profileDetailsContainer
-  );
+
+  const courseDetais = [
+    {
+      id: 1,
+      courseName: "Course 1",
+      paymentDetails: "Payment 7,649.00 INR on Oct 5th, 2023",
+      invoice:'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+    },
+    {
+      id: 2,
+      courseName: "Course 1",
+      paymentDetails: "Payment 7,649.00 INR on Oct 5th, 2023",
+      invoice:'https://unec.edu.az/application/uploads/2014/12/pdf-sample.pdf'
+    },
+    {
+      id: 3,
+      courseName: "Course 1",
+      paymentDetails: "Payment 7,649.00 INR on Oct 5th, 2023",
+    },
+    {
+      id: 4,
+      courseName: "Course 1",
+      paymentDetails: "Payment 7,649.00 INR on Oct 5th, 2023",
+    },
+    {
+      id: 5,
+      courseName: "Course 1",
+      paymentDetails: "Payment 7,649.00 INR on Oct 5th, 2023",
+    },
+  ];
+
+  const config = {
+    issuer: "https://identity.dev.examfactor.co/realms/exam-factor",
+  };
 
   useEffect(() => {
     getMyProfileDetails();
@@ -66,53 +98,12 @@ const SidebarUnAuthed = (props) => {
     navigation.navigate("ProfileDetails", { profile });
   };
 
-  // const goToSupportScreen = () => {
-  //   navigation.navigate("SuppportScreen");
-  // };
-
-  const goToAppGuideScreen = () => {
-    // navigation.navigate('AppGuideScreen')
-  };
-
-  // const logOut = async () => {
-  //   try {
-  //     // Remove the accessToken from AsyncStorage
-  //     await AsyncStorage.removeItem("accessToken");
-  //     console.log("Logged out successfully.");
-  //     navigation.reset({
-  //       index: 0,
-  //       routes: [{ name: "Login" }],
-  //     });
-  //   } catch (error) {
-  //     console.log("Error logging out:", error);
-  //   }
-  // };
-
-  const config = {
-    issuer: "https://identity.dev.examfactor.co/realms/exam-factor",
-  };
-
-  const logOut = async () => {
-    const idToken = await AsyncStorage.getItem("idToken");
-    console.log("idTokenfromlogout", idToken);
-    const result = await logout(config, {
-      idToken: idToken,
-      postLogoutRedirectUrl: "examfactor://home",
-    });
-    await AsyncStorage.removeItem("accessToken");
-    await AsyncStorage.removeItem("idToken");
-    await AsyncStorage.removeItem("selectedGoals");
-    navigation.reset({
-      index: 0,
-      routes: [{ name: "Login" }],
-    });
-  };
-
   const getMyProfileDetails = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getMyProfile(accessToken)
       .then((res) => {
         setprofile(res.data);
+        console.log("res.data", res.data);
       })
       .catch((error) => {
         console.log("errorfromprofile", error);
@@ -161,6 +152,43 @@ const SidebarUnAuthed = (props) => {
     }
   };
 
+
+  const actualDownload = () => {
+    const { dirs } = RNFetchBlob.fs;
+   RNFetchBlob.config({
+     fileCache: true,
+     addAndroidDownloads: {
+     useDownloadManager: true,
+     notification: true,
+     mediaScannable: true,
+     title: `test.pdf`,
+     path: `${dirs.DownloadDir}/test.pdf`,
+     },
+   })
+     .fetch('GET', 'http://www.africau.edu/images/default/sample.pdf', {})
+     .then((res) => {
+       console.log('The file saved to ', res.path());
+     })
+     .catch((e) => {
+       console.log(e)
+     });
+ }
+ 
+
+const downloadInvoice= async()=>{
+// console.log('invoice',invoice)
+try {
+  const granted = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
+  if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+    actualDownload();
+  } else {
+    Alert.alert('Permission Denied!', 'You need to give storage permission to download the file');
+  }
+} catch (err) {
+  console.warn(err);
+} 
+}
+
   const openMakePaymentBottomSheet = () => {
     setmakePaymentBottomSheetVisible(true);
   };
@@ -172,6 +200,24 @@ const SidebarUnAuthed = (props) => {
   const openPrivacyPolicy = () => {
     Linking.openURL("https://examfactor.com/privacy-policy/");
   };
+
+  const logOut = async () => {
+    const idToken = await AsyncStorage.getItem("idToken");
+    console.log("idTokenfromlogout", idToken);
+    const result = await logout(config, {
+      idToken: idToken,
+      postLogoutRedirectUrl: "examfactor://home",
+    });
+    await AsyncStorage.removeItem("accessToken");
+    await AsyncStorage.removeItem("idToken");
+    await AsyncStorage.removeItem("selectedGoals");
+    navigation.reset({
+      index: 0,
+      routes: [{ name: "Login" }],
+    });
+  };
+
+
 
   return (
     <View style={[Layout.container]}>
@@ -237,7 +283,7 @@ const SidebarUnAuthed = (props) => {
           onPress={goToProfileDetailsScreen}
         >
           <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-            {profileImage?.fileUrl ? (
+            {profile?.fileUrl ? (
               <View
                 style={{
                   height: 50,
@@ -250,7 +296,7 @@ const SidebarUnAuthed = (props) => {
               >
                 <Image
                   style={[{ width: 50, height: 50, borderRadius: 100 }]}
-                  source={{ uri: profileImage?.fileUrl }}
+                  source={{ uri: profile?.fileUrl }}
                   resizeMode="cover"
                 />
               </View>
@@ -396,7 +442,7 @@ const SidebarUnAuthed = (props) => {
             </View>
           </View>
         </View>
-        {/* <Text
+        <Text
           style={[
             Fonts.fontWeightTiny,
             Fonts.fontWeightLarge,
@@ -404,9 +450,9 @@ const SidebarUnAuthed = (props) => {
           ]}
         >
           WALLET
-        </Text> */}
+        </Text>
 
-        {/* <View
+        <View
           style={[
             styles.reedemCard,
             Layout.fullWidth,
@@ -470,7 +516,74 @@ const SidebarUnAuthed = (props) => {
               </View>
             </View>
           </View>
-        </View> */}
+        </View>
+
+        <Text
+          style={[
+            Fonts.fontWeightTiny,
+            Fonts.fontWeightLarge,
+            { color: Colors.white, marginTop: "5%", opacity: Opacity.opacity },
+          ]}
+        >
+          BILLING INFORMATION
+        </Text>
+
+        <View
+          style={[
+            styles.reedemCard,
+            Layout.fullWidth,
+            Layout.paddingForCard,
+            { backgroundColor: Colors.CardBackgroundColor, height: "auto" },
+          ]}
+        >
+          {courseDetais.map((ele) => (
+            <View key={ele.id}>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  {
+                    color: Colors.white,
+                    opacity: Opacity.opacity,
+                    marginTop: "2%",
+                  },
+                ]}
+              >
+                {ele.courseName}
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightSmall,
+                  {
+                    color: Colors.white,
+                    opacity: Opacity.opacity,
+                    marginTop: "3%",
+                  },
+                ]}
+              >
+                {ele.paymentDetails}
+              </Text>
+              <View style={{ width: "60%", marginTop: "3%" }}>
+                <View style={[Layout.rowHCenter]}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.buttonBackgroundColor },
+                    ]}
+                  >
+                    Download Invoice
+                  </Text>
+                  <TouchableOpacity style={{ marginLeft: "15%" }} onPress={()=>downloadInvoice()}>
+                    <AntDesign name="download" color="#7AF4FC" size={22} />
+                  </TouchableOpacity>
+                </View>
+              </View>
+              <View style={styles.horizontalLine} />
+            </View>
+          ))}
+        </View>
 
         <Text
           style={[
@@ -813,7 +926,7 @@ const SidebarUnAuthed = (props) => {
               marginTop: "3%",
             },
           ]}
-          onPress={goToAppGuideScreen}
+          onPress={() => navigation.navigate("AppGuideScreen")}
         >
           <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
             <Image
@@ -962,7 +1075,7 @@ const SidebarUnAuthed = (props) => {
             { color: Colors.textGray, marginTop: "2%" },
           ]}
         >
-          APP VERSION 0.0.1{" "}
+          APP VERSION 1.0.3{" "}
         </Text>
         <CoinRedemptionBottomSheet
           setCoinRedemptionBottomSheetVisible={
@@ -1029,5 +1142,11 @@ const styles = StyleSheet.create({
     position: "absolute",
     width: 80,
     height: 77,
+  },
+  horizontalLine: {
+    borderBottomColor: "#FFFFFF",
+    opacity:Opacity.opacity,
+    borderBottomWidth: 1,
+    marginVertical: 10,
   },
 });
