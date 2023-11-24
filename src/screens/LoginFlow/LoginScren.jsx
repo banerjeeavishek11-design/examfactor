@@ -25,6 +25,7 @@ import { getStudentSelectedGoalByToken } from "../../services/studentSelectedGoa
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
 import WebEngage from "react-native-webengage";
 import { Linking } from "react-native";
+import analytics from "@react-native-firebase/analytics";
 
 var webengage = new WebEngage();
 
@@ -105,6 +106,7 @@ const Loginscreen = () => {
       const studentId = selectedGoalsByStudent.data.studentId;
       await AsyncStorage.setItem("studentId", studentId);
       console.log("studentId stored in AsyncStorage:", studentId);
+      await analytics().setUserId(studentId);
       webengage.user.login(studentId);
       if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
         const subjects =
