@@ -13,7 +13,7 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		1448EE2D2A95F0DA00363984 /* libreact-native-app-auth.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 1448EE2C2A95F0DA00363984 /* libreact-native-app-auth.a */; };
-		144BA2D12B1084920018DEAD /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 144BA2D02B1084920018DEAD /* GoogleService-Info.plist */; };
+		14DC4D232B10BCEA0075AA24 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 14DC4D222B10BCEA0075AA24 /* GoogleService-Info.plist */; };
 		1FDCA9DA4F844F08B812378D /* Poppins-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 27066FCFD18E463C9B71A6EA /* Poppins-ExtraBold.ttf */; };
 		24853F0FBBCC4569818054EA /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 80068CD1B7734C1AAFBCEBED /* Poppins-Medium.ttf */; };
 		30D189F534CB4CC2B123C955 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CE7020E88F3447309BB9E956 /* Poppins-Regular.ttf */; };
@@ -60,7 +60,7 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = MyApp/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = MyApp/main.m; sourceTree = "<group>"; };
 		1448EE2C2A95F0DA00363984 /* libreact-native-app-auth.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; path = "libreact-native-app-auth.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		144BA2D02B1084920018DEAD /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		14DC4D222B10BCEA0075AA24 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		1C67C2D9051D4FB3BFC0F71F /* Poppins-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Light.ttf"; path = "../assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; };
 		27066FCFD18E463C9B71A6EA /* Poppins-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ExtraBold.ttf"; path = "../assets/fonts/Poppins-ExtraBold.ttf"; sourceTree = "<group>"; };
 		3B3FD201041746F08A8EB257 /* Poppins-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Thin.ttf"; path = "../assets/fonts/Poppins-Thin.ttf"; sourceTree = "<group>"; };
@@ -157,7 +157,7 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
-				144BA2D02B1084920018DEAD /* GoogleService-Info.plist */,
+				14DC4D222B10BCEA0075AA24 /* GoogleService-Info.plist */,
 				13B07FB71A68108700A75B9A /* main.m */,
 			);
 			name = MyApp;
@@ -332,7 +332,7 @@
 				68A55B35F7D843EA8823A810 /* Poppins-SemiBoldItalic.ttf in Resources */,
 				65F3543441DE4BBCBDAEC6B5 /* Poppins-Thin.ttf in Resources */,
 				1309F8C7F4C341FFA69D762C /* Poppins-ThinItalic.ttf in Resources */,
-				144BA2D12B1084920018DEAD /* GoogleService-Info.plist in Resources */,
+				14DC4D232B10BCEA0075AA24 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

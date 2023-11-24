@@ -107,6 +107,9 @@ const Loginscreen = () => {
       await AsyncStorage.setItem("studentId", studentId);
       console.log("studentId stored in AsyncStorage:", studentId);
       await analytics().setUserId(studentId);
+      await analytics().logEvent("login", {
+        user: studentId,
+      });
       webengage.user.login(studentId);
       if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
         const subjects =
