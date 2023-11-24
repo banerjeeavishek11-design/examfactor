@@ -35,6 +35,8 @@ import { assessmentSubmit } from "../../services/studentService";
 import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 // import MathJax from "react-native-mathjax";
 import { ExperienceBottomSheet } from "../../components";
+import { userActivity } from "../../utils/userActivity";
+
 
 import { Button, Snackbar } from "react-native-paper";
 import {
@@ -122,6 +124,10 @@ const Questions = (props) => {
   // useEffect(() => {
   //   getAssessmentInstructionById();
   // }, []);
+  useEffect(()=>{
+    const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}/Instructions/${assessmentId}/test`;
+    userActivity(tabPath);
+  },[])
   useEffect(() => {
     console.log('selected',selected)
   }, [selected]);

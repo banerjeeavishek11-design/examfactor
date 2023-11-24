@@ -26,6 +26,7 @@ import {
   notifyMessage,
   notifyWarningMessage,
 } from "../../utils/error-toast-API";
+import { userActivity } from "../../utils/userActivity";
 
 const customStyles = {
   p: {
@@ -69,6 +70,8 @@ const Instructions = ({ navigation }) => {
 
   useEffect(() => {
     getAssessmentInstructionById();
+    const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}/Instructions/${assessmentId}`;
+    userActivity(tabPath);
   }, []);
 
   let queryParams = {

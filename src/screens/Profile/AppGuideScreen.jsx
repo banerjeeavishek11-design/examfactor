@@ -231,12 +231,13 @@
 
 import { StyleSheet, Text, View, Image, StatusBar } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { ScrollView } from "react-native-gesture-handler";
+import { userActivity } from "../../utils/userActivity";
 
 var buttonId;
 
@@ -274,8 +275,14 @@ const buttons = {
 
 const AppGuideScreen = ({ navigation }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
-
   const [expanded, setExpanded] = useState(false);
+
+  useEffect(()=>{
+    const tabPath = `/post-login/HomeTab/AppGuideScreen/`;
+    userActivity(tabPath);
+  },[])
+
+
 
   const toggleExpanded = (id) => {
     setExpanded(!expanded);

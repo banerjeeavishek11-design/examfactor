@@ -994,6 +994,7 @@ import { showProductsData } from "../../store/productData";
 import { getMyPurchasedProducts } from "../../services/studentService";
 import { showPurchasedProduct } from "../../store/purchasedProduct";
 import { notifyMessage } from "../../utils/error-toast-API";
+import { userActivity } from "../../utils/userActivity";
 
 let recommendedProducts;
 
@@ -1071,6 +1072,8 @@ const LandingAssesment = () => {
   useEffect(() => {
     fetchAllProducts();
     createFilterList();
+    const tabPath = "/post-login/AssessmentTab";
+    userActivity(tabPath);
   }, [selectedGoals]);
 
   const fetchAllProducts = async () => {

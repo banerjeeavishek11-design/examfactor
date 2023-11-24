@@ -25,6 +25,7 @@ import { object } from "yup";
 import { PrimaryGradient } from "../../components";
 import { useDispatch, useSelector } from "react-redux";
 import { setSelectedCoupon } from "../../store/coupons";
+import { userActivity } from "../../utils/userActivity";
 
 const buttons = {
   Frequently_Asked_Question: {
@@ -74,6 +75,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
 
   useEffect(() => {
     getProductById();
+    const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}`;
+    userActivity(tabPath);
   }, []);
 
   const handleClick = (buttonId) => {

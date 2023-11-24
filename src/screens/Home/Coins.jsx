@@ -54,6 +54,7 @@ const Coins = () => {
     setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     const storedStudentId = await AsyncStorage.getItem("studentId");
+    console.log('storedStudentIdFromcoin',storedStudentId)
     await coinGetLevelByUsername(accessToken, storedStudentId)
       .then((res) => {
         console.log(res.data);

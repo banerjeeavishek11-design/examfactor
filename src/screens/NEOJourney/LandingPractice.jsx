@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, Image } from "react-native";
 import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Header } from "../../components";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -10,6 +10,7 @@ import BottomTabNavigator from "../../navigators/TabNavigator/BottomTabNavigator
 import LinearGradient from "react-native-linear-gradient";
 import { ChangeYourCategoryBottomSheet } from "../../components";
 import WebEngage from "react-native-webengage";
+import { userActivity } from "../../utils/userActivity";
 
 var webengage = new WebEngage();
 
@@ -20,6 +21,12 @@ const LandingPractice = () => {
     changeYourCategoryBottomsheetVisible,
     setchangeYourCategoryBottomsheetVisible,
   ] = React.useState(false);
+
+useEffect(()=>{
+  const tabPath = '/post-login/PracticeTab';
+  userActivity(tabPath)
+},[])
+
 
   const openCategoryBottomSheet = () => {
     setchangeYourCategoryBottomsheetVisible(true);

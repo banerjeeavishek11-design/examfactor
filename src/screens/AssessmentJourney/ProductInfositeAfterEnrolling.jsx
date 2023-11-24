@@ -22,6 +22,7 @@ import { getProductsByProductId } from "../../services/productService";
 import moment from "moment";
 import { useSelector } from "react-redux";
 import { notifyMessage } from "../../utils/error-toast-API";
+import { userActivity } from "../../utils/userActivity";
 
 const buttons = {
   DIAGNOSTIC: {
@@ -91,6 +92,8 @@ const ProductInfositeAfterEnrolling = () => {
   );
   useEffect(() => {
     getProductById();
+    const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}`;
+    userActivity(tabPath);
   }, []);
 
   // const backToProductInfositeBeforeEnrollScreen = () => {

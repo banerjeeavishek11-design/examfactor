@@ -17,6 +17,7 @@ import { getMyPurchasedProducts } from "../../services/studentService";
 import Toast from "react-native-toast-message";
 import { notifyMessage } from "../../utils/error-toast-API";
 import Cross from "react-native-vector-icons/AntDesign";
+import { userActivity } from "../../utils/userActivity";
 import WebEngage from "react-native-webengage";
 
 var webengage = new WebEngage();
@@ -47,6 +48,8 @@ const ChapterWisePreparation = () => {
 
   useEffect(() => {
     getProductsList();
+    const tabPath = `/post-login/ChapterWisePreparation`;
+    userActivity(tabPath);
   }, []);
 
   useEffect(() => {

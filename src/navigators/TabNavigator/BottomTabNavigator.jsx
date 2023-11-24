@@ -7,8 +7,8 @@ import { useTheme } from "../../hooks";
 import { BackHandler, Alert } from "react-native";
 import WebEngage from "react-native-webengage";
 
-var webengage = new WebEngage();
 
+var webengage = new WebEngage();
 const Tab = createBottomTabNavigator();
 const S = StyleSheet.create({
   container: {
@@ -32,6 +32,7 @@ const S = StyleSheet.create({
 
 const TabBar = (props) => {
   const { Layout, Images, Fonts } = useTheme();
+// console.log('props',props.state.routeNames)
   return (
     <View style={S.container}>
       <TouchableOpacity
@@ -71,8 +72,14 @@ const TabBar = (props) => {
       </TouchableOpacity>
       <View style={S.tabButton}>
         <View style={{ width: "40%" }}>
-          <View style={{ top: -14, alignItems: "center", }}>
-            <Bellshape width={200} height={55} fillColor={"#1C1827"}  borderColor={"red"}  borderWidth={2}/>
+          <View style={{ top: -14, alignItems: "center" }}>
+            <Bellshape
+              width={200}
+              height={55}
+              fillColor={"#1C1827"}
+              borderColor={"red"}
+              borderWidth={2}
+            />
           </View>
           <View style={[Layout.alignItemsCenter, {}]}>
             <TouchableOpacity

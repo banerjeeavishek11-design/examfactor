@@ -29,6 +29,7 @@ import {
 } from "../../services/myProfileService";
 import { showProfileDetails } from "../../store/profileDetails";
 import { useDispatch } from "react-redux";
+import { userActivity } from "../../utils/userActivity";
 
 const ProfileDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -54,6 +55,8 @@ const ProfileDetails = () => {
 
   useEffect(() => {
     getMyProfileDetails();
+    const tabPath = `/post-login/HomeTab/ProfileDetails/`;
+    userActivity(tabPath);
   }, []);
 
   const imagePicker = () => {

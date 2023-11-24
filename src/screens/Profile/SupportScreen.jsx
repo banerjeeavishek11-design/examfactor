@@ -1,11 +1,12 @@
 import { StyleSheet, Text, View, Image, StatusBar,Linking } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { ScrollView } from "react-native-gesture-handler";
+import { userActivity } from "../../utils/userActivity";
 
 var buttonId;
 
@@ -43,9 +44,14 @@ const buttons = {
 
 const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
-
   const [expanded, setExpanded] = useState(false);
   const phoneNumber = '9876543210'; 
+
+useEffect(()=>{
+  const tabPath = `/post-login/HomeTab/SuppportScreen/`;
+  userActivity(tabPath);
+},[])
+
 
   const handleCallPress = () => {
     const phoneNumberWithPrefix = `tel:${phoneNumber}`;
@@ -57,8 +63,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
         console.log('Error opening phone dialer:', error);
       });
   };
-
-
 
   const toggleExpanded = (id) => {
     setExpanded(!expanded);
