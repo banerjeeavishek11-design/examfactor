@@ -29,7 +29,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
- 
+
   const { Layout } = useTheme();
 
   React.useEffect(() => {
@@ -172,7 +172,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
                 <View
                   key={index}
                   style={{
-                    marginTop: "10px",
+                    marginTop: 10,
                     width: selectedIndex == index ? 20 : 8,
                     height: selectedIndex == index ? 10 : 8,
                     borderRadius: selectedIndex == index ? 5 : 4,

@@ -122,7 +122,7 @@ const CarouselCardItem = ({ item }) => {
         <Text style={[{ color: "#96A7AF", fontSize: 12, fontWeight: "400" }]}>
           {item.duration}
         </Text>
-        <View style={{ width: "80%", marginTop: "3%", height: "50" }}>
+        <View style={{ width: "80%", marginTop: "3%", height: 50 }}>
           <Text
             style={[
               Fonts.fontSizeTiny,
