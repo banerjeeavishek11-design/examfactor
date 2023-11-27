@@ -27,10 +27,11 @@ const QuestionGridBottmsheet = (props) => {
     getCurrentQuestionIndex,
     openFrom,
     allANswersAfterSubmit,
-    assessmentInstruction
+    assessmentInstruction,
+    scholarShipName,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
- 
+
   // const getQuestionGridDataFromRedux = useSelector(
   //   (state) => state.questionGridBottomSheetData.allQuestionsGridContainer
   // );
@@ -270,7 +271,7 @@ const QuestionGridBottmsheet = (props) => {
                 )}
               </View>
 
-              <View>
+              {/* <View>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -284,9 +285,43 @@ const QuestionGridBottmsheet = (props) => {
                 >
                   SECTION 1 - MATHEMATICS
                 </Text>
-              </View>
+              </View> */}
+
+              {assessmentInstruction?.map((ele, i) => (
+                <View key={i}>
+                  {scholarShipName === "Scholarship Test" ? (
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        {
+                          color: Colors.white,
+                          marginTop: "6%",
+                          opacity: Opacity.opacity,
+                        },
+                      ]}
+                    >
+                      {ele.sectionName}
+                    </Text>
+                  ) : (
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        {
+                          color: Colors.white,
+                          marginTop: "6%",
+                          opacity: Opacity.opacity,
+                        },
+                      ]}
+                    >
+                      {ele.sectionName}
+                    </Text>
+                  )}
+                </View>
+              ))}
+
               <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-              
                 {openFrom === "assessment"
                   ? sectionQustions?.map((ele, index) => (
                       <View

@@ -398,7 +398,7 @@ const Coins = () => {
                   </Text>
                 </View>
 
-                {200 >= 2000 ? (
+                {getCoinScreenDetails?.currentLevel >= getCoinScreenDetails?.targetLevel ? (
                   <TouchableOpacity
                     onPress={() => setGetVoucherBottomSheetVisible(true)}
                   >

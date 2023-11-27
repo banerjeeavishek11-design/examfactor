@@ -17,6 +17,7 @@ import { notifyWarningMessage } from "../../utils/error-toast-API/";
 import Toast from "react-native-toast-message";
 import { toastConfig } from "../../utils/toast.config";
 
+
 const ReferandearnBottomsheet = (props) => {
   const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } =
     props;
@@ -40,6 +41,7 @@ const ReferandearnBottomsheet = (props) => {
   };
 
   const handleCopyCode = (code) => {
+    Clipboard.setString(code);
     setIsCodeCopied(true);
     setTimeout(() => {
       setIsCodeCopied(false);

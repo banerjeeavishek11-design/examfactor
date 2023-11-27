@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   Image,
 } from "react-native";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
@@ -18,6 +18,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import AssessmentGeneralInstructions from "./AssessmentGeneralInstructionsBottomSheet";
 import ReportQuestionBottomSheet from "./ReportQuestionBottomSheet";
 import { bookmarkIndividualQuestions } from "../../services/bookmarkService";
+import Toast from "react-native-toast-message";
+import { toastConfig } from "../../utils/toast.config";
 
 const BookmarkAndReportBottomSheet = (props) => {
   const {
@@ -37,6 +39,7 @@ const BookmarkAndReportBottomSheet = (props) => {
     openQuestionReportBottomSheetVisible,
     setOpenQuestionReportBottomSheetVisible,
   ] = useState(false);
+  const [studentIdForBookmark, setStudentIdForBookmark] = useState(null);
 
   const handleSlideDown = () => {
     setbookmarkAndReportBottomSheet(false);
@@ -45,18 +48,43 @@ const BookmarkAndReportBottomSheet = (props) => {
     setAssessmentGeneralInstrucitionsBottomSheetVisible(true);
     setbookmarkAndReportBottomSheet(false);
   };
+  const [isBookmarked, setIsBookmarked] = useState(false);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const id = await AsyncStorage.getItem("studentId");
+      setStudentIdForBookmark(id);
+    };
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    if (isBookmarked) {
+      setIsBookmarked(false);
+      Toast.show({
+        type: "success",
+        text1: "Success",
+        text2: "Question bookmarked",
+        position: "bottom",
+      });
+    }
+  }, [isBookmarked]);
 
   const questionBookmark = async (quesId) => {
     console.log("quesId", quesId);
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await bookmarkIndividualQuestions(accessToken,quesId)
+    await bookmarkIndividualQuestions(accessToken, quesId)
       .then((res) => {
-        console.log(res.data)
+        console.log(res.data);
+        setIsBookmarked(true);
+        setTimeout(() => {
+          setIsBookmarked(false);
+        }, 3000);
       })
       .catch((error) => {
         console.log("error", error);
       });
-      setbookmarkAndReportBottomSheet(false);
+    setbookmarkAndReportBottomSheet(false);
   };
 
   const openReportQuestionBottomSheet = () => {
@@ -135,12 +163,10 @@ const BookmarkAndReportBottomSheet = (props) => {
                 },
               ]}
               onPress={() =>
-                questionBookmark(
-                  {
+                questionBookmark({
                   questionIds: [questionIdForReportQuestion],
-                  // studentId: "student1"
-                }
-                )
+                  studentId: studentIdForBookmark,
+                })
               }
             >
               <View style={[Layout.row, Layout.alignItemsCenter]}>
@@ -212,6 +238,7 @@ const BookmarkAndReportBottomSheet = (props) => {
         }
         questionIdForReportQuestion={questionIdForReportQuestion}
       />
+       <Toast config={toastConfig} />
     </View>
   );
 };

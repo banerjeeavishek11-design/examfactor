@@ -37,7 +37,6 @@ import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 import { ExperienceBottomSheet } from "../../components";
 import { userActivity } from "../../utils/userActivity";
 
-
 import { Button, Snackbar } from "react-native-paper";
 import {
   PrimaryGradient,
@@ -64,6 +63,7 @@ const Questions = (props) => {
     scholarShipName,
     getIdFromInstruction,
   } = route.params;
+  // console.log('assessmentName',assessmentName)
   const [selected, setSelected] = useState(null);
   const [selectedCheckboxes, setSelectedCheckboxes] = useState([]);
   const [sectionIndex, setSectionIndex] = useState(0);
@@ -124,12 +124,12 @@ const Questions = (props) => {
   // useEffect(() => {
   //   getAssessmentInstructionById();
   // }, []);
-  useEffect(()=>{
+  useEffect(() => {
     const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}/Instructions/${assessmentId}/test`;
     userActivity(tabPath);
-  },[])
+  }, []);
   useEffect(() => {
-    console.log('selected',selected)
+    console.log("selected", selected);
   }, [selected]);
 
   useEffect(() => {
@@ -147,7 +147,7 @@ const Questions = (props) => {
   }, [route.params]);
 
   useEffect(() => {
-    console.log("section question", sectionQustions);
+    // console.log("section question", sectionQustions);
     if (sectionQustions) {
       setQuestionContent(allQuestionsContent());
     }
@@ -159,7 +159,6 @@ const Questions = (props) => {
       sectionId = assessmentInstruction[sectionIndex].sectionName;
     }
   }, [assessmentInstruction]);
-
 
   useEffect(() => {
     // allSectionsQuestions=[]
@@ -201,43 +200,11 @@ const Questions = (props) => {
     setTimeSpentForEachQuestion(0);
   };
 
-  // useEffect(() => {
-  //   setQuestionContent(allQuestionsContent());
-  // }, [sectionQustions]);
-
   const handleContentLayout = (event) => {
     const { height } = event.nativeEvent.layout;
     // Set the height of the ScrollView based on the content's height
     setScrollViewHeight(height);
   };
-
-  // getSectionQuestionsApi
-  // const getAssessmentInstructionById = async () => {
-  //   setIsLoading(true);
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
-  //     .then((res) => {
-  //       // console.log("assessment data", res.data);
-  //       // setAssessmentInstruction(res.data.assessmentSections);
-  //       console.log('assessmentSectionsfrom',res.data.totalTime)
-  //       setTotalTime(res.data.totalTime);
-  //       setIsLoading(false);
-  //     })
-  //     .catch((error) => {
-  //       setIsLoading(true);
-  //       console.log("assessmentInstructionError", error);
-  //       if (error.response.status === 401) {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: "Login" }],
-  //         });
-  //         AsyncStorage.removeItem("accessToken");
-  //         notifyMessage("Token Expired");
-  //       } else {
-  //         notifyMessage("Something went wrong while fetching assessment");
-  //       }
-  //     });
-  // };
 
   //OpenQuestionGridBottomsheet
   const openQuestionGridBottomSheet = () => {
@@ -245,10 +212,6 @@ const Questions = (props) => {
   };
   //RenderQuestions
   const allQuestionsContent = () => {
-    // let data = sectionQustions[currentQuestionIndex].questionContents
-    //   .map((ele) => ele.data)
-    //   .join(" ");
-    // data = data.replace(/,/g, "");
     const qcs = sectionQustions
       ? sectionQustions[currentQuestionIndex]?.questionContents
       : null;
@@ -295,7 +258,6 @@ const Questions = (props) => {
   const isCheckAnswerEnabled = () => {
     return selected !== null;
   };
-
 
   //saveQuestionsButton
   const saveAndNextQuestion = async (status, currentIndex) => {
@@ -391,10 +353,9 @@ const Questions = (props) => {
           setSubmitting(false);
           dispatch(storeAssessmentSubmitData(res.data));
           console.log("assessmentSubmit", res.data);
-          setRateUsBottomsheet(true)
+          setRateUsBottomsheet(true);
           allSectionAnswers = [];
           setFinishAssessmentBottomSheet(false);
-          
         })
         .catch((error) => {
           setSubmitting(false);
@@ -433,7 +394,7 @@ const Questions = (props) => {
         <View>
           <View
             style={[
-              Layout.row,
+              Layout.rowReverse,
               Layout.justifyContentBetween,
               Layout.alignItemsCenter,
               Layout.paddingForFullScreen,
@@ -486,44 +447,43 @@ const Questions = (props) => {
             </View>
           </View>
 
+          {scholarShipName === "Scholarship Test" ? (
+            <Text
+              style={[
+                Fonts.fontSizeExtraSmall,
+                Fonts.fontWeightLarge,
+                Layout.paddingForFullScreen,
+                {
+                  color: Colors.white,
+                  marginTop: "8%",
+                  paddingTop: 0,
+                  paddingBottom: 0,
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              {scholarShipName}
+            </Text>
+          ) : (
+            <Text
+              style={[
+                Fonts.fontSizeExtraSmall,
+                Fonts.fontWeightLarge,
+                Layout.paddingForFullScreen,
+                {
+                  color: Colors.white,
+                  marginTop: "8%",
+                  paddingTop: 0,
+                  paddingBottom: 0,
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              {assessmentName}
+            </Text>
+          )}
           {assessmentInstruction?.map((ele, i) => (
             <View key={i}>
-              {scholarShipName === "Scholarship Test" ? (
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    Layout.paddingForFullScreen,
-                    {
-                      color: Colors.white,
-                      marginTop: "8%",
-                      paddingTop: 0,
-                      paddingBottom: 0,
-                      opacity: Opacity.opacity,
-                    },
-                  ]}
-                >
-                  Scholarship Test
-                </Text>
-              ) : (
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    Layout.paddingForFullScreen,
-                    {
-                      color: Colors.white,
-                      marginTop: "8%",
-                      paddingTop: 0,
-                      paddingBottom: 0,
-                      opacity: Opacity.opacity,
-                    },
-                  ]}
-                >
-                  {ele.sectionName}
-                </Text>
-              )}
-
               <View
                 style={[
                   Layout.row,
@@ -652,6 +612,7 @@ const Questions = (props) => {
                   <View
                     key={index}
                     onLayout={(event) => handleContentLayout(event)}
+                    pointerEvents="none"
                   >
                     {qcon.contentType === "IMAGE" && (
                       <Image
@@ -701,8 +662,9 @@ const Questions = (props) => {
                               : "1px solid rgba(255, 255, 255, 0.2);",
                           },
                         ]}
+                        pointerEvents="none"
                       >
-                        <View style={[Layout.rowHCenter]}>
+                        <View style={[Layout.rowHCenter]} pointerEvents="none">
                           <Text
                             style={[
                               Fonts.fontSizeTiny,
@@ -793,6 +755,7 @@ const Questions = (props) => {
             getSectionIndex={getSectionIndex}
             openFrom={"assessment"}
             assessmentInstruction={assessmentInstruction}
+            scholarShipName={scholarShipName}
           />
           <BookmarkAndReportBottomSheet
             bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
@@ -1033,5 +996,3 @@ const styles = StyleSheet.create({
     backgroundColor: "red", // Change the background color for clicked button
   },
 });
-
-
