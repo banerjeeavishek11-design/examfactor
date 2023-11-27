@@ -349,8 +349,8 @@ const Coins = () => {
                       />
                       <Text
                         style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightTiny,
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
                           { marginLeft: "5%" },
                         ]}
                       >
@@ -416,7 +416,7 @@ const Coins = () => {
                 ) : null}
               </View>
 
-              <View style={[Layout.display, Layout.row, { marginTop: "5%" }]}>
+              <View style={[Layout.display, Layout.row, { marginTop: "8%" }]}>
                 <View style={[Layout.display, Layout.row]}>
                   <Text
                     style={[
@@ -601,9 +601,7 @@ const Coins = () => {
                       Redeem your coins to buy assessment tests!
                     </Text>
                   </View>
-                  <TouchableOpacity
-                    onPress={() => setCoinRedemptionBottomSheetVisible(true)}
-                  >
+                  <TouchableOpacity onPress={() => setCoinRedemptionBottomSheetVisible(true)}>
                     <PrimaryGradient styleProp={[styles.button]}>
                       <Text
                         style={[
@@ -743,7 +741,7 @@ const styles = StyleSheet.create({
   },
   progressBarContainer: {
     width: "100%",
-    height: 13,
+    height: 8,
     backgroundColor: "white",
     borderRadius: 5,
     position: "relative",
@@ -816,11 +814,20 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(255, 255, 255, 0.5)",
     marginTop: "3%",
   },
+  // button: {
+  //   backgroundColor: Colors.buttonBackgroundColor,
+  //   padding: 10,
+  //   paddingTop: 11,
+  //   borderRadius: 9,
+  //   alignItems: "center",
+  // },
   button: {
-    backgroundColor: Colors.buttonBackgroundColor,
-    padding: 10,
-    paddingTop: 11,
+    padding: 8,
+    paddingRight: 14,
+    paddingLeft: 14,
+    paddingTop: 10,
     borderRadius: 9,
+    display: "flex",
     alignItems: "center",
   },
 });

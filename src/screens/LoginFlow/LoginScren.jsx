@@ -56,8 +56,8 @@ const Loginscreen = () => {
   };
 
   const config = {
-    // issuer: "https://identity.dev.examfactor.co/realms/exam-factor",
-    issuer: "https://identity.examfactor.com/realms/exam-factor",
+    issuer: "https://identity.dev.examfactor.co/realms/exam-factor",
+    // issuer: "https://identity.examfactor.com/realms/exam-factor",
     clientId: "lms-client",
     redirectUrl: "examfactor://home",
     scopes: ["openid", "profile"],

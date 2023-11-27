@@ -1,6 +1,6 @@
 // export const rootApiUrl = "http://ac875750291f44ed08afbbace93f5a7d-36990a83063b1bb4.elb.ap-south-1.amazonaws.com";
-// export const rootApiUrl = "https://api.dev.examfactor.co";
-export const rootApiUrl = "https://api.examfactor.com/";
+export const rootApiUrl = "https://api.dev.examfactor.co";
+// export const rootApiUrl = "https://api.examfactor.com/";
 
 // export const host = "api.dev.examfactor.co";
 export const host = "api.examfactor.co";

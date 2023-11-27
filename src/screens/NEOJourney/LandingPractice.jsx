@@ -54,7 +54,7 @@ useEffect(()=>{
       />
       <View style={[Layout.paddingForFullScreen]}>
         <ScrollView>
-          <LinearGradient
+          {/* <LinearGradient
             start={{ x: 0.0, y: 0.0 }}
             end={{ x: 1.0, y: 0.0 }}
             colors={["#2F406D", "#22222D"]}
@@ -159,7 +159,7 @@ useEffect(()=>{
               </Text>
               <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
             </TouchableOpacity>
-          </LinearGradient>
+          </LinearGradient> */}
 
           <LinearGradient
             start={{ x: 0.0, y: 0.0 }}

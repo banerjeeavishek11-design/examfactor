@@ -286,16 +286,17 @@ try {
             {profile?.fileUrl ? (
               <View
                 style={{
-                  height: 50,
-                  width: 50,
+                  height:42,
+                  width: 42,
                   borderRadius: 100,
-                  backgroundColor: "gray",
+                  // opacity:0.4,
+                  backgroundColor: "C0C0C0",
                   justifyContent: "center",
                   alignItems: "center",
                 }}
               >
                 <Image
-                  style={[{ width: 50, height: 50, borderRadius: 100 }]}
+                  style={[{ width: 42, height: 42, borderRadius: 100 }]}
                   source={{ uri: profile?.fileUrl }}
                   resizeMode="cover"
                 />
@@ -303,15 +304,21 @@ try {
             ) : (
               <View
                 style={{
-                  height: 50,
-                  width: 50,
+                  height: 42,
+                  width: 42,
                   borderRadius: 100,
-                  backgroundColor: "gray",
+                  backgroundColor: "#3F3D3D",
+                  // opacity:0.4,
                   justifyContent: "center",
                   alignItems: "center",
                 }}
               >
-                <AntDesign name="user" size={30} style={{ color: "white" }} />
+                {/* <AntDesign name="user" size={30} style={{ color: "white" }} /> */}
+                <Image
+              style={{ width: 24, height: 22, top: -1 }}
+              source={Images.header.user}
+              resizeMode={"contain"}
+            />
               </View>
             )}
 
@@ -390,7 +397,7 @@ try {
             <View style={{ width: "50%" }}>
               <Text
                 style={[
-                  Fonts.fontSizeSmall,
+                  Fonts.fontSizeTiny,
                   Fonts.fontWeightLarge,
                   { color: Colors.earnAdisCountCOuponText },
                 ]}
@@ -401,14 +408,14 @@ try {
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { width: "30%", marginTop: "3%" },
+                  { width: "50%", marginTop: "3%" },
                 ]}
               >
                 <Text
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
+                    { color: Colors.white, },
                   ]}
                 >
                   starting{" "}

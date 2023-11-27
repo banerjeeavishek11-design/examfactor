@@ -360,7 +360,7 @@ const ProductInfositeAfterEnrolling = () => {
                 </Text>
               </View>
 
-              {/* <View
+              <View
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
@@ -382,7 +382,7 @@ const ProductInfositeAfterEnrolling = () => {
                   size={20}
                   style={{ marginLeft: "1%", top: -2 }}
                 />
-              </View> */}
+              </View>
               <View
                 style={[
                   Layout.row,

@@ -30,7 +30,7 @@ const SplashScreen = () => {
              style={styles.wrapper}
                 showsButtons={false}
                 autoplay={autoplay}
-                autoplayTimeout={2}
+                autoplayTimeout={10}
                 dotColor='gray'
                 activeDotColor='#fff'
                 dotStyle={styles.dotStyle}
@@ -41,7 +41,7 @@ const SplashScreen = () => {
             >
                 <View style={styles.slide1}>
                     <Image
-                        style={{ width: 265, height: 260 }}
+                        style={{ width: 275, height: 265,bottom:'15%'}}
                         source={Images.loginScreenImage.splashScreenLogo}
                         resizeMode={'contain'}
                     />
@@ -56,7 +56,7 @@ const SplashScreen = () => {
                 </View>
                 <View style={styles.slide1}>
                     <Image
-                         style={{ width: 265, height: 260 }}
+                         style={{ width: 275, height: 265,bottom:'15%'}}
                         source={Images.loginScreenImage.splashScreenLogo}
                         resizeMode={'contain'}
                     />
@@ -71,7 +71,7 @@ const SplashScreen = () => {
                 </View>
                 <View style={styles.slide1}>
                     <Image
-                       style={{ width: 265, height: 260 }}
+                       style={{ width: 275, height: 265,bottom:'15%'}}
                         source={Images.loginScreenImage.splashScreenLogo}
                         resizeMode={'contain'}
                     />
@@ -86,7 +86,7 @@ const SplashScreen = () => {
                 </View>
                 <View style={styles.slide1}>
                     <Image
-                        style={{ width: 265, height: 260 }}
+                       style={{ width: 275, height: 265,bottom:'15%'}}
                         source={Images.loginScreenImage.splashScreenLogo}
                         resizeMode={'contain'}
                     />
@@ -114,12 +114,14 @@ const styles = StyleSheet.create({
         backgroundColor: '#09070E'
     },
     activeDotStyle: {
-        width: 15,
+        width: 18,
         height: 8,
-        // marginTop: -20,
+        marginBottom:'25%'
     },
     dotStyle: {
-        // marginTop: -5,
+        width: 8,
+        height: 8,
+        marginBottom:'25%'
     },
 })
 

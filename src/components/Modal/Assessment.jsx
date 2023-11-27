@@ -440,12 +440,12 @@ const Questions = (props) => {
               { paddingBottom: 0 },
             ]}
           >
-            <Cross
+            {/* <Cross
               name="close"
               color={"gray"}
               size={28}
               onPress={goToInstructionsScreen}
-            />
+            /> */}
             <View
               style={[
                 Layout.alignItemsCenter,

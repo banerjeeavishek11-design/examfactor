@@ -116,6 +116,7 @@ const Home = ({ route }) => {
     AsyncStorage.getItem("firstLogin")
       .then((value) => {
         const storedData = JSON.parse(value);
+        console.log('storedData',storedData)
         if (storedData) {
           const firstLogin = storedData.firstLogin;
           if (firstLogin === true) {
@@ -376,8 +377,8 @@ const Home = ({ route }) => {
               />
               <View
                 style={{
-                  height: 30,
-                  width: "95%",
+                  height: 35,
+                  width: "90%",
                   justifyContent: "center",
                   alignItems: "flex-start",
                 }}
