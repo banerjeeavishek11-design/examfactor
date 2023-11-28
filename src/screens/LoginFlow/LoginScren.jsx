@@ -26,6 +26,7 @@ import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData
 import WebEngage from "react-native-webengage";
 import { Linking } from "react-native";
 import analytics from "@react-native-firebase/analytics";
+import { config } from "../../utils/auth.config";
 
 var webengage = new WebEngage();
 
@@ -56,21 +57,13 @@ const Loginscreen = () => {
     setIsChecked(isChecked);
   };
 
-  const config = {
-    // issuer: "https://identity.dev.examfactor.co/realms/exam-factor",
-    issuer: "https://identity.examfactor.com/realms/exam-factor",
-    clientId: "lms-client",
-    redirectUrl: "examfactor://home",
-    scopes: ["openid", "profile"],
-    // dangerouslyAllowInsecureHttpRequests: true,
-  };
-
   const loginSubmit = async () => {
     setIsLoading(true);
     try {
       const result = await authorize(config);
       console.log("login result", result);
 
+      await AsyncStorage.setItem("refreshToken", result.refreshToken);
       await AsyncStorage.setItem("accessToken", result.accessToken);
       await AsyncStorage.setItem("idToken", result.idToken)
         .then(() => {

@@ -1,8 +1,8 @@
-import axios from "axios";
+import api from "./axios.config";
 import { couponService, host } from "../environment/Environment";
 
 export const getCouponDetails = async (token, params) => {
-  return await axios.get(`${couponService}/v1/coupons`, {
+  return await api.get(`${couponService}/v1/coupons`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
@@ -13,7 +13,7 @@ export const getCouponDetails = async (token, params) => {
 };
 
 export const getCouponByCouponCode = async (token, couponCode) => {
-  return await axios.get(`${couponService}/v1/coupons/${couponCode}`, {
+  return await api.get(`${couponService}/v1/coupons/${couponCode}`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,

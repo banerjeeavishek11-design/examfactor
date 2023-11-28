@@ -1,8 +1,8 @@
-import axios from "axios";
+import api from "./axios.config";
 import { host, productService } from "../environment/Environment";
 
 export const getProductsData = async (token, params) => {
-  return await axios.get(
+  return await api.get(
     `${productService}/v1/products`,
     { params },
     {
@@ -16,5 +16,5 @@ export const getProductsData = async (token, params) => {
 };
 
 export const getProductsByProductId = async (productId) => {
-  return await axios.get(`${productService}/v1/products/${productId}`);
+  return await api.get(`${productService}/v1/products/${productId}`);
 };
