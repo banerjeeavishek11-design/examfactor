@@ -25,6 +25,8 @@ import { getStudentSelectedGoalByToken } from "../../services/studentSelectedGoa
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
 import WebEngage from "react-native-webengage";
 import { Linking } from "react-native";
+import analytics from "@react-native-firebase/analytics";
+import { config } from "../../utils/auth.config";
 
 var webengage = new WebEngage();
 
@@ -55,21 +57,13 @@ const Loginscreen = () => {
     setIsChecked(isChecked);
   };
 
-  const config = {
-    // issuer: "https://identity.dev.examfactor.co/realms/exam-factor",
-    issuer: "https://identity.examfactor.com/realms/exam-factor",
-    clientId: "lms-client",
-    redirectUrl: "examfactor://home",
-    scopes: ["openid", "profile"],
-    // dangerouslyAllowInsecureHttpRequests: true,
-  };
-
   const loginSubmit = async () => {
     setIsLoading(true);
     try {
       const result = await authorize(config);
-      // console.log("result", result);
+      console.log("login result", result);
 
+      await AsyncStorage.setItem("refreshToken", result.refreshToken);
       await AsyncStorage.setItem("accessToken", result.accessToken);
       await AsyncStorage.setItem("idToken", result.idToken)
         .then(() => {
@@ -105,6 +99,10 @@ const Loginscreen = () => {
       const studentId = selectedGoalsByStudent.data.studentId;
       await AsyncStorage.setItem("studentId", studentId);
       console.log("studentId stored in AsyncStorage:", studentId);
+      await analytics().setUserId(studentId);
+      await analytics().logEvent("login", {
+        user: studentId,
+      });
       webengage.user.login(studentId);
       if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
         const subjects =

@@ -42,7 +42,7 @@ const CouponsDetails = () => {
       })
       .catch((error) => {
         console.log("coupon details error", error);
-        if (error.response.status === 401) {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
@@ -59,7 +59,10 @@ const CouponsDetails = () => {
     <View style={[Layout.container]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
         </View>
       ) : (
         <View style={{ flex: 1 }}>

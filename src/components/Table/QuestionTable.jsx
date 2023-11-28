@@ -6,7 +6,7 @@ import { useTheme } from "../../hooks";
 const QuestionTable = ({ content }) => {
   const { Layout, Fonts } = useTheme();
   useEffect(() => {
-    console.log("table content", content.tbRows);
+    console.log("table content", content);
   }, [content]);
 
   const titleStyle = [
@@ -24,6 +24,11 @@ const QuestionTable = ({ content }) => {
       color: Colors.white,
     },
   ];
+
+  const handleTableRowArray = (cellContent) => {
+    return cellContent.map((val) => val.data).join("");
+  };
+
   return (
     <View style={{ marginBottom: 20 }}>
       {content && (
@@ -72,12 +77,12 @@ const QuestionTable = ({ content }) => {
               >
                 <View style={[styles.tableRow]}>
                   <Text style={rowTextStyle}>
-                    {row.tableCells[0].cellContents[0].data}
+                    {handleTableRowArray(row.tableCells[0].cellContents)}
                   </Text>
                 </View>
                 <View style={[styles.tableRow]}>
                   <Text style={rowTextStyle}>
-                    {row.tableCells[1].cellContents[0].data}
+                    {handleTableRowArray(row.tableCells[1].cellContents)}
                   </Text>
                 </View>
               </View>

@@ -113,7 +113,7 @@ const ProductInfositeAfterEnrolling = () => {
       productId,
     });
   };
-  const goToReportScreen = (totalTime,timeSpentForEachQuestion) => {
+  const goToReportScreen = (totalTime, timeSpentForEachQuestion) => {
     if (totalTime && timeSpentForEachQuestion) {
       navigation.navigate("ReportScreen", {
         totalTime,
@@ -151,7 +151,7 @@ const ProductInfositeAfterEnrolling = () => {
         // console.log("productInfo",productInfo)
       })
       .catch((error) => {
-        if (error.response.status === 401) {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],

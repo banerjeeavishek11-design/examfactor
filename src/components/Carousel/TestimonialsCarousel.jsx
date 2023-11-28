@@ -300,11 +300,11 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
     await testimonialList(accessToken, params)
       .then((res) => {
         setSubjecCarouselData(res.data.content);
-        console.log('res.data.content',res.data.content)
+        console.log("res.data.content", res.data.content);
       })
       .catch((error) => {
         console.log(error);
-        if (error.response.status === 401) {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
@@ -324,7 +324,8 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
         renderItem={({ item, index }) => {
           result = item.summary?.replace(/(<([^>]+)>)/gi, "");
           const capitalizedTesimonialTypeName =
-          item?.testimonialType?.charAt(0).toUpperCase() + item?.testimonialType?.slice(1).toLowerCase();
+            item?.testimonialType?.charAt(0).toUpperCase() +
+            item?.testimonialType?.slice(1).toLowerCase();
           return (
             <View
               style={{
@@ -392,7 +393,7 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightTiny,
-                    { color: Colors.white,opacity:Opacity.opacity },
+                    { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
                   {result}

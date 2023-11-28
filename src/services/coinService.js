@@ -1,8 +1,8 @@
-import axios from "axios";
+import api from "./axios.config";
 import { host, studentService } from "../environment/Environment";
 
 export const getCoin = async (token) => {
-  return await axios.get(`${studentService}/v1/coin`, {
+  return await api.get(`${studentService}/v1/coin`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
@@ -12,7 +12,7 @@ export const getCoin = async (token) => {
 };
 
 export const coinGetLevelByUsername = async (token, userName) => {
-  return await axios.get(`${studentService}/v1/coin/get-level/${userName}`, {
+  return await api.get(`${studentService}/v1/coin/get-level/${userName}`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,

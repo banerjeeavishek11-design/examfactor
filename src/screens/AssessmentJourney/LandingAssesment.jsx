@@ -1111,7 +1111,10 @@ const LandingAssesment = () => {
     } catch (error) {
       setIsLoading(false);
       setAllProduct([]);
-      if (error.response && error.response.status === 401) {
+      if (
+        (error.response && error.response.status === 401) ||
+        error.code === "invalid_grant"
+      ) {
         navigation.reset({
           index: 0,
           routes: [{ name: "Login" }],

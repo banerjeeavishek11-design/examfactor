@@ -1,8 +1,8 @@
-import axios from "axios";
+import api from "./axios.config";
 import { host, studentService } from "../environment/Environment";
 
 export const getMyPurchasedProducts = async (token) => {
-  return await axios.get(`${studentService}/v1/my-products`, {
+  return await api.get(`${studentService}/v1/my-products`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
@@ -16,7 +16,7 @@ export const assessmentSubmit = async (
   idFromInstruction,
   submitBody
 ) => {
-  return await axios.put(
+  return await api.put(
     `${studentService}/v1/my-assessments/${idFromInstruction}`,
     submitBody,
     {
@@ -31,7 +31,7 @@ export const assessmentSubmit = async (
 
 export const getViewReportByAssessmentSubmitId = async (token, sumbmitId) => {
   console.log("submittedId", sumbmitId);
-  return await axios.get(`${studentService}/v1/my-assessments/${sumbmitId}`, {
+  return await api.get(`${studentService}/v1/my-assessments/${sumbmitId}`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
@@ -41,7 +41,7 @@ export const getViewReportByAssessmentSubmitId = async (token, sumbmitId) => {
 };
 
 export const getSocialProofText = async (token) => {
-  return await axios.get(`${studentService}/v1/social-proof-text`, {
+  return await api.get(`${studentService}/v1/social-proof-text`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
@@ -50,8 +50,8 @@ export const getSocialProofText = async (token) => {
   });
 };
 
-export const getUserActivity = async (token,activityInfo) => {
-  return await axios.post(`${studentService}/v1/activity`,activityInfo, {
+export const getUserActivity = async (token, activityInfo) => {
+  return await api.post(`${studentService}/v1/activity`, activityInfo, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
@@ -61,7 +61,7 @@ export const getUserActivity = async (token,activityInfo) => {
 };
 
 export const getReferralDetails = async (token) => {
-  return await axios.get(`${studentService}/v1/referral/referral-details`,{
+  return await api.get(`${studentService}/v1/referral/referral-details`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,

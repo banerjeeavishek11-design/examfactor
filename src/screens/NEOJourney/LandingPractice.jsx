@@ -11,6 +11,7 @@ import LinearGradient from "react-native-linear-gradient";
 import { ChangeYourCategoryBottomSheet } from "../../components";
 import WebEngage from "react-native-webengage";
 import { userActivity } from "../../utils/userActivity";
+import analytics from "@react-native-firebase/analytics";
 
 var webengage = new WebEngage();
 
@@ -22,11 +23,10 @@ const LandingPractice = () => {
     setchangeYourCategoryBottomsheetVisible,
   ] = React.useState(false);
 
-useEffect(()=>{
-  const tabPath = '/post-login/PracticeTab';
-  userActivity(tabPath)
-},[])
-
+  useEffect(() => {
+    const tabPath = "/post-login/PracticeTab";
+    userActivity(tabPath);
+  }, []);
 
   const openCategoryBottomSheet = () => {
     setchangeYourCategoryBottomsheetVisible(true);
@@ -36,7 +36,11 @@ useEffect(()=>{
     navigation.navigate("Coins");
   };
 
-  const handleStartChapterWise = () => {
+  const handleStartChapterWise = async () => {
+    await analytics().logEvent("practice_tools", {
+      module_name: "chapter wise",
+    });
+
     webengage.track("practice_tools", { module_name: "chapter wise" });
     navigation.navigate("ChapterWisePreparation");
   };

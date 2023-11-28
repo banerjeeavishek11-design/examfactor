@@ -1,4 +1,5 @@
 apply plugin: "com.android.application"
+apply plugin: 'com.google.gms.google-services'
 apply plugin: "com.facebook.react"
 
 import com.android.build.OutputFile
@@ -178,6 +179,7 @@ dependencies {
 
     implementation 'com.webengage:android-sdk:4.+'
     implementation 'com.android.installreferrer:installreferrer:1.1.1'
+    implementation 'com.google.android.gms:play-services-tagmanager:17.0.0'
 }
 
 apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)

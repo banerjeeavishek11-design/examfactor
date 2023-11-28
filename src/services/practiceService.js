@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "./axios.config";
 import {
   chooseYourGoalServive,
   host,
@@ -6,7 +6,7 @@ import {
 } from "../environment/Environment";
 
 export const chaptersList = async (token, subjectId) => {
-  return await axios.get(
+  return await api.get(
     `${chooseYourGoalServive}/v1/subjects/${subjectId}/chapters`,
     {
       headers: {
@@ -22,7 +22,7 @@ export const chaptersList = async (token, subjectId) => {
 };
 
 export const topicsList = async (token, subjectId, unitId, chapterId) => {
-  return await axios.get(
+  return await api.get(
     `${chooseYourGoalServive}/v1/subjects/${subjectId}/units/${unitId}/chapters/${chapterId}`,
     {
       headers: {
@@ -45,7 +45,7 @@ export const chapterProgress = async (
   unitCode,
   chapterCode
 ) => {
-  return await axios.get(`${studentService}/v1/practices`, {
+  return await api.get(`${studentService}/v1/practices`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
@@ -76,7 +76,7 @@ export const questionList = async (
   chapterCode,
   selectedTopicCodes
 ) => {
-  return await axios.post(
+  return await api.post(
     `${studentService}/v1/practices`,
     {
       // practiceType: "ADDAPTIVE",
@@ -102,25 +102,21 @@ export const questionList = async (
 };
 
 export const resumeQuestion = async (token, practiceId, ids, action) => {
-  return await axios.patch(
-    `${studentService}/v1/practices/${practiceId}`,
-    ids,
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-        Host: host,
-      },
-      params: {
-        action,
-        active: true,
-      },
-    }
-  );
+  return await api.patch(`${studentService}/v1/practices/${practiceId}`, ids, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+    params: {
+      action,
+      active: true,
+    },
+  });
 };
 
 export const verifyAnswer = async (token, practiceId, action, update) => {
-  return await axios.patch(
+  return await api.patch(
     `${studentService}/v1/practices/${practiceId}`,
     { ...update },
     {
@@ -138,7 +134,7 @@ export const verifyAnswer = async (token, practiceId, action, update) => {
 };
 
 export const practiceById = async (token, practiceId) => {
-  return await axios.get(`${studentService}/v1/practices/${practiceId}`, {
+  return await api.get(`${studentService}/v1/practices/${practiceId}`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
@@ -148,7 +144,7 @@ export const practiceById = async (token, practiceId) => {
 };
 
 export const summaryReport = async (token) => {
-  return await axios.get(`${studentService}/v1/my-summary-report`, {
+  return await api.get(`${studentService}/v1/my-summary-report`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,

@@ -1,8 +1,8 @@
-import axios from "axios";
+import api from "./axios.config";
 import { chooseYourGoalServive, host } from "../environment/Environment";
 
 export const getChaptersWithTopics = async (token, subjectId) => {
-  return await axios.get(
+  return await api.get(
     `${chooseYourGoalServive}/v1/subjects/${subjectId}/chapters`,
     {
       headers: {

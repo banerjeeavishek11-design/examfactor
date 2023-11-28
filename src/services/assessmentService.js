@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "./axios.config";
 import {
   assessmentService,
   host,
@@ -6,7 +6,7 @@ import {
 } from "../environment/Environment";
 
 export const getAssessmentsData = async (token, parameters) => {
-  return await axios.get(`${assessmentService}/v1/assessments`, {
+  return await api.get(`${assessmentService}/v1/assessments`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
@@ -21,24 +21,21 @@ export const getAssessmentsByAssessmentId = async (
   queryParams,
   assessmentId
 ) => {
-  return await axios.get(
-    `${assessmentService}/v1/assessments/${assessmentId}`,
-    {
-      params: queryParams,
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-        Host: host,
-      },
-    }
-  );
+  return await api.get(`${assessmentService}/v1/assessments/${assessmentId}`, {
+    params: queryParams,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  });
 };
 
 export const getAssessmentsByAssessmentIdAndProductId = async (
   token,
   assessmentIdAndProductId
 ) => {
-  return await axios.post(
+  return await api.post(
     `${studentService}/v1/my-assessments`,
     assessmentIdAndProductId,
     {

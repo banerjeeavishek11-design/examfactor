@@ -87,7 +87,7 @@ const Instructions = ({ navigation }) => {
       })
       .catch((error) => {
         console.log("assessmentInstruction", error);
-        if (error.response.status === 401) {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
@@ -187,7 +187,7 @@ const Instructions = ({ navigation }) => {
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.white,marginTop:'3%' },
+                  { color: Colors.white, marginTop: "3%" },
                 ]}
               >
                 {scholarShipName}
@@ -282,7 +282,7 @@ const Instructions = ({ navigation }) => {
                     { color: Colors.homeScreenSmallBtnText },
                   ]}
                 >
-                 START JOURNEY
+                  START JOURNEY
                 </Text>
               ) : (
                 <Text

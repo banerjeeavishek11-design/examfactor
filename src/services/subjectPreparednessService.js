@@ -1,8 +1,8 @@
-import axios from "axios";
+import api from "./axios.config";
 import { host, studentService } from "../environment/Environment";
 
 export const subjectPreparednessList = async (token) => {
-  return await axios.get(`${studentService}/v1/my-summary-report`, {
+  return await api.get(`${studentService}/v1/my-summary-report`, {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
@@ -15,7 +15,7 @@ export const subjectPreparednessList = async (token) => {
 };
 
 export const subjectInsightDetails = async (token, subjectCode) => {
-  return await axios.get(
+  return await api.get(
     `${studentService}/v1/my-subject-insight/${subjectCode}`,
     {
       headers: {

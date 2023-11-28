@@ -74,6 +74,9 @@ const PaynowAfterEnroll = () => {
     if (isChecked && coinCount) {
       total -= coinCount;
     }
+    if (total < 0) {
+      total = 0;
+    }
     return total;
   };
 
@@ -87,7 +90,7 @@ const PaynowAfterEnroll = () => {
       })
       .catch((error) => {
         console.log("productError", error);
-        if (error.response.status === 401) {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
@@ -126,7 +129,7 @@ const PaynowAfterEnroll = () => {
       })
       .catch((error) => {
         console.log("saveOrdersAfterPay", error);
-        if (error.response.status === 401) {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],

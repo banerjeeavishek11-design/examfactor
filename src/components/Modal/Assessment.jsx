@@ -356,7 +356,7 @@ const Questions = (props) => {
         })
         .catch((error) => {
           setSubmitting(false);
-          if (error.response.status === 401) {
+          if (error.response.status === 401 || error.code === "invalid_grant") {
             navigation.reset({
               index: 0,
               routes: [{ name: "Login" }],

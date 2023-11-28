@@ -135,7 +135,7 @@ const DiagnosticAssessment = () => {
       startTimer();
     } catch (error) {
       console.log("question list error", error);
-      if (error.response.status === 401) {
+      if (error.response.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
           routes: [{ name: "Login" }],
@@ -180,7 +180,7 @@ const DiagnosticAssessment = () => {
       });
     } catch (error) {
       console.log("check answer error", error);
-      if (error.response.status === 401) {
+      if (error.response.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
           routes: [{ name: "Login" }],
@@ -209,7 +209,7 @@ const DiagnosticAssessment = () => {
     } catch (error) {
       console.log("reattempt error", error);
       setLoading(false);
-      if (error.response.status === 401) {
+      if (error.response.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
           routes: [{ name: "Login" }],

@@ -8,7 +8,6 @@ import "./translations";
 import Toast from "react-native-toast-message";
 import { toastConfig } from "./utils/toast.config";
 
-
 const App = () => (
   <Provider store={store}>
     {/**

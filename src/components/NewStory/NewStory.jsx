@@ -212,7 +212,7 @@ const NewStory = ({ refresh }) => {
     } catch (error) {
       console.log("story list error", error);
       setLoader(false);
-      if (error.response.status === 401) {
+      if (error.response.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
           routes: [{ name: "Login" }],
@@ -262,7 +262,7 @@ const NewStory = ({ refresh }) => {
     <View>
       {loader ? (
         <View style={{ paddingBottom: 10 }}>
-          <ActivityIndicator  color={Colors.buttonBackgroundColor}/>
+          <ActivityIndicator color={Colors.buttonBackgroundColor} />
         </View>
       ) : story.length ? (
         <InstaStory

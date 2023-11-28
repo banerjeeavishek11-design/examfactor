@@ -1,4 +1,12 @@
-import { StyleSheet, Text, View, Image, ImageBackground,PermissionsAndroid,Alert } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  ImageBackground,
+  PermissionsAndroid,
+  Alert,
+} from "react-native";
 import { Linking } from "react-native";
 import React, { useState, useEffect } from "react";
 import { DrawerContentScrollView } from "@react-navigation/drawer";
@@ -56,13 +64,14 @@ const SidebarUnAuthed = (props) => {
       id: 1,
       courseName: "Course 1",
       paymentDetails: "Payment 7,649.00 INR on Oct 5th, 2023",
-      invoice:'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+      invoice:
+        "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
     },
     {
       id: 2,
       courseName: "Course 1",
       paymentDetails: "Payment 7,649.00 INR on Oct 5th, 2023",
-      invoice:'https://unec.edu.az/application/uploads/2014/12/pdf-sample.pdf'
+      invoice: "https://unec.edu.az/application/uploads/2014/12/pdf-sample.pdf",
     },
     {
       id: 3,
@@ -138,7 +147,7 @@ const SidebarUnAuthed = (props) => {
     } catch (error) {
       console.log("product list error", error);
       setLoading(false);
-      if (error.response.status === 401) {
+      if (error.response.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
           routes: [{ name: "Login" }],
@@ -152,42 +161,45 @@ const SidebarUnAuthed = (props) => {
     }
   };
 
-
   const actualDownload = () => {
     const { dirs } = RNFetchBlob.fs;
-   RNFetchBlob.config({
-     fileCache: true,
-     addAndroidDownloads: {
-     useDownloadManager: true,
-     notification: true,
-     mediaScannable: true,
-     title: `test.pdf`,
-     path: `${dirs.DownloadDir}/test.pdf`,
-     },
-   })
-     .fetch('GET', 'http://www.africau.edu/images/default/sample.pdf', {})
-     .then((res) => {
-       console.log('The file saved to ', res.path());
-     })
-     .catch((e) => {
-       console.log(e)
-     });
- }
- 
+    RNFetchBlob.config({
+      fileCache: true,
+      addAndroidDownloads: {
+        useDownloadManager: true,
+        notification: true,
+        mediaScannable: true,
+        title: `test.pdf`,
+        path: `${dirs.DownloadDir}/test.pdf`,
+      },
+    })
+      .fetch("GET", "http://www.africau.edu/images/default/sample.pdf", {})
+      .then((res) => {
+        console.log("The file saved to ", res.path());
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+  };
 
-const downloadInvoice= async()=>{
-// console.log('invoice',invoice)
-try {
-  const granted = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
-  if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-    actualDownload();
-  } else {
-    Alert.alert('Permission Denied!', 'You need to give storage permission to download the file');
-  }
-} catch (err) {
-  console.warn(err);
-} 
-}
+  const downloadInvoice = async () => {
+    // console.log('invoice',invoice)
+    try {
+      const granted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE
+      );
+      if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+        actualDownload();
+      } else {
+        Alert.alert(
+          "Permission Denied!",
+          "You need to give storage permission to download the file"
+        );
+      }
+    } catch (err) {
+      console.warn(err);
+    }
+  };
 
   const openMakePaymentBottomSheet = () => {
     setmakePaymentBottomSheetVisible(true);
@@ -216,8 +228,6 @@ try {
       routes: [{ name: "Login" }],
     });
   };
-
-
 
   return (
     <View style={[Layout.container]}>
@@ -286,7 +296,7 @@ try {
             {profile?.fileUrl ? (
               <View
                 style={{
-                  height:42,
+                  height: 42,
                   width: 42,
                   borderRadius: 100,
                   // opacity:0.4,
@@ -315,10 +325,10 @@ try {
               >
                 {/* <AntDesign name="user" size={30} style={{ color: "white" }} /> */}
                 <Image
-              style={{ width: 24, height: 22, top: -1 }}
-              source={Images.header.user}
-              resizeMode={"contain"}
-            />
+                  style={{ width: 24, height: 22, top: -1 }}
+                  source={Images.header.user}
+                  resizeMode={"contain"}
+                />
               </View>
             )}
 
@@ -415,7 +425,7 @@ try {
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white, },
+                    { color: Colors.white },
                   ]}
                 >
                   starting{" "}
@@ -582,7 +592,10 @@ try {
                   >
                     Download Invoice
                   </Text>
-                  <TouchableOpacity style={{ marginLeft: "15%" }} onPress={()=>downloadInvoice()}>
+                  <TouchableOpacity
+                    style={{ marginLeft: "15%" }}
+                    onPress={() => downloadInvoice()}
+                  >
                     <AntDesign name="download" color="#7AF4FC" size={22} />
                   </TouchableOpacity>
                 </View>
@@ -1152,7 +1165,7 @@ const styles = StyleSheet.create({
   },
   horizontalLine: {
     borderBottomColor: "#FFFFFF",
-    opacity:Opacity.opacity,
+    opacity: Opacity.opacity,
     borderBottomWidth: 1,
     marginVertical: 10,
   },
