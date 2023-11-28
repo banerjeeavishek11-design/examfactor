@@ -69,7 +69,7 @@ const Loginscreen = () => {
     setIsLoading(true);
     try {
       const result = await authorize(config);
-      // console.log("result", result);
+      console.log("login result", result);
 
       await AsyncStorage.setItem("accessToken", result.accessToken);
       await AsyncStorage.setItem("idToken", result.idToken)

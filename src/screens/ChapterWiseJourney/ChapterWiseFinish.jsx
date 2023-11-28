@@ -103,6 +103,10 @@ const ChapterWiseFinish = () => {
     setStrong(s);
   };
 
+  const handleSubjectInsight = () => {
+    navigation.navigate("SubjectInsights", { subjectId });
+  };
+
   return (
     <View style={[Layout.container]}>
       {loading ? (
@@ -309,7 +313,7 @@ const ChapterWiseFinish = () => {
                   backgroundColor: Colors.buttonBackgroundColor,
                 },
               ]}
-              onPress={() => navigation.navigate("SubjectInsights")}
+              onPress={handleSubjectInsight}
             >
               <Text
                 style={[
