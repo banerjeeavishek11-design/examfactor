@@ -1,20 +1,25 @@
 import { StyleSheet, Text, View, Image } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React from "react";
+import React, { useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useRoute, useNavigation } from "@react-navigation/native";
 import { assessmentInsights } from "./AssessmentInsightsDetails";
 import { ScrollView } from "react-native-gesture-handler";
+import { userActivity } from "../../utils/userActivity";
 
 const AssessmentInsights = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
   const { mySubjectInsight } = route.params;
-
   const assessmentType = mySubjectInsight.map((val) => val.productName);
   const uniqueAssessmentType = Array.from(new Set(assessmentType));
+
+  useEffect(() => {
+    const tabPath = `/post-login/HomeTab/SubjectInsights/TestInsights`;
+    userActivity(tabPath);
+  }, []);
 
   const newData = uniqueAssessmentType.map((val) => {
     const assessmentData = mySubjectInsight

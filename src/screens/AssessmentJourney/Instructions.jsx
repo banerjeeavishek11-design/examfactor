@@ -26,6 +26,7 @@ import {
   notifyMessage,
   notifyWarningMessage,
 } from "../../utils/error-toast-API";
+import { userActivity } from "../../utils/userActivity";
 
 const customStyles = {
   p: {
@@ -69,6 +70,8 @@ const Instructions = ({ navigation }) => {
 
   useEffect(() => {
     getAssessmentInstructionById();
+    const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}/Instructions/${assessmentId}`;
+    userActivity(tabPath);
   }, []);
 
   let queryParams = {
@@ -96,26 +99,6 @@ const Instructions = ({ navigation }) => {
         }
       });
   };
-
-  // const goToAssessmentScreen = async (assessmentIdAndProductId) => {
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   await getAssessmentsByAssessmentIdAndProductId(
-  //     accessToken,
-  //     assessmentIdAndProductId
-  //   )
-  //     .then((res) => {
-  //       console.log("resultAssessment", res.data);
-  //       navigation.navigate("Assessment", {
-  //         assessmentDetails: res.data,
-  //         assessmentId,
-  //         productId,
-  //       });
-  //     })
-  //     .catch((error) => {
-  //       console.log("errorFromInstruction", error);
-  //     });
-  // };
-
   const goToAssessmentScreen = async (assessmentIdAndProductId) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     const { assessmentId, productId } = assessmentIdAndProductId;
@@ -136,6 +119,7 @@ const Instructions = ({ navigation }) => {
         assessmentId,
         productId,
         scholarShipName,
+        assessmentName,
         getIdFromInstruction: res?.data?.id,
       });
     } catch (error) {
@@ -197,31 +181,13 @@ const Instructions = ({ navigation }) => {
                   </Text>
                 </View>
               </TouchableOpacity>
-              {/* <View
-                style={[
-                  Layout.rowHCenter,
-                  Layout.justifyContentBetween,
-                  Layout.display,
-                ]}
-              >
-                <TouchableOpacity onPress={goToCoinScreen}>
-                  <View style={styles.badge}>
-                    <Text style={styles.badgeText}>{getCoinFromRedux}</Text>
-                  </View>
-                  <Image
-                    style={styles.icon}
-                    source={Images.header.coin}
-                    resizeMode="contain"
-                  />
-                </TouchableOpacity>
-              </View> */}
             </View>
             {scholarShipName === "Scholarship Test" ? (
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.white },
+                  { color: Colors.white,marginTop:'3%' },
                 ]}
               >
                 {scholarShipName}
@@ -316,7 +282,7 @@ const Instructions = ({ navigation }) => {
                     { color: Colors.homeScreenSmallBtnText },
                   ]}
                 >
-                  START SCHOLARSHIP TEST
+                 START JOURNEY
                 </Text>
               ) : (
                 <Text

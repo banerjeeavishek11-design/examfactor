@@ -45,16 +45,25 @@ import {
   notifyWarningMessage,
 } from "../../utils/error-toast-API";
 import { getAssessmentsData } from "../../services/assessmentService";
-import { getSocialProofText } from "../../services/studentService";
+import {
+  getSocialProofText,
+  getUserActivity,
+} from "../../services/studentService";
 import WebEngage from "react-native-webengage";
+import { NavigationContainer, useIsFocused } from "@react-navigation/native";
+import { useRoute } from "@react-navigation/native";
+import { userActivity } from "../../utils/userActivity";
 
 var webengage = new WebEngage();
 
-const Home = () => {
+const Home = ({ route }) => {
+  const isFocused = useIsFocused();
   const progressPercentage = 20;
   const scorePercentage = 50;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  // const currentPath = route.name;
+  // console.log("currentPath", currentPath);
   const [selectedImage, setSelectedImage] = useState(null);
   const [rating, setRating] = useState(5);
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
@@ -82,6 +91,18 @@ const Home = () => {
     (state) => state.coinStore.coinContainer
   );
 
+  const texts = [
+    `${
+      socialProofText?.questionAttempted || ""
+    } questions attempted in last 90 days`,
+    `${
+      socialProofText?.subscriptionPurchased || ""
+    } subscription sold in last 90 days`,
+    `${
+      socialProofText?.testAttempted || ""
+    } tests attempted by learners in last 90 days`,
+  ];
+
   const [refreshing, setRefreshing] = React.useState(false);
   const [planOptions, setPlansOptions] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -95,6 +116,7 @@ const Home = () => {
     AsyncStorage.getItem("firstLogin")
       .then((value) => {
         const storedData = JSON.parse(value);
+        console.log('storedData',storedData)
         if (storedData) {
           const firstLogin = storedData.firstLogin;
           if (firstLogin === true) {
@@ -102,7 +124,7 @@ const Home = () => {
             AsyncStorage.setItem("firstLogin", "false");
             setTimeout(() => {
               setShowModal(false);
-            },5000);
+            }, 5000);
           }
           // } else {
           //   setShowModal(true);
@@ -117,18 +139,13 @@ const Home = () => {
       });
   }, []);
 
-  const onRefresh = React.useCallback(() => {
-    setRefreshing(true);
-    setTimeout(() => {
-      setRefreshing(false);
-    }, 2000);
-  }, []);
-
   useEffect(() => {
     showSocialProofText();
     getCouponDetailsByToken();
     getDayStreakDetailsByToken();
     loadPlans();
+    const tabPath = "/post-login/HomeTab";
+    userActivity(tabPath);
   }, []);
 
   useEffect(() => {
@@ -143,29 +160,16 @@ const Home = () => {
     }
   }, [refreshing]);
 
-  let parameters = {
-    page: 0,
-    size: 1,
-    summary: true,
-    mode: "ALL",
-    assessmentType: "SCHOLARSHIP_TEST",
-    state: "PUBLISHED",
-  };
-
-  const texts = [
-    `${
-      socialProofText?.questionAttempted || ""
-    } questions attempted in last 90 days`,
-    `${
-      socialProofText?.subscriptionPurchased || ""
-    } subscription sold in last 90 days`,
-    `${
-      socialProofText?.testAttempted || ""
-    } tests attempted by learners in last 90 days`,
-  ];
-
   useEffect(() => {
     const getAssessments = async () => {
+      let parameters = {
+        page: 0,
+        size: 1,
+        summary: true,
+        mode: "ALL",
+        assessmentType: "SCHOLARSHIP_TEST",
+        state: "PUBLISHED",
+      };
       const accessToken = await AsyncStorage.getItem("accessToken");
       await getAssessmentsData(accessToken, parameters)
         .then((res) => {
@@ -177,41 +181,6 @@ const Home = () => {
     };
     getAssessments();
   }, [refreshing]);
-
-  const startTextAnimation = () => {
-    Animated.timing(fadeAnim, {
-      toValue: 1,
-      duration: 2000,
-      easing: Easing.linear,
-      useNativeDriver: false,
-    }).start(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % texts.length);
-      fadeAnim.setValue(0);
-      startTextAnimation();
-    });
-  };
-
-  let params = {
-    page: 0,
-    size: 10,
-    active: true,
-    categoryId: selectedGoals[0].categoryName,
-    examId: selectedGoals[0].exams[0].examId,
-  };
-
-  const openCategoryBottomSheet = () => {
-    setchangeYourCategoryBottomsheetVisible(true);
-  };
-  const goToCoinScreen = () => {
-    navigation.navigate("Coins");
-  };
-  const goToCouponsDetailsScreen = (couponCode) => {
-    // navigation.navigate("CouponsDetails", { couponCode });
-  };
-
-  const goToSubjectInsightsScreen = async () => {
-    navigation.navigate("SubjectInsights", { subjectId: selectedSubjectCode });
-  };
 
   const showSocialProofText = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
@@ -226,6 +195,13 @@ const Home = () => {
   };
 
   const getCouponDetailsByToken = async () => {
+    let params = {
+      page: 0,
+      size: 10,
+      active: true,
+      categoryId: selectedGoals[0].categoryName,
+      examId: selectedGoals[0].exams[0].examId,
+    };
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getCouponDetails(accessToken, params)
       .then((res) => {
@@ -265,11 +241,6 @@ const Home = () => {
           notifyMessage("Something went wrong while fetching day streak");
         }
       });
-  };
-
-  const openCoinRedeptionModal = () => {
-    setCoinRedemptionBottomSheetVisible(true);
-    console.log("call");
   };
 
   const loadPlans = async () => {
@@ -314,6 +285,35 @@ const Home = () => {
     }
   };
 
+  const onRefresh = React.useCallback(() => {
+    setRefreshing(true);
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 2000);
+  }, []);
+
+  const startTextAnimation = () => {
+    Animated.timing(fadeAnim, {
+      toValue: 1,
+      duration: 2000,
+      easing: Easing.linear,
+      useNativeDriver: false,
+    }).start(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % texts.length);
+      fadeAnim.setValue(0);
+      startTextAnimation();
+    });
+  };
+
+  const openCategoryBottomSheet = () => {
+    setchangeYourCategoryBottomsheetVisible(true);
+  };
+
+  const openCoinRedeptionModal = () => {
+    setCoinRedemptionBottomSheetVisible(true);
+    console.log("call");
+  };
+
   const openMakePaymentBottomSheet = () => {
     setmakePaymentBottomSheetVisible(true);
     webengage.track("select_plan_button_clicked", {
@@ -327,6 +327,16 @@ const Home = () => {
       setIsCodeCopied(false);
     }, 3000);
     console.log(code);
+  };
+
+  const goToCoinScreen = () => {
+    navigation.navigate("Coins");
+  };
+  const goToCouponsDetailsScreen = (couponCode) => {
+    // navigation.navigate("CouponsDetails", { couponCode });
+  };
+  const goToSubjectInsightsScreen = async () => {
+    navigation.navigate("SubjectInsights", { subjectId: selectedSubjectCode });
   };
 
   return (
@@ -367,16 +377,16 @@ const Home = () => {
               />
               <View
                 style={{
-                  height: 30,
-                  width: "95%",
+                  height: 35,
+                  width: "90%",
                   justifyContent: "center",
                   alignItems: "flex-start",
                 }}
               >
                 <Animated.Text
                   style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightLarge,
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
                     {
                       color: Colors.memberTookTestTextColor,
                       paddingLeft: "2%",
@@ -591,7 +601,7 @@ const Home = () => {
                         { color: Colors.homeScreenSmallBtnText },
                       ]}
                     >
-                      START NOW
+                      START
                     </Text>
                   </PrimaryGradient>
                 </TouchableOpacity>
@@ -1212,11 +1222,12 @@ const styles = StyleSheet.create({
     left: 12,
   },
   button: {
-    padding: 10,
+    padding: 8,
     paddingRight: 14,
     paddingLeft: 14,
     paddingTop: 10,
     borderRadius: 9,
+    display: "flex",
     alignItems: "center",
   },
   backgroundContainerBatch: {

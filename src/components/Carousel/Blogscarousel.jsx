@@ -86,7 +86,7 @@ export default CarouselCards;
 
 const CarouselCardItem = ({ item }) => {
   const { Layout, Images, Fonts } = useTheme();
-  
+
   const handlePress = () => {
     Linking.openURL(item.url);
   };
@@ -100,7 +100,7 @@ const CarouselCardItem = ({ item }) => {
         <Image
           source={item.source}
           style={{
-            height: 120,
+            height: 110,
             width: "100%",
             borderRadius: 14,
             borderBottomLeftRadius: 0,
@@ -122,8 +122,16 @@ const CarouselCardItem = ({ item }) => {
         <Text style={[{ color: "#96A7AF", fontSize: 12, fontWeight: "400" }]}>
           {item.duration}
         </Text>
-        <View style={{ width: "80%", marginTop: "3%" }}>
-          <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightLarge,{color:Colors.white}]}>
+        <View style={{ width: "80%", marginTop: "3%", height: 50 }}>
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightLarge,
+              { color: Colors.white },
+            ]}
+            numberOfLines={3}
+            ellipsizeMode="tail"
+          >
             {item.text}
           </Text>
         </View>

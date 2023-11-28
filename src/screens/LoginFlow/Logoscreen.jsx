@@ -7,12 +7,37 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 const Logoscreen = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
 
+  // useEffect(() => {
+  //   const timer = setTimeout(() => {
+  //     navigation.navigate("SplashScreen");
+  //   }, 3000);
+  //   return () => clearTimeout(timer);
+  // }, [navigation]);
+
   useEffect(() => {
-    const timer = setTimeout(() => {
-      navigation.navigate("SplashScreen");
-    }, 3000);
-    return () => clearTimeout(timer);
+    const checkFirstLogin = async () => {
+      try {
+        const firstLogin = await AsyncStorage.getItem('firstLogin');
+        if (firstLogin === null || firstLogin === false) {
+          const timer = setTimeout(() => {
+            navigation.navigate('SplashScreen');
+          }, 3000);
+          return () => clearTimeout(timer);
+        } else {
+          const timer = setTimeout(() => {
+            navigation.navigate('Login');
+            // navigation.navigate('SplashScreen');
+          },);
+          return () => clearTimeout(timer);
+        }
+      } catch (error) {
+        console.error('Error reading firstLogin from AsyncStorage:', error);
+      }
+    };
+    checkFirstLogin();
   }, [navigation]);
+
+ 
 
   return (
     <View style={[Layout.container]}>
@@ -24,10 +49,10 @@ const Logoscreen = ({ navigation }) => {
         />
         <Text
           style={[
-            Fonts.fontSizeExtraRegular,
+            Fonts.fontSizeExtraLarge,
             Fonts.fontWeightLarge,
             Layout.textAlignCenter,
-            { color: Colors.white,marginTop:'5%' },
+            { color: Colors.white, marginTop: "5%" },
           ]}
         >
           ExamFactor

@@ -24,6 +24,7 @@ import { useSelector } from "react-redux";
 import { notifyMessage } from "../../utils/error-toast-API";
 import WebEngage from "react-native-webengage";
 import { subjectInsightDetails } from "../../services/subjectPreparednessService";
+import { userActivity } from "../../utils/userActivity";
 
 var webengage = new WebEngage();
 const FILTER = {
@@ -68,6 +69,8 @@ const CurrentChapters = () => {
 
   useEffect(() => {
     getTopicsList();
+    const tabPath = `/post-login/PracticeTab/ChapterWisePreparation/CurrentChapters`;
+    userActivity(tabPath);
   }, []);
 
   // useEffect(() => {

@@ -7,8 +7,8 @@ import { useTheme } from "../../hooks";
 import { BackHandler, Alert } from "react-native";
 import WebEngage from "react-native-webengage";
 
-var webengage = new WebEngage();
 
+var webengage = new WebEngage();
 const Tab = createBottomTabNavigator();
 const S = StyleSheet.create({
   container: {
@@ -16,6 +16,8 @@ const S = StyleSheet.create({
     height: 55,
     backgroundColor: "#1C1827",
     alignItems: "center",
+    // borderTopColor:'red',
+    // borderWidth:1
   },
   tabButton: {
     flex: 1,
@@ -30,21 +32,7 @@ const S = StyleSheet.create({
 
 const TabBar = (props) => {
   const { Layout, Images, Fonts } = useTheme();
-
-  // useEffect(() => {
-  //     const backHandler = BackHandler.addEventListener(
-  //       'hardwareBackPress',
-  //       handleBackPress
-  //     );
-
-  //     return () => backHandler.remove();
-  //   }, []);
-
-  //   const handleBackPress = () => {
-  //     BackHandler.exitApp();
-  //     return true;
-  //   };
-
+// console.log('props',props.state.routeNames)
   return (
     <View style={S.container}>
       <TouchableOpacity
@@ -85,7 +73,13 @@ const TabBar = (props) => {
       <View style={S.tabButton}>
         <View style={{ width: "40%" }}>
           <View style={{ top: -14, alignItems: "center" }}>
-            <Bellshape width={200} height={55} fillColor={"#1C1827"} />
+            <Bellshape
+              width={200}
+              height={55}
+              fillColor={"#1C1827"}
+              borderColor={"red"}
+              borderWidth={2}
+            />
           </View>
           <View style={[Layout.alignItemsCenter, {}]}>
             <TouchableOpacity

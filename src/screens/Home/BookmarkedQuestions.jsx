@@ -408,6 +408,7 @@ import {
   bookMarkedQuestionsList,
   removeBookmarksQuestions,
 } from "../../services/bookmarkService";
+import { userActivity } from "../../utils/userActivity";
 
 const BookmarkedQuestions = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -428,6 +429,8 @@ const BookmarkedQuestions = () => {
 
   useEffect(() => {
     getBookmarkQuestions();
+    const tabPath = `/post-login/HomeTab/SubjectInsights/BookmarkedQuestionsc`;
+    userActivity(tabPath);
     const delay = setTimeout(() => {
       setIsLoading(false);
     }, 2000);

@@ -35,6 +35,7 @@ import { assessmentSubmit } from "../../services/studentService";
 import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 // import MathJax from "react-native-mathjax";
 import { ExperienceBottomSheet } from "../../components";
+import { userActivity } from "../../utils/userActivity";
 
 import { Button, Snackbar } from "react-native-paper";
 import {
@@ -62,6 +63,7 @@ const Questions = (props) => {
     scholarShipName,
     getIdFromInstruction,
   } = route.params;
+  // console.log('assessmentName',assessmentName)
   const [selected, setSelected] = useState(null);
   const [selectedCheckboxes, setSelectedCheckboxes] = useState([]);
   const [sectionIndex, setSectionIndex] = useState(0);
@@ -122,7 +124,13 @@ const Questions = (props) => {
   // useEffect(() => {
   //   getAssessmentInstructionById();
   // }, []);
-
+  useEffect(() => {
+    const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}/Instructions/${assessmentId}/test`;
+    userActivity(tabPath);
+  }, []);
+  useEffect(() => {
+    console.log("selected", selected);
+  }, [selected]);
 
   useEffect(() => {
     setIsLoading(true);
@@ -138,9 +146,8 @@ const Questions = (props) => {
     setTotalTime(route.params.assessmentDetails.assessment.totalTime);
   }, [route.params]);
 
-  // console.log(' route.params.assessmentDetails', route.params.assessmentDetails)
   useEffect(() => {
-    console.log("section question", sectionQustions);
+    // console.log("section question", sectionQustions);
     if (sectionQustions) {
       setQuestionContent(allQuestionsContent());
     }
@@ -152,8 +159,6 @@ const Questions = (props) => {
       sectionId = assessmentInstruction[sectionIndex].sectionName;
     }
   }, [assessmentInstruction]);
-
-  // console.log('sectionQustions',sectionQustions)
 
   useEffect(() => {
     // allSectionsQuestions=[]
@@ -194,10 +199,6 @@ const Questions = (props) => {
   const resetTimer = () => {
     setTimeSpentForEachQuestion(0);
   };
-  // console.log("totaltimeForEachQuestion", totalTime);
-  // useEffect(() => {
-  //   setQuestionContent(allQuestionsContent());
-  // }, [sectionQustions]);
 
   const handleContentLayout = (event) => {
     const { height } = event.nativeEvent.layout;
@@ -205,44 +206,12 @@ const Questions = (props) => {
     setScrollViewHeight(height);
   };
 
-  // getSectionQuestionsApi
-  // const getAssessmentInstructionById = async () => {
-  //   setIsLoading(true);
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
-  //     .then((res) => {
-  //       // console.log("assessment data", res.data);
-  //       // setAssessmentInstruction(res.data.assessmentSections);
-  //       console.log('assessmentSectionsfrom',res.data.totalTime)
-  //       setTotalTime(res.data.totalTime);
-  //       setIsLoading(false);
-  //     })
-  //     .catch((error) => {
-  //       setIsLoading(true);
-  //       console.log("assessmentInstructionError", error);
-  //       if (error.response.status === 401) {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: "Login" }],
-  //         });
-  //         AsyncStorage.removeItem("accessToken");
-  //         notifyMessage("Token Expired");
-  //       } else {
-  //         notifyMessage("Something went wrong while fetching assessment");
-  //       }
-  //     });
-  // };
-
   //OpenQuestionGridBottomsheet
   const openQuestionGridBottomSheet = () => {
     setQuestionGridBottomSheet(true);
   };
   //RenderQuestions
   const allQuestionsContent = () => {
-    // let data = sectionQustions[currentQuestionIndex].questionContents
-    //   .map((ele) => ele.data)
-    //   .join(" ");
-    // data = data.replace(/,/g, "");
     const qcs = sectionQustions
       ? sectionQustions[currentQuestionIndex]?.questionContents
       : null;
@@ -279,29 +248,12 @@ const Questions = (props) => {
   // OptionSelected
   const handleClick = (id) => {
     setSelected(id);
-    console.log("consoleIdFromAnswers", id);
   };
 
-  // const handleClick = (answerId, answerType) => {
-  //   if (answerType === 'RDOBTN') {
-  //     setSelected(answerId);
-  //   } else if (answerType === 'CHKBOX') {
-  //     const selectedAnswers = selectedCheckboxes.includes(answerId)
-  //       ? selectedCheckboxes.filter((item) => item !== answerId)
-  //       : [...selectedCheckboxes, answerId];
-  //     setSelectedCheckboxes(selectedAnswers);
-  //     console.log('selectedCheckboxes',selectedCheckboxes)
-  //   }
-  // };
-
-  const isRadioSelected = (answerId) => {
-    return selected === answerId;
+  //answerBottonBorderColor
+  const isRadioSelected = (value) => {
+    return selected === value;
   };
-
-  // const isCheckboxSelected = (answerId) => {
-  //   return selectedCheckboxes.includes(answerId);
-  // };
-
   //enableDisable
   const isCheckAnswerEnabled = () => {
     return selected !== null;
@@ -360,7 +312,7 @@ const Questions = (props) => {
     }
 
     setClickedButton(status);
-    setSelected({});
+    setSelected(null);
     resetTimer();
   };
 
@@ -401,10 +353,9 @@ const Questions = (props) => {
           setSubmitting(false);
           dispatch(storeAssessmentSubmitData(res.data));
           console.log("assessmentSubmit", res.data);
-          setRateUsBottomsheet(true)
+          setRateUsBottomsheet(true);
           allSectionAnswers = [];
           setFinishAssessmentBottomSheet(false);
-          
         })
         .catch((error) => {
           setSubmitting(false);
@@ -443,19 +394,19 @@ const Questions = (props) => {
         <View>
           <View
             style={[
-              Layout.row,
+              Layout.rowReverse,
               Layout.justifyContentBetween,
               Layout.alignItemsCenter,
               Layout.paddingForFullScreen,
               { paddingBottom: 0 },
             ]}
           >
-            <Cross
+            {/* <Cross
               name="close"
               color={"gray"}
               size={28}
               onPress={goToInstructionsScreen}
-            />
+            /> */}
             <View
               style={[
                 Layout.alignItemsCenter,
@@ -496,44 +447,43 @@ const Questions = (props) => {
             </View>
           </View>
 
+          {scholarShipName === "Scholarship Test" ? (
+            <Text
+              style={[
+                Fonts.fontSizeExtraSmall,
+                Fonts.fontWeightLarge,
+                Layout.paddingForFullScreen,
+                {
+                  color: Colors.white,
+                  marginTop: "8%",
+                  paddingTop: 0,
+                  paddingBottom: 0,
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              {scholarShipName}
+            </Text>
+          ) : (
+            <Text
+              style={[
+                Fonts.fontSizeExtraSmall,
+                Fonts.fontWeightLarge,
+                Layout.paddingForFullScreen,
+                {
+                  color: Colors.white,
+                  marginTop: "8%",
+                  paddingTop: 0,
+                  paddingBottom: 0,
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              {assessmentName}
+            </Text>
+          )}
           {assessmentInstruction?.map((ele, i) => (
             <View key={i}>
-              {scholarShipName === "Scholarship Test" ? (
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    Layout.paddingForFullScreen,
-                    {
-                      color: Colors.white,
-                      marginTop: "8%",
-                      paddingTop: 0,
-                      paddingBottom: 0,
-                      opacity: Opacity.opacity,
-                    },
-                  ]}
-                >
-                  Scholarship Test
-                </Text>
-              ) : (
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    Layout.paddingForFullScreen,
-                    {
-                      color: Colors.white,
-                      marginTop: "8%",
-                      paddingTop: 0,
-                      paddingBottom: 0,
-                      opacity: Opacity.opacity,
-                    },
-                  ]}
-                >
-                  {ele.sectionName}
-                </Text>
-              )}
-
               <View
                 style={[
                   Layout.row,
@@ -662,6 +612,7 @@ const Questions = (props) => {
                   <View
                     key={index}
                     onLayout={(event) => handleContentLayout(event)}
+                    pointerEvents="none"
                   >
                     {qcon.contentType === "IMAGE" && (
                       <Image
@@ -710,14 +661,10 @@ const Questions = (props) => {
                               ? "#27D4FA"
                               : "1px solid rgba(255, 255, 255, 0.2);",
                           },
-                          // {
-                          //   borderColor: answerType === 'RDOBTN'
-                          //     ? (isRadioSelected(item.id) ? '#27D4FA' : '1px solid rgba(255, 255, 255, 0.2)')
-                          //     : '1px solid rgba(255, 255, 255, 0.2)',
-                          // },
                         ]}
+                        pointerEvents="none"
                       >
-                        <View style={[Layout.rowHCenter]}>
+                        <View style={[Layout.rowHCenter]} pointerEvents="none">
                           <Text
                             style={[
                               Fonts.fontSizeTiny,
@@ -808,6 +755,7 @@ const Questions = (props) => {
             getSectionIndex={getSectionIndex}
             openFrom={"assessment"}
             assessmentInstruction={assessmentInstruction}
+            scholarShipName={scholarShipName}
           />
           <BookmarkAndReportBottomSheet
             bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
@@ -1048,5 +996,3 @@ const styles = StyleSheet.create({
     backgroundColor: "red", // Change the background color for clicked button
   },
 });
-
-

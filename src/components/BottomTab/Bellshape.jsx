@@ -17,7 +17,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { View, Animated } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-const BellCurve = ({ width, height, fillColor }) => {
+const BellCurve = ({ width, height, fillColor,borderColor,borderWidth }) => {
     const animatedHeight = useRef(new Animated.Value(height)).current;
 
     // Function to update the animated height
@@ -42,7 +42,7 @@ const BellCurve = ({ width, height, fillColor }) => {
 
     return (
         <View>
-            <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+            <Svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} borderColor={borderColor} borderWidth={borderWidth}>
                 <Path d={bellCurvePath} fill={fillColor} />
             </Svg>
         </View>

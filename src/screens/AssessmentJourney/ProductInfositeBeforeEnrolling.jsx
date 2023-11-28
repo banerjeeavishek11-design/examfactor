@@ -25,6 +25,7 @@ import { object } from "yup";
 import { PrimaryGradient } from "../../components";
 import { useDispatch, useSelector } from "react-redux";
 import { setSelectedCoupon } from "../../store/coupons";
+import { userActivity } from "../../utils/userActivity";
 
 const buttons = {
   Frequently_Asked_Question: {
@@ -74,6 +75,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
 
   useEffect(() => {
     getProductById();
+    const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}`;
+    userActivity(tabPath);
   }, []);
 
   const handleClick = (buttonId) => {
@@ -322,9 +325,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     },
                   ]}
                 >
-                  {/* {productInfo?.studentTenure} months Course • English */}
+                  {productInfo?.studentTenure} months Course • English
                 </Text>
-                {/* <View style={[Layout.row, Layout.alignItemsCenter]}>
+                <View style={[Layout.row, Layout.alignItemsCenter]}>
                   <Star name="star" color={"#FFAB48"} size={10} />
                   <Text
                     style={[
@@ -344,7 +347,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     ]}
                   >
                     {" "}
-                    {productInfo.noOfReview} students{" "}
+                    {productInfo.noOfReview} students{" "} 
                   </Text>
                   <Text
                     style={[
@@ -353,10 +356,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       { color: Colors.white, marginTop: "1%" },
                     ]}
                   >
-                    {productInfo.reviewComment}
+                    {productInfo.reviewComment || "bought this pack"}
                   </Text>
-                </View> */}
-                {/* <Text
+                </View>
+                <Text
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightTiny,
@@ -369,7 +372,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   ]}
                 >
                   Launching on {launchDate}
-                </Text> */}
+                </Text>
               </View>
               <View>
                 {/<[a-z][\s\S]*>/i.test(productInfo?.summary) ? (
@@ -437,7 +440,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 >
                   Contents
                 </Text>
-                {/* <View style={[Layout.row, Layout.justifyContentBetween]}>
+                <View style={[Layout.row, Layout.justifyContentBetween]}>
                   <View style={{ marginLeft: "2%" }}>
                     <Text
                       style={[
@@ -457,7 +460,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       style={{ top: -1 }}
                     />
                   </View>
-                </View> */}
+                </View>
               </View>
               <View style={{ marginTop: "2%" }}>
                 {productInfo?.serviceMapping?.map((ele, i) =>
@@ -677,7 +680,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   source={Images.header.coin}
                   resizeMode={"contain"}
                 />
-                <View style={styles.overlay} />
+                {/* <View style={styles.overlay} /> */}
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -788,6 +791,8 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 14,
     borderTopWidth: 1,
     padding: "5%",
+    borderTopWidth: 2,
+    borderColor: Colors.textGray,
   },
   enrollBtn: {
     height: 42,

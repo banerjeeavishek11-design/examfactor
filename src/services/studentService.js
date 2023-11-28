@@ -49,3 +49,14 @@ export const getSocialProofText = async (token) => {
     },
   });
 };
+
+
+export const getUserActivity = async (token,activityInfo) => {
+  return await axios.post(`${studentService}/v1/activity`,activityInfo, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  });
+};

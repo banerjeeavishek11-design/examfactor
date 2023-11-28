@@ -144,6 +144,7 @@ const GatVoucherBottomSheet = (props) => {
                           color: Colors.inputFieldTextColor,
                           textAlign: "left",
                           paddingLeft: "0%",
+                          height:70
                           // top: ".6%",
                         // height:'auto'
                         },
@@ -159,7 +160,7 @@ const GatVoucherBottomSheet = (props) => {
               </ScrollView>
             {/* </KeyboardAvoidingView> */}
             <View style={{ flex: 1, justifyContent: "flex-end" }}>
-              <TouchableOpacity onPress={() => navigation.navigate("Category")}>
+              <TouchableOpacity>
                 <PrimaryGradient styleProp={[styles.button]}>
                   <Text
                     style={[

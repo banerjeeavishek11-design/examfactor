@@ -1,11 +1,12 @@
-import { StyleSheet, Text, View, Image, StatusBar } from "react-native";
+import { StyleSheet, Text, View, Image, StatusBar,Linking } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState } from "react";
-import { Colors } from "../../theme/Variables";
+import React, { useState,useEffect } from "react";
+import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { ScrollView } from "react-native-gesture-handler";
+import { userActivity } from "../../utils/userActivity";
 
 var buttonId;
 
@@ -15,21 +16,53 @@ const buttons = {
     buttonDetails: [
       {
         id: 1,
+        title: "When is CUET 2024?",
+        subTitle:
+          "The dates for the CUET 2024 exam have not yet been released by the NTA, but as per the trends in 2022 &amp; 2023, the CUET 2024 would tentatively be held in May-June 2024.",
+      },
+      {
+        id: 2,
+        title: "When does the registration begin for CUET 2024?",
+        subTitle:
+          "Registration for the CUET 2024 is expected to begin in the first week of February 2024.",
+      },
+      {
+        id: 3,
         title: "What kind of question will be there?",
         subTitle:
-          "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock & 1 Diagnostic is already Live",
+          "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live",
       },
-      { id: 2, title: "How long is this course?" },
-      { id: 3, title: "Will there be a report after completion?" },
-      { id: 4, title: "How long is this course?" },
+      {
+        id: 4,
+        title: "What kind of question will be there?",
+        subTitle:
+          "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live",
+      },
     ],
   },
 };
 
 const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
-
   const [expanded, setExpanded] = useState(false);
+  const phoneNumber = '9876543210'; 
+
+useEffect(()=>{
+  const tabPath = `/post-login/HomeTab/SuppportScreen/`;
+  userActivity(tabPath);
+},[])
+
+
+  const handleCallPress = () => {
+    const phoneNumberWithPrefix = `tel:${phoneNumber}`;
+    Linking.openURL(phoneNumberWithPrefix)
+      .then((result) => {
+        console.log('Opened phone dialer successfully:', result);
+      })
+      .catch((error) => {
+        console.log('Error opening phone dialer:', error);
+      });
+  };
 
   const toggleExpanded = (id) => {
     setExpanded(!expanded);
@@ -86,7 +119,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               style={[
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightLarge,
-                { color: Colors.white },
+                { color: Colors.white, opacity: Opacity.opacity },
               ]}
             >
               {buttons.Frequently_Asked_Question.name}
@@ -167,6 +200,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 marginTop: "5%",
               },
             ]}
+            onPress={handleCallPress}
           >
             <View
               style={[
@@ -183,7 +217,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   { color: Colors.white },
                 ]}
               >
-                9876543210
+                {phoneNumber}
               </Text>
               <Ionicons
                 name="call"

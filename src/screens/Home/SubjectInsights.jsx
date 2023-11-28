@@ -28,6 +28,7 @@ import { mySubjectInsightDetails } from "../../services/mySubjectInsightsService
 import Feather from "react-native-vector-icons/Feather";
 import { formatSecond2 } from "../../utils/date-time-utility";
 import { useSelector } from "react-redux";
+import { userActivity } from "../../utils/userActivity";
 
 const SubjectInsights = () => {
   const progressPercentage = 60;
@@ -60,6 +61,8 @@ const SubjectInsights = () => {
   const [peers, setPeers] = useState(1000);
 
   useEffect(() => {
+    const tabPath = `/post-login/HomeTab/SubjectInsights`;
+    userActivity(tabPath);
     setIsLoading(true);
     const subject = subjectData.find((sub) => sub.subjectId === subjectId);
     if (subject) {
@@ -125,7 +128,7 @@ const SubjectInsights = () => {
     await mySubjectInsightDetails(accessToken, selectedSubject?.subjectId)
       .then((res) => {
         setMySubjectInsight(res.data);
-        navigation.navigate("AssessmentInsights", {
+        navigation.navigate("TestInsights", {
           mySubjectInsight: res.data,
         });
       })

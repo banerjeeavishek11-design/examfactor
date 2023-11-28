@@ -300,6 +300,7 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
     await testimonialList(accessToken, params)
       .then((res) => {
         setSubjecCarouselData(res.data.content);
+        console.log('res.data.content',res.data.content)
       })
       .catch((error) => {
         console.log(error);
@@ -322,6 +323,8 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
         data={subjectCarouselData}
         renderItem={({ item, index }) => {
           result = item.summary?.replace(/(<([^>]+)>)/gi, "");
+          const capitalizedTesimonialTypeName =
+          item?.testimonialType?.charAt(0).toUpperCase() + item?.testimonialType?.slice(1).toLowerCase();
           return (
             <View
               style={{
@@ -360,7 +363,7 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                       { color: "white", fontSize: 14, fontWeight: "700" },
                     ]}
                   >
-                    {item.name}
+                    {item?.name}
                   </Text>
                   <Text
                     style={[
@@ -372,10 +375,10 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                       },
                     ]}
                   >
-                    {item.testimonialType}
+                    {capitalizedTesimonialTypeName}
                   </Text>
                   <View style={{ flexDirection: "row", marginTop: "4%" }}>
-                    {renderStars(item.rating)}
+                    {renderStars(item?.rating)}
                   </View>
                 </View>
               </View>
@@ -388,8 +391,8 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
+                    Fonts.fontWeightTiny,
+                    { color: Colors.white,opacity:Opacity.opacity },
                   ]}
                 >
                   {result}
