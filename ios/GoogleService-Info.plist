@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyCQcgZuaGxQfmWDXQT-_HmDeW96_uTm_tk</string>
+	<string>AIzaSyBy-OYH8TzBKT2_UwLOF9hX44a78ezIDEA</string>
 	<key>GCM_SENDER_ID</key>
-	<string>580765027690</string>
+	<string>286199663784</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.examfactor</string>
 	<key>PROJECT_ID</key>
-	<string>examfactor-1a59d</string>
+	<string>examfactor-8a4b3</string>
 	<key>STORAGE_BUCKET</key>
-	<string>examfactor-1a59d.appspot.com</string>
+	<string>examfactor-8a4b3.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:580765027690:ios:80ab83281eeb15d865e913</string>
+	<string>1:286199663784:ios:8ce4ba2cb592923ee9069d</string>
 </dict>
 </plist>
