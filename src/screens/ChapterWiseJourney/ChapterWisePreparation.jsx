@@ -86,7 +86,7 @@ const ChapterWisePreparation = () => {
       manageSelectedSubject();
     } catch (error) {
       console.log("product list error", error);
-      if (error.response.status === 401) {
+      if (error.response.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
           routes: [{ name: "Login" }],
@@ -124,7 +124,7 @@ const ChapterWisePreparation = () => {
       setLoading(false);
     } catch (error) {
       console.log("chapter list error", error);
-      if (error.response.status === 401) {
+      if (error.response.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
           routes: [{ name: "Login" }],
@@ -345,7 +345,10 @@ const ChapterWisePreparation = () => {
         </View>
         {loading ? (
           <View style={[styles.loader]}>
-            <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+            <ActivityIndicator
+              size="large"
+              color={Colors.buttonBackgroundColor}
+            />
           </View>
         ) : (
           <ScrollView showsVerticalScrollIndicator={false}>

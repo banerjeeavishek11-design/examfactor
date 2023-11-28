@@ -87,7 +87,7 @@ const PaynowAfterEnroll = () => {
       })
       .catch((error) => {
         console.log("productError", error);
-        if (error.response.status === 401) {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
@@ -126,7 +126,7 @@ const PaynowAfterEnroll = () => {
       })
       .catch((error) => {
         console.log("saveOrdersAfterPay", error);
-        if (error.response.status === 401) {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],

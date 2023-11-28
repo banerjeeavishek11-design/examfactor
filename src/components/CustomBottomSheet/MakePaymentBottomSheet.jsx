@@ -84,7 +84,7 @@ const MakePaymentBottomSheet = (props) => {
     } catch (error) {
       console.log("product list error", error);
       setLoading(false);
-      if (error.response.status === 401) {
+      if (error.response.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
           routes: [{ name: "Login" }],
@@ -150,7 +150,10 @@ const MakePaymentBottomSheet = (props) => {
                   height: "100%",
                 }}
               >
-                <ActivityIndicator size={"large"} color={Colors.buttonBackgroundColor}/>
+                <ActivityIndicator
+                  size={"large"}
+                  color={Colors.buttonBackgroundColor}
+                />
               </View>
             ) : !planOptions.length ? (
               <View

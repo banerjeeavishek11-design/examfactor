@@ -975,7 +975,7 @@ import {
   ActivityIndicator,
   RefreshControl,
 } from "react-native";
-import React, { useState, useEffect, useRef,} from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useFocusEffect } from "@react-navigation/native";
 import { Badge, Provider } from "react-native-paper";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -1111,7 +1111,10 @@ const LandingAssesment = () => {
     } catch (error) {
       setIsLoading(false);
       setAllProduct([]);
-      if (error.response && error.response.status === 401) {
+      if (
+        (error.response && error.response.status === 401) ||
+        error.code === "invalid_grant"
+      ) {
         navigation.reset({
           index: 0,
           routes: [{ name: "Login" }],

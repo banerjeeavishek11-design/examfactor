@@ -33,21 +33,24 @@ api.interceptors.response.use(
   },
   async (error) => {
     const originalRequest = error.config;
-    if (error.response.status === 401) {
+    console.log("token error", error);
+    if (error.response.status === 401 && !originalRequest.retry) {
+      originalRequest.retry = true;
       try {
         const refreshToken = await AsyncStorage.getItem("refreshToken");
         const result = await refresh(config, {
           refreshToken,
         });
-        console.log("new token issued");
+        console.log("new token issued", result);
         await AsyncStorage.setItem("refreshToken", result.refreshToken);
         await AsyncStorage.setItem("accessToken", result.accessToken);
         // Retry the original request with the new token
         originalRequest.headers.Authorization = `Bearer ${result.accessToken}`;
         return axios(originalRequest);
-      } catch (error) {
+      } catch (err) {
         // Handle refresh token error or redirect to login
-        return Promise.reject(error);
+        console.log("refresh token error", err);
+        return Promise.reject(err);
       }
     }
     return Promise.reject(error);

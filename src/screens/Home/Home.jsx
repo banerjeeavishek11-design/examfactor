@@ -116,7 +116,7 @@ const Home = ({ route }) => {
     AsyncStorage.getItem("firstLogin")
       .then((value) => {
         const storedData = JSON.parse(value);
-        console.log('storedData',storedData)
+        console.log("storedData", storedData);
         if (storedData) {
           const firstLogin = storedData.firstLogin;
           if (firstLogin === true) {
@@ -209,7 +209,7 @@ const Home = ({ route }) => {
       })
       .catch((error) => {
         console.log("consolefromHomeForCoupons", error);
-        if (error.response.status === 401) {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
@@ -230,7 +230,7 @@ const Home = ({ route }) => {
       })
       .catch((error) => {
         console.log("consolefromHomeForCoupons", error);
-        if (error.response.status === 401) {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
@@ -271,7 +271,7 @@ const Home = ({ route }) => {
     } catch (error) {
       console.log("product list error", error);
       setLoading(false);
-      if (error.response.status === 401) {
+      if (error.response.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
           routes: [{ name: "Login" }],

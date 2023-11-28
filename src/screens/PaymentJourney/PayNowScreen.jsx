@@ -23,7 +23,7 @@ const PayNowScreen = () => {
   const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
   const perMonthAmount = price / month;
-  const monthlyAmount = Math.ceil(perMonthAmount*100)/100;
+  const monthlyAmount = Math.ceil(perMonthAmount * 100) / 100;
 
   useEffect(() => {
     if (selectedCoupon) {
@@ -87,7 +87,7 @@ const PayNowScreen = () => {
       })
       .catch((error) => {
         console.log("saveOrdersAfterPay", error);
-        if (error.response.status === 401) {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],

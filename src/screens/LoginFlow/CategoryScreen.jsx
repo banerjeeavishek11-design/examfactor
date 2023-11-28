@@ -174,7 +174,7 @@ const CategoryScreen = () => {
       })
       .catch((error) => {
         console.log("consolefromCategoryforallgoal", error);
-        if (error.response.status === 401) {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
@@ -231,12 +231,15 @@ const CategoryScreen = () => {
         // console.log("resFromSelectGoalpostcall", res.data);
         const responseData = res.data;
         AsyncStorage.setItem("firstLogin", JSON.stringify(responseData));
-        console.log("Stored selected goals data in AsyncStorage:",responseData.firstLogin);
+        console.log(
+          "Stored selected goals data in AsyncStorage:",
+          responseData.firstLogin
+        );
         getStudentSelectedGoal();
       })
       .catch((error) => {
         console.log("consolefromChangeYourGoalBottomSheetForGoalPost", error);
-        if (error.response.status === 401) {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
