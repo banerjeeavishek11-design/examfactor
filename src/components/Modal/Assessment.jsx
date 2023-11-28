@@ -28,7 +28,6 @@ import BookmarkAndReportBottomSheet from "../CustomBottomSheet/BookmarkAndReport
 import AssessmentGeneralInstructions from "../CustomBottomSheet/AssessmentGeneralInstructionsBottomSheet";
 import { useDispatch } from "react-redux";
 import { storeCurrentQuestionIndex } from "../../store/questionGridBottomSheetData";
-import Toast from "react-native-toast-message";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getAssessmentsByAssessmentId } from "../../services/assessmentService";
 import { assessmentSubmit } from "../../services/studentService";
@@ -37,7 +36,6 @@ import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 import { ExperienceBottomSheet } from "../../components";
 import { userActivity } from "../../utils/userActivity";
 
-import { Button, Snackbar } from "react-native-paper";
 import {
   PrimaryGradient,
   MathJax,
@@ -202,7 +200,6 @@ const Questions = (props) => {
 
   const handleContentLayout = (event) => {
     const { height } = event.nativeEvent.layout;
-    // Set the height of the ScrollView based on the content's height
     setScrollViewHeight(height);
   };
 
@@ -381,7 +378,6 @@ const Questions = (props) => {
   // const questionContent = allQuestionsContent();
   // console.log("question content", questionContent);
   return (
-    // <Modal visible={modalVisible}>
     <View style={styles.container}>
       {isLoading ? (
         <View style={styles.loader}>
@@ -597,11 +593,12 @@ const Questions = (props) => {
           ))}
 
           <ScrollView
+          onLayout={(event) => handleContentLayout(event)}
             style={[
               Layout.paddingForFullScreen,
               {
                 height: scrollViewHeight,
-                paddingTop: 0,
+                paddingTop:0,
                 paddingBottom: "100%",
               },
             ]}
@@ -611,7 +608,7 @@ const Questions = (props) => {
               ? questionContent.map((qcon, index) => (
                   <View
                     key={index}
-                    onLayout={(event) => handleContentLayout(event)}
+                    // onLayout={(event) => handleContentLayout(event)}
                     pointerEvents="none"
                   >
                     {qcon.contentType === "IMAGE" && (
@@ -623,6 +620,7 @@ const Questions = (props) => {
                           borderRadius: 12,
                           backgroundColor: "white",
                           padding: 3,
+                          resizeMode: "contain",
                         }}
                       />
                     )}
@@ -724,46 +722,6 @@ const Questions = (props) => {
                 }
               )}
           </ScrollView>
-
-          <FinishAssessmentBottomSheet
-            finishAssessmentBottomSheet={finishAssessmentBottomSheet}
-            setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
-            goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
-            sectionQustions={sectionQustions}
-            sectionId={sectionId}
-            answers={answers}
-            assessmentId={assessmentId}
-            productId={productId}
-            setSubmittedManually={setSubmittedManually}
-            setSubmitting={setSubmitting}
-            submitting={submitting}
-          />
-          <ExperienceBottomSheet
-            setRateUsBottomsheet={setRateUsBottomsheet}
-            rateUsBottomSheet={rateUsBottomSheet}
-            assessmentId={assessmentId}
-            type={"ASSESSMENT"}
-            totalTime={totalTime}
-            timeSpentForEachQuestion={timeSpentForEachQuestion}
-            scholarShipName={scholarShipName}
-          />
-          <QuestionGridBottomSheet
-            questionGridBottomSheet={questionGridBottomSheet}
-            setQuestionGridBottomSheet={setQuestionGridBottomSheet}
-            sectionQustions={sectionQustions}
-            currentQuestionIndex={currentQuestionIndex}
-            getSectionIndex={getSectionIndex}
-            openFrom={"assessment"}
-            assessmentInstruction={assessmentInstruction}
-            scholarShipName={scholarShipName}
-          />
-          <BookmarkAndReportBottomSheet
-            bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
-            setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
-            visible={visible}
-            setVisible={setVisible}
-            questionIdForReportQuestion={questionIdForReportQuestion}
-          />
         </View>
       )}
       {isLoading ? (
@@ -781,7 +739,8 @@ const Questions = (props) => {
               paddingTop: "0%",
               paddingLeft: "2%",
               paddingRight: "2%",
-              height: scholarShipName === "Scholarship Test" ? 70 : 120,
+              paddingBottom: "2%",
+              height: scholarShipName === "Scholarship Test" ? 'auto' : 'auto',
             }}
           >
             {scholarShipName === "Scholarship Test" ? null : (
@@ -912,8 +871,48 @@ const Questions = (props) => {
           </View>
         </View>
       )}
+      <View>
+        <FinishAssessmentBottomSheet
+          finishAssessmentBottomSheet={finishAssessmentBottomSheet}
+          setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
+          goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
+          sectionQustions={sectionQustions}
+          sectionId={sectionId}
+          answers={answers}
+          assessmentId={assessmentId}
+          productId={productId}
+          setSubmittedManually={setSubmittedManually}
+          setSubmitting={setSubmitting}
+          submitting={submitting}
+        />
+        <ExperienceBottomSheet
+          setRateUsBottomsheet={setRateUsBottomsheet}
+          rateUsBottomSheet={rateUsBottomSheet}
+          assessmentId={assessmentId}
+          type={"ASSESSMENT"}
+          totalTime={totalTime}
+          timeSpentForEachQuestion={timeSpentForEachQuestion}
+          scholarShipName={scholarShipName}
+        />
+        <QuestionGridBottomSheet
+          questionGridBottomSheet={questionGridBottomSheet}
+          setQuestionGridBottomSheet={setQuestionGridBottomSheet}
+          sectionQustions={sectionQustions}
+          currentQuestionIndex={currentQuestionIndex}
+          getSectionIndex={getSectionIndex}
+          openFrom={"assessment"}
+          assessmentInstruction={assessmentInstruction}
+          scholarShipName={scholarShipName}
+        />
+        <BookmarkAndReportBottomSheet
+          bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
+          setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
+          visible={visible}
+          setVisible={setVisible}
+          questionIdForReportQuestion={questionIdForReportQuestion}
+        />
+      </View>
     </View>
-    // </Modal>
   );
 };
 export default Questions;
@@ -923,7 +922,6 @@ const styles = StyleSheet.create({
     flex: 1,
     width: "100%",
     backgroundColor: Colors.screenBackgroundColor,
-    // padding: '4%'
   },
   loader: {
     minHeight: "100%",
@@ -959,21 +957,13 @@ const styles = StyleSheet.create({
     margin: 5,
     height: 25,
     width: 25,
-    resizeMode: "stretch",
+    resizeMode: "contain",
     alignItems: "center",
   },
-  // button: {
-  //     backgroundColor: '#F26D0C',
-  //     padding: "10%",
-  //     borderRadius: 5,
-  //     left: '10%'
-  // },
   touchablebutton: {
     alignItems: "center",
     backgroundColor: "#DDDDDD",
     padding: 10,
-    // fontFamily
-    // fontSize
   },
   button: {
     backgroundColor: Colors.buttonBackgroundColor,

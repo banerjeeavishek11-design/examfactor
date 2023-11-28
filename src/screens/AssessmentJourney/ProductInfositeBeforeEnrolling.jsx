@@ -347,7 +347,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     ]}
                   >
                     {" "}
-                    {productInfo.noOfReview} students{" "} 
+                    {productInfo.noOfReview} students{" "}
                   </Text>
                   <Text
                     style={[
@@ -374,7 +374,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   Launching on {launchDate}
                 </Text>
               </View>
-              <View>
+              <View style={{ marginTop: "3%" }}>
                 {/<[a-z][\s\S]*>/i.test(productInfo?.summary) ? (
                   <HTMLView
                     value={productInfo?.summary}
@@ -392,6 +392,58 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   </Text>
                 )}
               </View>
+              <View style={{ marginTop: "3%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Description
+                </Text>
+                {/<[a-z][\s\S]*>/i.test(productInfo?.summary) ? (
+                  <HTMLView
+                    value={productInfo?.productDescription}
+                    stylesheet={htmlstyle}
+                  />
+                ) : (
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, marginTop: "2%" },
+                    ]}
+                  >
+                    {productInfo?.productDescription}
+                  </Text>
+                )}
+              </View>
+              <View style={{ marginTop: "5%" }}>
+                <TouchableOpacity
+                  style={[
+                    {
+                      width: 166,
+                      height: 40,
+                      borderColor: Colors.buttonBorderColor,
+                      borderWidth: 1,
+                      borderRadius: 8,
+                      justifyContent: "center",
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.buttonBorderColor, textAlign: "center" },
+                    ]}
+                  >
+                    Download Syllabus
+                  </Text>
+                </TouchableOpacity>
+              </View>
+
               <View
                 style={[
                   styles.card,
@@ -491,90 +543,21 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                           </Text>
                         </View>
                       </View>
-                        <View style={{ marginTop: "4%" }}>
-                          <Text
-                            style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightLarge,
-                              { color: Colors.textGray },
-                            ]}
-                          >
-                            {item.itemCode.replace(/_/g, " ")}
-                          </Text>
-                        </View>
+                      <View style={{ marginTop: "4%" }}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.textGray },
+                          ]}
+                        >
+                          {item.itemCode.replace(/_/g, " ")}
+                        </Text>
+                      </View>
                     </View>
                   ))
                 )}
               </View>
-
-              {/* <View style={{ marginTop: "4%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.textGray },
-                  ]}
-                >
-                  ALL INDIA MOCK
-                </Text>
-              </View> */}
-
-              {/* <View>
-            <View style={{ marginTop: "5%" }}>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.textGray },
-                ]}
-              >
-                {buttons.DIAGNOSTIC.name}
-              </Text>
-            </View>
-            <View>
-              {buttons.DIAGNOSTIC.buttonDetails.map((ele) => (
-                <View key={ele.id}>
-                  <CommonButton
-                    title={ele.title}
-                    subTitle={ele.subTitle}
-                    icon={
-                      <Lock name="lock-outline" color={"#27D4FA"} size={18} />
-                    }
-                    titleColor={Colors.white}
-                    subTitleColor={Colors.white}
-                    subTitleOpacity={Opacity.opacity}
-                  />
-                </View>
-              ))}
-            </View>
-          </View> */}
-
-              {/* {Object.keys(linkedAssessmentData).map((ele, i) => {
-            {
-              console.log(ele);
-            }
-            <Text
-              key={i}
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                { color: Colors.textGray },
-              ]}
-            >
-              {ele}
-            </Text>;
-            linkedAssessmentData[ele].map((item) => (
-              <CommonButton
-                title={item.assessmentName}
-                subTitle={item.totalNoOfQuestions}
-                time={item.totalTime}
-                icon={<Lock name="lock-outline" color={"#27D4FA"} size={18} />}
-                titleColor={Colors.white}
-                subTitleColor={Colors.white}
-                subTitleOpacity={Opacity.opacity}
-              />
-            ));
-          })} */}
 
               <View>
                 {productInfo?.linkedAssessment?.map((ele, i) => (
@@ -595,7 +578,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 ))}
               </View>
 
-              {/* <View style={{ marginTop: "5%" }}>
+              <View style={{ marginTop: "5%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -603,9 +586,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     { color: Colors.textGray },
                   ]}
                 >
-                  {buttons.Frequently_Asked_Question.name}
+                  {/* {buttons.Frequently_Asked_Question.name} */}
+                  Frequently asked questions
                 </Text>
-              </View> */}
+              </View>
               {/* {buttons.Frequently_Asked_Question.buttonDetails.map((ele) => (
                 <View
                   style={[
@@ -661,6 +645,31 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   </TouchableOpacity>
                 </View>
               ))} */}
+              <View
+                style={[
+                  styles.arrowView,
+                  {
+                    backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                  },
+                ]}
+              >
+                {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
+                  <HTMLView
+                    value={productInfo?.tableofContents}
+                    stylesheet={htmlstyle}
+                  />
+                ) : (
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, marginTop: "2%" },
+                    ]}
+                  >
+                    {productInfo?.faqs}
+                  </Text>
+                )}
+              </View>
             </View>
           </ScrollView>
 

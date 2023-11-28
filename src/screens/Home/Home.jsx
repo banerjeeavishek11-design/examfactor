@@ -125,7 +125,7 @@ const Home = ({ route }) => {
             setTimeout(() => {
               setShowModal(false);
             }, 5000);
-          }
+          }r
           // } else {
           //   setShowModal(true);
           //   setTimeout(() => {

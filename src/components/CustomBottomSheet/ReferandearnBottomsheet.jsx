@@ -16,13 +16,15 @@ import PrimaryGradient from "../LinearGradient/PrimaryGradient";
 import { notifyWarningMessage } from "../../utils/error-toast-API/";
 import Toast from "react-native-toast-message";
 import { toastConfig } from "../../utils/toast.config";
-
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getReferralDetails } from "../../services/studentService";
 
 const ReferandearnBottomsheet = (props) => {
   const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } =
     props;
   const { Layout, Images, Fonts } = useTheme();
   const [isCodeCopied, setIsCodeCopied] = useState(false);
+  const [referralDetails, setReferralDetails] = useState();
 
   useEffect(() => {
     if (isCodeCopied) {
@@ -36,6 +38,10 @@ const ReferandearnBottomsheet = (props) => {
     }
   }, [isCodeCopied]);
 
+  useEffect(() => {
+    getReferralDetailsData();
+  }, []);
+
   const handleSlideDown = () => {
     setreferAndEarnBottomsheetVisible(false);
   };
@@ -47,6 +53,18 @@ const ReferandearnBottomsheet = (props) => {
       setIsCodeCopied(false);
     }, 3000);
     console.log(code);
+  };
+
+  const getReferralDetailsData = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getReferralDetails(accessToken)
+      .then((res) => {
+        setReferralDetails(res.data);
+        console.log("resFromReferral", res.data);
+      })
+      .catch((error) => {
+        console.log("errorFromReferralDetails", error);
+      });
   };
 
   return (
@@ -137,7 +155,7 @@ const ReferandearnBottomsheet = (props) => {
                       { color: Colors.textGray },
                     ]}
                   >
-                    300
+                    {referralDetails?.coinEarned}
                   </Text>
                 </View>
               </View>
@@ -172,7 +190,7 @@ const ReferandearnBottomsheet = (props) => {
                       { color: Colors.textGray },
                     ]}
                   >
-                    3
+                    {referralDetails?.referrals}
                   </Text>
                 </View>
               </View>
@@ -205,9 +223,11 @@ const ReferandearnBottomsheet = (props) => {
                     { color: Colors.white },
                   ]}
                 >
-                  VIN2424
+                  {referralDetails?.referralCode}
                 </Text>
-                <TouchableOpacity onPress={() => handleCopyCode("VIN2424")}>
+                <TouchableOpacity
+                  onPress={() => handleCopyCode(referralDetails?.referralCode)}
+                >
                   <PrimaryGradient styleProp={[styles.button]}>
                     <Text
                       style={[

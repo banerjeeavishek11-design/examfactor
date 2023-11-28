@@ -50,9 +50,18 @@ export const getSocialProofText = async (token) => {
   });
 };
 
-
 export const getUserActivity = async (token,activityInfo) => {
   return await axios.post(`${studentService}/v1/activity`,activityInfo, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  });
+};
+
+export const getReferralDetails = async (token) => {
+  return await axios.get(`${studentService}/v1/referral/referral-details`,{
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,

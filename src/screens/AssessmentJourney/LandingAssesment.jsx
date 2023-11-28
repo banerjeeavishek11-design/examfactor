@@ -975,7 +975,7 @@ import {
   ActivityIndicator,
   RefreshControl,
 } from "react-native";
-import React, { useState, useEffect, useRef,} from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useFocusEffect } from "@react-navigation/native";
 import { Badge, Provider } from "react-native-paper";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -1298,74 +1298,84 @@ const LandingAssesment = () => {
                       horizontal
                       showsHorizontalScrollIndicator={false}
                     >
-                      {studentPurchasedProduct?.map((item, i) => (
-                        <TouchableOpacity
-                          key={i}
-                          onPress={() =>
-                            gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct(
-                              item.productId
-                            )
-                          }
-                          style={[
-                            Layout.fullHeight,
-                            {
-                              backgroundColor: Colors.CardBackgroundColor,
-                              height: 100,
-                              borderRadius: 14,
-                              width: 241,
-                              margin: 12,
-                              marginTop: 6,
-                              paddingBottom: "4%",
-                              marginBottom: 5,
-                              marginLeft: 0,
-                            },
-                          ]}
-                        >
-                          <View style={[Layout.row]}>
-                            <View style={[{ width: "60%" }]}>
-                              <Text
+                      {studentPurchasedProduct?.map((item, i) => {
+                        const studentTenure = item.prop.product?.studentTenure;
+                        const tenureInDays = studentTenure
+                          ? studentTenure * 30
+                          : null;
+                        const expiryMessage = tenureInDays
+                          ? `Expiring in ${tenureInDays} days`
+                          : "Calculating...";
+                        console.log("tenureInDays", tenureInDays);
+                        return (
+                          <TouchableOpacity
+                            key={i}
+                            onPress={() =>
+                              gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct(
+                                item.productId
+                              )
+                            }
+                            style={[
+                              Layout.fullHeight,
+                              {
+                                backgroundColor: Colors.CardBackgroundColor,
+                                height: 100,
+                                borderRadius: 14,
+                                width: 241,
+                                margin: 12,
+                                marginTop: 6,
+                                paddingBottom: "4%",
+                                marginBottom: 5,
+                                marginLeft: 0,
+                              },
+                            ]}
+                          >
+                            <View style={[Layout.row]}>
+                              <View style={[{ width: "60%" }]}>
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeTiny,
+                                    Fonts.fontWeightLarge,
+                                    {
+                                      color: Colors.white,
+                                      marginLeft: "8%",
+                                      marginTop: "8%",
+                                    },
+                                  ]}
+                                  numberOfLines={2}
+                                  ellipsizeMode="tail"
+                                >
+                                  {item.prop.product?.productName}
+                                </Text>
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeSmall,
+                                    Fonts.fontWeightSmall,
+                                    {
+                                      color: Colors.streakTextColor,
+                                      top: 5,
+                                      marginLeft: "8%",
+                                    },
+                                  ]}
+                                >
+                                  {expiryMessage}
+                                </Text>
+                              </View>
+                              <View
                                 style={[
-                                  Fonts.fontSizeTiny,
-                                  Fonts.fontWeightLarge,
-                                  {
-                                    color: Colors.white,
-                                    marginLeft: "8%",
-                                    marginTop: "8%",
-                                  },
-                                ]}
-                                numberOfLines={2}
-                                ellipsizeMode="tail"
-                              >
-                                {item.prop.product?.productName}
-                              </Text>
-                              <Text
-                                style={[
-                                  Fonts.fontSizeSmall,
-                                  Fonts.fontWeightSmall,
-                                  {
-                                    color: Colors.streakTextColor,
-                                    top: 5,
-                                    marginLeft: "8%",
-                                  },
+                                  Layout.alignItemsEnd,
+                                  { width: "36%", marginTop: "5%" },
                                 ]}
                               >
-                                {item.prop.product?.studentTenure} months
-                              </Text>
+                                <Image
+                                  source={{ uri: item.prop.product?.imageUrl }}
+                                  style={styles.image}
+                                />
+                              </View>
                             </View>
-                            <View
-                              style={[
-                                Layout.alignItemsEnd,
-                                { width: "36%", marginTop: "5%" },
-                              ]}
-                            >
-                              <Image
-                                source={{ uri: item.prop.product?.imageUrl }}
-                                style={styles.image}
-                              />
-                            </View>
-                          </View>
-                        </TouchableOpacity>
-                      ))}
+                          </TouchableOpacity>
+                        );
+                      })}
                     </ScrollView>
 
                     <View style={{ marginTop: "6%" }}>
