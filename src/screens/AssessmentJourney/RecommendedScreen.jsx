@@ -12,8 +12,8 @@ const Assessments = () => {
   const scrollViewRef = useRef(null);
   const [filterData, setFilterData] = useState([]);
   const [filteredRecommendedProducts, setFilteredRecommendedProducts] =
-  useState([]);
-  
+    useState([]);
+
   const getProductDataFromReduxForProduct = useSelector(
     (state) => state.productData.productsDataContainer
   );
@@ -21,6 +21,10 @@ const Assessments = () => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
+
+  useEffect(() => {
+    setFilteredRecommendedProducts(getProductDataFromReduxForProduct);
+  }, []);
 
   useEffect(() => {
     createFilterList();
@@ -59,11 +63,13 @@ const Assessments = () => {
     if (element.subjectId === "ALL") {
       setFilteredRecommendedProducts(getProductDataFromReduxForProduct);
     } else {
-      const filteredProducts = getProductDataFromReduxForProduct.filter((product) => {
-        return product.productLineItems[0].subjects.some(
-          (subject) => subject.id === element.subjectId
-        );
-      });
+      const filteredProducts = getProductDataFromReduxForProduct.filter(
+        (product) => {
+          return product.productLineItems[0].subjects.some(
+            (subject) => subject.id === element.subjectId
+          );
+        }
+      );
       setFilteredRecommendedProducts(filteredProducts);
     }
     const buttonWidth = 100;
@@ -72,8 +78,6 @@ const Assessments = () => {
       scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
     }
   };
-
-
 
   const backToLandingAssessmentScreen = () => {
     // navigation.navigate('LandingAssessment')
