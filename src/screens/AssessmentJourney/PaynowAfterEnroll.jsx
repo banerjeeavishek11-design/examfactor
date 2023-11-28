@@ -74,6 +74,9 @@ const PaynowAfterEnroll = () => {
     if (isChecked && coinCount) {
       total -= coinCount;
     }
+    if (total < 0) {
+      total = 0;
+    }
     return total;
   };
 
