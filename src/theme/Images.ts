@@ -16,6 +16,7 @@ export default function ({}: ThemeVariables) {
       colors: require("./assets/images/colorswatch.png"),
       send: require("./assets/images/send.png"),
       translate: require("./assets/images/translate.png"),
+      reportReview:require('./assets/images/questionreported.png')
     },
     //TabBarIcon\\
     tabBar: {

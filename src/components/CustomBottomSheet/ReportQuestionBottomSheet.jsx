@@ -12,226 +12,231 @@ import {
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
-import { RadioButton } from "react-native-paper";
-import { Formik } from "formik";
-import * as Yup from "yup";
+import PrimaryGradient from "../LinearGradient/PrimaryGradient";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useNavigation } from "@react-navigation/native";
 import { reportIndividualQuestions } from "../../services/reportQuestionService";
+import ReportReviewBottomSheet from "./ReportReviewBottomSheet";
 
-const ReportQuestionBottomSheet = (props) => {
-  const issuesData = [
-    "Question confusing",
-    "Invalid information",
-    "Out of syllabus",
-    "Wrong option",
-    "Solution insufficient/confusing",
-    "Solution incorrect",
-  ];
+const issuesData = [
+  { name: "Question quality", isChecked: false },
+  { name: "Unclear solutions", isChecked: false },
+  { name: "Poor question visibility", isChecked: false },
+  { name: "Non-functioned buttons", isChecked: false },
+  { name: "High looking time", isChecked: false },
+  { name: "No change In question difficulty level", isChecked: false },
+];
 
+const ExperienceBottomSheet = (props) => {
+  const navigation = useNavigation();
   const {
     setOpenQuestionReportBottomSheetVisible,
     openQuestionReportBottomSheetVisible,
+    assessmentId,
+    type,
     questionIdForReportQuestion,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
-  const [checked, setChecked] = React.useState(issuesData[0]);
+  const [issuess, setIssuess] = useState(issuesData);
+  const [comment, setComment] = useState("");
+  const [selectedIssues, setSelectedIssues] = useState([]);
+  const [reportReviewBottomSheet, setReportReviewBottomSheet] = useState(false);
 
-  const validationSchema = Yup.object().shape({
-    feedback: Yup.string().required("Feedback is required"),
-  });
-
-  const handleSlideDown = () => {
-    setOpenQuestionReportBottomSheetVisible(false);
+  const toggleSelection = (name) => {
+    if (selectedIssues.includes(name)) {
+      // If the item is already selected, remove it
+      setSelectedIssues((prevSelected) =>
+        prevSelected.filter((item) => item !== name)
+      );
+    } else {
+      // If the item is not selected, add it
+      setSelectedIssues((prevSelected) => [...prevSelected, name]);
+    }
   };
 
-  const handleRadioSelected = (value) => {
-    setChecked(value);
-  };
-
-  const reportQuestion = async (values) => {
+  const submitReport = async (values) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
-    const postData = {
-      questionId: questionIdForReportQuestion,
-      reportReasonType: checked,
-      comment: values.comment.feedback,
-    };
-    // console.log("POST Data:", postData);
-    let data = JSON.stringify(postData);
-    await reportIndividualQuestions(accessToken, data)
+    await reportIndividualQuestions(accessToken, values)
       .then((res) => {
         console.log("resultaftersubmit", res.data);
+        setOpenQuestionReportBottomSheetVisible(false);
+        setSelectedIssues([]);
+        setReportReviewBottomSheet(true)
       })
       .catch((error) => {
         console.log("errorFromQuestionReport", error);
       });
   };
 
+  const handleSlideDown = () => {
+    setOpenQuestionReportBottomSheetVisible(false);
+  };
+
   return (
     <View style={styles.container}>
-      <Formik
-        initialValues={{ feedback: "" }}
-        validationSchema={validationSchema}
-        onSubmit={(values) =>
-          reportQuestion({
-            // questionId: questionIdForReportQuestion,
-            // reportReasonType: checked,
-            comment: values,
-          })
-        }
+      <Modal
+        visible={openQuestionReportBottomSheetVisible}
+        animationType="slide"
+        transparent={true}
       >
-        {({ values, handleChange, handleSubmit, errors, touched, isValid }) => (
-          <Modal
-            visible={openQuestionReportBottomSheetVisible}
-            animationType="slide"
-            transparent={true}
-            // onRequestClose={closeBottomSheet}
+        <View style={styles.modalContainer}>
+          <View
+            style={[
+              styles.bottomSheetContent,
+              Layout.paddingForCard,
+              { backgroundColor: Colors.bottomTabBackgroundColor },
+            ]}
           >
-            <View style={styles.modalContainer}>
-              {/* Content of the bottom sheet */}
-              <View
-                style={[
-                  styles.bottomSheetContent,
-                  Layout.paddingForCard,
-                  { backgroundColor: Colors.bottomTabBackgroundColor },
-                ]}
+            <TouchableOpacity
+              onPress={handleSlideDown}
+              style={{ position: "absolute", top: -35, left: "98%" }}
+            >
+              <AntDesign name="close" size={24} color="gray" />
+            </TouchableOpacity>
+            <View style={styles.center}>
+              <TouchableOpacity
+                style={styles.slideIndicator}
+                onPress={handleSlideDown}
               >
-                {/* Add your bottom sheet content here */}
-                {/* For example: */}
-                <TouchableOpacity
-                  onPress={handleSlideDown}
-                  style={{ position: "absolute", top: -35, left: "98%" }}
-                >
-                  <AntDesign name="close" size={24} color="gray" />
-                </TouchableOpacity>
-                <View style={styles.center}>
-                  <TouchableOpacity
-                    style={styles.slideIndicator}
-                    onPress={handleSlideDown}
-                  >
-                    <AntDesign name="minus" size={24} color="#2F2B3A" />
-                  </TouchableOpacity>
-                </View>
-                <View style={{ marginTop: "5%" }}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeRegular,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    Please select the type of issue?
-                  </Text>
-                </View>
-                <View>
-                  {issuesData.map((ele, i) => (
-                    <View key={i} style={[Layout.rowHCenter]}>
-                      <RadioButton
-                        value={ele}
-                        status={checked === ele ? "checked" : "unchecked"}
-                        onPress={() => handleRadioSelected(ele)}
-                      />
-                      <Text style={{ color: "white" }}>{ele}</Text>
-                    </View>
-                  ))}
-                </View>
-                <View style={{ marginTop: "5%" }}>
-                  <Text style={{ color: "white" }}>Feedback*</Text>
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.alignItemsCenter,
-                      styles.inputField,
-                      { paddingHorizontal: 10, marginTop: "5%" },
-                    ]}
-                  >
-                    <TextInput
-                      style={[
-                        Layout.fullWidth,
-                        Layout.justifyContentCenter,
-                        Fonts.textCenter,
-                        Fonts.fontSizeExtraSmall,
-                        {
-                          color: Colors.inputFieldTextColor,
-                          textAlign: "left",
-                          paddingLeft: "0%",
-                          top: ".6%",
-                        },
-                      ]}
-                      placeholder="Please briefly describe the issue*"
-                      placeholderTextColor="#94939B"
-                      multiline={true}
-                      onChangeText={handleChange("feedback")}
-                      value={values.feedback}
-                    />
-                  </View>
-                </View>
-                {touched.feedback && errors.feedback && (
-                  <Text style={{ color: "red" }}>{errors.feedback}</Text>
-                )}
-                <View style={{ alignItems: "flex-end", marginTop: "2%" }}>
-                  {/* <TouchableOpacity
-                    style={[
-                      styles.previousAndNextBtn,
-                      Layout.alignItemsCenter,
-                      Layout.row,
-                      Layout.justifyContentCenter,
-                      {
-                        backgroundColor: Colors.buttonBorderColor,
-                        borderColor: Colors.CardBackgroundColor,
-                        borderWidth: 1,
-                      },
-                    ]}
-                    onPress={() => reportQuestion()}
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeLarge,
-                        Fonts.fontWeightLarge,
-                        {
-                          color: Colors.CardBackgroundColor,
-                          textAlign: "center",
-                        },
-                      ]}
-                    >
-                      Submit
-                    </Text>
-                  </TouchableOpacity> */}
+                <Text>-</Text>
+              </TouchableOpacity>
+            </View>
 
-                  <TouchableOpacity
+            <View>
+              <View style={{ marginTop: "5%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Please select the type of issue?
+                </Text>
+              </View>
+
+              <View style={{ marginTop: "8%" }}>
+                <View
+                  style={{
+                    flexDirection: "column",
+                  }}
+                >
+                  {Array.from(
+                    { length: Math.ceil(issuess.length / 2) },
+                    (_, rowIndex) => (
+                      <View
+                        key={rowIndex}
+                        style={{
+                          flexDirection: "row",
+                          justifyContent: "space-between",
+                          marginBottom: 10, // Adjust the margin as needed
+                        }}
+                      >
+                        {issuess
+                          .slice(rowIndex * 2, (rowIndex + 1) * 2)
+                          .map((ele, i) => (
+                            <TouchableOpacity
+                              key={i}
+                              style={{
+                                backgroundColor: Colors.CardBackgroundColor,
+                                width: "48%", // 48% to leave some space between buttons
+                                height: 36,
+                                display: "flex",
+                                justifyContent: "center",
+                                alignItems: "center",
+                                borderRadius: 4,
+                                borderWidth: selectedIssues.includes(ele.name)
+                                  ? 2
+                                  : 0,
+                                borderColor: Colors.buttonBackgroundColor,
+                              }}
+                              onPress={() => toggleSelection(ele.name)}
+                            >
+                              <Text
+                                style={[
+                                  Fonts.fontSizeTiny,
+                                  Fonts.fontWeightSmall,
+                                  Layout.textAlignCenter,
+                                  {
+                                    color: Colors.streakTextColor,
+                                  },
+                                ]}
+                              >
+                                {ele.name}
+                              </Text>
+                            </TouchableOpacity>
+                          ))}
+                      </View>
+                    )
+                  )}
+                </View>
+
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    styles.inputField,
+                    { paddingHorizontal: 10, marginTop: "5%" },
+                  ]}
+                >
+                  <TextInput
                     style={[
-                      styles.previousAndNextBtn,
-                      Layout.alignItemsCenter,
-                      Layout.row,
+                      Layout.fullWidth,
                       Layout.justifyContentCenter,
+                      Fonts.textCenter,
+                      Fonts.fontSizeExtraSmall,
                       {
-                        backgroundColor: Colors.buttonBorderColor,
-                        borderColor: Colors.CardBackgroundColor,
-                        borderWidth: 1,
+                        color: Colors.inputFieldTextColor,
+                        textAlign: "left",
+                        paddingLeft: "0%",
+                        top: ".6%",
                       },
                     ]}
-                    onPress={handleSubmit}
-                    disabled={!isValid} // Disable the button if the form is not valid
+                    placeholder="Please brief describe the issue"
+                    placeholderTextColor="#94939B"
+                    multiline={true}
+                    value={comment}
+                    onChangeText={(text) => setComment(text)}
+                  />
+                </View>
+
+                <TouchableOpacity
+                  style={styles.buttonContainer}
+                  onPress={() =>
+                    submitReport({
+                      questionId: questionIdForReportQuestion,
+                      functionPoint: type,
+                      functionPointId: assessmentId,
+                      reportReasonType: selectedIssues,
+                      comment: comment,
+                    })
+                  }
+                  disabled={selectedIssues.length === 0}
+                >
+                  <PrimaryGradient
+                    styleProp={[
+                      styles.button,
+                      { opacity: selectedIssues.length === 0 ? 0.5 : 1 },
+                    ]}
                   >
                     <Text
                       style={[
-                        Fonts.fontSizeLarge,
+                        Fonts.fontSizeTiny,
                         Fonts.fontWeightLarge,
-                        {
-                          color: Colors.CardBackgroundColor,
-                          textAlign: "center",
-                        },
+                        { color: Colors.homeScreenSmallBtnText },
                       ]}
                     >
-                      Submit
+                      SUBMIT
                     </Text>
-                  </TouchableOpacity>
-                </View>
+                  </PrimaryGradient>
+                </TouchableOpacity>
               </View>
             </View>
-          </Modal>
-        )}
-      </Formik>
+          </View>
+        </View>
+      </Modal>
+      <ReportReviewBottomSheet reportReviewBottomSheet={reportReviewBottomSheet} setReportReviewBottomSheet={setReportReviewBottomSheet}/>
     </View>
   );
 };
@@ -248,7 +253,6 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    height: 500,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,
@@ -266,20 +270,28 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignSelf: "center",
   },
-  line: {
-    position: "absolute",
-    top: "70%",
-    left: 18,
-    right: 18,
-    borderBottomWidth: 1,
-    borderBottomColor: "white",
+  row: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: "5%",
+  },
+  text: {
+    textAlign: "center",
+    color: "white",
+  },
+  buttonContainer: {
+    width: "100%",
+    justifyContent: "center",
+    alignItems: "center",
   },
   button: {
-    backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
     paddingTop: 11,
+    width: "100%",
     borderRadius: 9,
     alignItems: "center",
+    marginTop: "5%",
   },
   inputField: {
     height: 48,
@@ -287,14 +299,6 @@ const styles = StyleSheet.create({
     borderColor: "rgba(255, 255, 255, 0.3)",
     borderRadius: 12,
   },
-  previousAndNextBtn: {
-    width: "45%",
-    height: 48,
-    borderRadius: 9,
-    marginTop: "2%",
-    justifyContent: "center",
-    alignItems: "center",
-  },
 });
 
-export default ReportQuestionBottomSheet;
+export default ExperienceBottomSheet;

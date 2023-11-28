@@ -272,8 +272,8 @@ const ProductInfositeAfterEnrolling = () => {
               {productInfo.imageUrl ? (
                 <Image
                   style={{ width: "100%", height: 140, borderRadius: 6 }}
-                  source={{ uri: productInfo.imageUrl }}
-                  resizeMode={"cover"}
+                  source={{ uri: productInfo?.infoSiteImageUrl }}
+                  resizeMode={"contain"}
                 />
               ) : null}
               <View style={{ marginTop: 12 }}>

@@ -28,6 +28,8 @@ const BookmarkAndReportBottomSheet = (props) => {
     visible,
     setVisible,
     questionIdForReportQuestion,
+    type,
+    assessmentId,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -237,8 +239,10 @@ const BookmarkAndReportBottomSheet = (props) => {
           openQuestionReportBottomSheetVisible
         }
         questionIdForReportQuestion={questionIdForReportQuestion}
+        type={type}
+        assessmentId={assessmentId}
       />
-       <Toast config={toastConfig} />
+      <Toast config={toastConfig} />
     </View>
   );
 };

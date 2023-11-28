@@ -160,79 +160,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
         </View>
       ) : (
         <View style={{ flex: 1 }}>
-          {/* <View style={[Layout.paddingForFullScreen]}>
-            <View
-              style={[
-                Layout.rowHCenter,
-                Layout.justifyContentBetween,
-                Layout.display,
-              ]}
-            >
-              <TouchableOpacity onPress={() => navigation.goBack(productId)}>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { display: "flex" },
-                  ]}
-                >
-                  <Image
-                    style={{
-                      width: 7,
-                      height: 11,
-                      // top: -1,
-                      tintColor: Colors.streakTextColor,
-                    }}
-                    source={Images.header.backArrow}
-                    resizeMode={"contain"}
-                  />
-                  <Text
-                    style={[
-                      Fonts.fontSizeExtraSmall,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: "7%" },
-                    ]}
-                  >
-                    Back
-                  </Text>
-                </View>
-              </TouchableOpacity>
-              <View
-                style={[
-                  Layout.rowHCenter,
-                  Layout.justifyContentBetween,
-                  Layout.display,
-                ]}
-              >
-                <TouchableOpacity onPress={goToCoinScreen}>
-                  <View>
-                    <Image
-                      style={{ width: 28, height: 28, marginTop: "20%" }}
-                      source={Images.header.coin}
-                      resizeMode={"contain"}
-                    />
-                    <Badge
-                      style={{
-                        position: "absolute",
-                        top: -1,
-                        height: 17,
-                        width: 27,
-                        right: 0,
-                        backgroundColor: "#E53777",
-                        fontSize: 12,
-                        fontWeight: "600",
-                      }}
-                      visible={coinCount > 0}
-                      size={17}
-                    >
-                      {coinCount}
-                    </Badge>
-                  </View>
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View> */}
-
           <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
@@ -300,8 +227,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     borderRadius: 6,
                     marginTop: "0%",
                   }}
-                  source={{ uri: productInfo?.imageUrl }}
-                  resizeMode={"cover"}
+                  source={{ uri: productInfo?.infoSiteImageUrl }}
+                  resizeMode={"contain"}
                 />
               ) : null}
               <View style={{ marginTop: 10 }}>
@@ -655,7 +582,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               >
                 {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
                   <HTMLView
-                    value={productInfo?.tableofContents}
+                    value={productInfo?.faqs}
                     stylesheet={htmlstyle}
                   />
                 ) : (
@@ -815,6 +742,7 @@ const styles = StyleSheet.create({
   icon: {
     width: 28,
     height: 28,
+    marginTop: "-10%",
   },
   badge: {
     backgroundColor: "#E53777",
@@ -824,7 +752,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     justifyContent: "center",
     alignItems: "center",
-    // top: "-1%",
+    zIndex:5,
+    position:'relative'
   },
   badgeText: {
     fontSize: 12,
