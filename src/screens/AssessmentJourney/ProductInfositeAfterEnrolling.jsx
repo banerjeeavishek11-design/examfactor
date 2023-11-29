@@ -175,9 +175,20 @@ const ProductInfositeAfterEnrolling = () => {
 
   const filteredInprogressAssessments = productInfo.linkedAssessment?.filter(
     (ele) => {
-      const assessmentState =
-        mockDetails[0]?.assessmentsState[ele?.assessmentId];
-      console.log("assessmentState", assessmentState);
+      let assessmentState;
+      for (let i = 0; i < mockDetails.length; i++) {
+        if (
+          mockDetails[i]?.assessmentsState &&
+          mockDetails[i]?.assessmentsState[ele.assessmentId]
+        ) {
+          console.log(
+            "kjasdbc",
+            mockDetails[i]?.assessmentsState[ele.assessmentId]
+          );
+          assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
+        }
+      }
+      console.log("assessmentState", assessmentState, ele.assessmentId);
       return (
         (assessmentState && assessmentState?.state === "INPROGRESS") ||
         assessmentState?.state === "NOT_STARTED"
@@ -188,8 +199,16 @@ const ProductInfositeAfterEnrolling = () => {
 
   const filteredCompletedAssessments = productInfo.linkedAssessment?.filter(
     (ele) => {
-      const assessmentState =
-        mockDetails[0]?.assessmentsState[ele.assessmentId];
+      let assessmentState;
+      for (let i = 0; i < mockDetails.length; i++) {
+        if (
+          mockDetails[i]?.assessmentsState &&
+          mockDetails[i]?.assessmentsState[ele.assessmentId]
+        ) {
+          assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
+        }
+      }
+
       return assessmentState && assessmentState.state === "COMPLETED";
     }
   );
