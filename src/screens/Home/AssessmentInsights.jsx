@@ -39,6 +39,7 @@ const AssessmentInsights = () => {
       assessmentData,
     };
   });
+console.log('newData',newData)
 
   const backToHomeScreen = () => {
     navigation.goBack();
