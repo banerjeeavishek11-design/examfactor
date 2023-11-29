@@ -141,6 +141,7 @@ const SubjectInsights = () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await bookMarkedQuestionsList(accessToken, subjectCode)
       .then((res) => {
+        console.log("resFromSubjectInsight",res.data.content)
         setAllBookmarkedQuestionsDetails(res.data.content);
       })
       .catch((error) => {
@@ -149,8 +150,12 @@ const SubjectInsights = () => {
   };
 
   const goToBookMarkQuestionscreen = () => {
-    navigation.navigate("BookmarkedQuestions", {
-      subjectCodeForGetBookmarkData,
+    // navigation.navigate("BookmarkedQuestions", {
+    //   subjectCodeForGetBookmarkData,
+    // });
+     navigation.navigate("BookmarkedQuestions", {
+      allBookmarkedQuestionsDetails:allBookmarkedQuestionsDetails,
+      getBookmarkQuestions: getBookmarkQuestions,
     });
   };
 

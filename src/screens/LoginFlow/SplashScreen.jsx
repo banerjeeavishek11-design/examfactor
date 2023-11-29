@@ -116,12 +116,12 @@ const styles = StyleSheet.create({
     activeDotStyle: {
         width: 18,
         height: 8,
-        marginBottom:'25%'
+        marginBottom:'20%'
     },
     dotStyle: {
         width: 8,
         height: 8,
-        marginBottom:'25%'
+        marginBottom:'20%'
     },
 })
 

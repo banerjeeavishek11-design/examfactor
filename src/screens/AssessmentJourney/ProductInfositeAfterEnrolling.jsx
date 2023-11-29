@@ -79,7 +79,7 @@ const ProductInfositeAfterEnrolling = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [coinCount, setCoinCount] = useState(200);
   const { productId } = route.params;
-  const launchDate = moment(productInfo.launchDate).format("LL");
+  const launchDate = moment(productInfo?.launchDate).format("LL");
 
   const [tabButtons, setTabButtons] = useState([
     { id: 1, text: "To do", active: true },
@@ -173,11 +173,44 @@ const ProductInfositeAfterEnrolling = () => {
   // );
   // console.log("allIndiaMockData", allIndiaMockData);
 
+  // const filteredInprogressAssessments = productInfo?.linkedAssessment?.filter(
+  //   (ele) => {
+  //     const assessmentState =
+  //       mockDetails[0]?.assessmentsState[ele?.assessmentId];
+  //     console.log("assessmentState", assessmentState);
+  //     return (
+  //       (assessmentState && assessmentState?.state === "INPROGRESS") ||
+  //       assessmentState?.state === "NOT_STARTED"
+  //     );
+  //   }
+  // );
+  // console.log("filteredInprogressAssessments", filteredInprogressAssessments);
+
+  // const filteredCompletedAssessments = productInfo?.linkedAssessment?.filter(
+  //   (ele) => {
+  //     const assessmentState =
+  //       mockDetails[0]?.assessmentsState[ele.assessmentId];
+  //     return assessmentState && assessmentState.state === "COMPLETED";
+  //   }
+  // );
+  // console.log("filteredCompletedAssessments", filteredCompletedAssessments);
+
   const filteredInprogressAssessments = productInfo.linkedAssessment?.filter(
     (ele) => {
-      const assessmentState =
-        mockDetails[0]?.assessmentsState[ele?.assessmentId];
-      console.log("assessmentState", assessmentState);
+      let assessmentState;
+      for (let i = 0; i < mockDetails.length; i++) {
+        if (
+          mockDetails[i]?.assessmentsState &&
+          mockDetails[i]?.assessmentsState[ele.assessmentId]
+        ) {
+          console.log(
+            "kjasdbc",
+            mockDetails[i]?.assessmentsState[ele.assessmentId]
+          );
+          assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
+        }
+      }
+      console.log("assessmentState", assessmentState, ele.assessmentId);
       return (
         (assessmentState && assessmentState?.state === "INPROGRESS") ||
         assessmentState?.state === "NOT_STARTED"
@@ -188,12 +221,21 @@ const ProductInfositeAfterEnrolling = () => {
 
   const filteredCompletedAssessments = productInfo.linkedAssessment?.filter(
     (ele) => {
-      const assessmentState =
-        mockDetails[0]?.assessmentsState[ele.assessmentId];
+      let assessmentState;
+      for (let i = 0; i < mockDetails.length; i++) {
+        if (
+          mockDetails[i]?.assessmentsState &&
+          mockDetails[i]?.assessmentsState[ele.assessmentId]
+        ) {
+          assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
+        }
+      }
+
       return assessmentState && assessmentState.state === "COMPLETED";
     }
   );
   console.log("filteredCompletedAssessments", filteredCompletedAssessments);
+
 
   return (
     <View style={styles.container}>
@@ -269,7 +311,7 @@ const ProductInfositeAfterEnrolling = () => {
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ paddingBottom: "25%" }}
             >
-              {productInfo.imageUrl ? (
+              {productInfo?.imageUrl ? (
                 <Image
                   style={{ width: "100%", height: 140, borderRadius: 6 }}
                   source={{ uri: productInfo?.infoSiteImageUrl }}
@@ -284,7 +326,7 @@ const ProductInfositeAfterEnrolling = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  {productInfo.productName}
+                  {productInfo?.productName}
                 </Text>
                 <Text
                   style={[
@@ -297,7 +339,7 @@ const ProductInfositeAfterEnrolling = () => {
                     },
                   ]}
                 >
-                  {productInfo.studentTenure} months Course • English
+                  {productInfo?.studentTenure} months Course • English
                 </Text>
                 <View style={[Layout.row, Layout.alignItemsCenter]}>
                   <Star name="star" color={"#FFAB48"} size={10} />
@@ -309,7 +351,7 @@ const ProductInfositeAfterEnrolling = () => {
                     ]}
                   >
                     {" "}
-                    {productInfo.prodctRating} •
+                    {productInfo?.prodctRating} •
                   </Text>
                   <Text
                     style={[
@@ -319,9 +361,9 @@ const ProductInfositeAfterEnrolling = () => {
                     ]}
                   >
                     {" "}
-                    {productInfo.noOfReview} students{" "}
+                    {productInfo?.noOfReview} students{" "}
                   </Text>
-                  {productInfo.reviewComment ? (
+                  {productInfo?.reviewComment ? (
                     <Text
                       style={[
                         Fonts.fontSizeTiny,
@@ -330,7 +372,7 @@ const ProductInfositeAfterEnrolling = () => {
                       ]}
                     >
                       {" "}
-                      {productInfo.reviewComment} bought this pack
+                      {productInfo?.reviewComment} bought this pack
                     </Text>
                   ) : (
                     <Text
@@ -429,7 +471,7 @@ const ProductInfositeAfterEnrolling = () => {
                 </View> */}
               </View>
               <View style={{ marginTop: "2%" }}>
-                {productInfo.serviceMapping?.map((ele, i) =>
+                {productInfo?.serviceMapping?.map((ele, i) =>
                   ele.serviceItems?.map((item) => (
                     <View key={i} style={[Layout.row, { width: "92%" }]}>
                       <View style={[Layout.rowCenter, { width: "92%" }]}>
@@ -497,7 +539,7 @@ const ProductInfositeAfterEnrolling = () => {
               </View>
 
               <View style={{ marginTop: "2%" }}>
-                {productInfo.serviceMapping?.map((ele, i) =>
+                {productInfo?.serviceMapping?.map((ele, i) =>
                   ele.serviceItems?.map((item) => (
                     <View key={i} style={[Layout.row, { width: "92%" }]}>
                       <View

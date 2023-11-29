@@ -17,7 +17,8 @@ const UnauthorizedStack = () => {
                 drawerStyle: {
                     width: Dimensions.get('window').width * 0.8,
                     // width: Dimensions.get('window').width
-                }
+                },
+                swipeEnabled:false
             }}
             >
             <Stack.Screen name="LogoScreen"

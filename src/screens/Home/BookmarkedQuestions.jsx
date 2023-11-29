@@ -414,7 +414,7 @@ const BookmarkedQuestions = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const { subjectCodeForGetBookmarkData } = route.params;
+  const { subjectCodeForGetBookmarkData,allBookmarkedQuestionsDetails,getBookmarkQuestions } = route.params;
   const [
     bookmarkQuestionsFilterBottomsheetVisible,
     setBookmarkQuestionsFilterBottomsheetVisible,
@@ -424,11 +424,12 @@ const BookmarkedQuestions = () => {
   const [scrollViewHeight, setScrollViewHeight] = useState(0);
   const [isLastQuestion, setIsLastQuestion] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] =
-    useState([]);
+  // const [bookmarkedQuestionCountAfterRemove,setBookmarkedQuestionCountAfterRemove] = useState()
+  // const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] =
+  //   useState([]);
 
   useEffect(() => {
-    getBookmarkQuestions();
+    // getBookmarkQuestions();
     const tabPath = `/post-login/HomeTab/SubjectInsights/BookmarkedQuestionsc`;
     userActivity(tabPath);
     const delay = setTimeout(() => {
@@ -460,16 +461,17 @@ const BookmarkedQuestions = () => {
     },
   };
 
-  const getBookmarkQuestions = async () => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    await bookMarkedQuestionsList(accessToken, subjectCodeForGetBookmarkData)
-      .then((res) => {
-        setAllBookmarkedQuestionsDetails(res.data.content);
-      })
-      .catch((error) => {
-        console.log("errorfrombookmarkquestion", error);
-      });
-  };
+  // const getBookmarkQuestions = async () => {
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   await bookMarkedQuestionsList(accessToken, subjectCodeForGetBookmarkData)
+  //     .then((res) => {
+  //       console.log("resFromBOOKMARKqUESTION",res.data.content)
+  //       setAllBookmarkedQuestionsDetails(res.data.content);
+  //     })
+  //     .catch((error) => {
+  //       console.log("errorfrombookmarkquestion", error);
+  //     });
+  // };
 
   console.log("allBookmarkedQuestionsDetails", allBookmarkedQuestionsDetails);
 
@@ -497,6 +499,7 @@ const BookmarkedQuestions = () => {
   // };
 
   const removeFromBookmark = async(questionId) => {
+    setIsLoading(true)
     const accessToken = await AsyncStorage.getItem("accessToken");
     Alert.alert(
       "Remove Question From Bookamrk",
@@ -504,19 +507,22 @@ const BookmarkedQuestions = () => {
       [
         {
           text: "No",
-          onPress: () => console.log("Canceled"),
+          onPress: () => {
+            setIsLoading(false); 
+            console.log("Canceled");
+          },
           style: "cancel",
         },
         {
           text: "Yes",
           onPress: async () => {
-            console.log("Question removed from bookmarks", questionId);
             await removeBookmarksQuestions(accessToken,questionId)
               .then((res) => {
+                getBookmarkQuestions()
                 console.log(res);
-                getBookmarkQuestions(res)
               })
               .catch((error) => {
+                setIsLoading(false);
                 console.log("errroFromRemoveAPI", error);
               });
           },
