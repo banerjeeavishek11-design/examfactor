@@ -25,7 +25,7 @@ const Report = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   // const {timeSpentForEachQuestion } = useRoute().params;
-  const { totalTime,getSubmittedData } = useRoute().params || {};
+  const { totalTime, getSubmittedData } = useRoute().params || {};
   const [isLoading, setIsLoading] = useState(true);
 
   const viewReportDetails = useSelector(
@@ -40,6 +40,7 @@ const Report = () => {
   ]);
 
   useEffect(() => {
+    console.log("view report detail", viewReportDetails);
     setTimeout(() => {
       setIsLoading(false);
     }, 2000);
@@ -185,7 +186,7 @@ const Report = () => {
             >
               Report: {viewReportDetails?.assessmentName || "-"}
             </Text>
-            <ScrollView
+            {/* <ScrollView
               horizontal={true}
               showsHorizontalScrollIndicator={false}
             >
@@ -214,7 +215,7 @@ const Report = () => {
                   </TouchableOpacity>
                 ))}
               </View>
-            </ScrollView>
+            </ScrollView> */}
             <View
               style={[
                 Layout.fullWidth,
@@ -1118,7 +1119,6 @@ const styles = StyleSheet.create({
   },
 });
 
-
 // import { StyleSheet, Text, View } from 'react-native'
 // import React from 'react'
 
@@ -1133,7 +1133,3 @@ const styles = StyleSheet.create({
 // export default Report
 
 // const styles = StyleSheet.create({})
-
-
-
-

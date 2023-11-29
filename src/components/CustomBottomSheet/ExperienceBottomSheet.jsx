@@ -44,7 +44,7 @@ const ExperienceBottomSheet = (props) => {
     totalTime,
     timeSpentForEachQuestion,
     scholarShipName,
-    subjectId
+    subjectId,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const [selectedRating, setSelectedRating] = useState(0);
@@ -89,7 +89,7 @@ const ExperienceBottomSheet = (props) => {
         } else {
           navigation.navigate("ChapterWiseFinish", { subjectId });
         }
-        setRateUsBottomsheet(false)
+        setRateUsBottomsheet(false);
       })
       .catch((error) => {
         console.log("errorFromRating", error);
@@ -112,16 +112,16 @@ const ExperienceBottomSheet = (props) => {
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
-            <TouchableOpacity
+            {/* <TouchableOpacity
               onPress={handleSlideDown}
               style={{ position: "absolute", top: -35, left: "98%" }}
             >
               <AntDesign name="close" size={24} color="gray" />
-            </TouchableOpacity>
+            </TouchableOpacity> */}
             <View style={styles.center}>
               <TouchableOpacity
                 style={styles.slideIndicator}
-                onPress={handleSlideDown}
+                // onPress={handleSlideDown}
               >
                 <Text>-</Text>
               </TouchableOpacity>

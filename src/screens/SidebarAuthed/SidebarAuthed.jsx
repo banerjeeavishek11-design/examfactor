@@ -33,6 +33,7 @@ import { useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
 import { logout } from "react-native-app-auth";
 import { notifyMessage } from "../../utils/error-toast-API";
+import { config } from "../../utils/auth.config";
 
 const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();
@@ -89,10 +90,6 @@ const SidebarUnAuthed = (props) => {
       paymentDetails: "Payment 7,649.00 INR on Oct 5th, 2023",
     },
   ];
-
-  const config = {
-    issuer: "https://identity.dev.examfactor.co/realms/exam-factor",
-  };
 
   useEffect(() => {
     getMyProfileDetails();
@@ -220,7 +217,9 @@ const SidebarUnAuthed = (props) => {
       idToken: idToken,
       postLogoutRedirectUrl: "examfactor://home",
     });
+    console.log("logout result", result);
     await AsyncStorage.removeItem("accessToken");
+    await AsyncStorage.removeItem("refreshToken");
     await AsyncStorage.removeItem("idToken");
     await AsyncStorage.removeItem("selectedGoals");
     navigation.reset({
@@ -535,7 +534,7 @@ const SidebarUnAuthed = (props) => {
           </View>
         </View>
 
-        <Text
+        {/* <Text
           style={[
             Fonts.fontWeightTiny,
             Fonts.fontWeightLarge,
@@ -603,7 +602,7 @@ const SidebarUnAuthed = (props) => {
               <View style={styles.horizontalLine} />
             </View>
           ))}
-        </View>
+        </View> */}
 
         <Text
           style={[

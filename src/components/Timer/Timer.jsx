@@ -2,37 +2,36 @@ import React, { useState, useEffect } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-const Timer = ({ totalDuration,goToFinishTestSuccessScreen, }) => {
+const Timer = ({ totalDuration, goToFinishTestSuccessScreen }) => {
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(totalDuration);
   const [seconds, setSeconds] = useState(0);
   const navigation = useNavigation();
 
   useEffect(() => {
-      const interval = setInterval(() => {
-        if (seconds === 0) {
-          if (minutes === 0) {
-            if (hours === 0) {
-              clearInterval(interval); // Stop the timer
-              goToFinishTestSuccessScreen() // submitFuncationCall
-              console.log('timercalled')
-
-            } else {
-              setHours(hours - 1);
-              setMinutes(59);
-              setSeconds(59);
-            }
+    const interval = setInterval(() => {
+      if (seconds === 0) {
+        if (minutes === 0) {
+          if (hours === 0) {
+            clearInterval(interval); // Stop the timer
+            goToFinishTestSuccessScreen(); // submitFuncationCall
+            console.log("timercalled");
           } else {
-            setMinutes(minutes - 1);
+            setHours(hours - 1);
+            setMinutes(59);
             setSeconds(59);
           }
         } else {
-          setSeconds(seconds - 1);
+          setMinutes(minutes - 1);
+          setSeconds(59);
         }
-      }, 1000);
+      } else {
+        setSeconds(seconds - 1);
+      }
+    }, 1000);
 
-      return () => clearInterval(interval);
-    }, [seconds, minutes, hours, navigation]);
+    return () => clearInterval(interval);
+  }, [seconds, minutes, hours, navigation]);
 
   const formatTime = (time) => {
     return time < 10 ? `0${time}` : time;
@@ -61,25 +60,24 @@ const styles = StyleSheet.create({
 
 export default Timer;
 
+// useEffect(() => {
+//   const interval = setInterval(() => {
+//     if (seconds === 1) {
+//       if (minutes === 0) {
+//         setHours(hours - 1);
+//         setMinutes(59);
+//         setSeconds(59);
+//       } else {
+//         setMinutes(minutes - 1);
+//         setSeconds(59);
+//       }
+//     } else {
+//       setSeconds(seconds - 1);
+//     }
+//   }, 1000);
 
-  // useEffect(() => {
-  //   const interval = setInterval(() => {
-  //     if (seconds === 1) {
-  //       if (minutes === 0) {
-  //         setHours(hours - 1);
-  //         setMinutes(59);
-  //         setSeconds(59);
-  //       } else {
-  //         setMinutes(minutes - 1);
-  //         setSeconds(59);
-  //       }
-  //     } else {
-  //       setSeconds(seconds - 1);
-  //     }
-  //   }, 1000);
-
-  //   return () => clearInterval(interval);
-  // }, [seconds, minutes, hours]);
+//   return () => clearInterval(interval);
+// }, [seconds, minutes, hours]);
 
 // import { StyleSheet, Text, View } from 'react-native'
 // import React from 'react'
