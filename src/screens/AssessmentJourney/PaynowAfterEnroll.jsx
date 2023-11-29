@@ -13,7 +13,7 @@ import { useTheme } from "../../hooks";
 import { useRoute } from "@react-navigation/native";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { useNavigation } from "@react-navigation/native";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Badge } from "react-native-paper";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -30,12 +30,11 @@ const PaynowAfterEnroll = () => {
   const { productId } = useRoute().params;
   const [isChecked, setIsChecked] = useState(false);
   const [productInfo, setProductInfo] = useState([]);
+  const [totalAmount, setTotalAmount] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [couponDiscount, setCouponDiscount] = useState(0);
+  const [usedCoin, setUsedCoin] = useState(0);
   const [coupons, setCoupons] = useState([]);
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
   const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
 
@@ -50,6 +49,27 @@ const PaynowAfterEnroll = () => {
   useEffect(() => {
     getProductById();
   }, []);
+
+  useEffect(() => {
+    let total = productInfo.totalPriceAfterDiscount;
+    if (selectedCoupon && couponDiscount) {
+      total -= couponDiscount;
+    }
+    if (isChecked && coinCount) {
+      total -= coinCount;
+      if (coinCount > total) {
+        setUsedCoin(total);
+      } else {
+        setUsedCoin(coinCount);
+      }
+    } else {
+      setUsedCoin(0);
+    }
+    if (total < 0) {
+      total = 0;
+    }
+    setTotalAmount(total);
+  }, [isChecked, couponDiscount]);
 
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
@@ -66,25 +86,12 @@ const PaynowAfterEnroll = () => {
     setIsChecked(!isChecked);
   };
 
-  const getTotalAmount = (price) => {
-    let total = price;
-    if (selectedCoupon && couponDiscount) {
-      total -= couponDiscount;
-    }
-    if (isChecked && coinCount) {
-      total -= coinCount;
-    }
-    if (total < 0) {
-      total = 0;
-    }
-    return total;
-  };
-
   const getProductById = async () => {
     await getProductsByProductId(productId)
       .then((res) => {
         console.log("product details", res.data);
         setProductInfo(res.data);
+        setTotalAmount(res.data.totalPriceAfterDiscount);
         setCoupons(res.data.coupons);
         setIsLoading(false);
       })
@@ -115,7 +122,7 @@ const PaynowAfterEnroll = () => {
         },
       ],
       paymentGateway: "CCAVENUE",
-      redeemCoin: couponDiscount,
+      redeemCoin: usedCoin,
       redirectUrl: "examfactor://PaymentCompleted",
     };
     console.log("saveOrdersAfterPay", orderDetails);
@@ -226,7 +233,7 @@ const PaynowAfterEnroll = () => {
                 >
                   <TouchableOpacity onPress={goToCoinScreen}>
                     <View style={styles.badge}>
-                      <Text style={styles.badgeText}>{getCoinFromRedux}</Text>
+                      <Text style={styles.badgeText}>{coinCount}</Text>
                     </View>
                     <Image
                       style={styles.icon}
@@ -481,7 +488,7 @@ const PaynowAfterEnroll = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  {getCoinFromRedux}
+                  {usedCoin}/{coinCount}
                 </Text>
               </View>
               <View style={styles.horizontalLine} />
@@ -510,7 +517,8 @@ const PaynowAfterEnroll = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  ₹ {getTotalAmount(productInfo?.totalPriceAfterDiscount)}.00
+                  {/* ₹ {getTotalAmount(productInfo?.totalPriceAfterDiscount)}.00 */}
+                  ₹ {totalAmount}.00
                 </Text>
               </View>
             </View>

@@ -19,6 +19,8 @@ const PayNowScreen = () => {
   const [isChecked, setIsChecked] = useState(false);
   const [paymentModal, setPaymentModal] = useState(false);
   const [couponDiscount, setCouponDiscount] = useState(0);
+  const [usedCoin, setUsedCoin] = useState(0);
+  const [totalAmount, setTotalAmount] = useState([]);
   const { keyFeature, coupons, price, productId, month } = useRoute().params;
   const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
@@ -32,6 +34,31 @@ const PayNowScreen = () => {
       setCouponDiscount(0);
     }
   }, [selectedCoupon]);
+
+  useEffect(() => {
+    setTotalAmount(price);
+  }, []);
+
+  useEffect(() => {
+    let total = price;
+    if (selectedCoupon && couponDiscount) {
+      total -= couponDiscount;
+    }
+    if (isChecked && coinCount) {
+      total -= coinCount;
+      if (coinCount > total) {
+        setUsedCoin(total);
+      } else {
+        setUsedCoin(coinCount);
+      }
+    } else {
+      setUsedCoin(0);
+    }
+    if (total < 0) {
+      total = 0;
+    }
+    setTotalAmount(total);
+  }, [isChecked, couponDiscount]);
 
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
@@ -51,17 +78,6 @@ const PayNowScreen = () => {
     });
   };
 
-  const getTotalAmount = () => {
-    let total = price;
-    if (selectedCoupon && couponDiscount) {
-      total -= couponDiscount;
-    }
-    if (isChecked && coinCount) {
-      total -= coinCount;
-    }
-    return total;
-  };
-
   const handleBuyNow = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     const orderDetails = {
@@ -74,7 +90,7 @@ const PayNowScreen = () => {
         },
       ],
       paymentGateway: "CCAVENUE",
-      redeemCoin: couponDiscount,
+      redeemCoin: usedCoin,
       redirectUrl: "examfactor://PaymentCompleted",
     };
     console.log("saveOrdersAfterPay", orderDetails);
@@ -398,7 +414,7 @@ const PayNowScreen = () => {
                 { color: Colors.white },
               ]}
             >
-              {coinCount}
+              {usedCoin}/{coinCount}
             </Text>
           </View>
           <View style={styles.horizontalLine} />
@@ -427,7 +443,7 @@ const PayNowScreen = () => {
                 { color: Colors.white },
               ]}
             >
-              ₹ {getTotalAmount()}
+              ₹ {totalAmount}
             </Text>
           </View>
         </View>

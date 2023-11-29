@@ -125,7 +125,8 @@ const Home = ({ route }) => {
             setTimeout(() => {
               setShowModal(false);
             }, 5000);
-          }r
+          }
+          r;
           // } else {
           //   setShowModal(true);
           //   setTimeout(() => {
@@ -176,7 +177,18 @@ const Home = ({ route }) => {
           setAssessmentId(res.data.content[0]?.id);
         })
         .catch((error) => {
-          console.log("assessmentsError", error);
+          console.log("assessmentsError", error, error.code);
+          if (error.code === "invalid_grant") {
+            console.log("assessmentsErr", error, error.code);
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "Login" }],
+            });
+            AsyncStorage.removeItem("accessToken");
+            notifyMessage("Token Expired");
+          } else {
+            notifyMessage("Something went wrong while fetching coupon details");
+          }
         });
     };
     getAssessments();
@@ -191,6 +203,16 @@ const Home = ({ route }) => {
       })
       .catch((error) => {
         console.log("errorFromSocialProof", error);
+        if (error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching coupon details");
+        }
       });
   };
 
@@ -209,7 +231,7 @@ const Home = ({ route }) => {
       })
       .catch((error) => {
         console.log("consolefromHomeForCoupons", error);
-        if (error.response.status === 401 || error.code === "invalid_grant") {
+        if (error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
