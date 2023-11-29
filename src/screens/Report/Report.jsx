@@ -5,6 +5,7 @@ import {
   ScrollView,
   Image,
   ActivityIndicator,
+  Alert,
 } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState, useEffect } from "react";
@@ -12,100 +13,70 @@ import { Divider, Badge, Provider, DataTable } from "react-native-paper";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useSelector } from "react-redux";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useDispatch } from "@react-navigation/native";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { useRoute } from "@react-navigation/native";
 import { Reportcharts } from "../../components";
 import { formatSecond2 } from "../../utils/date-time-utility";
 import TopicWiseTable from "./TopicWiseTable";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getViewReportByAssessmentSubmitId } from "../../services/studentService";
 import { notifyMessage } from "../../utils/error-toast-API";
+import { showViewReport } from "../../store/viewReportData";
 
 const Report = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const route = useRoute();
+  // const dispatch = useDispatch();
   // const {timeSpentForEachQuestion } = useRoute().params;
-  const { totalTime, getSubmittedData } = useRoute().params || {};
+  // const { sessionId,totalTime } = useRoute().params || {};
+  const {sessionId,totalTime} = route.params || {}
   const [isLoading, setIsLoading] = useState(true);
-
-  const viewReportDetails = useSelector(
-    (state) => state.viewReportData.viewReportContainer
+  const [reportDetailsData, setReportDetailsData] = useState();
+  // const reportDetailsData = useSelector(
+  //   (state) => state.viewReportData.viewReportContainer
+  // );
+  const getSubmittedData = useSelector(
+    (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
-  // console.log("view reports data", viewReportDetails);
-
-  const [buttons, setButtons] = useState([
-    { id: 1, text: "All", active: true },
-    { id: 2, text: "Mathematics", active: false },
-  ]);
-
   useEffect(() => {
-    console.log("view report detail", viewReportDetails);
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 2000);
+    getReportDetails();
   }, []);
 
-  // const getReportDetails = async () => {
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   let sumbmitId = getSubmittedData.id;
-  //   await getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
-  //     .then((res) => {
-  //       console.log("report screen", res.data);
-  //     })
-  //     .catch((error) => {
-  //       setIsLoading(false);
-  //       Alert.alert(error.message, "showing error");
-  //       console.log("errorgetingfromfimishtest", error);
-  //       if (error.response.status === 401) {
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: "Login" }],
-  //         });
-  //         AsyncStorage.removeItem("accessToken");
-  //         notifyMessage("Token Expired");
-  //       } else {
-  //         notifyMessage("Something went wrong while submitting");
-  //       }
-  //     });
-  // };
+  useEffect(() => {
+    // Check if sessionId is available
+    console.log('sessionIdFromReport', sessionId);
+  }, [sessionId]);
 
-  const leaderboardData = [
-    { name: "Rahul K.", rank: "1" },
-    { name: "Sanya M.", rank: "2" },
-    { name: "John D.", rank: "3" },
-    { name: "Emma W.", rank: "4" },
-    { name: "Michael S.", rank: "5" },
-    { name: "Michael S.", rank: "6" },
-    { name: "Michael S.", rank: "7" },
-    { name: "Michael S.", rank: "8" },
-    { name: "Michael S.", rank: "9" },
-    { name: "Michael S.", rank: "10" },
-    { name: "Michael S.", rank: "11" },
-    { name: "Michael S.", rank: "12" },
-    { name: "Michael S.", rank: "13" },
-    { name: "Michael S.", rank: "14" },
-    { name: "Michael S.", rank: "15" },
-    // Add more data as needed
-  ];
 
-  const displayedData = leaderboardData.slice(0, 5); // Get the first 5 items
-
-  const handleButtonPress = (id) => {
-    setButtons((prevButtons) =>
-      prevButtons.map((button) => ({
-        ...button,
-        active: button.id === id,
-      }))
-    );
+  const getReportDetails = async () => {
+    setIsLoading(false);
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    let sumbmitId = sessionId || getSubmittedData.id;
+    await getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
+      .then((res) => {
+        console.log("report screen", res.data.accuracy);
+        setReportDetailsData(res.data);
+        // dispatch(showViewReport(res.data));
+      })
+      .catch((error) => {
+        setIsLoading(false);
+        Alert.alert(error.message, "showing error");
+        console.log("errorgetingfromReport", error);
+        if (error.response.status === 401 || error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while submitting");
+        }
+      });
   };
-
-  // const goToLeaderBoardScreen = () => {
-  //   // navigation.navigate('LeaderboardScreen')
-  //   navigation.navigate("LeaderboardScreen", {
-  //     leaderboardData: leaderboardData,
-  //   });
-  // };
 
   const goToLandingAssessment = () => {
     navigation.goBack();
@@ -116,7 +87,7 @@ const Report = () => {
   };
 
   const goToSolutionScreen = () => {
-    navigation.navigate("SolutionScreen");
+    // navigation.navigate("SolutionScreen");
   };
 
   const findTimePercent = (seconds) => {
@@ -184,38 +155,8 @@ const Report = () => {
                 },
               ]}
             >
-              Report: {viewReportDetails?.assessmentName || "-"}
+              Report: {reportDetailsData?.assessmentName || "-"}
             </Text>
-            {/* <ScrollView
-              horizontal={true}
-              showsHorizontalScrollIndicator={false}
-            >
-              <View style={[Layout.row, { marginTop: "2%" }]}>
-                {buttons.map((button) => (
-                  <TouchableOpacity
-                    key={button.id}
-                    style={[
-                      styles.button,
-                      button.active && styles.activeButton,
-                    ]}
-                    onPress={() => {
-                      handleButtonPress(button.id);
-                    }}
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        styles.buttonText,
-                        button.active && styles.activeButtonText,
-                      ]}
-                    >
-                      {button.text}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            </ScrollView> */}
             <View
               style={[
                 Layout.fullWidth,
@@ -228,7 +169,7 @@ const Report = () => {
                 },
               ]}
             >
-              <Reportcharts />
+              {/* <Reportcharts /> */}
               <Divider style={{ marginTop: "0%" }} />
               <View>
                 <TouchableOpacity
@@ -313,8 +254,8 @@ const Report = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {viewReportDetails?.score || "-"} /
-                    {viewReportDetails?.fullMark || "-"}
+                    {reportDetailsData?.score || "-"} /
+                    {reportDetailsData?.fullMark || "-"}
                   </Text>
                 </View>
               </View>
@@ -357,7 +298,7 @@ const Report = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {viewReportDetails?.accuracy || "-"}
+                    {reportDetailsData?.accuracy || "-"}
                   </Text>
                 </View>
               </View>
@@ -448,7 +389,7 @@ const Report = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {Math.round(viewReportDetails?.percentage) || "-"}%
+                    {Math.round(reportDetailsData?.percentage) || "-"}%
                   </Text>
                 </View>
               </View>
@@ -490,7 +431,7 @@ const Report = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {viewReportDetails?.percentile || "-"}
+                    {reportDetailsData?.percentile || "-"}
                   </Text>
                 </View>
               </View>
@@ -567,7 +508,7 @@ const Report = () => {
                       >
                         <View
                           style={{
-                            width: viewReportDetails.percentage + "%",
+                            width: reportDetailsData?.percentage + "%",
                             height: 6,
                             borderRadius: 6,
                             backgroundColor: Colors.correctAnswerColor,
@@ -584,7 +525,7 @@ const Report = () => {
                           },
                         ]}
                       >
-                        {viewReportDetails.score}/{viewReportDetails.fullMark}
+                        {reportDetailsData?.score}/{reportDetailsData?.fullMark}
                       </Text>
                     </View>
                     <View
@@ -636,7 +577,7 @@ const Report = () => {
                           },
                         ]}
                       >
-                        0/{viewReportDetails.fullMark}
+                        0/{reportDetailsData?.fullMark}
                       </Text>
                     </View>
                   </View>
@@ -686,7 +627,7 @@ const Report = () => {
                       >
                         <View
                           style={{
-                            width: viewReportDetails.percentage + "%",
+                            width: reportDetailsData?.percentage + "%",
                             height: 6,
                             borderRadius: 6,
                             backgroundColor: Colors.correctAnswerColor,
@@ -703,7 +644,7 @@ const Report = () => {
                           },
                         ]}
                       >
-                        {Math.round(viewReportDetails.percentage)}%
+                        {Math.round(reportDetailsData?.percentage)}%
                       </Text>
                     </View>
                     <View
@@ -807,7 +748,7 @@ const Report = () => {
                         <View
                           style={{
                             width:
-                              findTimePercent(viewReportDetails.timeSpent) +
+                              findTimePercent(reportDetailsData?.timeSpent) +
                               "%",
                             height: 6,
                             borderRadius: 6,
@@ -825,7 +766,7 @@ const Report = () => {
                           },
                         ]}
                       >
-                        {formatSecond2(viewReportDetails.timeSpent)}
+                        {formatSecond2(reportDetailsData?.timeSpent)}
                       </Text>
                     </View>
                     <View
@@ -887,7 +828,7 @@ const Report = () => {
 
             {/* topic wise analysis  */}
             <TopicWiseTable
-              assessmentStats={viewReportDetails.assessmentTopicWiseReports}
+              assessmentStats={reportDetailsData?.assessmentTopicWiseReports}
             />
             <>
               {/* <Text
@@ -1118,18 +1059,3 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 });
-
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-
-// const Report = () => {
-//   return (
-//     <View>
-//       <Text style={{color:'white'}}>Report</Text>
-//     </View>
-//   )
-// }
-
-// export default Report
-
-// const styles = StyleSheet.create({})

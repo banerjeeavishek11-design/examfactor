@@ -30,7 +30,6 @@ export const assessmentSubmit = async (
 };
 
 export const getViewReportByAssessmentSubmitId = async (token, sumbmitId) => {
-  console.log("submittedId", sumbmitId);
   return await api.get(`${studentService}/v1/my-assessments/${sumbmitId}`, {
     headers: {
       "Content-Type": "application/json",

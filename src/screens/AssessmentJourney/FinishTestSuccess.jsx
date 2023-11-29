@@ -18,9 +18,9 @@ import { Divider } from "react-native-paper";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { PrimaryGradient } from "../../components";
 import { useSelector, useDispatch } from "react-redux";
-import { getViewReportByAssessmentSubmitId } from "../../services/studentService";
-import { showViewReport } from "../../store/viewReportData";
-import { notifyMessage } from "../../utils/error-toast-API";
+// import { getViewReportByAssessmentSubmitId } from "../../services/studentService";
+// import { showViewReport } from "../../store/viewReportData";
+// import { notifyMessage } from "../../utils/error-toast-API";
 
 const FinishTestSuccess = () => {
   const { Images, Fonts, Layout } = useTheme();
@@ -40,16 +40,8 @@ const FinishTestSuccess = () => {
   const getSubmittedData = useSelector(
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
-  console.log("getSubmittedData", getSubmittedData);
 
   const goToReportScreen = async () => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    let sumbmitId = getSubmittedData.id;
-    await getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
-      .then((res) => {
-        console.log("report screen", res.data);
-        dispatch(showViewReport(res.data));
-        // navigation.navigate("ReportScreen", { totalTime,timeSpentForEachQuestion });
         if (totalTime && timeSpentForEachQuestion) {
           navigation.navigate("ReportScreen", {
             totalTime,
@@ -58,22 +50,6 @@ const FinishTestSuccess = () => {
         } else {
           navigation.navigate("ReportScreen");
         }
-      })
-      .catch((error) => {
-        setIsLoading(false);
-        Alert.alert(error.message, "showing error");
-        console.log("errorgetingfromfinishtest", error);
-        if (error.response.status === 401 || error.code === "invalid_grant") {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Login" }],
-          });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Token Expired");
-        } else {
-          notifyMessage("Something went wrong while submitting");
-        }
-      });
   };
 
   return (

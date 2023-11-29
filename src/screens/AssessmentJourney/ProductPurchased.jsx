@@ -23,6 +23,10 @@ const Assessments = () => {
   );
 
   useEffect(() => {
+    setFilteredRecommendedProducts(data);
+  }, []);
+
+  useEffect(() => {
     createFilterList();
   }, [selectedGoals]);
 
@@ -143,7 +147,8 @@ const Assessments = () => {
           </View>
         </ScrollView>
         <ScrollView style={{ marginTop: "3%" }}>
-          {filteredRecommendedProducts?.map((ele, index) => (
+          {filteredRecommendedProducts?.map((ele, index) => {
+            return(
             <View
               key={index}
               style={[styles.card, Layout.fullWidth, Layout.paddingForCard]}
@@ -186,7 +191,7 @@ const Assessments = () => {
                 </View>
               </TouchableOpacity>
             </View>
-          ))}
+)})}
         </ScrollView>
       </View>
     </View>
