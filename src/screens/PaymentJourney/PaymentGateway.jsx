@@ -35,7 +35,10 @@ export default PaymentGateway = () => {
         >
           {loading && (
             <View style={styles.loader}>
-              <ActivityIndicator size="large" color={Colors.buttonBackgroundColor}/>
+              <ActivityIndicator
+                size="large"
+                color={Colors.buttonBackgroundColor}
+              />
             </View>
           )}
           <WebView
