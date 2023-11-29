@@ -8,6 +8,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getCoin } from "../../services/coinService";
 import { storeAllCoin } from "../../store/coinStore";
 import { useDispatch } from "react-redux";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
   const { Layout, Images, Fonts } = useTheme();
@@ -34,8 +35,18 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
         setCoinCount(currentBalance);
         dispatch(storeAllCoin(currentBalance));
       })
-      .catch((error) => {
+      .catch(async (error) => {
         console.log("errorfromCoin", error);
+        if (error.response.status === 401 || error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          await AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        } else {
+          notifyMessage("Something went wrong while fetching prices");
+        }
       });
   };
 
@@ -50,9 +61,10 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
           Layout.rowHCenter,
           Layout.justifyContentBetween,
           Layout.display,
+          { borderWidth: 1, borderColor: "transparent" },
         ]}
       >
-        <View style={{}}>
+        <View>
           <TouchableOpacity onPress={openCategoryBottomSheet}>
             <View style={[Layout.rowHCenter]}>
               {selectedGoals.length ? (
@@ -196,8 +208,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     top: "-1%",
-    zIndex:5,
-    position:'relative'
+    zIndex: 5,
+    position: "relative",
   },
   badgeText: {
     fontSize: 12,

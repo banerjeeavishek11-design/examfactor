@@ -9,10 +9,9 @@ export const userActivity = async (pageUrl) => {
   };
   getUserActivity(accessToken, activityInfo)
     .then((res) => {
-      console.log(res);
+      console.log("user activity", res);
     })
     .catch((error) => {
-      console.log(error);
+      console.log("user activity error", error);
     });
 };
-
