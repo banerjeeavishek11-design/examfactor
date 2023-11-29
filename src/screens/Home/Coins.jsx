@@ -485,31 +485,31 @@ const Coins = () => {
                   style={[
                     Layout.display,
                     Layout.row,
-                    Layout.justifyContentAround,
+                    Layout.justifyContentBetween,{flex:1}
                   ]}
                 >
-                  <View style={{ marginLeft: "10%" }}>
+                  <View style={{ marginLeft: "9%",bottom:'7%' }}>
                     <Text
                       style={[
                         Fonts.fontSizeTooSmall,
                         Fonts.fontWeightTiny,
                         {
                           color: Colors.coinsScreenMembersText,
-                          marginTop: "-1%",
                         },
                       ]}
                     >
                       {getCoinScreenDetails?.targetPrize[0].prizeDesc}
                     </Text>
                   </View>
-                  <View style={{ marginLeft: "28%" }}>
+                  <View style={{justifyContent:'center',alignItems:'center',width:'40%',bottom:'7%'}}>
                     <Text
                       style={[
                         Fonts.fontSizeTooSmall,
                         Fonts.fontWeightSmall,
                         {
                           color: Colors.coinsScreenMembersText,
-                          marginTop: "-1%",
+                          // marginTop: "-1%",
+                          textAlign:'center'
                         },
                       ]}
                     >
@@ -810,7 +810,7 @@ const styles = StyleSheet.create({
 
   line: {
     width: 1,
-    height: 60,
+    height: 80,
     backgroundColor: "rgba(255, 255, 255, 0.5)",
     marginTop: "3%",
   },

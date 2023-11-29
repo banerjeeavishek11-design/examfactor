@@ -74,11 +74,11 @@ const Instructions = ({ navigation }) => {
     userActivity(tabPath);
   }, []);
 
-  let queryParams = {
-    mode: "INSTRUCTION",
-  };
-
+ 
   const getAssessmentInstructionById = async () => {
+    let queryParams = {
+      mode: "INSTRUCTION",
+    };  
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
       .then((res) => {
@@ -108,7 +108,6 @@ const Instructions = ({ navigation }) => {
     }
     try {
       const apiParams = productId ? assessmentIdAndProductId : { assessmentId };
-
       const res = await getAssessmentsByAssessmentIdAndProductId(
         accessToken,
         apiParams

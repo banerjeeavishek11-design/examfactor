@@ -303,6 +303,7 @@ const Questions = (props) => {
         .then((res) => {
           setSubmitting(false);
           dispatch(storeAssessmentSubmitData(res.data));
+           AsyncStorage.setItem('assessmentSubmitData', JSON.stringify(res.data));
           console.log("assessmentSubmit", res.data);
           setRateUsBottomsheet(true);
           allSectionAnswers = [];

@@ -113,11 +113,11 @@ const ProductInfositeAfterEnrolling = () => {
       productId,
     });
   };
-  const goToReportScreen = (totalTime, timeSpentForEachQuestion) => {
-    if (totalTime && timeSpentForEachQuestion) {
+
+  const goToReportScreen = (sessionId,) => {
+    if (sessionId) {
       navigation.navigate("ReportScreen", {
-        totalTime,
-        timeSpentForEachQuestion,
+        sessionId,
       });
     } else {
       navigation.navigate("ReportScreen");
@@ -203,21 +203,21 @@ const ProductInfositeAfterEnrolling = () => {
           mockDetails[i]?.assessmentsState &&
           mockDetails[i]?.assessmentsState[ele.assessmentId]
         ) {
-          console.log(
-            "kjasdbc",
-            mockDetails[i]?.assessmentsState[ele.assessmentId]
-          );
+          // console.log(
+          //   "kjasdbc",
+          //   mockDetails[i]?.assessmentsState[ele.assessmentId]
+          // );
           assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
         }
       }
-      console.log("assessmentState", assessmentState, ele.assessmentId);
+      // console.log("assessmentState", assessmentState, ele.assessmentId);
       return (
         (assessmentState && assessmentState?.state === "INPROGRESS") ||
         assessmentState?.state === "NOT_STARTED"
       );
     }
   );
-  console.log("filteredInprogressAssessments", filteredInprogressAssessments);
+  // console.log("filteredInprogressAssessments", filteredInprogressAssessments);
 
   const filteredCompletedAssessments = productInfo.linkedAssessment?.filter(
     (ele) => {
@@ -228,14 +228,16 @@ const ProductInfositeAfterEnrolling = () => {
           mockDetails[i]?.assessmentsState[ele.assessmentId]
         ) {
           assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
+          console.log('assessmentState',assessmentState)
         }
       }
-
+      if(assessmentState && assessmentState.state === "COMPLETED"){
+        ele.sesessionId = assessmentState.sessionId
+      }
       return assessmentState && assessmentState.state === "COMPLETED";
     }
   );
-  console.log("filteredCompletedAssessments", filteredCompletedAssessments);
-
+  // console.log("filteredCompletedAssessments", filteredCompletedAssessments);
 
   return (
     <View style={styles.container}>
@@ -658,39 +660,42 @@ const ProductInfositeAfterEnrolling = () => {
                 </View>
               ) : tabButtons[1].active ? (
                 <View>
-                  {filteredCompletedAssessments?.map((ele, i) => (
-                    <View key={i}>
-                      <CommonButton
-                        title={ele.assessmentName}
-                        subTitle={ele.totalNoOfQuestions}
-                        Question={<Text>Questions • </Text>}
-                        time={ele.totalTime}
-                        // icon={
-                        //   <Rightarrow
-                        //     name="arrowright"
-                        //     color={"#27D4FA"}
-                        //     size={25}
-                        //     style={{ marginTop: "2%" }}
-                        //   />
-                        // }
-                        text={
-                          <Text
-                            style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightSmall,
-                              { color: Colors.buttonBackgroundColor },
-                            ]}
-                          >
-                            View Report
-                          </Text>
-                        }
-                        titleColor={Colors.white}
-                        subTitleColor={Colors.white}
-                        subTitleOpacity={Opacity.opacity}
-                        onPress={() => goToReportScreen()}
-                      />
-                    </View>
-                  ))}
+                  {filteredCompletedAssessments?.map((ele, i) => {
+                    // console.log("ele",ele.sesessionId)
+                    return (
+                      <View key={i}>
+                        <CommonButton
+                          title={ele.assessmentName}
+                          subTitle={ele.totalNoOfQuestions}
+                          Question={<Text>Questions • </Text>}
+                          time={ele.totalTime}
+                          // icon={
+                          //   <Rightarrow
+                          //     name="arrowright"
+                          //     color={"#27D4FA"}
+                          //     size={25}
+                          //     style={{ marginTop: "2%" }}
+                          //   />
+                          // }
+                          text={
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightSmall,
+                                { color: Colors.buttonBackgroundColor },
+                              ]}
+                            >
+                              View Report
+                            </Text>
+                          }
+                          titleColor={Colors.white}
+                          subTitleColor={Colors.white}
+                          subTitleOpacity={Opacity.opacity}
+                          onPress={() => goToReportScreen(ele?.sesessionId)}
+                        />
+                      </View>
+                    );
+                  })}
                 </View>
               ) : //  tabButtons[2].active ? (
               //   <Text
