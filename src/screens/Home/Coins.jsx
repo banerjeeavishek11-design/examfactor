@@ -43,18 +43,24 @@ const Coins = () => {
   ] = useState(false);
   const [getCoinScreenDetails, setGetConScreenDetails] = useState();
   const [isLoading, setIsLoading] = useState(true);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     getCoinDetailsByUserName();
   }, []);
 
-  useEffect(() => {}, [getCoinScreenDetails]);
+  useEffect(() => {
+    const prog =
+      (getCoinScreenDetails?.currentCoins / getCoinScreenDetails?.targetCoins) *
+      100;
+    setProgress(prog);
+  }, [getCoinScreenDetails]);
 
   const getCoinDetailsByUserName = async () => {
     setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     const storedStudentId = await AsyncStorage.getItem("studentId");
-    console.log('storedStudentIdFromcoin',storedStudentId)
+    console.log("storedStudentIdFromcoin", storedStudentId);
     await coinGetLevelByUsername(accessToken, storedStudentId)
       .then((res) => {
         console.log(res.data);
@@ -68,9 +74,6 @@ const Coins = () => {
       });
   };
 
-  const progress =
-    (getCoinScreenDetails?.currentCoins / getCoinScreenDetails?.targetCoins) *
-    100;
   const originalDate = getCoinScreenDetails?.membershipDate;
   const formattedDate = moment(originalDate).format("Do MMM, YYYY");
   // console.log("Formatted Date:", formattedDate);
@@ -83,7 +86,10 @@ const Coins = () => {
     <View style={[Layout.container]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
         </View>
       ) : (
         <ScrollView>
@@ -170,20 +176,20 @@ const Coins = () => {
                     resizeMode={"contain"}
                   /> */}
                   <View>
-                  {profileDetails?.fileUrl ? (
-                    <Image
-                      style={[{ width: 61, height: 61, borderRadius: 100 }]}
-                      source={{ uri: profileDetails?.fileUrl }}
-                      resizeMode="cover"
-                    />
-                  ) : (
-                    <Image
-                      style={[{ width: 61, height: 61, borderRadius: 100 }]}
-                      source={getImage}
-                      resizeMode="cover"
-                    />
-                  )}
-                </View>
+                    {profileDetails?.fileUrl ? (
+                      <Image
+                        style={[{ width: 61, height: 61, borderRadius: 100 }]}
+                        source={{ uri: profileDetails?.fileUrl }}
+                        resizeMode="cover"
+                      />
+                    ) : (
+                      <Image
+                        style={[{ width: 61, height: 61, borderRadius: 100 }]}
+                        source={getImage}
+                        resizeMode="cover"
+                      />
+                    )}
+                  </View>
                 </View>
               </View>
               <View style={{ marginTop: "5%" }}>
@@ -309,7 +315,9 @@ const Coins = () => {
                     Layout.display,
                     Layout.rowCenter,
                     Layout.relative,
-                    { marginTop: "12%" },
+                    {
+                      marginTop: "12%",
+                    },
                   ]}
                 >
                   <Image
@@ -325,37 +333,53 @@ const Coins = () => {
                   />
                   <View style={styles.progressBarContainer}>
                     <View style={styles.progressBarBackground}>
-                      <View
-                        style={[styles.progressBar, { width: `${progress}%` }]}
-                      />
+                      <PrimaryGradient
+                        styleProp={[
+                          styles.progressBar,
+                          { width: `${progress}%` },
+                        ]}
+                      ></PrimaryGradient>
                     </View>
                   </View>
                   <View
-                    style={[styles.calloutContainer, { left: `${progress}%` }]}
+                    style={{
+                      width: "83%",
+                      position: "absolute",
+                      zIndex: 10,
+                      left: 29,
+                      top: 0,
+                    }}
                   >
-                    <View style={styles.calloutArrow} />
-                    <View style={styles.calloutArrow2} />
                     <View
                       style={[
-                        Layout.display,
-                        Layout.row,
-                        Layout.alignItemsCenter,
+                        styles.calloutContainer,
+                        { left: `${progress - 8}%` },
                       ]}
                     >
-                      <Image
-                        style={{ width: 18, height: 18 }}
-                        source={Images.header.coin}
-                        resizeMode={"contain"}
-                      />
-                      <Text
+                      <View style={styles.calloutArrow} />
+                      <View style={styles.calloutArrow2} />
+                      <View
                         style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          { marginLeft: "5%" },
+                          Layout.display,
+                          Layout.row,
+                          Layout.alignItemsCenter,
                         ]}
                       >
-                        {getCoinScreenDetails?.currentCoins}
-                      </Text>
+                        <Image
+                          style={{ width: 18, height: 18 }}
+                          source={Images.header.coin}
+                          resizeMode={"contain"}
+                        />
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightSmall,
+                            { marginLeft: "5%" },
+                          ]}
+                        >
+                          {getCoinScreenDetails?.currentCoins}
+                        </Text>
+                      </View>
                     </View>
                   </View>
                   <Image
@@ -398,7 +422,8 @@ const Coins = () => {
                   </Text>
                 </View>
 
-                {getCoinScreenDetails?.currentLevel >= getCoinScreenDetails?.targetLevel ? (
+                {getCoinScreenDetails?.currentLevel >=
+                getCoinScreenDetails?.targetLevel ? (
                   <TouchableOpacity
                     onPress={() => setGetVoucherBottomSheetVisible(true)}
                   >
@@ -485,10 +510,11 @@ const Coins = () => {
                   style={[
                     Layout.display,
                     Layout.row,
-                    Layout.justifyContentBetween,{flex:1}
+                    Layout.justifyContentBetween,
+                    { flex: 1 },
                   ]}
                 >
-                  <View style={{ marginLeft: "9%",bottom:'7%' }}>
+                  <View style={{ marginLeft: "9%", bottom: "7%" }}>
                     <Text
                       style={[
                         Fonts.fontSizeTooSmall,
@@ -501,7 +527,14 @@ const Coins = () => {
                       {getCoinScreenDetails?.targetPrize[0].prizeDesc}
                     </Text>
                   </View>
-                  <View style={{justifyContent:'center',alignItems:'center',width:'40%',bottom:'7%'}}>
+                  <View
+                    style={{
+                      justifyContent: "center",
+                      alignItems: "center",
+                      width: "40%",
+                      bottom: "7%",
+                    }}
+                  >
                     <Text
                       style={[
                         Fonts.fontSizeTooSmall,
@@ -509,7 +542,7 @@ const Coins = () => {
                         {
                           color: Colors.coinsScreenMembersText,
                           // marginTop: "-1%",
-                          textAlign:'center'
+                          textAlign: "center",
                         },
                       ]}
                     >
@@ -601,7 +634,9 @@ const Coins = () => {
                       Redeem your coins to buy assessment tests!
                     </Text>
                   </View>
-                  <TouchableOpacity onPress={() => setCoinRedemptionBottomSheetVisible(true)}>
+                  <TouchableOpacity
+                    onPress={() => setCoinRedemptionBottomSheetVisible(true)}
+                  >
                     <PrimaryGradient styleProp={[styles.button]}>
                       <Text
                         style={[
@@ -686,11 +721,11 @@ const Coins = () => {
                         { color: Colors.white },
                       ]}
                     >
-                     Explore your coin history by clicking here.
+                      Explore your coin history by clicking here.
                     </Text>
                   </View>
                   <TouchableOpacity
-                    onPress={() =>navigation.navigate('Coinhistory',)}
+                    onPress={() => navigation.navigate("Coinhistory")}
                   >
                     <PrimaryGradient styleProp={[styles.button]}>
                       <Text
@@ -740,11 +775,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   progressBarContainer: {
-    width: "100%",
+    width: "83%",
     height: 8,
     backgroundColor: "white",
     borderRadius: 5,
     position: "relative",
+    left: 29,
   },
   progressBarBackground: {
     flex: 1,
@@ -760,9 +796,6 @@ const styles = StyleSheet.create({
   calloutContainer: {
     position: "absolute",
     top: -41,
-    width: 60,
-    minWidth: 70,
-    height: 25,
     backgroundColor: "#fff",
     borderWidth: 1,
     borderColor: "#fff",
