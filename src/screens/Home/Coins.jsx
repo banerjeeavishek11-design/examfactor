@@ -63,7 +63,7 @@ const Coins = () => {
     console.log("storedStudentIdFromcoin", storedStudentId);
     await coinGetLevelByUsername(accessToken, storedStudentId)
       .then((res) => {
-        console.log(res.data);
+        console.log("coin res", res.data);
         // console.log("API Response:", res.data);
         setGetConScreenDetails(res.data);
         setIsLoading(false);
@@ -422,8 +422,8 @@ const Coins = () => {
                   </Text>
                 </View>
 
-                {getCoinScreenDetails?.currentLevel >=
-                getCoinScreenDetails?.targetLevel ? (
+                {getCoinScreenDetails?.currentCoins >=
+                getCoinScreenDetails?.targetCoins ? (
                   <TouchableOpacity
                     onPress={() => setGetVoucherBottomSheetVisible(true)}
                   >
