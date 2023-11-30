@@ -70,24 +70,9 @@ const SidebarUnAuthed = (props) => {
     },
     {
       id: 2,
-      courseName: "Course 1",
-      paymentDetails: "Payment 7,649.00 INR on Oct 5th, 2023",
+      courseName: "Course 2",
+      paymentDetails: "Payment 5643.00 INR on Oct 9th, 2023",
       invoice: "https://unec.edu.az/application/uploads/2014/12/pdf-sample.pdf",
-    },
-    {
-      id: 3,
-      courseName: "Course 1",
-      paymentDetails: "Payment 7,649.00 INR on Oct 5th, 2023",
-    },
-    {
-      id: 4,
-      courseName: "Course 1",
-      paymentDetails: "Payment 7,649.00 INR on Oct 5th, 2023",
-    },
-    {
-      id: 5,
-      courseName: "Course 1",
-      paymentDetails: "Payment 7,649.00 INR on Oct 5th, 2023",
     },
   ];
 
@@ -534,7 +519,7 @@ const SidebarUnAuthed = (props) => {
           </View>
         </View>
 
-        {/* <Text
+        <Text
           style={[
             Fonts.fontWeightTiny,
             Fonts.fontWeightLarge,
@@ -593,7 +578,7 @@ const SidebarUnAuthed = (props) => {
                   </Text>
                   <TouchableOpacity
                     style={{ marginLeft: "15%" }}
-                    onPress={() => downloadInvoice()}
+                    // onPress={() => downloadInvoice()}
                   >
                     <AntDesign name="download" color="#7AF4FC" size={22} />
                   </TouchableOpacity>
@@ -602,7 +587,7 @@ const SidebarUnAuthed = (props) => {
               <View style={styles.horizontalLine} />
             </View>
           ))}
-        </View> */}
+        </View>
 
         <Text
           style={[
