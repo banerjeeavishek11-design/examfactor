@@ -37,8 +37,8 @@ const QuestionTable = ({ content }) => {
             Layout.fullWidth,
             Layout.autoHeight,
             {
-              backgroundColor: Colors.CardBackgroundColor,
               borderRadius: 14,
+              overflow: "hidden",
             },
           ]}
         >
@@ -46,8 +46,8 @@ const QuestionTable = ({ content }) => {
           <View
             style={{
               flexDirection: "row",
-              marginHorizontal: 10,
-              marginVertical: 10,
+
+              backgroundColor: Colors.CardBackgroundColor,
             }}
           >
             <View style={[styles.tableHeader]}>
@@ -55,6 +55,7 @@ const QuestionTable = ({ content }) => {
                 {content.tbHeaders[0].contents[0].data}
               </Text>
             </View>
+            <View style={{ borderRightWidth: 1, borderColor: "black" }} />
             <View style={[styles.tableHeader]}>
               <Text style={titleStyle}>
                 {content.tbHeaders[1].contents[0].data}
@@ -68,11 +69,12 @@ const QuestionTable = ({ content }) => {
                 key={row.tableCells[0].cellContents[0].data}
                 style={{
                   flexDirection: "row",
-                  paddingBottom: 10,
-                  paddingTop: i > 0 ? 10 : 0,
-                  marginHorizontal: 10,
-                  borderBottomWidth: i + 1 === content.tbRows.length ? 0 : 1,
+                  paddingHorizontal: 10,
                   borderColor: Colors.textGray,
+                  backgroundColor:
+                    i % 2 === 0
+                      ? Colors.leaderBoardCellBackgroundColor
+                      : Colors.CardBackgroundColor,
                 }}
               >
                 <View style={[styles.tableRow]}>
@@ -80,7 +82,8 @@ const QuestionTable = ({ content }) => {
                     {handleTableRowArray(row.tableCells[0].cellContents)}
                   </Text>
                 </View>
-                <View style={[styles.tableRow]}>
+                <View style={{ borderRightWidth: 1, borderColor: "black" }} />
+                <View style={[styles.tableRow, { paddingLeft: 10 }]}>
                   <Text style={rowTextStyle}>
                     {handleTableRowArray(row.tableCells[1].cellContents)}
                   </Text>
@@ -100,9 +103,12 @@ const styles = StyleSheet.create({
   tableHeader: {
     width: "50%",
     marginRight: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 12,
   },
   tableRow: {
     width: "50%",
     marginRight: 10,
+    paddingVertical: 12,
   },
 });
