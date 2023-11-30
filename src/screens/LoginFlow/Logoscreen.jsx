@@ -15,29 +15,24 @@ const Logoscreen = ({ navigation }) => {
   // }, [navigation]);
 
   useEffect(() => {
-    const checkFirstLogin = async () => {
+    const checkFirstTime = async () => {
       try {
-        const firstLogin = await AsyncStorage.getItem('firstLogin');
-        if (firstLogin === null || firstLogin === false) {
-          const timer = setTimeout(() => {
-            navigation.navigate('SplashScreen');
-          }, 3000);
-          return () => clearTimeout(timer);
+        const isFirstTime = await AsyncStorage.getItem("@firstTime");
+        if (isFirstTime === null) {
+          await AsyncStorage.setItem("@firstTime", "false");
+          navigation.navigate("SplashScreen");
         } else {
-          const timer = setTimeout(() => {
-            navigation.navigate('Login');
-            // navigation.navigate('SplashScreen');
-          },);
-          return () => clearTimeout(timer);
+          navigation.navigate("Login");
         }
       } catch (error) {
-        console.error('Error reading firstLogin from AsyncStorage:', error);
+        console.error("Error reading AsyncStorage:", error);
       }
     };
-    checkFirstLogin();
+    const timer = setTimeout(() => {
+      checkFirstTime();
+    }, 2000);
+    return () => clearTimeout(timer);
   }, [navigation]);
-
- 
 
   return (
     <View style={[Layout.container]}>

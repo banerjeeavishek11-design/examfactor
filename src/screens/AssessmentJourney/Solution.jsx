@@ -63,13 +63,13 @@ const Solution = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
-  // let allANswersAfterSubmit = getSubmittedData.sections[sectionIndex].answers;
-
+  let allANswersAfterSubmit = getSubmittedData;
+console.log('allANswersAfterSubmit',allANswersAfterSubmit)
   const viewReportDetails = useSelector(
     (state) => state.viewReportData.viewReportContainer
   );
 
-  // console.log("viewReportDetailsfromsolution", viewReportDetails);
+  console.log("viewReportDetailsfromsolution", viewReportDetails);
 
   const [questions, setQuestions] = useState(viewReportDetails.sections[sectionIndex].questions);
 
