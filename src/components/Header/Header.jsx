@@ -61,7 +61,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
           Layout.rowHCenter,
           Layout.justifyContentBetween,
           Layout.display,
-          { borderWidth: 1, borderColor: "transparent" },
+          { width: "100%" },
         ]}
       >
         <View>
@@ -104,39 +104,6 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
             Layout.display,
           ]}
         >
-          {/* <TouchableOpacity onPress={goToCoinScreen}>
-            <View>
-              <Image
-                style={{
-                  width: 28,
-                  height: 28,
-                  marginRight: "5%",
-                  marginTop: "32%",
-                }}
-                source={Images.header.coin}
-                resizeMode={"contain"}
-              />
-              <Badge
-                style={{
-                  position: "absolute",
-                  top: -1,
-                  height: 17,
-                  width: 27,
-                  right: 3,
-                  backgroundColor: "#E53777",
-                  fontSize: 12,
-                  fontWeight: "600",
-                }}
-                visible={coinCount > 0}
-                size={17}
-              >
-                {coinCount}
-              </Badge>
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>{coinCount}</Text>
-              </View>
-            </View>
-          </TouchableOpacity> */}
           <TouchableOpacity onPress={goToCoinScreen}>
             <View style={[styles.container]}>
               <View style={styles.badge}>
