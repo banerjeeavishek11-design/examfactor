@@ -139,7 +139,6 @@ import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 
-
 const { width } = Dimensions.get("window");
 const SPACING = 3;
 const ITEM_LENGTH = width * 1;
@@ -150,27 +149,27 @@ const CarouselCards = () => {
   const [subjectCarouselData, setSubjecCarouselData] = useState([
     ...carouselData,
   ]);
-  const isCarousel = useRef(null); 
+  const isCarousel = useRef(null);
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
 
-//   const handleAutoScroll = () => {
-//     const newIndex = (selectedIndex + 1) % subjectCarouselData.length;
-//     setSelectedIndex(newIndex);
+  //   const handleAutoScroll = () => {
+  //     const newIndex = (selectedIndex + 1) % subjectCarouselData.length;
+  //     setSelectedIndex(newIndex);
 
-//     // Auto slide the images
-//     if (isCarousel.current) {
-//       isCarousel.current.scrollToIndex({ index: newIndex });
-//     }
-//   };
+  //     // Auto slide the images
+  //     if (isCarousel.current) {
+  //       isCarousel.current.scrollToIndex({ index: newIndex });
+  //     }
+  //   };
 
-//   useEffect(() => {
-//     // Set up auto slide interval (adjust the duration as needed)
-//     const interval = setInterval(handleAutoScroll, 2000);
+  //   useEffect(() => {
+  //     // Set up auto slide interval (adjust the duration as needed)
+  //     const interval = setInterval(handleAutoScroll, 2000);
 
-//     // Clear interval on component unmount
-//     return () => clearInterval(interval);
-//   }, [selectedIndex]);
+  //     // Clear interval on component unmount
+  //     return () => clearInterval(interval);
+  //   }, [selectedIndex]);
 
   return (
     <View>
@@ -256,53 +255,75 @@ const CarouselCardItem = ({ item }) => {
   const navigation = useNavigation();
   return (
     <View>
-        <View style={[{justifyContent:'center',alignItems:'center',marginTop:'20%'}]}>
-          <Image
-            source={item.source}
-            style={{
-              height: '335',
-              width: "100%",
-              borderRadius: 14,
-              borderBottomLeftRadius: 0,
-              borderBottomRightRadius: 0,
-            }}
-          />
+      <View
+        style={[
+          { justifyContent: "center", alignItems: "center", marginTop: "20%" },
+        ]}
+      >
+        <Image
+          source={item.source}
+          style={{
+            height: 335,
+            width: "100%",
+            borderRadius: 14,
+            borderBottomLeftRadius: 0,
+            borderBottomRightRadius: 0,
+          }}
+        />
+      </View>
+      <View
+        style={[
+          {
+            width: "100%",
+            marginTop: "10%",
+          },
+        ]}
+      >
+        <View
+          style={{
+            width: "80%",
+            marginTop: "3%",
+            minHeight: 50,
+            alignSelf: "center",
+          }}
+        >
+          <Text
+            style={[
+              Fonts.fontSizeLarge,
+              Fonts.fontWeightLarge,
+              { color: Colors.white, textAlign: "center" },
+            ]}
+            numberOfLines={3}
+            ellipsizeMode="tail"
+          >
+            {item.text}
+          </Text>
         </View>
         <View
-          style={[
-            {
-              width: "100%",
-              marginTop:'10%'
-            },
-          ]}
+          style={{
+            width: "70%",
+            marginTop: "3%",
+            minHeight: 50,
+            alignSelf: "center",
+          }}
         >
-          <View style={{ width: "80%", marginTop: "3%", minHeight: 50,alignSelf:'center' }}>
-            <Text
-              style={[
-                Fonts.fontSizeLarge,
-                Fonts.fontWeightLarge,
-                { color: Colors.white,textAlign:'center' },
-              ]}
-              numberOfLines={3}
-              ellipsizeMode="tail"
-            >
-              {item.text}
-            </Text>
-          </View>
-          <View style={{ width: "70%", marginTop: "3%", minHeight: 50,alignSelf:'center' }}>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white,textAlign:'center',opacity:Opacity.opacity },
-              ]}
-              numberOfLines={3}
-              ellipsizeMode="tail"
-            >
-              {item.subTitle}
-            </Text>
-          </View>
+          <Text
+            style={[
+              Fonts.fontSizeTiny,
+              Fonts.fontWeightSmall,
+              {
+                color: Colors.white,
+                textAlign: "center",
+                opacity: Opacity.opacity,
+              },
+            ]}
+            numberOfLines={3}
+            ellipsizeMode="tail"
+          >
+            {item.subTitle}
+          </Text>
         </View>
+      </View>
     </View>
   );
 };
@@ -352,7 +373,7 @@ const carouselData = [
     type: "image",
     url: "https://www.examfactor.com/blog/Unlocking-the-Potential.html",
     text: "CUET Mastery – Your Goal, Our Commitment!",
-    subTitle:'Comprehensive CUET preparation for assured success.'
+    subTitle: "Comprehensive CUET preparation for assured success.",
   },
   {
     id: 2,
@@ -360,22 +381,24 @@ const carouselData = [
     type: "image",
     url: "https://www.examfactor.com/blog/A-Roadmap-to-Crack-the-CUET-2024-with-ExamFactor.html",
     text: "In-Depth Performance Insights that Inspire Success",
-    subTitle:'In-depth feedback for strategic academic improvement.'
+    subTitle: "In-depth feedback for strategic academic improvement.",
   },
   {
     id: 3,
     source: require("../../theme/assets/images/splashimg3.png"),
     type: "image",
-    url: "https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html",   
+    url: "https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html",
     text: "5000+ aspirants believe in ExamFactor.",
-    subTitle:'Unlock Your Potential through Self-Awarenes sPrepare for CUET/CBSE/ICSE'
+    subTitle:
+      "Unlock Your Potential through Self-Awarenes sPrepare for CUET/CBSE/ICSE",
   },
   {
     id: 4,
     source: require("../../theme/assets/images/splashimg4.png"),
     type: "image",
-    url: "https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html",   
+    url: "https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html",
     text: "Your Personalised Learning Path, Our AI-Driven Approach",
-    subTitle:'Unlock Your Potential through Self-Awarenes sPrepare for CUET/CBSE/ICSE'
+    subTitle:
+      "Unlock Your Potential through Self-Awarenes sPrepare for CUET/CBSE/ICSE",
   },
 ];
