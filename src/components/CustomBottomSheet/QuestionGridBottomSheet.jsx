@@ -322,7 +322,7 @@ const QuestionGridBottmsheet = (props) => {
               ))}
 
               <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-                {/* {openFrom === "assessment"
+                {openFrom === "assessment"
                   ? sectionQustions?.map((ele, index) => (
                       <View
                         key={index}
@@ -454,97 +454,7 @@ const QuestionGridBottmsheet = (props) => {
                         </TouchableOpacity>
                       </View>
                     ))
-                  : allANswersAfterSubmit.map((item, i) => (
-                      <View
-                        key={i}
-                        style={{
-                          flexDirection: "row",
-                          marginRight: "2.5%",
-                          // flexWrap:'wrap',
-                          marginBottom: "3%",
-                          marginTop: "5%",
-                        }}
-                      >
-                        <TouchableOpacity
-                          onPress={() => {
-                            getCurrentQuestionIndex(i);
-                          }}
-                          style={[
-                            styles.questionsGridBox,
-                            {
-                              borderColor:
-                                currentQuestionIndexFromSolution === i
-                                  ? "#6696E0"
-                                  : item?.true === "SAVE_AND_MARK_FOR_REVIEW"
-                                  ? "#B98A23"
-                                  : item?.status === "MARK_FOR_REVIEW_AND_NEXT"
-                                  ? "#B98A23"
-                                  : item?.correct === true
-                                  ? "green"
-                                  : item?.correct === false
-                                  ? "red"
-                                  : "#69788C",
-                            },
-                          ]}
-                        >
-                          <Text
-                            style={{
-                              color: "#fff",
-                              fontSize: 14,
-                              fontWeight: "700",
-                              textAlign: "center",
-                            }}
-                          >
-                            {i + 1}
-                          </Text>
-                          {item?.correct === true &&
-                          currentQuestionIndexFromSolution !== i ? (
-                            <Image
-                              style={[
-                                {
-                                  width: 20,
-                                  height: 20,
-                                  position: "absolute",
-                                  top: -9,
-                                  left: 28,
-                                },
-                              ]}
-                              source={Images.instructions.attempted}
-                              resizeMode="contain"
-                            />
-                          ) : item?.correct === false &&
-                            currentQuestionIndexFromSolution !== i ? (
-                            <Image
-                              style={[
-                                {
-                                  width: 20,
-                                  height: 20,
-                                  position: "absolute",
-                                  top: -9,
-                                  left: 28,
-                                },
-                              ]}
-                              source={Images.instructions.notAnswered}
-                              resizeMode="contain"
-                            />
-                          ) : currentQuestionIndexFromSolution == i ? (
-                            <Image
-                              style={[
-                                {
-                                  width: 20,
-                                  height: 20,
-                                  position: "absolute",
-                                  top: -9,
-                                  left: 28,
-                                },
-                              ]}
-                              source={Images.instructions.current}
-                              resizeMode="contain"
-                            />
-                          ) : null}
-                        </TouchableOpacity>
-                      </View>
-                    ))} */}
+                  : null}
               </View>
             </ScrollView>
           </View>
