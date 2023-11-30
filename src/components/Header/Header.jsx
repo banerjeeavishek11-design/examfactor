@@ -104,7 +104,10 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
             Layout.display,
           ]}
         >
-          <TouchableOpacity onPress={goToCoinScreen}>
+          <TouchableOpacity
+            style={{ borderColor: "transparent", borderWidth: 1 }}
+            onPress={goToCoinScreen}
+          >
             <View style={[styles.container]}>
               <View style={styles.badge}>
                 <Text style={styles.badgeText}>{coinCount}</Text>
