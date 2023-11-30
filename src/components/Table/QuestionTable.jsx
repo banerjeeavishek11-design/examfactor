@@ -104,11 +104,11 @@ const styles = StyleSheet.create({
     width: "50%",
     marginRight: 10,
     paddingHorizontal: 10,
-    paddingVertical: 10,
+    paddingVertical: 12,
   },
   tableRow: {
     width: "50%",
     marginRight: 10,
-    paddingVertical: 10,
+    paddingVertical: 12,
   },
 });
