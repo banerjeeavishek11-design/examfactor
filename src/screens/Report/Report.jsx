@@ -12,8 +12,8 @@ import React, { useState, useEffect } from "react";
 import { Divider, Badge, Provider, DataTable } from "react-native-paper";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
-import { useSelector } from "react-redux";
-import { useNavigation, useDispatch } from "@react-navigation/native";
+import { useSelector,useDispatch } from "react-redux";
+import { useNavigation } from "@react-navigation/native";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { useRoute } from "@react-navigation/native";
 import { Reportcharts } from "../../components";
@@ -28,15 +28,11 @@ const Report = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  // const dispatch = useDispatch();
-  // const {timeSpentForEachQuestion } = useRoute().params;
-  // const { sessionId,totalTime } = useRoute().params || {};
+  const dispatch = useDispatch();
   const {sessionId,totalTime} = route.params || {}
   const [isLoading, setIsLoading] = useState(true);
   const [reportDetailsData, setReportDetailsData] = useState();
-  // const reportDetailsData = useSelector(
-  //   (state) => state.viewReportData.viewReportContainer
-  // );
+
   const getSubmittedData = useSelector(
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
@@ -45,21 +41,16 @@ const Report = () => {
     getReportDetails();
   }, []);
 
-  useEffect(() => {
-    // Check if sessionId is available
-    console.log('sessionIdFromReport', sessionId);
-  }, [sessionId]);
-
-
   const getReportDetails = async () => {
-    setIsLoading(false);
+    setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     let sumbmitId = sessionId || getSubmittedData.id;
     await getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
       .then((res) => {
         console.log("report screen", res.data.accuracy);
+        dispatch(showViewReport(res.data));
         setReportDetailsData(res.data);
-        // dispatch(showViewReport(res.data));
+        setIsLoading(false);
       })
       .catch((error) => {
         setIsLoading(false);
@@ -87,7 +78,7 @@ const Report = () => {
   };
 
   const goToSolutionScreen = () => {
-    // navigation.navigate("SolutionScreen");
+    navigation.navigate("SolutionScreen");
   };
 
   const findTimePercent = (seconds) => {
@@ -169,7 +160,7 @@ const Report = () => {
                 },
               ]}
             >
-              {/* <Reportcharts /> */}
+              <Reportcharts />
               <Divider style={{ marginTop: "0%" }} />
               <View>
                 <TouchableOpacity

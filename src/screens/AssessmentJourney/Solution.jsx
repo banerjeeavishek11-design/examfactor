@@ -63,7 +63,7 @@ const Solution = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
-  let allANswersAfterSubmit = getSubmittedData.sections[sectionIndex].answers;
+  // let allANswersAfterSubmit = getSubmittedData.sections[sectionIndex].answers;
 
   const viewReportDetails = useSelector(
     (state) => state.viewReportData.viewReportContainer
@@ -298,9 +298,9 @@ console.log('filterData',filterData)
                     { color: "#27D4FA" },
                   ]}
                 >
-                  Section {getSubmittedData.sections[sectionIndex].sectionId} -
+                  {/* Section {getSubmittedData.sections[sectionIndex].sectionId} - */}
                   Question {currentQuestionIndexFromSolution + 1}/
-                  {getSubmittedData.sections[sectionIndex].questions.length}
+                  {/* {getSubmittedData.sections[sectionIndex].questions.length} */}
                 </Text>
                 <FontAwesome
                   name="angle-down"
@@ -741,7 +741,7 @@ console.log('filterData',filterData)
       <QuestionGridBottomSheet
         questionGridBottomSheet={questionGridBottomSheet}
         setQuestionGridBottomSheet={setQuestionGridBottomSheet}
-        allANswersAfterSubmit={allANswersAfterSubmit}
+        // allANswersAfterSubmit={allANswersAfterSubmit}
         openFrom={"solution"}
         currentQuestionIndexFromSolution={currentQuestionIndexFromSolution}
         getCurrentQuestionIndex={getCurrentQuestionIndex}

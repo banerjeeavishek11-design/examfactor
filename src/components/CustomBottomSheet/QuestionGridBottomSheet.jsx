@@ -322,7 +322,7 @@ const QuestionGridBottmsheet = (props) => {
               ))}
 
               <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-                {openFrom === "assessment"
+                {/* {openFrom === "assessment"
                   ? sectionQustions?.map((ele, index) => (
                       <View
                         key={index}
@@ -544,7 +544,7 @@ const QuestionGridBottmsheet = (props) => {
                           ) : null}
                         </TouchableOpacity>
                       </View>
-                    ))}
+                    ))} */}
               </View>
             </ScrollView>
           </View>
