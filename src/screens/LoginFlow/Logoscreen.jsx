@@ -22,7 +22,7 @@ const Logoscreen = ({ navigation }) => {
           await AsyncStorage.setItem("@firstTime", "false");
           navigation.navigate("SplashScreen");
         } else {
-          navigation.navigate("Login");
+          navigation.navigate("SplashScreen");
         }
       } catch (error) {
         console.error("Error reading AsyncStorage:", error);

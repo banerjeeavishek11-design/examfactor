@@ -637,7 +637,7 @@ const Coins = () => {
                   <TouchableOpacity
                     onPress={() => setCoinRedemptionBottomSheetVisible(true)}
                   >
-                    <PrimaryGradient styleProp={[styles.button]}>
+                    <PrimaryGradient styleProp={[styles.button,]}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -855,10 +855,10 @@ const styles = StyleSheet.create({
   //   alignItems: "center",
   // },
   button: {
-    padding: 8,
+    padding: 6,
     paddingRight: 14,
     paddingLeft: 14,
-    paddingTop: 10,
+    paddingTop: 9,
     borderRadius: 9,
     display: "flex",
     alignItems: "center",

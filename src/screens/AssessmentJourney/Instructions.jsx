@@ -345,6 +345,7 @@ const styles = StyleSheet.create({
   icon: {
     width: 28,
     height: 28,
+    marginTop: "-12%",
   },
   badge: {
     backgroundColor: "#E53777",
@@ -355,6 +356,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     top: "-1%",
+    zIndex: 5,
+    position: "relative",
   },
   badgeText: {
     fontSize: 12,

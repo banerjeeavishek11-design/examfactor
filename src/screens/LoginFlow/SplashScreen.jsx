@@ -140,36 +140,30 @@ import { useNavigation } from "@react-navigation/native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 
 const { width } = Dimensions.get("window");
-const SPACING = 3;
 const ITEM_LENGTH = width * 1;
-const BORDER_RADIUS = 16;
 
 const CarouselCards = () => {
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [subjectCarouselData, setSubjecCarouselData] = useState([
     ...carouselData,
   ]);
-  const isCarousel = useRef(null);
+  const [shouldNavigateToLogin, setShouldNavigateToLogin] = useState(false);
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
 
-  //   const handleAutoScroll = () => {
-  //     const newIndex = (selectedIndex + 1) % subjectCarouselData.length;
-  //     setSelectedIndex(newIndex);
+//   const handleEndReached = () => {
+//     navigation.navigate("Login");
+//   };
 
-  //     // Auto slide the images
-  //     if (isCarousel.current) {
-  //       isCarousel.current.scrollToIndex({ index: newIndex });
-  //     }
-  //   };
+const handleEndReached = () => {
+    if (!shouldNavigateToLogin) {
+      setShouldNavigateToLogin(true);
+      setTimeout(() => {
+        navigation.navigate("Login");
+      }, 1000);
+    }
+  };
 
-  //   useEffect(() => {
-  //     // Set up auto slide interval (adjust the duration as needed)
-  //     const interval = setInterval(handleAutoScroll, 2000);
-
-  //     // Clear interval on component unmount
-  //     return () => clearInterval(interval);
-  //   }, [selectedIndex]);
 
   return (
     <View>
@@ -219,6 +213,8 @@ const CarouselCards = () => {
           );
           setSelectedIndex(newIndex);
         }}
+        onEndReached={handleEndReached}
+        onEndReachedThreshold={0.1}
       />
       <View
         style={[
