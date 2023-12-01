@@ -25,6 +25,7 @@ import {
 import { useSelector } from "react-redux";
 import { coinGetLevelByUsername } from "../../services/coinService";
 import moment from "moment";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const Coins = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -70,6 +71,14 @@ const Coins = () => {
       })
       .catch((error) => {
         console.log("errorFromCoinScreen", error);
+        if (error.response.status === 401 || error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Token Expired");
+        }
         setIsLoading(true);
       });
   };
@@ -637,7 +646,7 @@ const Coins = () => {
                   <TouchableOpacity
                     onPress={() => setCoinRedemptionBottomSheetVisible(true)}
                   >
-                    <PrimaryGradient styleProp={[styles.button,]}>
+                    <PrimaryGradient styleProp={[styles.button]}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
