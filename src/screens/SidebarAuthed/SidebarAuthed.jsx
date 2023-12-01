@@ -34,6 +34,9 @@ import { getProductsData } from "../../services/productService";
 import { logout } from "react-native-app-auth";
 import { notifyMessage } from "../../utils/error-toast-API";
 import { config } from "../../utils/auth.config";
+import WebEngage from "react-native-webengage";
+
+var webengage = new WebEngage();
 
 const SidebarUnAuthed = (props) => {
   const { Fonts, Layout, Images } = useTheme();
@@ -196,21 +199,27 @@ const SidebarUnAuthed = (props) => {
   };
 
   const logOut = async () => {
-    const idToken = await AsyncStorage.getItem("idToken");
-    console.log("idTokenfromlogout", idToken);
-    const result = await logout(config, {
-      idToken: idToken,
-      postLogoutRedirectUrl: "examfactor://home",
-    });
-    console.log("logout result", result);
-    await AsyncStorage.removeItem("accessToken");
-    await AsyncStorage.removeItem("refreshToken");
-    await AsyncStorage.removeItem("idToken");
-    await AsyncStorage.removeItem("selectedGoals");
-    navigation.reset({
-      index: 0,
-      routes: [{ name: "Login" }],
-    });
+    try {
+      const idToken = await AsyncStorage.getItem("idToken");
+      console.log("idTokenfromlogout", idToken);
+      const result = await logout(config, {
+        idToken: idToken,
+        postLogoutRedirectUrl: "examfactor://home",
+      });
+      console.log("logout result", result);
+      webengage.user.logout();
+      await AsyncStorage.removeItem("accessToken");
+      await AsyncStorage.removeItem("refreshToken");
+      await AsyncStorage.removeItem("idToken");
+      await AsyncStorage.removeItem("selectedGoals");
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "Login" }],
+      });
+    } catch (err) {
+      console.log("logout error", err);
+      notifyMessage("Something went wrong while logging out");
+    }
   };
 
   return (
