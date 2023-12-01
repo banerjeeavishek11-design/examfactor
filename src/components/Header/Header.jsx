@@ -43,7 +43,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
             routes: [{ name: "Login" }],
           });
           await AsyncStorage.removeItem("accessToken");
-          notifyMessage("Token Expired");
+          notifyMessage("Login required");
         } else {
           notifyMessage("Something went wrong while fetching prices");
         }

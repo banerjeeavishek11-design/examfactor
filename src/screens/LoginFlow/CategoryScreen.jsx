@@ -180,7 +180,7 @@ const CategoryScreen = () => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
-          notifyMessage("Token Expired");
+          notifyMessage("Login required");
         } else {
           notifyMessage("Something went wrong while fetching goals");
         }
@@ -216,7 +216,7 @@ const CategoryScreen = () => {
   //         routes: [{ name: "Login" }],
   //       });
   //       AsyncStorage.removeItem("accessToken");
-  //       notifyMessage("Token Expired");
+  //       notifyMessage("Login required");
   //     } else {
   //       notifyMessage("Something went wrong while saving your goal");
   //     }
@@ -245,7 +245,7 @@ const CategoryScreen = () => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
-          notifyMessage("Token Expired");
+          notifyMessage("Login required");
         } else {
           notifyMessage("Something went wrong while saving your goal");
         }

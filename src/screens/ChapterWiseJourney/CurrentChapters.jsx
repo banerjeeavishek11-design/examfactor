@@ -126,7 +126,7 @@ const CurrentChapters = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
-        notifyMessage("Token Expired");
+        notifyMessage("Login required");
       } else {
         notifyMessage("Something went wrong while fetching chapters details");
         navigation.goBack();
@@ -162,7 +162,7 @@ const CurrentChapters = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
-        notifyMessage("Token Expired");
+        notifyMessage("Login required");
       } else {
         notifyMessage(error.response.data.message);
       }

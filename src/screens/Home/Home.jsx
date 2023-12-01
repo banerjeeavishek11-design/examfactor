@@ -185,7 +185,7 @@ const Home = ({ route }) => {
               routes: [{ name: "Login" }],
             });
             AsyncStorage.removeItem("accessToken");
-            notifyMessage("Token Expired");
+            notifyMessage("Login required");
           } else {
             notifyMessage("Something went wrong while fetching coupon details");
           }
@@ -209,7 +209,7 @@ const Home = ({ route }) => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
-          notifyMessage("Token Expired");
+          notifyMessage("Login required");
         } else {
           notifyMessage("Something went wrong while fetching coupon details");
         }
@@ -237,7 +237,7 @@ const Home = ({ route }) => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
-          notifyMessage("Token Expired");
+          notifyMessage("Login required");
         } else {
           notifyMessage("Something went wrong while fetching coupon details");
         }
@@ -258,7 +258,7 @@ const Home = ({ route }) => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
-          notifyMessage("Token Expired");
+          notifyMessage("Login required");
         } else {
           notifyMessage("Something went wrong while fetching day streak");
         }
@@ -299,7 +299,7 @@ const Home = ({ route }) => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
-        notifyMessage("Token Expired");
+        notifyMessage("Login required");
       } else {
         notifyMessage("Something went wrong while fetching prices");
         setmakePaymentBottomSheetVisible(false);
@@ -399,10 +399,11 @@ const Home = ({ route }) => {
               />
               <View
                 style={{
-                  height: 35,
+                  minHeight: 35,
                   width: "90%",
                   justifyContent: "center",
                   alignItems: "flex-start",
+                  flexWrap: "wrap",
                 }}
               >
                 <Animated.Text
@@ -607,13 +608,13 @@ const Home = ({ route }) => {
               </View>
               <View style={[{ width: "32%" }]}>
                 <TouchableOpacity
-                  onPress={() =>
-                    navigation.navigate("Instructions", {
-                      scholarShipName: "Scholarship Test",
-                      assessmentId,
-                      productId: "",
-                    })
-                  }
+                // onPress={() =>
+                //   navigation.navigate("Instructions", {
+                //     scholarShipName: "Scholarship Test",
+                //     assessmentId,
+                //     productId: "",
+                //   })
+                // }
                 >
                   <PrimaryGradient styleProp={[styles.button]}>
                     <Text

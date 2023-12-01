@@ -327,7 +327,7 @@ const Questions = (props) => {
               routes: [{ name: "Login" }],
             });
             AsyncStorage.removeItem("accessToken");
-            notifyMessage("Token Expired");
+            notifyMessage("Login required");
           } else {
             notifyMessage("Something went wrong while finishing");
           }
@@ -567,39 +567,41 @@ const Questions = (props) => {
               ]}
             >
               {sectionQustions && questionContent?.length
-                ? questionContent.map((qcon, index) => (
-                    <View
-                      key={index}
-                      onLayout={(event) => handleContentLayout(event)}
-                      pointerEvents="none"
-                    >
-                      {qcon.contentType === "IMAGE" && (
-                        <Image
-                          source={{ uri: qcon.data }}
-                          style={{
-                            width: "100%",
-                            height: 215,
-                            borderRadius: 12,
-                            backgroundColor: "white",
-                            padding: 3,
-                            resizeMode: "contain",
-                          }}
-                        />
-                      )}
-                      {qcon.contentType === "TEXT" && (
-                        <View>
+                ? questionContent.map((qcon, index) => {
+                    const id =
+                      sectionQustions[currentQuestionIndex].id + "" + index;
+                    return (
+                      <View
+                        key={id}
+                        onLayout={(event) => handleContentLayout(event)}
+                        pointerEvents="none"
+                      >
+                        {qcon.contentType === "IMAGE" && (
+                          <Image
+                            source={{ uri: qcon.data }}
+                            style={{
+                              width: "100%",
+                              height: 215,
+                              borderRadius: 12,
+                              backgroundColor: "white",
+                              padding: 3,
+                              resizeMode: "contain",
+                            }}
+                          />
+                        )}
+                        {qcon.contentType === "TEXT" && (
                           <MathJax
                             mathJaxOptions={mmlOptions}
                             html={`<div>${qcon.data}</div>`}
                             style={[mathjaxStyles.mathjaxContainer]}
                           />
-                        </View>
-                      )}
-                      {qcon.contentType === "TABLE" && (
-                        <QuestionTable content={qcon.data} />
-                      )}
-                    </View>
-                  ))
+                        )}
+                        {qcon.contentType === "TABLE" && (
+                          <QuestionTable content={qcon.data} />
+                        )}
+                      </View>
+                    );
+                  })
                 : null}
 
               {sectionQustions &&

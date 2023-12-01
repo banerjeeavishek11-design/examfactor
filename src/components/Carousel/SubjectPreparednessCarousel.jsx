@@ -62,7 +62,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoader(false);
-        notifyMessage("Token Expired");
+        notifyMessage("Login required");
       } else {
         notifyMessage("Something went wrong while fetching subject progress");
       }

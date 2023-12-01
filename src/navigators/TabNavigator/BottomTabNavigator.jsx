@@ -7,7 +7,6 @@ import { useTheme } from "../../hooks";
 import { BackHandler, Alert } from "react-native";
 import WebEngage from "react-native-webengage";
 
-
 var webengage = new WebEngage();
 const Tab = createBottomTabNavigator();
 const S = StyleSheet.create({
@@ -32,7 +31,7 @@ const S = StyleSheet.create({
 
 const TabBar = (props) => {
   const { Layout, Images, Fonts } = useTheme();
-// console.log('props',props.state.routeNames)
+  // console.log('props',props.state.routeNames)
   return (
     <View style={S.container}>
       <TouchableOpacity
@@ -125,7 +124,12 @@ const TabBar = (props) => {
           ,
           { width: "30%" },
         ]}
-        onPress={() => props.navigation.jumpTo("AssessmentTab")}
+        onPress={() => {
+          webengage.track("test_button_clicked", {
+            test_button_clicked: "clicked",
+          });
+          props.navigation.jumpTo("AssessmentTab");
+        }}
       >
         <Image
           style={{

@@ -319,11 +319,11 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   chapter: {
-    width: 70,
+    width: 100,
     marginRight: 10,
   },
   topic: {
-    width: 70,
+    width: 100,
     marginRight: 10,
   },
   timeSpent: {

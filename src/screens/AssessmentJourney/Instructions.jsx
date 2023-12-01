@@ -74,11 +74,10 @@ const Instructions = ({ navigation }) => {
     userActivity(tabPath);
   }, []);
 
- 
   const getAssessmentInstructionById = async () => {
     let queryParams = {
       mode: "INSTRUCTION",
-    };  
+    };
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
       .then((res) => {
@@ -93,7 +92,7 @@ const Instructions = ({ navigation }) => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
-          notifyMessage("Token Expired");
+          notifyMessage("Login required");
         } else {
           notifyMessage("Something went wrong while fetching instruction");
         }

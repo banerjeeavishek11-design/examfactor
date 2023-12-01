@@ -114,7 +114,7 @@ const ProductInfositeAfterEnrolling = () => {
     });
   };
 
-  const goToReportScreen = (sessionId,) => {
+  const goToReportScreen = (sessionId) => {
     if (sessionId) {
       navigation.navigate("ReportScreen", {
         sessionId,
@@ -156,7 +156,7 @@ const ProductInfositeAfterEnrolling = () => {
             index: 0,
             routes: [{ name: "Login" }],
           });
-          notifyMessage("Token Expired");
+          notifyMessage("Login required");
         } else {
           notifyMessage("Something went wrong while fetching product details");
         }
@@ -228,11 +228,11 @@ const ProductInfositeAfterEnrolling = () => {
           mockDetails[i]?.assessmentsState[ele.assessmentId]
         ) {
           assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
-          console.log('assessmentState',assessmentState)
+          console.log("assessmentState", assessmentState);
         }
       }
-      if(assessmentState && assessmentState.state === "COMPLETED"){
-        ele.sesessionId = assessmentState.sessionId
+      if (assessmentState && assessmentState.state === "COMPLETED") {
+        ele.sesessionId = assessmentState.sessionId;
       }
       return assessmentState && assessmentState.state === "COMPLETED";
     }
