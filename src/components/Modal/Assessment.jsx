@@ -303,7 +303,10 @@ const Questions = (props) => {
         .then((res) => {
           setSubmitting(false);
           dispatch(storeAssessmentSubmitData(res.data));
-           AsyncStorage.setItem('assessmentSubmitData', JSON.stringify(res.data));
+          AsyncStorage.setItem(
+            "assessmentSubmitData",
+            JSON.stringify(res.data)
+          );
           console.log("assessmentSubmit", res.data);
           setRateUsBottomsheet(true);
           allSectionAnswers = [];
@@ -557,37 +560,41 @@ const Questions = (props) => {
               ]}
             >
               {sectionQustions && questionContent?.length
-                ? questionContent.map((qcon, index) => (
-                    <View
-                      key={index}
-                      onLayout={(event) => handleContentLayout(event)}
-                      pointerEvents="none"
-                    >
-                      {qcon.contentType === "IMAGE" && (
-                        <Image
-                          source={{ uri: qcon.data }}
-                          style={{
-                            width: "100%",
-                            height: 215,
-                            borderRadius: 12,
-                            backgroundColor: "white",
-                            padding: 3,
-                            resizeMode: "contain",
-                          }}
-                        />
-                      )}
-                      {qcon.contentType === "TEXT" && (
-                        <MathJax
-                          mathJaxOptions={mmlOptions}
-                          html={`<div>${qcon.data}</div>`}
-                          style={[mathjaxStyles.mathjaxContainer]}
-                        />
-                      )}
-                      {qcon.contentType === "TABLE" && (
-                        <QuestionTable content={qcon.data} />
-                      )}
-                    </View>
-                  ))
+                ? questionContent.map((qcon, index) => {
+                    const id =
+                      sectionQustions[currentQuestionIndex].id + "" + index;
+                    return (
+                      <View
+                        key={id}
+                        onLayout={(event) => handleContentLayout(event)}
+                        pointerEvents="none"
+                      >
+                        {qcon.contentType === "IMAGE" && (
+                          <Image
+                            source={{ uri: qcon.data }}
+                            style={{
+                              width: "100%",
+                              height: 215,
+                              borderRadius: 12,
+                              backgroundColor: "white",
+                              padding: 3,
+                              resizeMode: "contain",
+                            }}
+                          />
+                        )}
+                        {qcon.contentType === "TEXT" && (
+                          <MathJax
+                            mathJaxOptions={mmlOptions}
+                            html={`<div>${qcon.data}</div>`}
+                            style={[mathjaxStyles.mathjaxContainer]}
+                          />
+                        )}
+                        {qcon.contentType === "TABLE" && (
+                          <QuestionTable content={qcon.data} />
+                        )}
+                      </View>
+                    );
+                  })
                 : null}
 
               {sectionQustions &&
