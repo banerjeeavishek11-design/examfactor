@@ -5,6 +5,7 @@ import {
   // TouchableOpacity,
   Image,
   ScrollView,
+  ActivityIndicator
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { TouchableOpacity } from "react-native-gesture-handler";
@@ -38,8 +39,7 @@ const Solution = () => {
   const [sectionIndex, setSectionIndex] = useState(0);
   const [questionSolution, setQuestionsolution] = useState([]);
   const [scrollViewHeight, setScrollViewHeight] = useState(0);
-
-
+  const [isLoading, setIsLoading] = useState(true);
 
   const mmlOptions = {
     styles: {
@@ -59,19 +59,31 @@ const Solution = () => {
     },
   };
 
+ useEffect(() => {
+    // Simulate a 2-second loading delay
+    const loaderTimeout = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+
+    // Clear the timeout when the component unmounts or when loading is done
+    return () => clearTimeout(loaderTimeout);
+  }, []);
+
   const getSubmittedData = useSelector(
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
-  let allANswersAfterSubmit = getSubmittedData;
-console.log('allANswersAfterSubmit',allANswersAfterSubmit)
+  let allANswersAfterSubmit = getSubmittedData.sections[sectionIndex].answers;
+  console.log("allANswersAfterSubmit", allANswersAfterSubmit);
   const viewReportDetails = useSelector(
     (state) => state.viewReportData.viewReportContainer
   );
 
   console.log("viewReportDetailsfromsolution", viewReportDetails);
 
-  const [questions, setQuestions] = useState(viewReportDetails.sections[sectionIndex].questions);
+  const [questions, setQuestions] = useState(
+    viewReportDetails.sections[sectionIndex].questions
+  );
 
   const [buttons, setButtons] = useState([
     { id: 1, text: "All", active: true },
@@ -87,7 +99,6 @@ console.log('allANswersAfterSubmit',allANswersAfterSubmit)
       }))
     );
   };
-
 
   // const getTestQuestionsSolution = async () => {
   //   const accessToken = await AsyncStorage.getItem("accessToken");
@@ -211,309 +222,192 @@ console.log('allANswersAfterSubmit',allANswersAfterSubmit)
     return questionparts;
   };
 
-const filterData =  viewReportDetails.sections[sectionIndex].answers.filter((ele)=>ele.correct === true)
-console.log('filterData',filterData)
+  const filterData = viewReportDetails.sections[sectionIndex].answers.filter(
+    (ele) => ele.correct === true
+  );
+  console.log("filterData", filterData);
 
   const questionContent = allQuestionsContent();
   const questionsSolutions = allQuestionsSolutions();
   return (
     <View style={[Layout.container]}>
-      <ScrollView overScrollMode="never">
-        <View style={[Layout.paddingForFullScreen]}>
-          <View
-            style={[
-              Layout.display,
-              Layout.row,
-              Layout.justifyContentBetween,
-              Layout.alignItemsCenter,
-            ]}
-          >
-            <TouchableOpacity onPress={() => navigation.goBack()}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: "flex" },
-                ]}
-              >
-                <Image
-                  style={{
-                    width: 7,
-                    height: 11,
-                    tintColor: Colors.streakTextColor,
-                    top: -1,
-                  }}
-                  source={Images.header.backArrow}
-                  resizeMode={"contain"}
-                />
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: "10%" },
-                  ]}
-                >
-                  Solutions
-                </Text>
-              </View>
-            </TouchableOpacity>
-          </View>
-          <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-            <View style={[Layout.row, { marginTop: "1%" }]}>
-              {buttons.map((button, index) => (
-                <TouchableOpacity
-                  key={index}
-                  style={[styles.button, button.active && styles.activeButton]}
-                  onPress={() => {
-                    handleButtonPress(button.id);
-                  }}
-                >
-                  <Text
-                    style={[
-                      styles.buttonText,
-                      button.active && styles.activeButtonText,
-                    ]}
-                  >
-                    {button.text}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          </ScrollView>
-
-          <View
-            style={[
-              Layout.row,
-              Layout.justifyContentBetween,
-              Layout.alignItemsCenter,
-              { marginTop: "5%" },
-            ]}
-          >
-            <TouchableOpacity onPress={() => setQuestionGridBottomSheet(true)}>
-              <View style={[Layout.row]}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
-                    { color: "#27D4FA" },
-                  ]}
-                >
-                  {/* Section {getSubmittedData.sections[sectionIndex].sectionId} - */}
-                  Question {currentQuestionIndexFromSolution + 1}/
-                  {/* {getSubmittedData.sections[sectionIndex].questions.length} */}
-                </Text>
-                <FontAwesome
-                  name="angle-down"
-                  color={"#27D4FA"}
-                  size={20}
-                  style={{ marginLeft: "3%", top: "-2%" }}
-                />
-              </View>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              onPress={() => setbookmarkAndReportBottomSheet(true)}
-            >
-              <Entypo name="dots-three-vertical" color={"#FFFFFF"} size={20} />
-            </TouchableOpacity>
-          </View>
-          <View style={[Layout.row, { margin: 12, marginLeft: 0 }]}>
+      {isLoading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
+        </View>
+      ) : (
+        <ScrollView overScrollMode="never">
+          <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
+                Layout.display,
+                Layout.row,
+                Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                {
-                  width: "22%",
-                  height: 25,
-                  backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-                  borderRadius: 8,
-                  padding: 5,
-                },
               ]}
             >
+              <TouchableOpacity onPress={() => navigation.goBack()}>
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { display: "flex" },
+                  ]}
+                >
+                  <Image
+                    style={{
+                      width: 7,
+                      height: 11,
+                      tintColor: Colors.streakTextColor,
+                      top: -1,
+                    }}
+                    source={Images.header.backArrow}
+                    resizeMode={"contain"}
+                  />
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.streakTextColor, marginLeft: "10%" },
+                    ]}
+                  >
+                    Solutions
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            </View>
+            <ScrollView
+              horizontal={true}
+              showsHorizontalScrollIndicator={false}
+            >
+              <View style={[Layout.row, { marginTop: "1%" }]}>
+                {buttons.map((button, index) => (
+                  <TouchableOpacity
+                    key={index}
+                    style={[
+                      styles.button,
+                      button.active && styles.activeButton,
+                    ]}
+                    onPress={() => {
+                      handleButtonPress(button.id);
+                    }}
+                  >
+                    <Text
+                      style={[
+                        styles.buttonText,
+                        button.active && styles.activeButtonText,
+                      ]}
+                    >
+                      {button.text}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </ScrollView>
+
+            <View
+              style={[
+                Layout.row,
+                Layout.justifyContentBetween,
+                Layout.alignItemsCenter,
+                { marginTop: "5%" },
+              ]}
+            >
+              <TouchableOpacity
+                onPress={() => setQuestionGridBottomSheet(true)}
+              >
+                <View style={[Layout.row]}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightRegular,
+                      { color: "#27D4FA" },
+                    ]}
+                  >
+                    Section {getSubmittedData.sections[sectionIndex].sectionId}{" "}
+                    - Question {currentQuestionIndexFromSolution + 1}/
+                    {getSubmittedData.sections[sectionIndex].questions.length}
+                  </Text>
+                  <FontAwesome
+                    name="angle-down"
+                    color={"#27D4FA"}
+                    size={20}
+                    style={{ marginLeft: "3%", top: "-2%" }}
+                  />
+                </View>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={() => setbookmarkAndReportBottomSheet(true)}
+              >
+                <Entypo
+                  name="dots-three-vertical"
+                  color={"#FFFFFF"}
+                  size={20}
+                />
+              </TouchableOpacity>
+            </View>
+            <View style={[Layout.row, { margin: 12, marginLeft: 0 }]}>
+              <View
+                style={[
+                  Layout.alignItemsCenter,
+                  {
+                    width: "22%",
+                    height: 25,
+                    backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                    borderRadius: 8,
+                    padding: 5,
+                  },
+                ]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  + 5 marks
+                </Text>
+              </View>
+              <View
+                style={[
+                  Layout.alignItemsCenter,
+                  {
+                    width: "22%",
+                    height: 25,
+                    backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+                    borderRadius: 8,
+                    padding: 3,
+                    marginLeft: "2%",
+                  },
+                ]}
+              >
+                <Text style={{ color: "white" }}>- 1 marks</Text>
+              </View>
+            </View>
+
+            <View>
               <Text
                 style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
                   { color: Colors.white },
                 ]}
               >
-                + 4 marks
+                Choose the correct option
               </Text>
             </View>
-            <View
-              style={[
-                Layout.alignItemsCenter,
-                {
-                  width: "22%",
-                  height: 25,
-                  backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
-                  borderRadius: 8,
-                  padding: 3,
-                  marginLeft: "2%",
-                },
-              ]}
-            >
-              <Text style={{ color: "white" }}>- 1 marks</Text>
-            </View>
-          </View>
-
-          <View>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              Choose the correct option
-            </Text>
-          </View>
-          {viewReportDetails.sections[sectionIndex].questions &&
-            questionContent &&
-            questionContent.map((qcon, index) => (
-              <View
-                key={index}
-                onLayout={(event) => handleContentLayout(event)}
-              >
-                {qcon.startsWith("https:") ? (
-                  <Image
-                    source={{ uri: qcon }}
-                    style={{
-                      width: "100%",
-                      height: 215,
-                      borderRadius: 12,
-                      backgroundColor: "white",
-                      padding: 3,
-                    }}
-                  />
-                ) : (
-                  <MathJax
-                    mathJaxOptions={mmlOptions}
-                    html={`<div>${qcon}</div>`}
-                    style={[mathjaxStyles.mathjaxContainer]}
-                  />
-                )}
-              </View>
-            ))}
-
-          {viewReportDetails.sections[sectionIndex].questions &&
-            viewReportDetails.sections[sectionIndex].questions.length >
-              currentQuestionIndexFromSolution &&
-            viewReportDetails.sections[sectionIndex].questions[
-              currentQuestionIndexFromSolution
-            ].answerChoices.map((item, index) => {
-              const id =
-                item.id +
-                viewReportDetails.sections[sectionIndex].questions[
-                  currentQuestionIndexFromSolution
-                ].id;
-              return (
-                <View key={id}>
-                  <View
-                  // onPress={() => handleClick(item.id)}
-                  >
-                    <View
-                      style={[
-                        styles.SectionStyle,
-                        {
-                          borderColor: isCorrect(item)?.color,
-                        },
-                      ]}
-                    >
-                      <View style={[Layout.rowHCenter]}>
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            {
-                              color: Colors.white,
-                              // flex: 1,
-                              marginLeft: "5%",
-                              marginRight: 3,
-                            },
-                          ]}
-                        >
-                          {index === 0
-                            ? "A"
-                            : index === 1
-                            ? "B"
-                            : index === 2
-                            ? "C"
-                            : "D"}
-                        </Text>
-                        <View
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightSmall,
-                            {
-                              color: Colors.white,
-                              flex: 1,
-                              justifyContent: "center",
-                            },
-                          ]}
-                        >
-                          <MathJax
-                            mathJaxOptions={mmlOptions}
-                            html={`<div>${item.answerChoiceContents[0].data}</div>`}
-                            style={[mathjaxStyles.mathjaxContainer]}
-                          />
-                        </View>
-                      </View>
-                    </View>
-                  </View>
-                  <Text style={{ color: isCorrect(item)?.color }}>
-                    {isCorrect(item)?.text}
-                  </Text>
-                </View>
-              );
-            })}
-
-          <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              {
-                color: Colors.white,
-                marginTop: "5%",
-                opacity: Opacity.opacity,
-              },
-            ]}
-          >
-            SOLUTION
-          </Text>
-          {/* <View
-            style={[
-              Layout.fullWidth,
-              Layout.paddingForCard,
-              Layout.autoHeight,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                borderRadius: 14,
-                marginTop: "3%",
-              },
-            ]}
-          >
-           
-          </View> */}
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.paddingForCard,
-              Layout.autoHeight,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                borderRadius: 14,
-                marginTop: "3%",
-              },
-            ]}
-            pointerEvents="none"
-          >
-            {viewReportDetails.sections[sectionIndex].questions[
-              currentQuestionIndexFromSolution
-            ].solution &&
-              questionsSolutions &&
-              questionsSolutions.map((qcon, index) => (
-                <View key={index}>
+            {viewReportDetails.sections[sectionIndex].questions &&
+              questionContent &&
+              questionContent.map((qcon, index) => (
+                <View
+                  key={index}
+                  onLayout={(event) => handleContentLayout(event)}
+                >
                   {qcon.startsWith("https:") ? (
                     <Image
                       source={{ uri: qcon }}
@@ -534,22 +428,93 @@ console.log('filterData',filterData)
                   )}
                 </View>
               ))}
-          </View>
-          <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              {
-                color: Colors.white,
-                marginTop: "5%",
-                opacity: Opacity.opacity,
-              },
-            ]}
-          >
-            INSIGHTS
-          </Text>
 
-          <View
+            {viewReportDetails.sections[sectionIndex].questions &&
+              viewReportDetails.sections[sectionIndex].questions.length >
+                currentQuestionIndexFromSolution &&
+              viewReportDetails.sections[sectionIndex].questions[
+                currentQuestionIndexFromSolution
+              ].answerChoices.map((item, index) => {
+                const id =
+                  item.id +
+                  viewReportDetails.sections[sectionIndex].questions[
+                    currentQuestionIndexFromSolution
+                  ].id;
+                return (
+                  <View key={id}>
+                    <View
+                    // onPress={() => handleClick(item.id)}
+                    >
+                      <View
+                        style={[
+                          styles.SectionStyle,
+                          {
+                            borderColor: isCorrect(item)?.color,
+                          },
+                        ]}
+                      >
+                        <View style={[Layout.rowHCenter]}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              {
+                                color: Colors.white,
+                                // flex: 1,
+                                marginLeft: "5%",
+                                marginRight: 3,
+                              },
+                            ]}
+                          >
+                            {index === 0
+                              ? "A"
+                              : index === 1
+                              ? "B"
+                              : index === 2
+                              ? "C"
+                              : "D"}
+                          </Text>
+                          <View
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                flex: 1,
+                                justifyContent: "center",
+                              },
+                            ]}
+                          >
+                            <MathJax
+                              mathJaxOptions={mmlOptions}
+                              html={`<div>${item.answerChoiceContents[0].data}</div>`}
+                              style={[mathjaxStyles.mathjaxContainer]}
+                            />
+                          </View>
+                        </View>
+                      </View>
+                    </View>
+                    <Text style={{ color: isCorrect(item)?.color }}>
+                      {isCorrect(item)?.text}
+                    </Text>
+                  </View>
+                );
+              })}
+
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                {
+                  color: Colors.white,
+                  marginTop: "5%",
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              SOLUTION
+            </Text>
+            {/* <View
             style={[
               Layout.fullWidth,
               Layout.paddingForCard,
@@ -557,132 +522,201 @@ console.log('filterData',filterData)
               {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
-                marginTop: "5%",
+                marginTop: "3%",
               },
             ]}
           >
+           
+          </View> */}
             <View
               style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                Difficulty Level
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
+                Layout.fullWidth,
+                Layout.paddingForCard,
+                Layout.autoHeight,
                 {
-                  viewReportDetails.sections[sectionIndex].answers[
-                    currentQuestionIndexFromSolution
-                  ]?.dificullty
-                }
-              </Text>
+                  backgroundColor: Colors.CardBackgroundColor,
+                  borderRadius: 14,
+                  marginTop: "3%",
+                },
+              ]}
+              pointerEvents="none"
+            >
+              {viewReportDetails.sections[sectionIndex].questions[
+                currentQuestionIndexFromSolution
+              ].solution &&
+                questionsSolutions &&
+                questionsSolutions.map((qcon, index) => (
+                  <View key={index}>
+                    {qcon.startsWith("https:") ? (
+                      <Image
+                        source={{ uri: qcon }}
+                        style={{
+                          width: "100%",
+                          height: 215,
+                          borderRadius: 12,
+                          backgroundColor: "white",
+                          padding: 3,
+                        }}
+                      />
+                    ) : (
+                      <MathJax
+                        mathJaxOptions={mmlOptions}
+                        html={`<div>${qcon}</div>`}
+                        style={[mathjaxStyles.mathjaxContainer]}
+                      />
+                    )}
+                  </View>
+                ))}
             </View>
-            <Divider style={{ marginTop: "4%" }} />
-            <View
+            <Text
               style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { marginTop: "4%" },
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                {
+                  color: Colors.white,
+                  marginTop: "5%",
+                  opacity: Opacity.opacity,
+                },
               ]}
             >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                User attempted
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                {/* {viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution]?.dificullty } */}{" "}
-                1
-              </Text>
-            </View>
-            <Divider style={{ marginTop: "4%" }} />
+              INSIGHTS
+            </Text>
+
             <View
               style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { marginTop: "4%" },
+                Layout.fullWidth,
+                Layout.paddingForCard,
+                Layout.autoHeight,
+                {
+                  backgroundColor: Colors.CardBackgroundColor,
+                  borderRadius: 14,
+                  marginTop: "5%",
+                },
               ]}
             >
-              <Text
+              <View
                 style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
                 ]}
               >
-                Got it right
-              </Text>
-              <Text
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Difficulty Level
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  {
+                    viewReportDetails.sections[sectionIndex].answers[
+                      currentQuestionIndexFromSolution
+                    ]?.dificullty
+                  }
+                </Text>
+              </View>
+              <Divider style={{ marginTop: "4%" }} />
+              <View
                 style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: "4%" },
                 ]}
               >
-                20%
-              </Text>
-            </View>
-            <Divider style={{ marginTop: "4%" }} />
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { marginTop: "4%" },
-              ]}
-            >
-              <Text
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  User attempted
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  {/* {viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution]?.dificullty } */}{" "}
+                  1
+                </Text>
+              </View>
+              <Divider style={{ marginTop: "4%" }} />
+              <View
                 style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: "4%" },
                 ]}
               >
-                Time spent
-              </Text>
-              <Text
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Got it right
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  20%
+                </Text>
+              </View>
+              <Divider style={{ marginTop: "4%" }} />
+              <View
                 style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, opacity: Opacity.opacity },
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
+                  { marginTop: "4%" },
                 ]}
               >
-                2 secs
-              </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Time spent
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  2 secs
+                </Text>
+              </View>
             </View>
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      )}
       {/* <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
         <View
           style={[
@@ -741,7 +775,7 @@ console.log('filterData',filterData)
       <QuestionGridBottomSheet
         questionGridBottomSheet={questionGridBottomSheet}
         setQuestionGridBottomSheet={setQuestionGridBottomSheet}
-        // allANswersAfterSubmit={allANswersAfterSubmit}
+        allANswersAfterSubmit={allANswersAfterSubmit}
         openFrom={"solution"}
         currentQuestionIndexFromSolution={currentQuestionIndexFromSolution}
         getCurrentQuestionIndex={getCurrentQuestionIndex}
@@ -810,5 +844,11 @@ const styles = StyleSheet.create({
     marginLeft: 0,
     borderWidth: 1,
     borderColor: "white",
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

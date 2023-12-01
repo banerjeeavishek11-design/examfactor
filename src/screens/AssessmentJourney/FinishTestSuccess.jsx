@@ -41,16 +41,40 @@ const FinishTestSuccess = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
+  // const goToReportScreen = async () => {
+  //       if (totalTime && timeSpentForEachQuestion) {
+  //         // navigation.navigate("ReportScreen", {
+  //         //   totalTime,
+  //         //   timeSpentForEachQuestion,  
+  //         // });
+  //         navigation.reset({
+  //           index: 0,
+  //           routes: [{ name: "ReportScreen", }],
+  //         });
+  //       } else {
+  //         navigation.navigate("ReportScreen");
+  //       }
+  // };
+
   const goToReportScreen = async () => {
-        if (totalTime && timeSpentForEachQuestion) {
-          navigation.navigate("ReportScreen", {
-            totalTime,
-            timeSpentForEachQuestion,
-          });
-        } else {
-          navigation.navigate("ReportScreen");
-        }
+    if (totalTime && timeSpentForEachQuestion) {
+      navigation.reset({
+        index: 0,
+        routes: [
+          {
+            name: "ReportScreen",
+            params: {
+              totalTime,
+              timeSpentForEachQuestion,
+            },
+          },
+        ],
+      });
+    } else {
+      navigation.navigate("ReportScreen");
+    }
   };
+
 
   return (
     <View style={[Layout.container, { flex: 1 }]}>
@@ -267,7 +291,13 @@ const FinishTestSuccess = () => {
                     width: width / 2 - 30,
                   },
                 ]}
-                onPress={() => navigation.navigate("HomeTab")}
+                onPress={() => 
+                  // navigation.navigate("HomeTab")
+                  navigation.reset({
+                    index: 0,
+                    routes: [{ name: "HomeTab" }],
+                  })
+                }
               >
                 <Text
                   style={[

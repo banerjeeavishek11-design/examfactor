@@ -222,10 +222,10 @@ const Instructions = ({ navigation }) => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 12,
-                  // maxHeight: 500,
+                  maxHeight: "80%",
+                  height:'auto',
                   marginTop: "3%",
                   paddingTop: 0,
-                  paddingBottom: "60%",
                 },
               ]}
             >

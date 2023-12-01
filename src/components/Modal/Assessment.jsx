@@ -73,6 +73,7 @@ const Questions = (props) => {
   const [timeSpentForEachQuestion, setTimeSpentForEachQuestion] = useState(0);
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   const [questionContent, setQuestionContent] = useState([]);
+  const [clearResponse, setClearResponse] = useState();
 
   const mmlOptions = {
     styles: {
@@ -209,8 +210,13 @@ const Questions = (props) => {
   };
 
   // OptionSelected
-  const handleClick = (id) => {
+  const handleClick = (id, clearResponse) => {
     setSelected(id);
+  };
+
+  const handleClearResponse = (answerClear) => {
+    setSelected(null);
+    setClearResponse(answerClear);
   };
 
   //answerBottonBorderColor
@@ -225,6 +231,7 @@ const Questions = (props) => {
   //saveQuestionsButton
   const saveAndNextQuestion = async (status, currentIndex) => {
     const updatedSectionQuestions = [...sectionQustions];
+    console.log("buttonClicked", status);
     updatedSectionQuestions[currentQuestionIndex].status = status;
     setSectionQuestions(updatedSectionQuestions);
     if (status === "MARK_FOR_REVIEW_AND_NEXT") {
@@ -267,11 +274,11 @@ const Questions = (props) => {
         );
       }
     }
-
     setClickedButton(status);
     setSelected(null);
     resetTimer();
   };
+
   //notAnsweredPropertyAdded
   const getSectionIndex = (index) => {
     if (
@@ -303,7 +310,10 @@ const Questions = (props) => {
         .then((res) => {
           setSubmitting(false);
           dispatch(storeAssessmentSubmitData(res.data));
-           AsyncStorage.setItem('assessmentSubmitData', JSON.stringify(res.data));
+          AsyncStorage.setItem(
+            "assessmentSubmitData",
+            JSON.stringify(res.data)
+          );
           console.log("assessmentSubmit", res.data);
           setRateUsBottomsheet(true);
           allSectionAnswers = [];
@@ -577,11 +587,13 @@ const Questions = (props) => {
                         />
                       )}
                       {qcon.contentType === "TEXT" && (
-                        <MathJax
-                          mathJaxOptions={mmlOptions}
-                          html={`<div>${qcon.data}</div>`}
-                          style={[mathjaxStyles.mathjaxContainer]}
-                        />
+                        <View>
+                          <MathJax
+                            mathJaxOptions={mmlOptions}
+                            html={`<div>${qcon.data}</div>`}
+                            style={[mathjaxStyles.mathjaxContainer]}
+                          />
+                        </View>
                       )}
                       {qcon.contentType === "TABLE" && (
                         <QuestionTable content={qcon.data} />
@@ -681,6 +693,49 @@ const Questions = (props) => {
           </ScrollView>
         </>
       )}
+      <View>
+        <FinishAssessmentBottomSheet
+          finishAssessmentBottomSheet={finishAssessmentBottomSheet}
+          setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
+          goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
+          sectionQustions={sectionQustions}
+          sectionId={sectionId}
+          answers={answers}
+          assessmentId={assessmentId}
+          productId={productId}
+          setSubmittedManually={setSubmittedManually}
+          setSubmitting={setSubmitting}
+          submitting={submitting}
+        />
+        <ExperienceBottomSheet
+          setRateUsBottomsheet={setRateUsBottomsheet}
+          rateUsBottomSheet={rateUsBottomSheet}
+          assessmentId={assessmentId}
+          type={"ASSESSMENT"}
+          totalTime={totalTime}
+          timeSpentForEachQuestion={timeSpentForEachQuestion}
+          scholarShipName={scholarShipName}
+        />
+        <QuestionGridBottomSheet
+          questionGridBottomSheet={questionGridBottomSheet}
+          setQuestionGridBottomSheet={setQuestionGridBottomSheet}
+          sectionQustions={sectionQustions}
+          currentQuestionIndex={currentQuestionIndex}
+          getSectionIndex={getSectionIndex}
+          openFrom={"assessment"}
+          assessmentInstruction={assessmentInstruction}
+          scholarShipName={scholarShipName}
+        />
+        <BookmarkAndReportBottomSheet
+          bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
+          setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
+          visible={visible}
+          setVisible={setVisible}
+          questionIdForReportQuestion={questionIdForReportQuestion}
+          type={"ASSESSMENT"}
+          assessmentId={assessmentId}
+        />
+      </View>
       <View style={{ position: "absolute", bottom: 0, left: 0, right: 0 }}>
         {isLoading ? (
           <View style={styles.loader}>
@@ -786,7 +841,8 @@ const Questions = (props) => {
                     },
                   ]}
                   disabled={!isCheckAnswerEnabled()}
-                  onPress={() => handleClick("")}
+                  // onPress={() => handleClick("clearResponse")}
+                  onPress={() => handleClearResponse("answerClear")}
                 >
                   <Text
                     style={[
@@ -830,49 +886,6 @@ const Questions = (props) => {
             </View>
           </View>
         )}
-      </View>
-      <View>
-        <FinishAssessmentBottomSheet
-          finishAssessmentBottomSheet={finishAssessmentBottomSheet}
-          setFinishAssessmentBottomSheet={setFinishAssessmentBottomSheet}
-          goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
-          sectionQustions={sectionQustions}
-          sectionId={sectionId}
-          answers={answers}
-          assessmentId={assessmentId}
-          productId={productId}
-          setSubmittedManually={setSubmittedManually}
-          setSubmitting={setSubmitting}
-          submitting={submitting}
-        />
-        <ExperienceBottomSheet
-          setRateUsBottomsheet={setRateUsBottomsheet}
-          rateUsBottomSheet={rateUsBottomSheet}
-          assessmentId={assessmentId}
-          type={"ASSESSMENT"}
-          totalTime={totalTime}
-          timeSpentForEachQuestion={timeSpentForEachQuestion}
-          scholarShipName={scholarShipName}
-        />
-        <QuestionGridBottomSheet
-          questionGridBottomSheet={questionGridBottomSheet}
-          setQuestionGridBottomSheet={setQuestionGridBottomSheet}
-          sectionQustions={sectionQustions}
-          currentQuestionIndex={currentQuestionIndex}
-          getSectionIndex={getSectionIndex}
-          openFrom={"assessment"}
-          assessmentInstruction={assessmentInstruction}
-          scholarShipName={scholarShipName}
-        />
-        <BookmarkAndReportBottomSheet
-          bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
-          setbookmarkAndReportBottomSheet={setbookmarkAndReportBottomSheet}
-          visible={visible}
-          setVisible={setVisible}
-          questionIdForReportQuestion={questionIdForReportQuestion}
-          type={"ASSESSMENT"}
-          assessmentId={assessmentId}
-        />
       </View>
     </View>
   );

@@ -16,7 +16,11 @@ import { ScrollView } from "react-native-gesture-handler";
 import { CommonButton } from "../../theme";
 import Lock from "react-native-vector-icons/MaterialIcons";
 import Star from "react-native-vector-icons/FontAwesome";
-import { getProductsByProductId } from "../../services/productService";
+import {
+  getProductsByProductId,
+  getSylabusByProductId,
+} from "../../services/productService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import moment from "moment";
 import HTMLView from "react-native-htmlview";
 import Rightarrow from "react-native-vector-icons/AntDesign";
@@ -26,6 +30,8 @@ import { PrimaryGradient } from "../../components";
 import { useDispatch, useSelector } from "react-redux";
 import { setSelectedCoupon } from "../../store/coupons";
 import { userActivity } from "../../utils/userActivity";
+import RNFS from "react-native-fs";
+
 
 const buttons = {
   Frequently_Asked_Question: {
@@ -63,6 +69,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     { id: 2, text: "Completed", active: false },
     // { id: 3, text: "In evaluation", active: false },
   ]);
+  const [pdfUri, setPdfUri] = useState(null);
 
   const { productId } = route.params;
   const launchDate = moment(productInfo?.launchDate).format("LL");
@@ -125,6 +132,22 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     dispatch(setSelectedCoupon(null));
     navigation.navigate("PaynowAfterEnroll", { productId });
   };
+
+  // const downloadSyllabus = async () => {
+  //   const accessToken = await AsyncStorage.getItem("accessToken");
+  //   await getSylabusByProductId(accessToken, productId)
+  //     .then((res) => {
+  //       console.log("resFromDownloadSyllabus", res.data);
+  //       const pdfContentBase64 = res.data;
+  //       const pdfPath = `${RNFS.DocumentDirectoryPath}/temp.pdf`;
+  //       return RNFS.writeFile(pdfPath, pdfContentBase64, 'base64');
+  //     }).then(()=>{
+  //       setPdfUri({ uri: `file://${RNFS.DocumentDirectoryPath}/temp.pdf`, cache: true });
+  //     })
+  //     .catch((error) => {
+  //       console.log("errorFromDownloadSyllabus", error);
+  //     });
+  // };
 
   // const mockDetails = useSelector(
   //   (state) => state.purchasedProduct.purchasedProductContainer
@@ -218,11 +241,17 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             </View>
           </View>
           <ScrollView showsVerticalScrollIndicator={false}>
-            <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
+            <View
+              style={[
+                Layout.paddingForFullScreen,
+                { paddingTop: "0%", borderColor: "red", borderWidth: 1 },
+              ]}
+            >
               {productInfo?.imageUrl ? (
                 <Image
                   style={{
                     width: "100%",
+                    backgroundColor: "green",
                     height: 140,
                     borderRadius: 6,
                     marginTop: "0%",
@@ -358,6 +387,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       justifyContent: "center",
                     },
                   ]}
+                  // onPress={downloadSyllabus}
                 >
                   <Text
                     style={[
@@ -369,6 +399,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     Download Syllabus
                   </Text>
                 </TouchableOpacity>
+                {/* {pdfUri && <PDFView fadeInDuration={250.0} style={{ flex: 1 }} resource={pdfUri} />} */}
               </View>
 
               <View
@@ -581,10 +612,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 ]}
               >
                 {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
-                  <HTMLView
-                    value={productInfo?.faqs}
-                    stylesheet={htmlstyle}
-                  />
+                  <HTMLView value={productInfo?.faqs} stylesheet={htmlstyle} />
                 ) : (
                   <Text
                     style={[
@@ -752,8 +780,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     justifyContent: "center",
     alignItems: "center",
-    zIndex:5,
-    position:'relative'
+    zIndex: 5,
+    position: "relative",
   },
   badgeText: {
     fontSize: 12,

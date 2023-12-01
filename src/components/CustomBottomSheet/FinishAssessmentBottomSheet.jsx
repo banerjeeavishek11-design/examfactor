@@ -319,7 +319,7 @@ const FinishAssessmentBottomSheet = (props) => {
                         { color: Colors.white, opacity: Opacity.opacity },
                       ]}
                     >
-                      Marked & Answered
+                     Answered and marked for review
                     </Text>
                     <Text
                       style={[
