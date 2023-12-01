@@ -96,7 +96,7 @@ const Report = () => {
         </View>
       ) : (
         <ScrollView>
-          <View style={[Layout.paddingForFullScreen, { paddingBottom: "10%" }]}>
+          <View style={[{ paddingHorizontal: 5, paddingBottom: "10%" }]}>
             <View
               style={[
                 Layout.display,
@@ -491,7 +491,7 @@ const Report = () => {
                       </Text>
                       <View
                         style={{
-                          width: "70%",
+                          width: "65%",
                           height: 6,
                           borderRadius: 6,
                           backgroundColor: Colors.white,
@@ -499,7 +499,10 @@ const Report = () => {
                       >
                         <View
                           style={{
-                            width: reportDetailsData?.percentage + "%",
+                            width:
+                              reportDetailsData?.percentage < 0
+                                ? 0
+                                : reportDetailsData?.percentage + "%",
                             height: 6,
                             borderRadius: 6,
                             backgroundColor: Colors.correctAnswerColor,
@@ -542,7 +545,7 @@ const Report = () => {
                       </Text>
                       <View
                         style={{
-                          width: "70%",
+                          width: "65%",
                           height: 6,
                           borderRadius: 6,
                           backgroundColor: Colors.white,
@@ -610,7 +613,7 @@ const Report = () => {
                       </Text>
                       <View
                         style={{
-                          width: "70%",
+                          width: "65%",
                           height: 6,
                           borderRadius: 6,
                           backgroundColor: Colors.white,
@@ -618,7 +621,10 @@ const Report = () => {
                       >
                         <View
                           style={{
-                            width: reportDetailsData?.percentage + "%",
+                            width:
+                              reportDetailsData?.percentage < 0
+                                ? 0
+                                : reportDetailsData?.percentage + "%",
                             height: 6,
                             borderRadius: 6,
                             backgroundColor: Colors.correctAnswerColor,
@@ -661,7 +667,7 @@ const Report = () => {
                       </Text>
                       <View
                         style={{
-                          width: "70%",
+                          width: "65%",
                           height: 6,
                           borderRadius: 6,
                           backgroundColor: Colors.white,
@@ -729,7 +735,7 @@ const Report = () => {
                       </Text>
                       <View
                         style={{
-                          width: "70%",
+                          width: "65%",
                           height: 6,
                           borderRadius: 6,
                           backgroundColor: Colors.white,
@@ -783,7 +789,7 @@ const Report = () => {
                       </Text>
                       <View
                         style={{
-                          width: "70%",
+                          width: "65%",
                           height: 6,
                           borderRadius: 6,
                           backgroundColor: Colors.white,
