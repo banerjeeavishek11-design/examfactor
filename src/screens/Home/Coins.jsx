@@ -77,7 +77,7 @@ const Coins = () => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
-          notifyMessage("Token Expired");
+          notifyMessage("Login required");
         }
         setIsLoading(true);
       });

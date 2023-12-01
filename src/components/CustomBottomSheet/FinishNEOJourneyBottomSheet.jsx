@@ -87,7 +87,7 @@ const ReferandearnBottomsheet = (props) => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoader(false);
-        notifyMessage("Token Expired");
+        notifyMessage("Login required");
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();
@@ -116,7 +116,7 @@ const ReferandearnBottomsheet = (props) => {
         });
         AsyncStorage.removeItem("accessToken");
         setBtnLoader(false);
-        notifyMessage("Token Expired");
+        notifyMessage("Login required");
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();

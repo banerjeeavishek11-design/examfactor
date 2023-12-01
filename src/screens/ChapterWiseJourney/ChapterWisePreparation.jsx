@@ -93,7 +93,7 @@ const ChapterWisePreparation = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
-        notifyMessage("Token Expired");
+        notifyMessage("Login required");
       } else {
         notifyMessage("Something went wrong while fetching chapters");
         navigation.goBack();
@@ -131,7 +131,7 @@ const ChapterWisePreparation = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
-        notifyMessage("Token Expired");
+        notifyMessage("Login required");
       } else {
         notifyMessage("Something went wrong while fetching chapters");
         navigation.goBack();

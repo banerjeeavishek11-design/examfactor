@@ -201,7 +201,7 @@ const SubjectDetailsCarousel = ({ refresh }) => {
       })
       .catch((error) => {
         console.log("setSubjecCarouselData", error);
-        if (error.response.status === 401) {
+        if (error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
             routes: [{ name: "Login" }],
@@ -217,10 +217,11 @@ const SubjectDetailsCarousel = ({ refresh }) => {
       banner_name: item.carouselId,
       banner_url: item.carouselUrl,
     });
-    if (item.actionHref) {
-      navigation.navigate("AssessmentTab");
+    if (item.pageName) {
+      //Todo: create switch case for pageName
+      // navigation.navigate("AssessmentTab");
     } else {
-      Linking.openURL(item?.carouselUrl);
+      if (item?.pageUrl) Linking.openURL(item?.pageUrl);
     }
   };
 

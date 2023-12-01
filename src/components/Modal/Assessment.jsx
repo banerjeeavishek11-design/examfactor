@@ -320,7 +320,7 @@ const Questions = (props) => {
               routes: [{ name: "Login" }],
             });
             AsyncStorage.removeItem("accessToken");
-            notifyMessage("Token Expired");
+            notifyMessage("Login required");
           } else {
             notifyMessage("Something went wrong while finishing");
           }

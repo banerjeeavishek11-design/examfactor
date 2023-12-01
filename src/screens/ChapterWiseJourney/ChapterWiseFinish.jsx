@@ -69,7 +69,7 @@ const ChapterWiseFinish = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
-        notifyMessage("Token Expired");
+        notifyMessage("Login required");
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();

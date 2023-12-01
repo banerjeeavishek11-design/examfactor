@@ -142,7 +142,7 @@ const DiagnosticAssessment = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
-        notifyMessage("Token Expired");
+        notifyMessage("Login required");
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();
@@ -187,7 +187,7 @@ const DiagnosticAssessment = () => {
         });
         AsyncStorage.removeItem("accessToken");
         setBtnLoader(false);
-        notifyMessage("Token Expired");
+        notifyMessage("Login required");
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();
@@ -215,7 +215,7 @@ const DiagnosticAssessment = () => {
           routes: [{ name: "Login" }],
         });
         AsyncStorage.removeItem("accessToken");
-        notifyMessage("Token Expired");
+        notifyMessage("Login required");
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();

@@ -12,7 +12,7 @@ import React, { useState, useEffect } from "react";
 import { Divider, Badge, Provider, DataTable } from "react-native-paper";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
-import { useSelector,useDispatch } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { useNavigation } from "@react-navigation/native";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { useRoute } from "@react-navigation/native";
@@ -29,7 +29,7 @@ const Report = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const dispatch = useDispatch();
-  const {sessionId,totalTime} = route.params || {}
+  const { sessionId, totalTime } = route.params || {};
   const [isLoading, setIsLoading] = useState(true);
   const [reportDetailsData, setReportDetailsData] = useState();
 
@@ -62,7 +62,7 @@ const Report = () => {
             routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
-          notifyMessage("Token Expired");
+          notifyMessage("Login required");
         } else {
           notifyMessage("Something went wrong while submitting");
         }
