@@ -32,7 +32,6 @@ import { setSelectedCoupon } from "../../store/coupons";
 import { userActivity } from "../../utils/userActivity";
 import RNFS from "react-native-fs";
 
-
 const buttons = {
   Frequently_Asked_Question: {
     name: "Frequently asked questions",
@@ -241,12 +240,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             </View>
           </View>
           <ScrollView showsVerticalScrollIndicator={false}>
-            <View
-              style={[
-                Layout.paddingForFullScreen,
-                { paddingTop: "0%", borderColor: "red", borderWidth: 1 },
-              ]}
-            >
+            <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
               {productInfo?.imageUrl ? (
                 <Image
                   style={{

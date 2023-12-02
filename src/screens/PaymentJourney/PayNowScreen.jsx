@@ -42,20 +42,19 @@ const PayNowScreen = () => {
   useEffect(() => {
     let total = price;
     if (selectedCoupon && couponDiscount) {
-      total -= couponDiscount;
+      const temp = total - couponDiscount;
+      total = temp > 0 ? temp : 0;
     }
     if (isChecked && coinCount) {
-      total -= coinCount;
       if (coinCount > total) {
         setUsedCoin(total);
       } else {
         setUsedCoin(coinCount);
       }
+      const temp = total - coinCount;
+      total = temp > 0 ? temp : 0;
     } else {
       setUsedCoin(0);
-    }
-    if (total < 0) {
-      total = 0;
     }
     setTotalAmount(total);
   }, [isChecked, couponDiscount]);
