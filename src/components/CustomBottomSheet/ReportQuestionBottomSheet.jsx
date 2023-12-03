@@ -8,6 +8,7 @@ import {
   Text,
   Image,
   TextInput,
+  KeyboardAvoidingView,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -61,7 +62,7 @@ const ExperienceBottomSheet = (props) => {
         console.log("resultaftersubmit", res.data);
         setOpenQuestionReportBottomSheetVisible(false);
         setSelectedIssues([]);
-        setReportReviewBottomSheet(true)
+        setReportReviewBottomSheet(true);
       })
       .catch((error) => {
         console.log("errorFromQuestionReport", error);
@@ -102,141 +103,149 @@ const ExperienceBottomSheet = (props) => {
               </TouchableOpacity>
             </View>
 
-            <View>
-              <View style={{ marginTop: "5%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeRegular,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Please select the type of issue?
-                </Text>
-              </View>
-
-              <View style={{ marginTop: "8%" }}>
-                <View
-                  style={{
-                    flexDirection: "column",
-                  }}
-                >
-                  {Array.from(
-                    { length: Math.ceil(issuess.length / 2) },
-                    (_, rowIndex) => (
-                      <View
-                        key={rowIndex}
-                        style={{
-                          flexDirection: "row",
-                          justifyContent: "space-between",
-                          marginBottom: 10, // Adjust the margin as needed
-                        }}
-                      >
-                        {issuess
-                          .slice(rowIndex * 2, (rowIndex + 1) * 2)
-                          .map((ele, i) => (
-                            <TouchableOpacity
-                              key={i}
-                              style={{
-                                backgroundColor: Colors.CardBackgroundColor,
-                                width: "48%", // 48% to leave some space between buttons
-                                height: 36,
-                                display: "flex",
-                                justifyContent: "center",
-                                alignItems: "center",
-                                borderRadius: 4,
-                                borderWidth: selectedIssues.includes(ele.name)
-                                  ? 2
-                                  : 0,
-                                borderColor: Colors.buttonBackgroundColor,
-                              }}
-                              onPress={() => toggleSelection(ele.name)}
-                            >
-                              <Text
-                                style={[
-                                  Fonts.fontSizeTiny,
-                                  Fonts.fontWeightSmall,
-                                  Layout.textAlignCenter,
-                                  {
-                                    color: Colors.streakTextColor,
-                                  },
-                                ]}
-                              >
-                                {ele.name}
-                              </Text>
-                            </TouchableOpacity>
-                          ))}
-                      </View>
-                    )
-                  )}
-                </View>
-
-                <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    styles.inputField,
-                    { paddingHorizontal: 10, marginTop: "5%" },
-                  ]}
-                >
-                  <TextInput
+            <KeyboardAvoidingView
+              behavior={Platform.OS === "ios" ? "padding" : "height"}
+              enabled={true}
+            >
+              <View>
+                <View style={{ marginTop: "5%" }}>
+                  <Text
                     style={[
-                      Layout.fullWidth,
-                      Layout.justifyContentCenter,
-                      Fonts.textCenter,
-                      Fonts.fontSizeExtraSmall,
-                      {
-                        color: Colors.inputFieldTextColor,
-                        textAlign: "left",
-                        paddingLeft: "0%",
-                        top: ".6%",
-                      },
-                    ]}
-                    placeholder="Please brief describe the issue"
-                    placeholderTextColor="#94939B"
-                    multiline={true}
-                    value={comment}
-                    onChangeText={(text) => setComment(text)}
-                  />
-                </View>
-
-                <TouchableOpacity
-                  style={styles.buttonContainer}
-                  onPress={() =>
-                    submitReport({
-                      questionId: questionIdForReportQuestion,
-                      functionPoint: type,
-                      functionPointId: assessmentId,
-                      reportReasonType: selectedIssues,
-                      comment: comment,
-                    })
-                  }
-                  disabled={selectedIssues.length === 0}
-                >
-                  <PrimaryGradient
-                    styleProp={[
-                      styles.button,
-                      { opacity: selectedIssues.length === 0 ? 0.5 : 1 },
+                      Fonts.fontSizeRegular,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.white },
                     ]}
                   >
-                    <Text
+                    Please select the type of issue?
+                  </Text>
+                </View>
+
+                <View style={{ marginTop: "8%" }}>
+                  <View
+                    style={{
+                      flexDirection: "column",
+                    }}
+                  >
+                    {Array.from(
+                      { length: Math.ceil(issuess.length / 2) },
+                      (_, rowIndex) => (
+                        <View
+                          key={rowIndex}
+                          style={{
+                            flexDirection: "row",
+                            justifyContent: "space-between",
+                            marginBottom: 10, // Adjust the margin as needed
+                          }}
+                        >
+                          {issuess
+                            .slice(rowIndex * 2, (rowIndex + 1) * 2)
+                            .map((ele, i) => (
+                              <TouchableOpacity
+                                key={i}
+                                style={{
+                                  backgroundColor: Colors.CardBackgroundColor,
+                                  width: "48%", // 48% to leave some space between buttons
+                                  height: 36,
+                                  display: "flex",
+                                  justifyContent: "center",
+                                  alignItems: "center",
+                                  borderRadius: 4,
+                                  borderWidth: selectedIssues.includes(ele.name)
+                                    ? 2
+                                    : 0,
+                                  borderColor: Colors.buttonBackgroundColor,
+                                }}
+                                onPress={() => toggleSelection(ele.name)}
+                              >
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeTiny,
+                                    Fonts.fontWeightSmall,
+                                    Layout.textAlignCenter,
+                                    {
+                                      color: Colors.streakTextColor,
+                                    },
+                                  ]}
+                                >
+                                  {ele.name}
+                                </Text>
+                              </TouchableOpacity>
+                            ))}
+                        </View>
+                      )
+                    )}
+                  </View>
+
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.alignItemsCenter,
+                      styles.inputField,
+                      { paddingHorizontal: 10, marginTop: "5%" },
+                    ]}
+                  >
+                    <TextInput
                       style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.homeScreenSmallBtnText },
+                        Layout.fullWidth,
+                        Layout.justifyContentCenter,
+                        Fonts.textCenter,
+                        Fonts.fontSizeExtraSmall,
+                        {
+                          color: Colors.inputFieldTextColor,
+                          textAlign: "left",
+                          paddingLeft: "0%",
+                          top: ".6%",
+                        },
+                      ]}
+                      placeholder="Please brief describe the issue"
+                      placeholderTextColor="#94939B"
+                      multiline={true}
+                      value={comment}
+                      onChangeText={(text) => setComment(text)}
+                    />
+                  </View>
+
+                  <TouchableOpacity
+                    style={styles.buttonContainer}
+                    onPress={() =>
+                      submitReport({
+                        questionId: questionIdForReportQuestion,
+                        functionPoint: type,
+                        functionPointId: assessmentId,
+                        reportReasonType: selectedIssues,
+                        comment: comment,
+                      })
+                    }
+                    disabled={selectedIssues.length === 0}
+                  >
+                    <PrimaryGradient
+                      styleProp={[
+                        styles.button,
+                        { opacity: selectedIssues.length === 0 ? 0.5 : 1 },
                       ]}
                     >
-                      SUBMIT
-                    </Text>
-                  </PrimaryGradient>
-                </TouchableOpacity>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                        SUBMIT
+                      </Text>
+                    </PrimaryGradient>
+                  </TouchableOpacity>
+                </View>
               </View>
-            </View>
+            </KeyboardAvoidingView>
           </View>
         </View>
       </Modal>
-      <ReportReviewBottomSheet reportReviewBottomSheet={reportReviewBottomSheet} setReportReviewBottomSheet={setReportReviewBottomSheet}/>
+      <ReportReviewBottomSheet
+        reportReviewBottomSheet={reportReviewBottomSheet}
+        setReportReviewBottomSheet={setReportReviewBottomSheet}
+      />
     </View>
   );
 };

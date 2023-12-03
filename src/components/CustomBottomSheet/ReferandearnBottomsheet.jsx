@@ -31,8 +31,8 @@ const ReferandearnBottomsheet = (props) => {
       setIsCodeCopied(false);
       Toast.show({
         type: "success",
-        text1: "Success",
-        text2: "Coupon Copied",
+        // text1: "Success",
+        text2: "Copied",
         position: "bottom",
       });
     }

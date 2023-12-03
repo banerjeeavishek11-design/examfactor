@@ -31,7 +31,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setSelectedCoupon } from "../../store/coupons";
 import { userActivity } from "../../utils/userActivity";
 import RNFS from "react-native-fs";
-
+import RNFetchBlob from "rn-fetch-blob";
 
 const buttons = {
   Frequently_Asked_Question: {
@@ -133,21 +133,26 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     navigation.navigate("PaynowAfterEnroll", { productId });
   };
 
-  // const downloadSyllabus = async () => {
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   await getSylabusByProductId(accessToken, productId)
-  //     .then((res) => {
-  //       console.log("resFromDownloadSyllabus", res.data);
-  //       const pdfContentBase64 = res.data;
-  //       const pdfPath = `${RNFS.DocumentDirectoryPath}/temp.pdf`;
-  //       return RNFS.writeFile(pdfPath, pdfContentBase64, 'base64');
-  //     }).then(()=>{
-  //       setPdfUri({ uri: `file://${RNFS.DocumentDirectoryPath}/temp.pdf`, cache: true });
-  //     })
-  //     .catch((error) => {
-  //       console.log("errorFromDownloadSyllabus", error);
-  //     });
-  // };
+
+  const downloadSyllabus = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const response = await getSylabusByProductId(accessToken, productId);
+      const pdfData = response.data;
+      const filePath = `${RNFetchBlob.fs.dirs.DownloadDir}/syllabus.pdf`;
+      console.log("filePath", filePath);
+      await RNFetchBlob.fs.writeFile(filePath, pdfData, "base64");
+      console.log("PDF downloaded successfully");
+    } catch (error) {
+      console.log("Error from downloadSyllabus", error);
+    }
+  };
+
+
+
+  
+
+
 
   // const mockDetails = useSelector(
   //   (state) => state.purchasedProduct.purchasedProductContainer
@@ -241,17 +246,11 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             </View>
           </View>
           <ScrollView showsVerticalScrollIndicator={false}>
-            <View
-              style={[
-                Layout.paddingForFullScreen,
-                { paddingTop: "0%", borderColor: "red", borderWidth: 1 },
-              ]}
-            >
+            <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
               {productInfo?.imageUrl ? (
                 <Image
                   style={{
                     width: "100%",
-                    backgroundColor: "green",
                     height: 140,
                     borderRadius: 6,
                     marginTop: "0%",
@@ -387,7 +386,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       justifyContent: "center",
                     },
                   ]}
-                  // onPress={downloadSyllabus}
+                  onPress={downloadSyllabus}
                 >
                   <Text
                     style={[
@@ -399,7 +398,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     Download Syllabus
                   </Text>
                 </TouchableOpacity>
-                {/* {pdfUri && <PDFView fadeInDuration={250.0} style={{ flex: 1 }} resource={pdfUri} />} */}
               </View>
 
               <View
@@ -637,13 +635,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
-            <View style={[Layout.rowCenter]}>
-              <View style={[Layout.rowCenter, { top: 1 }]}>
-                <Image
-                  style={{ width: 12, height: 12, right: 2 }}
-                  source={Images.header.coin}
-                  resizeMode={"contain"}
-                />
+            <View style={[Layout.rowHCenter]}>
+              <View style={[Layout.rowHCenter, {}]}>
                 {/* <View style={styles.overlay} /> */}
                 <Text
                   style={[
@@ -653,12 +646,18 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       color: Colors.white,
                       marginLeft: "2%",
                       marginRight: "4%",
+                      top:1
                       // textDecorationLine: 'line-through',
                     },
                   ]}
                 >
                   {Math.floor(productInfo?.totalPrice)}
                 </Text>
+                <Image
+                  style={{ width: 12, height: 12,left:2}}
+                  source={Images.header.coin}
+                  resizeMode={"contain"}
+                />
               </View>
               <Text
                 style={[
@@ -680,7 +679,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   Fonts.fontWeightSmall,
                   {
                     color: Colors.white,
-                    marginRight: "2%",
+                    marginRight: "3%",
                   },
                 ]}
               >
