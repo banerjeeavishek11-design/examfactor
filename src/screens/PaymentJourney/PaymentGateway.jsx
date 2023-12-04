@@ -55,7 +55,7 @@ export default PaymentGateway = () => {
               <form
               name="myFormPost"
               method="POST"
-              action="https://test.ccavenue.com/transaction/transaction.do?command=initiateTransaction"
+              action="${payment.formUrl}"
               style="
               height: 100%;
               display: flex;

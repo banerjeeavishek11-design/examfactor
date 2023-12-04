@@ -124,7 +124,7 @@ const PaynowAfterEnroll = () => {
       redeemCoin: usedCoin,
       redirectUrl: "examfactor://PaymentCompleted",
     };
-    console.log("saveOrdersAfterPay", orderDetails);
+    // console.log("saveOrdersAfterPay", orderDetails);
     await saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
         // savePurchasedProductAfterPay(accessToken, res.data.id);
