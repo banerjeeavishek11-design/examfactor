@@ -81,13 +81,13 @@ const ExperienceBottomSheet = (props) => {
         setSubmittedRating(res.data);
         console.log("res.data", res.data);
         if (type === "ASSESSMENT") {
-          navigation.navigate("FinishTestSuccess", {
+          navigation.replace("FinishTestSuccess", {
             totalTime,
             timeSpentForEachQuestion,
             scholarShipName,
           });
         } else {
-          navigation.navigate("ChapterWiseFinish", { subjectId });
+          navigation.replace("ChapterWiseFinish", { subjectId });
         }
         setRateUsBottomsheet(false);
       })

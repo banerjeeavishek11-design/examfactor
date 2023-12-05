@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Text,
   Image,
+  Clipboard,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -13,7 +14,6 @@ import AntDesign from "react-native-vector-icons/AntDesign";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getReferralDetails } from "../../services/studentService";
-import Clipboard from "@react-native-clipboard/clipboard";
 
 const ReferandearnBottomsheet = (props) => {
   const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } =
