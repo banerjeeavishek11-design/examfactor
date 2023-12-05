@@ -20,12 +20,12 @@ import { reportIndividualQuestions } from "../../services/reportQuestionService"
 import ReportReviewBottomSheet from "./ReportReviewBottomSheet";
 
 const issuesData = [
-  { name: "Question quality", isChecked: false },
-  { name: "Unclear solutions", isChecked: false },
-  { name: "Poor question visibility", isChecked: false },
-  { name: "Non-functioned buttons", isChecked: false },
-  { name: "High looking time", isChecked: false },
-  { name: "No change In question difficulty level", isChecked: false },
+  { name: "Question confusing", isChecked: false },
+  { name: "Invalid information", isChecked: false },
+  { name: "Out of syllabus", isChecked: false },
+  { name: "Wrong option", isChecked: false },
+  { name: "Solution insufficient/confusing", isChecked: false },
+  { name: "Solution incorrect", isChecked: false },
 ];
 
 const ExperienceBottomSheet = (props) => {
@@ -144,8 +144,9 @@ const ExperienceBottomSheet = (props) => {
                                 key={i}
                                 style={{
                                   backgroundColor: Colors.CardBackgroundColor,
-                                  width: "48%", // 48% to leave some space between buttons
-                                  height: 36,
+                                  width: "48%",
+                                  height: 40,
+                                  paddingTop: 2,
                                   display: "flex",
                                   justifyContent: "center",
                                   alignItems: "center",
@@ -163,7 +164,9 @@ const ExperienceBottomSheet = (props) => {
                                     Fonts.fontWeightSmall,
                                     Layout.textAlignCenter,
                                     {
-                                      color: Colors.streakTextColor,
+                                      color: selectedIssues.includes(ele.name)
+                                        ? Colors.buttonBackgroundColor
+                                        : "#7A7A82",
                                     },
                                   ]}
                                 >
@@ -195,11 +198,11 @@ const ExperienceBottomSheet = (props) => {
                           color: Colors.inputFieldTextColor,
                           textAlign: "left",
                           paddingLeft: "0%",
-                          top: ".6%",
+                          top: "-8%",
                         },
                       ]}
                       placeholder="Please brief describe the issue"
-                      placeholderTextColor="#94939B"
+                      placeholderTextColor="#7A7A82"
                       multiline={true}
                       value={comment}
                       onChangeText={(text) => setComment(text)}
@@ -262,6 +265,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
+    height: 450,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,
@@ -303,7 +307,7 @@ const styles = StyleSheet.create({
     marginTop: "5%",
   },
   inputField: {
-    height: 48,
+    height: 100,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.3)",
     borderRadius: 12,

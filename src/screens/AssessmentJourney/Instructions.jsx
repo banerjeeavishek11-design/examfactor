@@ -57,6 +57,7 @@ const customStyles = {
 const windowWidth = Dimensions.get("window").width;
 
 const Instructions = ({ navigation }) => {
+  console.log('navigation',navigation)
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
   const { assessmentId, assessmentName, productId, scholarShipName } =
@@ -112,7 +113,7 @@ const Instructions = ({ navigation }) => {
         apiParams
       );
       console.log("res", res.data);
-      navigation.navigate("Assessment", {
+      navigation.replace("Assessment", {
         assessmentDetails: res?.data,
         assessmentId,
         productId,

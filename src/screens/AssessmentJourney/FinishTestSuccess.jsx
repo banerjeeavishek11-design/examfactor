@@ -45,7 +45,7 @@ const FinishTestSuccess = () => {
   //       if (totalTime && timeSpentForEachQuestion) {
   //         // navigation.navigate("ReportScreen", {
   //         //   totalTime,
-  //         //   timeSpentForEachQuestion,  
+  //         //   timeSpentForEachQuestion,
   //         // });
   //         navigation.reset({
   //           index: 0,
@@ -58,23 +58,14 @@ const FinishTestSuccess = () => {
 
   const goToReportScreen = async () => {
     if (totalTime && timeSpentForEachQuestion) {
-      navigation.reset({
-        index: 0,
-        routes: [
-          {
-            name: "ReportScreen",
-            params: {
-              totalTime,
-              timeSpentForEachQuestion,
-            },
-          },
-        ],
+      navigation.navigate("ReportScreen", {
+        totalTime,
+        timeSpentForEachQuestion,
       });
     } else {
       navigation.navigate("ReportScreen");
     }
   };
-
 
   return (
     <View style={[Layout.container, { flex: 1 }]}>
@@ -291,7 +282,7 @@ const FinishTestSuccess = () => {
                     width: width / 2 - 30,
                   },
                 ]}
-                onPress={() => 
+                onPress={() =>
                   // navigation.navigate("HomeTab")
                   navigation.reset({
                     index: 0,
