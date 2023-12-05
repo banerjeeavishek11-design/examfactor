@@ -370,20 +370,19 @@ const Coins = () => {
                       <View
                         style={[
                           Layout.display,
-                          Layout.row,
-                          Layout.alignItemsCenter,
+                          Layout.rowHCenter,
                         ]}
                       >
                         <Image
-                          style={{ width: 18, height: 18 }}
-                          source={Images.header.coin}
+                          style={{ width: 15, height: 15 }}
+                          source={Images.coin.coinIcon}
                           resizeMode={"contain"}
                         />
                         <Text
                           style={[
-                            Fonts.fontSizeSmall,
-                            Fonts.fontWeightSmall,
-                            { marginLeft: "5%" },
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightTiny,
+                            { marginLeft: "5%",color:'#000000',},
                           ]}
                         >
                           {getCoinScreenDetails?.currentCoins}
@@ -837,7 +836,7 @@ const styles = StyleSheet.create({
     height: 0,
     backgroundColor: "transparent",
     borderStyle: "solid",
-    borderTopWidth: 11,
+    borderTopWidth: 15,
     borderRightWidth: 11,
     borderBottomWidth: 0,
     borderLeftWidth: 11,

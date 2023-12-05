@@ -399,7 +399,7 @@ const Home = ({ route }) => {
               />
               <View
                 style={{
-                  minHeight: 35,
+                  minHeight: 40,
                   width: "90%",
                   justifyContent: "center",
                   alignItems: "flex-start",

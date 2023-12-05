@@ -40,7 +40,8 @@ export default function ({}: ThemeVariables) {
     },
     coin:{
        coninreceived:require('./assets/images/coinincrease.png'),
-       coinexpenditure:require('./assets/images/coindecrease.png')
+       coinexpenditure:require('./assets/images/coindecrease.png'),
+       coinIcon:require('./assets/images/coinIcon.png')
     },
     assessment: {
       seeAllArrow: require("./assets/images/seeallarrow.png"),
