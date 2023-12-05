@@ -192,7 +192,9 @@ const SubjectDetailsCarousel = ({ refresh }) => {
   useEffect(() => {
     if (subjectCarouselData.length) {
       intervalId = setInterval(() => {
-        setSelectedIndex((prev) => prev + 1);
+        setSelectedIndex((prev) =>
+          prev < subjectCarouselData.length ? prev + 1 : 0
+        );
       }, 5000);
     }
   }, [subjectCarouselData]);
