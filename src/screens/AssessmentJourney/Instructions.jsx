@@ -112,7 +112,7 @@ const Instructions = ({ navigation }) => {
         apiParams
       );
       console.log("res", res.data);
-      navigation.navigate("Assessment", {
+      navigation.replace("Assessment", {
         assessmentDetails: res?.data,
         assessmentId,
         productId,
@@ -222,7 +222,7 @@ const Instructions = ({ navigation }) => {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 12,
                   maxHeight: "80%",
-                  height:'auto',
+                  height: "auto",
                   marginTop: "3%",
                   paddingTop: 0,
                 },

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import {
   View,
-  Button,
   Modal,
   StyleSheet,
   TouchableOpacity,
@@ -13,9 +12,6 @@ import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
-import { notifyWarningMessage } from "../../utils/error-toast-API/";
-import Toast from "react-native-toast-message";
-import { toastConfig } from "../../utils/toast.config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getReferralDetails } from "../../services/studentService";
 
@@ -25,18 +21,6 @@ const ReferandearnBottomsheet = (props) => {
   const { Layout, Images, Fonts } = useTheme();
   const [isCodeCopied, setIsCodeCopied] = useState(false);
   const [referralDetails, setReferralDetails] = useState();
-
-  useEffect(() => {
-    if (isCodeCopied) {
-      setIsCodeCopied(false);
-      Toast.show({
-        type: "success",
-        // text1: "Success",
-        text2: "Copied",
-        position: "bottom",
-      });
-    }
-  }, [isCodeCopied]);
 
   useEffect(() => {
     getReferralDetailsData();
@@ -49,10 +33,6 @@ const ReferandearnBottomsheet = (props) => {
   const handleCopyCode = (code) => {
     Clipboard.setString(code);
     setIsCodeCopied(true);
-    setTimeout(() => {
-      setIsCodeCopied(false);
-    }, 3000);
-    console.log(code);
   };
 
   const getReferralDetailsData = async () => {
@@ -236,7 +216,7 @@ const ReferandearnBottomsheet = (props) => {
                         { color: Colors.homeScreenSmallBtnText },
                       ]}
                     >
-                      COPY CODE
+                      {isCodeCopied ? "COPIED" : "COPY CODE"}
                     </Text>
                   </PrimaryGradient>
                 </TouchableOpacity>
@@ -268,7 +248,6 @@ const ReferandearnBottomsheet = (props) => {
             </View> */}
           </View>
         </View>
-        <Toast config={toastConfig} />
       </Modal>
     </View>
   );

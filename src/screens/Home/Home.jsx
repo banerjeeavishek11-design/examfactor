@@ -8,9 +8,7 @@ import {
   Image,
   ImageBackground,
   Animated,
-  Easing,
   RefreshControl,
-  Alert,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -31,7 +29,6 @@ import {
 } from "../../components";
 import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import AntDesign from "react-native-vector-icons/AntDesign";
-import { offersDetails } from "./OffersCardDetails";
 import { useNavigation } from "@react-navigation/native";
 import { getCouponDetails } from "../../services/couponService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -39,19 +36,14 @@ import LinearGradient from "react-native-linear-gradient";
 import { getDayStreak } from "../../services/streakService";
 import { useSelector } from "react-redux";
 import { getProductsData } from "../../services/productService";
-import { subjectPreparednessList } from "../../services/subjectPreparednessService";
 import {
   notifyMessage,
   notifyWarningMessage,
 } from "../../utils/error-toast-API";
 import { getAssessmentsData } from "../../services/assessmentService";
-import {
-  getSocialProofText,
-  getUserActivity,
-} from "../../services/studentService";
+import { getSocialProofText } from "../../services/studentService";
 import WebEngage from "react-native-webengage";
-import { NavigationContainer, useIsFocused } from "@react-navigation/native";
-import { useRoute } from "@react-navigation/native";
+import { useIsFocused } from "@react-navigation/native";
 import { userActivity } from "../../utils/userActivity";
 
 var webengage = new WebEngage();
@@ -79,10 +71,10 @@ const Home = ({ route }) => {
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
   const [couponsDetails, setCouponsDetails] = useState([]);
+  const [text, setText] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [dayStreak, setDayStreak] = useState();
-  const fadeAnim = useState(new Animated.Value(0))[0];
-  const [socialProofText, setSocialProofText] = useState({});
+  const [socialProofText, setSocialProofText] = useState();
 
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
@@ -90,18 +82,6 @@ const Home = ({ route }) => {
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
-
-  const texts = [
-    `${
-      socialProofText?.questionAttempted || ""
-    } questions attempted in last 90 days`,
-    `${
-      socialProofText?.subscriptionPurchased || ""
-    } subscription sold in last 90 days`,
-    `${
-      socialProofText?.testAttempted || ""
-    } tests attempted by learners in last 90 days`,
-  ];
 
   const [refreshing, setRefreshing] = React.useState(false);
   const [planOptions, setPlansOptions] = useState([]);
@@ -150,8 +130,34 @@ const Home = ({ route }) => {
   }, []);
 
   useEffect(() => {
-    startTextAnimation();
-  }, []);
+    let intervalId;
+    if (text.length) {
+      intervalId = setInterval(() => {
+        setCurrentIndex((prevIndex) => (prevIndex + 1) % text.length);
+      }, 5000);
+    }
+    return () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
+    };
+  }, [text]);
+
+  useEffect(() => {
+    if (socialProofText) {
+      setText([
+        `${
+          socialProofText?.questionAttempted || ""
+        } questions attempted in last 90 days`,
+        `${
+          socialProofText?.subscriptionPurchased || ""
+        } subscription sold in last 90 days`,
+        `${
+          socialProofText?.testAttempted || ""
+        } tests attempted by learners in last 90 days`,
+      ]);
+    }
+  }, [socialProofText]);
 
   useEffect(() => {
     if (refreshing) {
@@ -314,19 +320,6 @@ const Home = ({ route }) => {
     }, 2000);
   }, []);
 
-  const startTextAnimation = () => {
-    Animated.timing(fadeAnim, {
-      toValue: 1,
-      duration: 2000,
-      easing: Easing.linear,
-      useNativeDriver: false,
-    }).start(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % texts.length);
-      fadeAnim.setValue(0);
-      startTextAnimation();
-    });
-  };
-
   const openCategoryBottomSheet = () => {
     setchangeYourCategoryBottomsheetVisible(true);
   };
@@ -380,23 +373,17 @@ const Home = ({ route }) => {
           <View>
             <NewStory refresh={refreshing} />
           </View>
-          <View
-            style={[
-              styles.memberTookTestCard,
-              Layout.fullWidth,
-              // Layout.paddingForCard,
-              {
-                paddingHorizontal: "4%",
-              },
-            ]}
-          >
-            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-              <Image
-                style={{ width: 30, height: 16 }}
-                c
-                source={Images.homeScreen.group}
-                resizeMode={"contain"}
-              />
+          {text.length ? (
+            <View
+              style={[
+                styles.memberTookTestCard,
+                Layout.fullWidth,
+                // Layout.paddingForCard,
+                {
+                  paddingHorizontal: "4%",
+                },
+              ]}
+            >
               <View
                 style={{
                   minHeight: 40,
@@ -406,22 +393,37 @@ const Home = ({ route }) => {
                   flexWrap: "wrap",
                 }}
               >
-                <Animated.Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    {
-                      color: Colors.memberTookTestTextColor,
-                      paddingLeft: "2%",
-                    },
-                  ]}
+                <Image
+                  style={{ width: 30, height: 16 }}
+                  c
+                  source={Images.homeScreen.group}
+                  resizeMode={"contain"}
+                />
+                <View
+                  style={{
+                    minHeight: 35,
+                    width: "90%",
+                    justifyContent: "center",
+                    alignItems: "flex-start",
+                    flexWrap: "wrap",
+                  }}
                 >
-                  {texts[currentIndex]}
-                </Animated.Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.memberTookTestTextColor,
+                        paddingLeft: "2%",
+                      },
+                    ]}
+                  >
+                    {text[currentIndex]}
+                  </Text>
+                </View>
               </View>
             </View>
-          </View>
-
+          ) : null}
           <View style={{ marginTop: "6%", alignItems: "center" }}>
             <SubjectDetailsCarousel refresh={refreshing} />
           </View>

@@ -142,7 +142,6 @@
 
 import {
   StyleSheet,
-  Text,
   View,
   Dimensions,
   FlatList,
@@ -164,11 +163,13 @@ const SPACING = 3;
 const ITEM_LENGTH = width * 0.92;
 const BORDER_RADIUS = 16;
 
+let intervalId;
+
 const SubjectDetailsCarousel = ({ refresh }) => {
   const navigation = useNavigation();
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
-  const isCarousel = React.useRef(null);
+  const flatListRef = React.useRef(null);
   const { Layout, Images, Fonts } = useTheme();
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
@@ -176,11 +177,40 @@ const SubjectDetailsCarousel = ({ refresh }) => {
 
   useEffect(() => {
     getCarouselList();
+
+    return () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
+    };
   }, []);
 
   useEffect(() => {
     if (refresh) getCarouselList();
   }, [refresh]);
+
+  useEffect(() => {
+    if (subjectCarouselData.length) {
+      intervalId = setInterval(() => {
+        setSelectedIndex((prev) =>
+          prev < subjectCarouselData.length ? prev + 1 : 0
+        );
+      }, 5000);
+    }
+  }, [subjectCarouselData]);
+
+  useEffect(() => {
+    if (flatListRef?.current) {
+      if (selectedIndex < subjectCarouselData.length) {
+        flatListRef.current.scrollToIndex({
+          animated: true,
+          index: selectedIndex,
+        });
+      } else {
+        flatListRef.current.scrollToIndex({ animated: true, index: 0 });
+      }
+    }
+  }, [selectedIndex]);
 
   let params = {
     page: 0,
@@ -197,6 +227,7 @@ const SubjectDetailsCarousel = ({ refresh }) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await carouselList(accessToken, params)
       .then((res) => {
+        console.log("banner carousel", subjectCarouselData);
         setSubjecCarouselData(res.data.content);
       })
       .catch((error) => {
@@ -227,65 +258,71 @@ const SubjectDetailsCarousel = ({ refresh }) => {
 
   return (
     <View style={styles.container}>
-      <FlatList
-        data={subjectCarouselData}
-        renderItem={({ item, index }) => {
-          return (
-            <View
-              style={{
-                width: ITEM_LENGTH,
-              }}
-            >
-              {item.imgMobile ? (
-                <TouchableOpacity
-                  style={styles.itemContent}
-                  onPress={() => bannerPress(item)}
-                  activeOpacity={1}
+      {subjectCarouselData.length ? (
+        <>
+          <FlatList
+            ref={flatListRef}
+            data={subjectCarouselData}
+            renderItem={({ item, index }) => {
+              return (
+                <View
+                  style={{
+                    width: ITEM_LENGTH,
+                  }}
                 >
-                  <Image
-                    source={{ uri: item.imgMobile }}
-                    style={styles.itemImage}
-                  />
-                </TouchableOpacity>
-              ) : null}
-            </View>
-          );
-        }}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        keyExtractor={(item) => `${item.carouselId}- ${Math.random()}`}
-        pagingEnabled
-        onMomentumScrollEnd={(event) => {
-          const newIndex = Math.round(
-            event.nativeEvent.contentOffset.x / ITEM_LENGTH
-          );
-          setSelectedIndex(newIndex);
-        }}
-      />
-      <View
-        style={[
-          Layout.row,
-          Layout.alignItemsCenter,
-          Layout.justifyContentCenter,
-          styles.pagination,
-        ]}
-      >
-        {subjectCarouselData.map((item, index) => {
-          return (
-            <View
-              key={index}
-              style={{
-                marginTop: 10,
-                width: selectedIndex == index ? 20 : 8,
-                height: selectedIndex == index ? 10 : 8,
-                borderRadius: selectedIndex == index ? 5 : 4,
-                backgroundColor: selectedIndex == index ? "#FFFFFF" : "gray",
-                marginLeft: 5,
-              }}
-            ></View>
-          );
-        })}
-      </View>
+                  {item.imgMobile ? (
+                    <TouchableOpacity
+                      style={styles.itemContent}
+                      onPress={() => bannerPress(item)}
+                      activeOpacity={1}
+                    >
+                      <Image
+                        source={{ uri: item.imgMobile }}
+                        style={styles.itemImage}
+                      />
+                    </TouchableOpacity>
+                  ) : null}
+                </View>
+              );
+            }}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(item) => `${item.carouselId}- ${Math.random()}`}
+            pagingEnabled
+            onMomentumScrollEnd={(event) => {
+              const newIndex = Math.round(
+                event.nativeEvent.contentOffset.x / ITEM_LENGTH
+              );
+              setSelectedIndex(newIndex);
+            }}
+          />
+          <View
+            style={[
+              Layout.row,
+              Layout.alignItemsCenter,
+              Layout.justifyContentCenter,
+              styles.pagination,
+            ]}
+          >
+            {subjectCarouselData.map((item, index) => {
+              return (
+                <View
+                  key={index}
+                  style={{
+                    marginTop: 10,
+                    width: selectedIndex == index ? 20 : 8,
+                    height: selectedIndex == index ? 10 : 8,
+                    borderRadius: selectedIndex == index ? 5 : 4,
+                    backgroundColor:
+                      selectedIndex == index ? "#FFFFFF" : "gray",
+                    marginLeft: 5,
+                  }}
+                ></View>
+              );
+            })}
+          </View>
+        </>
+      ) : null}
     </View>
   );
 };
