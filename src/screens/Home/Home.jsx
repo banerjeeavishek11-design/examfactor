@@ -373,7 +373,7 @@ const Home = ({ route }) => {
           <View>
             <NewStory refresh={refreshing} />
           </View>
-          {text.length ? (
+           {text.length ? (
             <View
               style={[
                 styles.memberTookTestCard,
@@ -385,23 +385,16 @@ const Home = ({ route }) => {
               ]}
             >
               <View
-                style={{
-                  minHeight: 40,
-                  width: "90%",
-                  justifyContent: "center",
-                  alignItems: "flex-start",
-                  flexWrap: "wrap",
-                }}
+                style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
               >
                 <Image
-                  style={{ width: 30, height: 16 }}
-                  c
+                  style={{ width: 46, height: 25 }}
                   source={Images.homeScreen.group}
                   resizeMode={"contain"}
                 />
                 <View
                   style={{
-                    minHeight: 35,
+                    minHeight: 40,
                     width: "90%",
                     justifyContent: "center",
                     alignItems: "flex-start",

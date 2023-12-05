@@ -556,6 +556,7 @@ const Solution = () => {
                           borderRadius: 12,
                           backgroundColor: "white",
                           padding: 3,
+                          resizeMode:'contain'
                         }}
                       />
                     ) : (

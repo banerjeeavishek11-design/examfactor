@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import {
   View,
   Button,
@@ -25,13 +25,19 @@ const starRatings = [
   { id: 5, selected: false },
 ];
 
-const issuesData = [
+const lessThanThreeStarOptions = [
   { name: "Question quality", isChecked: false },
   { name: "Unclear solutions", isChecked: false },
   { name: "Poor question visibility", isChecked: false },
   { name: "Non-functioned buttons", isChecked: false },
   { name: "High looking time", isChecked: false },
   { name: "No change In question difficulty level", isChecked: false },
+];
+const moreThanThreeStarOptions = [
+  { name: "Great question quality", isChecked: false },
+  { name: "Excellent solution quality", isChecked: false },
+  { name: "Easy to navigate", isChecked: false },
+  { name: "Navigation", isChecked: false },
 ];
 
 const ExperienceBottomSheet = (props) => {
@@ -49,17 +55,29 @@ const ExperienceBottomSheet = (props) => {
   const { Layout, Images, Fonts } = useTheme();
   const [selectedRating, setSelectedRating] = useState(0);
   const [submittedRating, setSubmittedRating] = useState(0);
-  const [issuess, setIssuess] = useState(issuesData);
+  const [lessThanThreeOptions, setLessThanThreeOptions] = useState(lessThanThreeStarOptions)
+  // const [moreThanThreeOptions, setMoreThanThreeOptions] = useState(moreThanThreeStarOptions)
   const [comment, setComment] = useState("");
   const [selectedIssues, setSelectedIssues] = useState([]);
 
+  useEffect(() => {
+    // Update optionsData based on the selectedRating
+    if (selectedRating >= 1 && selectedRating <= 3) {
+      // Display the first set of options
+      setLessThanThreeOptions(lessThanThreeStarOptions);
+    } else if (selectedRating >= 4 && selectedRating <= 5) {
+      // Display the second set of options
+      setLessThanThreeOptions(moreThanThreeStarOptions);
+    }
+  }, [selectedRating]);
+
+
+
+
   const handleStarPress = (ratingId) => {
     setSelectedRating(ratingId);
-  };
-
-  const handleSlideDown = () => {
-    setRateUsBottomsheet(false);
-    setSelectedRating(0);
+    // Reset selectedIssues when the star rating changes
+    setSelectedIssues([]);
   };
 
   const toggleSelection = (name) => {
@@ -168,7 +186,7 @@ const ExperienceBottomSheet = (props) => {
                     }}
                   >
                     {Array.from(
-                      { length: Math.ceil(issuess.length / 2) },
+                      { length: Math.ceil(lessThanThreeOptions.length / 2) },
                       (_, rowIndex) => (
                         <View
                           key={rowIndex}
@@ -178,7 +196,7 @@ const ExperienceBottomSheet = (props) => {
                             marginBottom: 10, // Adjust the margin as needed
                           }}
                         >
-                          {issuess
+                          {lessThanThreeOptions
                             .slice(rowIndex * 2, (rowIndex + 1) * 2)
                             .map((ele, i) => (
                               <TouchableOpacity
@@ -186,7 +204,7 @@ const ExperienceBottomSheet = (props) => {
                                 style={{
                                   backgroundColor: Colors.CardBackgroundColor,
                                   width: "48%", // 48% to leave some space between buttons
-                                  height: 36,
+                                  height: 42,
                                   display: "flex",
                                   justifyContent: "center",
                                   alignItems: "center",
@@ -204,7 +222,7 @@ const ExperienceBottomSheet = (props) => {
                                     Fonts.fontWeightSmall,
                                     Layout.textAlignCenter,
                                     {
-                                      color: Colors.streakTextColor,
+                                      color:selectedIssues.includes(ele.name)?Colors.buttonBackgroundColor:'#7A7A82',
                                     },
                                   ]}
                                 >
@@ -223,7 +241,7 @@ const ExperienceBottomSheet = (props) => {
                       Layout.row,
                       Layout.alignItemsCenter,
                       styles.inputField,
-                      { paddingHorizontal: 10, marginTop: "5%" },
+                      { paddingHorizontal: 10, marginTop: "5%",height:90 },
                     ]}
                   >
                     <TextInput
@@ -236,11 +254,11 @@ const ExperienceBottomSheet = (props) => {
                           color: Colors.inputFieldTextColor,
                           textAlign: "left",
                           paddingLeft: "0%",
-                          top: ".6%",
+                          top: "-6%",
                         },
                       ]}
                       placeholder="Add Comment"
-                      placeholderTextColor="#94939B"
+                      placeholderTextColor="#7A7A82"
                       multiline={true}
                       value={comment}
                       onChangeText={(text) => setComment(text)}
@@ -262,7 +280,7 @@ const ExperienceBottomSheet = (props) => {
                     <PrimaryGradient styleProp={[styles.button]}>
                       <Text
                         style={[
-                          Fonts.fontSizeTiny,
+                          Fonts.fontSizeRegular,
                           Fonts.fontWeightLarge,
                           { color: Colors.homeScreenSmallBtnText },
                         ]}
@@ -293,6 +311,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
+    // height:500,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,
@@ -328,7 +347,7 @@ const styles = StyleSheet.create({
   button: {
     padding: 10,
     paddingTop: 11,
-    width: "85%",
+    width: "100%",
     borderRadius: 9,
     alignItems: "center",
     marginTop: "5%",
@@ -337,7 +356,7 @@ const styles = StyleSheet.create({
     height: 48,
     borderWidth: 1,
     borderColor: "rgba(255, 255, 255, 0.3)",
-    borderRadius: 12,
+    borderRadius: 4,
   },
 });
 

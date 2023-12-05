@@ -69,10 +69,6 @@ const Report = () => {
       });
   };
 
-  const goToLandingAssessment = () => {
-    navigation.goBack();
-  };
-
   const goToChapterwisePreparationScreen = () => {
     navigation.navigate("ChapterwisePreparationScreen");
   };
@@ -109,7 +105,7 @@ const Report = () => {
                 Layout.alignItemsCenter,
               ]}
             >
-              <TouchableOpacity onPress={goToLandingAssessment}>
+              <TouchableOpacity onPress={()=>navigation.goBack()}>
                 <View
                   style={[
                     Layout.row,

@@ -58,18 +58,7 @@ const FinishTestSuccess = () => {
 
   const goToReportScreen = async () => {
     if (totalTime && timeSpentForEachQuestion) {
-      navigation.reset({
-        index: 0,
-        routes: [
-          {
-            name: "ReportScreen",
-            params: {
-              totalTime,
-              timeSpentForEachQuestion,
-            },
-          },
-        ],
-      });
+      navigation.navigate('ReportScreen',{totalTime,timeSpentForEachQuestion})
     } else {
       navigation.navigate("ReportScreen");
     }
