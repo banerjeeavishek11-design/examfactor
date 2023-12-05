@@ -385,13 +385,7 @@ const Home = ({ route }) => {
               ]}
             >
               <View
-                style={{
-                  minHeight: 40,
-                  width: "90%",
-                  justifyContent: "center",
-                  alignItems: "flex-start",
-                  flexWrap: "wrap",
-                }}
+                style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
               >
                 <Image
                   style={{ width: 30, height: 16 }}
