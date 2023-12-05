@@ -96,7 +96,11 @@ const Report = () => {
         </View>
       ) : (
         <ScrollView>
-          <View style={[{ paddingHorizontal: 5, paddingBottom: "10%" }]}>
+          <View
+            style={[
+              { paddingHorizontal: 5, paddingBottom: "10%", paddingTop: "4%" },
+            ]}
+          >
             <View
               style={[
                 Layout.display,
