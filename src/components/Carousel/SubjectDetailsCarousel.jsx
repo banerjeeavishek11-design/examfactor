@@ -163,11 +163,13 @@ const SPACING = 3;
 const ITEM_LENGTH = width * 0.92;
 const BORDER_RADIUS = 16;
 
+let intervalId;
+
 const SubjectDetailsCarousel = ({ refresh }) => {
   const navigation = useNavigation();
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
-  const isCarousel = React.useRef(null);
+  const flatListRef = React.useRef(null);
   const { Layout, Images, Fonts } = useTheme();
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
@@ -175,11 +177,38 @@ const SubjectDetailsCarousel = ({ refresh }) => {
 
   useEffect(() => {
     getCarouselList();
+
+    return () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
+    };
   }, []);
 
   useEffect(() => {
     if (refresh) getCarouselList();
   }, [refresh]);
+
+  useEffect(() => {
+    if (subjectCarouselData.length) {
+      intervalId = setInterval(() => {
+        setSelectedIndex((prev) => prev + 1);
+      }, 5000);
+    }
+  }, [subjectCarouselData]);
+
+  useEffect(() => {
+    if (flatListRef?.current) {
+      if (selectedIndex < subjectCarouselData.length) {
+        flatListRef.current.scrollToIndex({
+          animated: true,
+          index: selectedIndex,
+        });
+      } else {
+        flatListRef.current.scrollToIndex({ animated: true, index: 0 });
+      }
+    }
+  }, [selectedIndex]);
 
   let params = {
     page: 0,
@@ -230,6 +259,7 @@ const SubjectDetailsCarousel = ({ refresh }) => {
       {subjectCarouselData.length ? (
         <>
           <FlatList
+            ref={flatListRef}
             data={subjectCarouselData}
             renderItem={({ item, index }) => {
               return (
