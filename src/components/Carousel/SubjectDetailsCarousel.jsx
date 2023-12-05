@@ -142,7 +142,6 @@
 
 import {
   StyleSheet,
-  Text,
   View,
   Dimensions,
   FlatList,
@@ -197,6 +196,7 @@ const SubjectDetailsCarousel = ({ refresh }) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await carouselList(accessToken, params)
       .then((res) => {
+        console.log("banner carousel", subjectCarouselData);
         setSubjecCarouselData(res.data.content);
       })
       .catch((error) => {
@@ -227,65 +227,70 @@ const SubjectDetailsCarousel = ({ refresh }) => {
 
   return (
     <View style={styles.container}>
-      <FlatList
-        data={subjectCarouselData}
-        renderItem={({ item, index }) => {
-          return (
-            <View
-              style={{
-                width: ITEM_LENGTH,
-              }}
-            >
-              {item.imgMobile ? (
-                <TouchableOpacity
-                  style={styles.itemContent}
-                  onPress={() => bannerPress(item)}
-                  activeOpacity={1}
+      {subjectCarouselData.length ? (
+        <>
+          <FlatList
+            data={subjectCarouselData}
+            renderItem={({ item, index }) => {
+              return (
+                <View
+                  style={{
+                    width: ITEM_LENGTH,
+                  }}
                 >
-                  <Image
-                    source={{ uri: item.imgMobile }}
-                    style={styles.itemImage}
-                  />
-                </TouchableOpacity>
-              ) : null}
-            </View>
-          );
-        }}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        keyExtractor={(item) => `${item.carouselId}- ${Math.random()}`}
-        pagingEnabled
-        onMomentumScrollEnd={(event) => {
-          const newIndex = Math.round(
-            event.nativeEvent.contentOffset.x / ITEM_LENGTH
-          );
-          setSelectedIndex(newIndex);
-        }}
-      />
-      <View
-        style={[
-          Layout.row,
-          Layout.alignItemsCenter,
-          Layout.justifyContentCenter,
-          styles.pagination,
-        ]}
-      >
-        {subjectCarouselData.map((item, index) => {
-          return (
-            <View
-              key={index}
-              style={{
-                marginTop: 10,
-                width: selectedIndex == index ? 20 : 8,
-                height: selectedIndex == index ? 10 : 8,
-                borderRadius: selectedIndex == index ? 5 : 4,
-                backgroundColor: selectedIndex == index ? "#FFFFFF" : "gray",
-                marginLeft: 5,
-              }}
-            ></View>
-          );
-        })}
-      </View>
+                  {item.imgMobile ? (
+                    <TouchableOpacity
+                      style={styles.itemContent}
+                      onPress={() => bannerPress(item)}
+                      activeOpacity={1}
+                    >
+                      <Image
+                        source={{ uri: item.imgMobile }}
+                        style={styles.itemImage}
+                      />
+                    </TouchableOpacity>
+                  ) : null}
+                </View>
+              );
+            }}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(item) => `${item.carouselId}- ${Math.random()}`}
+            pagingEnabled
+            onMomentumScrollEnd={(event) => {
+              const newIndex = Math.round(
+                event.nativeEvent.contentOffset.x / ITEM_LENGTH
+              );
+              setSelectedIndex(newIndex);
+            }}
+          />
+          <View
+            style={[
+              Layout.row,
+              Layout.alignItemsCenter,
+              Layout.justifyContentCenter,
+              styles.pagination,
+            ]}
+          >
+            {subjectCarouselData.map((item, index) => {
+              return (
+                <View
+                  key={index}
+                  style={{
+                    marginTop: 10,
+                    width: selectedIndex == index ? 20 : 8,
+                    height: selectedIndex == index ? 10 : 8,
+                    borderRadius: selectedIndex == index ? 5 : 4,
+                    backgroundColor:
+                      selectedIndex == index ? "#FFFFFF" : "gray",
+                    marginLeft: 5,
+                  }}
+                ></View>
+              );
+            })}
+          </View>
+        </>
+      ) : null}
     </View>
   );
 };
