@@ -300,7 +300,7 @@ const Questions = (props) => {
 
   const goToFinishTestSuccessScreen = async () => {
     if (!submittedManually) {
-      // setSubmitting(true);
+      setIsLoading(true);
       const accessToken = await AsyncStorage.getItem("accessToken");
       allSectionAnswers.push(questionAfterAddProperty);
       let submitBody = {
@@ -315,9 +315,15 @@ const Questions = (props) => {
             JSON.stringify(res.data)
           );
           console.log("assessmentSubmit", res.data);
+          setFinishAssessmentBottomSheet(false);
+          setIsLoading(false);
           setRateUsBottomsheet(true);
           allSectionAnswers = [];
-          setFinishAssessmentBottomSheet(false);
+          // setTimeout(() => {
+          //   setIsLoading(false);
+          //   setRateUsBottomsheet(true);
+          //   allSectionAnswers = [];
+          // }, 2000);
         })
         .catch((error) => {
           setSubmitting(false);
