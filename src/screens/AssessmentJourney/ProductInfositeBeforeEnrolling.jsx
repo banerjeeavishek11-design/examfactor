@@ -35,6 +35,8 @@ import { userActivity } from "../../utils/userActivity";
 import RNFS from "react-native-fs";
 import RNFetchBlob from "rn-fetch-blob";
 import { host, productService } from "../../environment/Environment";
+import Toast from "react-native-toast-message";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const buttons = {
   Frequently_Asked_Question: {
@@ -127,6 +129,19 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
       //   console.log(linkedAssessmentData, "PRS");
       // }
     } catch (error) {
+      if (
+        (error.response && error.response.status === 401) ||
+        error.code === "invalid_grant"
+      ) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
+      } else {
+        notifyMessage("Something went wrong while fetching purchased product");
+      }
       console.log("productError", error);
     }
   };
@@ -185,9 +200,19 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
         RNFetchBlob.ios.previewDocument(filePath);
       }
       console.log("saved in ", pdfData.path());
+      Toast.show({
+        type: "success",
+        text1: "Syllabus downloaded",
+        position: "bottom",
+      });
       console.log("PDF downloaded successfully");
     } catch (error) {
       console.log("Error from downloadSyllabus", error);
+      Toast.show({
+        type: "error",
+        text1: "There is some issue while downloading the syllabus",
+        position: "bottom",
+      });
     }
   };
 
