@@ -7,6 +7,15 @@ import ApplicationNavigator from "./navigators/Application";
 import "./translations";
 import Toast from "react-native-toast-message";
 import { toastConfig } from "./utils/toast.config";
+import { decode, encode } from "base-64";
+
+if (!global.btoa) {
+  global.btoa = encode;
+}
+
+if (!global.atob) {
+  global.atob = decode;
+}
 
 const App = () => (
   <Provider store={store}>

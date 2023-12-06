@@ -20,14 +20,11 @@ export const getProductsByProductId = async (productId) => {
 };
 
 export const getSylabusByProductId = async (token, productId) => {
-  return await api.get(
-    `${productService}/v1/products/${productId}/syllabus`,
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-        Host: host,
-      },
-    }
-  );
+  return await api.get(`${productService}/v1/products/${productId}/syllabus`, {
+    headers: {
+      "Content-Type": "application/octet-stream",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  });
 };

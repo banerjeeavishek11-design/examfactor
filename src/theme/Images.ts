@@ -16,7 +16,7 @@ export default function ({}: ThemeVariables) {
       colors: require("./assets/images/colorswatch.png"),
       send: require("./assets/images/send.png"),
       translate: require("./assets/images/translate.png"),
-      reportReview:require('./assets/images/questionreported.png')
+      reportReview: require("./assets/images/questionreported.png"),
     },
     //TabBarIcon\\
     tabBar: {
@@ -38,10 +38,10 @@ export default function ({}: ThemeVariables) {
       user: require("./assets/images/user.png"),
       backArrow: require("./assets/images/headerback.png"),
     },
-    coin:{
-       coninreceived:require('./assets/images/coinincrease.png'),
-       coinexpenditure:require('./assets/images/coindecrease.png'),
-       coinIcon:require('./assets/images/coinIcon.png')
+    coin: {
+      coninreceived: require("./assets/images/coinincrease.png"),
+      coinexpenditure: require("./assets/images/coindecrease.png"),
+      coinIcon: require("./assets/images/coinIcon.png"),
     },
     assessment: {
       seeAllArrow: require("./assets/images/seeallarrow.png"),
@@ -81,7 +81,7 @@ export default function ({}: ThemeVariables) {
       finishFlag: require("../theme/assets/images/finish_flag.png"),
     },
     homeScreen: {
-      group: require("./assets/images/socialGroup.png"),
+      group: require("./assets/images/socialgroup.png"),
       smile: require("./assets/images/smile.png"),
       streak: require("./assets/images/streak.png"),
       backgroundStreak: require("./assets/images/backgroundstreak.png"),
@@ -109,10 +109,10 @@ export default function ({}: ThemeVariables) {
     },
     profile: {
       profileIcon: require("./assets/images/profileicon.png"),
-      bugsAnderror:require('./assets/images/bugsanderror.png'),
-      accessibility:require('./assets/images/accessibility.png'),
-      pricing:require('./assets/images/pricing.png'),
-      nps:require('./assets/images/nps.png'),
+      bugsAnderror: require("./assets/images/bugsanderror.png"),
+      accessibility: require("./assets/images/accessibility.png"),
+      pricing: require("./assets/images/pricing.png"),
+      nps: require("./assets/images/nps.png"),
       ratingUs: require("./assets/images/rateus.png"),
       supportUs: require("./assets/images/supportus.png"),
       appGuide: require("./assets/images/appguide.png"),
