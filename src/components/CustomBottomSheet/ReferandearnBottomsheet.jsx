@@ -27,6 +27,7 @@ const ReferandearnBottomsheet = (props) => {
   }, []);
 
   const handleSlideDown = () => {
+    setIsCodeCopied(false);
     setreferAndEarnBottomsheetVisible(false);
   };
 

@@ -5,6 +5,8 @@ import {
   Image,
   StatusBar,
   ActivityIndicator,
+  Platform,
+  PermissionsAndroid,
 } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useEffect, useState } from "react";
@@ -32,6 +34,9 @@ import { setSelectedCoupon } from "../../store/coupons";
 import { userActivity } from "../../utils/userActivity";
 import RNFS from "react-native-fs";
 import RNFetchBlob from "rn-fetch-blob";
+import { host, productService } from "../../environment/Environment";
+import Toast from "react-native-toast-message";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const buttons = {
   Frequently_Asked_Question: {
@@ -124,6 +129,19 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
       //   console.log(linkedAssessmentData, "PRS");
       // }
     } catch (error) {
+      if (
+        (error.response && error.response.status === 401) ||
+        error.code === "invalid_grant"
+      ) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
+      } else {
+        notifyMessage("Something went wrong while fetching purchased product");
+      }
       console.log("productError", error);
     }
   };
@@ -133,26 +151,70 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     navigation.navigate("PaynowAfterEnroll", { productId });
   };
 
+  const generateUniqueFilename = (filename) => {
+    const timestamp = new Date().getTime();
+    const extension = filename.split(".").pop();
+    return `${filename
+      .split(".")
+      .slice(0, -1)
+      .join(".")}_${timestamp}.${extension}`;
+  };
 
   const downloadSyllabus = async () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
+    const { dirs } = RNFetchBlob.fs;
+    const dirToSave =
+      Platform.OS == "ios" ? dirs.DocumentDir : dirs.DownloadDir;
+    const filename = productInfo.syllabusFileName
+      ? productInfo.syllabusFileName
+      : "file.pdf";
+    const uniqueFilename = generateUniqueFilename(filename);
+    console.log("unique filename", uniqueFilename);
     try {
-      const response = await getSylabusByProductId(accessToken, productId);
-      const pdfData = response.data;
-      const filePath = `${RNFetchBlob.fs.dirs.DownloadDir}/syllabus.pdf`;
-      console.log("filePath", filePath);
-      await RNFetchBlob.fs.writeFile(filePath, pdfData, "base64");
+      const pdfData = await RNFetchBlob.config({
+        fileCache: true,
+        ios: {
+          fileCache: true,
+          title: uniqueFilename,
+          path: `${dirToSave}/${uniqueFilename}`,
+          appendExt: "pdf",
+        },
+        addAndroidDownloads: {
+          useDownloadManager: true,
+          notification: true,
+          title: uniqueFilename,
+          mediaScannable: true,
+          mime: "application/pdf",
+          path: `${dirToSave}/${uniqueFilename}`,
+          appendExt: "pdf",
+        },
+      }).fetch("GET", `${productService}/v1/products/${productId}/syllabus`, {
+        "Content-Type": "application/octet-stream",
+        Authorization: `Bearer ${accessToken}`,
+        Host: host,
+      });
+      const filePath = `${dirToSave}/${uniqueFilename}`;
+      if (Platform.OS === "ios") {
+        await RNFetchBlob.fs.mv(pdfData.path(), filePath);
+        await RNFetchBlob.fs.writeFile(filePath, pdfData.data, "base64");
+        RNFetchBlob.ios.previewDocument(filePath);
+      }
+      console.log("saved in ", pdfData.path());
+      Toast.show({
+        type: "success",
+        text1: "Syllabus downloaded",
+        position: "bottom",
+      });
       console.log("PDF downloaded successfully");
     } catch (error) {
       console.log("Error from downloadSyllabus", error);
+      Toast.show({
+        type: "error",
+        text1: "There is some issue while downloading the syllabus",
+        position: "bottom",
+      });
     }
   };
-
-
-
-  
-
-
 
   // const mockDetails = useSelector(
   //   (state) => state.purchasedProduct.purchasedProductContainer
@@ -646,7 +708,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       color: Colors.white,
                       marginLeft: "2%",
                       marginRight: "4%",
-                      top:1
+                      top: 1,
                       // textDecorationLine: 'line-through',
                     },
                   ]}
@@ -654,7 +716,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   {Math.floor(productInfo?.totalPrice)}
                 </Text>
                 <Image
-                  style={{ width: 12, height: 12,left:2}}
+                  style={{ width: 12, height: 12, left: 2 }}
                   source={Images.header.coin}
                   resizeMode={"contain"}
                 />
