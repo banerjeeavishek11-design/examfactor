@@ -20,3 +20,33 @@ export const coinGetLevelByUsername = async (token, userName) => {
     },
   });
 };
+
+export const coinReceivedHistoryDetails = async(token)=>{
+  return await api.get(`${studentService}/v1/coin/logs`,{
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+    params:{
+      page: 0,
+      size: 10,
+      sort: "rowCreatedDate dsc"
+    }
+  })
+}
+
+export const coinExpenditureHistoryDetails = async(token)=>{
+  return await api.get(`${studentService}/v1/coin/subtract/logs`,{
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+    params:{
+      page: 0,
+      size: 10,
+      sort: "rowCreatedDate dsc"
+    }
+  })
+}

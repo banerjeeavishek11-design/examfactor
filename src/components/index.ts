@@ -13,6 +13,7 @@ export { default as EditProfileDetailsBottomSheet } from "./CustomBottomSheet/Ed
 export { default as EditAcademicDetailsBottomSheet } from "./CustomBottomSheet/EditAcademicDetailsBottomSheet";
 export { default as RateUsBotttomSheet } from "./CustomBottomSheet/RateUsBottomSheet";
 export { default as MakepaymentBottomSheet } from "./CustomBottomSheet/MakePaymentBottomSheet";
+export {default as CoinHistoryBottomSheet} from "./CustomBottomSheet/CoinHistoryBottomSheet";
 export { default as Circularprogressbar } from "./CircularProgressBar/Circularprogressbar";
 export { default as CurrentChapterWiseStepper } from "./Stepper/CurrentChapterWiseStepper";
 export { default as UnitProgressChapterStepper } from "./Stepper/UnitProgressChapterStepper";

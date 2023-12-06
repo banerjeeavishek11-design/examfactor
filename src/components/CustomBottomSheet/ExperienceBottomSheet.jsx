@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Button,
@@ -55,7 +55,9 @@ const ExperienceBottomSheet = (props) => {
   const { Layout, Images, Fonts } = useTheme();
   const [selectedRating, setSelectedRating] = useState(0);
   const [submittedRating, setSubmittedRating] = useState(0);
-  const [lessThanThreeOptions, setLessThanThreeOptions] = useState(lessThanThreeStarOptions)
+  const [lessThanThreeOptions, setLessThanThreeOptions] = useState(
+    lessThanThreeStarOptions
+  );
   // const [moreThanThreeOptions, setMoreThanThreeOptions] = useState(moreThanThreeStarOptions)
   const [comment, setComment] = useState("");
   const [selectedIssues, setSelectedIssues] = useState([]);
@@ -71,8 +73,9 @@ const ExperienceBottomSheet = (props) => {
     }
   }, [selectedRating]);
 
-
-
+  // const handleSlideDown = () => {
+  //   setRateUsBottomsheet(false);
+  // };
 
   const handleStarPress = (ratingId) => {
     setSelectedRating(ratingId);
@@ -135,15 +138,15 @@ const ExperienceBottomSheet = (props) => {
               style={{ position: "absolute", top: -35, left: "98%" }}
             >
               <AntDesign name="close" size={24} color="gray" />
-            </TouchableOpacity> */}
+            </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
                 style={styles.slideIndicator}
-                // onPress={handleSlideDown}
+                onPress={handleSlideDown}
               >
                 <Text>-</Text>
               </TouchableOpacity>
-            </View>
+            </View> */}
 
             <View>
               <View style={{ marginTop: "5%" }}>
@@ -177,7 +180,10 @@ const ExperienceBottomSheet = (props) => {
                   </TouchableOpacity>
                 ))}
               </View>
-
+              <View style={styles.row}>
+                <Text style={styles.text}>Not satisfied</Text>
+                <Text style={styles.text}>Great</Text>
+              </View>
               {selectedRating > 0 && (
                 <View style={{ marginTop: "8%" }}>
                   <View
@@ -222,7 +228,9 @@ const ExperienceBottomSheet = (props) => {
                                     Fonts.fontWeightSmall,
                                     Layout.textAlignCenter,
                                     {
-                                      color:selectedIssues.includes(ele.name)?Colors.buttonBackgroundColor:'#7A7A82',
+                                      color: selectedIssues.includes(ele.name)
+                                        ? Colors.buttonBackgroundColor
+                                        : "#7A7A82",
                                     },
                                   ]}
                                 >
@@ -241,7 +249,7 @@ const ExperienceBottomSheet = (props) => {
                       Layout.row,
                       Layout.alignItemsCenter,
                       styles.inputField,
-                      { paddingHorizontal: 10, marginTop: "5%",height:90 },
+                      { paddingHorizontal: 10, marginTop: "5%", height: 90 },
                     ]}
                   >
                     <TextInput

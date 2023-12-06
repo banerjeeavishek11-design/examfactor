@@ -26,6 +26,7 @@ import viewReportData from "./viewReportData";
 import coupon from "./coupons";
 import allSubscriptionPlan from "./allSubscriptionPlan";
 import profileDetails from "./profileDetails";
+import coinHistoryStore from "./coinHistoryStore";
 const reducers = combineReducers({
   theme,
   assessmentData,
@@ -40,6 +41,7 @@ const reducers = combineReducers({
   coupon,
   allSubscriptionPlan,
   profileDetails,
+  coinHistoryStore,
   [api.reducerPath]: api.reducer,
 });
 

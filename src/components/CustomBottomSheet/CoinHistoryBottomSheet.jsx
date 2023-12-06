@@ -1,0 +1,294 @@
+import {
+  StyleSheet,
+  Text,
+  View,
+  Modal,
+  TouchableOpacity,
+  Image,
+} from "react-native";
+import React, { useState } from "react";
+import { Colors } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useSelector } from "react-redux";
+import { useNavigation } from "@react-navigation/native";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import PrimaryGradient from "../LinearGradient/PrimaryGradient";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { RadioButton } from "react-native-paper";
+import {
+  coinReceivedHistoryDetails,
+  coinExpenditureHistoryDetails,
+} from "../../services/coinService";
+import { storeReceiveCoinHistoryDetails } from "../../store/coinHistoryStore";
+import { useDispatch } from "react-redux";
+
+const CoinHistoryBottomSheet = (props) => {
+  const {
+    setopenCoinHistoryBottomSheetVisible,
+    openCoinHistoryBottomSheetVisible,
+    selectedOption,
+    setSelectedOption,
+  } = props;
+  const { Layout, Images, Fonts } = useTheme();
+  const navigation = useNavigation();
+  const dispatch = useDispatch();
+
+  const handleSlideDown = () => {
+    setopenCoinHistoryBottomSheetVisible(false);
+  };
+
+  const handleOptionChange = (option) => {
+    setSelectedOption(option);
+  };
+
+  const handleApply = () => {
+    if (selectedOption === "Received") {
+      receiveCoins();
+    } else {
+      deductCoins()
+    }
+    setopenCoinHistoryBottomSheetVisible(false);
+  };
+
+  const receiveCoins = async () => {
+    try {
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      const response = await coinReceivedHistoryDetails(accessToken);
+      const coinReceivedHistoryData = response.data.content;
+      console.log();
+      // Save data to AsyncStorage
+      await AsyncStorage.setItem(
+        "coinReceivedHistoryData",
+        JSON.stringify(coinReceivedHistoryData)
+      );
+
+      // Dispatch to Redux store
+      dispatch(storeReceiveCoinHistoryDetails(response.data.content));
+    } catch (error) {
+      console.log("errorfromCoinReceiveHistory", error);
+      if (error.response && error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
+      }
+    }
+  };
+
+const deductCoins = async () => {
+    try {
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      const response = await coinExpenditureHistoryDetails(accessToken);
+      const coinExpensesHistoryData = response.data.content;
+      // Save data to AsyncStorage
+      await AsyncStorage.setItem(
+        "coinExpensesHistoryData",
+        JSON.stringify(coinExpensesHistoryData)
+      );
+
+      // Dispatch to Redux store
+    //   dispatch(storeReceiveCoinHistoryDetails(response.data.content));
+    } catch (error) {
+      console.log("errorfromCoinReceiveHistory", error);
+      if (error.response && error.response.status === 401) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
+      }
+    }
+  };
+
+
+
+  return (
+    <View style={styles.container}>
+      <Modal
+        visible={openCoinHistoryBottomSheetVisible}
+        animationType="slide"
+        transparent={true}
+      >
+        <View style={styles.modalContainer}>
+          <View
+            style={[
+              styles.bottomSheetContent,
+              Layout.paddingForCard,
+              { backgroundColor: Colors.bottomTabBackgroundColor },
+            ]}
+          >
+            <TouchableOpacity
+              onPress={handleSlideDown}
+              style={{ position: "absolute", top: -35, left: "98%" }}
+            >
+              <AntDesign name="close" size={24} color="gray" />
+            </TouchableOpacity>
+            <View style={styles.center}>
+              <TouchableOpacity
+                style={styles.slideIndicator}
+                onPress={handleSlideDown}
+              >
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
+              </TouchableOpacity>
+            </View>
+            <View style={[{ marginTop: "5%" }]}>
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
+                ]}
+              >
+                Coin History
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: "#E2E2E2", top: 2 },
+                ]}
+              >
+                Set your Priority
+              </Text>
+            </View>
+            <View
+              style={{
+                flex: 1,
+                justifyContent: "flex-end",
+                paddingBottom: "3%",
+                marginTop: "5%",
+              }}
+            >
+              <RadioButton.Group
+                onValueChange={(value) => handleOptionChange(value)}
+                value={selectedOption}
+              >
+                 {/* <View style={styles.radioButtonContainer2}>
+                  <RadioButton value="All" color="white" />
+                  <Text style={styles.radioButtonText}>All</Text>
+                </View> */}
+                <View style={styles.radioButtonContainer}>
+                  <RadioButton value="Received" color="white"/>
+                  <Text style={styles.radioButtonText}>Received</Text>
+                </View>
+                <View style={styles.radioButtonContainer1}>
+                  <RadioButton value="Expenditure" color="white" />
+                  <Text style={styles.radioButtonText}>Expenditure</Text>
+                </View>
+              </RadioButton.Group>
+
+              <TouchableOpacity
+                style={styles.buttonContainer}
+                onPress={handleApply}
+              >
+                <PrimaryGradient styleProp={[styles.button, Layout.rowHCenter]}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeRegular,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.homeScreenSmallBtnText },
+                    ]}
+                  >
+                    Apply
+                  </Text>
+                  <AntDesign name="arrowright" size={20} color="black" />
+                </PrimaryGradient>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+    </View>
+  );
+};
+
+export default CoinHistoryBottomSheet;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContainer: {
+    flex: 1,
+    justifyContent: "flex-end",
+    backgroundColor: "rgba(0, 0, 0, 0.9)",
+  },
+  bottomSheetContent: {
+    height: 350,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+    borderTopWidth: 2,
+    borderColor: Colors.textGray,
+  },
+  center: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  slideIndicator: {
+    width: 88,
+    height: 8,
+    backgroundColor: "#2F2B3A",
+    borderRadius: 20,
+    alignSelf: "center",
+  },
+  line: {
+    position: "absolute",
+    top: "70%",
+    left: 18,
+    right: 18,
+    borderBottomWidth: 1,
+    borderBottomColor: "white",
+  },
+
+  buttonContainer: {
+    width: "100%",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  button: {
+    padding: 10,
+    paddingTop: 11,
+    width: "85%",
+    borderRadius: 9,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: "5%",
+  },
+  radioButtonContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginRight: 20,
+    backgroundColor:'#22222F',
+    borderRadius:12,
+    height:52,
+    marginTop:5
+  },
+  radioButtonContainer1:{
+    flexDirection: "row",
+    alignItems: "center",
+    marginRight: 20,
+    backgroundColor:'#22222F',
+    borderRadius:12,
+    height:52,
+    marginTop:8
+  },
+  radioButtonContainer2:{
+    flexDirection: "row",
+    alignItems: "center",
+    marginRight: 20,
+    backgroundColor:'#22222F',
+    borderRadius:12,
+    height:52,
+    marginTop:8
+  },
+  radioButtonText: {
+    marginLeft: 8,
+    color: Colors.white,
+  },
+});

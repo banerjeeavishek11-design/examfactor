@@ -1,18 +1,82 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
-import React from "react";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  TouchableOpacity,
+  ActivityIndicator,
+} from "react-native";
+import React, { useEffect, useState } from "react";
 import { useTheme } from "../../hooks";
 import { Colors } from "../../theme/Variables";
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 import { ScrollView } from "react-native-gesture-handler";
 import AntDesign from "react-native-vector-icons/Feather";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { coinReceivedHistoryDetails } from "../../services/coinService";
+import { notifyMessage } from "../../utils/error-toast-API";
+import moment from "moment";
+import { CoinHistoryBottomSheet } from "../../components";
 
 const CoinhistoryScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
+  const [isLoading, setIsLoading] = useState(true);
+  const [
+    openCoinHistoryBottomSheetVisible,
+    setopenCoinHistoryBottomSheetVisible,
+  ] = useState(false);
+  const [selectedOption, setSelectedOption] = useState("Received");
+  const [coinHistoryData, setCoinHistoryData] = useState([]);
+  const [coinExpenditureHistoryData, setCoinExpenditureHistoryData] = useState(
+    []
+  );
+
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
+  const getReceiveCoinHistoryDetailsFromRedux = useSelector(
+    (state) => state.coinHistoryStore.coinContainer
+  );
+
+  useEffect(() => {
+    loadCoinHistoryData();
+    loadCoinExpenditureHistoryData();
+  }, []);
+
+  const loadCoinHistoryData = async () => {
+    try {
+      const coinReceivedStoredData = await AsyncStorage.getItem("coinReceivedHistoryData")
+      console.log('coinReceivedStoredData',coinReceivedStoredData)
+      if (coinReceivedStoredData) {
+        const parsedData = JSON.parse(coinReceivedStoredData);
+        setCoinHistoryData(parsedData);
+      }
+    } catch (error) {
+      console.error(
+        "Error loading coin history data from AsyncStorage:",
+        error
+      );
+    }
+  };
+
+  const loadCoinExpenditureHistoryData = async () => {
+    try {
+      const coinExpensesStoredData = await AsyncStorage.getItem("coinExpensesHistoryData");
+      console.log('coinExpensesStoredData',coinExpensesStoredData)
+      if (coinExpensesStoredData) {
+        const parsedData = JSON.parse(coinExpensesStoredData);
+        setCoinExpenditureHistoryData(parsedData);
+      }
+    } catch (error) {
+      console.error(
+        "Error loading coin history data from AsyncStorage:",
+        error
+      );
+    }
+  };
+
   return (
     <View style={[Layout.container]}>
       <View style={[Layout.paddingForFullScreen]}>
@@ -50,15 +114,23 @@ const CoinhistoryScreen = () => {
             </View>
           </TouchableOpacity>
         </View>
-        <View
-          style={[
-            Layout.row,
-            Layout.justifyContentBetween,
-            Layout.alignItemsCenter,
-            { display: "flex", marginTop: "4%", paddingBottom: "4%" },
-          ]}
-        >
-          <TouchableOpacity onPress={() => navigation.goBack()}>
+        {/* {isLoading ? (
+          <View style={styles.loader}>
+            <ActivityIndicator
+              size="large"
+              color={Colors.buttonBackgroundColor}
+            />
+          </View>
+        ) : ( */}
+        <>
+          <View
+            style={[
+              Layout.row,
+              Layout.justifyContentBetween,
+              Layout.alignItemsCenter,
+              { display: "flex", marginTop: "4%", paddingBottom: "4%" },
+            ]}
+          >
             <View
               style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
             >
@@ -80,218 +152,281 @@ const CoinhistoryScreen = () => {
                 {getCoinFromRedux}
               </Text>
             </View>
-          </TouchableOpacity>
-          <TouchableOpacity>
-            <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-              <Text
-                style={[
-                  Fonts.fontWeightTiny,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginRight: 5 },
-                ]}
-              >
-                ALL
-              </Text>
-              <Image
-                style={{
-                  width: 12,
-                  height: 12,
-                  top: -2,
-                  tintColor: Colors.streakTextColor,
-                }}
-                source={Images.assessment.downarrow}
-                resizeMode="contain"
-              />
-            </View>
-          </TouchableOpacity>
-        </View>
-        <ScrollView>
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.autoHeight,
-              Layout.paddingForCard,
-              {
-                backgroundColor: Colors.coinScreenCardColor,
-                marginTop: "5%",
-                borderRadius: 7,
-              },
-            ]}
-          >
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                // Layout.alignItemsCenter,
-                Layout.justifyContentBetween,
-              ]}
+            <TouchableOpacity
+              onPress={() => setopenCoinHistoryBottomSheetVisible(true)}
             >
               <View
-                style={[
-                  {
-                    width: "10%",
-                  },
-                ]}
+                style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
               >
-                <View
-                  style={{
-                    width: 60,
-                    height: 60,
-                    borderRadius: 100,
-                    justifyContent: "center",
-                    alignItems: "center",
-                    backgroundColor: "black",
-                  }}
+                <Text
+                  style={[
+                    Fonts.fontWeightTiny,
+                    Fonts.fontWeightLarge,
+                    { color:'#B6B6BB', marginRight: 5 },
+                  ]}
                 >
-                  <AntDesign name="plus-square" color={"green"} size={40} />
-                </View>
-              </View>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  { width: "80%", marginTop: "2%" },
-                ]}
-              >
-                <View style={{ marginLeft: "4%" }}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    Sign Up
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.streakTextColor,marginTop:'8%' },
-                    ]}
-                  >
-                    Received
-                  </Text>
-                </View>
-                <View>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white,textAlign:'right'},
-                    ]}
-                  >
-                    ₹ 150
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.streakTextColor,marginTop:'8%' },
-                    ]}
-                  >
-                    12 Oct 2013
-                  </Text>
-                </View>
-              </View>
-            </View>
-          </View>
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.autoHeight,
-              Layout.paddingForCard,
-              {
-                backgroundColor: Colors.coinScreenCardColor,
-                marginTop: "5%",
-                borderRadius: 7,
-              },
-            ]}
-          >
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                // Layout.alignItemsCenter,
-                Layout.justifyContentBetween,
-              ]}
-            >
-              <View
-                style={[
-                  {
-                    width: "10%",
-                  },
-                ]}
-              >
-                <View
+                  {selectedOption}
+                </Text>
+                <Image
                   style={{
-                    width: 60,
-                    height: 60,
-                    borderRadius: 100,
-                    justifyContent: "center",
-                    alignItems: "center",
-                    backgroundColor: "black",
+                    width: 12,
+                    height: 12,
+                    top: -2,
+                    tintColor: '#B6B6BB',
                   }}
-                >
-                  <AntDesign name="minus-square" color={"red"} size={40} />
-                </View>
+                  source={Images.assessment.downarrow}
+                  resizeMode="contain"
+                />
               </View>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  { width: "80%", marginTop: "2%" },
-                ]}
-              >
-                <View style={{ marginLeft: "4%" }}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    Sign Up
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.streakTextColor,marginTop:'8%' },
-                    ]}
-                  >
-                    Received
-                  </Text>
-                </View>
-                <View>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white,textAlign:'right'},
-                    ]}
-                  >
-                    ₹ 150
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.streakTextColor,marginTop:'8%' },
-                    ]}
-                  >
-                    12 Oct 2013
-                  </Text>
-                </View>
-              </View>
-            </View>
+            </TouchableOpacity>
           </View>
-        </ScrollView>
+          <ScrollView>
+            {selectedOption === "Received" ? (
+              <>
+                {coinHistoryData?.map((ele) => {
+                  const startDate = ele?.startDate;
+                  const formattedDate =
+                    moment(startDate).format("MMM DD, YYYY");
+                  return (
+                    <View
+                      key={ele.id}
+                      style={[
+                        Layout.fullWidth,
+                        Layout.autoHeight,
+                        Layout.paddingForCard,
+                        {
+                          backgroundColor: Colors.coinScreenCardColor,
+                          marginTop: "5%",
+                          borderRadius: 7,
+                        },
+                      ]}
+                    >
+                      <View
+                        style={[
+                          Layout.display,
+                          Layout.row,
+                          // Layout.alignItemsCenter,
+                          Layout.justifyContentBetween,
+                        ]}
+                      >
+                        <View
+                          style={[
+                            {
+                              width: "10%",
+                            },
+                          ]}
+                        >
+                          <View
+                            style={{
+                              width: 60,
+                              height: 60,
+                              borderRadius: 100,
+                              justifyContent: "center",
+                              alignItems: "center",
+                              backgroundColor: "black",
+                            }}
+                          >
+                            <AntDesign
+                              name="plus-square"
+                              color={"green"}
+                              size={40}
+                            />
+                          </View>
+                        </View>
+                        <View
+                          style={[
+                            Layout.row,
+                            Layout.justifyContentBetween,
+                            { width: "80%", marginTop: "2%" },
+                          ]}
+                        >
+                          <View style={{ marginLeft: "4%" }}>
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightSmall,
+                                { color: Colors.white },
+                              ]}
+                            >
+                              {ele?.eventDesc}
+                            </Text>
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightTiny,
+                                {
+                                  color: Colors.streakTextColor,
+                                  marginTop: "8%",
+                                },
+                              ]}
+                            >
+                              Received
+                            </Text>
+                          </View>
+                          <View>
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightLarge,
+                                { color: Colors.white, textAlign: "right" },
+                              ]}
+                            >
+                              ₹ {ele?.addCoin}
+                            </Text>
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightTiny,
+                                {
+                                  color: Colors.streakTextColor,
+                                  marginTop: "8%",
+                                },
+                              ]}
+                            >
+                              {formattedDate}
+                            </Text>
+                          </View>
+                        </View>
+                      </View>
+                    </View>
+                  );
+                })}
+              </>
+            ) : (
+              <>
+                {coinExpenditureHistoryData?.map((item) => {
+                  const subtractDate = item?.subtractDate;
+                  const formattedDate =
+                    moment(subtractDate).format("MMM DD, YYYY");
+                  return (
+                    <View
+                      key={item?.id}
+                      style={[
+                        Layout.fullWidth,
+                        Layout.autoHeight,
+                        Layout.paddingForCard,
+                        {
+                          backgroundColor: Colors.coinScreenCardColor,
+                          marginTop: "5%",
+                          borderRadius: 7,
+                        },
+                      ]}
+                    >
+                      <View
+                        style={[
+                          Layout.display,
+                          Layout.row,
+                          // Layout.alignItemsCenter,
+                          Layout.justifyContentBetween,
+                        ]}
+                      >
+                        <View
+                          style={[
+                            {
+                              width: "10%",
+                            },
+                          ]}
+                        >
+                          <View
+                            style={{
+                              width: 60,
+                              height: 60,
+                              borderRadius: 100,
+                              justifyContent: "center",
+                              alignItems: "center",
+                              backgroundColor: "black",
+                            }}
+                          >
+                            <AntDesign
+                              name="minus-square"
+                              color={"red"}
+                              size={40}
+                            />
+                          </View>
+                        </View>
+                        <View
+                          style={[
+                            Layout.row,
+                            Layout.justifyContentBetween,
+                            { width: "80%", marginTop: "2%" },
+                          ]}
+                        >
+                          <View style={{ marginLeft: "4%" }}>
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightSmall,
+                                { color: Colors.white },
+                              ]}
+                            >
+                             Product purchased
+                            </Text>
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightTiny,
+                                {
+                                  color: Colors.streakTextColor,
+                                  marginTop: "2%",
+                                },
+                              ]}
+                            >
+                              Expenses
+                            </Text>
+                          </View>
+                          <View>
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightLarge,
+                                { color: Colors.white, textAlign: "right" },
+                              ]}
+                            >
+                              ₹ {item?.subtractCoin}
+                            </Text>
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightTiny,
+                                {
+                                  color: Colors.streakTextColor,
+                                  marginTop: "8%",
+                                },
+                              ]}
+                            >
+                              {formattedDate}
+                            </Text>
+                          </View>
+                        </View>
+                      </View>
+                    </View>
+                  );
+                })}
+              </>
+            )}
+          </ScrollView>
+        </>
+        {/* )} */}
       </View>
+      <CoinHistoryBottomSheet
+        openCoinHistoryBottomSheetVisible={openCoinHistoryBottomSheetVisible}
+        setopenCoinHistoryBottomSheetVisible={
+          setopenCoinHistoryBottomSheetVisible
+        }
+        selectedOption={selectedOption}
+        setSelectedOption={setSelectedOption}
+      />
     </View>
   );
 };
 
 export default CoinhistoryScreen;
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+});

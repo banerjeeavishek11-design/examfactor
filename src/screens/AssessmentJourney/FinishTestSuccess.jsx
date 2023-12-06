@@ -283,11 +283,11 @@ const FinishTestSuccess = () => {
                   },
                 ]}
                 onPress={() =>
-                  // navigation.navigate("HomeTab")
-                  navigation.reset({
-                    index: 0,
-                    routes: [{ name: "HomeTab" }],
-                  })
+                  navigation.navigate("HomeTab")
+                  // navigation.reset({
+                  //   index: 0,
+                  //   routes: [{ name: "HomeTab" }],
+                  // })
                 }
               >
                 <Text

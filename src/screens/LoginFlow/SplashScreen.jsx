@@ -386,7 +386,7 @@ const carouselData = [
     url: "https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html",
     text: "5000+ aspirants believe in ExamFactor.",
     subTitle:
-      "Unlock Your Potential through Self-Awarenes sPrepare for CUET/CBSE/ICSE",
+      "Unlock Your Potential through Self-Awareness sPrepare for CUET/CBSE/ICSE",
   },
   {
     id: 4,
@@ -395,6 +395,6 @@ const carouselData = [
     url: "https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html",
     text: "Your Personalised Learning Path, Our AI-Driven Approach",
     subTitle:
-      "Unlock Your Potential through Self-Awarenes sPrepare for CUET/CBSE/ICSE",
+      "Unlock Your Potential through Self-Awareness sPrepare for CUET/CBSE/ICSE",
   },
 ];

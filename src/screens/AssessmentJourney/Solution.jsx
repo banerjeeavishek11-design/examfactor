@@ -653,7 +653,7 @@ const Solution = () => {
                   ]}
                 >
                   {/* {viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution]?.dificullty } */}{" "}
-                  1
+                  --
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -682,7 +682,7 @@ const Solution = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                  20%
+                  --
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -711,7 +711,7 @@ const Solution = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                  2 secs
+                   {viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution]?.timeSpent || "0" } secs
                 </Text>
               </View>
             </View>
