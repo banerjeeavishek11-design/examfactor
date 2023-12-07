@@ -5,59 +5,47 @@ import {
   Modal,
   Pressable,
   ActivityIndicator,
+  BackHandler
 } from "react-native";
 import React, { useState } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
+import { useNavigation } from "@react-navigation/native";
 
 const GoalChangeConfirmationBottomSheet = (props) => {
   const { Layout, Images, Fonts } = useTheme();
   const [isLoading, setIsLoading] = useState(false);
+  const navigation = useNavigation();
   const {
-    SetGoalChangeConfirmationBottomSheetVisible,
-    GoalChangeConfirmationBottomSheetVisible,
-    changeGoalAfterConfirmation,
-    setchangeYourCategoryBottomsheetVisible,
+    SetExitFromExamConfirmationBottomSheetVisible,
+    exitFromExamConfirmationBottomSheetVisible,
+    productId
   } = props;
 
-  const closeConfirmationBottomSheet = () => {
-    SetGoalChangeConfirmationBottomSheetVisible(false)
-      // setchangeYourCategoryBottomsheetVisible(true);
+
+  const cancelExit = () => {
+    SetExitFromExamConfirmationBottomSheetVisible(false)
   };
 
-  const confirmationClickForGoalChange = async (isChangedGoal) => {
-    if (isChangedGoal) {
-      try {
-        setIsLoading(true);
-        await changeGoalAfterConfirmation(isChangedGoal);
-        setIsLoading(false);
-      } catch (error) {
-        console.log("Error from changeGoalAfterConfirmation", error);
-        if (error.response && error.response.status === 401) {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Login" }],
-          });
-          AsyncStorage.removeItem("accessToken");
-        }
-        setIsLoading(false);
-      }
-    }
-    // changeGoalAfterConfirmation(isChangedGoal)
+  const exitExam = () => {
+    SetExitFromExamConfirmationBottomSheetVisible(false);
+    navigation.goBack()
   };
+
 
   return (
     <View style={{}}>
       <Modal
         animationType="slide"
         transparent={true}
-        visible={GoalChangeConfirmationBottomSheetVisible}
+        visible={exitFromExamConfirmationBottomSheetVisible}
         style={{ zIndex: 5, backgroundColor: "red" }}
+        backdropOpacity={0.5}
       >
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
             <Text style={styles.modalText}>
-              Are you sure to change the goal?
+              Are you sure to exit the exam?
             </Text>
             <View style={[Layout.rowHCenter]}>
               <Pressable
@@ -66,7 +54,7 @@ const GoalChangeConfirmationBottomSheet = (props) => {
                   styles.buttonClose,
                   { backgroundColor: Colors.CardBackgroundColor },
                 ]}
-                onPress={closeConfirmationBottomSheet}
+                onPress={cancelExit}
               >
                 <Text
                   style={[
@@ -83,11 +71,8 @@ const GoalChangeConfirmationBottomSheet = (props) => {
                   styles.buttonClose,
                   { backgroundColor: Colors.buttonBorderColor },
                 ]}
-                onPress={() => confirmationClickForGoalChange(true)}
+                onPress={exitExam}
               >
-                {/* {isLoading ? (
-                  <ActivityIndicator size="small" color="white" />
-                ) : ( */}
                 <Text style={[styles.textStyle, { color: "black" }]}>YES</Text>
               </Pressable>
             </View>
@@ -106,12 +91,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginTop: 42,
-    // marginBottom:'60%'
   },
   modalView: {
-    // margin: 30,
     width: "92%",
-    // backgroundColor:Colors.bottomTabBackgroundColor,
     backgroundColor: "rgba(0, 0, 0, 0.9)",
     borderRadius: 20,
     padding: 30,
@@ -125,7 +107,7 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 5,
     borderWidth: 1,
-    borderColor: "white",
+    borderColor: Colors.buttonBorderColor,
   },
   button: {
     borderRadius: 10,
@@ -150,7 +132,7 @@ const styles = StyleSheet.create({
     marginBottom: 15,
     textAlign: "center",
     color: "white",
-    fontSize: 14,
+    fontSize: 18,
     fontWeight: "700",
   },
 });

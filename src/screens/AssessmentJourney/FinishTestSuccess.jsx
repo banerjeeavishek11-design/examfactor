@@ -41,27 +41,13 @@ const FinishTestSuccess = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
-  // const goToReportScreen = async () => {
-  //       if (totalTime && timeSpentForEachQuestion) {
-  //         // navigation.navigate("ReportScreen", {
-  //         //   totalTime,
-  //         //   timeSpentForEachQuestion,
-  //         // });
-  //         navigation.reset({
-  //           index: 0,
-  //           routes: [{ name: "ReportScreen", }],
-  //         });
-  //       } else {
-  //         navigation.navigate("ReportScreen");
-  //       }
-  // };
 
   const goToReportScreen = async () => {
     if (totalTime && timeSpentForEachQuestion) {
       navigation.navigate("ReportScreen", {
         totalTime,
         timeSpentForEachQuestion,
-      });
+      });   
     } else {
       navigation.navigate("ReportScreen");
     }

@@ -8,6 +8,7 @@ import {
   Modal,
   ActivityIndicator,
   Alert,
+  BackHandler
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { useTheme } from "../../hooks";
@@ -26,6 +27,7 @@ import { assessmentSubmit } from "../../services/studentService";
 import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
 import { ExperienceBottomSheet } from "../../components";
 import { userActivity } from "../../utils/userActivity";
+import {GoalChangeConfirmationBottomSheet} from "../../components";
 
 import {
   PrimaryGradient,
@@ -74,6 +76,7 @@ const Questions = (props) => {
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   const [questionContent, setQuestionContent] = useState([]);
   const [clearResponse, setClearResponse] = useState();
+  const [exitFromExamConfirmationBottomSheetVisible,SetExitFromExamConfirmationBottomSheetVisible,] = useState(false);
 
   const mmlOptions = {
     styles: {
@@ -160,6 +163,22 @@ const Questions = (props) => {
       clearInterval(interval);
     };
   }, [assessmentInstruction[sectionIndex]?.timeDuration]);
+
+  useEffect(() => {
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      handleBackPress
+    );
+
+    return () => {
+      backHandler.remove();
+    };
+  }, []);
+
+  const handleBackPress = () => {
+    SetExitFromExamConfirmationBottomSheetVisible(true);
+    return true; // Prevent default back press action
+  };
 
   const resetTimer = () => {
     setTimeSpentForEachQuestion(0);
@@ -743,6 +762,7 @@ const Questions = (props) => {
           type={"ASSESSMENT"}
           assessmentId={assessmentId}
         />
+        <GoalChangeConfirmationBottomSheet SetExitFromExamConfirmationBottomSheetVisible={SetExitFromExamConfirmationBottomSheetVisible} exitFromExamConfirmationBottomSheetVisible={exitFromExamConfirmationBottomSheetVisible} productId={productId}/>
       </View>
       <View style={{ position: "absolute", bottom: 0, left: 0, right: 0 }}>
         {isLoading ? (

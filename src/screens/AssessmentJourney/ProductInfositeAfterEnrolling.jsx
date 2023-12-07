@@ -361,15 +361,15 @@ const ProductInfositeAfterEnrolling = () => {
                     {' '}
                     {productInfo?.prodctRating} •
                   </Text>
-                  <Text
+                  {/* <Text
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightSmall,
                       { color: '#FFAB48', marginTop: '1%' },
                     ]}
                   >
-                    {' '}
-                    {productInfo?.noOfReview} students{' '}
+                    {" "}
+                    {productInfo?.noOfReview} students{" "}
                   </Text>
                   {productInfo?.reviewComment ? (
                     <Text
@@ -392,7 +392,7 @@ const ProductInfositeAfterEnrolling = () => {
                     >
                       bought this pack
                     </Text>
-                  )}
+                  )} */}
                 </View>
                 <Text
                   style={[

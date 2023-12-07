@@ -91,6 +91,8 @@ const Coins = () => {
     navigation.goBack();
   };
 
+console.log(getCoinScreenDetails?.targetPrize[0]?.prizeDesc)
+
   return (
     <View style={[Layout.container]}>
       {isLoading ? (
@@ -466,12 +468,13 @@ const Coins = () => {
               <View
                 style={[
                   Layout.fullWidth,
-                  Layout.autoHeight,
+                  // Layout.autoHeight,
                   Layout.paddingForCard,
                   {
                     backgroundColor: Colors.coinScreenCardColor,
                     marginTop: '5%',
                     borderRadius: 12,
+                    height:130
                   },
                 ]}
               >
@@ -480,7 +483,7 @@ const Coins = () => {
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightRegular,
                     Layout.textAlignCenter,
-                    { color: Colors.white, marginTop: '5%' },
+                    { color: Colors.white, marginTop: "5%" },
                   ]}
                 >
                   What you will get?
@@ -494,15 +497,15 @@ const Coins = () => {
                   ]}
                 >
                   <Image
-                    style={{ width: 50, height: 50, borderRadius: 50 }}
+                    style={{ width: 49, height: 49, borderRadius: 50,marginTop:'2%' }}
                     source={{
-                      uri: getCoinScreenDetails?.targetPrize[0]?.iconData,
+                      uri: getCoinScreenDetails?.targetPrize[0]?.iconData
                     }}
                     resizeMode={'contain'}
                   />
                   <View style={styles.line} />
                   <Image
-                    style={{ width: 50, height: 50, borderRadius: 50 }}
+                    style={{ width: 50, height: 50, borderRadius: 50,marginTop:'2%' }}
                     source={{
                       uri: getCoinScreenDetails?.targetPrize[1]?.iconData,
                     }}
@@ -517,7 +520,7 @@ const Coins = () => {
                     { flex: 1 },
                   ]}
                 >
-                  <View style={{ marginLeft: '9%', bottom: '7%' }}>
+                  <View style={{ marginLeft: "9%", bottom: "7%" }}>
                     <Text
                       style={[
                         Fonts.fontSizeTooSmall,
@@ -527,15 +530,15 @@ const Coins = () => {
                         },
                       ]}
                     >
-                      {getCoinScreenDetails?.targetPrize[0].prizeDesc}
+                      {getCoinScreenDetails?.targetPrize[0]?.prizeDesc}
                     </Text>
                   </View>
                   <View
                     style={{
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      width: '40%',
-                      bottom: '7%',
+                      justifyContent: "center",
+                      alignItems: "center",
+                      width: "40%",
+                      bottom: "7%",
                     }}
                   >
                     <Text
@@ -549,7 +552,7 @@ const Coins = () => {
                         },
                       ]}
                     >
-                      {getCoinScreenDetails?.targetPrize[1].prizeDesc}
+                      {getCoinScreenDetails?.targetPrize[1]?.prizeDesc}
                     </Text>
                   </View>
                 </View>
@@ -847,8 +850,8 @@ const styles = StyleSheet.create({
   line: {
     width: 1,
     height: 80,
-    backgroundColor: 'rgba(255, 255, 255, 0.5)',
-    marginTop: '3%',
+    backgroundColor: "rgba(255, 255, 255, 0.5)",
+    marginTop: "3%",
   },
   // button: {
   //   backgroundColor: Colors.buttonBackgroundColor,

@@ -393,7 +393,7 @@ const LandingAssesment = () => {
                                     },
                                   ]}
                                 >
-                                  Expiring in {remainingDays} days
+                                  Expiring in {remainingDays +1} days
                                 </Text>
                               </View>
                               <View
