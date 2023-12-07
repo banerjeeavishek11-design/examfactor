@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Button,
@@ -8,20 +8,23 @@ import {
   Text,
   Image,
   ActivityIndicator,
-} from "react-native";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { useNavigation } from "@react-navigation/native";
-import { ScrollView } from "react-native-gesture-handler";
-import HTMLView from "react-native-htmlview";
-import PrimaryGradient from "../LinearGradient/PrimaryGradient";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useDispatch, useSelector } from "react-redux";
-import { getProductsData } from "../../services/productService";
-import { setSelectedCoupon } from "../../store/coupons";
-import { showPlan } from "../../store/allSubscriptionPlan";
-import { notifyMessage } from "../../utils/error-toast-API";
+} from 'react-native';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { useNavigation } from '@react-navigation/native';
+import { ScrollView } from 'react-native-gesture-handler';
+import HTMLView from 'react-native-htmlview';
+import PrimaryGradient from '../LinearGradient/PrimaryGradient';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useDispatch, useSelector } from 'react-redux';
+import { getProductsData } from '../../services/productService';
+import { setSelectedCoupon } from '../../store/coupons';
+import { showPlan } from '../../store/allSubscriptionPlan';
+import { notifyMessage } from '../../utils/error-toast-API';
+import WebEngage from 'react-native-webengage';
+
+var webengage = new WebEngage();
 
 const MakePaymentBottomSheet = (props) => {
   const navigation = useNavigation();
@@ -41,9 +44,9 @@ const MakePaymentBottomSheet = (props) => {
   const coupon = useSelector((state) => state.coupon.couponDetails);
   const [planOptions, setPlansOptions] = useState([]);
   const htmlstyle = {
-    div: { color: "white" },
-    ul: { marginBottom: 10, color: "white", marginTop: "-10%" },
-    li: { fontSize: 12, fontWeight: "bold", color: "white" },
+    div: { color: 'white' },
+    ul: { marginBottom: 10, color: 'white', marginTop: '-10%' },
+    li: { fontSize: 12, fontWeight: 'bold', color: 'white' },
   };
 
   useEffect(() => {
@@ -54,17 +57,17 @@ const MakePaymentBottomSheet = (props) => {
 
   const loadPlans = async () => {
     setLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       const res = await getProductsData(accessToken, {
         active: true,
         catagoryCode: selectedGoals[0].categoryName,
         examId: selectedGoals[0].exams[0].examId,
         keyFeature,
-        state: "PUBLISHED",
-        sort: "rowCreatedDate dsc",
+        state: 'PUBLISHED',
+        sort: 'rowCreatedDate dsc',
       });
-      console.log("product price", res.data);
+      console.log('product price', res.data);
       res.data.content.sort((a, b) => a.displayOrder - b.displayOrder);
       setPlansOptions(
         res.data.content.map((val) => {
@@ -82,17 +85,17 @@ const MakePaymentBottomSheet = (props) => {
       );
       setLoading(false);
     } catch (error) {
-      console.log("product list error", error);
+      console.log('product list error', error);
       setLoading(false);
-      if (error.response.status === 401 || error.code === "invalid_grant") {
+      if (error.response.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
-        notifyMessage("Login required");
+        AsyncStorage.removeItem('accessToken');
+        notifyMessage('Login required');
       } else {
-        notifyMessage("Something went wrong while fetching prices");
+        notifyMessage('Something went wrong while fetching prices');
         setmakePaymentBottomSheetVisible(false);
       }
     }
@@ -106,11 +109,12 @@ const MakePaymentBottomSheet = (props) => {
     setSelectedPlan(index);
     setShowPlanDetails(true);
     dispatch(setSelectedCoupon(null));
+    webengage.track('select_plan', { cart_value: planOptions[index].price });
   };
 
   const handleMakePayment = () => {
     if (selectedPlan >= 0) {
-      navigation.navigate("PayNowScreen", {
+      navigation.navigate('PayNowScreen', {
         keyFeature,
         coupons: planOptions[selectedPlan].coupons,
         price: planOptions[selectedPlan].price,
@@ -125,7 +129,7 @@ const MakePaymentBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={makePaymentBottomSheetVisible}
-        animationType="slide"
+        animationType='slide'
         transparent={true}
       >
         <View style={styles.modalContainer}>
@@ -138,29 +142,29 @@ const MakePaymentBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name='close' size={24} color='gray' />
             </TouchableOpacity>
             {loading ? (
               <View
                 style={{
-                  justifyContent: "center",
-                  alignItems: "center",
-                  height: "100%",
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  height: '100%',
                 }}
               >
                 <ActivityIndicator
-                  size={"large"}
+                  size={'large'}
                   color={Colors.buttonBackgroundColor}
                 />
               </View>
             ) : !planOptions.length ? (
               <View
                 style={{
-                  height: "100%",
-                  justifyContent: "center",
-                  alignItems: "center",
+                  height: '100%',
+                  justifyContent: 'center',
+                  alignItems: 'center',
                 }}
               >
                 <Text
@@ -184,10 +188,10 @@ const MakePaymentBottomSheet = (props) => {
                       style={styles.slideIndicator}
                       onPress={handleSlideDown}
                     >
-                      <AntDesign name="minus" size={24} color="#2F2B3A" />
+                      <AntDesign name='minus' size={24} color='#2F2B3A' />
                     </TouchableOpacity>
                   </View>
-                  <View style={{ marginTop: "5%", width: "70%" }}>
+                  <View style={{ marginTop: '5%', width: '70%' }}>
                     <Text
                       style={[
                         Fonts.fontSizeLarge,
@@ -206,7 +210,7 @@ const MakePaymentBottomSheet = (props) => {
                       {
                         color: Colors.white,
                         opacity: Opacity.opacity,
-                        marginTop: "3%",
+                        marginTop: '3%',
                       },
                     ]}
                   >
@@ -215,7 +219,7 @@ const MakePaymentBottomSheet = (props) => {
                   <View>
                     {planOptions.map(
                       (option, index) =>
-                        option.productVisibility === "YES" && (
+                        option.productVisibility === 'YES' && (
                           <TouchableOpacity
                             key={index}
                             style={[
@@ -234,8 +238,8 @@ const MakePaymentBottomSheet = (props) => {
                                   { color: Colors.white, flex: 10 },
                                 ]}
                               >
-                                {/* {console.log(option.price)} */}₹{" "}
-                                {option.price}{" "}
+                                {/* {console.log(option.price)} */}₹{' '}
+                                {option.price}{' '}
                                 <Text
                                   style={[
                                     Fonts.fontSizeSmall,
@@ -263,7 +267,7 @@ const MakePaymentBottomSheet = (props) => {
                         {
                           backgroundColor: Colors.CardBackgroundColor,
                           borderRadius: 12,
-                          marginTop: "4%",
+                          marginTop: '4%',
                         },
                       ]}
                     >
@@ -271,7 +275,7 @@ const MakePaymentBottomSheet = (props) => {
                         style={[
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightLarge,
-                          { color: "#3DD598", paddingBottom: 10 },
+                          { color: '#3DD598', paddingBottom: 10 },
                         ]}
                       >
                         {planOptions[selectedPlan].months}-Month Plan
@@ -286,7 +290,7 @@ const MakePaymentBottomSheet = (props) => {
                 {planOptions?.length ? (
                   <View
                     style={{
-                      justifyContent: "flex-end",
+                      justifyContent: 'flex-end',
                     }}
                   >
                     <TouchableOpacity onPress={handleMakePayment}>
@@ -316,13 +320,13 @@ const MakePaymentBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     height: 600,
@@ -332,43 +336,43 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "70%",
+    position: 'absolute',
+    top: '70%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
-    borderBottomColor: "white",
+    borderBottomColor: 'white',
   },
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
     borderRadius: 9,
-    alignItems: "center",
+    alignItems: 'center',
   },
   SectionStyle: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
     borderWidth: 2,
-    width: "100%",
+    width: '100%',
     height: 50,
     borderRadius: 10,
     margin: 6,
     marginLeft: 0,
-    paddingLeft: "4%",
-    borderColor: "1px solid rgba(255, 255, 255, 0.2)",
+    paddingLeft: '4%',
+    borderColor: '1px solid rgba(255, 255, 255, 0.2)',
   },
 });
 
