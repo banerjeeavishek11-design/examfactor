@@ -28,18 +28,18 @@ const starRatings = [
 ];
 
 const lessThanThreeStarOptions = [
-  { name: 'Question quality', isChecked: false },
-  { name: 'Unclear solutions', isChecked: false },
-  { name: 'Poor question visibility', isChecked: false },
-  { name: 'Non-functioned buttons', isChecked: false },
-  { name: 'High looking time', isChecked: false },
-  { name: 'No change In question difficulty level', isChecked: false },
+  { id: 1, name: 'Question quality', isChecked: false },
+  { id: 2, name: 'Unclear solutions', isChecked: false },
+  { id: 3, name: 'Poor question visibility', isChecked: false },
+  { id: 4, name: 'Non-functioned buttons', isChecked: false },
+  { id: 5, name: 'High looking time', isChecked: false },
+  { id: 6, name: 'No change In question difficulty level', isChecked: false },
 ];
 const moreThanThreeStarOptions = [
-  { name: 'Great question quality', isChecked: false },
-  { name: 'Excellent solution quality', isChecked: false },
-  { name: 'Easy to navigate', isChecked: false },
-  { name: 'Navigation', isChecked: false },
+  { id: 1, name: 'Great question quality', isChecked: false },
+  { id: 2, name: 'Excellent solution quality', isChecked: false },
+  { id: 3, name: 'Easy to navigate', isChecked: false },
+  { id: 4, name: 'Navigation', isChecked: false },
 ];
 
 const ExperienceBottomSheet = (props) => {
@@ -196,56 +196,58 @@ const ExperienceBottomSheet = (props) => {
                       flexDirection: 'column',
                     }}
                   >
-                    {Array.from(
+                    {/* {Array.from(
                       { length: Math.ceil(lessThanThreeOptions.length / 2) },
                       (_, rowIndex) => (
-                        <View
-                          key={rowIndex}
-                          style={{
-                            flexDirection: 'row',
-                            justifyContent: 'space-between',
-                            marginBottom: 10, // Adjust the margin as needed
-                          }}
-                        >
-                          {lessThanThreeOptions
-                            .slice(rowIndex * 2, (rowIndex + 1) * 2)
-                            .map((ele, i) => (
-                              <TouchableOpacity
-                                key={i}
-                                style={{
-                                  backgroundColor: Colors.CardBackgroundColor,
-                                  width: '48%', // 48% to leave some space between buttons
-                                  height: 42,
-                                  display: 'flex',
-                                  justifyContent: 'center',
-                                  alignItems: 'center',
-                                  borderRadius: 4,
-                                  borderWidth: selectedIssues.includes(ele.name)
-                                    ? 2
-                                    : 0,
-                                  borderColor: Colors.buttonBackgroundColor,
-                                }}
-                                onPress={() => toggleSelection(ele.name)}
-                              >
-                                <Text
-                                  style={[
-                                    Fonts.fontSizeTiny,
-                                    Fonts.fontWeightSmall,
-                                    Layout.textAlignCenter,
-                                    {
-                                      color: selectedIssues.includes(ele.name)
-                                        ? Colors.buttonBackgroundColor
-                                        : '#7A7A82',
-                                    },
-                                  ]}
-                                >
-                                  {ele.name}
-                                </Text>
-                              </TouchableOpacity>
-                            ))}
-                        </View>
+                      
                       )
-                    )}
+                    )} */}
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        justifyContent: 'center',
+                        flexWrap: 'wrap',
+                        rowGap: 10,
+                        columnGap: 10,
+                        marginBottom: 10, // Adjust the margin as needed
+                      }}
+                    >
+                      {lessThanThreeOptions.map((ele) => (
+                        <TouchableOpacity
+                          key={ele.id}
+                          style={{
+                            backgroundColor: Colors.CardBackgroundColor,
+                            // 48% to leave some space between buttons
+                            height: 42,
+                            paddingHorizontal: 12,
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            borderRadius: 4,
+                            borderWidth: selectedIssues.includes(ele.name)
+                              ? 2
+                              : 0,
+                            borderColor: Colors.buttonBackgroundColor,
+                          }}
+                          onPress={() => toggleSelection(ele.name)}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              Layout.textAlignCenter,
+                              {
+                                color: selectedIssues.includes(ele.name)
+                                  ? Colors.buttonBackgroundColor
+                                  : '#7A7A82',
+                              },
+                            ]}
+                          >
+                            {ele.name}
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
                   </View>
 
                   <View
