@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Button,
@@ -8,14 +8,16 @@ import {
   Text,
   Image,
   TextInput,
-} from "react-native";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import PrimaryGradient from "../LinearGradient/PrimaryGradient";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ratingApp } from "../../services/ratingService";
-import { useNavigation } from "@react-navigation/native";
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import PrimaryGradient from '../LinearGradient/PrimaryGradient';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ratingApp } from '../../services/ratingService';
+import { useNavigation } from '@react-navigation/native';
 
 const starRatings = [
   { id: 1, selected: false },
@@ -26,18 +28,18 @@ const starRatings = [
 ];
 
 const lessThanThreeStarOptions = [
-  { name: "Question quality", isChecked: false },
-  { name: "Unclear solutions", isChecked: false },
-  { name: "Poor question visibility", isChecked: false },
-  { name: "Non-functioned buttons", isChecked: false },
-  { name: "High looking time", isChecked: false },
-  { name: "No change In question difficulty level", isChecked: false },
+  { name: 'Question quality', isChecked: false },
+  { name: 'Unclear solutions', isChecked: false },
+  { name: 'Poor question visibility', isChecked: false },
+  { name: 'Non-functioned buttons', isChecked: false },
+  { name: 'High looking time', isChecked: false },
+  { name: 'No change In question difficulty level', isChecked: false },
 ];
 const moreThanThreeStarOptions = [
-  { name: "Great question quality", isChecked: false },
-  { name: "Excellent solution quality", isChecked: false },
-  { name: "Easy to navigate", isChecked: false },
-  { name: "Navigation", isChecked: false },
+  { name: 'Great question quality', isChecked: false },
+  { name: 'Excellent solution quality', isChecked: false },
+  { name: 'Easy to navigate', isChecked: false },
+  { name: 'Navigation', isChecked: false },
 ];
 
 const ExperienceBottomSheet = (props) => {
@@ -59,7 +61,7 @@ const ExperienceBottomSheet = (props) => {
     lessThanThreeStarOptions
   );
   // const [moreThanThreeOptions, setMoreThanThreeOptions] = useState(moreThanThreeStarOptions)
-  const [comment, setComment] = useState("");
+  const [comment, setComment] = useState('');
   const [selectedIssues, setSelectedIssues] = useState([]);
 
   useEffect(() => {
@@ -96,24 +98,24 @@ const ExperienceBottomSheet = (props) => {
   };
 
   const submitRating = async (rating) => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await ratingApp(accessToken, rating)
       .then((res) => {
         setSubmittedRating(res.data);
-        console.log("res.data", res.data);
-        if (type === "ASSESSMENT") {
-          navigation.replace("FinishTestSuccess", {
+        console.log('res.data', res.data);
+        if (type === 'ASSESSMENT') {
+          navigation.replace('FinishTestSuccess', {
             totalTime,
             timeSpentForEachQuestion,
             scholarShipName,
           });
         } else {
-          navigation.replace("ChapterWiseFinish", { subjectId });
+          navigation.replace('ChapterWiseFinish', { subjectId });
         }
         setRateUsBottomsheet(false);
       })
       .catch((error) => {
-        console.log("errorFromRating", error);
+        console.log('errorFromRating', error);
       });
     console.log(rating);
   };
@@ -122,10 +124,13 @@ const ExperienceBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={rateUsBottomSheet}
-        animationType="slide"
+        animationType='slide'
         transparent={true}
       >
-        <View style={styles.modalContainer}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={styles.modalContainer}
+        >
           <View
             style={[
               styles.bottomSheetContent,
@@ -149,7 +154,7 @@ const ExperienceBottomSheet = (props) => {
             </View> */}
 
             <View>
-              <View style={{ marginTop: "5%" }}>
+              <View style={{ marginTop: '5%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeRegular,
@@ -172,10 +177,10 @@ const ExperienceBottomSheet = (props) => {
                         width: 48,
                         height: 48,
                         tintColor:
-                          rating.id <= selectedRating ? "#FFAB48" : "#585868",
+                          rating.id <= selectedRating ? '#FFAB48' : '#585868',
                       }}
                       source={Images.profile.rateUsStar}
-                      resizeMode={"contain"}
+                      resizeMode={'contain'}
                     />
                   </TouchableOpacity>
                 ))}
@@ -185,10 +190,10 @@ const ExperienceBottomSheet = (props) => {
                 <Text style={styles.text}>Great</Text>
               </View>
               {selectedRating > 0 && (
-                <View style={{ marginTop: "8%" }}>
+                <View style={{ marginTop: '8%' }}>
                   <View
                     style={{
-                      flexDirection: "column",
+                      flexDirection: 'column',
                     }}
                   >
                     {Array.from(
@@ -197,8 +202,8 @@ const ExperienceBottomSheet = (props) => {
                         <View
                           key={rowIndex}
                           style={{
-                            flexDirection: "row",
-                            justifyContent: "space-between",
+                            flexDirection: 'row',
+                            justifyContent: 'space-between',
                             marginBottom: 10, // Adjust the margin as needed
                           }}
                         >
@@ -209,11 +214,11 @@ const ExperienceBottomSheet = (props) => {
                                 key={i}
                                 style={{
                                   backgroundColor: Colors.CardBackgroundColor,
-                                  width: "48%", // 48% to leave some space between buttons
+                                  width: '48%', // 48% to leave some space between buttons
                                   height: 42,
-                                  display: "flex",
-                                  justifyContent: "center",
-                                  alignItems: "center",
+                                  display: 'flex',
+                                  justifyContent: 'center',
+                                  alignItems: 'center',
                                   borderRadius: 4,
                                   borderWidth: selectedIssues.includes(ele.name)
                                     ? 2
@@ -230,7 +235,7 @@ const ExperienceBottomSheet = (props) => {
                                     {
                                       color: selectedIssues.includes(ele.name)
                                         ? Colors.buttonBackgroundColor
-                                        : "#7A7A82",
+                                        : '#7A7A82',
                                     },
                                   ]}
                                 >
@@ -249,7 +254,7 @@ const ExperienceBottomSheet = (props) => {
                       Layout.row,
                       Layout.alignItemsCenter,
                       styles.inputField,
-                      { paddingHorizontal: 10, marginTop: "5%", height: 90 },
+                      { paddingHorizontal: 10, marginTop: '5%', height: 90 },
                     ]}
                   >
                     <TextInput
@@ -260,13 +265,13 @@ const ExperienceBottomSheet = (props) => {
                         Fonts.fontSizeExtraSmall,
                         {
                           color: Colors.inputFieldTextColor,
-                          textAlign: "left",
-                          paddingLeft: "0%",
-                          top: "-6%",
+                          textAlign: 'left',
+                          paddingLeft: '0%',
+                          top: '-6%',
                         },
                       ]}
-                      placeholder="Add Comment"
-                      placeholderTextColor="#7A7A82"
+                      placeholder='Add Comment'
+                      placeholderTextColor='#7A7A82'
                       multiline={true}
                       value={comment}
                       onChangeText={(text) => setComment(text)}
@@ -301,7 +306,7 @@ const ExperienceBottomSheet = (props) => {
               )}
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
@@ -310,13 +315,13 @@ const ExperienceBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     // height:500,
@@ -326,44 +331,44 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   row: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginTop: "5%",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: '5%',
   },
   text: {
-    textAlign: "center",
-    color: "white",
+    textAlign: 'center',
+    color: 'white',
   },
   buttonContainer: {
-    width: "100%",
-    justifyContent: "center",
-    alignItems: "center",
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   button: {
     padding: 10,
     paddingTop: 11,
-    width: "100%",
+    width: '100%',
     borderRadius: 9,
-    alignItems: "center",
-    marginTop: "5%",
+    alignItems: 'center',
+    marginTop: '5%',
   },
   inputField: {
     height: 48,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.3)",
+    borderColor: 'rgba(255, 255, 255, 0.3)',
     borderRadius: 4,
   },
 });
