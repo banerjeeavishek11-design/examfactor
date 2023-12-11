@@ -91,8 +91,6 @@ const Coins = () => {
     navigation.goBack();
   };
 
-console.log(getCoinScreenDetails?.targetPrize[0]?.prizeDesc)
-
   return (
     <View style={[Layout.container]}>
       {isLoading ? (
@@ -474,7 +472,8 @@ console.log(getCoinScreenDetails?.targetPrize[0]?.prizeDesc)
                     backgroundColor: Colors.coinScreenCardColor,
                     marginTop: '5%',
                     borderRadius: 12,
-                    height:130
+                    minHeight: 130,
+                    paddingBottom: 0,
                   },
                 ]}
               >
@@ -483,7 +482,7 @@ console.log(getCoinScreenDetails?.targetPrize[0]?.prizeDesc)
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightRegular,
                     Layout.textAlignCenter,
-                    { color: Colors.white, marginTop: "5%" },
+                    { color: Colors.white, marginTop: '5%' },
                   ]}
                 >
                   What you will get?
@@ -496,21 +495,38 @@ console.log(getCoinScreenDetails?.targetPrize[0]?.prizeDesc)
                     Layout.justifyContentAround,
                   ]}
                 >
-                  <Image
-                    style={{ width: 49, height: 49, borderRadius: 50,marginTop:'2%' }}
-                    source={{
-                      uri: getCoinScreenDetails?.targetPrize[0]?.iconData
-                    }}
-                    resizeMode={'contain'}
-                  />
-                  <View style={styles.line} />
-                  <Image
-                    style={{ width: 50, height: 50, borderRadius: 50,marginTop:'2%' }}
-                    source={{
-                      uri: getCoinScreenDetails?.targetPrize[1]?.iconData,
-                    }}
-                    resizeMode={'contain'}
-                  />
+                  {getCoinScreenDetails?.targetPrize[0]?.iconData && (
+                    <Image
+                      style={{
+                        width: 49,
+                        height: 49,
+                        borderRadius: 50,
+                        marginTop: '2%',
+                      }}
+                      source={{
+                        uri: getCoinScreenDetails?.targetPrize[0]?.iconData,
+                      }}
+                      resizeMode={'contain'}
+                    />
+                  )}
+                  {getCoinScreenDetails?.targetPrize[0]?.iconData &&
+                    getCoinScreenDetails?.targetPrize[1]?.iconData && (
+                      <View style={styles.line} />
+                    )}
+                  {getCoinScreenDetails?.targetPrize[1]?.iconData && (
+                    <Image
+                      style={{
+                        width: 50,
+                        height: 50,
+                        borderRadius: 50,
+                        marginTop: '2%',
+                      }}
+                      source={{
+                        uri: getCoinScreenDetails?.targetPrize[1]?.iconData,
+                      }}
+                      resizeMode={'contain'}
+                    />
+                  )}
                 </View>
                 <View
                   style={[
@@ -520,41 +536,45 @@ console.log(getCoinScreenDetails?.targetPrize[0]?.prizeDesc)
                     { flex: 1 },
                   ]}
                 >
-                  <View style={{ marginLeft: "9%", bottom: "7%" }}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTooSmall,
-                        Fonts.fontWeightTiny,
-                        {
-                          color: Colors.coinsScreenMembersText,
-                        },
-                      ]}
+                  {getCoinScreenDetails?.targetPrize[0]?.prizeDesc && (
+                    <View style={{ marginLeft: '9%', bottom: '7%' }}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTooSmall,
+                          Fonts.fontWeightTiny,
+                          {
+                            color: Colors.coinsScreenMembersText,
+                          },
+                        ]}
+                      >
+                        {getCoinScreenDetails?.targetPrize[0]?.prizeDesc}
+                      </Text>
+                    </View>
+                  )}
+                  {getCoinScreenDetails?.targetPrize[1]?.prizeDesc && (
+                    <View
+                      style={{
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        width: '40%',
+                        bottom: '7%',
+                      }}
                     >
-                      {getCoinScreenDetails?.targetPrize[0]?.prizeDesc}
-                    </Text>
-                  </View>
-                  <View
-                    style={{
-                      justifyContent: "center",
-                      alignItems: "center",
-                      width: "40%",
-                      bottom: "7%",
-                    }}
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTooSmall,
-                        Fonts.fontWeightSmall,
-                        {
-                          color: Colors.coinsScreenMembersText,
-                          // marginTop: "-1%",
-                          textAlign: 'center',
-                        },
-                      ]}
-                    >
-                      {getCoinScreenDetails?.targetPrize[1]?.prizeDesc}
-                    </Text>
-                  </View>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTooSmall,
+                          Fonts.fontWeightSmall,
+                          {
+                            color: Colors.coinsScreenMembersText,
+                            // marginTop: "-1%",
+                            textAlign: 'center',
+                          },
+                        ]}
+                      >
+                        {getCoinScreenDetails?.targetPrize[1]?.prizeDesc}
+                      </Text>
+                    </View>
+                  )}
                 </View>
               </View>
 
@@ -850,8 +870,8 @@ const styles = StyleSheet.create({
   line: {
     width: 1,
     height: 80,
-    backgroundColor: "rgba(255, 255, 255, 0.5)",
-    marginTop: "3%",
+    backgroundColor: 'rgba(255, 255, 255, 0.5)',
+    marginTop: '3%',
   },
   // button: {
   //   backgroundColor: Colors.buttonBackgroundColor,
