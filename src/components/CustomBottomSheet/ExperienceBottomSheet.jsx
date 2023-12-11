@@ -31,8 +31,8 @@ const lessThanThreeStarOptions = [
   { id: 1, name: 'Question quality', isChecked: false },
   { id: 2, name: 'Unclear solutions', isChecked: false },
   { id: 3, name: 'Poor question visibility', isChecked: false },
-  { id: 4, name: 'Non-functioned buttons', isChecked: false },
-  { id: 5, name: 'High looking time', isChecked: false },
+  { id: 4, name: 'Non-functional buttons', isChecked: false },
+  { id: 5, name: 'High loading time', isChecked: false },
   { id: 6, name: 'No change In question difficulty level', isChecked: false },
 ];
 const moreThanThreeStarOptions = [
@@ -224,10 +224,10 @@ const ExperienceBottomSheet = (props) => {
                             justifyContent: 'center',
                             alignItems: 'center',
                             borderRadius: 4,
-                            borderWidth: selectedIssues.includes(ele.name)
-                              ? 2
-                              : 0,
-                            borderColor: Colors.buttonBackgroundColor,
+                            borderWidth: 2,
+                            borderColor: selectedIssues.includes(ele.name)
+                              ? Colors.buttonBackgroundColor
+                              : 'transparent',
                           }}
                           onPress={() => toggleSelection(ele.name)}
                         >
@@ -269,7 +269,7 @@ const ExperienceBottomSheet = (props) => {
                           color: Colors.inputFieldTextColor,
                           textAlign: 'left',
                           paddingLeft: '0%',
-                          top: '-6%',
+                          minHeight: 70,
                         },
                       ]}
                       placeholder='Add Comment'
@@ -352,7 +352,7 @@ const styles = StyleSheet.create({
   },
   text: {
     textAlign: 'center',
-    color: 'white',
+    color: '#7A7A82',
   },
   buttonContainer: {
     width: '100%',
