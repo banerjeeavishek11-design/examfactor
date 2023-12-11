@@ -270,6 +270,7 @@ const ExperienceBottomSheet = (props) => {
                           textAlign: 'left',
                           paddingLeft: '0%',
                           minHeight: 70,
+                          verticalAlign: 'top',
                         },
                       ]}
                       placeholder='Add Comment'
