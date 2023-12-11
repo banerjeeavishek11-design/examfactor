@@ -63,15 +63,6 @@ const LandingAssesment = () => {
     }, 2000);
   }, []);
 
-  let params = {
-    active: true,
-    // mode: "LMS",
-    catagoryCode: selectedGoals[0].categoryName,
-    examId: selectedGoals[0].exams[0].examId,
-    keyFeature: "ASSESSMENT",
-    state: "PUBLISHED",
-  };
-
   const goToProductPurchasedScreen = () => {
     navigation.navigate("ProductPurchased");
   };
@@ -111,55 +102,84 @@ const LandingAssesment = () => {
     userActivity(tabPath);
   }, [selectedGoals]);
 
+  // const fetchAllProducts = async () => {
+  //   setIsLoading(true);
+  //   try {
+  //     const accessToken = await AsyncStorage.getItem("accessToken");
+  //     const recommendedProductsResponse = await getProductsData(
+  //       accessToken,
+  //       params
+  //     );
+  //     recommendedProducts = recommendedProductsResponse.data.content;
+  //     console.log('recommendedProducts',recommendedProducts)
+  //     const purchasedProductsResponse = await getMyPurchasedProducts(
+  //       accessToken
+  //     );
+
+  //     const purchasedProducts = purchasedProductsResponse.data;
+  //     let purchasedProductsAfterFilter = purchasedProducts.filter(
+  //       (ele) => ele?.prop?.product?.keyFeature === "ASSESSMENT"
+  //     );
+
+  //     const recommendedProductsNotPurchased = recommendedProducts.filter(
+  //       (recommendedProduct) => {
+  //         return !purchasedProductsAfterFilter.some(
+  //           (purchasedProduct) =>
+  //             purchasedProduct.prop.product?.keyFeature === "ASSESSMENT" &&
+  //             purchasedProduct.prop.product?.id === recommendedProduct.id
+  //         );
+  //       }
+  //     );
+  //     setAllProduct(recommendedProductsNotPurchased);
+  //     setFilteredRecommendedProducts(recommendedProductsNotPurchased);
+  //     dispatch(showProductsData(recommendedProductsNotPurchased));
+  //     setStudentPurchasedProduct(purchasedProductsAfterFilter);
+  //     setIsLoading(false);
+  //     dispatch(showPurchasedProduct(purchasedProductsAfterFilter));
+  //   } catch (error) {
+  //     setIsLoading(false);
+  //     setAllProduct([]);
+  //     if (
+  //       (error.response && error.response.status === 401) ||
+  //       error.code === "invalid_grant"
+  //     ) {
+  //       navigation.reset({
+  //         index: 0,
+  //         routes: [{ name: "Login" }],
+  //       });
+  //       AsyncStorage.removeItem("accessToken");
+  //       notifyMessage("Login required");
+  //     } else {
+  //       notifyMessage("Something went wrong while fetching purchased product");
+  //     }
+  //     console.log("Error:", error);
+  //   }
+  // };
+
   const fetchAllProducts = async () => {
     setIsLoading(true);
-    try {
-      const accessToken = await AsyncStorage.getItem("accessToken");
-      const recommendedProductsResponse = await getProductsData(
-        accessToken,
-        params
-      );
-      recommendedProducts = recommendedProductsResponse.data.content;
-      const purchasedProductsResponse = await getMyPurchasedProducts(
-        accessToken
-      );
-      const purchasedProducts = purchasedProductsResponse.data;
-      let purchasedProductsAfterFilter = purchasedProducts.filter(
-        (ele) => ele?.prop?.product?.keyFeature === "ASSESSMENT"
-      );
-      const recommendedProductsNotPurchased = recommendedProducts.filter(
-        (recommendedProduct) => {
-          return !purchasedProductsAfterFilter.some(
-            (purchasedProduct) =>
-              purchasedProduct.prop.product?.keyFeature === "ASSESSMENT" &&
-              purchasedProduct.prop.product?.id === recommendedProduct.id
-          );
-        }
-      );
-      setAllProduct(recommendedProductsNotPurchased);
-      setFilteredRecommendedProducts(recommendedProductsNotPurchased);
-      dispatch(showProductsData(recommendedProductsNotPurchased));
-      setStudentPurchasedProduct(purchasedProductsAfterFilter);
-      setIsLoading(false);
-      dispatch(showPurchasedProduct(purchasedProductsAfterFilter));
-    } catch (error) {
-      setIsLoading(false);
-      setAllProduct([]);
-      if (
-        (error.response && error.response.status === 401) ||
-        error.code === "invalid_grant"
-      ) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Login" }],
-        });
-        AsyncStorage.removeItem("accessToken");
-        notifyMessage("Login required");
-      } else {
-        notifyMessage("Something went wrong while fetching purchased product");
-      }
-      console.log("Error:", error);
-    }
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    let params = {
+      active: true,
+      // mode: "LMS",
+      catagoryCode: selectedGoals[0].categoryName,
+      examId: selectedGoals[0].exams[0].examId,
+      keyFeature: "ASSESSMENT",
+      state: "PUBLISHED",
+      size: 30,
+    };
+    await getProductsData(accessToken, params)
+      .then((res) => {
+        return res.data.content.filter((product)=>(
+          product.productType =="BASE" || product.productType =="HYBRID"
+        ))
+      }).then((filterProduct)=>{
+        filterProduct.map((ele))
+      })
+      .catch((error) => {
+        setIsLoading(false);
+        console.log("errorFromFetchAllProduct", error);
+      });
   };
 
   const createFilterList = () => {
@@ -257,7 +277,7 @@ const LandingAssesment = () => {
                 </View>
               </ScrollView>
             </View>
-            <ScrollView
+            {/* <ScrollView
               refreshControl={
                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
               }
@@ -525,64 +545,7 @@ const LandingAssesment = () => {
                             <View
                               style={[Layout.rowHCenter, { marginTop: "4%" }]}
                             >
-                              {/* <View style={[Layout.rowHCenter]}>
-                              <Image
-                                style={{
-                                  width: 11,
-                                  height: 11,
-                                  marginRight: "0%",
-                                  marginLeft: "4%",
-                                }}
-                                source={Images.header.coin}
-                                resizeMode="contain"
-                              />
-                              <View style={styles.overlay} />
-                              <Text
-                                style={[
-                                  styles.text,
-                                  { left: 3, color: "#FEE98D" },
-                                ]}
-                              >
-                                120
-                              </Text>
-                            </View> */}
-
-                              {/* <View style={[Layout.rowHCenter]}>
-                                <Image
-                                  style={{
-                                    width: 15,
-                                    height: 15,
-                                    // left: 10,
-                                  }}
-                                  source={Images.header.coin}
-                                  resizeMode="contain"
-                                />
-                                <Text
-                                  style={[
-                                    Fonts.fontSizeTiny,
-                                    Fonts.fontWeightLarge,
-                                    { left: 5, color: Colors.white },
-                                  ]}
-                                >
-                                  {Math.floor(item.totalPrice)}
-                                </Text>
-                              </View> */}
-
                               <View style={[Layout.rowHCenter]}>
-                                {/* <Text
-                                  style={[
-                                    Fonts.fontSizeSmall,
-                                    Fonts.fontWeightSmall,
-                                    {
-                                      color: Colors.white,
-                                      opacity: Opacity.opacity,
-                                      top: 2,
-                                      left: 10,
-                                    },
-                                  ]}
-                                >
-                                  or
-                                </Text> */}
                                 <Text
                                   style={[
                                     Fonts.fontSizeTiny,
@@ -601,7 +564,8 @@ const LandingAssesment = () => {
                   </View>
                 </ScrollView>
               )}
-            </ScrollView>
+            </ScrollView> */}
+            <ScrollView></ScrollView>
           </View>
         )}
 

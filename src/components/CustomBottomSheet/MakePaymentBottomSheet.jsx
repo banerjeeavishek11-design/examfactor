@@ -83,6 +83,7 @@ const MakePaymentBottomSheet = (props) => {
           };
         })
       );
+      console.log("planOptions",planOptions)
       setLoading(false);
     } catch (error) {
       console.log('product list error', error);
