@@ -146,7 +146,7 @@ const Assessments = () => {
             ))}
           </View>
         </ScrollView>
-        <ScrollView style={{ marginTop: "3%" }}>
+        <ScrollView style={{ marginTop: "1%" }}>
           {filteredRecommendedProducts?.map((ele, index) => {
             return(
             <View

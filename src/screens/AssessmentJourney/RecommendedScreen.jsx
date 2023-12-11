@@ -5,26 +5,36 @@ import { useNavigation } from "@react-navigation/native";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useSelector } from "react-redux";
+import { useRoute } from "@react-navigation/native";
 
 const Assessments = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const navigation = useNavigation();
+  const route = useRoute();
+  const { item } = route.params || {};
   const scrollViewRef = useRef(null);
   const [filterData, setFilterData] = useState([]);
   const [filteredRecommendedProducts, setFilteredRecommendedProducts] =
-    useState([]);
+    useState({ ...item });
 
   const getProductDataFromReduxForProduct = useSelector(
     (state) => state.productData.productsDataContainer
+  );
+
+  console.log(
+    "getProductDataFromReduxForProduct",
+    getProductDataFromReduxForProduct
   );
 
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
 
-  useEffect(() => {
-    setFilteredRecommendedProducts(getProductDataFromReduxForProduct);
-  }, []);
+  // useEffect(() => {
+  //   setFilteredRecommendedProducts(getProductDataFromReduxForProduct);
+  // }, []);
+
+  console.log("filteredRecommendedProducts", filteredRecommendedProducts);
 
   useEffect(() => {
     createFilterList();
@@ -44,33 +54,27 @@ const Assessments = () => {
     setFilterData(filterTypeList);
   };
 
-  // const handleButtonPress = (index, element) => {
-  //   const updatedData = [...filterData];
-  //   updatedData.forEach((ele) => (ele.isChecked = false));
-  //   updatedData[index].isChecked = true;
-  //   setFilterData(updatedData);
-  //   const buttonWidth = 100;
-  //   const scrollX = index * buttonWidth;
-  //   if (scrollViewRef.current) {
-  //     scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
-  //   }
-  // };
   const handleButtonPress = (index, element) => {
+    console.log("element", element);
     const updatedData = [...filterData];
     updatedData.forEach((ele) => (ele.isChecked = false));
     updatedData[index].isChecked = true;
     setFilterData(updatedData);
     if (element.subjectId === "ALL") {
-      setFilteredRecommendedProducts(getProductDataFromReduxForProduct);
+      setFilteredRecommendedProducts(item);
     } else {
-      const filteredProducts = getProductDataFromReduxForProduct.filter(
+      const allProductOnSpecificCategory = item?.products;
+      console.log("allProductOnSpecificCategory", allProductOnSpecificCategory);
+      const filteredProducts = allProductOnSpecificCategory.filter(
         (product) => {
           return product.productLineItems[0].subjects.some(
             (subject) => subject.id === element.subjectId
           );
         }
       );
-      setFilteredRecommendedProducts(filteredProducts);
+      let obj = { tag: item?.tag, products: [...filteredProducts] };
+
+      setFilteredRecommendedProducts(obj);
     }
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
@@ -80,12 +84,24 @@ const Assessments = () => {
   };
 
   const backToLandingAssessmentScreen = () => {
-    // navigation.navigate('LandingAssessment')
     navigation.goBack();
   };
   const gotoProductInfositeBeforeEnrollScreen = (productId) => {
     navigation.navigate("ProductInfositeBeforeEnroll", { productId });
   };
+
+  const transFormProductTagName = (originalTagName) => {
+    let customName = "";
+    if (originalTagName == "AITS") {
+      customName = "ALL INDIA TEST SERIES";
+    } else if (originalTagName == "MAHAPACK") {
+      customName = "MAHAPACK";
+    } else if (originalTagName == "STEP_BY_STEP_TEST") {
+      customName = "STEP BY STEP TEST";
+    }
+    return customName;
+  };
+
   return (
     <View style={styles.container}>
       <View style={[Layout.paddingForFullScreen, { paddingBottom: "30%" }]}>
@@ -157,110 +173,92 @@ const Assessments = () => {
           </View>
         </ScrollView>
         <ScrollView style={{ marginTop: "5%" }}>
-          {filteredRecommendedProducts?.map((ele, index) => (
-            <TouchableOpacity
-              key={index}
-              style={[styles.card, Layout.fullWidth, Layout.paddingForCard]}
-              onPress={() => gotoProductInfositeBeforeEnrollScreen(ele.id)}
+          <View style={{}}>
+            <View
+              style={[Layout.display, Layout.row, Layout.justifyContentBetween]}
             >
-              <View
+              <Text
                 style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  Fonts.textUppercase,
+                  { color: Colors.textGray },
                 ]}
               >
-                <View style={{ width: "60%" }}>
-                  <Text
+                {transFormProductTagName(item?.tag)}
+              </Text>
+            </View>
+            <ScrollView>
+              {filteredRecommendedProducts?.products?.map((ele) => (
+                <TouchableOpacity
+                  style={{ top: 5 }}
+                  key={ele.id}
+                  onPress={() => gotoProductInfositeBeforeEnrollScreen(ele.id)}
+                >
+                  <View
                     style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white },
+                      styles.card,
+                      Layout.paddingForCard,
+                      { paddingBottom: "10%" },
                     ]}
                   >
-                    {ele.productName}
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.streakTextColor, marginTop: "4%" },
-                    ]}
-                  >
-                    {ele.studentTenure} months
-                  </Text>
-                  <View style={[Layout.rowHCenter, { marginTop: "6%" }]}>
-                    {/* <View style={[Layout.rowHCenter]}>
-                      <Image
-                        style={{
-                          width: 11,
-                          height: 11,
-                          marginRight: "0%",
-                          marginLeft: "4%",
-                        }}
-                        source={Images.header.coin}
-                        resizeMode="contain"
-                      />
-                      <View style={styles.overlay} />
-                      <Text
-                        style={[styles.text, { left: 3, color: "#FEE98D" }]}
+                    <View style={[Layout.row]}>
+                      <View style={[{ width: "60%" }]}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.white, marginTop: "6%" },
+                          ]}
+                          numberOfLines={2}
+                          ellipsizeMode="tail"
+                        >
+                          {ele?.productName}
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightSmall,
+                            {
+                              color: Colors.streakTextColor,
+                              top: 5,
+                            },
+                          ]}
+                        >
+                          {ele?.studentTenure} months
+                        </Text>
+                      </View>
+                      <View
+                        style={[
+                          Layout.alignItemsEnd,
+                          { width: "40%", marginTop: "3%" },
+                        ]}
                       >
-                        120
-                      </Text>
-                    </View> */}
+                        <Image
+                          source={{ uri: ele?.imageUrl }}
+                          style={styles.image}
+                        />
+                      </View>
+                    </View>
 
-                    {/* <View style={[Layout.rowHCenter]}>
-                      <Image
-                        style={{
-                          width: 15,
-                          height: 15,
-                          // left: 10,
-                        }}
-                        source={Images.header.coin}
-                        resizeMode="contain"
-                      />
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { left: 5, color: Colors.white },
-                        ]}
-                      >
-                        {Math.floor(ele.totalPrice)}
-                      </Text>
-                    </View> */}
-
-                    <View style={[Layout.rowHCenter]}>
-                      {/* <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          {
-                            color: Colors.white,
-                            opacity: Opacity.opacity,
-                            top: 2,
-                            left: 10,
-                          },
-                        ]}
-                      >
-                        or
-                      </Text> */}
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { left: 0, color: Colors.white },
-                        ]}
-                      >
-                        ₹ {Math.floor(ele.totalPrice)}
-                      </Text>
+                    <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                      <View style={[Layout.rowHCenter]}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            { left: 0, color: Colors.white },
+                          ]}
+                        >
+                          ₹ {Math.floor(ele?.totalPrice)}
+                        </Text>
+                      </View>
                     </View>
                   </View>
-                </View>
-                <Image source={{ uri: ele.imageUrl }} style={styles.image} />
-              </View>
-            </TouchableOpacity>
-          ))}
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+          </View>
         </ScrollView>
       </View>
     </View>
@@ -313,7 +311,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 10,
-    resizeMode:'contain'
+    resizeMode: "contain",
   },
   content: {
     padding: 20,

@@ -79,6 +79,7 @@ const ProductInfositeAfterEnrolling = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [coinCount, setCoinCount] = useState(200);
   const { productId } = route.params;
+  console.log('productIdFromAfterEnroll',productId)
   const launchDate = moment(productInfo?.launchDate).format('LL');
 
   const [tabButtons, setTabButtons] = useState([
