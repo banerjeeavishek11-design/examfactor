@@ -8,19 +8,19 @@ export default function ({ FontSize, Colors, FontWeight }: ThemeVariables) {
   return StyleSheet.create({
     fontSizeTooSmall: {
       fontSize: FontSize.tooSmall,
-      fontFamily: 'Poppins-Regular'
+      fontFamily: 'Poppins-Regular',
     },
     fontSizeSmall: {
       fontSize: FontSize.small,
-      fontFamily: 'Poppins-Regular'
+      fontFamily: 'Poppins-Regular',
     },
     fontSizeTiny: {
       fontSize: FontSize.tiny,
-      fontFamily: "Poppins-Medium"
+      fontFamily: 'Poppins-Medium',
     },
     fontSizeExtraSmall: {
       fontSize: FontSize.extraSmall,
-      fontFamily: "Poppins-Medium"
+      fontFamily: 'Poppins-Medium',
     },
     fontSizeRegular: {
       fontSize: FontSize.regular,
@@ -28,15 +28,15 @@ export default function ({ FontSize, Colors, FontWeight }: ThemeVariables) {
     },
     fontSizeExtraRegular: {
       fontSize: FontSize.extraRegular,
-      fontFamily: "Poppins-Italic"
+      fontFamily: 'Poppins-Italic',
     },
     fontSizeLarge: {
       fontSize: FontSize.large,
-      fontFamily: "Poppins-Bold"
+      fontFamily: 'Poppins-Bold',
     },
     fontSizeExtraLarge: {
       fontSize: FontSize.extraLarge,
-      fontFamily: "Poppins-Medium"
+      fontFamily: 'Poppins-Medium',
     },
     fontWeightSmall: {
       fontWeight: FontWeight.small,
@@ -49,9 +49,8 @@ export default function ({ FontSize, Colors, FontWeight }: ThemeVariables) {
       fontFamily: 'Poppins-SemiBold',
     },
     fontWeightLarge: {
-      // fontWeight: FontWeight.large,
+      fontWeight: FontWeight.large,
       fontFamily: 'Poppins-SemiBold',
-
     },
     textUppercase: {
       textTransform: 'uppercase',
@@ -109,7 +108,7 @@ export default function ({ FontSize, Colors, FontWeight }: ThemeVariables) {
       fontFamily: 'Poppins-Black',
     },
     poppinsItalic: {
-      fontFamily: 'Poppins-Italic'
-    }
+      fontFamily: 'Poppins-Italic',
+    },
   });
 }
