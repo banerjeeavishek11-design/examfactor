@@ -53,8 +53,6 @@ const LandingAssesment = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [filterData, setFilterData] = useState([]);
   const [refreshing, setRefreshing] = React.useState(false);
-  const [filteredRecommendedProducts, setFilteredRecommendedProducts] =
-    useState([]);
   const [showProductInCategorized, setShowProductInCategorized] = useState([]);
   const [studentPurchasedProduct, setStudentPurchasedProduct] = useState([]);
   const [allPurchaseProduct, setAllPurchaseProduct] = useState([]);
@@ -93,9 +91,7 @@ const LandingAssesment = () => {
 
   useFocusEffect(
     React.useCallback(() => {
-      // getPurchasedProductAfterPurchase();
-      // fetchAllProducts();
-      // getData();
+      getData();
       createFilterList();
     }, [])
   );
@@ -110,164 +106,6 @@ const LandingAssesment = () => {
   useEffect(() => {
     dispatch(showPurchasedProduct(studentPurchasedProduct));
   }, [studentPurchasedProduct]);
-
-  // const fetchAllProducts = async () => {
-  //   setIsLoading(true);
-  //   try {
-  //     const accessToken = await AsyncStorage.getItem("accessToken");
-  //     const recommendedProductsResponse = await getProductsData(
-  //       accessToken,
-  //       params
-  //     );
-  //     recommendedProducts = recommendedProductsResponse.data.content;
-  //     console.log("recommendedProducts", recommendedProducts);
-  //     const purchasedProductsResponse = await getMyPurchasedProducts(
-  //       accessToken
-  //     );
-
-  //     const purchasedProducts = purchasedProductsResponse.data;
-  //     let purchasedProductsAfterFilter = purchasedProducts.filter(
-  //       (ele) => ele?.prop?.product?.keyFeature === "ASSESSMENT"
-  //     );
-
-  //     const recommendedProductsNotPurchased = recommendedProducts.filter(
-  //       (recommendedProduct) => {
-  //         return !purchasedProductsAfterFilter.some(
-  //           (purchasedProduct) =>
-  //             purchasedProduct.prop.product?.keyFeature === "ASSESSMENT" &&
-  //             purchasedProduct.prop.product?.id === recommendedProduct.id
-  //         );
-  //       }
-  //     );
-  //     setAllProduct(recommendedProductsNotPurchased);
-  //     setFilteredRecommendedProducts(recommendedProductsNotPurchased);
-  //     dispatch(showProductsData(recommendedProductsNotPurchased));
-  //     setStudentPurchasedProduct(purchasedProductsAfterFilter);
-  //     setIsLoading(false);
-  //     dispatch(showPurchasedProduct(purchasedProductsAfterFilter));
-  //   } catch (error) {
-  //     setIsLoading(false);
-  //     setAllProduct([]);
-  //     if (
-  //       (error.response && error.response.status === 401) ||
-  //       error.code === "invalid_grant"
-  //     ) {
-  //       navigation.reset({
-  //         index: 0,
-  //         routes: [{ name: "Login" }],
-  //       });
-  //       AsyncStorage.removeItem("accessToken");
-  //       notifyMessage("Login required");
-  //     } else {
-  //       notifyMessage("Something went wrong while fetching purchased product");
-  //     }
-  //     console.log("Error:", error);
-  //   }
-  // };
-
-  // const fetchAllProducts = async () => {
-  //   setIsLoading(true);
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   let params = {
-  //     active: true,
-  //     // mode: "LMS",
-  //     catagoryCode: selectedGoals[0].categoryName,
-  //     examId: selectedGoals[0].exams[0].examId,
-  //     keyFeature: "ASSESSMENT",
-  //     state: "PUBLISHED",
-  //     size: 30,
-  //     // sort: ["rowCreatedDate dsc"]
-  //   };
-  //   await getProductsData(accessToken, params)
-  //     .then((res) => {
-  //       return res.data.content.filter(
-  //         (product) =>
-  //           product.productType == "BASE" || product.productType == "HYBRID"
-  //       );
-  //     })
-  //     .then((filterProduct) => {
-  //       const result = filterProduct.reduce((acc, product) => {
-  //         const tag = product.productTag;
-  //         const existingEntry = acc.find((entry) => entry.tag === tag);
-  //         if (existingEntry) {
-  //           existingEntry.products.push(product);
-  //         } else {
-  //           acc.push({
-  //             tag: tag,
-  //             products: [product],
-  //           });
-  //         }
-  //         return acc;
-  //       }, []);
-  //       // console.log("resultFromAllProduct", result);
-  //       setIsLoading(false);
-  //       setShowProductInCategorized(result);
-  //       dispatch(showProductsData(showProductInCategorized));
-  //     })
-  //     .catch((error) => {
-  //       setIsLoading(false);
-  //       console.log("errorFromFetchAllProduct", error);
-  //     });
-  // };
-
-  // const getData = async () => {
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   let params = {
-  //     active: true,
-  //     // mode: "LMS",
-  //     catagoryCode: selectedGoals[0].categoryName,
-  //     examId: selectedGoals[0].exams[0].examId,
-  //     keyFeature: "ASSESSMENT",
-  //     state: "PUBLISHED",
-  //     size: 30,
-  //     // sort: ["rowCreatedDate dsc"]
-  //   };
-  //   await Promise.all([
-  //     getMyPurchasedProducts(accessToken),
-  //     getProductsData(accessToken, params),
-  //   ])
-  //     .then((ele) => {
-  //       let purchasedProductBeforeFilter = ele[0].data.filter(
-  //         (purchasedProduct) =>
-  //         purchasedProduct?.prop?.product?.keyFeature === "ASSESSMENT"
-  //       )
-  //       setStudentPurchasedProduct(purchasedProductBeforeFilter);
-
-  //       return ele[1]?.data?.content.filter(
-  //         (product) =>
-  //          ( (product?.productType == "BASE" ||
-  //             product?.productType == "HYBRID") &&
-  //           product?.keyFeature === "ASSESSMENT")
-  //       );
-  //     })
-  //     .then((filterProductByProductType) => {
-  //       let notPurchasedProduct = filterProductByProductType.filter(
-  //         (productNotPurchased) => {
-  //           return !studentPurchasedProduct.some(
-  //             (purchasedProduct) =>
-  //               purchasedProduct.prop.product?.id === productNotPurchased.id
-  //           );
-  //         }
-  //       );
-  //       const result = notPurchasedProduct.reduce((acc, product) => {
-  //         const tag = product.productTag;
-  //         const existingEntry = acc.find((entry) => entry.tag === tag);
-  //         if (existingEntry) {
-  //           existingEntry.products.push(product);
-  //         } else {
-  //           acc.push({
-  //             tag: tag,
-  //             products: [product],
-  //           });
-  //         }
-  //         return acc;
-  //       }, []);
-  //       setIsLoading(false);
-  //       setShowProductInCategorized(result);
-  //       // dispatch(showProductsData(showProductInCategorized));
-  //       dispatch(showPurchasedProduct(studentPurchasedProduct));
-  //     });
-  // };
 
   const getData = async () => {
     try {
@@ -300,7 +138,7 @@ const LandingAssesment = () => {
       );
 
       setStudentPurchasedProduct(purchasedProductAfterFilter);
-      setAllPurchaseProduct(purchasedProductAfterFilter)
+      setAllPurchaseProduct(purchasedProductAfterFilter);
       const notPurchasedProducts = allProductsAfterFilter.filter((product) => {
         return !purchasedProductAfterFilter.some(
           (purchasedProduct) => purchasedProduct.prop.product?.id === product.id
@@ -363,7 +201,7 @@ const LandingAssesment = () => {
     setFilterData(updatedData);
     if (element.subjectId === "ALL") {
       setStudentPurchasedProduct(allPurchaseProduct);
-      console.log('allPurchaseProduct',allPurchaseProduct)
+      console.log("allPurchaseProduct", allPurchaseProduct);
     } else {
       const filteredPurchasedProducts = studentPurchasedProduct.filter(
         (product) => {
@@ -373,7 +211,7 @@ const LandingAssesment = () => {
         }
       );
       setStudentPurchasedProduct(filteredPurchasedProducts);
-      console.log('filteredPurchasedProducts',filteredPurchasedProducts)
+      console.log("filteredPurchasedProducts", filteredPurchasedProducts);
     }
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;

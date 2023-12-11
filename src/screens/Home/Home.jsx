@@ -1058,7 +1058,7 @@ const Home = ({ route }) => {
             </View>
           </View>
 
-          <Text
+          {/* <Text
             style={[
               Fonts.fontSizeExtraSmall,
               Fonts.fontWeightLarge,
@@ -1070,7 +1070,45 @@ const Home = ({ route }) => {
             ]}
           >
             TESTIMONIALS
-          </Text>
+          </Text> */}
+           <View
+            style={[
+              Layout.display,
+              Layout.rowHCenter,
+              Layout.justifyContentBetween,
+              { marginTop: '6%',width:'100%' },
+            ]}
+          >
+            <Text
+              style={[
+                Fonts.fontSizeExtraSmall,
+                Fonts.fontWeightLarge,
+                { color: Colors.white, opacity: Opacity.opacity },
+              ]}
+            >
+            TESTIMONIALS
+            </Text>
+            <TouchableOpacity>
+              <View
+                style={[Layout.display, Layout.rowHCenter]}
+              >
+                <Text
+                  style={[
+                    Fonts.fontWeightTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.buttonTextColor, marginRight: 5 },
+                  ]}
+                >
+                  SEE ALL
+                </Text>
+                <Image
+                  style={{ width: 7, height: 11 }}
+                  source={Images.assessment.seeAllArrow}
+                  resizeMode='contain'
+                />
+              </View>
+            </TouchableOpacity>
+          </View>
           <View style={{ marginTop: '2%' }}>
             <TestimonialsCarousel rating={rating} refresh={refreshing} />
           </View>
