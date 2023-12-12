@@ -124,6 +124,7 @@ export default function ({}: ThemeVariables) {
       smileEmoji: require('./assets/images/smileemoji.png'),
       sadEmoji: require('./assets/images/sademoji.png'),
       discountPercentage: require('./assets/images/discountstroke.png'),
+      feebback:require('./assets/images/feedback.png')
     },
     report: {
       score: require('./assets/images/score.png'),

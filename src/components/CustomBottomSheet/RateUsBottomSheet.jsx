@@ -1,4 +1,216 @@
-import React, { useState } from "react";
+// import React, { useState } from "react";
+// import {
+//   View,
+//   Button,
+//   Modal,
+//   StyleSheet,
+//   TouchableOpacity,
+//   Text,
+//   Image,
+// } from "react-native";
+// import { Colors } from "../../theme/Variables";
+// import { useTheme } from "../../hooks";
+// import AntDesign from "react-native-vector-icons/AntDesign";
+// import PrimaryGradient from "../LinearGradient/PrimaryGradient";
+// import AsyncStorage from "@react-native-async-storage/async-storage";
+// import { ratingApp } from "../../services/ratingService";
+
+// const starRatings = [
+//   { id: 1, selected: false },
+//   { id: 2, selected: false },
+//   { id: 3, selected: false },
+//   { id: 4, selected: false },
+//   { id: 5, selected: false },
+// ];
+
+// const RateUsBottomSheet = (props) => {
+//   const { setRateUsBottomsheet, rateUsBottomSheet } = props;
+//   const { Layout, Images, Fonts } = useTheme();
+//   const [selectedRating, setSelectedRating] = useState(0);
+//   const [submittedRating, setSubmittedRating] = useState(0);
+
+//   const handleStarPress = (ratingId) => {
+//     setSelectedRating(ratingId);
+//   };
+
+//   const handleSlideDown = () => {
+//     setRateUsBottomsheet(false);
+//     setSubmittedRating(0);
+//     setSelectedRating(0);
+//   };
+
+//   const submitRating = async (rating) => {
+//     const accessToken = await AsyncStorage.getItem("accessToken");
+//     await ratingApp(accessToken, rating)
+//       .then((res) => {
+//         setSubmittedRating(res.data);
+//       })
+//       .catch((error) => {
+//         console.log("errorFromRating", error);
+//       });
+//   };
+
+//   return (
+//     <View style={styles.container}>
+//       <Modal
+//         visible={rateUsBottomSheet}
+//         animationType="slide"
+//         transparent={true}
+//       >
+//         <View style={styles.modalContainer}>
+//           <View
+//             style={[
+//               styles.bottomSheetContent,
+//               Layout.paddingForCard,
+//               { backgroundColor: Colors.bottomTabBackgroundColor },
+//             ]}
+//           >
+//             <TouchableOpacity
+//               onPress={handleSlideDown}
+//               style={{ position: "absolute", top: -35, left: "98%" }}
+//             >
+//               <AntDesign name="close" size={24} color="gray" />
+//             </TouchableOpacity>
+//             <View style={styles.center}>
+//               <TouchableOpacity
+//                 style={styles.slideIndicator}
+//                 onPress={handleSlideDown}
+//               >
+//                 <Text>-</Text>
+//               </TouchableOpacity>
+//             </View>
+
+//             <View>
+//               <View style={{ marginTop: "5%" }}>
+//                 <Text
+//                   style={[
+//                     Fonts.fontSizeRegular,
+//                     Fonts.fontWeightLarge,
+//                     { color: Colors.white },
+//                   ]}
+//                 >
+//                   How is your experience so far?
+//                 </Text>
+//               </View>
+
+//               <View style={styles.row}>
+//                 {starRatings.map((rating) => (
+//                   <TouchableOpacity
+//                     key={rating.id}
+//                     onPress={() => handleStarPress(rating.id)}
+//                   >
+//                     <Image
+//                       style={{
+//                         width: 48,
+//                         height: 48,
+//                         tintColor:
+//                           rating.id <= selectedRating ? "#FFAB48" : "#585868",
+//                       }}
+//                       source={Images.profile.rateUsStar}
+//                       resizeMode={"contain"}
+//                     />
+//                   </TouchableOpacity>
+//                 ))}
+//               </View>
+//               <View style={styles.row}>
+//                 <Text style={styles.text}>Not satisfied</Text>
+//                 <Text style={styles.text}>Great</Text>
+//               </View>
+
+//               {selectedRating > 0 && (
+//                 <View style={{ marginTop: "8%" }}>
+//                   <TouchableOpacity
+//                     style={styles.buttonContainer}
+//                     onPress={() =>
+//                       submitRating({
+//                         rating: selectedRating,
+//                         comment: "string",
+//                         feedbacks: ["string"],
+//                         functionPoint: "string",
+//                         functionPointId: "string",
+//                       })
+//                     }
+//                   >
+//                     <PrimaryGradient styleProp={[styles.button]}>
+//                       <Text
+//                         style={[
+//                           Fonts.fontSizeTiny,
+//                           Fonts.fontWeightLarge,
+//                           { color: Colors.homeScreenSmallBtnText },
+//                         ]}
+//                       >
+//                         SUBMIT
+//                       </Text>
+//                     </PrimaryGradient>
+//                   </TouchableOpacity>
+//                 </View>
+//               )}
+//             </View>
+//           </View>
+//         </View>
+//       </Modal>
+//     </View>
+//   );
+// };
+
+// const styles = StyleSheet.create({
+//   container: {
+//     flex: 1,
+//     justifyContent: "center",
+//     alignItems: "center",
+//   },
+//   modalContainer: {
+//     flex: 1,
+//     justifyContent: "flex-end",
+//     backgroundColor: "rgba(0, 0, 0, 0.9)",
+//   },
+//   bottomSheetContent: {
+//     // height: 250,
+//     borderTopLeftRadius: 10,
+//     borderTopRightRadius: 10,
+//     borderTopWidth: 2,
+//     borderColor: Colors.textGray,
+//   },
+//   center: {
+//     display: "flex",
+//     alignItems: "center",
+//     justifyContent: "center",
+//   },
+//   slideIndicator: {
+//     width: 88,
+//     height: 8,
+//     backgroundColor: "#2F2B3A",
+//     borderRadius: 20,
+//     alignSelf: "center",
+//   },
+//   row: {
+//     flexDirection: "row",
+//     justifyContent: "space-between",
+//     alignItems: "center",
+//     marginTop: "5%",
+//   },
+//   text: {
+//     textAlign: "center",
+//     color: Colors.streakTextColor,
+//   },
+//   buttonContainer: {
+//     width: "100%",
+//     justifyContent: "center",
+//     alignItems: "center",
+//   },
+//   button: {
+//     padding: 10,
+//     paddingTop: 11,
+//     width: "85%",
+//     borderRadius: 9,
+//     alignItems: "center",
+//     marginTop: "5%",
+//   },
+// });
+
+// export default RateUsBottomSheet;
+
+import React, { useState, useEffect } from "react";
 import {
   View,
   Button,
@@ -7,6 +219,9 @@ import {
   TouchableOpacity,
   Text,
   Image,
+  TextInput,
+  KeyboardAvoidingView,
+  Platform,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -14,6 +229,8 @@ import AntDesign from "react-native-vector-icons/AntDesign";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ratingApp } from "../../services/ratingService";
+import { useNavigation } from "@react-navigation/native";
+import ThanksForYourFeedbackBottomSheet from "./ThanksForYourFeedbackBottomSheet";
 
 const starRatings = [
   { id: 1, selected: false },
@@ -23,15 +240,48 @@ const starRatings = [
   { id: 5, selected: false },
 ];
 
-const RateUsBottomSheet = (props) => {
-  const { setRateUsBottomsheet, rateUsBottomSheet } = props;
+const lessThanThreeStarOptions = [
+  { id: 1, name: "Unclear and irrelevant questions", isChecked: false },
+  { id: 2, name: "Incorrect or misleading information", isChecked: false },
+  { id: 3, name: "Confusing and non-intuitive navigation", isChecked: false },
+  { id: 4, name: "Unappealing platform theme", isChecked: false },
+];
+const moreThanThreeStarOptions = [
+  { id: 1, name: "Great quality of questions", isChecked: false },
+  { id: 2, name: "Great quality of solutions", isChecked: false },
+  { id: 3, name: "Best platform interface", isChecked: false },
+  { id: 4, name: "Great platform theme", isChecked: false },
+  { id: 5, name: "Features are engaging", isChecked: false },
+  { id: 6, name: "Overall great experience", isChecked: false },
+];
+
+const ExperienceBottomSheet = (props) => {
+  const navigation = useNavigation();
+  const { setRateUsBottomsheet, rateUsBottomSheet, assessmentId, type } = props;
   const { Layout, Images, Fonts } = useTheme();
   const [selectedRating, setSelectedRating] = useState(0);
   const [submittedRating, setSubmittedRating] = useState(0);
+  const [lessThanThreeOptions, setLessThanThreeOptions] = useState(
+    lessThanThreeStarOptions
+  );
+  const [
+    thanksForYourFeedbackBottomSheetVisible,
+    setThanksForYourFeedbackBottomSheetVisible,
+  ] = useState(false);
 
-  const handleStarPress = (ratingId) => {
-    setSelectedRating(ratingId);
-  };
+  const [comment, setComment] = useState("");
+  const [selectedIssues, setSelectedIssues] = useState([]);
+
+  useEffect(() => {
+    // Update optionsData based on the selectedRating
+    if (selectedRating >= 1 && selectedRating <= 3) {
+      // Display the first set of options
+      setLessThanThreeOptions(lessThanThreeStarOptions);
+    } else if (selectedRating >= 4 && selectedRating <= 5) {
+      // Display the second set of options
+      setLessThanThreeOptions(moreThanThreeStarOptions);
+    }
+  }, [selectedRating]);
 
   const handleSlideDown = () => {
     setRateUsBottomsheet(false);
@@ -39,15 +289,38 @@ const RateUsBottomSheet = (props) => {
     setSelectedRating(0);
   };
 
+  const handleStarPress = (ratingId) => {
+    setSelectedRating(ratingId);
+    setSelectedIssues([]);
+  };
+
+  const toggleSelection = (name) => {
+    if (selectedIssues.includes(name)) {
+      setSelectedIssues((prevSelected) =>
+        prevSelected.filter((item) => item !== name)
+      );
+    } else {
+      setSelectedIssues((prevSelected) => [...prevSelected, name]);
+    }
+  };
+
   const submitRating = async (rating) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await ratingApp(accessToken,rating)
+    await ratingApp(accessToken, rating)
       .then((res) => {
         setSubmittedRating(res.data);
+        console.log("res.data", res.data);
+        setRateUsBottomsheet(false);
+        setSelectedIssues([]);
+        setSubmittedRating(0);
+        setSelectedRating(0);
+        setComment("");
+        setThanksForYourFeedbackBottomSheetVisible(true)
       })
       .catch((error) => {
         console.log("errorFromRating", error);
       });
+    console.log(rating);
   };
 
   return (
@@ -57,7 +330,10 @@ const RateUsBottomSheet = (props) => {
         animationType="slide"
         transparent={true}
       >
-        <View style={styles.modalContainer}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          style={styles.modalContainer}
+        >
           <View
             style={[
               styles.bottomSheetContent,
@@ -80,148 +356,166 @@ const RateUsBottomSheet = (props) => {
               </TouchableOpacity>
             </View>
 
-            {submittedRating !== 0 ? (
-              <View>
-                {submittedRating >= 3 ? (
-                  <View
-                    style={[
-                      Layout.alignItemsCenter,
-                      Layout.justifyContentCenter,
-                      { marginTop: "6%" },
-                    ]}
+            <View>
+              <View style={{ marginTop: "5%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  How is your experience so far?
+                </Text>
+              </View>
+
+              <View style={styles.row}>
+                {starRatings.map((rating) => (
+                  <TouchableOpacity
+                    key={rating.id}
+                    onPress={() => handleStarPress(rating.id)}
                   >
                     <Image
-                      style={{ width: 80, height: 80 }}
-                      source={Images.profile.smileEmoji}
+                      style={{
+                        width: 48,
+                        height: 48,
+                        tintColor:
+                          rating.id <= selectedRating ? "#FFAB48" : "#585868",
+                      }}
+                      source={Images.profile.rateUsStar}
                       resizeMode={"contain"}
                     />
-                    <Text
-                      style={[
-                        Layout.textAlignCenter,
-                        Fonts.fontSizeLarge,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white, marginTop: "5%" },
-                      ]}
+                  </TouchableOpacity>
+                ))}
+              </View>
+              <View style={styles.row}>
+                <Text style={styles.text}>Not satisfied</Text>
+                <Text style={styles.text}>Great</Text>
+              </View>
+              {selectedRating > 0 && (
+                <View style={{ marginTop: "8%" }}>
+                  <View
+                    style={{
+                      flexDirection: "column",
+                    }}
+                  >
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        justifyContent: "center",
+                        flexWrap: "wrap",
+                        rowGap: 10,
+                        columnGap: 10,
+                        marginBottom: 10, // Adjust the margin as needed
+                      }}
                     >
-                      Thanks for your feedback!
-                    </Text>
-                    <TouchableOpacity
+                      {lessThanThreeOptions.map((ele) => (
+                        <TouchableOpacity
+                          key={ele.id}
+                          style={{
+                            backgroundColor: Colors.CardBackgroundColor,
+                            // 48% to leave some space between buttons
+                            height: 42,
+                            paddingHorizontal: 12,
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            borderRadius: 4,
+                            borderWidth: 2,
+                            borderColor: selectedIssues.includes(ele.name)
+                              ? Colors.buttonBackgroundColor
+                              : "transparent",
+                          }}
+                          onPress={() => toggleSelection(ele.name)}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              Layout.textAlignCenter,
+                              {
+                                color: selectedIssues.includes(ele.name)
+                                  ? Colors.buttonBackgroundColor
+                                  : "#7A7A82",
+                              },
+                            ]}
+                          >
+                            {ele.name}
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  </View>
+
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.alignItemsCenter,
+                      styles.inputField,
+                      { paddingHorizontal: 10, marginTop: "5%", height: 90 },
+                    ]}
+                  >
+                    <TextInput
                       style={[
-                        styles.button,
+                        Layout.fullWidth,
+                        Layout.justifyContentCenter,
+                        Fonts.textCenter,
+                        Fonts.fontSizeExtraSmall,
                         {
-                          backgroundColor: Colors.buttonBackgroundColor,
-                          marginTop: "8%",
+                          color: Colors.inputFieldTextColor,
+                          textAlign: "left",
+                          paddingLeft: "0%",
+                          minHeight: 70,
+                          verticalAlign: "top",
                         },
                       ]}
-                    >
+                      placeholder="Add Comment"
+                      placeholderTextColor="#7A7A82"
+                      multiline={true}
+                      value={comment}
+                      onChangeText={(text) => setComment(text)}
+                    />
+                  </View>
+
+                  <TouchableOpacity
+                    style={styles.buttonContainer}
+                    onPress={() =>
+                      submitRating({
+                        rating: selectedRating,
+                        comment: comment,
+                        feedbacks: selectedIssues,
+                        functionPoint: type,
+                        functionPointId: assessmentId,
+                      })
+                    }
+                  >
+                    <PrimaryGradient styleProp={[styles.button]}>
                       <Text
                         style={[
-                          Fonts.fontSizeTiny,
+                          Fonts.fontSizeRegular,
                           Fonts.fontWeightLarge,
                           { color: Colors.homeScreenSmallBtnText },
                         ]}
                       >
-                        RATE US ON APP STORE
+                        Submit
                       </Text>
-                    </TouchableOpacity>
-                  </View>
-                ) : (
-                  <View
-                    style={[
-                      Layout.alignItemsCenter,
-                      Layout.justifyContentCenter,
-                      { marginTop: "10%" },
-                    ]}
-                  >
-                    <Image
-                      style={{ width: 80, height: 80 }}
-                      source={Images.profile.sadEmoji}
-                      resizeMode={"contain"}
-                    />
-                    <Text
-                      style={[
-                        Layout.textAlignCenter,
-                        Fonts.fontSizeLarge,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white, marginTop: "5%" },
-                      ]}
-                    >
-                      Thanks for your feedback!
-                    </Text>
-                  </View>
-                )}
-              </View>
-            ) : (
-              <View>
-                <View style={{ marginTop: "5%" }}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeRegular,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    How is your experience so far?
-                  </Text>
+                    </PrimaryGradient>
+                  </TouchableOpacity>
                 </View>
-
-                <View style={styles.row}>
-                  {starRatings.map((rating) => (
-                    <TouchableOpacity
-                      key={rating.id}
-                      onPress={() => handleStarPress(rating.id)}
-                    >
-                      <Image
-                        style={{
-                          width: 48,
-                          height: 48,
-                          tintColor:
-                            rating.id <= selectedRating ? "#FFAB48" : "#585868",
-                        }}
-                        source={Images.profile.rateUsStar}
-                        resizeMode={"contain"}
-                      />
-                    </TouchableOpacity>
-                  ))}
-                </View>
-                <View style={styles.row}>
-                  <Text style={styles.text}>Not satisfied</Text>
-                  <Text style={styles.text}>Great</Text>
-                </View>
-
-                {selectedRating > 0 && (
-                  <View style={{ marginTop: "8%" }}>
-                    <TouchableOpacity
-                      style={styles.buttonContainer}
-                      onPress={() => submitRating(
-                        {
-                          rating: selectedRating,
-                          comment: "string",
-                          feedbacks: ["string"],
-                          functionPoint: "string",
-                          functionPointId: "string"
-                        }
-                      )}
-                    >
-                      <PrimaryGradient styleProp={[styles.button]}>
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            { color: Colors.homeScreenSmallBtnText },
-                          ]}
-                        >
-                          SUBMIT
-                        </Text>
-                      </PrimaryGradient>
-                    </TouchableOpacity>
-                  </View>
-                )}
-              </View>
-            )}
+              )}
+            </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
+      <ThanksForYourFeedbackBottomSheet
+        thanksForYourFeedbackBottomSheetVisible={
+          thanksForYourFeedbackBottomSheetVisible
+        }
+        setThanksForYourFeedbackBottomSheetVisible={
+          setThanksForYourFeedbackBottomSheetVisible
+        }
+      />
     </View>
   );
 };
@@ -238,7 +532,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    height: 280,
+    // height:500,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,
@@ -264,7 +558,7 @@ const styles = StyleSheet.create({
   },
   text: {
     textAlign: "center",
-    color: "white",
+    color: Colors.streakTextColor,
   },
   buttonContainer: {
     width: "100%",
@@ -274,11 +568,17 @@ const styles = StyleSheet.create({
   button: {
     padding: 10,
     paddingTop: 11,
-    width: "85%",
+    width: "100%",
     borderRadius: 9,
     alignItems: "center",
     marginTop: "5%",
   },
+  inputField: {
+    height: 48,
+    borderWidth: 1,
+    borderColor: "rgba(255, 255, 255, 0.3)",
+    borderRadius: 4,
+  },
 });
 
-export default RateUsBottomSheet;
+export default ExperienceBottomSheet;
