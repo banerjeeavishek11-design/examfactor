@@ -670,6 +670,47 @@ const SidebarUnAuthed = (props) => {
           ))}
         </View>
 
+        <View style={{ marginTop: 30 }}>
+          <TouchableOpacity
+            onPress={() => setreferAndEarnBottomsheetVisible(true)}
+          >
+            <LinearGradient
+              start={{ x: 0.0, y: 0.0 }}
+              end={{ x: 1.0, y: 0.0 }}
+              colors={['#F0C654', '#F3D678', '#D6BDA6']}
+              style={[
+                Layout.fullWidth,
+                Layout.paddingForCard,
+                {
+                  borderRadius: 16,
+                  height: 67,
+                  paddingTop: '2%',
+                },
+              ]}
+            >
+              <View
+                style={[
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  Layout.justifyContentBetween,
+                ]}
+              >
+                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
+                  Refer & Earn 100 coins
+                </Text>
+                <Image
+                  style={{ width: 23, height: 12 }}
+                  source={Images.homeScreen.referRightArrow}
+                  resizeMode={'contain'}
+                />
+              </View>
+              <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
+                Invite your friends today!
+              </Text>
+            </LinearGradient>
+          </TouchableOpacity>
+        </View>
+
         <Text
           style={[
             Fonts.fontWeightTiny,
@@ -1057,48 +1098,7 @@ const SidebarUnAuthed = (props) => {
           </View>
         </TouchableOpacity>
 
-        <View style={{ marginTop: '3%' }}>
-          <TouchableOpacity
-            onPress={() => setreferAndEarnBottomsheetVisible(true)}
-          >
-            <LinearGradient
-              start={{ x: 0.0, y: 0.0 }}
-              end={{ x: 1.0, y: 0.0 }}
-              colors={['#F0C654', '#F3D678', '#D6BDA6']}
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                {
-                  borderRadius: 16,
-                  height: 67,
-                  paddingTop: '2%',
-                },
-              ]}
-            >
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentBetween,
-                ]}
-              >
-                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-                  Refer & Earn 100 coins
-                </Text>
-                <Image
-                  style={{ width: 23, height: 12 }}
-                  source={Images.homeScreen.referRightArrow}
-                  resizeMode={'contain'}
-                />
-              </View>
-              <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
-                Invite your friends today!
-              </Text>
-            </LinearGradient>
-          </TouchableOpacity>
-        </View>
-
-        <TouchableOpacity style={{ marginTop: '5%' }} onPress={logOut}>
+        <TouchableOpacity style={{ marginVertical: 40 }} onPress={logOut}>
           <Text
             style={[
               Fonts.fontSizeLarge,

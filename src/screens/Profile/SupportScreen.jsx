@@ -125,7 +125,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               style={[
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightLarge,
-                { color: Colors.white, opacity: Opacity.opacity },
+                { color: Colors.white, opacity: 0.4 },
               ]}
             >
               {buttons.Frequently_Asked_Question.name}
@@ -190,7 +190,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             style={[
               Fonts.fontSizeTiny,
               Fonts.fontWeightLarge,
-              { color: Colors.white, marginTop: '6%' },
+              { color: Colors.white, marginTop: '6%', opacity: 0.4 },
             ]}
           >
             CONTACT US
@@ -223,7 +223,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   { color: Colors.white },
                 ]}
               >
-                {phoneNumber}
+                +91-{phoneNumber}
               </Text>
               <Ionicons
                 name='call'
