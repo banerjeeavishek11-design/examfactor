@@ -170,12 +170,12 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 </View>
                 <View>
                   {expanded && buttonId === ele.id ? (
-                    <View>
+                    <View style={{ marginTop: 12 }}>
                       <Text
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightSmall,
-                          { color: Colors.textGray },
+                          { color: Colors.white, opacity: 0.7 },
                         ]}
                       >
                         {ele.subTitle}
