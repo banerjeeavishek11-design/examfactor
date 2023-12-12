@@ -83,9 +83,6 @@ const EditProfileDetailsBottomSheet = (props) => {
     setEditAcademicDetailsBottomSheet(false);
   };
   
-  
-
-
 
   useEffect(() => {
     if (profile) {
@@ -433,10 +430,10 @@ const styles = StyleSheet.create({
 
   dropdownContainer: {
     position: "absolute",
-    top: 80, // Adjust this value to position the dropdown properly
+    bottom: 50,
     left: 0,
     right: 0,
-    backgroundColor: "#FFF",
+    backgroundColor: "#22222F",
     borderWidth: 1,
     borderColor: "#E5E5E5",
     borderRadius: 4,
@@ -449,7 +446,7 @@ const styles = StyleSheet.create({
   },
   dropdownOptionText: {
     fontSize: 16,
-    color: Colors.textGray,
+    color: Colors.white,
   },
 });
 

@@ -1,18 +1,12 @@
-
 import React from "react";
-import {
-  View,
-  Modal,
-  StyleSheet,
-  Text,
-  Image,
-
-} from "react-native";
+import { View, Modal, StyleSheet, Text, Image } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
+import moment from "moment";
 
 const CoinEarnModal = (props) => {
-  const { visible, onClose } = props;
+  const { visible, onClose, addCoinMsg, addCoin, coinExpiryDate } = props;
+  const formattedDate = moment(coinExpiryDate).format("DD MMM YYYY");
   const { Layout, Images, Fonts } = useTheme();
   return (
     <View style={styles.container}>
@@ -40,30 +34,89 @@ const CoinEarnModal = (props) => {
               />
             </View>
             <View style={{ justifyContent: "center", alignItems: "center" }}>
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightTiny,
-                  {
-                    color: Colors.black,
-                    textAlign: "center",
-                    top: "-55%",
-                    width: "80%",
-                  },
-                ]}
-              >
-                Congratulations on your successful sign-up!
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.black, textAlign: "center" },
-                ]}
-              >
-                You've earned 50 coins!
-              </Text>
+              {addCoinMsg ? (
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightTiny,
+                    {
+                      color: Colors.black,
+                      textAlign: "center",
+                      top: "-40%",
+                      width: "80%",
+                    },
+                  ]}
+                >
+                  {addCoinMsg}
+                </Text>
+              ) : (
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightTiny,
+                    {
+                      color: Colors.black,
+                      textAlign: "center",
+                      top: "-50%",
+                      width: "80%",
+                    },
+                  ]}
+                >
+                  Congratulations on your successful sign-up!
+                </Text>
+              )}
+
+              {addCoin ? (
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.black, textAlign: "center" },
+                  ]}
+                >
+                  You've earned {addCoin} coins!
+                </Text>
+              ) : (
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.black, textAlign: "center" },
+                  ]}
+                >
+                  You've earned 50 coins!
+                </Text>
+              )}
             </View>
+            {coinExpiryDate ? (
+              <View style={{ alignSelf: "center", marginTop: "3%" }}>
+                <View
+                  style={[
+                    Layout.justifyContentCenter,
+                    {
+                      backgroundColor: "#C3A759",
+                      width: "60%",
+                      height: 30,
+                      borderRadius: 4,
+                      paddingLeft:6,
+                      paddingRight:6
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Layout.textAlignCenter,
+                      Layout.justifyContentCenter,
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightTiny,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    Expire On {formattedDate}
+                  </Text>
+                </View>
+              </View>
+            ) : null}
           </View>
         </View>
       </Modal>
@@ -85,7 +138,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   bottomSheetContent: {
-    height: 200,
+    height: 220,
     borderRadius: 12,
     borderTopWidth: 2,
     borderColor: Colors.textGray,

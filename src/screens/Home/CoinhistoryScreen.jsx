@@ -148,9 +148,9 @@ const CoinhistoryScreen = () => {
               />
               <Text
                 style={[
-                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontSizeLarge,
                   Fonts.fontWeightLarge,
-                  { color: "#FAB123", marginLeft: "10%" },
+                  { color: "#FAB123", marginLeft: "6%" },
                 ]}
               >
                 {getCoinFromRedux}
@@ -184,7 +184,7 @@ const CoinhistoryScreen = () => {
               </View>
             </TouchableOpacity>
           </View>
-          <ScrollView>
+          <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom:'20%'}}>
             {selectedOption === "Received" ? (
               <>
                 {coinHistoryData.length > 0 ? (

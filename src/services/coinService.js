@@ -50,3 +50,25 @@ export const coinExpenditureHistoryDetails = async(token)=>{
     }
   })
 }
+
+
+export const getCoinDetails = async(token,userName)=>{
+  return await api.get(`${studentService}/v1/coin/msg/${userName}`,{
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  })
+}
+
+export const getCoinDetailsMsgUpdate = async(token,fetchDetailsId,userName)=>{
+  console.log('fetchDetailsId',fetchDetailsId)
+  return await api.patch(`${studentService}/v1/coin/msg-update/${fetchDetailsId}/${userName}`,{
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  })
+}

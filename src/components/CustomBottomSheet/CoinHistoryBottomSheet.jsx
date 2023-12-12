@@ -165,6 +165,7 @@ const deductCoins = async () => {
               <RadioButton.Group
                 onValueChange={(value) => handleOptionChange(value)}
                 value={selectedOption}
+                
               >
                  {/* <View style={styles.radioButtonContainer2}>
                   <RadioButton value="All" color="white" />
@@ -219,7 +220,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    height: 350,
+    height: 300,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,
@@ -267,7 +268,7 @@ const styles = StyleSheet.create({
     backgroundColor:'#22222F',
     borderRadius:12,
     height:52,
-    marginTop:5
+    marginTop:5,
   },
   radioButtonContainer1:{
     flexDirection: "row",
@@ -276,7 +277,8 @@ const styles = StyleSheet.create({
     backgroundColor:'#22222F',
     borderRadius:12,
     height:52,
-    marginTop:8
+    marginTop:8,
+
   },
   radioButtonContainer2:{
     flexDirection: "row",

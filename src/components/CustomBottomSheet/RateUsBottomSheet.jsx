@@ -210,7 +210,7 @@
 
 // export default RateUsBottomSheet;
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   View,
   Button,
@@ -424,7 +424,7 @@ const ExperienceBottomSheet = (props) => {
                             borderWidth: 2,
                             borderColor: selectedIssues.includes(ele.name)
                               ? Colors.buttonBackgroundColor
-                              : 'transparent',
+                              : "transparent",
                           }}
                           onPress={() => toggleSelection(ele.name)}
                         >

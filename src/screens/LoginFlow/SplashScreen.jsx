@@ -252,13 +252,13 @@ const CarouselCardItem = ({ item }) => {
     <View>
       <View
         style={[
-          { justifyContent: 'center', alignItems: 'center', marginTop: '20%' },
+          { justifyContent: 'center', alignItems: 'center', marginTop: '25%' },
         ]}
       >
         <Image
           source={item.source}
           style={{
-            height: 335,
+            height: 320,
             width: '100%',
             borderRadius: 14,
             borderBottomLeftRadius: 0,
