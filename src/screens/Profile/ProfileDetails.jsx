@@ -6,30 +6,31 @@ import {
   Modal,
   ActivityIndicator,
   Alert,
-} from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState, useEffect } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
-import { ScrollView } from "react-native-gesture-handler";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { Divider, Button } from "react-native-paper";
+} from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import React, { useState, useEffect } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { ScrollView } from 'react-native-gesture-handler';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Divider, Button } from 'react-native-paper';
 import {
   EditProfileDetailsBottomSheet,
   EditAcademicDetailsBottomSheet,
-} from "../../components";
-import { launchCamera, launchImageLibrary } from "react-native-image-picker";
-import { useRoute } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import moment from "moment";
+} from '../../components';
+import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import { useRoute } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import moment from 'moment';
 import {
   getMyProfile,
   uploadProfilePic,
-} from "../../services/myProfileService";
-import { showProfileDetails } from "../../store/profileDetails";
-import { useDispatch } from "react-redux";
-import { userActivity } from "../../utils/userActivity";
+} from '../../services/myProfileService';
+import { showProfileDetails } from '../../store/profileDetails';
+import { useDispatch } from 'react-redux';
+import { userActivity } from '../../utils/userActivity';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const ProfileDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -44,10 +45,9 @@ const ProfileDetails = () => {
   const [editAcademicDetailsBottomSheet, setEditAcademicDetailsBottomSheet] =
     useState(false);
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [profile, setprofile] = useState();
-  const [isLoading, setIsLoading] = useState(false);
-
+  const [isLoading, setIsLoading] = useState(true);
 
   const goToProfileScreen = () => {
     navigation.goBack();
@@ -62,7 +62,7 @@ const ProfileDetails = () => {
   const imagePicker = () => {
     let options = {
       storageOptions: {
-        path: "image",
+        path: 'image',
       },
     };
     launchImageLibrary(options, (response) => {
@@ -78,13 +78,13 @@ const ProfileDetails = () => {
   const MAX_UPLOAD_SIZE = 2 * 1024 * 1024;
   const upload = async (imageUri, fileName, imageType) => {
     try {
-      const accessToken = await AsyncStorage.getItem("accessToken");
+      const accessToken = await AsyncStorage.getItem('accessToken');
       const response = await fetch(imageUri);
-      console.log('response',response)
+      console.log('response', response);
       const blob = await response.blob();
       if (blob.size > MAX_UPLOAD_SIZE) {
         Alert.alert(
-          "File Size Exceeded",
+          'File Size Exceeded',
           `The selected file exceeds the maximum allowed size of 2 MB. Please choose a smaller file.`
         );
         return;
@@ -97,7 +97,7 @@ const ProfileDetails = () => {
       //   return;
       // }
       const formData = new FormData();
-      formData.append("file", {
+      formData.append('file', {
         uri: imageUri,
         name: fileName,
         type: imageType,
@@ -106,7 +106,7 @@ const ProfileDetails = () => {
       getMyProfileDetails();
       // console.log(response.data);
     } catch (error) {
-      console.error("server error", error.response.data);
+      console.error('server error', error.response.data);
     }
   };
 
@@ -138,16 +138,26 @@ const ProfileDetails = () => {
   const getMyProfileDetails = async () => {
     setLoading(true);
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    await getMyProfile(accessToken)
+    const accessToken = await AsyncStorage.getItem('accessToken');
+    getMyProfile(accessToken)
       .then((res) => {
         setprofile(res.data);
         dispatch(showProfileDetails(res.data));
-        AsyncStorage.setItem('userProfileData', JSON.stringify(res.data))
-        console.log('res.data',res.data)
+        AsyncStorage.setItem('userProfileData', JSON.stringify(res.data));
+        console.log('profile details', res.data);
       })
       .catch((error) => {
-        console.log("errorfromprofile", error);
+        console.log('errorfromprofile', error);
+        if (error.code === 'invalid_grant') {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+          });
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
+        } else {
+          notifyMessage('Something went wrong while fetching profile details');
+        }
       })
       .finally(() => {
         setLoading(false);
@@ -156,8 +166,8 @@ const ProfileDetails = () => {
   };
 
   const formattedDate = profile?.dob
-  ? moment(profile.dob).format("DD-MM-YYYY")
-  : "--";
+    ? moment(profile.dob).format('DD-MM-YYYY')
+    : '--';
 
   const openEditModal = () => {
     setEditProfileDetailsBottomSheet(true);
@@ -166,16 +176,16 @@ const ProfileDetails = () => {
   const maskEmail = (email) => {
     // Split the email address into local and domain parts
     const [localPart, domainPart] = email.split('@');
-  
+
     // Keep the first and last characters of the local part
-    const maskedLocalPart = localPart.length > 2 ? localPart[0] + '*'.repeat(localPart.length - 2) + localPart.slice(-1) : localPart;
-  
+    const maskedLocalPart =
+      localPart.length > 2
+        ? localPart[0] + '*'.repeat(localPart.length - 2) + localPart.slice(-1)
+        : localPart;
+
     // Combine the masked local part and the domain part
     return `${maskedLocalPart}@${domainPart}`;
   };
-
-
-
 
   return (
     <View style={[Layout.container]}>
@@ -191,7 +201,7 @@ const ProfileDetails = () => {
               Layout.row,
               Layout.justifyContentBetween,
               Layout.alignItemsCenter,
-              { display: "flex" },
+              { display: 'flex' },
             ]}
           >
             <TouchableOpacity onPress={goToProfileScreen}>
@@ -199,19 +209,19 @@ const ProfileDetails = () => {
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { display: "flex" },
+                  { display: 'flex' },
                 ]}
               >
                 <Image
                   style={{ width: 7, height: 11, top: -1 }}
                   source={Images.header.backArrow}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: "6%" },
+                    { color: Colors.streakTextColor, marginLeft: '6%' },
                   ]}
                 >
                   Profile Details
@@ -256,7 +266,7 @@ const ProfileDetails = () => {
                   height: 80,
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 100,
-                  alignItems: "center",
+                  alignItems: 'center',
                 },
               ]}
             >
@@ -265,10 +275,10 @@ const ProfileDetails = () => {
                 <View
                   style={{
                     // height: 300,
-                    marginTop: "35%",
-                    width: "92%",
-                    justifyContent: "center",
-                    alignItems: "center",
+                    marginTop: '35%',
+                    width: '92%',
+                    justifyContent: 'center',
+                    alignItems: 'center',
                   }}
                 >
                   <ActivityIndicator color={Colors.buttonBackgroundColor} />
@@ -279,13 +289,13 @@ const ProfileDetails = () => {
                     <Image
                       style={[{ width: 80, height: 80, borderRadius: 100 }]}
                       source={{ uri: profile?.fileUrl }}
-                      resizeMode="cover"
+                      resizeMode='cover'
                     />
                   ) : (
                     <Image
                       style={[{ width: 80, height: 80, borderRadius: 100 }]}
                       source={getImage}
-                      resizeMode="cover"
+                      resizeMode='cover'
                     />
                   )}
                 </View>
@@ -297,7 +307,7 @@ const ProfileDetails = () => {
             <TouchableOpacity
               style={[
                 Layout.alignItemsCenter,
-                { width: "60%", marginTop: "2%" },
+                { width: '60%', marginTop: '2%' },
               ]}
               onPress={imagePicker}
             >
@@ -420,9 +430,9 @@ const ProfileDetails = () => {
             <View
               style={{
                 height: 300,
-                width: "92%",
-                justifyContent: "center",
-                alignItems: "center",
+                width: '92%',
+                justifyContent: 'center',
+                alignItems: 'center',
               }}
             >
               <ActivityIndicator />
@@ -435,12 +445,12 @@ const ProfileDetails = () => {
                   Fonts.fontWeightLarge,
                   {
                     color: Colors.white,
-                    marginTop: "5%",
+                    marginTop: '5%',
                     // opacity: Opacity.opacity,
                   },
                 ]}
               >
-                {profile?.fullName || "--"}
+                {profile?.fullName || '--'}
               </Text>
 
               <Text
@@ -449,12 +459,12 @@ const ProfileDetails = () => {
                   Fonts.fontWeightLarge,
                   {
                     color: Colors.streakTextColor,
-                    marginTop: "2%",
+                    marginTop: '2%',
                     // opacity: Opacity.opacity,
                   },
                 ]}
               >
-                {profile?.email || "--"}
+                {profile?.email || '--'}
               </Text>
 
               <View>
@@ -464,7 +474,7 @@ const ProfileDetails = () => {
                     Layout.row,
                     Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
-                    { marginTop: "5%" },
+                    { marginTop: '5%' },
                   ]}
                 >
                   <Text
@@ -474,7 +484,7 @@ const ProfileDetails = () => {
                       { color: Colors.white, opacity: Opacity.opacity },
                     ]}
                   >
-                    PERSONAL{" "}
+                    PERSONAL{' '}
                   </Text>
                   <TouchableOpacity onPress={openEditModal}>
                     <Text
@@ -496,7 +506,7 @@ const ProfileDetails = () => {
                     {
                       backgroundColor: Colors.CardBackgroundColor,
                       borderRadius: 14,
-                      marginTop: "3%",
+                      marginTop: '3%',
                     },
                   ]}
                 >
@@ -524,17 +534,17 @@ const ProfileDetails = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      {profile?.fullName || "--"}
+                      {profile?.fullName || '--'}
                     </Text>
                   </View>
-                  <Divider style={{ marginTop: "4%" }} />
+                  <Divider style={{ marginTop: '4%' }} />
                   <View
                     style={[
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
                       Layout.alignItemsCenter,
-                      { marginTop: "4%" },
+                      { marginTop: '4%' },
                     ]}
                   >
                     <Text
@@ -553,17 +563,17 @@ const ProfileDetails = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      {formattedDate || "--"}
+                      {formattedDate || '--'}
                     </Text>
                   </View>
-                  <Divider style={{ marginTop: "4%" }} />
+                  <Divider style={{ marginTop: '4%' }} />
                   <View
                     style={[
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
                       Layout.alignItemsCenter,
-                      { marginTop: "4%" },
+                      { marginTop: '4%' },
                     ]}
                   >
                     <Text
@@ -582,17 +592,17 @@ const ProfileDetails = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      {profile?.gender || "--"}
+                      {profile?.gender || '--'}
                     </Text>
                   </View>
-                  <Divider style={{ marginTop: "4%" }} />
+                  <Divider style={{ marginTop: '4%' }} />
                   <View
                     style={[
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
                       Layout.alignItemsCenter,
-                      { marginTop: "4%" },
+                      { marginTop: '4%' },
                     ]}
                   >
                     <Text
@@ -611,20 +621,20 @@ const ProfileDetails = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      {profile?.city || "--"}
+                      {profile?.city || '--'}
                     </Text>
                   </View>
-                  <Divider style={{ marginTop: "4%" }} />
+                  <Divider style={{ marginTop: '4%' }} />
                   <View
                     style={[
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
                       Layout.alignItemsCenter,
-                      { marginTop: "4%" },
+                      { marginTop: '4%' },
                     ]}
                   >
-                    <View style={{ width: "50%" }}>
+                    <View style={{ width: '50%' }}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -635,12 +645,12 @@ const ProfileDetails = () => {
                         Email address
                       </Text>
                     </View>
-                    <View style={{ width: "50%" }}>
+                    <View style={{ width: '50%' }}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightSmall,
-                          { color: Colors.white, textAlign: "right" },
+                          { color: Colors.white, textAlign: 'right' },
                         ]}
                       >
                         {/* {profile?.email || "--"} */}
@@ -648,14 +658,14 @@ const ProfileDetails = () => {
                       </Text>
                     </View>
                   </View>
-                  <Divider style={{ marginTop: "4%" }} />
+                  <Divider style={{ marginTop: '4%' }} />
                   <View
                     style={[
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
                       Layout.alignItemsCenter,
-                      { marginTop: "4%" },
+                      { marginTop: '4%' },
                     ]}
                   >
                     <Text
@@ -674,19 +684,19 @@ const ProfileDetails = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      {profile?.guardianNumber || "--"}
+                      {profile?.guardianNumber || '--'}
                     </Text>
                   </View>
-                  <Divider style={{ marginTop: "4%" }} />
+                  <Divider style={{ marginTop: '4%' }} />
                   <View
                     style={[
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
-                      { marginTop: "4%" },
+                      { marginTop: '4%' },
                     ]}
                   >
-                    <View style={{ width: "35%" }}>
+                    <View style={{ width: '35%' }}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -697,15 +707,15 @@ const ProfileDetails = () => {
                         Address
                       </Text>
                     </View>
-                    <View style={{ width: "65%" }}>
+                    <View style={{ width: '65%' }}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightSmall,
-                          { color: Colors.white, textAlign: "right" },
+                          { color: Colors.white, textAlign: 'right' },
                         ]}
                       >
-                        {profile?.address || "--"}
+                        {profile?.address || '--'}
                       </Text>
                     </View>
                   </View>
@@ -718,7 +728,7 @@ const ProfileDetails = () => {
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "8%" },
+                  { marginTop: '8%' },
                 ]}
               >
                 <Text
@@ -753,7 +763,7 @@ const ProfileDetails = () => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     borderRadius: 14,
-                    marginTop: "5%",
+                    marginTop: '5%',
                   },
                 ]}
               >
@@ -764,7 +774,7 @@ const ProfileDetails = () => {
                     Layout.justifyContentBetween,
                   ]}
                 >
-                  <View style={{ width: "55%" }}>
+                  <View style={{ width: '55%' }}>
                     <Text
                       style={[
                         Fonts.fontSizeTiny,
@@ -775,26 +785,26 @@ const ProfileDetails = () => {
                       School
                     </Text>
                   </View>
-                  <View style={{ width: "45%" }}>
+                  <View style={{ width: '45%' }}>
                     <Text
                       style={[
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightSmall,
-                        { color: Colors.white, textAlign: "right" },
+                        { color: Colors.white, textAlign: 'right' },
                       ]}
                     >
-                      {profile?.academic?.school || "--"}
+                      {profile?.academic?.school || '--'}
                     </Text>
                   </View>
                 </View>
-                <Divider style={{ marginTop: "4%" }} />
+                <Divider style={{ marginTop: '4%' }} />
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
-                    { marginTop: "4%" },
+                    { marginTop: '4%' },
                   ]}
                 >
                   <Text
@@ -804,7 +814,7 @@ const ProfileDetails = () => {
                       { color: Colors.white, opacity: Opacity.opacity },
                     ]}
                   >
-                    Coaching Class{" "}
+                    Coaching Class{' '}
                   </Text>
                   <Text
                     style={[
@@ -813,17 +823,17 @@ const ProfileDetails = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {profile?.academic?.coachingClass || "--"}
+                    {profile?.academic?.coachingClass || '--'}
                   </Text>
                 </View>
-                <Divider style={{ marginTop: "4%" }} />
+                <Divider style={{ marginTop: '4%' }} />
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
-                    { marginTop: "4%" },
+                    { marginTop: '4%' },
                   ]}
                 >
                   <Text
@@ -842,17 +852,17 @@ const ProfileDetails = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {profile?.academic?.targetYear || "--"}
+                    {profile?.academic?.targetYear || '--'}
                   </Text>
                 </View>
-                <Divider style={{ marginTop: "4%" }} />
+                <Divider style={{ marginTop: '4%' }} />
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
-                    { marginTop: "4%" },
+                    { marginTop: '4%' },
                   ]}
                 >
                   <Text
@@ -871,7 +881,7 @@ const ProfileDetails = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {profile?.academic?.currentGrade || "--"}
+                    {profile?.academic?.currentGrade || '--'}
                   </Text>
                 </View>
               </View>
@@ -902,13 +912,13 @@ export default ProfileDetails;
 const styles = StyleSheet.create({
   container: {
     // flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     height: 300,
@@ -916,16 +926,16 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 10,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
 
   button: {
@@ -933,7 +943,7 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
-    alignItems: "center",
+    alignItems: 'center',
   },
   // loader: {
   //   minHeight: "100%",
@@ -944,4 +954,3 @@ const styles = StyleSheet.create({
 });
 
 // 'https://cdn3.iconfinder.com/data/icons/3d-printing-icon-set/512/User.png'
-

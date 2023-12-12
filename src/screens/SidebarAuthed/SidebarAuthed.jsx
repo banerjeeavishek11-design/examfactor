@@ -4,8 +4,7 @@ import {
   View,
   Image,
   ImageBackground,
-  PermissionsAndroid,
-  Alert,
+  Platform,
 } from 'react-native';
 import { Linking } from 'react-native';
 import React, { useState, useEffect } from 'react';
@@ -14,9 +13,7 @@ import { DrawerActions } from '@react-navigation/native';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
 import LinearGradient from 'react-native-linear-gradient';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import DownloadIcon from 'react-native-vector-icons/Feather';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -30,11 +27,20 @@ import {
 } from '../../components';
 import { getMyProfile } from '../../services/myProfileService';
 import { useSelector } from 'react-redux';
-import { getProductsData } from '../../services/productService';
+import {
+  getProductsData,
+  getPurchasedProductList,
+} from '../../services/productService';
 import { logout } from 'react-native-app-auth';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { config } from '../../utils/auth.config';
 import WebEngage from 'react-native-webengage';
+import { getMyPurchasedProducts } from '../../services/studentService';
+import moment from 'moment';
+import { host, studentService } from '../../environment/Environment';
+import RNFetchBlob from 'rn-fetch-blob';
+import { generateUniqueFilename } from '../../utils/utility-methods';
+import Toast from 'react-native-toast-message';
 
 var webengage = new WebEngage();
 
@@ -56,6 +62,9 @@ const SidebarUnAuthed = (props) => {
     useState(false);
   const [modalVisible, setModalVisible] = React.useState(false);
 
+  const [productsPurchased, setProductsPurchased] = useState([]);
+  const [productList, setProductList] = React.useState([]);
+
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
@@ -63,25 +72,10 @@ const SidebarUnAuthed = (props) => {
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
 
-  const courseDetais = [
-    {
-      id: 1,
-      courseName: 'Course 1',
-      paymentDetails: 'Payment 7,649.00 INR on Oct 5th, 2023',
-      invoice:
-        'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
-    },
-    {
-      id: 2,
-      courseName: 'Course 2',
-      paymentDetails: 'Payment 5643.00 INR on Oct 9th, 2023',
-      invoice: 'https://unec.edu.az/application/uploads/2014/12/pdf-sample.pdf',
-    },
-  ];
-
   useEffect(() => {
     getMyProfileDetails();
     loadPlans();
+    getProductDetails();
   }, []);
 
   const closeDrawer = () => {
@@ -94,14 +88,53 @@ const SidebarUnAuthed = (props) => {
 
   const getMyProfileDetails = async () => {
     const accessToken = await AsyncStorage.getItem('accessToken');
-    await getMyProfile(accessToken)
+    getMyProfile(accessToken)
       .then((res) => {
         setprofile(res.data);
-        console.log('res.data', res.data);
+        console.log('profile details', res.data);
       })
       .catch((error) => {
         console.log('errorfromprofile', error);
+        if (error.code === 'invalid_grant') {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+          });
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
+        } else {
+          notifyMessage('Something went wrong while fetching profile details');
+        }
       });
+  };
+
+  const getProductDetails = async () => {
+    try {
+      const accessToken = await AsyncStorage.getItem('accessToken');
+      const purchasedProduct = await getMyPurchasedProducts(accessToken, true);
+      const productIds = purchasedProduct.data.map((val) => val.productId);
+      const purchasedProductDetails = await getPurchasedProductList(
+        accessToken,
+        productIds
+      );
+      setProductsPurchased(purchasedProduct.data);
+      setProductList(purchasedProductDetails.data.content);
+      console.log('purchased product', purchasedProduct.data);
+      console.log('purchased product details', purchasedProductDetails.data);
+    } catch (error) {
+      console.log('product list error', error);
+      if (error.response.status === 401 || error.code === 'invalid_grant') {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'Login' }],
+        });
+        AsyncStorage.removeItem('accessToken');
+        setLoading(false);
+        notifyMessage('Login required');
+      } else {
+        notifyMessage('Something went wrong while fetching product');
+      }
+    }
   };
 
   const loadPlans = async () => {
@@ -146,43 +179,61 @@ const SidebarUnAuthed = (props) => {
     }
   };
 
-  const actualDownload = () => {
-    const { dirs } = RNFetchBlob.fs;
-    RNFetchBlob.config({
-      fileCache: true,
-      addAndroidDownloads: {
-        useDownloadManager: true,
-        notification: true,
-        mediaScannable: true,
-        title: `test.pdf`,
-        path: `${dirs.DownloadDir}/test.pdf`,
-      },
-    })
-      .fetch('GET', 'http://www.africau.edu/images/default/sample.pdf', {})
-      .then((res) => {
-        console.log('The file saved to ', res.path());
-      })
-      .catch((e) => {
-        console.log(e);
-      });
-  };
+  const downloadInvoice = async (productId) => {
+    const orderId = productsPurchased.find(
+      (val) => val.productId === productId
+    )?.referenceOrderId;
 
-  const downloadInvoice = async () => {
-    // console.log('invoice',invoice)
+    const accessToken = await AsyncStorage.getItem('accessToken');
+    const { dirs } = RNFetchBlob.fs;
+    const dirToSave =
+      Platform.OS == 'ios' ? dirs.DocumentDir : dirs.DownloadDir;
+    const filename = 'invoice.pdf';
+    const uniqueFilename = generateUniqueFilename(filename);
     try {
-      const granted = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE
-      );
-      if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-        actualDownload();
-      } else {
-        Alert.alert(
-          'Permission Denied!',
-          'You need to give storage permission to download the file'
-        );
+      const pdfData = await RNFetchBlob.config({
+        fileCache: true,
+        ios: {
+          fileCache: true,
+          title: uniqueFilename,
+          path: `${dirToSave}/${uniqueFilename}`,
+          appendExt: 'pdf',
+        },
+        addAndroidDownloads: {
+          useDownloadManager: true,
+          notification: true,
+          title: uniqueFilename,
+          mediaScannable: true,
+          mime: 'application/pdf',
+          path: `${dirToSave}/${uniqueFilename}`,
+          appendExt: 'pdf',
+        },
+      }).fetch('GET', `${studentService}/v1/payment/invoice/${orderId}`, {
+        'Content-Type': 'application/octet-stream',
+        Authorization: `Bearer ${accessToken}`,
+        Host: host,
+      });
+      const filePath = `${dirToSave}/${uniqueFilename}`;
+      if (Platform.OS === 'ios') {
+        await RNFetchBlob.fs.mv(pdfData.path(), filePath);
+        await RNFetchBlob.fs.writeFile(filePath, pdfData.data, 'base64');
+        RNFetchBlob.ios.previewDocument(filePath);
       }
-    } catch (err) {
-      console.warn(err);
+      console.log('saved in ', pdfData.path());
+      Toast.show({
+        type: 'success',
+        text1: 'Invoice downloaded',
+        position: 'bottom',
+      });
+      console.log('PDF downloaded successfully');
+    } catch (error) {
+      console.log('Error from download invoice', error);
+      Toast.show({
+        type: 'error',
+        text1: 'Download Error',
+        text2: 'There is some issue while downloading the invoice',
+        position: 'bottom',
+      });
     }
   };
 
@@ -546,7 +597,7 @@ const SidebarUnAuthed = (props) => {
             { backgroundColor: Colors.CardBackgroundColor, height: 'auto' },
           ]}
         >
-          {courseDetais.map((ele) => (
+          {productList.map((ele) => (
             <View key={ele.id}>
               <Text
                 style={[
@@ -559,7 +610,7 @@ const SidebarUnAuthed = (props) => {
                   },
                 ]}
               >
-                {ele.courseName}
+                {ele.productName}
               </Text>
               <Text
                 style={[
@@ -572,7 +623,12 @@ const SidebarUnAuthed = (props) => {
                   },
                 ]}
               >
-                {ele.paymentDetails}
+                Payment{' '}
+                {ele.totalPriceAfterDiscount.toLocaleString('en-IN', {
+                  style: 'currency',
+                  currency: 'INR',
+                })}{' '}
+                on {moment(ele.startDate).format('MMM Do, YYYY')}
               </Text>
               <View style={{ width: '60%', marginTop: '3%' }}>
                 <View style={[Layout.rowHCenter]}>
@@ -587,7 +643,7 @@ const SidebarUnAuthed = (props) => {
                   </Text>
                   <TouchableOpacity
                     style={{ marginLeft: '15%' }}
-                    // onPress={() => downloadInvoice()}
+                    onPress={() => downloadInvoice(ele.id)}
                   >
                     <AntDesign name='download' color='#7AF4FC' size={22} />
                   </TouchableOpacity>

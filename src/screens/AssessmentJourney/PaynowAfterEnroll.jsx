@@ -6,23 +6,23 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   ScrollView,
-} from "react-native";
-import React, { useState, useEffect } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useRoute } from "@react-navigation/native";
-import Ionicons from "react-native-vector-icons/Ionicons";
-import { useNavigation } from "@react-navigation/native";
-import { useDispatch, useSelector } from "react-redux";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { Badge } from "react-native-paper";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getProductsByProductId } from "../../services/productService";
+} from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useRoute } from '@react-navigation/native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import { useNavigation } from '@react-navigation/native';
+import { useDispatch, useSelector } from 'react-redux';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Badge } from 'react-native-paper';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getProductsByProductId } from '../../services/productService';
 import {
   saveOrdersAfterPay,
   savePurchaseProduct,
-} from "../../services/orderService";
-import { notifyMessage } from "../../utils/error-toast-API";
+} from '../../services/orderService';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const PaynowAfterEnroll = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -71,12 +71,12 @@ const PaynowAfterEnroll = () => {
   }, [isChecked, couponDiscount]);
 
   const goToCoinScreen = () => {
-    navigation.navigate("Coins");
+    navigation.navigate('Coins');
   };
 
   const handleApplyCoupon = () => {
     // console.log(coupons);
-    navigation.navigate("CouponsScreen", {
+    navigation.navigate('CouponsScreen', {
       coupons,
     });
   };
@@ -86,64 +86,64 @@ const PaynowAfterEnroll = () => {
   };
 
   const getProductById = async () => {
-    await getProductsByProductId(productId)
+    getProductsByProductId(productId)
       .then((res) => {
-        console.log("product details", res.data);
+        console.log('product details', res.data);
         setProductInfo(res.data);
         setTotalAmount(res.data.totalPriceAfterDiscount);
         setCoupons(res.data.coupons);
         setIsLoading(false);
       })
       .catch((error) => {
-        console.log("productError", error);
-        if (error.response.status === 401 || error.code === "invalid_grant") {
+        console.log('productError', error);
+        if (error.response.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage("Something went wrong while fetching product details");
+          notifyMessage('Something went wrong while fetching product details');
         }
       });
   };
 
   const goToProductInfositeAfterEnrollment = async (productId) => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     const orderDetails = {
-      couponId: selectedCoupon?.code ? selectedCoupon.code : "",
+      couponId: selectedCoupon?.code ? selectedCoupon.code : '',
       orderItems: [
         {
-          type: "PRODUCT",
+          type: 'PRODUCT',
           id: productId,
           quantity: 1,
         },
       ],
-      paymentGateway: "CCAVENUE",
+      paymentGateway: 'CCAVENUE',
       redeemCoin: usedCoin,
-      redirectUrl: "examfactor://PaymentCompleted",
+      redirectUrl: 'examfactor://PaymentCompleted',
     };
     // console.log("saveOrdersAfterPay", orderDetails);
     await saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
         // savePurchasedProductAfterPay(accessToken, res.data.id);
-        console.log("savePurchasedProductAfterPay", res.data);
-        navigation.navigate("PaymentGateway", {
+        console.log('savePurchasedProductAfterPay', res.data);
+        navigation.navigate('PaymentGateway', {
           payment: res.data,
         });
       })
       .catch((error) => {
-        console.log("saveOrdersAfterPay", error);
-        if (error.response.status === 401 || error.code === "invalid_grant") {
+        console.log('saveOrdersAfterPay', error);
+        if (error.response.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage("Something went wrong while saving order");
+          notifyMessage('Something went wrong while saving order');
         }
       });
   };
@@ -151,16 +151,16 @@ const PaynowAfterEnroll = () => {
   const savePurchasedProductAfterPay = async (token, orderId) => {
     await savePurchaseProduct(token, orderId)
       .then((response) => {
-        navigation.navigate("ProductInfositeAfterEnroll", { productId });
+        navigation.navigate('ProductInfositeAfterEnroll', { productId });
       })
       .catch((error) => {
-        console.log("savePurchasedProductAfterPay", error);
+        console.log('savePurchasedProductAfterPay', error);
         if (error.response.status === 401) {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
+          AsyncStorage.removeItem('accessToken');
         }
       });
   };
@@ -170,7 +170,7 @@ const PaynowAfterEnroll = () => {
       {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size="large"
+            size='large'
             color={Colors.buttonBackgroundColor}
           />
         </View>
@@ -192,7 +192,7 @@ const PaynowAfterEnroll = () => {
                   style={[
                     Layout.row,
                     Layout.alignItemsCenter,
-                    { display: "flex" },
+                    { display: 'flex' },
                   ]}
                 >
                   <Image
@@ -203,13 +203,13 @@ const PaynowAfterEnroll = () => {
                       tintColor: Colors.streakTextColor,
                     }}
                     source={Images.header.backArrow}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
                   <Text
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: "7%" },
+                      { color: Colors.streakTextColor, marginLeft: '7%' },
                     ]}
                   >
                     Make Payment
@@ -237,7 +237,7 @@ const PaynowAfterEnroll = () => {
                     <Image
                       style={styles.icon}
                       source={Images.header.coin}
-                      resizeMode="contain"
+                      resizeMode='contain'
                     />
                   </TouchableOpacity>
                 </View>
@@ -250,7 +250,7 @@ const PaynowAfterEnroll = () => {
                 {
                   color: Colors.white,
                   opacity: Opacity.opacity,
-                  marginTop: "15%",
+                  marginTop: '15%',
                 },
               ]}
             >
@@ -264,7 +264,7 @@ const PaynowAfterEnroll = () => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: "5%",
+                  marginTop: '5%',
                 },
               ]}
             >
@@ -282,7 +282,7 @@ const PaynowAfterEnroll = () => {
                     {
                       color: Colors.white,
                       opacity: Opacity.opacity,
-                      width: "85%",
+                      width: '85%',
                     },
                   ]}
                 >
@@ -306,7 +306,7 @@ const PaynowAfterEnroll = () => {
                 {
                   color: Colors.white,
                   opacity: Opacity.opacity,
-                  marginTop: "5%",
+                  marginTop: '5%',
                 },
               ]}
             >
@@ -320,7 +320,7 @@ const PaynowAfterEnroll = () => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: "3%",
+                  marginTop: '3%',
                 },
               ]}
               onPress={handleApplyCoupon}
@@ -337,20 +337,20 @@ const PaynowAfterEnroll = () => {
                   <Image
                     style={{ width: 16, height: 16 }}
                     source={Images.profile.discountPercentage}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
                   <Text
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.white, marginLeft: "8%" },
+                      { color: Colors.white, marginLeft: '8%' },
                     ]}
                   >
                     APPLY COUPON
                   </Text>
                 </View>
                 <TouchableOpacity>
-                  <AntDesign name="right" size={16} color="white" />
+                  <AntDesign name='right' size={16} color='white' />
                 </TouchableOpacity>
               </View>
             </TouchableOpacity>
@@ -361,7 +361,7 @@ const PaynowAfterEnroll = () => {
                 {
                   color: Colors.white,
                   opacity: Opacity.opacity,
-                  marginTop: "5%",
+                  marginTop: '5%',
                 },
               ]}
             >
@@ -372,7 +372,7 @@ const PaynowAfterEnroll = () => {
                 styles.totalNoOfChaptersCard,
                 Layout.fullWidth,
                 Layout.autoHeight,
-                { backgroundColor: Colors.CardBackgroundColor, padding: "4%" },
+                { backgroundColor: Colors.CardBackgroundColor, padding: '4%' },
               ]}
             >
               <View
@@ -445,7 +445,7 @@ const PaynowAfterEnroll = () => {
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "5%", marginBottom: "2%" },
+                  { marginTop: '5%', marginBottom: '2%' },
                 ]}
               >
                 <View>
@@ -462,9 +462,9 @@ const PaynowAfterEnroll = () => {
                       >
                         {isChecked && (
                           <Ionicons
-                            name="checkmark-outline"
+                            name='checkmark-outline'
                             size={18}
-                            color="black"
+                            color='black'
                           />
                         )}
                       </View>
@@ -473,7 +473,7 @@ const PaynowAfterEnroll = () => {
                       style={[
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightSmall,
-                        { color: Colors.white, marginLeft: "8%" },
+                        { color: Colors.white, marginLeft: '8%' },
                       ]}
                     >
                       Use Coins
@@ -497,7 +497,7 @@ const PaynowAfterEnroll = () => {
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "3%" },
+                  { marginTop: '3%' },
                 ]}
               >
                 <Text
@@ -522,8 +522,8 @@ const PaynowAfterEnroll = () => {
               </View>
             </View>
           </ScrollView>
-          <View style={{ justifyContent: "flex-end", flex: 1 }}>
-            <View style={[styles.buttomView, { backgroundColor: "#1C1827" }]}>
+          <View style={{ justifyContent: 'flex-end', flex: 1 }}>
+            <View style={[styles.buttomView, { backgroundColor: '#1C1827' }]}>
               <TouchableOpacity
                 style={[
                   styles.enrollBtn,
@@ -552,27 +552,27 @@ export default PaynowAfterEnroll;
 const styles = StyleSheet.create({
   totalNoOfChaptersCard: {
     borderRadius: 14,
-    paddingBottom: "5%",
-    marginTop: "3%",
+    paddingBottom: '5%',
+    marginTop: '3%',
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   horizontalLine: {
-    width: "100%",
+    width: '100%',
     height: 1,
-    backgroundColor: "#FFFFFF",
-    marginTop: "3%",
+    backgroundColor: '#FFFFFF',
+    marginTop: '3%',
   },
   checkbox: {
     width: 22,
     height: 22,
     borderRadius: 6,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     borderColor: Colors.white,
     borderWidth: 1,
   },
@@ -584,39 +584,39 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 14,
     borderTopLeftRadius: 14,
     borderTopWidth: 1,
-    padding: "5%",
-    marginTop: "10%",
+    padding: '5%',
+    marginTop: '10%',
   },
   enrollBtn: {
-    width: "100%",
+    width: '100%',
     height: 48,
     borderRadius: 7,
     backgroundColor: Colors.buttonBackgroundColor,
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   icon: {
     width: 28,
     height: 28,
-    marginTop: "-12%",
+    marginTop: '-12%',
   },
   badge: {
-    backgroundColor: "#E53777",
+    backgroundColor: '#E53777',
     borderRadius: 12,
     minWidth: 20,
     paddingVertical: 2,
     paddingHorizontal: 6,
-    justifyContent: "center",
-    alignItems: "center",
-    top: "-1%",
+    justifyContent: 'center',
+    alignItems: 'center',
+    top: '-1%',
     zIndex: 5,
-    position: "relative",
+    position: 'relative',
   },
   badgeText: {
     fontSize: 12,
-    fontWeight: "600",
-    color: "white",
+    fontWeight: '600',
+    color: 'white',
   },
 });
