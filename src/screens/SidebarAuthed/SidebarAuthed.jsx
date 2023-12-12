@@ -9,7 +9,7 @@ import {
 import { Linking } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { DrawerContentScrollView } from '@react-navigation/drawer';
-import { DrawerActions } from '@react-navigation/native';
+import { DrawerActions, useFocusEffect } from '@react-navigation/native';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
 import LinearGradient from 'react-native-linear-gradient';
@@ -72,11 +72,19 @@ const SidebarUnAuthed = (props) => {
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
 
-  useEffect(() => {
-    getMyProfileDetails();
-    loadPlans();
-    getProductDetails();
-  }, []);
+  // useEffect(() => {
+  //   getMyProfileDetails();
+  //   loadPlans();
+  //   getProductDetails();
+  // }, []);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      getMyProfileDetails();
+      loadPlans();
+      getProductDetails();
+    }, [])
+  );
 
   const closeDrawer = () => {
     navigation.dispatch(DrawerActions.closeDrawer());
@@ -486,7 +494,7 @@ const SidebarUnAuthed = (props) => {
                 </Text>
               </View>
             </View>
-            <View style={{ width: '40%', marginTop: '3%' }}>
+            <View style={{ width: 90, marginTop: '3%' }}>
               <TouchableOpacity onPress={openMakePaymentBottomSheet}>
                 <PrimaryGradient styleProp={[styles.button]}>
                   <Text
@@ -538,7 +546,7 @@ const SidebarUnAuthed = (props) => {
                 source={Images.header.coin}
                 resizeMode={'contain'}
               />
-              <View style={{ width: '95%' }}>
+              <View style={{ width: '90%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -558,7 +566,13 @@ const SidebarUnAuthed = (props) => {
                   Redeem your coins to buy assessment tests!
                 </Text>
               </View>
-              <View style={{ width: '40%', marginTop: '3%' }}>
+              <View
+                style={{
+                  width: 75,
+                  marginTop: '3%',
+                  marginLeft: 20,
+                }}
+              >
                 <TouchableOpacity
                   onPress={() => setCoinRedemptionBottomSheetVisible(true)}
                 >

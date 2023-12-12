@@ -1,25 +1,16 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Image,
-  Modal,
-  ActivityIndicator,
-  Alert,
-} from 'react-native';
+import { StyleSheet, Text, View, Image, ActivityIndicator } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { Divider, Button } from 'react-native-paper';
+import { Divider } from 'react-native-paper';
 import {
   EditProfileDetailsBottomSheet,
   EditAcademicDetailsBottomSheet,
 } from '../../components';
-import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import { launchImageLibrary } from 'react-native-image-picker';
 import { useRoute } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import moment from 'moment';
@@ -31,7 +22,6 @@ import { showProfileDetails } from '../../store/profileDetails';
 import { useDispatch } from 'react-redux';
 import { userActivity } from '../../utils/userActivity';
 import { notifyMessage } from '../../utils/error-toast-API';
-import RNFetchBlob from 'rn-fetch-blob';
 import RNFS from 'react-native-fs';
 import Toast from 'react-native-toast-message';
 
