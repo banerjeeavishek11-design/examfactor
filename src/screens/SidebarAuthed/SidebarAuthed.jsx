@@ -597,7 +597,7 @@ const SidebarUnAuthed = (props) => {
             { backgroundColor: Colors.CardBackgroundColor, height: 'auto' },
           ]}
         >
-          {productList.map((ele) => (
+          {productList.map((ele, idx) => (
             <View key={ele.id}>
               <Text
                 style={[
@@ -649,7 +649,9 @@ const SidebarUnAuthed = (props) => {
                   </TouchableOpacity>
                 </View>
               </View>
-              <View style={styles.horizontalLine} />
+              {idx + 1 === productList.length ? null : (
+                <View style={styles.horizontalLine} />
+              )}
             </View>
           ))}
         </View>
