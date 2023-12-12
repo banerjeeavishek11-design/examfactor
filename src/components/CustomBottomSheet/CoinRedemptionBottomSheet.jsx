@@ -5,16 +5,16 @@ import {
   Modal,
   TouchableOpacity,
   Image,
-} from "react-native";
-import React, { useState } from "react";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useSelector } from "react-redux";
-import { useNavigation } from "@react-navigation/native";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { CommonButton } from "../../theme";
-import Rightarrow from "react-native-vector-icons/AntDesign";
-import MakePaymentBottomSheet from "./MakePaymentBottomSheet";
+} from 'react-native';
+import React, { useState } from 'react';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { CommonButton } from '../../theme';
+import Rightarrow from 'react-native-vector-icons/AntDesign';
+import MakePaymentBottomSheet from './MakePaymentBottomSheet';
 
 const CoinRedemptionBottomsheet = (props) => {
   const {
@@ -35,23 +35,23 @@ const CoinRedemptionBottomsheet = (props) => {
   };
 
   const openMakePaymentBottomSheet = () => {
-    setmakePaymentBottomSheetVisible(true);
+    setCoinRedemptionBottomSheetVisible(false);
     setTimeout(() => {
-      setCoinRedemptionBottomSheetVisible(false);
+      setmakePaymentBottomSheetVisible(true);
     }, 0);
   };
 
   const openAssessmentScreen = () => {
     setCoinRedemptionBottomSheetVisible(false);
     setTimeout(() => {
-      navigation.navigate("AssessmentTab");
-    },0);
+      navigation.navigate('AssessmentTab');
+    }, 0);
   };
   return (
     <View style={styles.container}>
       <Modal
         visible={coinRedemptionBottomSheetVisible}
-        animationType="slide"
+        animationType='slide'
         transparent={true}
       >
         <View style={styles.modalContainer}>
@@ -66,23 +66,23 @@ const CoinRedemptionBottomsheet = (props) => {
             {/* For example: */}
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name='close' size={24} color='gray' />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
                 style={styles.slideIndicator}
                 onPress={handleSlideDown}
               >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
+                <AntDesign name='minus' size={24} color='#2F2B3A' />
               </TouchableOpacity>
             </View>
-            <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
+            <View style={[Layout.rowHCenter, { marginTop: '5%' }]}>
               <Image
-                style={{ width: 28, height: 28, marginRight: "5%" }}
+                style={{ width: 28, height: 28, marginRight: '5%' }}
                 source={Images.header.coin}
-                resizeMode={"contain"}
+                resizeMode={'contain'}
               />
               <Text
                 style={[
@@ -97,27 +97,27 @@ const CoinRedemptionBottomsheet = (props) => {
             <View
               style={{
                 flex: 1,
-                justifyContent: "flex-end",
-                paddingBottom: "5%",
+                justifyContent: 'flex-end',
+                paddingBottom: '5%',
               }}
             >
               <View>
                 <CommonButton
-                  title={"Buy Tests"}
+                  title={'Buy Tests'}
                   // onPress={() => }
                   onPress={openAssessmentScreen}
                   icon={
-                    <Rightarrow name="arrowright" color={"#27D4FA"} size={20} />
+                    <Rightarrow name='arrowright' color={'#27D4FA'} size={20} />
                   }
                   titleColor={Colors.white}
                 />
               </View>
               <View>
                 <CommonButton
-                  title={"Subscribe to practice tools"}
+                  title={'Subscribe to practice tools'}
                   onPress={openMakePaymentBottomSheet}
                   icon={
-                    <Rightarrow name="arrowright" color={"#27D4FA"} size={20} />
+                    <Rightarrow name='arrowright' color={'#27D4FA'} size={20} />
                   }
                   titleColor={Colors.white}
                 />
@@ -129,6 +129,7 @@ const CoinRedemptionBottomsheet = (props) => {
       <MakePaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
+        keyFeature={'PRACTICE'}
       />
     </View>
   );
@@ -139,13 +140,13 @@ export default CoinRedemptionBottomsheet;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     height: 250,
@@ -155,30 +156,30 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "70%",
+    position: 'absolute',
+    top: '70%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
-    borderBottomColor: "white",
+    borderBottomColor: 'white',
   },
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
-    alignItems: "center",
+    alignItems: 'center',
   },
 });

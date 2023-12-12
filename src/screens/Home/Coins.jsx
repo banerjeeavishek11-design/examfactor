@@ -662,7 +662,7 @@ const Coins = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      Redeem your coins to buy assessment tests!
+                      Redeem your coins to buy tests!
                     </Text>
                   </View>
                   <TouchableOpacity
