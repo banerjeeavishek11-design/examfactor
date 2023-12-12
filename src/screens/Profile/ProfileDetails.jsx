@@ -31,6 +31,9 @@ import { showProfileDetails } from '../../store/profileDetails';
 import { useDispatch } from 'react-redux';
 import { userActivity } from '../../utils/userActivity';
 import { notifyMessage } from '../../utils/error-toast-API';
+import RNFetchBlob from 'rn-fetch-blob';
+import RNFS from 'react-native-fs';
+import Toast from 'react-native-toast-message';
 
 const ProfileDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -59,54 +62,62 @@ const ProfileDetails = () => {
     userActivity(tabPath);
   }, []);
 
-  const imagePicker = () => {
+  const imagePicker = async () => {
     let options = {
       storageOptions: {
         path: 'image',
       },
     };
-    launchImageLibrary(options, (response) => {
-      if (response && response.assets && response.assets.length > 0) {
-        upload(
-          response.assets[0].uri,
-          response.assets[0].fileName,
-          response.assets[0].type
-        );
-      }
-    });
+    const response = await launchImageLibrary(options);
+    if (response && response.assets && response.assets.length > 0) {
+      upload(
+        response.assets[0].uri,
+        response.assets[0].fileName,
+        response.assets[0].type
+      );
+    }
   };
   const MAX_UPLOAD_SIZE = 2 * 1024 * 1024;
   const upload = async (imageUri, fileName, imageType) => {
     try {
+      console.log('imageUri', imageUri);
+      console.log('fileName', fileName);
+      console.log('imageType', imageType);
       const accessToken = await AsyncStorage.getItem('accessToken');
-      const response = await fetch(imageUri);
-      console.log('response', response);
-      const blob = await response.blob();
-      if (blob.size > MAX_UPLOAD_SIZE) {
-        Alert.alert(
-          'File Size Exceeded',
-          `The selected file exceeds the maximum allowed size of 2 MB. Please choose a smaller file.`
-        );
-        return;
+      // const response = await fetch(imageUri);
+      const doesExit = await RNFS.exists(imageUri);
+      if (doesExit) {
+        const response = await fetch(imageUri);
+        console.log('image base64', response);
+        const blob = await response.blob();
+        console.log('blob size', blob.size);
+        if (blob.size > MAX_UPLOAD_SIZE) {
+          Toast.show({
+            type: 'error',
+            text1: 'File Size Exceeded',
+            text2: `The selected file exceeds the maximum allowed size of 2 MB`,
+            position: 'bottom',
+          });
+          return;
+        }
+        const formData = new FormData();
+        formData.append('file', {
+          uri: imageUri,
+          name: fileName,
+          type: imageType,
+        });
+        const uploadResponse = await uploadProfilePic(accessToken, formData);
+        getMyProfileDetails();
+        console.log('image uploaded response', uploadResponse);
+      } else {
+        Toast.show({
+          type: 'error',
+          text1: 'File Does not exists',
+          position: 'bottom',
+        });
       }
-      // if (imageType !== "jpeg" && imageType !== "png") {
-      //   Alert.alert(
-      //     "Invalid File Type",
-      //     "Only JPEG or PNG files are allowed. Please choose a valid image file."
-      //   );
-      //   return;
-      // }
-      const formData = new FormData();
-      formData.append('file', {
-        uri: imageUri,
-        name: fileName,
-        type: imageType,
-      });
-      const uploadResponse = await uploadProfilePic(accessToken, formData);
-      getMyProfileDetails();
-      // console.log(response.data);
     } catch (error) {
-      console.error('server error', error.response.data);
+      console.error('server error', error);
     }
   };
 
