@@ -79,7 +79,7 @@ const ProductInfositeAfterEnrolling = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [coinCount, setCoinCount] = useState(200);
   const { productId } = route.params;
-  console.log('productIdFromAfterEnroll',productId)
+  console.log('productIdFromAfterEnroll', productId);
   const launchDate = moment(productInfo?.launchDate).format('LL');
 
   const [tabButtons, setTabButtons] = useState([
@@ -151,11 +151,11 @@ const ProductInfositeAfterEnrolling = () => {
   };
 
   const getProductById = async () => {
-    await getProductsByProductId(productId)
+    getProductsByProductId(productId)
       .then((res) => {
         setProductInfo(res.data);
         setIsLoading(false);
-        // console.log("productInfo",productInfo)
+        console.log('productInfo', productInfo);
       })
       .catch((error) => {
         if (error.response.status === 401 || error.code === 'invalid_grant') {

@@ -1,42 +1,49 @@
-import { StyleSheet, Text, View, Image, StatusBar,Linking } from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState,useEffect } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import FontAwesome from "react-native-vector-icons/FontAwesome";
-import Ionicons from "react-native-vector-icons/Ionicons";
-import { ScrollView } from "react-native-gesture-handler";
-import { userActivity } from "../../utils/userActivity";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  StatusBar,
+  Linking,
+} from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import React, { useState, useEffect } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import { ScrollView } from 'react-native-gesture-handler';
+import { userActivity } from '../../utils/userActivity';
 
-var buttonId;
+var buttonId = 1;
 
 const buttons = {
   Frequently_Asked_Question: {
-    name: "FREQUENTLY ASKED QUESTIONS",
+    name: 'FREQUENTLY ASKED QUESTIONS',
     buttonDetails: [
       {
         id: 1,
-        title: "When is CUET 2024?",
+        title: 'When is CUET 2024?',
         subTitle:
-          "The dates for the CUET 2024 exam have not yet been released by the NTA, but as per the trends in 2022 &amp; 2023, the CUET 2024 would tentatively be held in May-June 2024.",
+          'The dates for the CUET 2024 exam have not yet been released by the NTA, but as per the trends in 2022 &amp; 2023, the CUET 2024 would tentatively be held in May-June 2024.',
       },
       {
         id: 2,
-        title: "When does the registration begin for CUET 2024?",
+        title: 'When does the registration begin for CUET 2024?',
         subTitle:
-          "Registration for the CUET 2024 is expected to begin in the first week of February 2024.",
+          'Registration for the CUET 2024 is expected to begin in the first week of February 2024.',
       },
       {
         id: 3,
-        title: "What kind of question will be there?",
+        title: 'What kind of question will be there?',
         subTitle:
-          "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live",
+          'The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live',
       },
       {
         id: 4,
-        title: "What kind of question will be there?",
+        title: 'What kind of question will be there?',
         subTitle:
-          "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live",
+          'The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live',
       },
     ],
   },
@@ -44,14 +51,13 @@ const buttons = {
 
 const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
-  const [expanded, setExpanded] = useState(false);
-  const phoneNumber = '9876543210'; 
+  const [expanded, setExpanded] = useState(true);
+  const phoneNumber = '9876543210';
 
-useEffect(()=>{
-  const tabPath = `/post-login/HomeTab/SuppportScreen/`;
-  userActivity(tabPath);
-},[])
-
+  useEffect(() => {
+    const tabPath = `/post-login/HomeTab/SuppportScreen/`;
+    userActivity(tabPath);
+  }, []);
 
   const handleCallPress = () => {
     const phoneNumberWithPrefix = `tel:${phoneNumber}`;
@@ -75,19 +81,19 @@ useEffect(()=>{
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
+      <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
       <View style={[Layout.paddingForFullScreen]}>
         <View
           style={[
             Layout.row,
             Layout.justifyContentBetween,
             Layout.alignItemsCenter,
-            { display: "flex" },
+            { display: 'flex' },
           ]}
         >
           <TouchableOpacity onPress={goToProfileScreen}>
             <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
+              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
             >
               <Image
                 style={{
@@ -97,13 +103,13 @@ useEffect(()=>{
                   top: -1,
                 }}
                 source={Images.header.backArrow}
-                resizeMode={"contain"}
+                resizeMode={'contain'}
               />
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: "6%" },
+                  { color: Colors.streakTextColor, marginLeft: '6%' },
                 ]}
               >
                 Support
@@ -113,13 +119,13 @@ useEffect(()=>{
         </View>
       </View>
       <ScrollView>
-        <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
-          <View style={{ marginTop: "5%" }}>
+        <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
+          <View style={{ marginTop: '5%' }}>
             <Text
               style={[
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightLarge,
-                { color: Colors.white, opacity: Opacity.opacity },
+                { color: Colors.white, opacity: 0.4 },
               ]}
             >
               {buttons.Frequently_Asked_Question.name}
@@ -135,7 +141,7 @@ useEffect(()=>{
             >
               <TouchableOpacity onPress={() => toggleExpanded(ele.id)}>
                 <View style={[Layout.row, Layout.justifyContentBetween]}>
-                  <View style={{ width: "95%" }}>
+                  <View style={{ width: '95%' }}>
                     <Text
                       style={[
                         Fonts.fontSizeExtraSmall,
@@ -148,15 +154,15 @@ useEffect(()=>{
                   </View>
                   {expanded && buttonId === ele.id ? (
                     <FontAwesome
-                      name="angle-up"
-                      color={"#27D4FA"}
+                      name='angle-up'
+                      color={'#27D4FA'}
                       size={20}
                       style={{ bottom: 3, color: Colors.buttonTextColor }}
                     />
                   ) : (
                     <FontAwesome
-                      name="angle-down"
-                      color={"#27D4FA"}
+                      name='angle-down'
+                      color={'#27D4FA'}
                       size={20}
                       style={{ color: Colors.buttonTextColor }}
                     />
@@ -164,12 +170,12 @@ useEffect(()=>{
                 </View>
                 <View>
                   {expanded && buttonId === ele.id ? (
-                    <View>
+                    <View style={{ marginTop: 12 }}>
                       <Text
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightSmall,
-                          { color: Colors.textGray },
+                          { color: Colors.white, opacity: 0.7 },
                         ]}
                       >
                         {ele.subTitle}
@@ -184,7 +190,7 @@ useEffect(()=>{
             style={[
               Fonts.fontSizeTiny,
               Fonts.fontWeightLarge,
-              { color: Colors.white, marginTop: "6%" },
+              { color: Colors.white, marginTop: '6%', opacity: 0.4 },
             ]}
           >
             CONTACT US
@@ -197,7 +203,7 @@ useEffect(()=>{
               {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
-                marginTop: "5%",
+                marginTop: '5%',
               },
             ]}
             onPress={handleCallPress}
@@ -217,10 +223,10 @@ useEffect(()=>{
                   { color: Colors.white },
                 ]}
               >
-                {phoneNumber}
+                +91-{phoneNumber}
               </Text>
               <Ionicons
-                name="call"
+                name='call'
                 size={20}
                 style={{ color: Colors.buttonTextColor }}
               />
@@ -238,15 +244,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.screenBackgroundColor,
-    width: "100%",
+    width: '100%',
   },
   arrowView: {
     borderRadius: 16,
-    overflow: "hidden",
-    width: "100%",
-    height: "auto",
+    overflow: 'hidden',
+    width: '100%',
+    height: 'auto',
     borderWidth: 1,
-    padding: "4%",
-    marginTop: "3%",
+    padding: '4%',
+    marginTop: '3%',
   },
 });

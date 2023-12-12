@@ -37,6 +37,7 @@ import RNFetchBlob from 'rn-fetch-blob';
 import { host, productService } from '../../environment/Environment';
 import Toast from 'react-native-toast-message';
 import { notifyMessage } from '../../utils/error-toast-API';
+import { generateUniqueFilename } from '../../utils/utility-methods';
 
 const buttons = {
   Frequently_Asked_Question: {
@@ -157,15 +158,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const goToProductInfositeAfterEnrollScreen = () => {
     dispatch(setSelectedCoupon(null));
     navigation.navigate('PaynowAfterEnroll', { productId });
-  };
-
-  const generateUniqueFilename = (filename) => {
-    const timestamp = new Date().getTime();
-    const extension = filename.split('.').pop();
-    return `${filename
-      .split('.')
-      .slice(0, -1)
-      .join('.')}_${timestamp}.${extension}`;
   };
 
   const downloadSyllabus = async () => {

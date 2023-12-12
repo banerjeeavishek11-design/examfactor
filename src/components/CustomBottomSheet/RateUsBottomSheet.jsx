@@ -210,7 +210,7 @@
 
 // export default RateUsBottomSheet;
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Button,
@@ -222,15 +222,15 @@ import {
   TextInput,
   KeyboardAvoidingView,
   Platform,
-} from "react-native";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import PrimaryGradient from "../LinearGradient/PrimaryGradient";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ratingApp } from "../../services/ratingService";
-import { useNavigation } from "@react-navigation/native";
-import ThanksForYourFeedbackBottomSheet from "./ThanksForYourFeedbackBottomSheet";
+} from 'react-native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import PrimaryGradient from '../LinearGradient/PrimaryGradient';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ratingApp } from '../../services/ratingService';
+import { useNavigation } from '@react-navigation/native';
+import ThanksForYourFeedbackBottomSheet from './ThanksForYourFeedbackBottomSheet';
 
 const starRatings = [
   { id: 1, selected: false },
@@ -241,18 +241,18 @@ const starRatings = [
 ];
 
 const lessThanThreeStarOptions = [
-  { id: 1, name: "Unclear and irrelevant questions", isChecked: false },
-  { id: 2, name: "Incorrect or misleading information", isChecked: false },
-  { id: 3, name: "Confusing and non-intuitive navigation", isChecked: false },
-  { id: 4, name: "Unappealing platform theme", isChecked: false },
+  { id: 1, name: 'Unclear and irrelevant questions', isChecked: false },
+  { id: 2, name: 'Incorrect or misleading information', isChecked: false },
+  { id: 3, name: 'Confusing and non-intuitive navigation', isChecked: false },
+  { id: 4, name: 'Unappealing platform theme', isChecked: false },
 ];
 const moreThanThreeStarOptions = [
-  { id: 1, name: "Great quality of questions", isChecked: false },
-  { id: 2, name: "Great quality of solutions", isChecked: false },
-  { id: 3, name: "Best platform interface", isChecked: false },
-  { id: 4, name: "Great platform theme", isChecked: false },
-  { id: 5, name: "Features are engaging", isChecked: false },
-  { id: 6, name: "Overall great experience", isChecked: false },
+  { id: 1, name: 'Great quality of questions', isChecked: false },
+  { id: 2, name: 'Great quality of solutions', isChecked: false },
+  { id: 3, name: 'Best platform interface', isChecked: false },
+  { id: 4, name: 'Great platform theme', isChecked: false },
+  { id: 5, name: 'Features are engaging', isChecked: false },
+  { id: 6, name: 'Overall great experience', isChecked: false },
 ];
 
 const ExperienceBottomSheet = (props) => {
@@ -269,7 +269,7 @@ const ExperienceBottomSheet = (props) => {
     setThanksForYourFeedbackBottomSheetVisible,
   ] = useState(false);
 
-  const [comment, setComment] = useState("");
+  const [comment, setComment] = useState('');
   const [selectedIssues, setSelectedIssues] = useState([]);
 
   useEffect(() => {
@@ -305,20 +305,20 @@ const ExperienceBottomSheet = (props) => {
   };
 
   const submitRating = async (rating) => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await ratingApp(accessToken, rating)
       .then((res) => {
         setSubmittedRating(res.data);
-        console.log("res.data", res.data);
+        console.log('res.data', res.data);
         setRateUsBottomsheet(false);
         setSelectedIssues([]);
         setSubmittedRating(0);
         setSelectedRating(0);
-        setComment("");
-        setThanksForYourFeedbackBottomSheetVisible(true)
+        setComment('');
+        setThanksForYourFeedbackBottomSheetVisible(true);
       })
       .catch((error) => {
-        console.log("errorFromRating", error);
+        console.log('errorFromRating', error);
       });
     console.log(rating);
   };
@@ -327,11 +327,11 @@ const ExperienceBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={rateUsBottomSheet}
-        animationType="slide"
+        animationType='slide'
         transparent={true}
       >
         <KeyboardAvoidingView
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={styles.modalContainer}
         >
           <View
@@ -343,9 +343,9 @@ const ExperienceBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name='close' size={24} color='gray' />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
@@ -357,7 +357,7 @@ const ExperienceBottomSheet = (props) => {
             </View>
 
             <View>
-              <View style={{ marginTop: "5%" }}>
+              <View style={{ marginTop: '5%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeRegular,
@@ -380,10 +380,10 @@ const ExperienceBottomSheet = (props) => {
                         width: 48,
                         height: 48,
                         tintColor:
-                          rating.id <= selectedRating ? "#FFAB48" : "#585868",
+                          rating.id <= selectedRating ? '#FFAB48' : '#585868',
                       }}
                       source={Images.profile.rateUsStar}
-                      resizeMode={"contain"}
+                      resizeMode={'contain'}
                     />
                   </TouchableOpacity>
                 ))}
@@ -393,17 +393,17 @@ const ExperienceBottomSheet = (props) => {
                 <Text style={styles.text}>Great</Text>
               </View>
               {selectedRating > 0 && (
-                <View style={{ marginTop: "8%" }}>
+                <View style={{ marginTop: '8%' }}>
                   <View
                     style={{
-                      flexDirection: "column",
+                      flexDirection: 'column',
                     }}
                   >
                     <View
                       style={{
-                        flexDirection: "row",
-                        justifyContent: "center",
-                        flexWrap: "wrap",
+                        flexDirection: 'row',
+                        justifyContent: 'center',
+                        flexWrap: 'wrap',
                         rowGap: 10,
                         columnGap: 10,
                         marginBottom: 10, // Adjust the margin as needed
@@ -417,14 +417,14 @@ const ExperienceBottomSheet = (props) => {
                             // 48% to leave some space between buttons
                             height: 42,
                             paddingHorizontal: 12,
-                            display: "flex",
-                            justifyContent: "center",
-                            alignItems: "center",
+                            display: 'flex',
+                            justifyContent: 'center',
+                            alignItems: 'center',
                             borderRadius: 4,
                             borderWidth: 2,
                             borderColor: selectedIssues.includes(ele.name)
                               ? Colors.buttonBackgroundColor
-                              : "transparent",
+                              : 'transparent',
                           }}
                           onPress={() => toggleSelection(ele.name)}
                         >
@@ -436,7 +436,7 @@ const ExperienceBottomSheet = (props) => {
                               {
                                 color: selectedIssues.includes(ele.name)
                                   ? Colors.buttonBackgroundColor
-                                  : "#7A7A82",
+                                  : '#7A7A82',
                               },
                             ]}
                           >
@@ -453,7 +453,7 @@ const ExperienceBottomSheet = (props) => {
                       Layout.row,
                       Layout.alignItemsCenter,
                       styles.inputField,
-                      { paddingHorizontal: 10, marginTop: "5%", height: 90 },
+                      { paddingHorizontal: 10, marginTop: '5%', height: 90 },
                     ]}
                   >
                     <TextInput
@@ -464,14 +464,14 @@ const ExperienceBottomSheet = (props) => {
                         Fonts.fontSizeExtraSmall,
                         {
                           color: Colors.inputFieldTextColor,
-                          textAlign: "left",
-                          paddingLeft: "0%",
+                          textAlign: 'left',
+                          paddingLeft: '0%',
                           minHeight: 70,
-                          verticalAlign: "top",
+                          verticalAlign: 'top',
                         },
                       ]}
-                      placeholder="Add Comment"
-                      placeholderTextColor="#7A7A82"
+                      placeholder='Add Comment'
+                      placeholderTextColor='#7A7A82'
                       multiline={true}
                       value={comment}
                       onChangeText={(text) => setComment(text)}
@@ -523,13 +523,13 @@ const ExperienceBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     // height:500,
@@ -539,44 +539,44 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   row: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginTop: "5%",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: '5%',
   },
   text: {
-    textAlign: "center",
+    textAlign: 'center',
     color: Colors.streakTextColor,
   },
   buttonContainer: {
-    width: "100%",
-    justifyContent: "center",
-    alignItems: "center",
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   button: {
     padding: 10,
     paddingTop: 11,
-    width: "100%",
+    width: '100%',
     borderRadius: 9,
-    alignItems: "center",
-    marginTop: "5%",
+    alignItems: 'center',
+    marginTop: '5%',
   },
   inputField: {
     height: 48,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.3)",
+    borderColor: 'rgba(255, 255, 255, 0.3)',
     borderRadius: 4,
   },
 });
