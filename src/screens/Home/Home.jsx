@@ -10,7 +10,7 @@ import {
   Animated,
   RefreshControl,
 } from 'react-native';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import {
@@ -96,6 +96,7 @@ const Home = ({ route }) => {
   const [showModal, setShowModal] = useState(false);
   const [selectedSubjectCode, setSelectedSubjectCode] = useState('');
   const [showFetchCoinDetails, setShowFetchCoinDetails] = useState({});
+  const isInitialRender = useRef(true);
 
   useEffect(() => {
     AsyncStorage.getItem('firstLogin')
@@ -208,7 +209,12 @@ const Home = ({ route }) => {
   }, [refreshing]);
 
   useEffect(() => {
-    onRefresh();
+    if (!isInitialRender.current) {
+      onRefresh();
+    } else {
+      // Update the ref to false after the initial render
+      isInitialRender.current = false;
+    }
   }, [selectedGoals]);
 
   const showSocialProofText = async () => {
