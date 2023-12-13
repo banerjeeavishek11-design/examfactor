@@ -3,6 +3,7 @@ import { View, Modal, StyleSheet, Text, Image } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import moment from "moment";
+import LinearGradient from "react-native-linear-gradient";
 
 const CoinEarnModal = (props) => {
   const { visible, onClose, addCoinMsg, addCoin, coinExpiryDate } = props;
@@ -12,7 +13,10 @@ const CoinEarnModal = (props) => {
     <View style={styles.container}>
       <Modal visible={visible} animationType="slide" transparent={true}>
         <View style={styles.modalContainer}>
-          <View
+          <LinearGradient
+            start={{ x: 0.0, y: 0.0 }}
+            end={{ x: 1.0, y: 0.0 }}
+            colors={["#F0C654", "#F3D678", "#D6BDA6"]}
             style={[
               styles.bottomSheetContent,
               Layout.paddingForCard,
@@ -20,18 +24,18 @@ const CoinEarnModal = (props) => {
             ]}
           >
             <View style={styles.center}>
-              <Image
-                style={{
-                  width: 86,
-                  height: 86,
-                  bottom: "60%",
-                  borderRadius: 100,
-                  borderWidth: 4,
-                  borderColor: "#87560C",
-                }}
-                source={Images.header.coin}
-                resizeMode={"contain"}
-              />
+                <Image
+                  style={{
+                    width: 86,
+                    height: 86,
+                    bottom: "60%",
+                    borderRadius: 100,
+                    borderWidth: 4,
+                    // borderColor: "#87560C",
+                  }}
+                  source={Images.header.coin}
+                  resizeMode={"contain"}
+                />
             </View>
             <View style={{ justifyContent: "center", alignItems: "center" }}>
               {addCoinMsg ? (
@@ -57,7 +61,7 @@ const CoinEarnModal = (props) => {
                     {
                       color: Colors.black,
                       textAlign: "center",
-                      top: "-50%",
+                      top: "-40%",
                       width: "80%",
                     },
                   ]}
@@ -98,8 +102,8 @@ const CoinEarnModal = (props) => {
                       width: "60%",
                       height: 30,
                       borderRadius: 4,
-                      paddingLeft:6,
-                      paddingRight:6
+                      paddingLeft: 6,
+                      paddingRight: 6,
                     },
                   ]}
                 >
@@ -117,7 +121,7 @@ const CoinEarnModal = (props) => {
                 </View>
               </View>
             ) : null}
-          </View>
+          </LinearGradient>
         </View>
       </Modal>
     </View>
@@ -138,11 +142,12 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   bottomSheetContent: {
-    height: 220,
+    height: "auto",
     borderRadius: 12,
-    borderTopWidth: 2,
-    borderColor: Colors.textGray,
+    // borderTopWidth: 2,
+    // borderColor: Colors.textGray,
     marginTop: "90%",
+    paddingBottom: "10%",
   },
   center: {
     display: "flex",

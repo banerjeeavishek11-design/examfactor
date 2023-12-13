@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
+import { StyleSheet, Text, View, Image, TouchableOpacity,RefreshControl } from "react-native";
 import React, { useState, useEffect } from "react";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -15,19 +15,31 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const [coinCount, setCoinCount] = useState(null);
+  const [refreshing, setRefreshing] = React.useState(false);
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
 
   useEffect(() => {
-    getAllCoin();
+    // if(refreshing){
+      getAllCoin();
+    // }
   }, []);
+
+  const onRefresh = React.useCallback(() => {
+    setRefreshing(true);
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 2000);
+  }, []);
+
 
   const examName = selectedGoals[0].exams[0].exam;
   const capitalizedExamName =
     examName?.charAt(0).toUpperCase() + examName?.slice(1).toLowerCase();
 
   const getAllCoin = async () => {
+    console.log('Calling getAllCoin');
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getCoin(accessToken)
       .then((res) => {
@@ -63,6 +75,9 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
           Layout.display,
           { width: "100%" },
         ]}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
       >
         <View>
           <TouchableOpacity onPress={openCategoryBottomSheet}>

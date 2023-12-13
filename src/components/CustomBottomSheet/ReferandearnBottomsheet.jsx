@@ -14,6 +14,10 @@ import AntDesign from "react-native-vector-icons/AntDesign";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getReferralDetails } from "../../services/studentService";
+import {
+  notifyMessage,
+  notifyWarningMessage,
+} from "../../utils/error-toast-API";
 
 const ReferandearnBottomsheet = (props) => {
   const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } =
@@ -24,7 +28,7 @@ const ReferandearnBottomsheet = (props) => {
 
   useEffect(() => {
     getReferralDetailsData();
-  }, []);
+  }, [referAndEarnBottomsheetVisible]);
 
   const handleSlideDown = () => {
     setIsCodeCopied(false);
@@ -44,7 +48,18 @@ const ReferandearnBottomsheet = (props) => {
         console.log("resFromReferral", res.data);
       })
       .catch((error) => {
-        console.log("errorFromReferralDetails", error);
+        console.log("errorFromFetchCoinDetails", error);
+        if (error.code === "invalid_grant") {
+          console.log("errorFromFetchCoinDetails", error);
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while fetching coupon details");
+        }
       });
   };
 

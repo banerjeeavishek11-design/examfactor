@@ -5,45 +5,45 @@ import {
   Image,
   StatusBar,
   Linking,
-} from 'react-native';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState, useEffect } from 'react';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Ionicons from 'react-native-vector-icons/Ionicons';
-import { ScrollView } from 'react-native-gesture-handler';
-import { userActivity } from '../../utils/userActivity';
+} from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import React, { useState, useEffect } from "react";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import FontAwesome from "react-native-vector-icons/FontAwesome";
+import Ionicons from "react-native-vector-icons/Ionicons";
+import { ScrollView } from "react-native-gesture-handler";
+import { userActivity } from "../../utils/userActivity";
 
 var buttonId = 1;
 
 const buttons = {
   Frequently_Asked_Question: {
-    name: 'FREQUENTLY ASKED QUESTIONS',
+    name: "FREQUENTLY ASKED QUESTIONS",
     buttonDetails: [
       {
         id: 1,
-        title: 'When is CUET 2024?',
+        title: "When is CUET 2024?",
         subTitle:
-          'The dates for the CUET 2024 exam have not yet been released by the NTA, but as per the trends in 2022 &amp; 2023, the CUET 2024 would tentatively be held in May-June 2024.',
+          "The dates for the CUET 2024 exam have not yet been released by the NTA, but as per the trends in 2022 &amp; 2023, the CUET 2024 would tentatively be held in May-June 2024.",
       },
       {
         id: 2,
-        title: 'When does the registration begin for CUET 2024?',
+        title: "When does the registration begin for CUET 2024?",
         subTitle:
-          'Registration for the CUET 2024 is expected to begin in the first week of February 2024.',
+          "Registration for the CUET 2024 is expected to begin in the first week of February 2024.",
       },
       {
         id: 3,
-        title: 'What kind of question will be there?',
+        title: "What kind of question will be there?",
         subTitle:
-          'The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live',
+          "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live",
       },
       {
         id: 4,
-        title: 'What kind of question will be there?',
+        title: "What kind of question will be there?",
         subTitle:
-          'The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live',
+          "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live",
       },
     ],
   },
@@ -52,7 +52,7 @@ const buttons = {
 const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const [expanded, setExpanded] = useState(true);
-  const phoneNumber = '9876543210';
+  const phoneNumber = "9876543210";
 
   useEffect(() => {
     const tabPath = `/post-login/HomeTab/SuppportScreen/`;
@@ -63,16 +63,16 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     const phoneNumberWithPrefix = `tel:${phoneNumber}`;
     Linking.openURL(phoneNumberWithPrefix)
       .then((result) => {
-        console.log('Opened phone dialer successfully:', result);
+        console.log("Opened phone dialer successfully:", result);
       })
       .catch((error) => {
-        console.log('Error opening phone dialer:', error);
+        console.log("Error opening phone dialer:", error);
       });
   };
 
   const toggleExpanded = (id) => {
     setExpanded(!expanded);
-    buttonId = id;
+    buttonId == id;
   };
 
   const goToProfileScreen = () => {
@@ -81,19 +81,19 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
+      <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       <View style={[Layout.paddingForFullScreen]}>
         <View
           style={[
             Layout.row,
             Layout.justifyContentBetween,
             Layout.alignItemsCenter,
-            { display: 'flex' },
+            { display: "flex" },
           ]}
         >
           <TouchableOpacity onPress={goToProfileScreen}>
             <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
+              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
             >
               <Image
                 style={{
@@ -103,13 +103,13 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   top: -1,
                 }}
                 source={Images.header.backArrow}
-                resizeMode={'contain'}
+                resizeMode={"contain"}
               />
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: '6%' },
+                  { color: Colors.streakTextColor, marginLeft: "6%" },
                 ]}
               >
                 Support
@@ -119,8 +119,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
         </View>
       </View>
       <ScrollView>
-        <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
-          <View style={{ marginTop: '5%' }}>
+        <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
+          <View style={{ marginTop: "5%" }}>
             <Text
               style={[
                 Fonts.fontSizeTiny,
@@ -141,7 +141,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             >
               <TouchableOpacity onPress={() => toggleExpanded(ele.id)}>
                 <View style={[Layout.row, Layout.justifyContentBetween]}>
-                  <View style={{ width: '95%' }}>
+                  <View style={{ width: "95%" }}>
                     <Text
                       style={[
                         Fonts.fontSizeExtraSmall,
@@ -154,15 +154,15 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   </View>
                   {expanded && buttonId === ele.id ? (
                     <FontAwesome
-                      name='angle-up'
-                      color={'#27D4FA'}
+                      name="angle-up"
+                      color={"#27D4FA"}
                       size={20}
                       style={{ bottom: 3, color: Colors.buttonTextColor }}
                     />
                   ) : (
                     <FontAwesome
-                      name='angle-down'
-                      color={'#27D4FA'}
+                      name="angle-down"
+                      color={"#27D4FA"}
                       size={20}
                       style={{ color: Colors.buttonTextColor }}
                     />
@@ -190,7 +190,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             style={[
               Fonts.fontSizeTiny,
               Fonts.fontWeightLarge,
-              { color: Colors.white, marginTop: '6%', opacity: 0.4 },
+              { color: Colors.white, marginTop: "6%", opacity: 0.4 },
             ]}
           >
             CONTACT US
@@ -203,7 +203,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
-                marginTop: '5%',
+                marginTop: "5%",
               },
             ]}
             onPress={handleCallPress}
@@ -226,7 +226,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 +91-{phoneNumber}
               </Text>
               <Ionicons
-                name='call'
+                name="call"
                 size={20}
                 style={{ color: Colors.buttonTextColor }}
               />
@@ -244,15 +244,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.screenBackgroundColor,
-    width: '100%',
+    width: "100%",
   },
   arrowView: {
     borderRadius: 16,
-    overflow: 'hidden',
-    width: '100%',
-    height: 'auto',
+    overflow: "hidden",
+    width: "100%",
+    height: "auto",
     borderWidth: 1,
-    padding: '4%',
-    marginTop: '3%',
+    padding: "4%",
+    marginTop: "3%",
   },
 });

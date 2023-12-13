@@ -62,7 +62,6 @@ const Loginscreen = () => {
     try {
       const result = await authorize(config);
       console.log("login result", result);
-
       await AsyncStorage.setItem("refreshToken", result.refreshToken);
       await AsyncStorage.setItem("accessToken", result.accessToken);
       await AsyncStorage.setItem("idToken", result.idToken)
@@ -84,6 +83,7 @@ const Loginscreen = () => {
         });
     } catch (error) {
       console.log("Authorization error:", error);
+      Alert.alert("Login Error", error.message);
     } finally {
       setIsLoading(false);
       console.log("Authorization process completed");

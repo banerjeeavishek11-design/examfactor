@@ -327,32 +327,51 @@ const Home = ({ route }) => {
       .then((res) => {
         console.log("getDataFromCoinDetails", res.data);
         setShowFetchCoinDetails(res.data);
-        console.log(
-          "showFetchCoinDetails.addCoinMsg",
-          showFetchCoinDetails.addCoin
-        );
-        setShowModal(true);
-        fetchCoinDetailsMsgUpdate();
+        if (res.data?.status === "success") {
+          setShowModal(true);
+        }
+        const id = res.data.id;
+        if (res.data?.id) {
+          fetchCoinDetailsMsgUpdate(accessToken, id, userName);
+        }
         setTimeout(() => {
           setShowModal(false);
         }, 5000);
       })
       .catch((error) => {
         console.log("errorFromFetchCoinDetails", error);
+        if (error.code === "invalid_grant") {
+          console.log("errorFromFetchCoinDetails", error);
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while fetching coupon details");
+        }
       });
   };
 
-  const fetchCoinDetailsMsgUpdate = async () => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    const userName = await AsyncStorage.getItem("studentId");
-    const id = showFetchCoinDetails.id;
-    console.log("id", id);
-    await getCoinDetailsMsgUpdate(accessToken,id,userName)
+  const fetchCoinDetailsMsgUpdate = async (accessToken, id, userName) => {
+    await getCoinDetailsMsgUpdate(accessToken, id, userName)
       .then((res) => {
         console.log("fetchDataFromPatchCall", res);
       })
       .catch((error) => {
-        console.log("errorFromFetchDetails", error);
+        console.log("errorFromFetchCoinDetails", error);
+        if (error.code === "invalid_grant") {
+          console.log("assessmentsErr", error, error.code);
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while fetching coupon details");
+        }
       });
   };
 
@@ -404,6 +423,7 @@ const Home = ({ route }) => {
         <Header
           goToCoinScreen={goToCoinScreen}
           openCategoryBottomSheet={openCategoryBottomSheet}
+          refresh={refreshing}
         />
       </View>
       <CoinEarnModal
