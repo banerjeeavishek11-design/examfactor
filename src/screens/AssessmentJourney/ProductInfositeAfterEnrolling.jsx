@@ -78,6 +78,10 @@ const ProductInfositeAfterEnrolling = () => {
   const [productInfo, setProductInfo] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [coinCount, setCoinCount] = useState(200);
+  const [filteredInprogressAssessments, setFilteredInprogressAssessments] =
+    useState([]);
+  const [filteredCompletedAssessments, setFilteredCompletedAssessments] =
+    useState([]);
   const { productId } = route.params;
   console.log('productIdFromAfterEnroll', productId);
   const launchDate = moment(productInfo?.launchDate).format('LL');
@@ -85,21 +89,17 @@ const ProductInfositeAfterEnrolling = () => {
   const [tabButtons, setTabButtons] = useState([
     { id: 1, text: 'To do', active: true },
     { id: 2, text: 'Completed', active: false },
-    // { id: 3, text: "In evaluation", active: false },
   ]);
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
-  useEffect(() => {
-    getProductById();
-    const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}`;
-    userActivity(tabPath);
-  }, []);
 
   useFocusEffect(
     React.useCallback(() => {
       getProductById();
+      const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}`;
+      userActivity(tabPath);
     }, [])
   );
 
@@ -131,13 +131,6 @@ const ProductInfositeAfterEnrolling = () => {
     }
   };
 
-  // const backToDashBoard = () => {
-  //   navigation.reset({
-  //     index: 0,
-  //     routes: [{ name: "AssessmentTab" }],
-  //   });
-  // };
-
   const handleClick = (buttonId) => {
     // Update the active state of buttons
     const updatedButtons = tabButtons.map((button) => {
@@ -151,11 +144,15 @@ const ProductInfositeAfterEnrolling = () => {
   };
 
   const getProductById = async () => {
+    setIsLoading(true);
     getProductsByProductId(productId)
       .then((res) => {
         setProductInfo(res.data);
         setIsLoading(false);
-        console.log('productInfo', productInfo);
+        console.log('productInfo', res.data);
+        console.log('mock redux data', mockDetails);
+        handleInprogress(res.data);
+        handleCompleted(res.data);
       })
       .catch((error) => {
         if (error.response.status === 401 || error.code === 'invalid_grant') {
@@ -174,77 +171,84 @@ const ProductInfositeAfterEnrolling = () => {
   const mockDetails = useSelector(
     (state) => state.purchasedProduct.purchasedProductContainer
   );
-  console.log('mockDetails', mockDetails);
-  // let allIndiaMockData = productInfo.linkedAssessment?.filter(
-  //   (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
-  // );
-  // console.log("allIndiaMockData", allIndiaMockData);
 
-  // const filteredInprogressAssessments = productInfo?.linkedAssessment?.filter(
-  //   (ele) => {
-  //     const assessmentState =
-  //       mockDetails[0]?.assessmentsState[ele?.assessmentId];
-  //     console.log("assessmentState", assessmentState);
-  //     return (
-  //       (assessmentState && assessmentState?.state === "INPROGRESS") ||
-  //       assessmentState?.state === "NOT_STARTED"
-  //     );
-  //   }
-  // );
-  // console.log("filteredInprogressAssessments", filteredInprogressAssessments);
-
-  // const filteredCompletedAssessments = productInfo?.linkedAssessment?.filter(
-  //   (ele) => {
-  //     const assessmentState =
-  //       mockDetails[0]?.assessmentsState[ele.assessmentId];
-  //     return assessmentState && assessmentState.state === "COMPLETED";
-  //   }
-  // );
-  // console.log("filteredCompletedAssessments", filteredCompletedAssessments);
-
-  const filteredInprogressAssessments = productInfo.linkedAssessment?.filter(
-    (ele) => {
+  const handleInprogress = (product) => {
+    const temp = product.linkedAssessment?.filter((ele) => {
       let assessmentState;
       for (let i = 0; i < mockDetails.length; i++) {
         if (
           mockDetails[i]?.assessmentsState &&
-          mockDetails[i]?.assessmentsState[ele.assessmentId]
+          mockDetails[i]?.assessmentsState[ele.assessmentId]?.sessionId
         ) {
-          // console.log(
-          //   "kjasdbc",
-          //   mockDetails[i]?.assessmentsState[ele.assessmentId]
-          // );
           assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
+          console.log('assessmentStateInprogress', assessmentState);
         }
       }
-      // console.log("assessmentState", assessmentState, ele.assessmentId);
       return (
         (assessmentState && assessmentState?.state === 'INPROGRESS') ||
         assessmentState?.state === 'NOT_STARTED'
       );
-    }
-  );
-  // console.log("filteredInprogressAssessments", filteredInprogressAssessments);
+    });
+    setFilteredInprogressAssessments(temp);
+  };
 
-  const filteredCompletedAssessments = productInfo.linkedAssessment?.filter(
-    (ele) => {
+  const handleCompleted = (product) => {
+    const temp = product.linkedAssessment?.filter((ele) => {
       let assessmentState;
       for (let i = 0; i < mockDetails.length; i++) {
         if (
           mockDetails[i]?.assessmentsState &&
-          mockDetails[i]?.assessmentsState[ele.assessmentId]
+          mockDetails[i]?.assessmentsState[ele.assessmentId]?.sessionId
         ) {
           assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
-          console.log('assessmentState', assessmentState);
+          console.log('assessmentStateCompleted', assessmentState);
         }
       }
       if (assessmentState && assessmentState.state === 'COMPLETED') {
         ele.sesessionId = assessmentState.sessionId;
       }
       return assessmentState && assessmentState.state === 'COMPLETED';
-    }
-  );
-  // console.log("filteredCompletedAssessments", filteredCompletedAssessments);
+    });
+
+    setFilteredCompletedAssessments(temp);
+  };
+
+  // const filteredInprogressAssessments = productInfo.linkedAssessment?.filter(
+  //   (ele) => {
+  //     let assessmentState;
+  //     for (let i = 0; i < mockDetails.length; i++) {
+  //       if (
+  //         mockDetails[i]?.assessmentsState &&
+  //         mockDetails[i]?.assessmentsState[ele.assessmentId]
+  //       ) {
+  //         assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
+  //       }
+  //     }
+  //     return (
+  //       (assessmentState && assessmentState?.state === 'INPROGRESS') ||
+  //       assessmentState?.state === 'NOT_STARTED'
+  //     );
+  //   }
+  // );
+
+  // const filteredCompletedAssessments = productInfo.linkedAssessment?.filter(
+  //   (ele) => {
+  //     let assessmentState;
+  //     for (let i = 0; i < mockDetails.length; i++) {
+  //       if (
+  //         mockDetails[i]?.assessmentsState &&
+  //         mockDetails[i]?.assessmentsState[ele.assessmentId]
+  //       ) {
+  //         assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
+  //         console.log('assessmentStateCompleted', assessmentState);
+  //       }
+  //     }
+  //     if (assessmentState && assessmentState.state === 'COMPLETED') {
+  //       ele.sesessionId = assessmentState.sessionId;
+  //     }
+  //     return assessmentState && assessmentState.state === 'COMPLETED';
+  //   }
+  // );
 
   return (
     <View style={styles.container}>

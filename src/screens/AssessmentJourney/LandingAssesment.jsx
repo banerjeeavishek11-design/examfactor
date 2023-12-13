@@ -164,7 +164,6 @@ const LandingAssesment = () => {
         []
       );
       setShowProductInCategorized(categorizedProducts);
-      dispatch(showPurchasedProduct(studentPurchasedProduct));
       dispatch(showProductsData(categorizedProducts));
       setIsLoading(false);
     } catch (error) {
