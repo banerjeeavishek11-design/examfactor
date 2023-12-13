@@ -21,6 +21,7 @@ import * as Yup from 'yup';
 import { editMyProfile } from '../../services/myProfileService';
 import moment from 'moment';
 import DateTimePicker from '@react-native-community/datetimepicker';
+import DateTimePickerModal from 'react-native-modal-datetime-picker';
 
 const EditProfileDetailsBottomSheet = (props) => {
   const {
@@ -83,6 +84,26 @@ const EditProfileDetailsBottomSheet = (props) => {
       });
     console.log('aftersubmitvaluefromeditpersonaldetails', values);
     setEditProfileDetailsBottomSheet(false);
+  };
+
+  const hideDatePicker = () => {
+    setShowDatePicker(false);
+  };
+
+  const handleConfirm = (date) => {
+    // (event, selectedDate) => {
+    //   if (event.type === 'set') {
+    //     setSelectedDate(selectedDate);
+    //     setShowDatePicker(false);
+    //     handleChange('dob')(
+    //       moment(selectedDate).format('DD-MM-YYYY')
+    //     );
+    //   } else {
+    //     setShowDatePicker(false);
+    //   }
+    // }
+    console.log('A date has been picked: ', date);
+    setShowDatePicker(false);
   };
 
   return (
@@ -195,7 +216,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                             />
                           </TouchableOpacity>
                         </View>
-                        {showDatePicker && (
+                        {/* {showDatePicker && (
                           <DateTimePicker
                             value={selectedDate}
                             mode='date'
@@ -212,7 +233,19 @@ const EditProfileDetailsBottomSheet = (props) => {
                               }
                             }}
                           />
-                        )}
+                        )} */}
+                        <DateTimePickerModal
+                          isVisible={showDatePicker}
+                          mode='date'
+                          onConfirm={(date) => {
+                            setSelectedDate(date);
+                            setShowDatePicker(false);
+                            handleChange('dob')(
+                              moment(date).format('DD-MM-YYYY')
+                            );
+                          }}
+                          onCancel={() => setShowDatePicker(false)}
+                        />
                       </View>
 
                       <View style={styles.footerContainer}>
