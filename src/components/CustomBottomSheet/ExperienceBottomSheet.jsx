@@ -185,10 +185,12 @@ const ExperienceBottomSheet = (props) => {
                   </TouchableOpacity>
                 ))}
               </View>
-              <View style={styles.row}>
-                <Text style={styles.text}>Not satisfied</Text>
-                <Text style={styles.text}>Great</Text>
-              </View>
+              {selectedRating === 0 && (
+                <View style={styles.row}>
+                  <Text style={styles.text}>Not satisfied</Text>
+                  <Text style={styles.text}>Great</Text>
+                </View>
+              )}
               {selectedRating > 0 && (
                 <View style={{ marginTop: '8%' }}>
                   <View

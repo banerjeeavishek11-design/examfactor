@@ -221,6 +221,7 @@ const SidebarUnAuthed = (props) => {
         Authorization: `Bearer ${accessToken}`,
         Host: host,
       });
+      console.log('pdf invoice', pdfData);
       const filePath = `${dirToSave}/${uniqueFilename}`;
       if (Platform.OS === 'ios') {
         await RNFetchBlob.fs.mv(pdfData.path(), filePath);

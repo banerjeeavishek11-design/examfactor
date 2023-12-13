@@ -48,6 +48,7 @@
     "react-native-mathjax": "2.1.2",
     "react-native-mmkv": "2.6.2",
     "react-native-modal": "13.0.1",
+    "react-native-modal-datetime-picker": "^17.1.0",
     "react-native-paper": "5.8.0",
     "react-native-pie": "1.1.2",
     "react-native-progress": "5.0.0",
