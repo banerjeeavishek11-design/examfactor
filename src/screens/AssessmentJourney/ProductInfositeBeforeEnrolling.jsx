@@ -125,18 +125,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
       let getProductData = await getProductsByProductId(productId);
       setProductInfo(getProductData.data);
       setIsLoading(false);
-      // console.log("linkedAssessment", productInfo.linkedAssessment);
-      // if (productInfo.linkedAssessment && productInfo.linkedAssessment.length) {
-      //   productInfo.linkedAssessment = productInfo.linkedAssessment.reduce(
-      //     (map, e) => ({
-      //       ...map,
-      //       [e.assessmentType]: [...(map[e.assessmentType] ?? []), e],
-      //     }),
-      //     {}
-      //   );
-      //   setLinkedAssessmentData(productInfo.linkedAssessment);
-      //   console.log(linkedAssessmentData, "PRS");
-      // }
     } catch (error) {
       if (
         (error.response && error.response.status === 401) ||
@@ -154,6 +142,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
       console.log('productError', error);
     }
   };
+
+
+console.log("productInfo",productInfo.linkedAssessment)
 
   const goToProductInfositeAfterEnrollScreen = () => {
     dispatch(setSelectedCoupon(null));
@@ -364,7 +355,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     ]}
                   >
                     {' '}
-                    {productInfo.noOfReview} students{' '}
+                    {productInfo?.noOfReview} students{' '}
                   </Text>
                   <Text
                     style={[
@@ -373,7 +364,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       { color: Colors.white, marginTop: '1%' },
                     ]}
                   >
-                    {productInfo.reviewComment || 'bought this pack'}
+                    {productInfo?.reviewComment || 'bought this pack'}
                   </Text>
                 </View>
                 <Text

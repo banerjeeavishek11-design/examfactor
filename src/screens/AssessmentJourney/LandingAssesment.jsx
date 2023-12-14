@@ -132,13 +132,14 @@ const LandingAssesment = () => {
           purchasedProduct?.prop?.product?.keyFeature === 'ASSESSMENT'
       );
 
+console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
+
       const allProductsAfterFilter = allProductsBeforeFilter.filter(
         (product) =>
           (product?.productType === 'BASE' ||
             product?.productType === 'HYBRID') &&
           product?.keyFeature === 'ASSESSMENT'
       );
-
       setStudentPurchasedProduct(purchasedProductAfterFilter);
       setAllPurchaseProduct(purchasedProductAfterFilter);
       const notPurchasedProducts = allProductsAfterFilter.filter((product) => {

@@ -5,7 +5,7 @@ import {
   // TouchableOpacity,
   Image,
   ScrollView,
-  ActivityIndicator
+  ActivityIndicator,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { TouchableOpacity } from "react-native-gesture-handler";
@@ -37,9 +37,9 @@ const Solution = () => {
   ] = useState(0);
   const [sectionQustions, setSectionQuestions] = useState();
   const [sectionIndex, setSectionIndex] = useState(0);
-  const [questionSolution, setQuestionsolution] = useState([]);
   const [scrollViewHeight, setScrollViewHeight] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const [questionSolution, setQuestionsolution] = useState([]);
 
   const mmlOptions = {
     styles: {
@@ -48,6 +48,7 @@ const Solution = () => {
         fontFamily: "Poppins-SemiBold",
         fontSize: 24,
         textAlign: "center",
+        
       },
     },
     jax: ["input/MathML"],
@@ -56,34 +57,32 @@ const Solution = () => {
     mathjaxContainer: {
       backgroundColor: "transparent",
       fontFamily: "Poppins-SemiBold",
+      textAlign:'justify'
     },
   };
 
- useEffect(() => {
-    // Simulate a 2-second loading delay
+  useEffect(() => {
     const loaderTimeout = setTimeout(() => {
       setIsLoading(false);
     }, 2000);
 
-    // Clear the timeout when the component unmounts or when loading is done
     return () => clearTimeout(loaderTimeout);
   }, []);
 
-  const getSubmittedData = useSelector(
-    (state) => state.assessmentSubmitData.getAssessmentSubmitData
-  );
-
-  let allANswersAfterSubmit = getSubmittedData.sections[sectionIndex].answers;
-  console.log("allANswersAfterSubmit", allANswersAfterSubmit);
   const viewReportDetails = useSelector(
     (state) => state.viewReportData.viewReportContainer
   );
 
-  console.log("viewReportDetailsfromsolution", viewReportDetails);
+  useEffect(() => {
+    if (viewReportDetails?.sections[sectionIndex].answers) {
+      setQuestionsolution(viewReportDetails?.sections[sectionIndex].answers);
+    }
+  }, []);
 
-  const [questions, setQuestions] = useState(
-    viewReportDetails.sections[sectionIndex].questions
-  );
+  // let questionSolution = viewReportDetails?.sections[sectionIndex].answers;
+  // console.log("questionSolution", questionSolution);
+
+  console.log("viewReportDetails", viewReportDetails);
 
   const [buttons, setButtons] = useState([
     { id: 1, text: "All", active: true },
@@ -99,19 +98,6 @@ const Solution = () => {
       }))
     );
   };
-
-  // const getTestQuestionsSolution = async () => {
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   let getSolutionById = getSubmittedData.id;
-  //   await testAllQuestionSolution(accessToken, getSolutionById)
-  //     .then((res) => {
-  //       setQuestionsolution(res.data);
-  //       console.log("sectionQustions",questionSolution.sections)
-  //     })
-  //     .catch((error) => {
-  //       console.log("errorFromSolution", error);
-  //     });
-  // };
 
   const getCurrentQuestionIndex = (i) => {
     setCurrentQuestionIndexFromSolution(i);
@@ -186,10 +172,6 @@ const Solution = () => {
   };
 
   const allQuestionsSolutions = () => {
-    // let data = sectionQustions[currentQuestionIndex].questionContents
-    //   .map((ele) => ele.data)
-    //   .join(" ");
-    // data = data.replace(/,/g, "");
     const qcs = viewReportDetails.sections[sectionIndex].questions[
       currentQuestionIndexFromSolution
     ].solution
@@ -221,11 +203,6 @@ const Solution = () => {
     }
     return questionparts;
   };
-
-  const filterData = viewReportDetails.sections[sectionIndex].answers.filter(
-    (ele) => ele.correct === true
-  );
-  console.log("filterData", filterData);
 
   const questionContent = allQuestionsContent();
   const questionsSolutions = allQuestionsSolutions();
@@ -327,9 +304,10 @@ const Solution = () => {
                       { color: "#27D4FA" },
                     ]}
                   >
-                    Section {getSubmittedData.sections[sectionIndex].sectionId}{" "}
-                    - Question {currentQuestionIndexFromSolution + 1}/
-                    {getSubmittedData.sections[sectionIndex].questions.length}
+                    Section{" "}
+                    {viewReportDetails?.sections[sectionIndex].sectionId} -
+                    Question {currentQuestionIndexFromSolution + 1}/
+                    {viewReportDetails?.sections[sectionIndex].questions.length}
                   </Text>
                   <FontAwesome
                     name="angle-down"
@@ -422,7 +400,7 @@ const Solution = () => {
                   ) : (
                     <MathJax
                       mathJaxOptions={mmlOptions}
-                      html={`<div>${qcon}</div>`}
+                      html={`<div style={text-align:'justify'}>${qcon}</div>`}
                       style={[mathjaxStyles.mathjaxContainer]}
                     />
                   )}
@@ -556,7 +534,7 @@ const Solution = () => {
                           borderRadius: 12,
                           backgroundColor: "white",
                           padding: 3,
-                          resizeMode:'contain'
+                          resizeMode: "contain",
                         }}
                       />
                     ) : (
@@ -711,7 +689,10 @@ const Solution = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                   {viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution]?.timeSpent || "0" } secs
+                  {viewReportDetails.sections[sectionIndex].answers[
+                    currentQuestionIndexFromSolution
+                  ]?.timeSpent || "0"}{" "}
+                  secs
                 </Text>
               </View>
             </View>
@@ -776,7 +757,7 @@ const Solution = () => {
       <QuestionGridBottomSheet
         questionGridBottomSheet={questionGridBottomSheet}
         setQuestionGridBottomSheet={setQuestionGridBottomSheet}
-        allANswersAfterSubmit={allANswersAfterSubmit}
+        allANswersAfterSubmit={questionSolution}
         openFrom={"solution"}
         currentQuestionIndexFromSolution={currentQuestionIndexFromSolution}
         getCurrentQuestionIndex={getCurrentQuestionIndex}

@@ -69,10 +69,6 @@ const Report = () => {
       });
   };
 
-  const goToChapterwisePreparationScreen = () => {
-    navigation.navigate("ChapterwisePreparationScreen");
-  };
-
   const goToSolutionScreen = () => {
     navigation.navigate("SolutionScreen");
   };
