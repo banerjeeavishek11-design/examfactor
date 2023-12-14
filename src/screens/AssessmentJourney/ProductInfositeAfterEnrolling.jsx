@@ -667,6 +667,21 @@ const ProductInfositeAfterEnrolling = () => {
                         />
                       </View>
                     ))}
+                    {!filteredInprogressAssessments.length && (
+                      <Text
+                        style={[
+                          Fonts.fontSizeRegular,
+                          Fonts.fontWeightSmall,
+                          {
+                            color: Colors.white,
+                            textAlign: 'center',
+                            marginTop: '10%',
+                          },
+                        ]}
+                      >
+                        No Data Found
+                      </Text>
+                    )}
                   </View>
                 </View>
               ) : tabButtons[1].active ? (
@@ -707,6 +722,21 @@ const ProductInfositeAfterEnrolling = () => {
                       </View>
                     );
                   })}
+                  {!filteredCompletedAssessments.length && (
+                    <Text
+                      style={[
+                        Fonts.fontSizeRegular,
+                        Fonts.fontWeightSmall,
+                        {
+                          color: Colors.white,
+                          textAlign: 'center',
+                          marginTop: '10%',
+                        },
+                      ]}
+                    >
+                      No Data Found
+                    </Text>
+                  )}
                 </View>
               ) : //  tabButtons[2].active ? (
               //   <Text
