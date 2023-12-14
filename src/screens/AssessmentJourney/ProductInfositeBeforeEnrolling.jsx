@@ -394,7 +394,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               <View style={{ marginTop: '3%' }}>
                 {/<[a-z][\s\S]*>/i.test(productInfo?.summary) ? (
                   <HTMLView
-                    value={productInfo?.summary}
+                    value={productInfo?.summary.replace(/\n|&nbsp;/g, '')}
                     stylesheet={htmlstyle}
                   />
                 ) : (
