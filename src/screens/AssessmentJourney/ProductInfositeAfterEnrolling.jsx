@@ -181,7 +181,7 @@ const ProductInfositeAfterEnrolling = () => {
           mockDetails[i]?.assessmentsState[ele.assessmentId]
         ) {
           assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
-          console.log('assessmentStateInprogress', assessmentState);
+          // console.log('assessmentStateInprogress', assessmentState);
         }
       }
       return (

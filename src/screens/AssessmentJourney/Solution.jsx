@@ -80,7 +80,7 @@ const Solution = () => {
   // let questionSolution = viewReportDetails?.sections[sectionIndex].answers;
   // console.log("questionSolution", questionSolution);
 
-  console.log('viewReportDetails', viewReportDetails);
+  // console.log('viewReportDetails', viewReportDetails);
 
   const [buttons, setButtons] = useState([
     { id: 1, text: 'All', active: true },
@@ -95,6 +95,8 @@ const Solution = () => {
         active: button.id === id,
       }))
     );
+
+    console.log('questionSolution', questionSolution);
   };
 
   const getCurrentQuestionIndex = (i) => {
@@ -268,7 +270,7 @@ const Solution = () => {
                 </View>
               </TouchableOpacity>
             </View>
-            <ScrollView
+            {/* <ScrollView
               horizontal={true}
               showsHorizontalScrollIndicator={false}
             >
@@ -295,7 +297,7 @@ const Solution = () => {
                   </TouchableOpacity>
                 ))}
               </View>
-            </ScrollView>
+            </ScrollView> */}
 
             <View
               style={[
