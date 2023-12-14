@@ -723,7 +723,7 @@ const SidebarUnAuthed = (props) => {
           HELP & SUPPORT
         </Text>
 
-        <TouchableOpacity
+        {/* <TouchableOpacity
           style={[
             Layout.fullWidth,
             Layout.paddingForCard,
@@ -927,7 +927,7 @@ const SidebarUnAuthed = (props) => {
               />
             </View>
           </View>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
 
         <TouchableOpacity
           style={[
