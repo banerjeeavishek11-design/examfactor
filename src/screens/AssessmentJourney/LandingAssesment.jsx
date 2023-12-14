@@ -8,28 +8,28 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
-} from 'react-native';
-import React, { useState, useEffect, useRef } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
-import { Badge, Provider } from 'react-native-paper';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
+} from "react-native";
+import React, { useState, useEffect, useRef } from "react";
+import { useFocusEffect } from "@react-navigation/native";
+import { Badge, Provider } from "react-native-paper";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
 import {
   ChangeYourCategoryBottomSheet,
   ReferandearnBottomsheet,
   Header,
-} from '../../components';
-import { useNavigation } from '@react-navigation/native';
-import { useSelector } from 'react-redux';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useDispatch } from 'react-redux';
-import { getProductsData } from '../../services/productService';
-import { showProductsData } from '../../store/productData';
-import { getMyPurchasedProducts } from '../../services/studentService';
-import { showPurchasedProduct } from '../../store/purchasedProduct';
-import { notifyMessage } from '../../utils/error-toast-API';
-import { userActivity } from '../../utils/userActivity';
-import moment from 'moment';
+} from "../../components";
+import { useNavigation } from "@react-navigation/native";
+import { useSelector } from "react-redux";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useDispatch } from "react-redux";
+import { getProductsData } from "../../services/productService";
+import { showProductsData } from "../../store/productData";
+import { getMyPurchasedProducts } from "../../services/studentService";
+import { showPurchasedProduct } from "../../store/purchasedProduct";
+import { notifyMessage } from "../../utils/error-toast-API";
+import { userActivity } from "../../utils/userActivity";
+import moment from "moment";
 
 const LandingAssesment = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -62,24 +62,24 @@ const LandingAssesment = () => {
   }, []);
 
   const goToProductPurchasedScreen = () => {
-    navigation.navigate('ProductPurchased');
+    navigation.navigate("ProductPurchased");
   };
   const goToRecommendedScreen = (item) => {
-    navigation.navigate('Recommended', { item });
+    navigation.navigate("Recommended", { item });
   };
 
   const goToCoinScreen = () => {
-    navigation.navigate('Coins');
+    navigation.navigate("Coins");
   };
 
   const gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct = (
     productId
   ) => {
-    navigation.navigate('ProductInfositeAfterEnroll', { productId });
+    navigation.navigate("ProductInfositeAfterEnroll", { productId });
   };
 
   const gotoProductInfositeBeforeEnrollScreen = (productId) => {
-    navigation.navigate('ProductInfositeBeforeEnroll', { productId });
+    navigation.navigate("ProductInfositeBeforeEnroll", { productId });
   };
 
   const openCategoryBottomSheet = () => {
@@ -88,8 +88,8 @@ const LandingAssesment = () => {
 
   useFocusEffect(
     React.useCallback(() => {
-      console.log('selected goals', selectedGoals);
-      const tabPath = '/post-login/AssessmentTab';
+      console.log("selected goals", selectedGoals);
+      const tabPath = "/post-login/AssessmentTab";
       userActivity(tabPath);
       getData();
       createFilterList();
@@ -97,10 +97,10 @@ const LandingAssesment = () => {
   );
 
   useEffect(() => {
-    console.log('selected goals changed', selectedGoals);
+    console.log("selected goals changed", selectedGoals);
     getData();
     createFilterList();
-    const tabPath = '/post-login/AssessmentTab';
+    const tabPath = "/post-login/AssessmentTab";
     userActivity(tabPath);
   }, [selectedGoals]);
 
@@ -111,13 +111,13 @@ const LandingAssesment = () => {
   const getData = async () => {
     try {
       setIsLoading(true);
-      const accessToken = await AsyncStorage.getItem('accessToken');
+      const accessToken = await AsyncStorage.getItem("accessToken");
       const params = {
         active: true,
         catagoryCode: selectedGoals[0].categoryName,
         examId: selectedGoals[0].exams[0].examId,
-        keyFeature: 'ASSESSMENT',
-        state: 'PUBLISHED',
+        keyFeature: "ASSESSMENT",
+        state: "PUBLISHED",
         size: 30,
       };
       const [purchasedProductsResponse, allProductsResponse] =
@@ -129,17 +129,18 @@ const LandingAssesment = () => {
       const allProductsBeforeFilter = allProductsResponse.data?.content || [];
       const purchasedProductAfterFilter = purchasedProductsBeforeFilter.filter(
         (purchasedProduct) =>
-          purchasedProduct?.prop?.product?.keyFeature === 'ASSESSMENT'
+          purchasedProduct?.prop?.product?.keyFeature === "ASSESSMENT"
       );
 
 console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
 
       const allProductsAfterFilter = allProductsBeforeFilter.filter(
         (product) =>
-          (product?.productType === 'BASE' ||
-            product?.productType === 'HYBRID') &&
-          product?.keyFeature === 'ASSESSMENT'
+          (product?.productType === "BASE" ||
+            product?.productType === "HYBRID") &&
+          product?.keyFeature === "ASSESSMENT"
       );
+
       setStudentPurchasedProduct(purchasedProductAfterFilter);
       setAllPurchaseProduct(purchasedProductAfterFilter);
       const notPurchasedProducts = allProductsAfterFilter.filter((product) => {
@@ -168,18 +169,29 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
       dispatch(showProductsData(categorizedProducts));
       setIsLoading(false);
     } catch (error) {
-      console.error('Error fetching data:', error);
+      setSubmitting(false);
+      if (error.response.status === 401 || error.code === "invalid_grant") {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
+      } else {
+        notifyMessage("Something went wrong while showing product");
+      }
+      console.error("Error fetching while purchased product:", error);
     }
   };
 
   const transFormProductTagName = (originalTagName) => {
-    let customName = '';
-    if (originalTagName == 'AITS') {
-      customName = 'ALL INDIA TEST SERIES';
-    } else if (originalTagName == 'MAHAPACK') {
-      customName = 'MAHAPACK';
-    } else if (originalTagName == 'STEP_BY_STEP_TEST') {
-      customName = 'STEP BY STEP TEST';
+    let customName = "";
+    if (originalTagName == "AITS") {
+      customName = "ALL INDIA TEST SERIES";
+    } else if (originalTagName == "MAHAPACK") {
+      customName = "MAHAPACK";
+    } else if (originalTagName == "STEP_BY_STEP_TEST") {
+      customName = "STEP BY STEP TEST";
     }
     return customName;
   };
@@ -190,7 +202,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
       return obj;
     });
     let filterTypeList = [
-      { subject: 'ALL', isChecked: true, subjectId: 'ALL' },
+      { subject: "ALL", isChecked: true, subjectId: "ALL" },
       ...allSubjectList,
     ];
     setFilterData(filterTypeList);
@@ -201,9 +213,9 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
     updatedData.forEach((ele) => (ele.isChecked = false));
     updatedData[index].isChecked = true;
     setFilterData(updatedData);
-    if (element.subjectId === 'ALL') {
+    if (element.subjectId === "ALL") {
       setStudentPurchasedProduct(allPurchaseProduct);
-      console.log('allPurchaseProduct', allPurchaseProduct);
+      console.log("allPurchaseProduct", allPurchaseProduct);
     } else {
       const filteredPurchasedProducts = studentPurchasedProduct.filter(
         (product) => {
@@ -213,7 +225,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
         }
       );
       setStudentPurchasedProduct(filteredPurchasedProducts);
-      console.log('filteredPurchasedProducts', filteredPurchasedProducts);
+      console.log("filteredPurchasedProducts", filteredPurchasedProducts);
     }
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
@@ -224,17 +236,17 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
+      <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size='large'
+            size="large"
             color={Colors.buttonBackgroundColor}
           />
         </View>
       ) : (
         <View>
-          <View style={{ backgroundColor: '#0D0D1B', paddingBottom: '1%' }}>
+          <View style={{ backgroundColor: "#0D0D1B", paddingBottom: "1%" }}>
             <Header
               goToCoinScreen={goToCoinScreen}
               openCategoryBottomSheet={openCategoryBottomSheet}
@@ -248,7 +260,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                 style={[
                   Layout.row,
                   {
-                    marginVertical: '2%',
+                    marginVertical: "2%",
                   },
                 ]}
               >
@@ -287,11 +299,11 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
             refreshControl={
               <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
             }
-            contentContainerStyle={{ paddingBottom: '50%' }}
+            contentContainerStyle={{ paddingBottom: "50%" }}
           >
             <ScrollView>
               <View
-                style={[Layout.paddingForFullScreen, { paddingBottom: '10%' }]}
+                style={[Layout.paddingForFullScreen, { paddingBottom: "10%" }]}
               >
                 {studentPurchasedProduct?.length > 0 ? (
                   <View
@@ -334,7 +346,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                         <Image
                           style={{ width: 7, height: 11, top: -1 }}
                           source={Images.assessment.seeAllArrow}
-                          resizeMode='contain'
+                          resizeMode="contain"
                         />
                       </View>
                     </TouchableOpacity>
@@ -350,7 +362,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                     const endDate = item.endDate;
                     const remainingDays = moment(endDate).diff(
                       moment(),
-                      'days'
+                      "days"
                     );
                     return (
                       <TouchableOpacity
@@ -369,26 +381,26 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                             width: 241,
                             margin: 12,
                             marginTop: 6,
-                            paddingBottom: '4%',
+                            paddingBottom: "4%",
                             marginBottom: 5,
                             marginLeft: 0,
                           },
                         ]}
                       >
                         <View style={[Layout.row]}>
-                          <View style={[{ width: '60%' }]}>
+                          <View style={[{ width: "60%" }]}>
                             <Text
                               style={[
                                 Fonts.fontSizeTiny,
                                 Fonts.fontWeightLarge,
                                 {
                                   color: Colors.white,
-                                  marginLeft: '8%',
-                                  marginTop: '8%',
+                                  marginLeft: "8%",
+                                  marginTop: "8%",
                                 },
                               ]}
                               numberOfLines={2}
-                              ellipsizeMode='tail'
+                              ellipsizeMode="tail"
                             >
                               {item?.prop?.product?.productName}
                             </Text>
@@ -399,7 +411,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                                 {
                                   color: Colors.streakTextColor,
                                   top: 5,
-                                  marginLeft: '8%',
+                                  marginLeft: "8%",
                                 },
                               ]}
                             >
@@ -409,7 +421,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                           <View
                             style={[
                               Layout.alignItemsEnd,
-                              { width: '36%', marginTop: '5%' },
+                              { width: "36%", marginTop: "5%" },
                             ]}
                           >
                             <Image
@@ -426,11 +438,11 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                 {showProductInCategorized?.length === 0 ? (
                   <Text
                     style={{
-                      textAlign: 'center',
-                      marginTop: '50%',
+                      textAlign: "center",
+                      marginTop: "50%",
                       fontSize: 18,
-                      fontWeight: '700',
-                      color: 'white',
+                      fontWeight: "700",
+                      color: "white",
                     }}
                   >
                     Product not found
@@ -482,7 +494,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                               <Image
                                 style={{ width: 7, height: 11 }}
                                 source={Images.assessment.seeAllArrow}
-                                resizeMode='contain'
+                                resizeMode="contain"
                               />
                             </View>
                           </TouchableOpacity>
@@ -504,22 +516,22 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                                 style={[
                                   styles.card,
                                   Layout.paddingForCard,
-                                  { paddingBottom: '10%' },
+                                  { paddingBottom: "10%" },
                                 ]}
                               >
                                 <View style={[Layout.row]}>
-                                  <View style={[{ width: '60%' }]}>
+                                  <View style={[{ width: "60%" }]}>
                                     <Text
                                       style={[
                                         Fonts.fontSizeTiny,
                                         Fonts.fontWeightLarge,
                                         {
                                           color: Colors.white,
-                                          marginTop: '6%',
+                                          marginTop: "6%",
                                         },
                                       ]}
                                       numberOfLines={2}
-                                      ellipsizeMode='tail'
+                                      ellipsizeMode="tail"
                                     >
                                       {ele.productName}
                                     </Text>
@@ -539,7 +551,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                                   <View
                                     style={[
                                       Layout.alignItemsEnd,
-                                      { width: '40%', marginTop: '3%' },
+                                      { width: "40%", marginTop: "3%" },
                                     ]}
                                   >
                                     <Image
@@ -552,7 +564,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                                 <View
                                   style={[
                                     Layout.rowHCenter,
-                                    { marginTop: '4%' },
+                                    { marginTop: "4%" },
                                   ]}
                                 >
                                   <View style={[Layout.rowHCenter]}>
@@ -604,30 +616,30 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.screenBackgroundColor,
   },
   loader: {
-    minHeight: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   indicatorText: {
     fontSize: 18,
     marginTop: 12,
-    color: 'white',
+    color: "white",
   },
   examTypeText: {
     fontSize: 22,
-    color: '#31569A',
-    fontStyle: 'normal',
+    color: "#31569A",
+    fontStyle: "normal",
     lineHeight: 33,
     fontWeight: 500,
   },
   viewAllText: {
     fontSize: 14,
-    color: '#F26D0C',
-    fontStyle: 'normal',
+    color: "#F26D0C",
+    fontStyle: "normal",
     lineHeight: 21,
     fontWeight: 400,
-    textDecorationLine: 'underline',
+    textDecorationLine: "underline",
   },
   card: {
     backgroundColor: Colors.CardBackgroundColor,
@@ -639,14 +651,14 @@ const styles = StyleSheet.create({
     // padding: "6%",
   },
   getRewardView: {
-    width: 'auto',
+    width: "auto",
     height: 20,
     borderRadius: 3,
-    justifyContent: 'center',
-    padding: '1%',
-    paddingLeft: '1%',
+    justifyContent: "center",
+    padding: "1%",
+    paddingLeft: "1%",
     backgroundColor: Colors.getRewardCardBackgroundColor,
-    position: 'absolute',
+    position: "absolute",
     top: -10,
     left: 12,
   },
@@ -654,7 +666,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 12,
-    resizeMode: 'contain',
+    resizeMode: "contain",
   },
   content: {
     padding: 20,
@@ -662,32 +674,32 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     marginBottom: 10,
-    fontFamily: 'Poppins-Regular',
+    fontFamily: "Poppins-Regular",
     lineHeight: 27,
-    color: '#0A1F44',
+    color: "#0A1F44",
   },
   subtitle: {
-    fontFamily: 'Poppins-Regular',
+    fontFamily: "Poppins-Regular",
     fontSize: 12,
-    fontWeight: '400',
+    fontWeight: "400",
     lineHeight: 18,
-    color: '#69788C',
-    fontStyle: 'normal',
-    marginLeft: '2%',
+    color: "#69788C",
+    fontStyle: "normal",
+    marginLeft: "2%",
   },
   description: {
-    fontFamily: 'Poppins-Regular',
-    marginTop: '0%',
+    fontFamily: "Poppins-Regular",
+    marginTop: "0%",
     height: 90,
-    width: '60%',
-    flexWrap: 'wrap',
+    width: "60%",
+    flexWrap: "wrap",
   },
   verticalwidth: {
-    backgroundColor: 'white',
+    backgroundColor: "white",
     borderRadius: 5,
-    marginTop: '3%',
-    width: '100%',
-    borderColor: '#E2E2E2',
+    marginTop: "3%",
+    width: "100%",
+    borderColor: "#E2E2E2",
     borderWidth: 1,
     elevation: 2,
   },
@@ -697,8 +709,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.CardBackgroundColor,
     paddingLeft: 22,
     paddingRight: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     margin: 6,
     marginRight: 1,
     marginTop: 0,
@@ -713,13 +725,13 @@ const styles = StyleSheet.create({
     opacity: Opacity.opacity,
   },
   overlay: {
-    position: 'absolute',
-    backgroundColor: 'white',
+    position: "absolute",
+    backgroundColor: "white",
     height: 1,
-    width: '85%',
+    width: "85%",
   },
   text: {
     fontSize: 11,
-    fontWeight: '400',
+    fontWeight: "400",
   },
 });

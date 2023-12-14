@@ -19,7 +19,7 @@ import { useNavigation } from "@react-navigation/native";
 import { reportIndividualQuestions } from "../../services/reportQuestionService";
 import ReportReviewBottomSheet from "./ReportReviewBottomSheet";
 
-const issuesData = [
+const lessThanThreeStarOptions = [
   { name: "Question confusing", isChecked: false },
   { name: "Invalid information", isChecked: false },
   { name: "Out of syllabus", isChecked: false },
@@ -38,7 +38,7 @@ const ExperienceBottomSheet = (props) => {
     questionIdForReportQuestion,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
-  const [issuess, setIssuess] = useState(issuesData);
+  // const [issuess, setIssuess] = useState(lessThanThreeStarOptions);
   const [comment, setComment] = useState("");
   const [selectedIssues, setSelectedIssues] = useState([]);
   const [reportReviewBottomSheet, setReportReviewBottomSheet] = useState(false);
@@ -80,7 +80,10 @@ const ExperienceBottomSheet = (props) => {
         animationType="slide"
         transparent={true}
       >
-        <View style={styles.modalContainer}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          style={styles.modalContainer}
+        >
           <View
             style={[
               styles.bottomSheetContent,
@@ -126,7 +129,7 @@ const ExperienceBottomSheet = (props) => {
                       flexDirection: "column",
                     }}
                   >
-                    {Array.from(
+                    {/* {Array.from(
                       { length: Math.ceil(issuess.length / 2) },
                       (_, rowIndex) => (
                         <View
@@ -176,10 +179,57 @@ const ExperienceBottomSheet = (props) => {
                             ))}
                         </View>
                       )
-                    )}
+                    )} */}
+
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        justifyContent: "center",
+                        flexWrap: "wrap",
+                        rowGap: 10,
+                        columnGap: 10,
+                        marginBottom: 10, // Adjust the margin as needed
+                      }}
+                    >
+                      {lessThanThreeStarOptions.map((ele) => (
+                        <TouchableOpacity
+                          key={ele.id}
+                          style={{
+                            backgroundColor: Colors.CardBackgroundColor,
+                            // 48% to leave some space between buttons
+                            height: 42,
+                            paddingHorizontal: 12,
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            borderRadius: 4,
+                            borderWidth: 2,
+                            borderColor: selectedIssues.includes(ele.name)
+                              ? Colors.buttonBackgroundColor
+                              : "transparent",
+                          }}
+                          onPress={() => toggleSelection(ele.name)}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              Layout.textAlignCenter,
+                              {
+                                color: selectedIssues.includes(ele.name)
+                                  ? Colors.buttonBackgroundColor
+                                  : "#7A7A82",
+                              },
+                            ]}
+                          >
+                            {ele.name}
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
                   </View>
 
-                  <View
+                  {/* <View
                     style={[
                       Layout.display,
                       Layout.row,
@@ -202,6 +252,37 @@ const ExperienceBottomSheet = (props) => {
                         },
                       ]}
                       placeholder="Please brief describe the issue"
+                      placeholderTextColor="#7A7A82"
+                      multiline={true}
+                      value={comment}
+                      onChangeText={(text) => setComment(text)}
+                    />
+                  </View> */}
+
+                  <View
+                    style={[
+                      Layout.display,
+                      Layout.row,
+                      Layout.alignItemsCenter,
+                      styles.inputField,
+                      { paddingHorizontal: 10, marginTop: "5%", height: 90 },
+                    ]}
+                  >
+                    <TextInput
+                      style={[
+                        Layout.fullWidth,
+                        Layout.justifyContentCenter,
+                        Fonts.textCenter,
+                        Fonts.fontSizeExtraSmall,
+                        {
+                          color: Colors.inputFieldTextColor,
+                          textAlign: "left",
+                          paddingLeft: "0%",
+                          minHeight: 70,
+                          verticalAlign: "top",
+                        },
+                      ]}
+                      placeholder="Add Comment"
                       placeholderTextColor="#7A7A82"
                       multiline={true}
                       value={comment}
@@ -243,7 +324,7 @@ const ExperienceBottomSheet = (props) => {
               </View>
             </KeyboardAvoidingView>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
       <ReportReviewBottomSheet
         reportReviewBottomSheet={reportReviewBottomSheet}
@@ -265,7 +346,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    height: 450,
+    // height: 450,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,

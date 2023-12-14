@@ -17,8 +17,9 @@ import { userActivity } from "../../utils/userActivity";
 
 var buttonId = 1;
 
-const buttons = {
-  Frequently_Asked_Question: {
+const ProductInfositeBeforeEnrolling = ({ navigation }) => {
+  const { Layout, Images, Fonts, Common } = useTheme();
+  const [allAccordian, setAllAccordian] = useState({
     name: "FREQUENTLY ASKED QUESTIONS",
     buttonDetails: [
       {
@@ -26,32 +27,31 @@ const buttons = {
         title: "When is CUET 2024?",
         subTitle:
           "The dates for the CUET 2024 exam have not yet been released by the NTA, but as per the trends in 2022 &amp; 2023, the CUET 2024 would tentatively be held in May-June 2024.",
+        isExpand: true,
       },
       {
         id: 2,
         title: "When does the registration begin for CUET 2024?",
         subTitle:
           "Registration for the CUET 2024 is expected to begin in the first week of February 2024.",
+        isExpand: false,
       },
       {
         id: 3,
         title: "What kind of question will be there?",
         subTitle:
           "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live",
+        isExpand: false,
       },
       {
         id: 4,
         title: "What kind of question will be there?",
         subTitle:
           "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock &amp; 1 Diagnostic is already Live",
+        isExpand: false,
       },
     ],
-  },
-};
-
-const ProductInfositeBeforeEnrolling = ({ navigation }) => {
-  const { Layout, Images, Fonts, Common } = useTheme();
-  const [expanded, setExpanded] = useState(true);
+  });
   const phoneNumber = "9876543210";
 
   useEffect(() => {
@@ -70,9 +70,15 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
       });
   };
 
-  const toggleExpanded = (id) => {
-    setExpanded(!expanded);
-    buttonId == id;
+  const toggleExpanded = (id, isExpand) => {
+    let obj = {
+      ...allAccordian,
+    };
+    let selectedAccordianIndex = obj.buttonDetails.findIndex(
+      (ele) => ele.id == id
+    );
+    obj.buttonDetails[selectedAccordianIndex].isExpand = !isExpand;
+    setAllAccordian(obj);
   };
 
   const goToProfileScreen = () => {
@@ -128,10 +134,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 { color: Colors.white, opacity: 0.4 },
               ]}
             >
-              {buttons.Frequently_Asked_Question.name}
+              {allAccordian.name}
             </Text>
           </View>
-          {buttons.Frequently_Asked_Question.buttonDetails.map((ele) => (
+          {allAccordian.buttonDetails.map((ele) => (
             <View
               style={[
                 styles.arrowView,
@@ -139,7 +145,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               ]}
               key={ele.id}
             >
-              <TouchableOpacity onPress={() => toggleExpanded(ele.id)}>
+              <TouchableOpacity
+                onPress={() => toggleExpanded(ele.id, ele.isExpand)}
+              >
                 <View style={[Layout.row, Layout.justifyContentBetween]}>
                   <View style={{ width: "95%" }}>
                     <Text
@@ -152,7 +160,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       {ele.title}
                     </Text>
                   </View>
-                  {expanded && buttonId === ele.id ? (
+                  {ele.isExpand ? (
                     <FontAwesome
                       name="angle-up"
                       color={"#27D4FA"}
@@ -169,7 +177,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   )}
                 </View>
                 <View>
-                  {expanded && buttonId === ele.id ? (
+                  {ele.isExpand ? (
                     <View style={{ marginTop: 12 }}>
                       <Text
                         style={[

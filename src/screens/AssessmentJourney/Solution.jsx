@@ -697,12 +697,12 @@ const Solution = () => {
           </View>
         </ScrollView>
       )}
-      <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
         <View
           style={[
             Layout.row,
             Layout.justifyContentBetween,
-            styles.footerContainer,
+            Layout.paddingForFullScreen,
+            {width:'100%'}
           ]}
         >
           <TouchableOpacity
@@ -719,12 +719,13 @@ const Solution = () => {
               style={[
                 Fonts.fontSizeRegular,
                 Fonts.fontWeightRegular,
-                { color: Colors.buttonTextColor, marginLeft: "6%" },
+                { color: Colors.buttonTextColor,  },
               ]}
             >
               Previous
             </Text>
           </TouchableOpacity>
+
           <TouchableOpacity
             style={[
               styles.previousAndNextBtn,
@@ -751,7 +752,7 @@ const Solution = () => {
             />
           </TouchableOpacity>
         </View>
-      </View>
+      
       <QuestionGridBottomSheet
         questionGridBottomSheet={questionGridBottomSheet}
         setQuestionGridBottomSheet={setQuestionGridBottomSheet}
@@ -794,12 +795,11 @@ const styles = StyleSheet.create({
     color: "#27D4FA",
   },
   previousAndNextBtn: {
-    width: "49%",
+    // width:'49%',
+    minWidth:'49%',
     height: 50,
     borderRadius: 9,
     marginTop: "5%",
-    justifyContent: "center",
-    alignItems: "center",
   },
   SectionStyle: {
     borderWidth: 1,

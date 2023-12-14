@@ -40,7 +40,8 @@ const ReferandearnBottomsheet = (props) => {
   const navigation = useNavigation();
   const [category, setCategory] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [getIndex, setGetIndex] = useState();
+  const [getIndex, setGetIndex] = useState(null);
+  const [previousIndex, setPreviousIndex] = useState(null);
   const [selectedGoalAfterConfirmation, setSelectedGoalAfterConfirmation] =
     useState();
   // const [
@@ -59,9 +60,9 @@ const ReferandearnBottomsheet = (props) => {
     if (selectedGoalAfterConfirmation) {
       Alert.alert('Are you sure to change the goal?', '', [
         {
-          text: 'No',
+          text: 'No', onPress:()=>  setGetIndex(previousIndex)
         },
-        { text: 'Yes', onPress: () => changeGoalAfterConfirmation(true) },
+        { text: 'Yes', onPress: () => changeGoalAfterConfirmation(true)  },
       ]);
     }
   }, [selectedGoalAfterConfirmation]);
@@ -105,6 +106,7 @@ const ReferandearnBottomsheet = (props) => {
   };
 
   const setChangesGoal = async (chooseGoal, i) => {
+    setPreviousIndex(getIndex);
     setGetIndex(i);
     setSelectedGoalAfterConfirmation(createPayloadForSetGoal(chooseGoal));
   };
@@ -126,7 +128,7 @@ const ReferandearnBottomsheet = (props) => {
       });
   };
 
-  const changeGoalAfterConfirmation = async (isChangedGoal, i) => {
+  const changeGoalAfterConfirmation = async (isChangedGoal) => {
     if (isChangedGoal) {
       try {
         setIsLoading(true);

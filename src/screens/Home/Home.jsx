@@ -27,7 +27,6 @@ import {
   MakepaymentBottomSheet,
   CoinEarnModal,
 } from "../../components";
-import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { useNavigation } from "@react-navigation/native";
 import { getCouponDetails } from "../../services/couponService";
@@ -43,7 +42,6 @@ import {
 import { getAssessmentsData } from "../../services/assessmentService";
 import { getSocialProofText } from "../../services/studentService";
 import WebEngage from "react-native-webengage";
-import { useIsFocused } from "@react-navigation/native";
 import { userActivity } from "../../utils/userActivity";
 import {
   getCoinDetails,
@@ -53,14 +51,8 @@ import {
 var webengage = new WebEngage();
 
 const Home = ({ route }) => {
-  const isFocused = useIsFocused();
-  const progressPercentage = 20;
-  const scorePercentage = 50;
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  // const currentPath = route.name;
-  // console.log("currentPath", currentPath);
-  const [selectedImage, setSelectedImage] = useState(null);
   const [rating, setRating] = useState(5);
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
     React.useState(false);
@@ -90,41 +82,12 @@ const Home = ({ route }) => {
   const [refreshing, setRefreshing] = React.useState(false);
   const [planOptions, setPlansOptions] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [subjectData, setSubjectData] = React.useState([]);
   const [assessmentId, setAssessmentId] = useState();
   const [isCodeCopied, setIsCodeCopied] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [selectedSubjectCode, setSelectedSubjectCode] = useState("");
   const [showFetchCoinDetails, setShowFetchCoinDetails] = useState({});
   const isInitialRender = useRef(true);
-
-  useEffect(() => {
-    AsyncStorage.getItem("firstLogin")
-      .then((value) => {
-        const storedData = JSON.parse(value);
-        console.log("storedData", storedData);
-        if (storedData) {
-          const firstLogin = storedData.firstLogin;
-          if (firstLogin === true) {
-            setShowModal(true);
-            AsyncStorage.setItem("firstLogin", "false");
-            setTimeout(() => {
-              setShowModal(false);
-            }, 5000);
-          }
-          r;
-          // } else {
-          //   setShowModal(true);
-          //   setTimeout(() => {
-          //     setShowModal(false);
-          //   });
-          // }
-        }
-      })
-      .catch((err) => {
-        console.log("first login err", err);
-      });
-  }, []);
 
   useEffect(() => {
     fetchCoinDetails();
@@ -188,7 +151,7 @@ const Home = ({ route }) => {
       const accessToken = await AsyncStorage.getItem("accessToken");
       await getAssessmentsData(accessToken, parameters)
         .then((res) => {
-          setAssessmentId(res.data.content[0]?.id);
+          // setAssessmentId(res.data.content[0]?.id);
         })
         .catch((error) => {
           console.log("assessmentsError", error, error.code);
@@ -221,7 +184,6 @@ const Home = ({ route }) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getSocialProofText(accessToken)
       .then((res) => {
-        console.log("socialProof", res.data);
         setSocialProofText(res.data);
       })
       .catch((error) => {
@@ -367,7 +329,6 @@ const Home = ({ route }) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     const userName = await AsyncStorage.getItem("studentId");
     const id = showFetchCoinDetails.id;
-    console.log("id", id);
     await getCoinDetailsMsgUpdate(accessToken, id, userName)
       .then((res) => {
         console.log("fetchDataFromPatchCall", res);
@@ -402,7 +363,6 @@ const Home = ({ route }) => {
 
   const openCoinRedeptionModal = () => {
     setCoinRedemptionBottomSheetVisible(true);
-    console.log("call");
   };
 
   const openMakePaymentBottomSheet = () => {
@@ -417,7 +377,6 @@ const Home = ({ route }) => {
     setTimeout(() => {
       setIsCodeCopied(false);
     }, 3000);
-    console.log(code);
   };
 
   const goToCoinScreen = () => {
