@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
 import { WebView } from "react-native-webview";
 
 const defaultOptions = {
@@ -77,7 +77,6 @@ class MathJax extends React.Component {
           onMessage={this.handleMessage.bind(this)}
           source={{ html }}
           {...props}
-          style={styles.webView}
         />
       </View>
     );
@@ -85,8 +84,3 @@ class MathJax extends React.Component {
 }
 
 export default MathJax;
-const styles =StyleSheet.create({
-  webView:{
-
-  }
-})

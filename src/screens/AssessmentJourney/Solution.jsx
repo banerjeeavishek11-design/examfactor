@@ -48,7 +48,6 @@ const Solution = () => {
         fontFamily: "Poppins-SemiBold",
         fontSize: 24,
         textAlign: "center",
-        
       },
     },
     jax: ["input/MathML"],
@@ -57,7 +56,6 @@ const Solution = () => {
     mathjaxContainer: {
       backgroundColor: "transparent",
       fontFamily: "Poppins-SemiBold",
-      textAlign:'justify'
     },
   };
 
@@ -400,7 +398,7 @@ const Solution = () => {
                   ) : (
                     <MathJax
                       mathJaxOptions={mmlOptions}
-                      html={`<div style={text-align:'justify'}>${qcon}</div>`}
+                      html={`<div>${qcon}</div>`}
                       style={[mathjaxStyles.mathjaxContainer]}
                     />
                   )}
@@ -699,7 +697,7 @@ const Solution = () => {
           </View>
         </ScrollView>
       )}
-      {/* <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
+      <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
         <View
           style={[
             Layout.row,
@@ -753,7 +751,7 @@ const Solution = () => {
             />
           </TouchableOpacity>
         </View>
-      </View> */}
+      </View>
       <QuestionGridBottomSheet
         questionGridBottomSheet={questionGridBottomSheet}
         setQuestionGridBottomSheet={setQuestionGridBottomSheet}
