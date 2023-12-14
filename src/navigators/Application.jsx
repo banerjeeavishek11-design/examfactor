@@ -46,6 +46,7 @@ import {
   SubjectInsights,
   SuppportScreen,
   Coinhistory,
+  TestimonialScreen,
 } from "../screens";
 import { useTheme } from "../hooks";
 import MainNavigator from "./Main";
@@ -162,6 +163,14 @@ const ApplicationNavigator = (props) => {
           <Stack.Screen
             name="BlogsScreen"
             component={BlogsScreen}
+            options={{
+              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+           <Stack.Screen
+            name="TestimonialScreen"
+            component={TestimonialScreen}
             options={{
               drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },

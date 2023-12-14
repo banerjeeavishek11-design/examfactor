@@ -1140,20 +1140,6 @@ const Home = ({ route }) => {
               </View>
             </View>
           </View>
-
-          {/* <Text
-            style={[
-              Fonts.fontSizeExtraSmall,
-              Fonts.fontWeightLarge,
-              {
-                color: Colors.white,
-                marginTop: '8%',
-                opacity: Opacity.opacity,
-              },
-            ]}
-          >
-            TESTIMONIALS
-          </Text> */}
           <View
             style={[
               Layout.display,
@@ -1171,7 +1157,7 @@ const Home = ({ route }) => {
             >
               TESTIMONIALS
             </Text>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={()=>navigation.navigate('TestimonialScreen')}>
               <View style={[Layout.display, Layout.rowHCenter]}>
                 <Text
                   style={[
