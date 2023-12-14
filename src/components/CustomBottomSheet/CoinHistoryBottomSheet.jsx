@@ -1,25 +1,9 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Modal,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
+import { StyleSheet, Text, View, Modal, TouchableOpacity } from 'react-native';
 import React, { useState } from 'react';
 import { Colors } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { useSelector } from 'react-redux';
-import { useNavigation } from '@react-navigation/native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import PrimaryGradient from '../LinearGradient/PrimaryGradient';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import {
-  coinReceivedHistoryDetails,
-  coinExpenditureHistoryDetails,
-} from '../../services/coinService';
-import { storeReceiveCoinHistoryDetails } from '../../store/coinHistoryStore';
-import { useDispatch } from 'react-redux';
 import RadioButton from '../RadioButton/RadioButton';
 
 const CoinHistoryBottomSheet = (props) => {
@@ -30,77 +14,20 @@ const CoinHistoryBottomSheet = (props) => {
     setSelectedOption,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
-  const navigation = useNavigation();
-  const dispatch = useDispatch();
+
+  const [option, setOption] = useState('Received');
 
   const handleSlideDown = () => {
     setopenCoinHistoryBottomSheetVisible(false);
   };
 
-  const handleOptionChange = (option) => {
-    setSelectedOption(option);
+  const handleOptionChange = (op) => {
+    setOption(op);
   };
 
   const handleApply = () => {
-    if (selectedOption === 'Received') {
-      receiveCoins();
-    } else {
-      deductCoins();
-    }
+    setSelectedOption(option);
     setopenCoinHistoryBottomSheetVisible(false);
-  };
-
-  const receiveCoins = async () => {
-    try {
-      const accessToken = await AsyncStorage.getItem('accessToken');
-      const response = await coinReceivedHistoryDetails(accessToken);
-      const coinReceivedHistoryData = response.data.content;
-      console.log();
-      // Save data to AsyncStorage
-      await AsyncStorage.setItem(
-        'coinReceivedHistoryData',
-        JSON.stringify(coinReceivedHistoryData)
-      );
-
-      // Dispatch to Redux store
-      dispatch(storeReceiveCoinHistoryDetails(response.data.content));
-    } catch (error) {
-      console.log('errorfromCoinReceiveHistory', error);
-      if (error.response && error.response.status === 401) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        AsyncStorage.removeItem('accessToken');
-        notifyMessage('Login required');
-      }
-    }
-  };
-
-  const deductCoins = async () => {
-    try {
-      const accessToken = await AsyncStorage.getItem('accessToken');
-      const response = await coinExpenditureHistoryDetails(accessToken);
-      const coinExpensesHistoryData = response.data.content;
-      // Save data to AsyncStorage
-      await AsyncStorage.setItem(
-        'coinExpensesHistoryData',
-        JSON.stringify(coinExpensesHistoryData)
-      );
-
-      // Dispatch to Redux store
-      //   dispatch(storeReceiveCoinHistoryDetails(response.data.content));
-    } catch (error) {
-      console.log('errorfromCoinReceiveHistory', error);
-      if (error.response && error.response.status === 401) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Login' }],
-        });
-        AsyncStorage.removeItem('accessToken');
-        notifyMessage('Login required');
-      }
-    }
   };
 
   return (
@@ -167,7 +94,7 @@ const CoinHistoryBottomSheet = (props) => {
                   activeOpacity={1}
                 >
                   <View style={{ marginLeft: 10 }}>
-                    <RadioButton isActive={selectedOption === 'Received'} />
+                    <RadioButton isActive={option === 'Received'} />
                   </View>
                   <Text style={styles.radioButtonText}>Received</Text>
                 </TouchableOpacity>
@@ -177,7 +104,7 @@ const CoinHistoryBottomSheet = (props) => {
                   activeOpacity={1}
                 >
                   <View style={{ marginLeft: 10 }}>
-                    <RadioButton isActive={selectedOption === 'Expenditure'} />
+                    <RadioButton isActive={option === 'Expenditure'} />
                   </View>
                   <Text style={styles.radioButtonText}>Expenditure</Text>
                 </TouchableOpacity>

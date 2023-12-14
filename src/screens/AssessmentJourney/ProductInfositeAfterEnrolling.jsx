@@ -178,10 +178,10 @@ const ProductInfositeAfterEnrolling = () => {
       for (let i = 0; i < mockDetails.length; i++) {
         if (
           mockDetails[i]?.assessmentsState &&
-          mockDetails[i]?.assessmentsState[ele.assessmentId]?.sessionId
+          mockDetails[i]?.assessmentsState[ele.assessmentId]
         ) {
           assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
-          console.log('assessmentStateInprogress', assessmentState);
+          // console.log('assessmentStateInprogress', assessmentState);
         }
       }
       return (
@@ -667,6 +667,21 @@ const ProductInfositeAfterEnrolling = () => {
                         />
                       </View>
                     ))}
+                    {!filteredInprogressAssessments.length && (
+                      <Text
+                        style={[
+                          Fonts.fontSizeRegular,
+                          Fonts.fontWeightSmall,
+                          {
+                            color: Colors.white,
+                            textAlign: 'center',
+                            marginTop: '10%',
+                          },
+                        ]}
+                      >
+                        No Data Found
+                      </Text>
+                    )}
                   </View>
                 </View>
               ) : tabButtons[1].active ? (
@@ -707,6 +722,21 @@ const ProductInfositeAfterEnrolling = () => {
                       </View>
                     );
                   })}
+                  {!filteredCompletedAssessments.length && (
+                    <Text
+                      style={[
+                        Fonts.fontSizeRegular,
+                        Fonts.fontWeightSmall,
+                        {
+                          color: Colors.white,
+                          textAlign: 'center',
+                          marginTop: '10%',
+                        },
+                      ]}
+                    >
+                      No Data Found
+                    </Text>
+                  )}
                 </View>
               ) : //  tabButtons[2].active ? (
               //   <Text
