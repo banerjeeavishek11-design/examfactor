@@ -838,7 +838,7 @@ const SidebarUnAuthed = (props) => {
           ]}
           onPress={() =>
             Linking.openURL(
-              'https://conjointly.online/study/503975/wxhtdskdawgbty3aamet'
+              'https://exam-factors.surveysparrow.com/s/Open-Beta---Price-Testing/tt-ufaMBywmQXvtNzLxDL66Rk'
             )
           }
         >
@@ -890,7 +890,7 @@ const SidebarUnAuthed = (props) => {
           ]}
           onPress={() =>
             Linking.openURL(
-              'https://conjointly.online/study/503975/wxhtdskdawgbty3aamet'
+              ' https://exam-factors.surveysparrow.com/s/NPS---Open-Beta/tt-8mX6gDYuyLNzMQiKDYFyBk'
             )
           }
         >
