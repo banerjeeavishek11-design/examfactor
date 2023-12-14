@@ -105,11 +105,6 @@ const ExperienceBottomSheet = (props) => {
                 <Text>-</Text>
               </TouchableOpacity>
             </View>
-
-            <KeyboardAvoidingView
-              behavior={Platform.OS === "ios" ? "padding" : "height"}
-              enabled={true}
-            >
               <View>
                 <View style={{ marginTop: "5%" }}>
                   <Text
@@ -322,7 +317,6 @@ const ExperienceBottomSheet = (props) => {
                   </TouchableOpacity>
                 </View>
               </View>
-            </KeyboardAvoidingView>
           </View>
         </KeyboardAvoidingView>
       </Modal>
