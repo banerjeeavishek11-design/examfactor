@@ -327,7 +327,7 @@ const Solution = () => {
                     name='angle-down'
                     color={'#27D4FA'}
                     size={20}
-                    style={{ marginLeft: '3%', top: '-2%' }}
+                    style={{ marginLeft: '3%', top: '-1%' }}
                   />
                 </View>
               </TouchableOpacity>
@@ -625,8 +625,8 @@ const Solution = () => {
                   }
                 </Text>
               </View>
-              <Divider style={{ marginTop: '4%' }} />
-              <View
+              {/* <Divider style={{ marginTop: '4%' }} /> */}
+              {/* <View
                 style={[
                   Layout.display,
                   Layout.row,
@@ -651,12 +651,12 @@ const Solution = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                  {/* {viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution]?.dificullty } */}{' '}
+                  {viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution]?.dificullty }
                   --
                 </Text>
-              </View>
-              <Divider style={{ marginTop: '4%' }} />
-              <View
+              </View> */}
+              {/* <Divider style={{ marginTop: '4%' }} /> */}
+              {/* <View
                 style={[
                   Layout.display,
                   Layout.row,
@@ -683,7 +683,7 @@ const Solution = () => {
                 >
                   --
                 </Text>
-              </View>
+              </View> */}
               <Divider style={{ marginTop: '4%' }} />
               <View
                 style={[
