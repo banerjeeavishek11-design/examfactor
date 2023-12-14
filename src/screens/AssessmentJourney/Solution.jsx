@@ -6,24 +6,24 @@ import {
   Image,
   ScrollView,
   ActivityIndicator,
-} from "react-native";
-import React, { useState, useEffect } from "react";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
-import FontAwesome from "react-native-vector-icons/FontAwesome";
-import Entypo from "react-native-vector-icons/Entypo";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { Divider } from "react-native-paper";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useSelector, useDispatch } from "react-redux";
+} from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useNavigation } from '@react-navigation/native';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import Entypo from 'react-native-vector-icons/Entypo';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Divider } from 'react-native-paper';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useSelector, useDispatch } from 'react-redux';
 import {
   QuestionGridBottomSheet,
   BookmarkAndReportBottomSheet,
-} from "../../components";
-import { testAllQuestionSolution } from "../../services/testViewSolutionService";
-import { PrimaryGradient, MathJax } from "../../components";
+} from '../../components';
+import { testAllQuestionSolution } from '../../services/testViewSolutionService';
+import { PrimaryGradient, MathJax } from '../../components';
 
 const Solution = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -43,21 +43,19 @@ const Solution = () => {
 
   const mmlOptions = {
     styles: {
-      "#formula": {
-        color: "white",
-        fontFamily: "Poppins-SemiBold",
+      '#formula': {
+        color: 'white',
+        fontFamily: 'Poppins-SemiBold',
         fontSize: 24,
-        textAlign: "center",
-        
+        textAlign: 'center',
       },
     },
-    jax: ["input/MathML"],
+    jax: ['input/MathML'],
   };
   const mathjaxStyles = {
     mathjaxContainer: {
-      backgroundColor: "transparent",
-      fontFamily: "Poppins-SemiBold",
-      textAlign:'justify'
+      backgroundColor: 'transparent',
+      fontFamily: 'Poppins-SemiBold',
     },
   };
 
@@ -82,12 +80,12 @@ const Solution = () => {
   // let questionSolution = viewReportDetails?.sections[sectionIndex].answers;
   // console.log("questionSolution", questionSolution);
 
-  console.log("viewReportDetails", viewReportDetails);
+  console.log('viewReportDetails', viewReportDetails);
 
   const [buttons, setButtons] = useState([
-    { id: 1, text: "All", active: true },
-    { id: 2, text: "Correct", active: false },
-    { id: 3, text: "Incorrect", active: false },
+    { id: 1, text: 'All', active: true },
+    { id: 2, text: 'Correct', active: false },
+    { id: 3, text: 'Incorrect', active: false },
   ]);
 
   const handleButtonPress = (id) => {
@@ -104,6 +102,20 @@ const Solution = () => {
     setQuestionGridBottomSheet(false);
   };
 
+  const handleNext = () => {
+    const index = currentQuestionIndexFromSolution;
+    if (index < questionSolution.length - 1) {
+      setCurrentQuestionIndexFromSolution((prev) => prev + 1);
+    }
+  };
+
+  const handlePrev = () => {
+    const index = currentQuestionIndexFromSolution;
+    if (index > 0) {
+      setCurrentQuestionIndexFromSolution((prev) => prev - 1);
+    }
+  };
+
   const allQuestionsContent = () => {
     const qcs = viewReportDetails.sections[sectionIndex].questions
       ? viewReportDetails.sections[sectionIndex].questions[
@@ -113,19 +125,19 @@ const Solution = () => {
     if (!qcs) return [];
 
     let questionparts = [];
-    let currentQc = "";
+    let currentQc = '';
 
     for (const qc of qcs) {
-      if (qc.startPosition === "NEW_LINE") {
+      if (qc.startPosition === 'NEW_LINE') {
         if (currentQc.trim()) {
           questionparts.push(currentQc.trim());
         }
-        currentQc = "";
+        currentQc = '';
       }
 
-      if (qc.contentType === "TEXT") {
+      if (qc.contentType === 'TEXT') {
         currentQc += ` ${qc.data}`;
-      } else if (qc.contentType === "IMAGE") {
+      } else if (qc.contentType === 'IMAGE') {
         currentQc = qc.data;
       }
     }
@@ -151,7 +163,7 @@ const Solution = () => {
         currentQuestionIndexFromSolution
       ].correct === false
     ) {
-      return { color: "red", text: "Your Answer Is Incorrect" };
+      return { color: 'red', text: 'Your Answer Is Incorrect' };
     }
     if (
       item.id ==
@@ -162,12 +174,12 @@ const Solution = () => {
         currentQuestionIndexFromSolution
       ].correct === true
     ) {
-      return { color: "green", text: "Your Answer Is Correct" };
+      return { color: 'green', text: 'Your Answer Is Correct' };
     }
     if (item.id && item.correct) {
-      return { color: "green" };
+      return { color: 'green' };
     } else {
-      return { color: "1px solid rgba(255, 255, 255, 0.2);" };
+      return { color: '1px solid rgba(255, 255, 255, 0.2);' };
     }
   };
 
@@ -182,19 +194,19 @@ const Solution = () => {
     if (!qcs) return [];
 
     let questionparts = [];
-    let currentQc = "";
+    let currentQc = '';
 
     for (const qc of qcs) {
-      if (qc.startPosition === "NEW_LINE") {
+      if (qc.startPosition === 'NEW_LINE') {
         if (currentQc.trim()) {
           questionparts.push(currentQc.trim());
         }
-        currentQc = "";
+        currentQc = '';
       }
 
-      if (qc.contentType === "TEXT") {
+      if (qc.contentType === 'TEXT') {
         currentQc += ` ${qc.data}`;
-      } else if (qc.contentType === "IMAGE") {
+      } else if (qc.contentType === 'IMAGE') {
         currentQc = qc.data;
       }
     }
@@ -211,12 +223,12 @@ const Solution = () => {
       {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size="large"
+            size='large'
             color={Colors.buttonBackgroundColor}
           />
         </View>
       ) : (
-        <ScrollView overScrollMode="never">
+        <ScrollView overScrollMode='never'>
           <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
@@ -231,7 +243,7 @@ const Solution = () => {
                   style={[
                     Layout.row,
                     Layout.alignItemsCenter,
-                    { display: "flex" },
+                    { display: 'flex' },
                   ]}
                 >
                   <Image
@@ -242,13 +254,13 @@ const Solution = () => {
                       top: -1,
                     }}
                     source={Images.header.backArrow}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
                   <Text
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: "10%" },
+                      { color: Colors.streakTextColor, marginLeft: '10%' },
                     ]}
                   >
                     Solutions
@@ -260,7 +272,7 @@ const Solution = () => {
               horizontal={true}
               showsHorizontalScrollIndicator={false}
             >
-              <View style={[Layout.row, { marginTop: "1%" }]}>
+              <View style={[Layout.row, { marginTop: '1%' }]}>
                 {buttons.map((button, index) => (
                   <TouchableOpacity
                     key={index}
@@ -290,7 +302,7 @@ const Solution = () => {
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "5%" },
+                { marginTop: '5%' },
               ]}
             >
               <TouchableOpacity
@@ -301,19 +313,19 @@ const Solution = () => {
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightRegular,
-                      { color: "#27D4FA" },
+                      { color: '#27D4FA' },
                     ]}
                   >
-                    Section{" "}
+                    Section{' '}
                     {viewReportDetails?.sections[sectionIndex].sectionId} -
                     Question {currentQuestionIndexFromSolution + 1}/
                     {viewReportDetails?.sections[sectionIndex].questions.length}
                   </Text>
                   <FontAwesome
-                    name="angle-down"
-                    color={"#27D4FA"}
+                    name='angle-down'
+                    color={'#27D4FA'}
                     size={20}
-                    style={{ marginLeft: "3%", top: "-2%" }}
+                    style={{ marginLeft: '3%', top: '-2%' }}
                   />
                 </View>
               </TouchableOpacity>
@@ -322,8 +334,8 @@ const Solution = () => {
                 onPress={() => setbookmarkAndReportBottomSheet(true)}
               >
                 <Entypo
-                  name="dots-three-vertical"
-                  color={"#FFFFFF"}
+                  name='dots-three-vertical'
+                  color={'#FFFFFF'}
                   size={20}
                 />
               </TouchableOpacity>
@@ -333,7 +345,7 @@ const Solution = () => {
                 style={[
                   Layout.alignItemsCenter,
                   {
-                    width: "22%",
+                    width: '22%',
                     height: 25,
                     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                     borderRadius: 8,
@@ -355,16 +367,16 @@ const Solution = () => {
                 style={[
                   Layout.alignItemsCenter,
                   {
-                    width: "22%",
+                    width: '22%',
                     height: 25,
                     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                     borderRadius: 8,
                     padding: 3,
-                    marginLeft: "2%",
+                    marginLeft: '2%',
                   },
                 ]}
               >
-                <Text style={{ color: "white" }}>- 1 marks</Text>
+                <Text style={{ color: 'white' }}>- 1 marks</Text>
               </View>
             </View>
 
@@ -381,31 +393,38 @@ const Solution = () => {
             </View>
             {viewReportDetails.sections[sectionIndex].questions &&
               questionContent &&
-              questionContent.map((qcon, index) => (
-                <View
-                  key={index}
-                  onLayout={(event) => handleContentLayout(event)}
-                >
-                  {qcon.startsWith("https:") ? (
-                    <Image
-                      source={{ uri: qcon }}
-                      style={{
-                        width: "100%",
-                        height: 215,
-                        borderRadius: 12,
-                        backgroundColor: "white",
-                        padding: 3,
-                      }}
-                    />
-                  ) : (
-                    <MathJax
-                      mathJaxOptions={mmlOptions}
-                      html={`<div style={text-align:'justify'}>${qcon}</div>`}
-                      style={[mathjaxStyles.mathjaxContainer]}
-                    />
-                  )}
-                </View>
-              ))}
+              questionContent.map((qcon, index) => {
+                const id =
+                  questionSolution[currentQuestionIndexFromSolution]
+                    .questionId +
+                  '' +
+                  index;
+                return (
+                  <View
+                    key={id}
+                    onLayout={(event) => handleContentLayout(event)}
+                  >
+                    {qcon.startsWith('https:') ? (
+                      <Image
+                        source={{ uri: qcon }}
+                        style={{
+                          width: '100%',
+                          height: 215,
+                          borderRadius: 12,
+                          backgroundColor: 'white',
+                          padding: 3,
+                        }}
+                      />
+                    ) : (
+                      <MathJax
+                        mathJaxOptions={mmlOptions}
+                        html={`<div>${qcon}</div>`}
+                        style={[mathjaxStyles.mathjaxContainer]}
+                      />
+                    )}
+                  </View>
+                );
+              })}
 
             {viewReportDetails.sections[sectionIndex].questions &&
               viewReportDetails.sections[sectionIndex].questions.length >
@@ -439,18 +458,18 @@ const Solution = () => {
                               {
                                 color: Colors.white,
                                 // flex: 1,
-                                marginLeft: "5%",
+                                marginLeft: '5%',
                                 marginRight: 3,
                               },
                             ]}
                           >
                             {index === 0
-                              ? "A"
+                              ? 'A'
                               : index === 1
-                              ? "B"
+                              ? 'B'
                               : index === 2
-                              ? "C"
-                              : "D"}
+                              ? 'C'
+                              : 'D'}
                           </Text>
                           <View
                             style={[
@@ -459,7 +478,7 @@ const Solution = () => {
                               {
                                 color: Colors.white,
                                 flex: 1,
-                                justifyContent: "center",
+                                justifyContent: 'center',
                               },
                             ]}
                           >
@@ -485,7 +504,7 @@ const Solution = () => {
                 Fonts.fontWeightLarge,
                 {
                   color: Colors.white,
-                  marginTop: "5%",
+                  marginTop: '5%',
                   opacity: Opacity.opacity,
                 },
               ]}
@@ -514,10 +533,10 @@ const Solution = () => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: "3%",
+                  marginTop: '3%',
                 },
               ]}
-              pointerEvents="none"
+              pointerEvents='none'
             >
               {viewReportDetails.sections[sectionIndex].questions[
                 currentQuestionIndexFromSolution
@@ -525,16 +544,16 @@ const Solution = () => {
                 questionsSolutions &&
                 questionsSolutions.map((qcon, index) => (
                   <View key={index}>
-                    {qcon.startsWith("https:") ? (
+                    {qcon.startsWith('https:') ? (
                       <Image
                         source={{ uri: qcon }}
                         style={{
-                          width: "100%",
+                          width: '100%',
                           height: 215,
                           borderRadius: 12,
-                          backgroundColor: "white",
+                          backgroundColor: 'white',
                           padding: 3,
-                          resizeMode: "contain",
+                          resizeMode: 'contain',
                         }}
                       />
                     ) : (
@@ -553,7 +572,7 @@ const Solution = () => {
                 Fonts.fontWeightLarge,
                 {
                   color: Colors.white,
-                  marginTop: "5%",
+                  marginTop: '5%',
                   opacity: Opacity.opacity,
                 },
               ]}
@@ -569,7 +588,7 @@ const Solution = () => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: "5%",
+                  marginTop: '5%',
                 },
               ]}
             >
@@ -604,14 +623,14 @@ const Solution = () => {
                   }
                 </Text>
               </View>
-              <Divider style={{ marginTop: "4%" }} />
+              <Divider style={{ marginTop: '4%' }} />
               <View
                 style={[
                   Layout.display,
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "4%" },
+                  { marginTop: '4%' },
                 ]}
               >
                 <Text
@@ -630,18 +649,18 @@ const Solution = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                  {/* {viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution]?.dificullty } */}{" "}
+                  {/* {viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution]?.dificullty } */}{' '}
                   --
                 </Text>
               </View>
-              <Divider style={{ marginTop: "4%" }} />
+              <Divider style={{ marginTop: '4%' }} />
               <View
                 style={[
                   Layout.display,
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "4%" },
+                  { marginTop: '4%' },
                 ]}
               >
                 <Text
@@ -663,14 +682,14 @@ const Solution = () => {
                   --
                 </Text>
               </View>
-              <Divider style={{ marginTop: "4%" }} />
+              <Divider style={{ marginTop: '4%' }} />
               <View
                 style={[
                   Layout.display,
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: "4%" },
+                  { marginTop: '4%' },
                 ]}
               >
                 <Text
@@ -691,7 +710,7 @@ const Solution = () => {
                 >
                   {viewReportDetails.sections[sectionIndex].answers[
                     currentQuestionIndexFromSolution
-                  ]?.timeSpent || "0"}{" "}
+                  ]?.timeSpent || '0'}{' '}
                   secs
                 </Text>
               </View>
@@ -699,7 +718,7 @@ const Solution = () => {
           </View>
         </ScrollView>
       )}
-      {/* <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
+      <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
         <View
           style={[
             Layout.row,
@@ -713,15 +732,18 @@ const Solution = () => {
               Layout.alignItemsCenter,
               Layout.row,
               Layout.justifyContentCenter,
-              { backgroundColor: Colors.categoryScreenbuttonBackgroundColor },
+              {
+                backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+              },
             ]}
+            onPress={handlePrev}
           >
-            <AntDesign name="arrowleft" color={"#27D4FA"} size={20} />
+            <AntDesign name='arrowleft' color={'#27D4FA'} size={20} />
             <Text
               style={[
                 Fonts.fontSizeRegular,
                 Fonts.fontWeightRegular,
-                { color: Colors.buttonTextColor, marginLeft: "6%" },
+                { color: Colors.buttonTextColor, marginLeft: '6%' },
               ]}
             >
               Previous
@@ -733,8 +755,11 @@ const Solution = () => {
               Layout.alignItemsCenter,
               Layout.row,
               Layout.justifyContentCenter,
-              { backgroundColor: Colors.categoryScreenbuttonBackgroundColor },
+              {
+                backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
+              },
             ]}
+            onPress={handleNext}
           >
             <Text
               style={[
@@ -746,19 +771,19 @@ const Solution = () => {
               Next
             </Text>
             <AntDesign
-              name="arrowright"
-              color={"#27D4FA"}
+              name='arrowright'
+              color={'#27D4FA'}
               size={20}
-              style={{ marginLeft: "6%" }}
+              style={{ marginLeft: '6%' }}
             />
           </TouchableOpacity>
         </View>
-      </View> */}
+      </View>
       <QuestionGridBottomSheet
         questionGridBottomSheet={questionGridBottomSheet}
         setQuestionGridBottomSheet={setQuestionGridBottomSheet}
         allANswersAfterSubmit={questionSolution}
-        openFrom={"solution"}
+        openFrom={'solution'}
         currentQuestionIndexFromSolution={currentQuestionIndexFromSolution}
         getCurrentQuestionIndex={getCurrentQuestionIndex}
       />
@@ -777,60 +802,60 @@ const styles = StyleSheet.create({
   button: {
     height: 42,
     borderRadius: 12,
-    backgroundColor: "#22222F",
+    backgroundColor: '#22222F',
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     margin: 6,
     borderWidth: 1,
-    borderColor: "#22222F",
+    borderColor: '#22222F',
   },
   activeButton: {
-    borderColor: "#27D4FA",
+    borderColor: '#27D4FA',
   },
   buttonText: {
-    color: "#94939B",
+    color: '#94939B',
   },
   activeButtonText: {
-    color: "#27D4FA",
+    color: '#27D4FA',
   },
   previousAndNextBtn: {
-    width: "49%",
+    width: '49%',
     height: 50,
     borderRadius: 9,
-    marginTop: "5%",
-    justifyContent: "center",
-    alignItems: "center",
+    marginTop: '5%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   SectionStyle: {
     borderWidth: 1,
     minHeight: 57,
-    maxHeight: "auto",
+    maxHeight: 'auto',
     flex: 1,
     borderRadius: 10,
     margin: 6,
     marginLeft: 0,
-    justifyContent: "center",
+    justifyContent: 'center',
   },
   button2: {
     height: 42,
     borderRadius: 12,
-    backgroundColor: "#22222F",
+    backgroundColor: '#22222F',
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     margin: 6,
     marginTop: 0,
     marginLeft: 0,
     borderWidth: 1,
-    borderColor: "white",
+    borderColor: 'white',
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
