@@ -155,7 +155,7 @@ const ProfileDetails = () => {
             routes: [{ name: 'Login' }],
           });
           AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          notifyMessage('Login required');e
         } else {
           notifyMessage('Something went wrong while fetching profile details');
         }
@@ -165,6 +165,9 @@ const ProfileDetails = () => {
         setIsLoading(false);
       });
   };
+
+
+console.log("profile",profile)
 
   const formattedDate = profile?.dob
     ? moment(profile.dob).format('DD-MM-YYYY')

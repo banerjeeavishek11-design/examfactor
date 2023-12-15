@@ -93,7 +93,7 @@ const LandingAssesment = () => {
       userActivity(tabPath);
       getData();
       createFilterList();
-    }, [])
+    }, [selectedGoals])
   );
 
   useEffect(() => {
@@ -131,8 +131,6 @@ const LandingAssesment = () => {
         (purchasedProduct) =>
           purchasedProduct?.prop?.product?.keyFeature === "ASSESSMENT"
       );
-
-console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
 
       const allProductsAfterFilter = allProductsBeforeFilter.filter(
         (product) =>

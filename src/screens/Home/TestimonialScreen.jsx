@@ -42,10 +42,8 @@ const TestimonialScreen = () => {
 
   useEffect(() => {
     getCarouselList();
-  }, []);
-  //   useEffect(() => {
-  //     if (refresh) getCarouselList();
-  //   }, [refresh]);
+  }, [selectedGoals]);
+
 
   const renderStars = (rating) => {
     const stars = [];
@@ -107,7 +105,7 @@ const TestimonialScreen = () => {
             { display: "flex", paddingBottom: "2%" },
           ]}
         >
-          <TouchableOpacity onPress={() => navigation.navigate('HomeTab')}>
+          <TouchableOpacity onPress={() => navigation.navigate("HomeTab")}>
             <View
               style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
             >

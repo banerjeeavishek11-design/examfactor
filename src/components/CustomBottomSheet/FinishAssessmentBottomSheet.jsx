@@ -301,7 +301,7 @@ const FinishAssessmentBottomSheet = (props) => {
                 >
                   <Image
                     style={{ width: 20, height: 20, marginRight: "5%" }}
-                    source={Images.instructions.marked}
+                    source={Images.instructions.markedAndAnswered}
                     resizeMode="contain"
                   />
                   <View

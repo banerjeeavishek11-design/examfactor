@@ -188,28 +188,6 @@ const EditProfileDetailsBottomSheet = (props) => {
                           value={values.coachingClass}
                         />
                       </View>
-                      {/* <View style={styles.inputContainer}>
-                                            <Text style={styles.label}>Target year</Text>
-                                            <TextInput
-                                                style={[
-                                                    styles.inputField,
-                                                    Layout.fullWidth,
-                                                    Layout.justifyContentCenter,
-                                                    Fonts.textCenter,
-                                                    Fonts.fontSizeExtraSmall,
-                                                    {
-                                                        color: Colors.textGray,
-                                                        textAlign: 'left',
-                                                        paddingLeft: '3%',
-                                                    },
-                                                ]}
-                                                keyboardType="phone-pad"
-                                                placeholder="Target year"
-                                                placeholderTextColor="#94939B"
-                                                onChangeText={handleChange('targetYear')}
-                                                value={values.targetYear}
-                                            />
-                                        </View> */}
 
                       <View style={styles.inputContainer}>
                         <Text style={styles.label}>Target year</Text>

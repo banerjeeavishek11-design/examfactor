@@ -71,9 +71,7 @@ const EditProfileDetailsBottomSheet = (props) => {
       ...values,
       dob: formattedDate,
     };
-
     const accessToken = await AsyncStorage.getItem('accessToken');
-
     await editMyProfile(accessToken, dataToSend)
       .then((res) => {
         console.log(res.data);
@@ -91,18 +89,6 @@ const EditProfileDetailsBottomSheet = (props) => {
   };
 
   const handleConfirm = (date) => {
-    // (event, selectedDate) => {
-    //   if (event.type === 'set') {
-    //     setSelectedDate(selectedDate);
-    //     setShowDatePicker(false);
-    //     handleChange('dob')(
-    //       moment(selectedDate).format('DD-MM-YYYY')
-    //     );
-    //   } else {
-    //     setShowDatePicker(false);
-    //   }
-    // }
-    console.log('A date has been picked: ', date);
     setShowDatePicker(false);
   };
 
@@ -333,7 +319,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                         />
                       </View>
 
-                      <View style={styles.inputContainer}>
+                      {/* <View style={styles.inputContainer}>
                         <Text style={styles.label}>Email</Text>
                         <TextInput
                           style={[
@@ -353,7 +339,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                           onChangeText={handleChange('email')}
                           value={values.email}
                         />
-                      </View>
+                      </View> */}
 
                       <View style={styles.inputContainer}>
                         <Text style={styles.label}>

@@ -5,18 +5,19 @@ import {
   Image,
   ImageBackground,
   Platform,
-} from 'react-native';
-import { Linking } from 'react-native';
-import React, { useState, useEffect } from 'react';
-import { DrawerContentScrollView } from '@react-navigation/drawer';
-import { DrawerActions, useFocusEffect } from '@react-navigation/native';
-import { useTheme } from '../../hooks';
-import { Colors, Opacity } from '../../theme/Variables';
-import LinearGradient from 'react-native-linear-gradient';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import { useNavigation } from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+} from "react-native";
+import { Linking } from "react-native";
+import React, { useState, useEffect } from "react";
+import { DrawerContentScrollView } from "@react-navigation/drawer";
+import { DrawerActions, useFocusEffect } from "@react-navigation/native";
+import { useTheme } from "../../hooks";
+import { Colors, Opacity } from "../../theme/Variables";
+import LinearGradient from "react-native-linear-gradient";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import { useNavigation } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import appVersion from "../../../package.json";
 import {
   ReferandearnBottomsheet,
   RateUsBotttomSheet,
@@ -24,23 +25,23 @@ import {
   CoinRedemptionBottomSheet,
   MakepaymentBottomSheet,
   TermsAndConditions,
-} from '../../components';
-import { getMyProfile } from '../../services/myProfileService';
-import { useSelector } from 'react-redux';
+} from "../../components";
+import { getMyProfile } from "../../services/myProfileService";
+import { useSelector } from "react-redux";
 import {
   getProductsData,
   getPurchasedProductList,
-} from '../../services/productService';
-import { logout } from 'react-native-app-auth';
-import { notifyMessage } from '../../utils/error-toast-API';
-import { config } from '../../utils/auth.config';
-import WebEngage from 'react-native-webengage';
-import { getMyPurchasedProducts } from '../../services/studentService';
-import moment from 'moment';
-import { host, studentService } from '../../environment/Environment';
-import RNFetchBlob from 'rn-fetch-blob';
-import { generateUniqueFilename } from '../../utils/utility-methods';
-import Toast from 'react-native-toast-message';
+} from "../../services/productService";
+import { logout } from "react-native-app-auth";
+import { notifyMessage } from "../../utils/error-toast-API";
+import { config } from "../../utils/auth.config";
+import WebEngage from "react-native-webengage";
+import { getMyPurchasedProducts } from "../../services/studentService";
+import moment from "moment";
+import { host, studentService } from "../../environment/Environment";
+import RNFetchBlob from "rn-fetch-blob";
+import { generateUniqueFilename } from "../../utils/utility-methods";
+import Toast from "react-native-toast-message";
 
 var webengage = new WebEngage();
 
@@ -91,34 +92,34 @@ const SidebarUnAuthed = (props) => {
   };
 
   const goToProfileDetailsScreen = () => {
-    navigation.navigate('ProfileDetails', { profile });
+    navigation.navigate("ProfileDetails", { profile });
   };
 
   const getMyProfileDetails = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     getMyProfile(accessToken)
       .then((res) => {
         setprofile(res.data);
-        console.log('profile details', res.data);
+        console.log("profile details", res.data);
       })
       .catch((error) => {
-        console.log('errorfromprofile', error);
-        if (error.code === 'invalid_grant') {
+        console.log("errorfromprofile", error);
+        if (error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
-          notifyMessage('Something went wrong while fetching profile details');
+          notifyMessage("Something went wrong while fetching profile details");
         }
       });
   };
 
   const getProductDetails = async () => {
     try {
-      const accessToken = await AsyncStorage.getItem('accessToken');
+      const accessToken = await AsyncStorage.getItem("accessToken");
       const purchasedProduct = await getMyPurchasedProducts(accessToken, true);
       const productIds = purchasedProduct.data.map((val) => val.productId);
       const purchasedProductDetails = await getPurchasedProductList(
@@ -127,35 +128,35 @@ const SidebarUnAuthed = (props) => {
       );
       setProductsPurchased(purchasedProduct.data);
       setProductList(purchasedProductDetails.data.content);
-      console.log('purchased product', purchasedProduct.data);
-      console.log('purchased product details', purchasedProductDetails.data);
+      console.log("purchased product", purchasedProduct.data);
+      console.log("purchased product details", purchasedProductDetails.data);
     } catch (error) {
-      console.log('product list error', error);
-      if (error.response.status === 401 || error.code === 'invalid_grant') {
+      console.log("product list error", error);
+      if (error.response.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Login' }],
+          routes: [{ name: "Login" }],
         });
-        AsyncStorage.removeItem('accessToken');
+        AsyncStorage.removeItem("accessToken");
         setLoading(false);
-        notifyMessage('Login required');
+        notifyMessage("Login required");
       } else {
-        notifyMessage('Something went wrong while fetching product');
+        notifyMessage("Something went wrong while fetching product");
       }
     }
   };
 
   const loadPlans = async () => {
     setLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       const res = await getProductsData(accessToken, {
         active: true,
         catagoryCode: selectedGoals[0].categoryName,
         examId: selectedGoals[0].exams[0].examId,
-        keyFeature: 'PRACTICE',
-        state: 'PUBLISHED',
-        sort: 'rowCreatedDate dsc',
+        keyFeature: "PRACTICE",
+        state: "PUBLISHED",
+        sort: "rowCreatedDate dsc",
       });
       setPlansOptions(
         res.data.content.map((val) => {
@@ -171,17 +172,17 @@ const SidebarUnAuthed = (props) => {
       );
       setLoading(false);
     } catch (error) {
-      console.log('product list error', error);
+      console.log("product list error", error);
       setLoading(false);
-      if (error.response.status === 401 || error.code === 'invalid_grant') {
+      if (error.response.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Login' }],
+          routes: [{ name: "Login" }],
         });
-        AsyncStorage.removeItem('accessToken');
-        notifyMessage('Login required');
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
       } else {
-        notifyMessage('Something went wrong while fetching prices');
+        notifyMessage("Something went wrong while fetching prices");
         setmakePaymentBottomSheetVisible(false);
       }
     }
@@ -192,11 +193,11 @@ const SidebarUnAuthed = (props) => {
       (val) => val.productId === productId
     )?.referenceOrderId;
 
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     const { dirs } = RNFetchBlob.fs;
     const dirToSave =
-      Platform.OS == 'ios' ? dirs.DocumentDir : dirs.DownloadDir;
-    const filename = 'invoice.pdf';
+      Platform.OS == "ios" ? dirs.DocumentDir : dirs.DownloadDir;
+    const filename = "invoice.pdf";
     const uniqueFilename = generateUniqueFilename(filename);
     try {
       const pdfData = await RNFetchBlob.config({
@@ -205,43 +206,43 @@ const SidebarUnAuthed = (props) => {
           fileCache: true,
           title: uniqueFilename,
           path: `${dirToSave}/${uniqueFilename}`,
-          appendExt: 'pdf',
+          appendExt: "pdf",
         },
         addAndroidDownloads: {
           useDownloadManager: true,
           notification: true,
           title: uniqueFilename,
           mediaScannable: true,
-          mime: 'application/pdf',
+          mime: "application/pdf",
           path: `${dirToSave}/${uniqueFilename}`,
-          appendExt: 'pdf',
+          appendExt: "pdf",
         },
-      }).fetch('GET', `${studentService}/v1/payment/invoice/${orderId}`, {
-        'Content-Type': 'application/octet-stream',
+      }).fetch("GET", `${studentService}/v1/payment/invoice/${orderId}`, {
+        "Content-Type": "application/octet-stream",
         Authorization: `Bearer ${accessToken}`,
         Host: host,
       });
-      console.log('pdf invoice', pdfData);
+      console.log("pdf invoice", pdfData);
       const filePath = `${dirToSave}/${uniqueFilename}`;
-      if (Platform.OS === 'ios') {
+      if (Platform.OS === "ios") {
         await RNFetchBlob.fs.mv(pdfData.path(), filePath);
-        await RNFetchBlob.fs.writeFile(filePath, pdfData.data, 'base64');
+        await RNFetchBlob.fs.writeFile(filePath, pdfData.data, "base64");
         RNFetchBlob.ios.previewDocument(filePath);
       }
-      console.log('saved in ', pdfData.path());
+      console.log("saved in ", pdfData.path());
       Toast.show({
-        type: 'success',
-        text1: 'Invoice downloaded',
-        position: 'bottom',
+        type: "success",
+        text1: "Invoice downloaded",
+        position: "bottom",
       });
-      console.log('PDF downloaded successfully');
+      console.log("PDF downloaded successfully");
     } catch (error) {
-      console.log('Error from download invoice', error);
+      console.log("Error from download invoice", error);
       Toast.show({
-        type: 'error',
-        text1: 'Download Error',
-        text2: 'There is some issue while downloading the invoice',
-        position: 'bottom',
+        type: "error",
+        text1: "Download Error",
+        text2: "There is some issue while downloading the invoice",
+        position: "bottom",
       });
     }
   };
@@ -251,34 +252,34 @@ const SidebarUnAuthed = (props) => {
   };
 
   const openTermsAndCondition = () => {
-    Linking.openURL('https://examfactor.com/terms-and-conditions/');
+    Linking.openURL("https://examfactor.com/terms-and-conditions/");
   };
 
   const openPrivacyPolicy = () => {
-    Linking.openURL('https://examfactor.com/privacy-policy/');
+    Linking.openURL("https://examfactor.com/privacy-policy/");
   };
 
   const logOut = async () => {
     try {
-      const idToken = await AsyncStorage.getItem('idToken');
-      console.log('idTokenfromlogout', idToken);
+      const idToken = await AsyncStorage.getItem("idToken");
+      console.log("idTokenfromlogout", idToken);
       const result = await logout(config, {
         idToken: idToken,
-        postLogoutRedirectUrl: 'examfactor://home',
+        postLogoutRedirectUrl: "examfactor://home",
       });
-      console.log('logout result', result);
+      console.log("logout result", result);
       webengage.user.logout();
-      await AsyncStorage.removeItem('accessToken');
-      await AsyncStorage.removeItem('refreshToken');
-      await AsyncStorage.removeItem('idToken');
-      await AsyncStorage.removeItem('selectedGoals');
+      await AsyncStorage.removeItem("accessToken");
+      await AsyncStorage.removeItem("refreshToken");
+      await AsyncStorage.removeItem("idToken");
+      await AsyncStorage.removeItem("selectedGoals");
       navigation.reset({
         index: 0,
-        routes: [{ name: 'Login' }],
+        routes: [{ name: "Login" }],
       });
     } catch (err) {
-      console.log('logout error', err);
-      notifyMessage('Something went wrong while logging out');
+      console.log("logout error", err);
+      notifyMessage("Something went wrong while logging out");
     }
   };
 
@@ -292,7 +293,7 @@ const SidebarUnAuthed = (props) => {
         <RateUsBotttomSheet
           setRateUsBottomsheet={setRateUsBottomsheet}
           rateUsBottomSheet={rateUsBottomSheet}
-          type={'PROFILE'}
+          type={"PROFILE"}
         />
       </View>
       <View
@@ -301,23 +302,23 @@ const SidebarUnAuthed = (props) => {
           Layout.justifyContentBetween,
           Layout.alignItemsCenter,
           Layout.paddingForFullScreen,
-          { paddingBottom: '2%' },
+          { paddingBottom: "2%" },
         ]}
       >
         <TouchableOpacity onPress={closeDrawer}>
           <View
-            style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
+            style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
           >
             <Image
               style={{ width: 7, height: 11, top: -1 }}
               source={Images.header.backArrow}
-              resizeMode={'contain'}
+              resizeMode={"contain"}
             />
             <Text
               style={[
                 Fonts.fontSizeExtraSmall,
                 Fonts.fontWeightLarge,
-                { color: Colors.streakTextColor, marginLeft: '8%' },
+                { color: Colors.streakTextColor, marginLeft: "8%" },
               ]}
             >
               Profile
@@ -328,10 +329,10 @@ const SidebarUnAuthed = (props) => {
       <DrawerContentScrollView
         {...props}
         contentContainerStyle={{
-          paddingLeft: '4%',
-          paddingRight: '4%',
-          paddingTop: '4%',
-          paddingBottom: '4%',
+          paddingLeft: "4%",
+          paddingRight: "4%",
+          paddingTop: "4%",
+          paddingBottom: "4%",
         }}
       >
         <TouchableOpacity
@@ -354,15 +355,15 @@ const SidebarUnAuthed = (props) => {
                   width: 42,
                   borderRadius: 100,
                   // opacity:0.4,
-                  backgroundColor: 'C0C0C0',
-                  justifyContent: 'center',
-                  alignItems: 'center',
+                  backgroundColor: "C0C0C0",
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
               >
                 <Image
                   style={[{ width: 42, height: 42, borderRadius: 100 }]}
                   source={{ uri: profile?.fileUrl }}
-                  resizeMode='cover'
+                  resizeMode="cover"
                 />
               </View>
             ) : (
@@ -371,17 +372,17 @@ const SidebarUnAuthed = (props) => {
                   height: 42,
                   width: 42,
                   borderRadius: 100,
-                  backgroundColor: '#3F3D3D',
+                  backgroundColor: "#3F3D3D",
                   // opacity:0.4,
-                  justifyContent: 'center',
-                  alignItems: 'center',
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
               >
                 {/* <AntDesign name="user" size={30} style={{ color: "white" }} /> */}
                 <Image
                   style={{ width: 24, height: 22, top: -1 }}
                   source={Images.header.user}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
               </View>
             )}
@@ -395,7 +396,7 @@ const SidebarUnAuthed = (props) => {
                 { flex: 1 },
               ]}
             >
-              <View style={{ marginLeft: '6%' }}>
+              <View style={{ marginLeft: "6%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -417,9 +418,9 @@ const SidebarUnAuthed = (props) => {
                 </Text>
               </View>
               <AntDesign
-                name='right'
+                name="right"
                 size={20}
-                style={{ marginLeft: '2%', color: 'white' }}
+                style={{ marginLeft: "2%", color: "white" }}
               />
             </View>
           </View>
@@ -429,7 +430,7 @@ const SidebarUnAuthed = (props) => {
           style={[
             Fonts.fontWeightTiny,
             Fonts.fontWeightLarge,
-            { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity },
+            { color: Colors.white, marginTop: "5%", opacity: Opacity.opacity },
           ]}
         >
           SUBSCRIPTIONS
@@ -458,7 +459,7 @@ const SidebarUnAuthed = (props) => {
               Layout.justifyContentBetween,
             ]}
           >
-            <View style={{ width: '50%' }}>
+            <View style={{ width: "50%" }}>
               <Text
                 style={[
                   Fonts.fontSizeTiny,
@@ -472,7 +473,7 @@ const SidebarUnAuthed = (props) => {
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { width: '50%', marginTop: '3%' },
+                  { width: "50%", marginTop: "3%" },
                 ]}
               >
                 <Text
@@ -482,7 +483,7 @@ const SidebarUnAuthed = (props) => {
                     { color: Colors.white },
                   ]}
                 >
-                  starting{' '}
+                  starting{" "}
                 </Text>
                 <Text
                   style={[
@@ -491,12 +492,12 @@ const SidebarUnAuthed = (props) => {
                     { color: Colors.white },
                   ]}
                 >
-                  {' '}
+                  {" "}
                   ₹{planOptions[0]?.price}
                 </Text>
               </View>
             </View>
-            <View style={{ width: 90, marginTop: '3%' }}>
+            <View style={{ width: 90, marginTop: "3%" }}>
               <TouchableOpacity onPress={openMakePaymentBottomSheet}>
                 <PrimaryGradient styleProp={[styles.button]}>
                   <Text
@@ -517,7 +518,7 @@ const SidebarUnAuthed = (props) => {
           style={[
             Fonts.fontWeightTiny,
             Fonts.fontWeightLarge,
-            { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity },
+            { color: Colors.white, marginTop: "5%", opacity: Opacity.opacity },
           ]}
         >
           WALLET
@@ -539,16 +540,16 @@ const SidebarUnAuthed = (props) => {
               style={[styles.backgroundImage, Layout.fill]}
             ></ImageBackground>
           </View>
-          <View style={{ width: '64%' }}>
+          <View style={{ width: "64%" }}>
             <View
               style={[Layout.display, Layout.row, Layout.justifyContentBetween]}
             >
               <Image
-                style={{ width: 28, height: 28, marginRight: '5%' }}
+                style={{ width: 28, height: 28, marginRight: "5%" }}
                 source={Images.header.coin}
-                resizeMode={'contain'}
+                resizeMode={"contain"}
               />
-              <View style={{ width: '90%' }}>
+              <View style={{ width: "90%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -562,7 +563,7 @@ const SidebarUnAuthed = (props) => {
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { color: Colors.streakTextColor, marginTop: '2%' },
+                    { color: Colors.streakTextColor, marginTop: "2%" },
                   ]}
                 >
                   Redeem your coins to buy assessment tests!
@@ -571,7 +572,7 @@ const SidebarUnAuthed = (props) => {
               <View
                 style={{
                   width: 75,
-                  marginTop: '3%',
+                  marginTop: "3%",
                   marginLeft: 20,
                 }}
               >
@@ -599,7 +600,7 @@ const SidebarUnAuthed = (props) => {
           style={[
             Fonts.fontWeightTiny,
             Fonts.fontWeightLarge,
-            { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity },
+            { color: Colors.white, marginTop: "5%", opacity: Opacity.opacity },
           ]}
         >
           BILLING INFORMATION
@@ -610,7 +611,7 @@ const SidebarUnAuthed = (props) => {
             styles.reedemCard,
             Layout.fullWidth,
             Layout.paddingForCard,
-            { backgroundColor: Colors.CardBackgroundColor, height: 'auto' },
+            { backgroundColor: Colors.CardBackgroundColor, height: "auto" },
           ]}
         >
           {productList.map((ele, idx) => (
@@ -622,7 +623,7 @@ const SidebarUnAuthed = (props) => {
                   {
                     color: Colors.white,
                     opacity: Opacity.opacity,
-                    marginTop: '2%',
+                    marginTop: "2%",
                   },
                 ]}
               >
@@ -635,18 +636,18 @@ const SidebarUnAuthed = (props) => {
                   {
                     color: Colors.white,
                     opacity: Opacity.opacity,
-                    marginTop: '3%',
+                    marginTop: "3%",
                   },
                 ]}
               >
-                Payment{' '}
-                {ele.totalPriceAfterDiscount.toLocaleString('en-IN', {
-                  style: 'currency',
-                  currency: 'INR',
-                })}{' '}
-                on {moment(ele.startDate).format('MMM Do, YYYY')}
+                Payment{" "}
+                {ele.totalPriceAfterDiscount.toLocaleString("en-IN", {
+                  style: "currency",
+                  currency: "INR",
+                })}{" "}
+                on {moment(ele.startDate).format("MMM Do, YYYY")}
               </Text>
-              <View style={{ width: '60%', marginTop: '3%' }}>
+              <View style={{ width: "60%", marginTop: "3%" }}>
                 <View style={[Layout.rowHCenter]}>
                   <Text
                     style={[
@@ -658,10 +659,10 @@ const SidebarUnAuthed = (props) => {
                     Download Invoice
                   </Text>
                   <TouchableOpacity
-                    style={{ marginLeft: '15%' }}
+                    style={{ marginLeft: "15%" }}
                     onPress={() => downloadInvoice(ele.id)}
                   >
-                    <AntDesign name='download' color='#7AF4FC' size={22} />
+                    <AntDesign name="download" color="#7AF4FC" size={22} />
                   </TouchableOpacity>
                 </View>
               </View>
@@ -679,14 +680,14 @@ const SidebarUnAuthed = (props) => {
             <LinearGradient
               start={{ x: 0.0, y: 0.0 }}
               end={{ x: 1.0, y: 0.0 }}
-              colors={['#F0C654', '#F3D678', '#D6BDA6']}
+              colors={["#F0C654", "#F3D678", "#D6BDA6"]}
               style={[
                 Layout.fullWidth,
                 Layout.paddingForCard,
                 {
                   borderRadius: 16,
                   height: 67,
-                  paddingTop: '2%',
+                  paddingTop: "2%",
                 },
               ]}
             >
@@ -703,7 +704,7 @@ const SidebarUnAuthed = (props) => {
                 <Image
                   style={{ width: 23, height: 12 }}
                   source={Images.homeScreen.referRightArrow}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
               </View>
               <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
@@ -717,7 +718,7 @@ const SidebarUnAuthed = (props) => {
           style={[
             Fonts.fontWeightTiny,
             Fonts.fontWeightLarge,
-            { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity },
+            { color: Colors.white, marginTop: "5%", opacity: Opacity.opacity },
           ]}
         >
           HELP & SUPPORT
@@ -936,7 +937,7 @@ const SidebarUnAuthed = (props) => {
               backgroundColor: Colors.CardBackgroundColor,
               borderRadius: 14,
               height: 72,
-              marginTop: '3%',
+              marginTop: "3%",
             },
           ]}
           onPress={() => setRateUsBottomsheet(true)}
@@ -945,7 +946,7 @@ const SidebarUnAuthed = (props) => {
             <Image
               style={{ width: 38, height: 38 }}
               source={Images.profile.ratingUs}
-              resizeMode={'contain'}
+              resizeMode={"contain"}
             />
             <View
               style={[
@@ -956,7 +957,7 @@ const SidebarUnAuthed = (props) => {
                 { flex: 1 },
               ]}
             >
-              <View style={{ marginLeft: '6%' }}>
+              <View style={{ marginLeft: "6%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -977,9 +978,9 @@ const SidebarUnAuthed = (props) => {
                 </Text>
               </View>
               <AntDesign
-                name='right'
+                name="right"
                 size={20}
-                style={{ marginLeft: '2%', color: 'white' }}
+                style={{ marginLeft: "2%", color: "white" }}
               />
             </View>
           </View>
@@ -993,16 +994,16 @@ const SidebarUnAuthed = (props) => {
               backgroundColor: Colors.CardBackgroundColor,
               borderRadius: 14,
               height: 72,
-              marginTop: '3%',
+              marginTop: "3%",
             },
           ]}
-          onPress={() => navigation.navigate('SuppportScreen')}
+          onPress={() => navigation.navigate("SuppportScreen")}
         >
           <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
             <Image
               style={{ width: 38, height: 38 }}
               source={Images.profile.supportUs}
-              resizeMode={'contain'}
+              resizeMode={"contain"}
             />
             <View
               style={[
@@ -1013,7 +1014,7 @@ const SidebarUnAuthed = (props) => {
                 { flex: 1 },
               ]}
             >
-              <View style={{ marginLeft: '6%' }}>
+              <View style={{ marginLeft: "6%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -1034,9 +1035,9 @@ const SidebarUnAuthed = (props) => {
                 </Text>
               </View>
               <AntDesign
-                name='right'
+                name="right"
                 size={20}
-                style={{ marginLeft: '2%', color: 'white' }}
+                style={{ marginLeft: "2%", color: "white" }}
               />
             </View>
           </View>
@@ -1050,16 +1051,16 @@ const SidebarUnAuthed = (props) => {
               backgroundColor: Colors.CardBackgroundColor,
               borderRadius: 14,
               height: 72,
-              marginTop: '3%',
+              marginTop: "3%",
             },
           ]}
-          onPress={() => navigation.navigate('AppGuideScreen')}
+          onPress={() => navigation.navigate("AppGuideScreen")}
         >
           <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
             <Image
               style={{ width: 38, height: 38 }}
               source={Images.profile.appGuide}
-              resizeMode={'contain'}
+              resizeMode={"contain"}
             />
             <View
               style={[
@@ -1070,7 +1071,7 @@ const SidebarUnAuthed = (props) => {
                 { flex: 1 },
               ]}
             >
-              <View style={{ marginLeft: '6%' }}>
+              <View style={{ marginLeft: "6%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -1091,9 +1092,9 @@ const SidebarUnAuthed = (props) => {
                 </Text>
               </View>
               <AntDesign
-                name='right'
+                name="right"
                 size={20}
-                style={{ marginLeft: '2%', color: 'white' }}
+                style={{ marginLeft: "2%", color: "white" }}
               />
             </View>
           </View>
@@ -1104,7 +1105,7 @@ const SidebarUnAuthed = (props) => {
             style={[
               Fonts.fontSizeLarge,
               Fonts.fontWeightRegular,
-              { color: Colors.buttonTextColor, textAlign: 'center' },
+              { color: Colors.buttonTextColor, textAlign: "center" },
             ]}
           >
             LOGOUT
@@ -1129,8 +1130,8 @@ const SidebarUnAuthed = (props) => {
                 Layout.textAlignCenter,
                 {
                   color: Colors.buttonTextColor,
-                  marginTop: '5%',
-                  marginRight: '4%',
+                  marginTop: "5%",
+                  marginRight: "4%",
                 },
               ]}
             >
@@ -1148,8 +1149,8 @@ const SidebarUnAuthed = (props) => {
                 Layout.textAlignCenter,
                 {
                   color: Colors.buttonTextColor,
-                  marginTop: '5%',
-                  marginLeft: '4%',
+                  marginTop: "5%",
+                  marginLeft: "4%",
                 },
               ]}
             >
@@ -1162,10 +1163,10 @@ const SidebarUnAuthed = (props) => {
             Fonts.fontSizeTiny,
             Fonts.fontWeightLarge,
             Layout.textAlignCenter,
-            { color: Colors.textGray, marginTop: '2%' },
+            { color: Colors.textGray, marginTop: "2%" },
           ]}
         >
-          APP VERSION 1.0.3{' '}
+          APP VERSION {appVersion.version}
         </Text>
         <CoinRedemptionBottomSheet
           setCoinRedemptionBottomSheetVisible={
@@ -1176,7 +1177,7 @@ const SidebarUnAuthed = (props) => {
         <MakepaymentBottomSheet
           setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
           makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
-          keyFeature={'PRACTICE'}
+          keyFeature={"PRACTICE"}
         />
         <TermsAndConditions
           setModalVisible={setModalVisible}
@@ -1193,48 +1194,48 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 5,
     padding: 8,
-    alignItems: 'center',
-    borderColor: '#31569A',
+    alignItems: "center",
+    borderColor: "#31569A",
     height: 42,
   },
   loginButtonText: {
-    color: '#31569A',
+    color: "#31569A",
     lineHeight: 24,
   },
   planCard: {
     height: 110,
     borderRadius: 14,
-    marginTop: '3%',
+    marginTop: "3%",
     elevation: 5,
   },
   backgroundContainerStar: {
-    position: 'absolute',
+    position: "absolute",
     width: 95,
     height: 93,
   },
   backgroundImage: {
-    resizeMode: 'cover',
+    resizeMode: "cover",
   },
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
-    alignItems: 'center',
+    alignItems: "center",
   },
   reedemCard: {
     height: 85,
     borderRadius: 14,
-    marginTop: '3%',
+    marginTop: "3%",
     elevation: 5,
   },
   backgroundContainerCoin: {
-    position: 'absolute',
+    position: "absolute",
     width: 80,
     height: 77,
   },
   horizontalLine: {
-    borderBottomColor: '#FFFFFF',
+    borderBottomColor: "#FFFFFF",
     opacity: Opacity.opacity,
     borderBottomWidth: 1,
     marginVertical: 10,

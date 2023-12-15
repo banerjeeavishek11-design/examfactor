@@ -540,7 +540,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     justifyContent: 'center',
     alignItems: 'center',
-    top: '-1%',
+    top: '5%',
   },
   badgeText: {
     fontSize: 12,
