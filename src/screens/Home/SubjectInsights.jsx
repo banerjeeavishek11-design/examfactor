@@ -575,7 +575,7 @@ const SubjectInsights = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                  TEST INSIGHTS
+                 CHAPTER INSIGHTS
                 </Text>
                 <TouchableOpacity onPress={goToAssessmentInsightsScreen}>
                   <Text

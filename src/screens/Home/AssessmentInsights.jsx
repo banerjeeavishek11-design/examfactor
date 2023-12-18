@@ -32,6 +32,8 @@ const AssessmentInsights = () => {
           percentage: res.percentage,
           score: res.score,
           fullMark: res.fullMark,
+          id: res.id,
+          assessmentId:res.assessmentId
         };
       });
     return {
@@ -39,10 +41,19 @@ const AssessmentInsights = () => {
       assessmentData,
     };
   });
-  console.log("newData", newData);
+  console.log("mySubjectInsight", mySubjectInsight);
 
   const backToHomeScreen = () => {
     navigation.goBack();
+  };
+
+  const goToReportScreen = (sessionId,assessmentId,studentScore) => {
+    console.log('studentScore',assessmentId,studentScore)
+    if (sessionId) {
+      navigation.navigate("ReportScreen", {
+        sessionId,assessmentId,studentScore
+      });
+    }
   };
 
   return (
@@ -77,7 +88,7 @@ const AssessmentInsights = () => {
                   { color: Colors.streakTextColor, marginLeft: "3%" },
                 ]}
               >
-                Test Insights
+                CHAPTER INSIGHTS 
               </Text>
             </View>
           </TouchableOpacity>
@@ -86,8 +97,8 @@ const AssessmentInsights = () => {
       {newData?.length ? (
         <ScrollView>
           <View style={[Layout.paddingForFullScreen, { paddingTop: "2%" }]}>
-            {newData?.map((ele, index) => (
-              <View key={index} style={{ paddingTop: "2%" }}>
+            {newData?.map((ele, i) => (
+              <View key={i} style={{ paddingTop: "2%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -98,9 +109,9 @@ const AssessmentInsights = () => {
                   {" "}
                   {ele?.assessmentType || "-"}
                 </Text>
-                {ele.assessmentData?.map((item, i) => (
+                {ele.assessmentData?.map((item) => (
                   <View
-                    key={i}
+                    key={item.id}
                     style={[
                       Layout.fullWidth,
                       Layout.paddingForCard,
@@ -155,7 +166,7 @@ const AssessmentInsights = () => {
                             { color: Colors.white },
                           ]}
                         >
-                          {item?.percentage || "0.00"}%
+                          {Math.round(item?.percentage * 100) / 100 || "0.00"}%
                         </Text>
                       </View>
                       <View style={styles.line} />
@@ -183,11 +194,13 @@ const AssessmentInsights = () => {
                             { color: Colors.white },
                           ]}
                         >
-                          {item?.score || "0"}/ {item.fullMark || "-"}
+                          {item?.score || "0"}/{item.fullMark || "-"}
                         </Text>
                       </View>
                     </View>
-                    <TouchableOpacity onPress={() => navigation.navigate("")}>
+                    <TouchableOpacity
+                      onPress={() => goToReportScreen(item?.id,item?.assessmentId,item?.score,)}
+                    >
                       <View
                         style={[
                           Layout.row,
@@ -219,7 +232,7 @@ const AssessmentInsights = () => {
           </View>
         </ScrollView>
       ) : (
-        <View style={{flex:1,justifyContent:'center'}}>
+        <View style={{ flex: 1, justifyContent: "center" }}>
           <Text
             style={[
               Fonts.fontSizeTiny,

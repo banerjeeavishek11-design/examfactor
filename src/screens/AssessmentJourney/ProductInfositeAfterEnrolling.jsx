@@ -5,68 +5,68 @@ import {
   Image,
   StatusBar,
   ActivityIndicator,
-} from 'react-native';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState, useEffect } from 'react';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { useRoute } from '@react-navigation/native';
-import Downarrow from 'react-native-vector-icons/FontAwesome';
-import Rightarrow from 'react-native-vector-icons/AntDesign';
-import Arrow from 'react-native-vector-icons/AntDesign';
-import Star from 'react-native-vector-icons/FontAwesome';
-import { ScrollView } from 'react-native-gesture-handler';
-import { CommonButton } from '../../theme';
-import { getProductsByProductId } from '../../services/productService';
-import moment from 'moment';
-import { useSelector } from 'react-redux';
-import { notifyMessage } from '../../utils/error-toast-API';
-import { userActivity } from '../../utils/userActivity';
+} from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import React, { useState, useEffect } from "react";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { useRoute } from "@react-navigation/native";
+import Downarrow from "react-native-vector-icons/FontAwesome";
+import Rightarrow from "react-native-vector-icons/AntDesign";
+import Arrow from "react-native-vector-icons/AntDesign";
+import Star from "react-native-vector-icons/FontAwesome";
+import { ScrollView } from "react-native-gesture-handler";
+import { CommonButton } from "../../theme";
+import { getProductsByProductId } from "../../services/productService";
+import moment from "moment";
+import { useSelector } from "react-redux";
+import { notifyMessage } from "../../utils/error-toast-API";
+import { userActivity } from "../../utils/userActivity";
 
 const buttons = {
   DIAGNOSTIC: {
-    name: 'DIAGNOSTIC',
+    name: "DIAGNOSTIC",
     buttonDetails: [
       {
         id: 1,
-        title: 'Science  -  Thermodynamics',
-        subTitle: '20 Questions •  30 mins',
+        title: "Science  -  Thermodynamics",
+        subTitle: "20 Questions •  30 mins",
       },
       {
         id: 2,
-        title: 'Physics  -  Magnetism',
-        subTitle: '20 Questions •  30 mins',
+        title: "Physics  -  Magnetism",
+        subTitle: "20 Questions •  30 mins",
       },
     ],
   },
   MOCKS: {
-    name: 'MOCKS',
+    name: "MOCKS",
     buttonDetails: [
       {
         id: 1,
-        title: 'Conductors and insulators',
-        subTitle: 'Going live on June 22, 2023',
+        title: "Conductors and insulators",
+        subTitle: "Going live on June 22, 2023",
       },
       {
         id: 2,
-        title: 'Electric potential',
-        subTitle: 'Going live on June 22, 2023',
+        title: "Electric potential",
+        subTitle: "Going live on June 22, 2023",
       },
     ],
   },
   Frequently_Asked_Question: {
-    name: 'Frequently asked questions',
+    name: "Frequently asked questions",
     buttonDetails: [
       {
         id: 1,
-        title: 'What kind of question will be there?',
+        title: "What kind of question will be there?",
         subTitle:
-          'The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock & 1 Diagnostic is already Live',
+          "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock & 1 Diagnostic is already Live",
       },
-      { id: 2, title: 'How long is this course?' },
-      { id: 3, title: 'Will there be a report after completion?' },
-      { id: 4, title: 'How long is this course?' },
+      { id: 2, title: "How long is this course?" },
+      { id: 3, title: "Will there be a report after completion?" },
+      { id: 4, title: "How long is this course?" },
     ],
   },
 };
@@ -83,12 +83,12 @@ const ProductInfositeAfterEnrolling = () => {
   const [filteredCompletedAssessments, setFilteredCompletedAssessments] =
     useState([]);
   const { productId } = route.params;
-  console.log('productIdFromAfterEnroll', productId);
-  const launchDate = moment(productInfo?.launchDate).format('LL');
+  console.log("productIdFromAfterEnroll", productId);
+  const launchDate = moment(productInfo?.launchDate).format("LL");
 
   const [tabButtons, setTabButtons] = useState([
-    { id: 1, text: 'To do', active: true },
-    { id: 2, text: 'Completed', active: false },
+    { id: 1, text: "To do", active: true },
+    { id: 2, text: "Completed", active: false },
   ]);
 
   const getCoinFromRedux = useSelector(
@@ -108,26 +108,24 @@ const ProductInfositeAfterEnrolling = () => {
   // };
 
   const goToCoinScreen = () => {
-    navigation.navigate('Coins');
+    navigation.navigate("Coins");
   };
 
   const goToInstructionsScreen = (element) => {
     let assessmentId = element.assessmentId;
     let assessmentName = element.assessmentName;
-    navigation.navigate('Instructions', {
+    navigation.navigate("Instructions", {
       assessmentId,
       assessmentName,
       productId,
     });
   };
 
-  const goToReportScreen = (sessionId) => {
+  const goToReportScreen = (sessionId,assessmentId) => {
     if (sessionId) {
-      navigation.navigate('ReportScreen', {
-        sessionId,
+      navigation.navigate("ReportScreen", {
+        sessionId,assessmentId
       });
-    } else {
-      navigation.navigate('ReportScreen');
     }
   };
 
@@ -149,22 +147,22 @@ const ProductInfositeAfterEnrolling = () => {
       .then((res) => {
         setProductInfo(res.data);
         setIsLoading(false);
-        console.log('productInfo', res.data);
-        console.log('mock redux data', mockDetails);
+        console.log("productInfo", res.data);
+        console.log("mock redux data", mockDetails);
         handleInprogress(res.data);
         handleCompleted(res.data);
       })
       .catch((error) => {
-        if (error.response.status === 401 || error.code === 'invalid_grant') {
+        if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          notifyMessage('Login required');
+          notifyMessage("Login required");
         } else {
-          notifyMessage('Something went wrong while fetching product details');
+          notifyMessage("Something went wrong while fetching product details");
         }
-        console.log('productError', error);
+        console.log("productError", error);
       });
   };
 
@@ -185,8 +183,8 @@ const ProductInfositeAfterEnrolling = () => {
         }
       }
       return (
-        (assessmentState && assessmentState?.state === 'INPROGRESS') ||
-        assessmentState?.state === 'NOT_STARTED'
+        (assessmentState && assessmentState?.state === "INPROGRESS") ||
+        assessmentState?.state === "NOT_STARTED"
       );
     });
     setFilteredInprogressAssessments(temp);
@@ -201,13 +199,13 @@ const ProductInfositeAfterEnrolling = () => {
           mockDetails[i]?.assessmentsState[ele.assessmentId]?.sessionId
         ) {
           assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
-          console.log('assessmentStateCompleted', assessmentState);
+          console.log("assessmentStateCompleted", assessmentState);
         }
       }
-      if (assessmentState && assessmentState.state === 'COMPLETED') {
+      if (assessmentState && assessmentState.state === "COMPLETED") {
         ele.sesessionId = assessmentState.sessionId;
       }
-      return assessmentState && assessmentState.state === 'COMPLETED';
+      return assessmentState && assessmentState.state === "COMPLETED";
     });
 
     setFilteredCompletedAssessments(temp);
@@ -252,12 +250,12 @@ const ProductInfositeAfterEnrolling = () => {
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
-      <View style={[Layout.paddingForFullScreen, { paddingBottom: '15%' }]}>
+      <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
+      <View style={[Layout.paddingForFullScreen, { paddingBottom: "15%" }]}>
         {isLoading ? (
           <View style={styles.loader}>
             <ActivityIndicator
-              size='large'
+              size="large"
               color={Colors.buttonBackgroundColor}
             />
           </View>
@@ -268,7 +266,7 @@ const ProductInfositeAfterEnrolling = () => {
                 Layout.rowHCenter,
                 Layout.justifyContentBetween,
                 Layout.display,
-                { paddingBottom: '4%' },
+                { paddingBottom: "4%" },
               ]}
             >
               <TouchableOpacity onPress={() => navigation.goBack()}>
@@ -276,7 +274,7 @@ const ProductInfositeAfterEnrolling = () => {
                   style={[
                     Layout.row,
                     Layout.alignItemsCenter,
-                    { display: 'flex' },
+                    { display: "flex" },
                   ]}
                 >
                   <Image
@@ -287,13 +285,13 @@ const ProductInfositeAfterEnrolling = () => {
                       tintColor: Colors.streakTextColor,
                     }}
                     source={Images.header.backArrow}
-                    resizeMode={'contain'}
+                    resizeMode={"contain"}
                   />
                   <Text
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: '7%' },
+                      { color: Colors.streakTextColor, marginLeft: "7%" },
                     ]}
                   >
                     Back
@@ -314,7 +312,7 @@ const ProductInfositeAfterEnrolling = () => {
                   <Image
                     style={styles.icon}
                     source={Images.header.coin}
-                    resizeMode='contain'
+                    resizeMode="contain"
                   />
                 </TouchableOpacity>
               </View>
@@ -322,13 +320,13 @@ const ProductInfositeAfterEnrolling = () => {
 
             <ScrollView
               showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ paddingBottom: '25%' }}
+              contentContainerStyle={{ paddingBottom: "25%" }}
             >
               {productInfo?.imageUrl ? (
                 <Image
-                  style={{ width: '100%', height: 140, borderRadius: 6 }}
+                  style={{ width: "100%", height: 140, borderRadius: 6 }}
                   source={{ uri: productInfo?.infoSiteImageUrl }}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
               ) : null}
               <View style={{ marginTop: 12 }}>
@@ -347,7 +345,7 @@ const ProductInfositeAfterEnrolling = () => {
                     Fonts.fontWeightSmall,
                     {
                       color: Colors.white,
-                      marginTop: '1%',
+                      marginTop: "1%",
                       opacity: Opacity.opacity,
                     },
                   ]}
@@ -355,15 +353,15 @@ const ProductInfositeAfterEnrolling = () => {
                   {productInfo?.studentTenure} months Course • English
                 </Text>
                 <View style={[Layout.row, Layout.alignItemsCenter]}>
-                  <Star name='star' color={'#FFAB48'} size={10} />
+                  <Star name="star" color={"#FFAB48"} size={10} />
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightSmall,
-                      { color: Colors.white, marginTop: '1%' },
+                      { color: Colors.white, marginTop: "1%" },
                     ]}
                   >
-                    {' '}
+                    {" "}
                     {productInfo?.prodctRating} •
                   </Text>
                   {/* <Text
@@ -406,7 +404,7 @@ const ProductInfositeAfterEnrolling = () => {
                     Fonts.poppinsItalic,
                     {
                       color: Colors.white,
-                      marginTop: '1%',
+                      marginTop: "1%",
                       opacity: Opacity.opacity,
                     },
                   ]}
@@ -419,23 +417,23 @@ const ProductInfositeAfterEnrolling = () => {
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { display: 'flex', marginTop: '3%' },
+                  { display: "flex", marginTop: "3%" },
                 ]}
               >
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightRegular,
-                    { color: '#27D4FA' },
+                    { color: "#27D4FA" },
                   ]}
                 >
                   View Details
                 </Text>
                 <Downarrow
-                  name='angle-down'
-                  color={'#27D4FA'}
+                  name="angle-down"
+                  color={"#27D4FA"}
                   size={20}
-                  style={{ marginLeft: '1%', top: -2 }}
+                  style={{ marginLeft: "1%", top: -2 }}
                 />
               </View>
               <View
@@ -443,7 +441,7 @@ const ProductInfositeAfterEnrolling = () => {
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { display: 'flex', marginTop: '5%' },
+                  { display: "flex", marginTop: "5%" },
                 ]}
               >
                 <Text
@@ -483,11 +481,11 @@ const ProductInfositeAfterEnrolling = () => {
                   </View>
                 </View> */}
               </View>
-              <View style={{ marginTop: '2%' }}>
+              <View style={{ marginTop: "2%" }}>
                 {productInfo?.serviceMapping?.map((ele, i) =>
                   ele.serviceItems?.map((item) => (
-                    <View key={i} style={[Layout.row, { width: '92%' }]}>
-                      <View style={[Layout.rowCenter, { width: '92%' }]}>
+                    <View key={i} style={[Layout.row, { width: "92%" }]}>
+                      <View style={[Layout.rowCenter, { width: "92%" }]}>
                         <Text
                           style={[
                             Fonts.fontSizeTiny,
@@ -501,17 +499,17 @@ const ProductInfositeAfterEnrolling = () => {
                           style={[
                             Fonts.fontSizeTiny,
                             Fonts.fontWeightSmall,
-                            { color: Colors.streakTextColor, marginLeft: '2%' },
+                            { color: Colors.streakTextColor, marginLeft: "2%" },
                           ]}
                         >
-                          {item.itemCode.replace(/_/g, ' ')} •
+                          {item.itemCode.replace(/_/g, " ")} •
                         </Text>
                       </View>
                     </View>
                   ))
                 )}
               </View>
-              <View style={[Layout.row, { marginTop: '4%' }]}>
+              <View style={[Layout.row, { marginTop: "4%" }]}>
                 {tabButtons.map((button) => (
                   <TouchableOpacity
                     key={button.id}
@@ -528,7 +526,7 @@ const ProductInfositeAfterEnrolling = () => {
                         borderWidth: 1,
                         borderColor: button.active
                           ? Colors.buttonTextColor
-                          : '#22222F',
+                          : "#22222F",
                         backgroundColor:
                           Colors.categoryScreenbuttonBackgroundColor,
                       },
@@ -551,14 +549,14 @@ const ProductInfositeAfterEnrolling = () => {
                 ))}
               </View>
 
-              <View style={{ marginTop: '2%' }}>
+              <View style={{ marginTop: "2%" }}>
                 {productInfo?.serviceMapping?.map((ele, i) =>
                   ele.serviceItems?.map((item) => (
-                    <View key={i} style={[Layout.row, { width: '92%' }]}>
+                    <View key={i} style={[Layout.row, { width: "92%" }]}>
                       <View
                         style={[
                           Layout.rowCenter,
-                          { width: '92%', marginTop: '4%' },
+                          { width: "92%", marginTop: "4%" },
                         ]}
                       >
                         <Text
@@ -568,7 +566,7 @@ const ProductInfositeAfterEnrolling = () => {
                             { color: Colors.textGray },
                           ]}
                         >
-                          {item.itemCode.replace(/_/g, ' ')}
+                          {item.itemCode.replace(/_/g, " ")}
                         </Text>
                       </View>
                     </View>
@@ -654,10 +652,10 @@ const ProductInfositeAfterEnrolling = () => {
                           time={ele.totalTime}
                           icon={
                             <Rightarrow
-                              name='arrowright'
-                              color={'#27D4FA'}
+                              name="arrowright"
+                              color={"#27D4FA"}
                               size={25}
-                              style={{ marginTop: '2%' }}
+                              style={{ marginTop: "2%" }}
                             />
                           }
                           titleColor={Colors.white}
@@ -674,8 +672,8 @@ const ProductInfositeAfterEnrolling = () => {
                           Fonts.fontWeightSmall,
                           {
                             color: Colors.white,
-                            textAlign: 'center',
-                            marginTop: '10%',
+                            textAlign: "center",
+                            marginTop: "10%",
                           },
                         ]}
                       >
@@ -687,7 +685,7 @@ const ProductInfositeAfterEnrolling = () => {
               ) : tabButtons[1].active ? (
                 <View>
                   {filteredCompletedAssessments?.map((ele, i) => {
-                    // console.log("ele",ele.sesessionId)
+                    console.log("ele",ele)
                     return (
                       <View key={i}>
                         <CommonButton
@@ -717,7 +715,7 @@ const ProductInfositeAfterEnrolling = () => {
                           titleColor={Colors.white}
                           subTitleColor={Colors.white}
                           subTitleOpacity={Opacity.opacity}
-                          onPress={() => goToReportScreen(ele?.sesessionId)}
+                          onPress={() => goToReportScreen(ele?.sesessionId,ele.assessmentId)}
                         />
                       </View>
                     );
@@ -729,8 +727,8 @@ const ProductInfositeAfterEnrolling = () => {
                         Fonts.fontWeightSmall,
                         {
                           color: Colors.white,
-                          textAlign: 'center',
-                          marginTop: '10%',
+                          textAlign: "center",
+                          marginTop: "10%",
                         },
                       ]}
                     >
@@ -766,20 +764,20 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.screenBackgroundColor,
   },
   loader: {
-    minHeight: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   indicatorText: {
     fontSize: 18,
     marginTop: 12,
-    color: 'white',
+    color: "white",
   },
   card: {
     borderRadius: 6,
-    width: '100%',
-    height: 'auto',
+    width: "100%",
+    height: "auto",
     borderWidth: 1,
     elevation: 2,
     marginTop: 15,
@@ -796,34 +794,34 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   progressBar: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 0,
-    marginLeft: '5%',
-    marginRight: '4%',
+    marginLeft: "5%",
+    marginRight: "4%",
     height: 2,
     backgroundColor: Colors.progressbarBackgroundColor,
-    width: '18.4%',
+    width: "18.4%",
   },
   icon: {
     width: 28,
     height: 28,
-    marginTop: '-12%',
+    marginTop: "-12%",
   },
   badge: {
-    backgroundColor: '#E53777',
+    backgroundColor: "#E53777",
     borderRadius: 12,
     minWidth: 20,
     paddingVertical: 2,
     paddingHorizontal: 6,
-    justifyContent: 'center',
-    alignItems: 'center',
-    top: '5%',
+    justifyContent: "center",
+    alignItems: "center",
+    top: "5%",
     zIndex: 5,
-    position: 'relative',
+    position: "relative",
   },
   badgeText: {
     fontSize: 12,
-    fontWeight: '600',
-    color: 'white',
+    fontWeight: "600",
+    color: "white",
   },
 });

@@ -111,31 +111,6 @@ const ProfileDetails = () => {
     }
   };
 
-  // const imagePicker = (option) => {
-  //     let options = {
-  //         storageOptions: {
-  //             path: 'image'
-  //         },
-  //     };
-  //     if (option === 'camera') {
-  //         launchCamera(options, response => {
-  //             if (response && response.assets && response.assets.length > 0) {
-  //                 setSelectImage(response.assets[0].uri);
-  //                 console.log(response.assets[0].uri);
-  //             }
-  //             setModalVisible(false);
-  //         });
-  //     } else if (option === 'gallery') {
-  //         launchImageLibrary(options, response => {
-  //             if (response && response.assets && response.assets.length > 0) {
-  //                 setSelectImage(response.assets[0].uri);
-  //                 console.log(response.assets[0].uri);
-  //             }
-  //             setModalVisible(false);
-  //         });
-  //     }
-  // };
-
   const getMyProfileDetails = async () => {
     setLoading(true);
     setIsLoading(true);
