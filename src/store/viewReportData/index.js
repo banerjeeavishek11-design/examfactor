@@ -10,7 +10,6 @@ const viewReportSlice = createSlice({
   reducers: {
     showViewReport(state, action) {
       state.viewReportContainer = action.payload;
-      console.log('viewReport',state.viewReportContainer)
     },
   },
 });

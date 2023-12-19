@@ -39,7 +39,7 @@ const Report = () => {
   const [reportDetailsData, setReportDetailsData] = useState();
   const [leaderBoardDetails, setLeaderBoardDetails] = useState([]);
   const [studentId, setStudentId] = useState(null);
-  const [scoreFromProduct,setScoreFromProduct] = useState()
+  const [scoreFromProduct, setScoreFromProduct] = useState();
   const [studentIdIndex, setStudentIdIndex] = useState();
 
   const getSubmittedData = useSelector(
@@ -53,24 +53,16 @@ const Report = () => {
   const fetchData = async () => {
     try {
       await getReportDetails();
-      // The following code will be executed after getReportDetails is completed
-      getLeaderBoardDetailsByAssessmentId();
     } catch (error) {
-      console.error('Error fetching data:', error);
+      console.error("Error fetching data:", error);
     }
   };
-
-  useEffect(() => {
-    console.log('Student Score:', reportDetailsData?.score);
-    setScoreFromProduct(reportDetailsData?.score)
-  }, [reportDetailsData]);
 
   useEffect(() => {
     setStudentIdIndex(
       leaderBoardDetails.findIndex((item) => item.studentId === studentId)
     );
   }, [leaderBoardDetails]);
-
 
   const getReportDetails = async () => {
     setIsLoading(true);
@@ -80,6 +72,8 @@ const Report = () => {
       .then((res) => {
         dispatch(showViewReport(res.data));
         setReportDetailsData(res.data);
+        setScoreFromProduct(res.data?.score);
+        getLeaderBoardDetailsByAssessmentId(res.data?.score)
         setIsLoading(false);
       })
       .catch((error) => {
@@ -99,9 +93,8 @@ const Report = () => {
       });
   };
 
-  const getLeaderBoardDetailsByAssessmentId = async () => {
+  const getLeaderBoardDetailsByAssessmentId = async (score) => {
     setIsLoading(true);
-    let score = studentScore || scoreFromProduct
     const accessToken = await AsyncStorage.getItem("accessToken");
     const studentId = await AsyncStorage.getItem("studentId");
     setStudentId(studentId);
@@ -137,7 +130,6 @@ const Report = () => {
       });
   };
 
-
   const displayedData = leaderBoardDetails.slice(0, 5);
 
   const goToSolutionScreen = () => {
@@ -147,7 +139,6 @@ const Report = () => {
   const findTimePercent = (seconds) => {
     return Math.floor((seconds / (totalTime * 60)) * 100);
   };
- 
 
   return (
     <View style={[Layout.container]}>

@@ -120,7 +120,6 @@ const ProfileDetails = () => {
         setprofile(res.data);
         dispatch(showProfileDetails(res.data));
         AsyncStorage.setItem('userProfileData', JSON.stringify(res.data));
-        console.log('profile details', res.data);
       })
       .catch((error) => {
         console.log('errorfromprofile', error);
@@ -140,9 +139,6 @@ const ProfileDetails = () => {
         setIsLoading(false);
       });
   };
-
-
-console.log("profile",profile)
 
   const formattedDate = profile?.dob
     ? moment(profile.dob).format('DD-MM-YYYY')

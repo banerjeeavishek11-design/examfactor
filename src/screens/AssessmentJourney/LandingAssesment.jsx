@@ -452,8 +452,9 @@ const LandingAssesment = () => {
                         <View
                           style={[
                             Layout.display,
-                            Layout.row,
+                            Layout.rowHCenter,
                             Layout.justifyContentBetween,
+                            {top:'3%'}
                           ]}
                         >
                           <Text
@@ -461,7 +462,7 @@ const LandingAssesment = () => {
                               Fonts.fontSizeTiny,
                               Fonts.fontWeightLarge,
                               Fonts.textUppercase,
-                              { color: Colors.textGray },
+                              { color: Colors.textGray,},
                             ]}
                           >
                             {transFormProductTagName(item.tag)}
@@ -475,6 +476,7 @@ const LandingAssesment = () => {
                                 Layout.display,
                                 Layout.row,
                                 Layout.alignItemsCenter,
+                                
                               ]}
                             >
                               <Text

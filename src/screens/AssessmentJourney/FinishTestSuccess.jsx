@@ -41,6 +41,7 @@ const FinishTestSuccess = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
+console.log('getSubmittedData',getSubmittedData)
 
   const goToReportScreen = async () => {
     if (totalTime && timeSpentForEachQuestion) {

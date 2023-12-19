@@ -1,3 +1,4 @@
+import { ReadableStreamBYOBRequest } from 'node:stream/web';
 import { ThemeVariables } from '../../@types/theme';
 
 export default function ({}: ThemeVariables) {
@@ -99,6 +100,7 @@ export default function ({}: ThemeVariables) {
       cardBackground: require('./assets/images/carouselbackground.png'),
       referUnion: require('./assets/images/referUnion.png'),
       referRightArrow: require('./assets/images/right-icon.png'),
+      optiontick:require('./assets/images/optiontick.png')
     },
     story: {
       story1: require('./assets/images/story1.png'),

@@ -693,20 +693,12 @@ const ProductInfositeAfterEnrolling = () => {
                           subTitle={ele.totalNoOfQuestions}
                           Question={<Text>Questions • </Text>}
                           time={ele.totalTime}
-                          // icon={
-                          //   <Rightarrow
-                          //     name="arrowright"
-                          //     color={"#27D4FA"}
-                          //     size={25}
-                          //     style={{ marginTop: "2%" }}
-                          //   />
-                          // }
                           text={
                             <Text
                               style={[
                                 Fonts.fontSizeTiny,
                                 Fonts.fontWeightSmall,
-                                { color: Colors.buttonBackgroundColor },
+                                { color: Colors.buttonTextColor },
                               ]}
                             >
                               View Report

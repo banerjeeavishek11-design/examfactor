@@ -51,6 +51,7 @@ const EditProfileDetailsBottomSheet = (props) => {
 
   const handleSlideDown = () => {
     setEditAcademicDetailsBottomSheet(false);
+    setShowDropdown(false)
   };
 
   const [formValues, setFormValues] = useState({

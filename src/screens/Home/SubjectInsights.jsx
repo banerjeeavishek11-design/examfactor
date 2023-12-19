@@ -150,9 +150,6 @@ const SubjectInsights = () => {
   };
 
   const goToBookMarkQuestionscreen = () => {
-    // navigation.navigate("BookmarkedQuestions", {
-    //   subjectCodeForGetBookmarkData,
-    // });
      navigation.navigate("BookmarkedQuestions", {
       allBookmarkedQuestionsDetails:allBookmarkedQuestionsDetails,
       getBookmarkQuestions: getBookmarkQuestions,

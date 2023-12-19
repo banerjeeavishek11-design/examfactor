@@ -10,6 +10,7 @@ import {
   Alert,
   BackHandler,
 } from "react-native";
+// import {TouchableOpacity} from "react-native-gesture-handler";
 import React, { useState, useEffect } from "react";
 import { useTheme } from "../../hooks";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -182,7 +183,7 @@ const Questions = (props) => {
     if (sectionQustions) {
       questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
     }
-  },[]);
+  }, []);
 
   const handleBackPress = () => {
     SetExitFromExamConfirmationBottomSheetVisible(true);
@@ -326,6 +327,7 @@ const Questions = (props) => {
   };
 
   const goToFinishTestSuccessScreen = async () => {
+    console.log('questionAfterAddProperty',questionAfterAddProperty)
     if (!submittedManually) {
       setIsLoading(true);
       const accessToken = await AsyncStorage.getItem("accessToken");
@@ -342,7 +344,7 @@ const Questions = (props) => {
         setSubmitting(false);
         dispatch(storeAssessmentSubmitData(res.data));
         AsyncStorage.setItem("assessmentSubmitData", JSON.stringify(res.data));
-        console.log("assessmentSubmit", res.data);
+        // console.log("assessmentSubmit", res.data);
         setFinishAssessmentBottomSheet(false);
         setIsLoading(false);
         setRateUsBottomsheet(true);
@@ -369,12 +371,17 @@ const Questions = (props) => {
     }
   };
 
-useEffect(()=>{
-// questionContent.map((ele)=>{
-//   console.log('element',ele)
-// })
-console.log('questionContent',questionContent)
-},[])
+  useEffect(() => {
+    // questionContent.map((ele)=>{
+    //   console.log('element',ele)
+    // })
+    // console.log('questionContent',questionContent)
+  }, []);
+
+  const openFinishBottomSheet = () => {
+    setFinishAssessmentBottomSheet(true);
+    console.log('click')
+  };
 
   return (
     <View style={styles.container}>
@@ -424,9 +431,7 @@ console.log('questionContent',questionContent)
                   goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
                 />
               ) : null}
-              <TouchableOpacity
-                onPress={() => setFinishAssessmentBottomSheet(true)}
-              >
+              <TouchableOpacity onPress={() => openFinishBottomSheet()}>
                 <PrimaryGradient styleProp={[styles.button]}>
                   <Text
                     style={[
@@ -536,12 +541,13 @@ console.log('questionContent',questionContent)
                   style={[
                     Layout.alignItemsCenter,
                     {
-                      width: "22%",
-                      height: 25,
+                      width: "25%",
+                      height: 30,
                       backgroundColor:
                         Colors.categoryScreenbuttonBackgroundColor,
                       borderRadius: 8,
                       padding: 5,
+                      // paddingBottom:5
                     },
                   ]}
                 >
@@ -556,15 +562,15 @@ console.log('questionContent',questionContent)
                       },
                     ]}
                   >
-                    + {ele.positive} mark
+                    + {ele.positive} marks
                   </Text>
                 </View>
                 <View
                   style={[
                     Layout.alignItemsCenter,
                     {
-                      width: "22%",
-                      height: 25,
+                      width: "25%",
+                      height: 30,
                       backgroundColor:
                         Colors.categoryScreenbuttonBackgroundColor,
                       borderRadius: 8,
@@ -604,7 +610,7 @@ console.log('questionContent',questionContent)
             >
               {sectionQustions && questionContent?.length
                 ? questionContent.map((qcon, index) => {
-                    console.log("qcon", qcon);
+                    // console.log("qcon", qcon);
                     const id =
                       sectionQustions[currentQuestionIndex].id + "" + index;
                     return (

@@ -101,7 +101,7 @@ const CommonButton = ({
         ) : null}
       </View>
       {text ? (
-        <View style={{ flex: 4, marginTop: "2%" }}>{text}</View>
+        <View style={{ flex: 5, marginTop: "2%" }}>{text}</View>
       ) : (
         <View style={{ flex: 1, marginTop: "2%" }}>{icon}</View>
       )}
