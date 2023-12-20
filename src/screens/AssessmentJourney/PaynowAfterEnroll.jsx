@@ -37,6 +37,9 @@ const PaynowAfterEnroll = () => {
   const [usedCoin, setUsedCoin] = useState(0);
   const [coupons, setCoupons] = useState([]);
   const [couponsDetails, setCouponsDetails] = useState([]);
+  const [couponDiscountValue, setCouponDiscountValue] = useState(0);
+  const [couponCode, setCouponCode] = useState("");
+  const [isRemoveMode, setIsRemoveMode] = useState(false);
   const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
 
@@ -44,14 +47,24 @@ const PaynowAfterEnroll = () => {
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
 
+  // useEffect(() => {
+  //   if (selectedCoupon) {
+  //     setCouponDiscount(selectedCoupon.discountValue.maximumDiscountedAmount);
+  //     console.log("selectedCoupon", selectedCoupon);
+  //   } else {
+  //     setCouponDiscount(0);
+  //   }
+  // }, [selectedCoupon]);
+
+
   useEffect(() => {
-    if (selectedCoupon) {
-      setCouponDiscount(selectedCoupon.discountValue.maximumDiscountedAmount);
-      console.log("selectedCoupon", selectedCoupon);
+    if (couponDiscountValue) {
+      setCouponDiscount(couponDiscountValue);
+      console.log("couponDiscountValue", couponDiscountValue);
     } else {
       setCouponDiscount(0);
     }
-  }, [selectedCoupon]);
+  }, [couponDiscountValue]);
 
   useEffect(() => {
     getProductById();
@@ -60,7 +73,7 @@ const PaynowAfterEnroll = () => {
 
   useEffect(() => {
     let total = productInfo.totalPriceAfterDiscount;
-    if (selectedCoupon && couponDiscount) {
+    if (couponDiscount) {
       const temp = total - couponDiscount;
       total = temp > 0 ? temp : 0;
     }
@@ -205,13 +218,22 @@ const PaynowAfterEnroll = () => {
       });
   };
 
-
-  const handleSelectedCoupon = (index) => {
+  const handleButtonToggle = () => {
+    setIsRemoveMode(!isRemoveMode);
   };
 
-  const handleRemoveCoupon = () => {
+  const handleRemoveCoupon = (idx) => {
+    // Handle remove coupon logic
+    handleButtonToggle();
+    setCouponDiscountValue("");
+    setCouponCode("");
   };
 
+  const handleSelectedCoupon = (idx, code, discountValue) => {
+    setCouponCode(code);
+    setCouponDiscountValue(discountValue?.maximumDiscountedAmount || 0);
+    handleButtonToggle();
+  };
 
   return (
     <View style={[Layout.container]}>
@@ -526,7 +548,8 @@ const PaynowAfterEnroll = () => {
                 </Text>
               </View>
               <View style={styles.horizontalLine} />
-              {selectedCoupon && (
+              {/* {selectedCoupon && ( */}
+              {couponCode && (
                 <>
                   <View
                     style={[
@@ -546,7 +569,7 @@ const PaynowAfterEnroll = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      Applied Coupon - {selectedCoupon.code}
+                      Applied Coupon - {couponCode}
                     </Text>
                     <Text
                       style={[
@@ -555,12 +578,14 @@ const PaynowAfterEnroll = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      ₹ {couponDiscount}
+                      ₹ {couponDiscountValue}
                     </Text>
                   </View>
                   <View style={styles.horizontalLine} />
                 </>
               )}
+
+              {/* )} */}
               <View
                 style={[
                   Layout.display,
@@ -699,31 +724,34 @@ const PaynowAfterEnroll = () => {
                   </Text>
                 </View>
                 <View style={[Layout.justifyContentCenter]}>
-                  
-                    <TouchableOpacity onPress={() => handleRemoveCoupon(idx)}>
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.buttonTextColor },
-                        ]}
-                      >
-                        REMOVE
-                      </Text>
-                    </TouchableOpacity>
-                  
-                    <TouchableOpacity onPress={() => handleSelectedCoupon(idx)}>
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.buttonTextColor },
-                        ]}
-                      >
-                        APPLY
-                      </Text>
-                    </TouchableOpacity>
-                  
+                  {/* <TouchableOpacity
+                    onPress={() =>
+                      isRemoveMode
+                        ? handleRemoveCoupon(idx)
+                        : handleSelectedCoupon(idx,val?.code,val?.discountValue?.maximumDiscountedAmount)
+                    }
+                  > */}
+                  <TouchableOpacity
+                    onPress={() =>
+                      isRemoveMode
+                        ? handleRemoveCoupon(idx)
+                        : handleSelectedCoupon(
+                            idx,
+                            val?.code,
+                            val?.discountValue
+                          )
+                    }
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.buttonTextColor },
+                      ]}
+                    >
+                      {isRemoveMode ? "REMOVE" : "APPLY"}
+                    </Text>
+                  </TouchableOpacity>
                 </View>
               </View>
             ))}
