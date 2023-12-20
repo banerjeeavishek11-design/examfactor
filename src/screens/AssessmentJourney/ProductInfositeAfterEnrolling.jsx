@@ -795,8 +795,8 @@ const styles = StyleSheet.create({
     width: "18.4%",
   },
   icon: {
-    width: 28,
-    height: 28,
+    width: 38,
+    height: 38,
     marginTop: "-12%",
   },
   badge: {
@@ -810,7 +810,7 @@ const styles = StyleSheet.create({
     top: "5%",
     zIndex: 5,
     position: "relative",
-  },
+  },  
   badgeText: {
     fontSize: 12,
     fontWeight: "600",

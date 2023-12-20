@@ -18,6 +18,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation } from "@react-navigation/native";
 import { reportIndividualQuestions } from "../../services/reportQuestionService";
 import ReportReviewBottomSheet from "./ReportReviewBottomSheet";
+import {
+  notifyMessage,
+  notifyWarningMessage,
+} from "../../utils/error-toast-API";
 
 const lessThanThreeStarOptions = [
   { name: "Question confusing", isChecked: false },
@@ -63,9 +67,20 @@ const ExperienceBottomSheet = (props) => {
         setOpenQuestionReportBottomSheetVisible(false);
         setSelectedIssues([]);
         setReportReviewBottomSheet(true);
+        setComment('')
       })
       .catch((error) => {
         console.log("errorFromQuestionReport", error);
+        if (error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while report question");
+        }
       });
   };
 
@@ -223,37 +238,6 @@ const ExperienceBottomSheet = (props) => {
                       ))}
                     </View>
                   </View>
-
-                  {/* <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.alignItemsCenter,
-                      styles.inputField,
-                      { paddingHorizontal: 10, marginTop: "5%" },
-                    ]}
-                  >
-                    <TextInput
-                      style={[
-                        Layout.fullWidth,
-                        Layout.justifyContentCenter,
-                        Fonts.textCenter,
-                        Fonts.fontSizeExtraSmall,
-                        {
-                          color: Colors.inputFieldTextColor,
-                          textAlign: "left",
-                          paddingLeft: "0%",
-                          top: "-8%",
-                        },
-                      ]}
-                      placeholder="Please brief describe the issue"
-                      placeholderTextColor="#7A7A82"
-                      multiline={true}
-                      value={comment}
-                      onChangeText={(text) => setComment(text)}
-                    />
-                  </View> */}
-
                   <View
                     style={[
                       Layout.display,

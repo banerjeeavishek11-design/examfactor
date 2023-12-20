@@ -9,6 +9,7 @@ import {
   ImageBackground,
   Animated,
   RefreshControl,
+  Clipboard,
 } from "react-native";
 import React, { useState, useEffect, useRef } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -217,8 +218,8 @@ const Home = ({ route }) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getCouponDetails(accessToken, params)
       .then((res) => {
-        setCouponsDetails(res.data.content);
-        console.log('consolefromcarousel',res.data.content)
+        let filteredCoupon = res.data.content.filter((ele)=>ele.couponType === "GENERAL_DISCOUNT")
+        setCouponsDetails(filteredCoupon);
       })
       .catch((error) => {
         console.log("consolefromHomeForCoupons", error);
@@ -383,6 +384,7 @@ const Home = ({ route }) => {
   };
 
   const handleCopyCode = (code) => {
+    Clipboard.setString(code);
     setIsCodeCopied(true);
     setTimeout(() => {
       setIsCodeCopied(false);
@@ -1002,7 +1004,7 @@ const Home = ({ route }) => {
                               { color: Colors.white },
                             ]}
                           >
-                            {item.code}
+                            {item?.code}
                           </Text>
                           <TouchableOpacity
                             onPress={() => handleCopyCode(item.code)}
@@ -1017,7 +1019,7 @@ const Home = ({ route }) => {
                             />
                           </TouchableOpacity>
                           {isCodeCopied &&
-                            notifyWarningMessage("Coupon Copied!!!")}
+                            notifyWarningMessage("Code Copied!!!")}
                         </View>
                         <View style={{ width: "85%", marginTop: "3%" }}>
                           <Text

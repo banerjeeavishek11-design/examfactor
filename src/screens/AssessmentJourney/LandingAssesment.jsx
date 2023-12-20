@@ -258,7 +258,7 @@ const LandingAssesment = () => {
                 style={[
                   Layout.row,
                   {
-                    marginVertical: "2%",
+                    marginVertical: "0%",
                   },
                 ]}
               >
@@ -357,7 +357,7 @@ const LandingAssesment = () => {
                     const tenureInDays = studentTenure
                       ? studentTenure * 30
                       : null;
-                    const endDate = item.endDate;
+                    const endDate = item?.endDate;
                     const remainingDays = moment(endDate).diff(
                       moment(),
                       "days"
@@ -413,7 +413,7 @@ const LandingAssesment = () => {
                                 },
                               ]}
                             >
-                              Expiring in {remainingDays} days
+                              Expiring in {remainingDays +1} days
                             </Text>
                           </View>
                           <View

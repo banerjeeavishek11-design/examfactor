@@ -25,6 +25,7 @@ import {
   CoinRedemptionBottomSheet,
   MakepaymentBottomSheet,
   TermsAndConditions,
+  SelectOptionBeforeMakePaymentBottomSheet
 } from "../../components";
 import { getMyProfile } from "../../services/myProfileService";
 import { useSelector } from "react-redux";
@@ -42,6 +43,7 @@ import { host, studentService } from "../../environment/Environment";
 import RNFetchBlob from "rn-fetch-blob";
 import { generateUniqueFilename } from "../../utils/utility-methods";
 import Toast from "react-native-toast-message";
+
 
 var webengage = new WebEngage();
 
@@ -65,6 +67,10 @@ const SidebarUnAuthed = (props) => {
 
   const [productsPurchased, setProductsPurchased] = useState([]);
   const [productList, setProductList] = React.useState([]);
+  const [
+    selectOptionBeforeMakePaymentBottomSheetVisible,
+    setselectOptionBeforeMakePaymentBottomSheetVisibleVisible,
+  ] = useState(false);
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
@@ -248,7 +254,7 @@ const SidebarUnAuthed = (props) => {
   };
 
   const openMakePaymentBottomSheet = () => {
-    setmakePaymentBottomSheetVisible(true);
+    setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true);
   };
 
   const openTermsAndCondition = () => {
@@ -1174,11 +1180,19 @@ const SidebarUnAuthed = (props) => {
           }
           coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
         />
-        <MakepaymentBottomSheet
+        {/* <MakepaymentBottomSheet
           setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
           makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
           keyFeature={"PRACTICE"}
-        />
+        /> */}
+        <SelectOptionBeforeMakePaymentBottomSheet
+        setselectOptionBeforeMakePaymentBottomSheetVisibleVisible={
+          setselectOptionBeforeMakePaymentBottomSheetVisibleVisible
+        }
+        selectOptionBeforeMakePaymentBottomSheetVisible={
+          selectOptionBeforeMakePaymentBottomSheetVisible
+        }
+      />
         <TermsAndConditions
           setModalVisible={setModalVisible}
           modalVisible={modalVisible}

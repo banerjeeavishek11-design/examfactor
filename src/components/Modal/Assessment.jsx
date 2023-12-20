@@ -183,7 +183,9 @@ const Questions = (props) => {
     if (sectionQustions) {
       questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
     }
-  }, []);
+  }, [sectionQustions]);
+
+
 
   const handleBackPress = () => {
     SetExitFromExamConfirmationBottomSheetVisible(true);
@@ -327,7 +329,6 @@ const Questions = (props) => {
   };
 
   const goToFinishTestSuccessScreen = async () => {
-    console.log('questionAfterAddProperty',questionAfterAddProperty)
     if (!submittedManually) {
       setIsLoading(true);
       const accessToken = await AsyncStorage.getItem("accessToken");
@@ -371,16 +372,9 @@ const Questions = (props) => {
     }
   };
 
-  useEffect(() => {
-    // questionContent.map((ele)=>{
-    //   console.log('element',ele)
-    // })
-    // console.log('questionContent',questionContent)
-  }, []);
-
   const openFinishBottomSheet = () => {
     setFinishAssessmentBottomSheet(true);
-    console.log('click')
+    console.log("click");
   };
 
   return (
@@ -610,9 +604,37 @@ const Questions = (props) => {
             >
               {sectionQustions && questionContent?.length
                 ? questionContent.map((qcon, index) => {
-                    // console.log("qcon", qcon);
                     const id =
                       sectionQustions[currentQuestionIndex].id + "" + index;
+
+                    const renderMathMLQuestion = (qcon) => {
+                      if (
+                        qcon.contentType === "TEXT" &&
+                        qcon.data.includes('<mfenced open="[" close="]" separators="|"')
+                      ) {
+                        const modifiedContent = qcon.data.replace(
+                          '<mfenced open="[" close="]" separators="|"',
+                          '<mfenced open="[" close="]" separators="|" style="border-left: 1px solid white;border-right: 1px solid white;"'
+                        );
+                        return (
+                          <MathJax
+                            mathJaxOptions={mmlOptions}
+                            html={`<div>${modifiedContent}</div>`}
+                            style={[mathjaxStyles.mathjaxContainer]}
+                          />
+                        );
+                      } else if (qcon.contentType === "TEXT") {
+                        return (
+                          <MathJax
+                            mathJaxOptions={mmlOptions}
+                            html={`<div>${qcon.data}</div>`}
+                            style={[mathjaxStyles.mathjaxContainer]}
+                          />
+                        );
+                      }
+                      return null;
+                    };
+
                     return (
                       <View
                         key={id}
@@ -632,13 +654,7 @@ const Questions = (props) => {
                             }}
                           />
                         )}
-                        {qcon.contentType === "TEXT" && (
-                          <MathJax
-                            mathJaxOptions={mmlOptions}
-                            html={`<div>${qcon.data}</div>`}
-                            style={[mathjaxStyles.mathjaxContainer]}
-                          />
-                        )}
+                        {renderMathMLQuestion(qcon)}
                         {qcon.contentType === "TABLE" && (
                           <QuestionTable content={qcon.data} />
                         )}
@@ -839,7 +855,7 @@ const Questions = (props) => {
                     <Text
                       style={[
                         Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
+                        Fonts.fontWeightLarge,
                         { color: Colors.buttonTextColor, marginLeft: "6%" },
                       ]}
                     >
@@ -870,7 +886,7 @@ const Questions = (props) => {
                     <Text
                       style={[
                         Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
+                        Fonts.fontWeightLarge,
                         { color: Colors.buttonTextColor },
                       ]}
                     >
@@ -901,7 +917,7 @@ const Questions = (props) => {
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
-                      Fonts.fontWeightSmall,
+                      Fonts.fontWeightLarge,
                       { marginLeft: "6%", color: Colors.buttonTextColor },
                     ]}
                   >
@@ -929,7 +945,7 @@ const Questions = (props) => {
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
-                      Fonts.fontWeightSmall,
+                      Fonts.fontWeightLarge,
                       { marginLeft: "6%", color: Colors.buttonTextColor },
                     ]}
                   >

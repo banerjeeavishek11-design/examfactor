@@ -23,6 +23,7 @@ import {
   savePurchaseProduct,
 } from "../../services/orderService";
 import { notifyMessage } from "../../utils/error-toast-API";
+import { getCouponDetails } from "../../services/couponService";
 
 const PaynowAfterEnroll = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -35,12 +36,18 @@ const PaynowAfterEnroll = () => {
   const [couponDiscount, setCouponDiscount] = useState(0);
   const [usedCoin, setUsedCoin] = useState(0);
   const [coupons, setCoupons] = useState([]);
+  const [couponsDetails, setCouponsDetails] = useState([]);
   const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
+
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
 
   useEffect(() => {
     if (selectedCoupon) {
       setCouponDiscount(selectedCoupon.discountValue.maximumDiscountedAmount);
+      console.log("selectedCoupon", selectedCoupon);
     } else {
       setCouponDiscount(0);
     }
@@ -48,6 +55,7 @@ const PaynowAfterEnroll = () => {
 
   useEffect(() => {
     getProductById();
+    getCouponDetailsByToken();
   }, []);
 
   useEffect(() => {
@@ -88,7 +96,7 @@ const PaynowAfterEnroll = () => {
   const getProductById = async () => {
     getProductsByProductId(productId)
       .then((res) => {
-        console.log("product details", res.data);
+        // console.log("product details", res.data);
         setProductInfo(res.data);
         setTotalAmount(res.data.totalPriceAfterDiscount);
         setCoupons(res.data.coupons);
@@ -105,6 +113,38 @@ const PaynowAfterEnroll = () => {
           notifyMessage("Login required");
         } else {
           notifyMessage("Something went wrong while fetching product details");
+        }
+      });
+  };
+
+  const getCouponDetailsByToken = async () => {
+    let params = {
+      page: 0,
+      size: 10,
+      active: true,
+      categoryId: selectedGoals[0].categoryName,
+      examId: selectedGoals[0].exams[0].examId,
+    };
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getCouponDetails(accessToken, params)
+      .then((res) => {
+        let filteredCoupon = res.data.content.filter(
+          (ele) => ele.couponType === "GENERAL_DISCOUNT"
+        );
+        // setCoupons(filteredCoupon);
+        setCouponsDetails(filteredCoupon);
+      })
+      .catch((error) => {
+        console.log("consolefromHomeForCoupons", error);
+        if (error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while fetching coupon details");
         }
       });
   };
@@ -164,6 +204,14 @@ const PaynowAfterEnroll = () => {
         }
       });
   };
+
+
+  const handleSelectedCoupon = (index) => {
+  };
+
+  const handleRemoveCoupon = () => {
+  };
+
 
   return (
     <View style={[Layout.container]}>
@@ -302,19 +350,21 @@ const PaynowAfterEnroll = () => {
             </View>
 
             <View>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  {
-                    color: Colors.white,
-                    opacity: Opacity.opacity,
-                    marginTop: "5%",
-                  },
-                ]}
-              >
-                ADD-ONS
-              </Text>
+              {productInfo?.addonProducts?.length > 0 ? (
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    {
+                      color: Colors.white,
+                      opacity: Opacity.opacity,
+                      marginTop: "5%",
+                    },
+                  ]}
+                >
+                  ADD-ONS
+                </Text>
+              ) : null}
               {productInfo?.addonProducts?.map((item) => (
                 <View
                   key={item.id}
@@ -326,7 +376,7 @@ const PaynowAfterEnroll = () => {
                     },
                   ]}
                 >
-                  <View style={[ Layout.rowHCenter,]}>
+                  <View style={[Layout.rowHCenter]}>
                     <View style={{ width: "80%" }}>
                       <Text
                         style={[
@@ -355,7 +405,7 @@ const PaynowAfterEnroll = () => {
                         Price : ₹{item.price}
                       </Text>
                     </View>
-                    <TouchableOpacity style={{marginLeft:'10%'}}>
+                    <TouchableOpacity style={{ marginLeft: "10%" }}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -593,6 +643,90 @@ const PaynowAfterEnroll = () => {
                 </Text>
               </View>
             </View>
+            {couponsDetails?.map((val, idx) => (
+              <View
+                key={val.code}
+                style={[
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  {
+                    // height: 86,
+                    borderRadius: 14,
+                    backgroundColor: Colors.CardBackgroundColor,
+                    marginTop: "4%",
+                  },
+                ]}
+              >
+                <View
+                // style={{ width: "88%" }}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightTiny,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {val.code}
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightTiny,
+                      {
+                        color: Colors.white,
+                        marginTop: "4%",
+                        opacity: Opacity.opacity,
+                      },
+                    ]}
+                  >
+                    {`Minimum cart value ${val?.discountValue?.minimumCartValue}`}
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightTiny,
+                      {
+                        color: Colors.white,
+                        marginTop: "4%",
+                        opacity: Opacity.opacity,
+                      },
+                    ]}
+                  >
+                    {`Get flat ${val?.discountValue?.discountValue}% off up to ${val?.discountValue?.maximumDiscountedAmount}`}
+                  </Text>
+                </View>
+                <View style={[Layout.justifyContentCenter]}>
+                  
+                    <TouchableOpacity onPress={() => handleRemoveCoupon(idx)}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.buttonTextColor },
+                        ]}
+                      >
+                        REMOVE
+                      </Text>
+                    </TouchableOpacity>
+                  
+                    <TouchableOpacity onPress={() => handleSelectedCoupon(idx)}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.buttonTextColor },
+                        ]}
+                      >
+                        APPLY
+                      </Text>
+                    </TouchableOpacity>
+                  
+                </View>
+              </View>
+            ))}
           </ScrollView>
           <View style={{ justifyContent: "flex-end", flex: 1 }}>
             <View style={[styles.buttomView, { backgroundColor: "#1C1827" }]}>
@@ -670,8 +804,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   icon: {
-    width: 28,
-    height: 28,
+    width: 38,
+    height: 38,
     marginTop: "-12%",
   },
   badge: {

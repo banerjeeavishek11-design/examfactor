@@ -33,7 +33,7 @@ const Report = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const dispatch = useDispatch();
-  const { sessionId, assessmentId, studentScore, totalTime } =
+  const { sessionId, assessmentId, totalTime } =
     route.params || {};
   const [isLoading, setIsLoading] = useState(true);
   const [reportDetailsData, setReportDetailsData] = useState();
@@ -45,6 +45,8 @@ const Report = () => {
   const getSubmittedData = useSelector(
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
+
+// console.log('getSubmittedData',getSubmittedData)
 
   useEffect(() => {
     fetchData();
@@ -67,7 +69,7 @@ const Report = () => {
   const getReportDetails = async () => {
     setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
-    let sumbmitId = sessionId || getSubmittedData.id;
+    let sumbmitId = sessionId || getSubmittedData?.id;
     await getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
       .then((res) => {
         dispatch(showViewReport(res.data));
@@ -97,6 +99,7 @@ const Report = () => {
     setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     const studentId = await AsyncStorage.getItem("studentId");
+    const assessmentIdForLeaderBoard = assessmentId || getSubmittedData?.assessmentId
     setStudentId(studentId);
     let topLimit = 5;
     await getLeaderBoardDetails(
@@ -104,7 +107,7 @@ const Report = () => {
       studentId,
       score,
       topLimit,
-      assessmentId
+      assessmentIdForLeaderBoard
     )
       .then((res) => {
         setLeaderBoardDetails(res.data);
@@ -113,7 +116,6 @@ const Report = () => {
       })
       .catch((error) => {
         setIsLoading(false);
-        Alert.alert(error.message, "showing error");
         console.log("errorgetingfromLeaderboard", error);
         if (error.response.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
