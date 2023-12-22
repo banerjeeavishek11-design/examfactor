@@ -42,7 +42,7 @@ let sectionId;
 let allSectionAnswers = [];
 let answers = [];
 let questionIdForReportQuestion;
-const Questions = (props) => {
+const Assessment = (props) => {
   const { Images, Fonts, Layout } = useTheme();
   const navigation = useNavigation();
   const dispatch = useDispatch();
@@ -81,6 +81,7 @@ const Questions = (props) => {
     exitFromExamConfirmationBottomSheetVisible,
     SetExitFromExamConfirmationBottomSheetVisible,
   ] = useState(false);
+const [isTestSubmitted,setIsTestSubmitted] = useState(false)
 
   const mmlOptions = {
     styles: {
@@ -345,16 +346,11 @@ const Questions = (props) => {
         setSubmitting(false);
         dispatch(storeAssessmentSubmitData(res.data));
         AsyncStorage.setItem("assessmentSubmitData", JSON.stringify(res.data));
-        // console.log("assessmentSubmit", res.data);
         setFinishAssessmentBottomSheet(false);
         setIsLoading(false);
         setRateUsBottomsheet(true);
         allSectionAnswers = [];
-        // setTimeout(() => {
-        //   setIsLoading(false);
-        //   setRateUsBottomsheet(true);
-        //   allSectionAnswers = [];
-        // }, 2000);
+        setIsTestSubmitted(true)
       } catch (error) {
         setSubmitting(false);
         if (error.response.status === 401 || error.code === "invalid_grant") {
@@ -423,6 +419,7 @@ const Questions = (props) => {
                     assessmentInstruction[sectionIndex]?.timeDuration
                   }
                   goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
+                  isTestSubmitted={isTestSubmitted}
                 />
               ) : null}
               <TouchableOpacity onPress={() => openFinishBottomSheet()}>
@@ -612,10 +609,11 @@ const Questions = (props) => {
                         qcon.contentType === "TEXT" &&
                         qcon.data.includes('<mfenced open="[" close="]" separators="|"')
                       ) {
-                        const modifiedContent = qcon.data.replace(
-                          '<mfenced open="[" close="]" separators="|"',
-                          '<mfenced open="[" close="]" separators="|" style="border-left: 1px solid white;border-right: 1px solid white;"'
-                        );
+                        const modifiedContent = qcon.data
+                        // .replace(
+                        //   '<mfenced open="[" close="]" separators="|"',
+                        //   '<mfenced open="[" close="]" separators="|" style="border-left: 1px solid white;border-right: 1px solid white;"'
+                        // );
                         return (
                           <MathJax
                             mathJaxOptions={mmlOptions}
@@ -809,10 +807,10 @@ const Questions = (props) => {
       <View style={{ position: "absolute", bottom: 0, left: 0, right: 0 }}>
         {isLoading ? (
           <View style={styles.loader}>
-            <ActivityIndicator
+            {/* <ActivityIndicator
               size="large"
               color={Colors.buttonBackgroundColor}
-            />
+            /> */}
           </View>
         ) : (
           <View>
@@ -960,7 +958,7 @@ const Questions = (props) => {
     </View>
   );
 };
-export default Questions;
+export default Assessment;
 
 const styles = StyleSheet.create({
   container: {

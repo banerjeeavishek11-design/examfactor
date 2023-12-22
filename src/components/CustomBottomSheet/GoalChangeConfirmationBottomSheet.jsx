@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
   },
   modalView: {
     width: "92%",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    backgroundColor: "rgba(0, 0, 0, 1)",
     borderRadius: 20,
     padding: 30,
     alignItems: "center",

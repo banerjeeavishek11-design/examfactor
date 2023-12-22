@@ -20,9 +20,15 @@ import { ScrollView } from "react-native-gesture-handler";
 import { CommonButton } from "../../theme";
 import { getProductsByProductId } from "../../services/productService";
 import moment from "moment";
+import HTMLView from "react-native-htmlview";
 import { useSelector } from "react-redux";
+import Toast from "react-native-toast-message";
 import { notifyMessage } from "../../utils/error-toast-API";
 import { userActivity } from "../../utils/userActivity";
+import { host, productService } from "../../environment/Environment";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { generateUniqueFilename } from "../../utils/utility-methods";
+import RNFetchBlob from "rn-fetch-blob";
 
 const buttons = {
   DIAGNOSTIC: {
@@ -71,13 +77,18 @@ const buttons = {
   },
 };
 
+const htmlstyle = {
+  p: { color: "white" },
+  div: { color: "white" },
+};
+
 const ProductInfositeAfterEnrolling = () => {
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
   const navigation = useNavigation();
   const [productInfo, setProductInfo] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [coinCount, setCoinCount] = useState(200);
+  const [viewDetails, setViewDetails] = useState(false);
   const [filteredInprogressAssessments, setFilteredInprogressAssessments] =
     useState([]);
   const [filteredCompletedAssessments, setFilteredCompletedAssessments] =
@@ -121,10 +132,11 @@ const ProductInfositeAfterEnrolling = () => {
     });
   };
 
-  const goToReportScreen = (sessionId,assessmentId) => {
+  const goToReportScreen = (sessionId, assessmentId) => {
     if (sessionId) {
       navigation.navigate("ReportScreen", {
-        sessionId,assessmentId
+        sessionId,
+        assessmentId,
       });
     }
   };
@@ -211,42 +223,65 @@ const ProductInfositeAfterEnrolling = () => {
     setFilteredCompletedAssessments(temp);
   };
 
-  // const filteredInprogressAssessments = productInfo.linkedAssessment?.filter(
-  //   (ele) => {
-  //     let assessmentState;
-  //     for (let i = 0; i < mockDetails.length; i++) {
-  //       if (
-  //         mockDetails[i]?.assessmentsState &&
-  //         mockDetails[i]?.assessmentsState[ele.assessmentId]
-  //       ) {
-  //         assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
-  //       }
-  //     }
-  //     return (
-  //       (assessmentState && assessmentState?.state === 'INPROGRESS') ||
-  //       assessmentState?.state === 'NOT_STARTED'
-  //     );
-  //   }
-  // );
+  const downloadSyllabus = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    const { dirs } = RNFetchBlob.fs;
+    const dirToSave =
+      Platform.OS == "ios" ? dirs.DocumentDir : dirs.DownloadDir;
+    const filename = productInfo.syllabusFileName
+      ? productInfo.syllabusFileName
+      : "file.pdf";
+    const uniqueFilename = generateUniqueFilename(filename);
+    console.log("unique filename", uniqueFilename);
+    try {
+      const pdfData = await RNFetchBlob.config({
+        fileCache: true,
+        ios: {
+          fileCache: true,
+          title: uniqueFilename,
+          path: `${dirToSave}/${uniqueFilename}`,
+          appendExt: "pdf",
+        },
+        addAndroidDownloads: {
+          useDownloadManager: true,
+          notification: true,
+          title: uniqueFilename,
+          mediaScannable: true,
+          mime: "application/pdf",
+          path: `${dirToSave}/${uniqueFilename}`,
+          appendExt: "pdf",
+        },
+      }).fetch("GET", `${productService}/v1/products/${productId}/syllabus`, {
+        "Content-Type": "application/octet-stream",
+        Authorization: `Bearer ${accessToken}`,
+        Host: host,
+      });
+      const filePath = `${dirToSave}/${uniqueFilename}`;
+      if (Platform.OS === "ios") {
+        await RNFetchBlob.fs.mv(pdfData.path(), filePath);
+        await RNFetchBlob.fs.writeFile(filePath, pdfData.data, "base64");
+        RNFetchBlob.ios.previewDocument(filePath);
+      }
+      console.log("saved in ", pdfData.path());
+      Toast.show({
+        type: "success",
+        text1: "Syllabus downloaded",
+        position: "bottom",
+      });
+      console.log("PDF downloaded successfully");
+    } catch (error) {
+      console.log("Error from downloadSyllabus", error);
+      Toast.show({
+        type: "error",
+        text1: "There is some issue while downloading the syllabus",
+        position: "bottom",
+      });
+    }
+  };
 
-  // const filteredCompletedAssessments = productInfo.linkedAssessment?.filter(
-  //   (ele) => {
-  //     let assessmentState;
-  //     for (let i = 0; i < mockDetails.length; i++) {
-  //       if (
-  //         mockDetails[i]?.assessmentsState &&
-  //         mockDetails[i]?.assessmentsState[ele.assessmentId]
-  //       ) {
-  //         assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
-  //         console.log('assessmentStateCompleted', assessmentState);
-  //       }
-  //     }
-  //     if (assessmentState && assessmentState.state === 'COMPLETED') {
-  //       ele.sesessionId = assessmentState.sessionId;
-  //     }
-  //     return assessmentState && assessmentState.state === 'COMPLETED';
-  //   }
-  // );
+  const showDetails = () => {
+    setViewDetails((viewDetails) => !viewDetails);
+  };
 
   return (
     <View style={styles.container}>
@@ -413,12 +448,13 @@ const ProductInfositeAfterEnrolling = () => {
                 </Text>
               </View>
 
-              <View
+              <TouchableOpacity
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
                   { display: "flex", marginTop: "3%" },
                 ]}
+                onPress={showDetails}
               >
                 <Text
                   style={[
@@ -435,7 +471,119 @@ const ProductInfositeAfterEnrolling = () => {
                   size={20}
                   style={{ marginLeft: "1%", top: -2 }}
                 />
-              </View>
+              </TouchableOpacity>
+              {viewDetails && (
+                <View>
+                  <View style={{ marginTop: "3%" }}>
+                    {/<[a-z][\s\S]*>/i.test(productInfo?.summary) ? (
+                      <HTMLView
+                        value={productInfo?.summary.replace(/\n|&nbsp;/g, "")}
+                        stylesheet={htmlstyle}
+                      />
+                    ) : (
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white, marginTop: "2%" },
+                        ]}
+                      >
+                        {productInfo?.summary}
+                      </Text>
+                    )}
+                  </View>
+
+                  <View style={{ marginTop: "3%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      Description
+                    </Text>
+                    {/<[a-z][\s\S]*>/i.test(productInfo?.summary) ? (
+                      <HTMLView
+                        value={productInfo?.productDescription}
+                        stylesheet={htmlstyle}
+                      />
+                    ) : (
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white, marginTop: "2%" },
+                        ]}
+                      >
+                        {productInfo?.productDescription}
+                      </Text>
+                    )}
+                  </View>
+
+                  <View style={{ marginTop: "5%" }}>
+                    <TouchableOpacity
+                      style={[
+                        {
+                          width: 166,
+                          height: 40,
+                          borderColor: Colors.buttonBorderColor,
+                          borderWidth: 1,
+                          borderRadius: 8,
+                          justifyContent: "center",
+                        },
+                      ]}
+                      onPress={downloadSyllabus}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          {
+                            color: Colors.buttonBorderColor,
+                            textAlign: "center",
+                          },
+                        ]}
+                      >
+                        Download Syllabus
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+
+                  <View
+                    style={[
+                      styles.card,
+                      Layout.fullWidth,
+                      Layout.autoHeight,
+                      {
+                        backgroundColor:
+                          Colors.categoryScreenbuttonBackgroundColor,
+                        padding: 15,
+                        borderRadius: 12,
+                      },
+                    ]}
+                  >
+                    <View>
+                      {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
+                        <HTMLView
+                          value={productInfo?.tableofContents}
+                          stylesheet={htmlstyle}
+                        />
+                      ) : (
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.white, marginTop: "2%" },
+                          ]}
+                        >
+                          {productInfo?.tableofContents}
+                        </Text>
+                      )}
+                    </View>
+                  </View>
+                </View>
+              )}
               <View
                 style={[
                   Layout.row,
@@ -685,7 +833,7 @@ const ProductInfositeAfterEnrolling = () => {
               ) : tabButtons[1].active ? (
                 <View>
                   {filteredCompletedAssessments?.map((ele, i) => {
-                    console.log("ele",ele)
+                    console.log("ele", ele);
                     return (
                       <View key={i}>
                         <CommonButton
@@ -707,7 +855,9 @@ const ProductInfositeAfterEnrolling = () => {
                           titleColor={Colors.white}
                           subTitleColor={Colors.white}
                           subTitleOpacity={Opacity.opacity}
-                          onPress={() => goToReportScreen(ele?.sesessionId,ele.assessmentId)}
+                          onPress={() =>
+                            goToReportScreen(ele?.sesessionId, ele.assessmentId)
+                          }
                         />
                       </View>
                     );
@@ -810,7 +960,7 @@ const styles = StyleSheet.create({
     top: "5%",
     zIndex: 5,
     position: "relative",
-  },  
+  },
   badgeText: {
     fontSize: 12,
     fontWeight: "600",

@@ -7,6 +7,7 @@ import {
   Text,
   Image,
   Clipboard,
+  Dimensions,
 } from "react-native";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -25,6 +26,8 @@ import MakePaymentBottomSheet from "./MakePaymentBottomSheet";
 import WebEngage from "react-native-webengage";
 
 var webengage = new WebEngage();
+const deviceHeight = Dimensions.get("window").height;
+const bottomSheetHeight = deviceHeight * 0.7;
 
 const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
   const navigation = useNavigation();
@@ -56,7 +59,6 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
     { id: 4, point: "Concept-level knowledge journey." },
   ];
 
-
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
@@ -84,10 +86,8 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
         visible={selectOptionBeforeMakePaymentBottomSheetVisible}
         animationType="slide"
         transparent={true}
-        // onRequestClose={closeBottomSheet}
       >
         <View style={styles.modalContainer}>
-          {/* Content of the bottom sheet */}
           <View
             style={[
               styles.bottomSheetContent,
@@ -95,8 +95,6 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
-            {/* Add your bottom sheet content here */}
-            {/* For example: */}
             <TouchableOpacity
               onPress={handleSlideDown}
               style={{ position: "absolute", top: -35, left: "98%" }}
@@ -143,7 +141,7 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
               SELECT YOUR PLAN
             </Text>
             <ScrollView
-              contentContainerStyle={{ paddingBottom: "15%" }}
+              contentContainerStyle={{ flexGrow: 1, paddingBottom: "15%" }}
               showsVerticalScrollIndicator={false}
             >
               <Text
@@ -324,7 +322,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    // minHeight: 750,
+    minHeight: bottomSheetHeight,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,

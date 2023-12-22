@@ -113,7 +113,7 @@ const Instructions = ({ navigation }) => {
         apiParams
       );
       console.log("res", res.data);
-      navigation.replace("Assessment", {
+      navigation.replace("CountdownScreen", {
         assessmentDetails: res?.data,
         assessmentId,
         productId,
@@ -124,7 +124,6 @@ const Instructions = ({ navigation }) => {
     } catch (error) {
       if (error.response.status === 400) {
         notifyWarningMessage("Assessment already submitted");
-        // navigation.navigate("ReportScreen");
       }
       console.error("Error from Instruction", error);
     }

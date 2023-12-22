@@ -7,58 +7,59 @@ import {
   ActivityIndicator,
   Platform,
   PermissionsAndroid,
-} from 'react-native';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useEffect, useState } from 'react';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { useRoute } from '@react-navigation/native';
-import Downarrow from 'react-native-vector-icons/FontAwesome';
-import { ScrollView } from 'react-native-gesture-handler';
-import { CommonButton } from '../../theme';
-import Lock from 'react-native-vector-icons/MaterialIcons';
-import Star from 'react-native-vector-icons/FontAwesome';
+} from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import React, { useEffect, useState } from "react";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useRoute } from "@react-navigation/native";
+import Downarrow from "react-native-vector-icons/FontAwesome";
+import { ScrollView } from "react-native-gesture-handler";
+import { CommonButton } from "../../theme";
+import Lock from "react-native-vector-icons/MaterialIcons";
+import Star from "react-native-vector-icons/FontAwesome";
 import {
   getProductsByProductId,
   getSylabusByProductId,
-} from '../../services/productService';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import moment from 'moment';
-import HTMLView from 'react-native-htmlview';
-import Rightarrow from 'react-native-vector-icons/AntDesign';
-import { Badge } from 'react-native-paper';
-import { object } from 'yup';
-import { PrimaryGradient } from '../../components';
-import { useDispatch, useSelector } from 'react-redux';
-import { setSelectedCoupon } from '../../store/coupons';
-import { userActivity } from '../../utils/userActivity';
-import RNFS from 'react-native-fs';
-import RNFetchBlob from 'rn-fetch-blob';
-import { host, productService } from '../../environment/Environment';
-import Toast from 'react-native-toast-message';
-import { notifyMessage } from '../../utils/error-toast-API';
-import { generateUniqueFilename } from '../../utils/utility-methods';
+} from "../../services/productService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import moment from "moment";
+import HTMLView from "react-native-htmlview";
+import Rightarrow from "react-native-vector-icons/AntDesign";
+import { Badge } from "react-native-paper";
+import { object } from "yup";
+import { PrimaryGradient, AllSubjectBottomSheet } from "../../components";
+import { useDispatch, useSelector } from "react-redux";
+import { setSelectedCoupon } from "../../store/coupons";
+import { userActivity } from "../../utils/userActivity";
+import RNFS from "react-native-fs";
+import RNFetchBlob from "rn-fetch-blob";
+import { host, productService } from "../../environment/Environment";
+import Toast from "react-native-toast-message";
+import { notifyMessage } from "../../utils/error-toast-API";
+import { generateUniqueFilename } from "../../utils/utility-methods";
+import { set } from "react-hook-form";
 
 const buttons = {
   Frequently_Asked_Question: {
-    name: 'Frequently asked questions',
+    name: "Frequently asked questions",
     buttonDetails: [
       {
         id: 1,
-        title: 'What kind of question will be there?',
+        title: "What kind of question will be there?",
         subTitle:
-          'The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock & 1 Diagnostic is already Live',
+          "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock & 1 Diagnostic is already Live",
       },
-      { id: 2, title: 'How long is this course?' },
-      { id: 3, title: 'Will there be a report after completion?' },
-      { id: 4, title: 'How long is this course?' },
+      { id: 2, title: "How long is this course?" },
+      { id: 3, title: "Will there be a report after completion?" },
+      { id: 4, title: "How long is this course?" },
     ],
   },
 };
 
 const htmlstyle = {
-  p: { color: 'white' },
-  div: { color: 'white' },
+  p: { color: "white" },
+  div: { color: "white" },
 };
 
 var buttonId;
@@ -67,19 +68,28 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const route = useRoute();
   const [expanded, setExpanded] = useState(false);
   const [productInfo, setProductInfo] = useState([]);
-  const [faqHtml, setFaqHtml] = useState('');
-  const [linkedAssessmentData, setLinkedAssessmentData] = useState({});
+  const [faqHtml, setFaqHtml] = useState("");
+  // const [linkedAssessmentData, setLinkedAssessmentData] = useState({});
   const [coinCount, setCoinCount] = useState();
   const [isLoading, setIsLoading] = useState(true);
   const [tabButtons, setTabButtons] = useState([
-    { id: 1, text: 'To do', active: true },
-    { id: 2, text: 'Completed', active: false },
+    { id: 1, text: "To do", active: true },
+    { id: 2, text: "Completed", active: false },
     // { id: 3, text: "In evaluation", active: false },
   ]);
-  const [pdfUri, setPdfUri] = useState(null);
+  const [filteredAssessmentType, setFilteredAssessmentType] = useState([]);
+  const [filterUniqueAssessmentType, setFilterUniqueAssessmentType] = useState(
+    []
+  );
+  const [allSubjectBottomSheetVisible, setAllSubjectBottomSheetVisible] =
+    useState(false);
+  const [selectedSubject, setSelectedSubject] = useState(null);
+  const [filterLinkedAssessment, setFilterLinkedAssessment] = useState();
+  const [allSubjectLinkedAssessmentData, setAllSubjectLinkedAssessmentData] =
+    useState();
 
   const { productId } = route.params;
-  const launchDate = moment(productInfo?.launchDate).format('LL');
+  const launchDate = moment(productInfo?.launchDate).format("LL");
 
   const dispatch = useDispatch();
 
@@ -95,10 +105,27 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
 
   useEffect(() => {
     if (productInfo?.faqs) {
-      const faq = productInfo?.faqs.replace(/\n|&nbsp;/g, '');
+      const faq = productInfo?.faqs.replace(/\n|&nbsp;/g, "");
       setFaqHtml(faq);
     }
   }, [productInfo]);
+
+  useEffect(() => {
+    console.log("productInfo?.linkedAssessment", productInfo?.linkedAssessment);
+    if (productInfo?.linkedAssessment) {
+      const assessmentType = productInfo?.linkedAssessment.map(
+        (ele) => ele.assessmentType
+      );
+      setFilteredAssessmentType(assessmentType);
+    }
+  }, [productInfo?.linkedAssessment]);
+
+  useEffect(() => {
+    if (filteredAssessmentType) {
+      const uniqueAssessmentType = Array.from(new Set(filteredAssessmentType));
+      setFilterUniqueAssessmentType(uniqueAssessmentType);
+    }
+  }, [filteredAssessmentType]);
 
   const handleClick = (buttonId) => {
     // Update the active state of buttons
@@ -117,7 +144,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     buttonId = id;
   };
   const goToCoinScreen = () => {
-    navigation.navigate('Coins');
+    navigation.navigate("Coins");
   };
 
   const getProductById = async () => {
@@ -128,39 +155,34 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     } catch (error) {
       if (
         (error.response && error.response.status === 401) ||
-        error.code === 'invalid_grant'
+        error.code === "invalid_grant"
       ) {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Login' }],
+          routes: [{ name: "Login" }],
         });
-        AsyncStorage.removeItem('accessToken');
-        notifyMessage('Login required');
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
       } else {
-        notifyMessage('Something went wrong while fetching purchased product');
+        notifyMessage("Something went wrong while fetching purchased product");
       }
-      console.log('productError', error);
+      console.log("productError", error);
     }
   };
-
-
-console.log("productInfo",productInfo.linkedAssessment)
-
   const goToProductInfositeAfterEnrollScreen = () => {
     dispatch(setSelectedCoupon(null));
-    navigation.navigate('PaynowAfterEnroll', { productId });
+    navigation.navigate("PaynowAfterEnroll", { productId });
   };
 
   const downloadSyllabus = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     const { dirs } = RNFetchBlob.fs;
     const dirToSave =
-      Platform.OS == 'ios' ? dirs.DocumentDir : dirs.DownloadDir;
+      Platform.OS == "ios" ? dirs.DocumentDir : dirs.DownloadDir;
     const filename = productInfo.syllabusFileName
       ? productInfo.syllabusFileName
-      : 'file.pdf';
+      : "file.pdf";
     const uniqueFilename = generateUniqueFilename(filename);
-    console.log('unique filename', uniqueFilename);
     try {
       const pdfData = await RNFetchBlob.config({
         fileCache: true,
@@ -168,74 +190,97 @@ console.log("productInfo",productInfo.linkedAssessment)
           fileCache: true,
           title: uniqueFilename,
           path: `${dirToSave}/${uniqueFilename}`,
-          appendExt: 'pdf',
+          appendExt: "pdf",
         },
         addAndroidDownloads: {
           useDownloadManager: true,
           notification: true,
           title: uniqueFilename,
           mediaScannable: true,
-          mime: 'application/pdf',
+          mime: "application/pdf",
           path: `${dirToSave}/${uniqueFilename}`,
-          appendExt: 'pdf',
+          appendExt: "pdf",
         },
-      }).fetch('GET', `${productService}/v1/products/${productId}/syllabus`, {
-        'Content-Type': 'application/octet-stream',
+      }).fetch("GET", `${productService}/v1/products/${productId}/syllabus`, {
+        "Content-Type": "application/octet-stream",
         Authorization: `Bearer ${accessToken}`,
         Host: host,
       });
       const filePath = `${dirToSave}/${uniqueFilename}`;
-      if (Platform.OS === 'ios') {
+      if (Platform.OS === "ios") {
         await RNFetchBlob.fs.mv(pdfData.path(), filePath);
-        await RNFetchBlob.fs.writeFile(filePath, pdfData.data, 'base64');
+        await RNFetchBlob.fs.writeFile(filePath, pdfData.data, "base64");
         RNFetchBlob.ios.previewDocument(filePath);
       }
-      console.log('saved in ', pdfData.path());
+      console.log("saved in ", pdfData.path());
       Toast.show({
-        type: 'success',
-        text1: 'Syllabus downloaded',
-        position: 'bottom',
+        type: "success",
+        text1: "Syllabus downloaded",
+        position: "bottom",
       });
-      console.log('PDF downloaded successfully');
+      console.log("PDF downloaded successfully");
     } catch (error) {
-      console.log('Error from downloadSyllabus', error);
+      console.log("Error from downloadSyllabus", error);
       Toast.show({
-        type: 'error',
-        text1: 'There is some issue while downloading the syllabus',
-        position: 'bottom',
+        type: "error",
+        text1: "There is some issue while downloading the syllabus",
+        position: "bottom",
       });
     }
   };
 
-  // const mockDetails = useSelector(
-  //   (state) => state.purchasedProduct.purchasedProductContainer
-  // );
-  // console.log("mockDetails", mockDetails);
+  const linkedAssessmentData = filterUniqueAssessmentType.map((val) => {
+    const productDetails = productInfo?.linkedAssessment
+      .filter((ele) => ele?.assessmentType === val)
+      .map((res) => {
+        return {
+          assessmentName: res.assessmentName,
+          totalNoOfQuestions: res.totalNoOfQuestions,
+          totalTime: res.totalTime,
+          subjects: res.subjects,
+        };
+      });
+    return {
+      assessmentType: val,
+      productDetails,
+    };
+  });
 
-  // let allIndiaMockData = productInfo?.linkedAssessment?.filter(
-  //   (ele) => ele.assessmentType === "ALL_INDIA_MOCK"
-  // );
-  // console.log("allIndiaMockData", productInfo);
-
-  // const filteredInprogressAssessments = allIndiaMockData?.filter((ele) => {
-  //   const assessmentState = mockDetails[0]?.assessmentsState[ele.assessmentId];
-  //   return assessmentState && assessmentState.state === "INPROGRESS";
-  // });
-  // console.log("filteredInprogressAssessments", filteredInprogressAssessments);
-
-  // const filteredCompletedAssessments = allIndiaMockData?.filter((ele) => {
-  //   const assessmentState = mockDetails[0]?.assessmentsState[ele.assessmentId];
-  //   return assessmentState && assessmentState.state === "COMPLETED";
-  // });
-  // console.log("filteredCompletedAssessments", filteredCompletedAssessments);
+  useEffect(() => {
+    console.log("linkedAssessmentData", linkedAssessmentData);
+    setAllSubjectLinkedAssessmentData(linkedAssessmentData);
+  }, [filterUniqueAssessmentType]);
+  const getAssessmentsAsPerSubject = (selectedSubject) => {
+    if (selectedSubject != "All Subjects") {
+      selectedSubject =
+        selectedSubject == "GENERAL TEST" ? "GT" : selectedSubject;
+      let subjectWiseFilterAssessment = linkedAssessmentData.map((ele) => {
+        let assessmentType = ele.assessmentType;
+        let productDetails = ele.productDetails.filter((item) => {
+          let length = item.subjects[0].split("_").length;
+          let subject = item.subjects[0].split("_")[length - 1];
+          console.log("subject", subject);
+          if (subject == selectedSubject) {
+            return item;
+          }
+        });
+        return { assessmentType, productDetails };
+      });
+      console.log("subjectWiseFilterAssessment", subjectWiseFilterAssessment);
+      setAllSubjectLinkedAssessmentData(subjectWiseFilterAssessment);
+    } else {
+      setAllSubjectLinkedAssessmentData(linkedAssessmentData);
+    }
+    setAllSubjectBottomSheetVisible(false);
+  };
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
+      <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size='large'
+            size="large"
             color={Colors.buttonBackgroundColor}
           />
         </View>
@@ -254,7 +299,7 @@ console.log("productInfo",productInfo.linkedAssessment)
                   style={[
                     Layout.row,
                     Layout.alignItemsCenter,
-                    { display: 'flex' },
+                    { display: "flex" },
                   ]}
                 >
                   <Image
@@ -265,13 +310,13 @@ console.log("productInfo",productInfo.linkedAssessment)
                       tintColor: Colors.streakTextColor,
                     }}
                     source={Images.header.backArrow}
-                    resizeMode={'contain'}
+                    resizeMode={"contain"}
                   />
                   <Text
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: '7%' },
+                      { color: Colors.streakTextColor, marginLeft: "7%" },
                     ]}
                   >
                     Back
@@ -292,24 +337,24 @@ console.log("productInfo",productInfo.linkedAssessment)
                   <Image
                     style={styles.icon}
                     source={Images.header.coin}
-                    resizeMode='contain'
+                    resizeMode="contain"
                   />
                 </TouchableOpacity>
               </View>
             </View>
           </View>
           <ScrollView showsVerticalScrollIndicator={false}>
-            <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
+            <View style={[Layout.paddingForFullScreen, { paddingTop: "0%" }]}>
               {productInfo?.imageUrl ? (
                 <Image
                   style={{
-                    width: '100%',
+                    width: "100%",
                     height: 140,
                     borderRadius: 6,
-                    marginTop: '0%',
+                    marginTop: "0%",
                   }}
                   source={{ uri: productInfo?.infoSiteImageUrl }}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
               ) : null}
               <View style={{ marginTop: 10 }}>
@@ -328,7 +373,7 @@ console.log("productInfo",productInfo.linkedAssessment)
                     Fonts.fontWeightSmall,
                     {
                       color: Colors.white,
-                      marginTop: '1%',
+                      marginTop: "1%",
                       opacity: Opacity.opacity,
                     },
                   ]}
@@ -336,35 +381,35 @@ console.log("productInfo",productInfo.linkedAssessment)
                   {productInfo?.studentTenure} months Course • English
                 </Text>
                 <View style={[Layout.row, Layout.alignItemsCenter]}>
-                  <Star name='star' color={'#FFAB48'} size={10} />
+                  <Star name="star" color={"#FFAB48"} size={10} />
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightSmall,
-                      { color: Colors.white, marginTop: '1%' },
+                      { color: Colors.white, marginTop: "1%" },
                     ]}
                   >
-                    {' '}
+                    {" "}
                     {productInfo.prodctRating} •
                   </Text>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightSmall,
-                      { color: '#FFAB48', marginTop: '1%' },
+                      { color: "#FFAB48", marginTop: "1%" },
                     ]}
                   >
-                    {' '}
-                    {productInfo?.noOfReview} students{' '}
+                    {" "}
+                    {productInfo?.noOfReview} students{" "}
                   </Text>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightSmall,
-                      { color: Colors.white, marginTop: '1%' },
+                      { color: Colors.white, marginTop: "1%" },
                     ]}
                   >
-                    {productInfo?.reviewComment || 'bought this pack'}
+                    {productInfo?.reviewComment || "bought this pack"}
                   </Text>
                 </View>
                 <Text
@@ -374,7 +419,7 @@ console.log("productInfo",productInfo.linkedAssessment)
                     Fonts.poppinsItalic,
                     {
                       color: Colors.white,
-                      marginTop: '1%',
+                      marginTop: "1%",
                       opacity: Opacity.opacity,
                     },
                   ]}
@@ -382,10 +427,10 @@ console.log("productInfo",productInfo.linkedAssessment)
                   Launching on {launchDate}
                 </Text>
               </View>
-              <View style={{ marginTop: '3%' }}>
+              <View style={{ marginTop: "3%" }}>
                 {/<[a-z][\s\S]*>/i.test(productInfo?.summary) ? (
                   <HTMLView
-                    value={productInfo?.summary.replace(/\n|&nbsp;/g, '')}
+                    value={productInfo?.summary.replace(/\n|&nbsp;/g, "")}
                     stylesheet={htmlstyle}
                   />
                 ) : (
@@ -393,14 +438,14 @@ console.log("productInfo",productInfo.linkedAssessment)
                     style={[
                       Fonts.fontSizeSmall,
                       Fonts.fontWeightSmall,
-                      { color: Colors.white, marginTop: '2%' },
+                      { color: Colors.white, marginTop: "2%" },
                     ]}
                   >
                     {productInfo?.summary}
                   </Text>
                 )}
               </View>
-              <View style={{ marginTop: '3%' }}>
+              <View style={{ marginTop: "3%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -420,14 +465,14 @@ console.log("productInfo",productInfo.linkedAssessment)
                     style={[
                       Fonts.fontSizeSmall,
                       Fonts.fontWeightSmall,
-                      { color: Colors.white, marginTop: '2%' },
+                      { color: Colors.white, marginTop: "2%" },
                     ]}
                   >
                     {productInfo?.productDescription}
                   </Text>
                 )}
               </View>
-              <View style={{ marginTop: '5%' }}>
+              <View style={{ marginTop: "5%" }}>
                 <TouchableOpacity
                   style={[
                     {
@@ -436,7 +481,7 @@ console.log("productInfo",productInfo.linkedAssessment)
                       borderColor: Colors.buttonBorderColor,
                       borderWidth: 1,
                       borderRadius: 8,
-                      justifyContent: 'center',
+                      justifyContent: "center",
                     },
                   ]}
                   onPress={downloadSyllabus}
@@ -445,7 +490,7 @@ console.log("productInfo",productInfo.linkedAssessment)
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightLarge,
-                      { color: Colors.buttonBorderColor, textAlign: 'center' },
+                      { color: Colors.buttonBorderColor, textAlign: "center" },
                     ]}
                   >
                     Download Syllabus
@@ -476,7 +521,7 @@ console.log("productInfo",productInfo.linkedAssessment)
                       style={[
                         Fonts.fontSizeSmall,
                         Fonts.fontWeightSmall,
-                        { color: Colors.white, marginTop: '2%' },
+                        { color: Colors.white, marginTop: "2%" },
                       ]}
                     >
                       {productInfo?.tableofContents}
@@ -489,7 +534,7 @@ console.log("productInfo",productInfo.linkedAssessment)
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { display: 'flex', marginTop: '5%' },
+                  { display: "flex", marginTop: "5%" },
                 ]}
               >
                 <Text
@@ -501,8 +546,11 @@ console.log("productInfo",productInfo.linkedAssessment)
                 >
                   Contents
                 </Text>
-                <View style={[Layout.row, Layout.justifyContentBetween]}>
-                  <View style={{ marginLeft: '2%' }}>
+                <TouchableOpacity
+                  style={[Layout.row, Layout.justifyContentBetween]}
+                  onPress={() => setAllSubjectBottomSheetVisible(true)}
+                >
+                  <View style={{ marginLeft: "2%" }}>
                     <Text
                       style={[
                         Fonts.fontSizeExtraSmall,
@@ -515,52 +563,39 @@ console.log("productInfo",productInfo.linkedAssessment)
                   </View>
                   <View>
                     <Downarrow
-                      name='angle-down'
-                      color={'white'}
+                      name="angle-down"
+                      color={"white"}
                       size={20}
                       style={{ top: -1 }}
                     />
                   </View>
-                </View>
+                </TouchableOpacity>
               </View>
-              <View style={{ marginTop: '2%' }}>
+              <View style={{ marginTop: "2%" }}>
                 {productInfo?.serviceMapping?.map((ele, i) =>
                   ele.serviceItems.map((item) => (
-                    <View key={i}>
-                      <View style={[Layout.row, { width: '92%' }]}>
-                        <View style={[Layout.rowCenter, { width: '92%' }]}>
-                          <Text
-                            style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightSmall,
-                              { color: Colors.streakTextColor },
-                            ]}
-                          >
-                            {item.itemCount}
-                          </Text>
-                          <Text
-                            style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightSmall,
-                              {
-                                color: Colors.streakTextColor,
-                                marginLeft: '2%',
-                              },
-                            ]}
-                          >
-                            {item.itemCode.replace(/_/g, ' ')} •
-                          </Text>
-                        </View>
-                      </View>
-                      <View style={{ marginTop: '4%' }}>
+                    <View key={i} style={[Layout.row, { width: "92%" }]}>
+                      <View style={[Layout.rowCenter, { width: "92%" }]}>
                         <Text
                           style={[
                             Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            { color: Colors.textGray },
+                            Fonts.fontWeightSmall,
+                            { color: Colors.streakTextColor },
                           ]}
                         >
-                          {item.itemCode.replace(/_/g, ' ')}
+                          {item.itemCount}
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightSmall,
+                            {
+                              color: Colors.streakTextColor,
+                              marginLeft: "2%",
+                            },
+                          ]}
+                        >
+                          {item.itemCode.replace(/_/g, " ")} •
                         </Text>
                       </View>
                     </View>
@@ -568,7 +603,7 @@ console.log("productInfo",productInfo.linkedAssessment)
                 )}
               </View>
 
-              <View>
+              {/* <View>
                 {productInfo?.linkedAssessment?.map((ele, i) => (
                   <View key={i}>
                     <CommonButton
@@ -577,7 +612,7 @@ console.log("productInfo",productInfo.linkedAssessment)
                       Question={<Text>Questions • </Text>}
                       time={ele.totalTime}
                       icon={
-                        <Lock name='lock-outline' color={'#27D4FA'} size={18} />
+                        <Lock name="lock-outline" color={"#27D4FA"} size={18} />
                       }
                       titleColor={Colors.white}
                       subTitleColor={Colors.white}
@@ -585,9 +620,62 @@ console.log("productInfo",productInfo.linkedAssessment)
                     />
                   </View>
                 ))}
-              </View>
+              </View> */}
+              {linkedAssessmentData?.length ? (
+                <View>
+                  {allSubjectLinkedAssessmentData?.map((ele, i) => (
+                    <View key={i}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          {
+                            color: Colors.white,
+                            marginTop: "3%",
+                            opacity: Opacity.opacity,
+                          },
+                        ]}
+                      >
+                        {ele?.assessmentType.replace(/_/g, " ")}
+                      </Text>
+                      {ele.productDetails.map((ele) => (
+                        <View style={{ top: -10 }}>
+                          <CommonButton
+                            title={ele.assessmentName}
+                            subTitle={ele.totalNoOfQuestions}
+                            Question={<Text>Questions • </Text>}
+                            time={ele.totalTime}
+                            icon={
+                              <Lock
+                                name="lock-outline"
+                                color={"#27D4FA"}
+                                size={18}
+                              />
+                            }
+                            titleColor={Colors.white}
+                            subTitleColor={Colors.white}
+                            subTitleOpacity={Opacity.opacity}
+                          />
+                        </View>
+                      ))}
+                    </View>
+                  ))}
+                </View>
+              ) : (
+                <View style={{ flex: 1, justifyContent: "center" }}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.white, textAlign: "center" },
+                    ]}
+                  >
+                    No Data Available
+                  </Text>
+                </View>
+              )}
 
-              <View style={{ marginTop: '5%' }}>
+              <View style={{ marginTop: "5%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -669,7 +757,7 @@ console.log("productInfo",productInfo.linkedAssessment)
                     style={[
                       Fonts.fontSizeSmall,
                       Fonts.fontWeightSmall,
-                      { color: Colors.white, marginTop: '2%' },
+                      { color: Colors.white, marginTop: "2%" },
                     ]}
                   >
                     {productInfo?.faqs}
@@ -696,9 +784,9 @@ console.log("productInfo",productInfo.linkedAssessment)
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightSmall,
                     {
-                      color: Colors.white,
-                      marginLeft: '2%',
-                      marginRight: '4%',
+                      color: "#FEE98D",
+                      marginLeft: "2%",
+                      marginRight: "4%",
                       top: 1,
                       // textDecorationLine: 'line-through',
                     },
@@ -707,9 +795,9 @@ console.log("productInfo",productInfo.linkedAssessment)
                   {Math.floor(productInfo?.totalPrice)}
                 </Text>
                 <Image
-                  style={{ width: 12, height: 12, left: 2 }}
+                  style={{ width: 14, height: 14, left: 2 }}
                   source={Images.header.coin}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
               </View>
               <Text
@@ -719,8 +807,8 @@ console.log("productInfo",productInfo.linkedAssessment)
                   {
                     color: Colors.white,
                     opacity: Opacity.opacity,
-                    marginRight: '2%',
-                    marginLeft: '2%',
+                    marginRight: "2%",
+                    marginLeft: "2%",
                   },
                 ]}
               >
@@ -732,7 +820,7 @@ console.log("productInfo",productInfo.linkedAssessment)
                   Fonts.fontWeightSmall,
                   {
                     color: Colors.white,
-                    marginRight: '3%',
+                    marginRight: "3%",
                   },
                 ]}
               >
@@ -755,6 +843,13 @@ console.log("productInfo",productInfo.linkedAssessment)
               </PrimaryGradient>
             </TouchableOpacity>
           </View>
+          <AllSubjectBottomSheet
+            setAllSubjectBottomSheetVisible={setAllSubjectBottomSheetVisible}
+            allSubjectBottomSheetVisible={allSubjectBottomSheetVisible}
+            productInfo={productInfo}
+            setSelectedSubject={setSelectedSubject}
+            getAssessmentsAsPerSubject={getAssessmentsAsPerSubject}
+          />
         </View>
       )}
     </View>
@@ -767,28 +862,28 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.screenBackgroundColor,
-    width: '100%',
+    width: "100%",
   },
   loader: {
-    minHeight: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   card: {
     borderRadius: 6,
     borderWidth: 1,
     elevation: 2,
-    marginTop: '3%',
+    marginTop: "3%",
   },
   arrowView: {
     borderRadius: 16,
-    overflow: 'hidden',
-    width: '100%',
-    height: 'auto',
+    overflow: "hidden",
+    width: "100%",
+    height: "auto",
     borderWidth: 1,
-    padding: '4%',
-    marginTop: '3%',
+    padding: "4%",
+    marginTop: "3%",
   },
   TabButton: {
     height: 42,
@@ -806,7 +901,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 14,
     borderTopLeftRadius: 14,
     borderTopWidth: 1,
-    padding: '5%',
+    padding: "5%",
     borderTopWidth: 2,
     borderColor: Colors.textGray,
   },
@@ -816,35 +911,35 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.buttonBackgroundColor,
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   icon: {
     width: 38,
     height: 38,
-    marginTop: '-10%',
+    marginTop: "-10%",
   },
   badge: {
-    backgroundColor: '#E53777',
+    backgroundColor: "#E53777",
     borderRadius: 12,
     minWidth: 20,
     paddingVertical: 2,
     paddingHorizontal: 6,
-    justifyContent: 'center',
-    alignItems: 'center',
-    top: '5%',
+    justifyContent: "center",
+    alignItems: "center",
+    top: "5%",
     zIndex: 5,
-    position: 'relative',
+    position: "relative",
   },
   badgeText: {
     fontSize: 12,
-    fontWeight: '600',
-    color: 'white',
+    fontWeight: "600",
+    color: "white",
   },
   overlay: {
-    position: 'absolute',
-    backgroundColor: 'white',
+    position: "absolute",
+    backgroundColor: "white",
     height: 1,
-    width: '80%',
+    width: "80%",
   },
 });

@@ -2,20 +2,22 @@ import React, { useState, useEffect } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-const Timer = ({ totalDuration, goToFinishTestSuccessScreen }) => {
+const Timer = ({ totalDuration, goToFinishTestSuccessScreen,isTestSubmitted }) => {
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(totalDuration);
   const [seconds, setSeconds] = useState(0);
   const navigation = useNavigation();
 
   useEffect(() => {
+    if (isTestSubmitted) {
+      return;
+    }
     const interval = setInterval(() => {
       if (seconds === 0) {
         if (minutes === 0) {
           if (hours === 0) {
-            clearInterval(interval); // Stop the timer
-            goToFinishTestSuccessScreen(); // submitFuncationCall
-            console.log("timercalled");
+            clearInterval(interval);
+            goToFinishTestSuccessScreen();
           } else {
             setHours(hours - 1);
             setMinutes(59);
@@ -31,7 +33,7 @@ const Timer = ({ totalDuration, goToFinishTestSuccessScreen }) => {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [seconds, minutes, hours, navigation]);
+  }, [seconds, minutes, hours, navigation,isTestSubmitted]);
 
   const formatTime = (time) => {
     return time < 10 ? `0${time}` : time;
@@ -60,36 +62,3 @@ const styles = StyleSheet.create({
 
 export default Timer;
 
-// useEffect(() => {
-//   const interval = setInterval(() => {
-//     if (seconds === 1) {
-//       if (minutes === 0) {
-//         setHours(hours - 1);
-//         setMinutes(59);
-//         setSeconds(59);
-//       } else {
-//         setMinutes(minutes - 1);
-//         setSeconds(59);
-//       }
-//     } else {
-//       setSeconds(seconds - 1);
-//     }
-//   }, 1000);
-
-//   return () => clearInterval(interval);
-// }, [seconds, minutes, hours]);
-
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
-
-// const Timer = () => {
-//   return (
-//     <View>
-//       <Text>Timer</Text>
-//     </View>
-//   )
-// }
-
-// export default Timer
-
-// const styles = StyleSheet.create({})

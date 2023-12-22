@@ -369,7 +369,8 @@ const Home = ({ route }) => {
   };
 
   const openCoinRedeptionModal = () => {
-    setCoinRedemptionBottomSheetVisible(true);
+    // setCoinRedemptionBottomSheetVisible(true);
+    setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true);
   };
 
   const openMakePaymentBottomSheet = () => {

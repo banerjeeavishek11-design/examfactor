@@ -63,10 +63,11 @@ class MathJax extends React.Component {
     		${content}
     	</div>
     `;
-  //   return `<head>
+  //   return `
+  //   <head>
   //   <meta name="viewport" content="width=device-width, initial-scale=1">
   //   <script>
-  //       window.MathJax = {
+  //       MathJax = {
   //       tex: {
   //         inlineMath: [["$","$"],["\\(","\\)"]],
   //         autoload: {
@@ -88,7 +89,7 @@ class MathJax extends React.Component {
   //       }
   //     };
   
-  //   window.MathJax.Hub.Queue(function() {
+  //   MathJax.Hub.Queue(function() {
   //           var height = document.documentElement.scrollHeight;
   //           window.ReactNativeWebView.postMessage(String(height));
   //           document.getElementById("formula").style.visibility = '';

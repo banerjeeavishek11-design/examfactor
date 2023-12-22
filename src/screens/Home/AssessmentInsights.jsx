@@ -13,6 +13,7 @@ const AssessmentInsights = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const { mySubjectInsight } = route.params;
+  console.log('mySubjectInsight',mySubjectInsight)
   const assessmentType = mySubjectInsight.map((val) => val.productName);
   const uniqueAssessmentType = Array.from(new Set(assessmentType));
 

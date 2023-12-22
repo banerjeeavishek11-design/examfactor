@@ -6,6 +6,7 @@ import {
   FlatList,
   Image,
   TouchableOpacity,
+  ImageBackground
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
@@ -113,6 +114,18 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                 paddingTop: "0%",
               }}
             >
+              <View
+                style={[
+                  styles.backgroundContainerStar,
+                  Layout.top0,
+                  Layout.right0,
+                ]}
+              >
+                <ImageBackground
+                  source={Images.homeScreen.cardBackground}
+                  style={[styles.backgroundImage, Layout.fill]}
+                ></ImageBackground>
+              </View>
               <View
                 style={[
                   {
@@ -236,5 +249,13 @@ const styles = StyleSheet.create({
     color: "white",
     fontFamily: "Poppins-Regular",
     // width:'95%'
+  },
+  backgroundContainerStar: {
+    position: "absolute",
+    width: 90,
+    height: 88,
+  },
+  backgroundImage: {
+    resizeMode: "cover",
   },
 });

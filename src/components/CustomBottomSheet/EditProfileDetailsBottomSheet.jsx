@@ -11,6 +11,7 @@ import {
   TextInput,
   KeyboardAvoidingView,
   Platform,
+  Dimensions
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -23,6 +24,9 @@ import moment from "moment";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
+
+const deviceHeight = Dimensions.get("window").height;
+const bottomSheetHeight = deviceHeight * 0.8;
 
 const EditProfileDetailsBottomSheet = (props) => {
   const {
@@ -297,6 +301,33 @@ const EditProfileDetailsBottomSheet = (props) => {
                             </Text>
                           </TouchableOpacity>
                         </View>
+                        <TouchableOpacity
+                          style={[
+                            styles.previousAndNextBtn,
+                            values.gender === "OTHER" && {
+                              borderColor: Colors.buttonBorderColor,
+                              borderWidth: 1,
+                            },
+                            { marginLeft: "3%" },
+                          ]}
+                          onPress={() => handleChange("gender")("OTHER")}
+                        >
+                          <Text
+                            style={[
+                              values.gender === "OTHER" &&
+                                styles.selectedOptionText,
+                              {
+                                textAlign: "center",
+                                color:
+                                  values.gender === "OTHERs"
+                                    ? Colors.buttonTextColor
+                                    : "white",
+                              },
+                            ]}
+                          >
+                            Other
+                          </Text>
+                        </TouchableOpacity>
                       </View>
                       <View style={styles.inputContainer}>
                         <Text style={styles.label}>City</Text>
@@ -471,7 +502,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    height: 700,
+    height: bottomSheetHeight,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,
