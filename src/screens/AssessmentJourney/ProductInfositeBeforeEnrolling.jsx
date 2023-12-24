@@ -84,7 +84,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const [allSubjectBottomSheetVisible, setAllSubjectBottomSheetVisible] =
     useState(false);
   const [selectedSubject, setSelectedSubject] = useState(null);
-  const [filterLinkedAssessment, setFilterLinkedAssessment] = useState();
   const [allSubjectLinkedAssessmentData, setAllSubjectLinkedAssessmentData] =
     useState();
 
@@ -111,7 +110,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   }, [productInfo]);
 
   useEffect(() => {
-    console.log("productInfo?.linkedAssessment", productInfo?.linkedAssessment);
     if (productInfo?.linkedAssessment) {
       const assessmentType = productInfo?.linkedAssessment.map(
         (ele) => ele.assessmentType
@@ -247,11 +245,13 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   });
 
   useEffect(() => {
-    console.log("linkedAssessmentData", linkedAssessmentData);
     setAllSubjectLinkedAssessmentData(linkedAssessmentData);
   }, [filterUniqueAssessmentType]);
+
   const getAssessmentsAsPerSubject = (selectedSubject) => {
+    console.log("selectedSubject", selectedSubject);
     if (selectedSubject != "All Subjects") {
+      setSelectedSubject(selectedSubject);
       selectedSubject =
         selectedSubject == "GENERAL TEST" ? "GT" : selectedSubject;
       let subjectWiseFilterAssessment = linkedAssessmentData.map((ele) => {
@@ -259,14 +259,12 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
         let productDetails = ele.productDetails.filter((item) => {
           let length = item.subjects[0].split("_").length;
           let subject = item.subjects[0].split("_")[length - 1];
-          console.log("subject", subject);
           if (subject == selectedSubject) {
             return item;
           }
         });
         return { assessmentType, productDetails };
       });
-      console.log("subjectWiseFilterAssessment", subjectWiseFilterAssessment);
       setAllSubjectLinkedAssessmentData(subjectWiseFilterAssessment);
     } else {
       setAllSubjectLinkedAssessmentData(linkedAssessmentData);
@@ -558,7 +556,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                         { color: Colors.white },
                       ]}
                     >
-                      All
+                      {selectedSubject || "ALL"}
                     </Text>
                   </View>
                   <View>
@@ -847,7 +845,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             setAllSubjectBottomSheetVisible={setAllSubjectBottomSheetVisible}
             allSubjectBottomSheetVisible={allSubjectBottomSheetVisible}
             productInfo={productInfo}
-            setSelectedSubject={setSelectedSubject}
             getAssessmentsAsPerSubject={getAssessmentsAsPerSubject}
           />
         </View>

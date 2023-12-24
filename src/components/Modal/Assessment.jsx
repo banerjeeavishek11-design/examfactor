@@ -266,9 +266,7 @@ const [isTestSubmitted,setIsTestSubmitted] = useState(false)
     updatedSectionQuestions[currentQuestionIndex].status = status;
     setSectionQuestions(updatedSectionQuestions);
     if (status === "MARK_FOR_REVIEW_AND_NEXT") {
-      questionAfterAddProperty.answers[currentQuestionIndex].answers = [
-        selected,
-      ];
+      questionAfterAddProperty.answers[currentQuestionIndex].answers = [];
       questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
       questionAfterAddProperty.answers[currentQuestionIndex].marked = true;
       questionAfterAddProperty.answers[currentQuestionIndex].timeSpent =
@@ -344,6 +342,7 @@ const [isTestSubmitted,setIsTestSubmitted] = useState(false)
           submitBody
         );
         setSubmitting(false);
+        console.log('res.data after assessment submit',res.data)
         dispatch(storeAssessmentSubmitData(res.data));
         AsyncStorage.setItem("assessmentSubmitData", JSON.stringify(res.data));
         setFinishAssessmentBottomSheet(false);

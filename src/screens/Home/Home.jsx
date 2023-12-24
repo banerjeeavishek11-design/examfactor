@@ -137,7 +137,7 @@ const Home = ({ route }) => {
 
   useEffect(() => {
     if (refreshing) {
-      fetchCoinDetails();
+      // fetchCoinDetails();
       getCouponDetailsByToken();
       getDayStreakDetailsByToken();
       loadPlans();
@@ -426,7 +426,7 @@ const Home = ({ route }) => {
       >
         <View style={[Layout.paddingForFullScreen, { paddingBottom: "15%" }]}>
           <View>
-            <NewStory refresh={refreshing} />
+            <NewStory />
           </View>
           {text.length ? (
             <View

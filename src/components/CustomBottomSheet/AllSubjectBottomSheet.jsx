@@ -7,18 +7,22 @@ import {
   Text,
   Image,
   Clipboard,
+  Dimensions,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
+import { ScrollView } from "react-native-gesture-handler";
+
+const deviceHeight = Dimensions.get("window").height;
+const bottomSheetHeight = deviceHeight * 0.5;
 
 const AllSubjectBottomSheet = (props) => {
   const {
     setAllSubjectBottomSheetVisible,
     allSubjectBottomSheetVisible,
     productInfo,
-    setSelectedSubject,
-    getAssessmentsAsPerSubject
+    getAssessmentsAsPerSubject,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
 
@@ -60,14 +64,6 @@ const AllSubjectBottomSheet = (props) => {
     name: simplifySubjectName(subject.name),
   }));
 
-console.log('simplifiedSubjectObjects',simplifiedSubjectObjects)
-
-//   const getAssessmentsAsPerSubject = (subject) => {
-//     setSelectedSubject(subject);
-//     setAllSubjectBottomSheetVisible(false);
-//     console.log('subject')
-//   };
-
   return (
     <View style={styles.container}>
       <Modal
@@ -97,24 +93,40 @@ console.log('simplifiedSubjectObjects',simplifiedSubjectObjects)
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
-            {simplifiedSubjectObjects?.map((ele, i) => (
-              <TouchableOpacity
-                key={i}
-                style={[
-                  Layout.fullWidth,
-                  Layout.autoHeight,
-                  Layout.paddingForCard,
-                  {
-                    backgroundColor: Colors.coinScreenCardColor,
-                    marginTop: "5%",
-                    borderRadius: 14,
-                  },
-                ]}
-                onPress={() => getAssessmentsAsPerSubject(ele.name)}
-              >
-                <Text style={{ color: "white" }}>{ele.name}</Text>
-              </TouchableOpacity>
-            ))}
+            <ScrollView
+              contentContainerStyle={[
+                styles.scrollContentContainer,
+                { flexGrow: 1, paddingBottom: "10%" },
+              ]}
+              showsVerticalScrollIndicator={false}
+            >
+              {simplifiedSubjectObjects?.map((ele, i) => (
+                <TouchableOpacity
+                  key={i}
+                  style={[
+                    Layout.fullWidth,
+                    Layout.autoHeight,
+                    Layout.paddingForCard,
+                    {
+                      backgroundColor: Colors.coinScreenCardColor,
+                      marginTop: "5%",
+                      borderRadius: 14,
+                    },
+                  ]}
+                  onPress={() => getAssessmentsAsPerSubject(ele.name)}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {ele.name}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
           </View>
         </View>
       </Modal>
@@ -134,7 +146,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    minHeight: 350,
+    height: bottomSheetHeight,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,

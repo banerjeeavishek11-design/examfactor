@@ -78,7 +78,6 @@ const ReferandearnBottomsheet = (props) => {
       .then((res) => {
         const sortedCategory = res.data.sort((a, b) => a.displaySequence - b.displaySequence);
         setCategory(sortedCategory);
-        console.log("category", category);
       })
       .catch((error) => {
         console.log("consolefromCategoryforallgoal", error);

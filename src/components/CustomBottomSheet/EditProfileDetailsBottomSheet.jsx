@@ -308,7 +308,6 @@ const EditProfileDetailsBottomSheet = (props) => {
                               borderColor: Colors.buttonBorderColor,
                               borderWidth: 1,
                             },
-                            { marginLeft: "3%" },
                           ]}
                           onPress={() => handleChange("gender")("OTHER")}
                         >
