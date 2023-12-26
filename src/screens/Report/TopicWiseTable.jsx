@@ -23,7 +23,7 @@ const TopicWiseTable = ({ assessmentStats }) => {
   ];
 
   useEffect(() => {
-    console.log("assessmentStats", assessmentStats);
+    // console.log("assessmentStats", assessmentStats);
   }, []);
 
   return (

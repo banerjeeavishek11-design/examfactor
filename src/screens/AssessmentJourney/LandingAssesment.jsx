@@ -93,7 +93,7 @@ const LandingAssesment = () => {
       userActivity(tabPath);
       getData();
       createFilterList();
-    }, [])
+    }, [selectedGoals])
   );
 
   useEffect(() => {
@@ -131,8 +131,6 @@ const LandingAssesment = () => {
         (purchasedProduct) =>
           purchasedProduct?.prop?.product?.keyFeature === "ASSESSMENT"
       );
-
-console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
 
       const allProductsAfterFilter = allProductsBeforeFilter.filter(
         (product) =>
@@ -260,7 +258,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                 style={[
                   Layout.row,
                   {
-                    marginVertical: "2%",
+                    marginVertical: "0%",
                   },
                 ]}
               >
@@ -359,7 +357,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                     const tenureInDays = studentTenure
                       ? studentTenure * 30
                       : null;
-                    const endDate = item.endDate;
+                    const endDate = item?.endDate;
                     const remainingDays = moment(endDate).diff(
                       moment(),
                       "days"
@@ -415,7 +413,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                                 },
                               ]}
                             >
-                              Expiring in {remainingDays} days
+                              Expiring in {remainingDays +1} days
                             </Text>
                           </View>
                           <View
@@ -454,8 +452,9 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                         <View
                           style={[
                             Layout.display,
-                            Layout.row,
+                            Layout.rowHCenter,
                             Layout.justifyContentBetween,
+                            {top:'3%'}
                           ]}
                         >
                           <Text
@@ -463,7 +462,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                               Fonts.fontSizeTiny,
                               Fonts.fontWeightLarge,
                               Fonts.textUppercase,
-                              { color: Colors.textGray },
+                              { color: Colors.textGray,},
                             ]}
                           >
                             {transFormProductTagName(item.tag)}
@@ -477,6 +476,7 @@ console.log('purchasedProductsBeforeFilter',purchasedProductsBeforeFilter)
                                 Layout.display,
                                 Layout.row,
                                 Layout.alignItemsCenter,
+                                
                               ]}
                             >
                               <Text

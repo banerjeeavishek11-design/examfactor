@@ -34,6 +34,8 @@ export { default as AssessmentGeneralInstructionsBottomSheet } from './CustomBot
 export { default as Bellshape } from './BottomTab/Bellshape';
 export { default as ViewSolutionBottomSheet } from './CustomBottomSheet/ViewSolutionBottomSheet';
 export { default as ThanksForYourFeedbackBottomSheet } from './CustomBottomSheet/ThanksForYourFeedbackBottomSheet';
+export {default as SelectOptionBeforeMakePaymentBottomSheet} from './CustomBottomSheet/SelectOptionBeforeMakePaymentBottomSheet'
+export {default as AllSubjectBottomSheet} from './CustomBottomSheet/AllSubjectBottomSheet'
 export { default as OptionCard } from './OptionCard/OptionCard';
 export { default as ProgressGamify } from './Stepper/ProgressGamify';
 export { default as PrimaryGradient } from './LinearGradient/PrimaryGradient';

@@ -71,3 +71,14 @@ export const getReferralDetails = async (token) => {
     },
   });
 };
+
+export const getLeaderBoardDetails = async (token,studentId,studentScrore,topLimit,assessmentId) => {
+  console.log(studentId,studentScrore,topLimit,assessmentId)
+  return await api.get(`${studentService}/v1/my-assessments/leaderboard/${studentId}/${studentScrore}/${topLimit}/${assessmentId}`, {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  });
+};

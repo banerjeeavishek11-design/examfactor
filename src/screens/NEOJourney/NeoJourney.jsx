@@ -722,8 +722,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   icon: {
-    width: 28,
-    height: 28,
+    width: 38,
+    height: 38,
     marginTop: "-12%",
   },
   badge: {

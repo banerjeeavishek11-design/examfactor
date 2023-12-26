@@ -80,7 +80,7 @@ const CoinRedemptionBottomsheet = (props) => {
             </View>
             <View style={[Layout.rowHCenter, { marginTop: '5%' }]}>
               <Image
-                style={{ width: 28, height: 28, marginRight: '5%' }}
+                style={{ width: 28, height: 28, marginRight: '2%' }}
                 source={Images.header.coin}
                 resizeMode={'contain'}
               />

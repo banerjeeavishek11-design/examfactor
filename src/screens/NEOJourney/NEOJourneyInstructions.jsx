@@ -90,7 +90,7 @@ const Instructions = () => {
               <TouchableOpacity onPress={goToCoinScreen}>
                 <View>
                   <Image
-                    style={{ width: 28, height: 28, marginTop: "20%" }}
+                    style={{ width: 38, height: 38, marginTop: "20%" }}
                     source={Images.header.coin}
                     resizeMode={"contain"}
                   />

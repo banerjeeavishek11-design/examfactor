@@ -45,6 +45,8 @@ const MakePaymentBottomSheet = (props) => {
   const [planOptions, setPlansOptions] = useState([]);
   const htmlstyle = {
     div: { color: 'white' },
+    p:{color: 'white'},
+    // h2:{color: 'white'},
     ul: { marginBottom: 10, color: 'white', marginTop: '-10%' },
     li: { fontSize: 12, fontWeight: 'bold', color: 'white' },
   };
@@ -75,7 +77,7 @@ const MakePaymentBottomSheet = (props) => {
             id: val.id,
             months: val.studentTenure,
             price: val.totalPriceAfterDiscount,
-            summary: val.faqs,
+            summary: val.productDescription,
             coupons: val.coupons.sort(
               (a, b) => a.displayOrder - b.displayOrder
             ),
@@ -183,6 +185,7 @@ const MakePaymentBottomSheet = (props) => {
                 <ScrollView
                   showsVerticalScrollIndicator={false}
                   showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={{paddingBottom:'10%'}}
                 >
                   <View style={styles.center}>
                     <TouchableOpacity

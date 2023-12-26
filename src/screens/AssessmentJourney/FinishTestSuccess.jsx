@@ -41,6 +41,7 @@ const FinishTestSuccess = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
+console.log('getSubmittedData',getSubmittedData)
 
   const goToReportScreen = async () => {
     if (totalTime && timeSpentForEachQuestion) {
@@ -150,7 +151,7 @@ const FinishTestSuccess = () => {
                   { color: Colors.white },
                 ]}
               >
-                {getSubmittedData.answeredCount}
+                {getSubmittedData?.answeredCount}
               </Text>
             </View>
             <Divider style={{ marginTop: "2%" }} />
@@ -179,7 +180,7 @@ const FinishTestSuccess = () => {
                   { color: Colors.white },
                 ]}
               >
-                {getSubmittedData.correctCount}
+                {getSubmittedData?.correctCount}
               </Text>
             </View>
             <Divider style={{ marginTop: "2%" }} />
@@ -208,7 +209,7 @@ const FinishTestSuccess = () => {
                   { color: Colors.white },
                 ]}
               >
-                {getSubmittedData.incorrectCount}
+                {getSubmittedData?.incorrectCount}
               </Text>
             </View>
           </View>

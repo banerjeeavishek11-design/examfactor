@@ -301,7 +301,7 @@ const FinishAssessmentBottomSheet = (props) => {
                 >
                   <Image
                     style={{ width: 20, height: 20, marginRight: "5%" }}
-                    source={Images.instructions.marked}
+                    source={Images.instructions.markedAndAnswered}
                     resizeMode="contain"
                   />
                   <View
@@ -379,7 +379,7 @@ const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
     justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    backgroundColor: "rgba(0, 0, 0, 1)",
   },
   bottomSheetContent: {
     height: 420,

@@ -9,6 +9,7 @@ import {
   ImageBackground,
   Animated,
   RefreshControl,
+  Clipboard,
 } from "react-native";
 import React, { useState, useEffect, useRef } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
@@ -26,6 +27,7 @@ import {
   CoinRedemptionBottomSheet,
   MakepaymentBottomSheet,
   CoinEarnModal,
+  SelectOptionBeforeMakePaymentBottomSheet,
 } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { useNavigation } from "@react-navigation/native";
@@ -63,6 +65,10 @@ const Home = ({ route }) => {
   const [
     coinRedemptionBottomSheetVisible,
     setCoinRedemptionBottomSheetVisible,
+  ] = useState(false);
+  const [
+    selectOptionBeforeMakePaymentBottomSheetVisible,
+    setselectOptionBeforeMakePaymentBottomSheetVisibleVisible,
   ] = useState(false);
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
@@ -131,7 +137,7 @@ const Home = ({ route }) => {
 
   useEffect(() => {
     if (refreshing) {
-      fetchCoinDetails();
+      // fetchCoinDetails();
       getCouponDetailsByToken();
       getDayStreakDetailsByToken();
       loadPlans();
@@ -212,7 +218,8 @@ const Home = ({ route }) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     await getCouponDetails(accessToken, params)
       .then((res) => {
-        setCouponsDetails(res.data.content);
+        let filteredCoupon = res.data.content.filter((ele)=>ele.couponType === "GENERAL_DISCOUNT")
+        setCouponsDetails(filteredCoupon);
       })
       .catch((error) => {
         console.log("consolefromHomeForCoupons", error);
@@ -362,17 +369,23 @@ const Home = ({ route }) => {
   };
 
   const openCoinRedeptionModal = () => {
-    setCoinRedemptionBottomSheetVisible(true);
+    // setCoinRedemptionBottomSheetVisible(true);
+    setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true);
   };
 
   const openMakePaymentBottomSheet = () => {
-    setmakePaymentBottomSheetVisible(true);
+    // setmakePaymentBottomSheetVisible(true);
+    // webengage.track("select_plan_button_clicked", {
+    //   select_plan_button_clicked: "clicked",
+    // });
+    setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true);
     webengage.track("select_plan_button_clicked", {
       select_plan_button_clicked: "clicked",
     });
   };
 
   const handleCopyCode = (code) => {
+    Clipboard.setString(code);
     setIsCodeCopied(true);
     setTimeout(() => {
       setIsCodeCopied(false);
@@ -413,7 +426,7 @@ const Home = ({ route }) => {
       >
         <View style={[Layout.paddingForFullScreen, { paddingBottom: "15%" }]}>
           <View>
-            <NewStory refresh={refreshing} />
+            <NewStory />
           </View>
           {text.length ? (
             <View
@@ -471,15 +484,17 @@ const Home = ({ route }) => {
               { marginTop: "-4%" },
             ]}
           >
-            <Text
-              style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                { color: Colors.white, opacity: Opacity.opacity },
-              ]}
-            >
-              SUBJECT LEVEL PREPAREDNESS
-            </Text>
+            <View style={{ width: "80%" }}>
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                SUBJECT LEVEL PREPAREDNESS
+              </Text>
+            </View>
             <TouchableOpacity onPress={goToSubjectInsightsScreen}>
               <View
                 style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
@@ -942,7 +957,7 @@ const Home = ({ route }) => {
             OFFERS
           </Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            {couponsDetails.map((item, i) => (
+            {couponsDetails?.map((item, i) => (
               <View style={styles.offersCard} key={i}>
                 <View onPress={() => goToCouponsDetailsScreen(item.code)}>
                   {/* <View style={[styles.offersSmallCard, Layout.autoWidth]}>
@@ -990,7 +1005,7 @@ const Home = ({ route }) => {
                               { color: Colors.white },
                             ]}
                           >
-                            {item.code}
+                            {item?.code}
                           </Text>
                           <TouchableOpacity
                             onPress={() => handleCopyCode(item.code)}
@@ -1005,7 +1020,7 @@ const Home = ({ route }) => {
                             />
                           </TouchableOpacity>
                           {isCodeCopied &&
-                            notifyWarningMessage("Coupon Copied!!!")}
+                            notifyWarningMessage("Code Copied!!!")}
                         </View>
                         <View style={{ width: "85%", marginTop: "3%" }}>
                           <Text
@@ -1116,7 +1131,9 @@ const Home = ({ route }) => {
             >
               TESTIMONIALS
             </Text>
-            <TouchableOpacity onPress={()=>navigation.navigate('TestimonialScreen')}>
+            <TouchableOpacity
+              onPress={() => navigation.navigate("TestimonialScreen")}
+            >
               <View style={[Layout.display, Layout.rowHCenter]}>
                 <Text
                   style={[
@@ -1220,6 +1237,15 @@ const Home = ({ route }) => {
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
+        keyFeature={"PRACTICE"}
+      />
+      <SelectOptionBeforeMakePaymentBottomSheet
+        setselectOptionBeforeMakePaymentBottomSheetVisibleVisible={
+          setselectOptionBeforeMakePaymentBottomSheetVisibleVisible
+        }
+        selectOptionBeforeMakePaymentBottomSheetVisible={
+          selectOptionBeforeMakePaymentBottomSheetVisible
+        }
         keyFeature={"PRACTICE"}
       />
     </View>

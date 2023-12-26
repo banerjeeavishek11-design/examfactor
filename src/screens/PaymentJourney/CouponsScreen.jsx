@@ -27,7 +27,6 @@ const CouponsScreen = () => {
   const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
 
   useEffect(() => {
-    console.log("coupons", coupons);
     if (selectedCoupon) {
       const index = coupons.findIndex(
         (val) => val.code === selectedCoupon.code
@@ -52,7 +51,7 @@ const CouponsScreen = () => {
     dispatch(setSelectedCoupon(coupons[index]));
   };
 
-  const handleRemoveCoupon = (index) => {
+  const handleRemoveCoupon = () => {
     setSelectedIndex(-1);
     dispatch(setSelectedCoupon(null));
   };
@@ -218,7 +217,7 @@ const CouponsScreen = () => {
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
-                      Fonts.fontWeightSmall,
+                      Fonts.fontWeightTiny,
                       { color: Colors.white },
                     ]}
                   >
@@ -227,7 +226,7 @@ const CouponsScreen = () => {
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
-                      Fonts.fontWeightSmall,
+                      Fonts.fontWeightTiny,
                       {
                         color: Colors.white,
                         marginTop: "4%",
@@ -235,7 +234,20 @@ const CouponsScreen = () => {
                       },
                     ]}
                   >
-                    {val.desc}
+                    {`Minimum cart value ${val?.discountValue?.minimumCartValue}`}
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightTiny,
+                      {
+                        color: Colors.white,
+                        marginTop: "4%",
+                        opacity: Opacity.opacity,
+                      },
+                    ]}
+                  >
+                    {`Get flat ${val?.discountValue?.discountValue}% off up to ${val?.discountValue?.maximumDiscountedAmount}`}
                   </Text>
                 </View>
                 <View style={[Layout.justifyContentCenter]}>

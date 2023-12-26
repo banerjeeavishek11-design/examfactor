@@ -136,7 +136,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
           </TouchableOpacity>
           <TouchableOpacity
             onPress={handleOpenDrawer}
-            style={{ marginTop: "12%" }}
+            style={{ marginTop: "10%" }}
           >
             <Image
               style={{ width: 23, height: 22 }}
@@ -179,8 +179,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   icon: {
-    width: 28,
-    height: 28,
+    width: 38,
+    height: 38,
     marginTop: "-10%",
     marginRight: "5%",
   },
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     justifyContent: "center",
     alignItems: "center",
-    top: "-1%",
+    top: "5%",
     zIndex: 5,
     position: "relative",
   },

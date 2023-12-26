@@ -150,9 +150,6 @@ const SubjectInsights = () => {
   };
 
   const goToBookMarkQuestionscreen = () => {
-    // navigation.navigate("BookmarkedQuestions", {
-    //   subjectCodeForGetBookmarkData,
-    // });
      navigation.navigate("BookmarkedQuestions", {
       allBookmarkedQuestionsDetails:allBookmarkedQuestionsDetails,
       getBookmarkQuestions: getBookmarkQuestions,
@@ -575,7 +572,7 @@ const SubjectInsights = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                  TEST INSIGHTS
+                 CHAPTER INSIGHTS
                 </Text>
                 <TouchableOpacity onPress={goToAssessmentInsightsScreen}>
                   <Text

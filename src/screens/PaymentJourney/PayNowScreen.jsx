@@ -527,8 +527,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   icon: {
-    width: 28,
-    height: 28,
+    width: 38,
+    height: 38,
     marginTop: '-4%',
     marginRight: '5%',
   },
@@ -540,7 +540,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     justifyContent: 'center',
     alignItems: 'center',
-    top: '-1%',
+    top: '5%',
   },
   badgeText: {
     fontSize: 12,

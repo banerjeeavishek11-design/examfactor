@@ -162,7 +162,7 @@ const Loginscreen = () => {
                 { color: Colors.white },
               ]}
             >
-              Welcome to Examfactor!
+              Welcome to ExamFactor!
             </Text>
           </View>
           {loginMode === "Mobile" ? (
@@ -623,7 +623,7 @@ const Loginscreen = () => {
                       { color: Colors.homeScreenSmallBtnText },
                     ]}
                   >
-                    LOGIN WITH OAUTH
+                    LOGIN
                   </Text>
                   <AntDesign
                     name="arrowright"

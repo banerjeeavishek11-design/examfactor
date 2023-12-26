@@ -12,12 +12,14 @@ import {
   Picker,
   KeyboardAvoidingView,
 } from "react-native";
-import { Colors } from "../../theme/Variables";
+import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Formik } from "formik";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { editMyProfile } from "../../services/myProfileService";
+import PrimaryGradient from "../LinearGradient/PrimaryGradient";
+import { Divider } from "react-native-paper";
 
 const EditProfileDetailsBottomSheet = (props) => {
   const {
@@ -29,12 +31,27 @@ const EditProfileDetailsBottomSheet = (props) => {
   const { Layout, Images, Fonts } = useTheme();
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedTargetYear, setSelectedTargetYear] = useState("");
-  const targetYearOptions = ["2024", "2025", "2026"];
 
-  // console.log('selectedTargetYear',selectedTargetYear)
+  useEffect(() => {
+    if (profile) {
+      setFormValues({
+        school: profile.academic?.school || "",
+        coachingClass: profile?.academic?.coachingClass || "",
+        targetYear: profile?.academic?.targetYear || "",
+        currentGrade: profile.academic?.currentGrade || "",
+      });
+      setSelectedTargetYear(profile?.academic?.targetYear || "");
+    }
+  }, [profile]);
+
+  const currentYear = new Date().getFullYear();
+  const targetYearOptions = Array.from({ length: 3 }, (_, index) =>
+    (currentYear + index).toString()
+  );
 
   const handleSlideDown = () => {
     setEditAcademicDetailsBottomSheet(false);
+    setShowDropdown(false)
   };
 
   const [formValues, setFormValues] = useState({
@@ -43,33 +60,15 @@ const EditProfileDetailsBottomSheet = (props) => {
     targetYear: "",
     currentGrade: "",
   });
-  // const handleSubmit = async (values) => {
-  //   let obj = { ...profile, academic: values };
-  //   const accessToken = await AsyncStorage.getItem("accessToken");
-  //   await editMyProfile(accessToken, obj)
-  //     .then((res) => {
-  //       console.log(res.data);  
-  //       getMyProfileDetails();
-  //     })
-  //     .catch((error) => {
-  //       console.log("errorFromEditProfile", error);
-  //     });
-  //   console.log("Selected Year:", selectedTargetYear);
-  //   setEditAcademicDetailsBottomSheet(false);
-  // };
 
   const handleSubmit = async (values) => {
-    // Create a new academic object with all updated values from the form
     const updatedAcademic = {
       school: values.school,
       coachingClass: values.coachingClass,
-      targetYear: selectedTargetYear, // Use the selected target year
+      targetYear: selectedTargetYear,
       currentGrade: values.currentGrade,
     };
-  
-    // Create a new profile object with the updated academic data
     const updatedProfile = { ...profile, academic: updatedAcademic };
-  
     const accessToken = await AsyncStorage.getItem("accessToken");
     await editMyProfile(accessToken, updatedProfile)
       .then((res) => {
@@ -79,21 +78,12 @@ const EditProfileDetailsBottomSheet = (props) => {
       .catch((error) => {
         console.log("errorFromEditProfile", error);
       });
-  
     setEditAcademicDetailsBottomSheet(false);
   };
-  
 
-  useEffect(() => {
-    if (profile) {
-      setFormValues({
-        school: profile.academic?.school || "",
-        coachingClass: profile.academic?.coachingClass || "",
-        targetYear: selectedTargetYear || "",
-        currentGrade: profile.academic?.currentGrade || "",
-      });
-    }
-  }, [profile]);
+  const handleInputPress = () => {
+    setShowDropdown(true);
+  };
 
   return (
     <View style={styles.container}>
@@ -188,55 +178,53 @@ const EditProfileDetailsBottomSheet = (props) => {
                           value={values.coachingClass}
                         />
                       </View>
-                      {/* <View style={styles.inputContainer}>
-                                            <Text style={styles.label}>Target year</Text>
-                                            <TextInput
-                                                style={[
-                                                    styles.inputField,
-                                                    Layout.fullWidth,
-                                                    Layout.justifyContentCenter,
-                                                    Fonts.textCenter,
-                                                    Fonts.fontSizeExtraSmall,
-                                                    {
-                                                        color: Colors.textGray,
-                                                        textAlign: 'left',
-                                                        paddingLeft: '3%',
-                                                    },
-                                                ]}
-                                                keyboardType="phone-pad"
-                                                placeholder="Target year"
-                                                placeholderTextColor="#94939B"
-                                                onChangeText={handleChange('targetYear')}
-                                                value={values.targetYear}
-                                            />
-                                        </View> */}
-
                       <View style={styles.inputContainer}>
                         <Text style={styles.label}>Target year</Text>
-                        <TextInput
+                        <TouchableOpacity
+                          onPress={handleInputPress}
                           style={[
                             styles.inputField,
-                            Layout.fullWidth,
-                            Layout.justifyContentCenter,
-                            Fonts.textCenter,
                             Fonts.fontSizeExtraSmall,
-                            {
-                              color: Colors.textGray,
-                              textAlign: "left",
-                              paddingLeft: "3%",
-                            },
+                            Fonts.textCenter,
+                            Layout.rowHCenter,
+                            Layout.justifyContentBetween,
                           ]}
-                          keyboardType="phone-pad"
-                          placeholder="Target year"
-                          placeholderTextColor="#94939B"
-                          onChangeText={handleChange("targetYear")}
-                          value={selectedTargetYear}
-                          onFocus={() => setShowDropdown(true)}
-                        />
+                        >
+                          <TextInput
+                            style={[
+                              Layout.justifyContentCenter,
+                              Fonts.fontWeightLarge,
+                              Fonts.fontSizeTiny,
+                              {
+                                color: Colors.textGray,
+                                alignItems: "center",
+                                paddingLeft: "3%",
+                              },
+                            ]}
+                            // keyboardType="phone-pad"
+                            editable={false}
+                            placeholder="Target year"
+                            placeholderTextColor="#94939B"
+                            onChangeText={handleChange("targetYear")}
+                            value={selectedTargetYear}
+                            onFocus={() => setShowDropdown(true)}
+                          />
+                          <TouchableOpacity onPress={handleInputPress}>
+                            <Image
+                              style={{
+                                width: 10,
+                                height: 28,
+                                marginRight: "6%",
+                              }}
+                              source={Images.profile.down}
+                              resizeMode={"contain"}
+                            />
+                          </TouchableOpacity>
+                        </TouchableOpacity>
                       </View>
                       {showDropdown && (
                         <View style={styles.dropdownContainer}>
-                          {targetYearOptions.map((option) => (
+                          {targetYearOptions.map((option, i) => (
                             <TouchableOpacity
                               key={option}
                               style={styles.dropdownOption}
@@ -245,9 +233,32 @@ const EditProfileDetailsBottomSheet = (props) => {
                                 setShowDropdown(false);
                               }}
                             >
-                              <Text style={styles.dropdownOptionText}>
-                                {option}
-                              </Text>
+                              <View style={styles.dropdownRow}>
+                                <Text style={styles.dropdownOptionText}>
+                                  {option}
+                                </Text>
+                                {selectedTargetYear === option && (
+                                  <Image
+                                    style={{
+                                      width: 10,
+                                      height: 30,
+                                      marginRight: "6%",
+                                    }}
+                                    source={Images.profile.success}
+                                    resizeMode={"contain"}
+                                  />
+                                )}
+                              </View>
+                              {targetYearOptions.length - 1 != i && (
+                                <Divider
+                                  style={{
+                                    width: "100%",
+                                    top: 7,
+                                    opacity: Opacity.opacity,
+                                    borderColor: "white",
+                                  }}
+                                />
+                              )}
                             </TouchableOpacity>
                           ))}
                         </View>
@@ -275,42 +286,48 @@ const EditProfileDetailsBottomSheet = (props) => {
                         />
                       </View>
 
+                      {/* {showDropdown === true ? null : ( */}
                       <View
-                        style={{ flex: 1, justifyContent: "flex-end", top: 5 }}
+                        style={{
+                          flex: 1,
+                          justifyContent: "flex-end",
+                          top: 5,
+                        }}
                       >
-                        <TouchableOpacity
-                          style={[
-                            styles.submitButton,
-                            // Layout.justifyContentCenter,
-                            { height: 48, borderRadius: 12 },
-                          ]}
-                          onPress={handleSubmit}
-                        >
-                          <View
-                            style={[
-                              Layout.display,
-                              Layout.row,
-                              Layout.alignItemsCenter,
+                        <TouchableOpacity onPress={handleSubmit}>
+                          <PrimaryGradient
+                            styleProp={[
+                              styles.submitButton,
+                              { height: 48, borderRadius: 12 },
                             ]}
                           >
-                            <Text
+                            <View
                               style={[
-                                Layout.textAlignCenter,
-                                Fonts.fontSizeExtraSmall,
-                                Fonts.fontWeightLarge,
-                                { color: Colors.homeScreenSmallBtnText },
+                                Layout.display,
+                                Layout.row,
+                                Layout.alignItemsCenter,
                               ]}
                             >
-                              SAVE
-                            </Text>
-                            <AntDesign
-                              name="arrowright"
-                              size={20}
-                              style={{ marginLeft: "2%" }}
-                            />
-                          </View>
+                              <Text
+                                style={[
+                                  Layout.textAlignCenter,
+                                  Fonts.fontSizeExtraSmall,
+                                  Fonts.fontWeightLarge,
+                                  { color: Colors.homeScreenSmallBtnText },
+                                ]}
+                              >
+                                SAVE
+                              </Text>
+                              <AntDesign
+                                name="arrowright"
+                                size={20}
+                                style={{ marginLeft: "2%" }}
+                              />
+                            </View>
+                          </PrimaryGradient>
                         </TouchableOpacity>
                       </View>
+                      {/* )} */}
                     </View>
                   )}
                 </Formik>
@@ -335,7 +352,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    height: "auto",
+    // height:showDropdown === true ?  ,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,
@@ -430,23 +447,34 @@ const styles = StyleSheet.create({
 
   dropdownContainer: {
     position: "absolute",
-    bottom: 50,
+    bottom: -5,
     left: 0,
     right: 0,
     backgroundColor: "#22222F",
-    borderWidth: 1,
+    // borderWidth: 1,
     borderColor: "#E5E5E5",
-    borderRadius: 4,
+    borderRadius: 12,
     elevation: 2,
     zIndex: 1,
   },
   dropdownOption: {
-    paddingVertical: 10,
-    paddingHorizontal: 16,
+    height: 50,
   },
   dropdownOptionText: {
     fontSize: 16,
     color: Colors.white,
+    paddingHorizontal: 15,
+    flex: 1,
+    textAlignVertical: "center",
+    top: 2,
+    flexDirection: "row",
+    height: 50,
+  },
+  dropdownRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    height: 50,
   },
 });
 
