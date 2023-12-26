@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   View,
   Button,
@@ -9,30 +9,30 @@ import {
   Image,
   TextInput,
   KeyboardAvoidingView,
-} from "react-native";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import PrimaryGradient from "../LinearGradient/PrimaryGradient";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useNavigation } from "@react-navigation/native";
-import { reportIndividualQuestions } from "../../services/reportQuestionService";
-import ReportReviewBottomSheet from "./ReportReviewBottomSheet";
+} from 'react-native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import PrimaryGradient from '../LinearGradient/PrimaryGradient';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useNavigation } from '@react-navigation/native';
+import { reportIndividualQuestions } from '../../services/reportQuestionService';
+import ReportReviewBottomSheet from './ReportReviewBottomSheet';
 import {
   notifyMessage,
   notifyWarningMessage,
-} from "../../utils/error-toast-API";
+} from '../../utils/error-toast-API';
 
 const lessThanThreeStarOptions = [
-  { name: "Question confusing", isChecked: false },
-  { name: "Invalid information", isChecked: false },
-  { name: "Out of syllabus", isChecked: false },
-  { name: "Wrong option", isChecked: false },
-  { name: "Solution insufficient/confusing", isChecked: false },
-  { name: "Solution incorrect", isChecked: false },
+  { id: 1, name: 'Question confusing', isChecked: false },
+  { id: 2, name: 'Invalid information', isChecked: false },
+  { id: 3, name: 'Out of syllabus', isChecked: false },
+  { id: 4, name: 'Wrong option', isChecked: false },
+  { id: 5, name: 'Solution insufficient/confusing', isChecked: false },
+  { id: 6, name: 'Solution incorrect', isChecked: false },
 ];
 
-const ExperienceBottomSheet = (props) => {
+const ReportQuestionBottomSheet = (props) => {
   const navigation = useNavigation();
   const {
     setOpenQuestionReportBottomSheetVisible,
@@ -43,7 +43,7 @@ const ExperienceBottomSheet = (props) => {
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   // const [issuess, setIssuess] = useState(lessThanThreeStarOptions);
-  const [comment, setComment] = useState("");
+  const [comment, setComment] = useState('');
   const [selectedIssues, setSelectedIssues] = useState([]);
   const [reportReviewBottomSheet, setReportReviewBottomSheet] = useState(false);
 
@@ -60,26 +60,26 @@ const ExperienceBottomSheet = (props) => {
   };
 
   const submitReport = async (values) => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await reportIndividualQuestions(accessToken, values)
       .then((res) => {
-        console.log("resultaftersubmit", res.data);
+        console.log('resultaftersubmit', res.data);
         setOpenQuestionReportBottomSheetVisible(false);
         setSelectedIssues([]);
         setReportReviewBottomSheet(true);
-        setComment('')
+        setComment('');
       })
       .catch((error) => {
-        console.log("errorFromQuestionReport", error);
-        if (error.code === "invalid_grant") {
+        console.log('errorFromQuestionReport', error);
+        if (error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage("Something went wrong while report question");
+          notifyMessage('Something went wrong while report question');
         }
       });
   };
@@ -92,11 +92,11 @@ const ExperienceBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={openQuestionReportBottomSheetVisible}
-        animationType="slide"
+        animationType='slide'
         transparent={true}
       >
         <KeyboardAvoidingView
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={styles.modalContainer}
         >
           <View
@@ -108,9 +108,9 @@ const ExperienceBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name='close' size={24} color='gray' />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
@@ -120,26 +120,26 @@ const ExperienceBottomSheet = (props) => {
                 <Text>-</Text>
               </TouchableOpacity>
             </View>
-              <View>
-                <View style={{ marginTop: "5%" }}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeRegular,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    Please select the type of issue?
-                  </Text>
-                </View>
+            <View>
+              <View style={{ marginTop: '5%' }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Please select the type of issue?
+                </Text>
+              </View>
 
-                <View style={{ marginTop: "8%" }}>
-                  <View
-                    style={{
-                      flexDirection: "column",
-                    }}
-                  >
-                    {/* {Array.from(
+              <View style={{ marginTop: '8%' }}>
+                <View
+                  style={{
+                    flexDirection: 'column',
+                  }}
+                >
+                  {/* {Array.from(
                       { length: Math.ceil(issuess.length / 2) },
                       (_, rowIndex) => (
                         <View
@@ -191,116 +191,116 @@ const ExperienceBottomSheet = (props) => {
                       )
                     )} */}
 
-                    <View
-                      style={{
-                        flexDirection: "row",
-                        justifyContent: "center",
-                        flexWrap: "wrap",
-                        rowGap: 10,
-                        columnGap: 10,
-                        marginBottom: 10, // Adjust the margin as needed
-                      }}
-                    >
-                      {lessThanThreeStarOptions.map((ele) => (
-                        <TouchableOpacity
-                          key={ele.id}
-                          style={{
-                            backgroundColor: Colors.CardBackgroundColor,
-                            // 48% to leave some space between buttons
-                            height: 42,
-                            paddingHorizontal: 12,
-                            display: "flex",
-                            justifyContent: "center",
-                            alignItems: "center",
-                            borderRadius: 4,
-                            borderWidth: 2,
-                            borderColor: selectedIssues.includes(ele.name)
-                              ? Colors.buttonBackgroundColor
-                              : "transparent",
-                          }}
-                          onPress={() => toggleSelection(ele.name)}
-                        >
-                          <Text
-                            style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightSmall,
-                              Layout.textAlignCenter,
-                              {
-                                color: selectedIssues.includes(ele.name)
-                                  ? Colors.buttonBackgroundColor
-                                  : "#7A7A82",
-                              },
-                            ]}
-                          >
-                            {ele.name}
-                          </Text>
-                        </TouchableOpacity>
-                      ))}
-                    </View>
-                  </View>
                   <View
+                    style={{
+                      flexDirection: 'row',
+                      justifyContent: 'center',
+                      flexWrap: 'wrap',
+                      rowGap: 10,
+                      columnGap: 10,
+                      marginBottom: 10, // Adjust the margin as needed
+                    }}
+                  >
+                    {lessThanThreeStarOptions.map((ele) => (
+                      <TouchableOpacity
+                        key={ele.id}
+                        style={{
+                          backgroundColor: Colors.CardBackgroundColor,
+                          // 48% to leave some space between buttons
+                          height: 42,
+                          paddingHorizontal: 12,
+                          display: 'flex',
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                          borderRadius: 4,
+                          borderWidth: 2,
+                          borderColor: selectedIssues.includes(ele.name)
+                            ? Colors.buttonBackgroundColor
+                            : 'transparent',
+                        }}
+                        onPress={() => toggleSelection(ele.name)}
+                      >
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightSmall,
+                            Layout.textAlignCenter,
+                            {
+                              color: selectedIssues.includes(ele.name)
+                                ? Colors.buttonBackgroundColor
+                                : '#7A7A82',
+                            },
+                          ]}
+                        >
+                          {ele.name}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                </View>
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    styles.inputField,
+                    { paddingHorizontal: 10, marginTop: '5%', height: 90 },
+                  ]}
+                >
+                  <TextInput
                     style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.alignItemsCenter,
-                      styles.inputField,
-                      { paddingHorizontal: 10, marginTop: "5%", height: 90 },
+                      Layout.fullWidth,
+                      Layout.justifyContentCenter,
+                      Fonts.textCenter,
+                      Fonts.fontSizeExtraSmall,
+                      {
+                        color: Colors.inputFieldTextColor,
+                        textAlign: 'left',
+                        paddingLeft: '0%',
+                        minHeight: 70,
+                        verticalAlign: 'top',
+                      },
+                    ]}
+                    placeholder='Add Comment'
+                    placeholderTextColor='#7A7A82'
+                    multiline={true}
+                    value={comment}
+                    onChangeText={(text) => setComment(text)}
+                  />
+                </View>
+
+                <TouchableOpacity
+                  style={styles.buttonContainer}
+                  onPress={() =>
+                    submitReport({
+                      questionId: questionIdForReportQuestion,
+                      functionPoint: type,
+                      functionPointId: assessmentId,
+                      reportReasonType: selectedIssues,
+                      comment: comment,
+                    })
+                  }
+                  disabled={selectedIssues.length === 0}
+                >
+                  <PrimaryGradient
+                    styleProp={[
+                      styles.button,
+                      { opacity: selectedIssues.length === 0 ? 0.5 : 1 },
                     ]}
                   >
-                    <TextInput
+                    <Text
                       style={[
-                        Layout.fullWidth,
-                        Layout.justifyContentCenter,
-                        Fonts.textCenter,
-                        Fonts.fontSizeExtraSmall,
-                        {
-                          color: Colors.inputFieldTextColor,
-                          textAlign: "left",
-                          paddingLeft: "0%",
-                          minHeight: 70,
-                          verticalAlign: "top",
-                        },
-                      ]}
-                      placeholder="Add Comment"
-                      placeholderTextColor="#7A7A82"
-                      multiline={true}
-                      value={comment}
-                      onChangeText={(text) => setComment(text)}
-                    />
-                  </View>
-
-                  <TouchableOpacity
-                    style={styles.buttonContainer}
-                    onPress={() =>
-                      submitReport({
-                        questionId: questionIdForReportQuestion,
-                        functionPoint: type,
-                        functionPointId: assessmentId,
-                        reportReasonType: selectedIssues,
-                        comment: comment,
-                      })
-                    }
-                    disabled={selectedIssues.length === 0}
-                  >
-                    <PrimaryGradient
-                      styleProp={[
-                        styles.button,
-                        { opacity: selectedIssues.length === 0 ? 0.5 : 1 },
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.homeScreenSmallBtnText },
                       ]}
                     >
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.homeScreenSmallBtnText },
-                        ]}
-                      >
-                        SUBMIT
-                      </Text>
-                    </PrimaryGradient>
-                  </TouchableOpacity>
-                </View>
+                      SUBMIT
+                    </Text>
+                  </PrimaryGradient>
+                </TouchableOpacity>
               </View>
+            </View>
           </View>
         </KeyboardAvoidingView>
       </Modal>
@@ -315,13 +315,13 @@ const ExperienceBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     // height: 450,
@@ -331,46 +331,46 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   row: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginTop: "5%",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: '5%',
   },
   text: {
-    textAlign: "center",
-    color: "white",
+    textAlign: 'center',
+    color: 'white',
   },
   buttonContainer: {
-    width: "100%",
-    justifyContent: "center",
-    alignItems: "center",
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   button: {
     padding: 10,
     paddingTop: 11,
-    width: "100%",
+    width: '100%',
     borderRadius: 9,
-    alignItems: "center",
-    marginTop: "5%",
+    alignItems: 'center',
+    marginTop: '5%',
   },
   inputField: {
     height: 100,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.3)",
+    borderColor: 'rgba(255, 255, 255, 0.3)',
     borderRadius: 12,
   },
 });
 
-export default ExperienceBottomSheet;
+export default ReportQuestionBottomSheet;
