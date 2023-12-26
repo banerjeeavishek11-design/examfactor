@@ -210,13 +210,11 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
         await RNFetchBlob.fs.writeFile(filePath, pdfData.data, "base64");
         RNFetchBlob.ios.previewDocument(filePath);
       }
-      console.log("saved in ", pdfData.path());
       Toast.show({
         type: "success",
         text1: "Syllabus downloaded",
         position: "bottom",
       });
-      console.log("PDF downloaded successfully");
     } catch (error) {
       console.log("Error from downloadSyllabus", error);
       Toast.show({
@@ -249,9 +247,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   }, [filterUniqueAssessmentType]);
 
   const getAssessmentsAsPerSubject = (selectedSubject) => {
-    console.log("selectedSubject", selectedSubject);
+    setSelectedSubject(selectedSubject);
     if (selectedSubject != "All Subjects") {
-      setSelectedSubject(selectedSubject);
       selectedSubject =
         selectedSubject == "GENERAL TEST" ? "GT" : selectedSubject;
       let subjectWiseFilterAssessment = linkedAssessmentData.map((ele) => {
@@ -271,6 +268,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     }
     setAllSubjectBottomSheetVisible(false);
   };
+
 
   return (
     <View style={styles.container}>
@@ -544,30 +542,39 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 >
                   Contents
                 </Text>
-                <TouchableOpacity
-                  style={[Layout.row, Layout.justifyContentBetween]}
-                  onPress={() => setAllSubjectBottomSheetVisible(true)}
-                >
-                  <View style={{ marginLeft: "2%" }}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeExtraSmall,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      {selectedSubject || "ALL"}
-                    </Text>
-                  </View>
+                {/* {allSubjectLinkedAssessmentData?.map((assessment, i) => ( */}
                   <View>
-                    <Downarrow
-                      name="angle-down"
-                      color={"white"}
-                      size={20}
-                      style={{ top: -1 }}
-                    />
+                    {/* {shouldShowButton &&  ( */}
+                      <TouchableOpacity
+                        style={[
+                          Layout.rowHCenter,
+                          Layout.justifyContentBetween,
+                        ]}
+                        onPress={() => setAllSubjectBottomSheetVisible(true)}
+                      >
+                        <View style={{ marginLeft: "2%" }}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeExtraSmall,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.white },
+                            ]}
+                          >
+                            {selectedSubject || "ALL"}
+                          </Text>
+                        </View>
+                        <View>
+                          <Downarrow
+                            name="angle-down"
+                            color={"white"}
+                            size={20}
+                            style={{ top: -1 }}
+                          />
+                        </View>
+                      </TouchableOpacity>
+                    {/* )} */}
                   </View>
-                </TouchableOpacity>
+                {/* ))} */}
               </View>
               <View style={{ marginTop: "2%" }}>
                 {productInfo?.serviceMapping?.map((ele, i) =>
@@ -601,24 +608,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 )}
               </View>
 
-              {/* <View>
-                {productInfo?.linkedAssessment?.map((ele, i) => (
-                  <View key={i}>
-                    <CommonButton
-                      title={ele.assessmentName}
-                      subTitle={ele.totalNoOfQuestions}
-                      Question={<Text>Questions • </Text>}
-                      time={ele.totalTime}
-                      icon={
-                        <Lock name="lock-outline" color={"#27D4FA"} size={18} />
-                      }
-                      titleColor={Colors.white}
-                      subTitleColor={Colors.white}
-                      subTitleOpacity={Opacity.opacity}
-                    />
-                  </View>
-                ))}
-              </View> */}
               {linkedAssessmentData?.length ? (
                 <View>
                   {allSubjectLinkedAssessmentData?.map((ele, i) => (

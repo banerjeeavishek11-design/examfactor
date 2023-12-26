@@ -750,7 +750,7 @@ const Report = () => {
                           {reportDetailsData?.fullMark}
                         </Text>
                       </View>
-                      {reportDetailsData?.previuosAttemptSummary && (
+                      {reportDetailsData?.previuosAttemptSummary?.score && (
                         <View
                           style={{
                             flexDirection: "row",
@@ -874,7 +874,8 @@ const Report = () => {
                           {Math.round(reportDetailsData?.percentage)}%
                         </Text>
                       </View>
-                      {reportDetailsData?.previuosAttemptSummary && (
+                      {reportDetailsData?.previuosAttemptSummary
+                        ?.precentage && (
                         <View
                           style={{
                             flexDirection: "row",
@@ -1002,7 +1003,7 @@ const Report = () => {
                           {formatSecond2(reportDetailsData?.timeSpent)}
                         </Text>
                       </View>
-                      {reportDetailsData?.previuosAttemptSummary && (
+                      {reportDetailsData?.previuosAttemptSummary?.timeSpent && (
                         <View
                           style={{
                             flexDirection: "row",

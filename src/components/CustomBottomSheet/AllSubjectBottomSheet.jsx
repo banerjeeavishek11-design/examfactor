@@ -30,11 +30,11 @@ const AllSubjectBottomSheet = (props) => {
     setAllSubjectBottomSheetVisible(false);
   };
 
-  const subjectArray = productInfo?.linkedAssessment.map((ele) => ele.subjects);
-  const uniqueArrays = new Set(subjectArray.map(JSON.stringify));
+  const subjectArray = productInfo?.linkedAssessment?.map((ele) => ele.subjects);
+  const uniqueArrays = new Set(subjectArray?.map(JSON.stringify));
   const allUniqueArray = Array.from(uniqueArrays, JSON.parse);
 
-  const subjectObjects = allUniqueArray.map((subject, index) => ({
+  const subjectObjects = allUniqueArray?.map((subject, index) => ({
     id: index,
     name: subject[0],
   }));

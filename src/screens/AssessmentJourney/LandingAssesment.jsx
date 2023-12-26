@@ -53,6 +53,7 @@ const LandingAssesment = () => {
   const [showProductInCategorized, setShowProductInCategorized] = useState([]);
   const [studentPurchasedProduct, setStudentPurchasedProduct] = useState([]);
   const [allPurchaseProduct, setAllPurchaseProduct] = useState([]);
+  const [allCategorizedProduct, setAllCategorizedProduct] = useState([]);
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
@@ -126,12 +127,11 @@ const LandingAssesment = () => {
           getProductsData(accessToken, params),
         ]);
       const purchasedProductsBeforeFilter = purchasedProductsResponse.data;
-      const allProductsBeforeFilter = allProductsResponse.data?.content || [];
+      const allProductsBeforeFilter = allProductsResponse.data?.content;
       const purchasedProductAfterFilter = purchasedProductsBeforeFilter.filter(
         (purchasedProduct) =>
           purchasedProduct?.prop?.product?.keyFeature === "ASSESSMENT"
       );
-
       const allProductsAfterFilter = allProductsBeforeFilter.filter(
         (product) =>
           (product?.productType === "BASE" ||
@@ -164,6 +164,7 @@ const LandingAssesment = () => {
         []
       );
       setShowProductInCategorized(categorizedProducts);
+      setAllCategorizedProduct(categorizedProducts);
       dispatch(showProductsData(categorizedProducts));
       setIsLoading(false);
     } catch (error) {
@@ -213,9 +214,10 @@ const LandingAssesment = () => {
     setFilterData(updatedData);
     if (element.subjectId === "ALL") {
       setStudentPurchasedProduct(allPurchaseProduct);
+      setShowProductInCategorized(allCategorizedProduct);
       console.log("allPurchaseProduct", allPurchaseProduct);
     } else {
-      const filteredPurchasedProducts = studentPurchasedProduct.filter(
+      const filteredPurchasedProducts = allPurchaseProduct.filter(
         (product) => {
           return product?.prop?.product?.productLineItems[0].subjects.some(
             (subject) => subject.id === element.subjectId
@@ -223,7 +225,20 @@ const LandingAssesment = () => {
         }
       );
       setStudentPurchasedProduct(filteredPurchasedProducts);
-      console.log("filteredPurchasedProducts", filteredPurchasedProducts);
+      const filteredCategorizedProduct = allCategorizedProduct.map((ele) => {
+        let matchProductBySubject = ele?.products?.filter((product) => {
+          if (
+            product?.productLineItems[0]?.subjects?.findIndex(
+              (subject) => subject.id === element.subjectId
+            ) != -1
+          ) {
+            return product;
+          }
+        });
+        let obj = { tag: ele.tag, products: matchProductBySubject };
+        return obj;
+      });
+      setShowProductInCategorized(filteredCategorizedProduct);
     }
     const buttonWidth = 100;
     const scrollX = index * buttonWidth;
@@ -413,7 +428,7 @@ const LandingAssesment = () => {
                                 },
                               ]}
                             >
-                              Expiring in {remainingDays +1} days
+                              Expiring in {remainingDays + 1} days
                             </Text>
                           </View>
                           <View
@@ -454,7 +469,7 @@ const LandingAssesment = () => {
                             Layout.display,
                             Layout.rowHCenter,
                             Layout.justifyContentBetween,
-                            {top:'3%'}
+                            { top: "3%" },
                           ]}
                         >
                           <Text
@@ -462,7 +477,7 @@ const LandingAssesment = () => {
                               Fonts.fontSizeTiny,
                               Fonts.fontWeightLarge,
                               Fonts.textUppercase,
-                              { color: Colors.textGray,},
+                              { color: Colors.textGray },
                             ]}
                           >
                             {transFormProductTagName(item.tag)}
@@ -476,7 +491,6 @@ const LandingAssesment = () => {
                                 Layout.display,
                                 Layout.row,
                                 Layout.alignItemsCenter,
-                                
                               ]}
                             >
                               <Text

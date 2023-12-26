@@ -374,10 +374,6 @@ const Home = ({ route }) => {
   };
 
   const openMakePaymentBottomSheet = () => {
-    // setmakePaymentBottomSheetVisible(true);
-    // webengage.track("select_plan_button_clicked", {
-    //   select_plan_button_clicked: "clicked",
-    // });
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true);
     webengage.track("select_plan_button_clicked", {
       select_plan_button_clicked: "clicked",

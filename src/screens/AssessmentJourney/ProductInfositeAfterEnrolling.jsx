@@ -29,6 +29,8 @@ import { host, productService } from "../../environment/Environment";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { generateUniqueFilename } from "../../utils/utility-methods";
 import RNFetchBlob from "rn-fetch-blob";
+import { AllSubjectBottomSheet } from "../../components";
+import { t } from "i18next";
 
 const buttons = {
   DIAGNOSTIC: {
@@ -82,6 +84,9 @@ const htmlstyle = {
   div: { color: "white" },
 };
 
+let toDoAssessmentsForSubjectWiseFilter = [];
+let completedAssessmentsForSubjectWiseFilter = [];
+
 const ProductInfositeAfterEnrolling = () => {
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
@@ -93,8 +98,11 @@ const ProductInfositeAfterEnrolling = () => {
     useState([]);
   const [filteredCompletedAssessments, setFilteredCompletedAssessments] =
     useState([]);
+  const [allSubjectBottomSheetVisible, setAllSubjectBottomSheetVisible] =
+    useState(false);
+  const [selectedSubject, setSelectedSubject] = useState(null);
+  const [allSubject, setAllSubject] = useState();
   const { productId } = route.params;
-  console.log("productIdFromAfterEnroll", productId);
   const launchDate = moment(productInfo?.launchDate).format("LL");
 
   const [tabButtons, setTabButtons] = useState([
@@ -114,9 +122,84 @@ const ProductInfositeAfterEnrolling = () => {
     }, [])
   );
 
-  // const backToProductInfositeBeforeEnrollScreen = () => {
-  //   navigation.navigate("ProductInfositeBeforeEnroll", {  });
-  // };
+  const getProductById = async () => {
+    setIsLoading(true);
+    getProductsByProductId(productId)
+      .then((res) => {
+        setProductInfo(res.data);
+        setAllSubject(
+          res.data?.linkedAssessment?.map((ele) => ele.subjects[0])
+        );
+        setIsLoading(false);
+        handleInprogress(res.data);
+        handleCompleted(res.data);
+      })
+      .catch((error) => {
+        if (error?.response?.status === 401 || error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while fetching product details");
+        }
+        console.log("productError", error);
+      });
+  };
+
+  const downloadSyllabus = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    const { dirs } = RNFetchBlob.fs;
+    const dirToSave =
+      Platform.OS == "ios" ? dirs.DocumentDir : dirs.DownloadDir;
+    const filename = productInfo.syllabusFileName
+      ? productInfo.syllabusFileName
+      : "file.pdf";
+    const uniqueFilename = generateUniqueFilename(filename);
+    try {
+      const pdfData = await RNFetchBlob.config({
+        fileCache: true,
+        ios: {
+          fileCache: true,
+          title: uniqueFilename,
+          path: `${dirToSave}/${uniqueFilename}`,
+          appendExt: "pdf",
+        },
+        addAndroidDownloads: {
+          useDownloadManager: true,
+          notification: true,
+          title: uniqueFilename,
+          mediaScannable: true,
+          mime: "application/pdf",
+          path: `${dirToSave}/${uniqueFilename}`,
+          appendExt: "pdf",
+        },
+      }).fetch("GET", `${productService}/v1/products/${productId}/syllabus`, {
+        "Content-Type": "application/octet-stream",
+        Authorization: `Bearer ${accessToken}`,
+        Host: host,
+      });
+      const filePath = `${dirToSave}/${uniqueFilename}`;
+      if (Platform.OS === "ios") {
+        await RNFetchBlob.fs.mv(pdfData.path(), filePath);
+        await RNFetchBlob.fs.writeFile(filePath, pdfData.data, "base64");
+        RNFetchBlob.ios.previewDocument(filePath);
+      }
+      Toast.show({
+        type: "success",
+        text1: "Syllabus downloaded",
+        position: "bottom",
+      });
+    } catch (error) {
+      console.log("Error from downloadSyllabus", error);
+      Toast.show({
+        type: "error",
+        text1: "There is some issue while downloading the syllabus",
+        position: "bottom",
+      });
+    }
+  };
 
   const goToCoinScreen = () => {
     navigation.navigate("Coins");
@@ -153,29 +236,8 @@ const ProductInfositeAfterEnrolling = () => {
     setTabButtons(updatedButtons);
   };
 
-  const getProductById = async () => {
-    setIsLoading(true);
-    getProductsByProductId(productId)
-      .then((res) => {
-        setProductInfo(res.data);
-        setIsLoading(false);
-        console.log("productInfo", res.data);
-        console.log("mock redux data", mockDetails);
-        handleInprogress(res.data);
-        handleCompleted(res.data);
-      })
-      .catch((error) => {
-        if (error.response.status === 401 || error.code === "invalid_grant") {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Login" }],
-          });
-          notifyMessage("Login required");
-        } else {
-          notifyMessage("Something went wrong while fetching product details");
-        }
-        console.log("productError", error);
-      });
+  const showDetails = () => {
+    setViewDetails((viewDetails) => !viewDetails);
   };
 
   const mockDetails = useSelector(
@@ -191,7 +253,6 @@ const ProductInfositeAfterEnrolling = () => {
           mockDetails[i]?.assessmentsState[ele.assessmentId]
         ) {
           assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
-          // console.log('assessmentStateInprogress', assessmentState);
         }
       }
       return (
@@ -200,6 +261,7 @@ const ProductInfositeAfterEnrolling = () => {
       );
     });
     setFilteredInprogressAssessments(temp);
+    toDoAssessmentsForSubjectWiseFilter = temp;
   };
 
   const handleCompleted = (product) => {
@@ -211,7 +273,6 @@ const ProductInfositeAfterEnrolling = () => {
           mockDetails[i]?.assessmentsState[ele.assessmentId]?.sessionId
         ) {
           assessmentState = mockDetails[i]?.assessmentsState[ele.assessmentId];
-          console.log("assessmentStateCompleted", assessmentState);
         }
       }
       if (assessmentState && assessmentState.state === "COMPLETED") {
@@ -221,66 +282,53 @@ const ProductInfositeAfterEnrolling = () => {
     });
 
     setFilteredCompletedAssessments(temp);
+    completedAssessmentsForSubjectWiseFilter = temp;
   };
 
-  const downloadSyllabus = async () => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    const { dirs } = RNFetchBlob.fs;
-    const dirToSave =
-      Platform.OS == "ios" ? dirs.DocumentDir : dirs.DownloadDir;
-    const filename = productInfo.syllabusFileName
-      ? productInfo.syllabusFileName
-      : "file.pdf";
-    const uniqueFilename = generateUniqueFilename(filename);
-    console.log("unique filename", uniqueFilename);
-    try {
-      const pdfData = await RNFetchBlob.config({
-        fileCache: true,
-        ios: {
-          fileCache: true,
-          title: uniqueFilename,
-          path: `${dirToSave}/${uniqueFilename}`,
-          appendExt: "pdf",
-        },
-        addAndroidDownloads: {
-          useDownloadManager: true,
-          notification: true,
-          title: uniqueFilename,
-          mediaScannable: true,
-          mime: "application/pdf",
-          path: `${dirToSave}/${uniqueFilename}`,
-          appendExt: "pdf",
-        },
-      }).fetch("GET", `${productService}/v1/products/${productId}/syllabus`, {
-        "Content-Type": "application/octet-stream",
-        Authorization: `Bearer ${accessToken}`,
-        Host: host,
-      });
-      const filePath = `${dirToSave}/${uniqueFilename}`;
-      if (Platform.OS === "ios") {
-        await RNFetchBlob.fs.mv(pdfData.path(), filePath);
-        await RNFetchBlob.fs.writeFile(filePath, pdfData.data, "base64");
-        RNFetchBlob.ios.previewDocument(filePath);
-      }
-      console.log("saved in ", pdfData.path());
-      Toast.show({
-        type: "success",
-        text1: "Syllabus downloaded",
-        position: "bottom",
-      });
-      console.log("PDF downloaded successfully");
-    } catch (error) {
-      console.log("Error from downloadSyllabus", error);
-      Toast.show({
-        type: "error",
-        text1: "There is some issue while downloading the syllabus",
-        position: "bottom",
-      });
+  // let allSubject = productInfo?.linkedAssessment?.map((ele) => ele.subjects[0])
+  const dupliCateSubjectCheker = (allSubject) => {
+    if (allSubject?.length <= 1) {
+      return true;
     }
+    const firstElement = allSubject[0];
+    for (let i = 1; i < allSubject.length; i++) {
+      if (allSubject[i] !== firstElement) {
+        return false;
+      }
+    }
+    return true;
   };
 
-  const showDetails = () => {
-    setViewDetails((viewDetails) => !viewDetails);
+  const getAssessmentsAsPerSubject = (selectedSubject) => {
+    setSelectedSubject(selectedSubject);
+    let toDoAssessments = [...toDoAssessmentsForSubjectWiseFilter];
+    let completedAssessments = [...completedAssessmentsForSubjectWiseFilter];
+    if (selectedSubject != "All Subjects") {
+      selectedSubject =
+        selectedSubject == "GENERAL TEST" ? "GT" : selectedSubject;
+      let subjectWiseToDoFilterAssessment = toDoAssessments.filter((item) => {
+        let length = item.subjects[0].split("_").length;
+        let subject = item.subjects[0].split("_")[length - 1];
+        if (subject == selectedSubject) {
+          return item;
+        }
+      });
+      setFilteredInprogressAssessments(subjectWiseToDoFilterAssessment);
+      let subjectWiseCompletedFilterAssessment = completedAssessments.filter(
+        (item) => {
+          let length = item.subjects[0].split("_").length;
+          let subject = item.subjects[0].split("_")[length - 1];
+          if (subject == selectedSubject) {
+            return item;
+          }
+        }
+      );
+      setFilteredCompletedAssessments(subjectWiseCompletedFilterAssessment);
+    } else {
+      setFilteredInprogressAssessments(toDoAssessmentsForSubjectWiseFilter);
+      setFilteredCompletedAssessments(completedAssessmentsForSubjectWiseFilter);
+    }
+    setAllSubjectBottomSheetVisible(false);
   };
 
   return (
@@ -601,33 +649,32 @@ const ProductInfositeAfterEnrolling = () => {
                 >
                   Contents
                 </Text>
-                {/* <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    Layout.justifyContentBetween,
-                  ]}
-                >
-                  <View style={{ marginLeft: "2%" }}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeExtraSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      All
-                    </Text>
-                  </View>
-                  <View>
-                    <Downarrow
-                      name="angle-down"
-                      color={Colors.downArrowColor}
-                      size={20}
-                      style={{ top: -3 }}
-                    />
-                  </View>
-                </View> */}
+                {dupliCateSubjectCheker(allSubject) == false ? (
+                  <TouchableOpacity
+                    style={[Layout.rowHCenter, Layout.justifyContentBetween]}
+                    onPress={() => setAllSubjectBottomSheetVisible(true)}
+                  >
+                    <View style={{ marginLeft: "2%" }}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeExtraSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white },
+                        ]}
+                      >
+                        {selectedSubject || "ALL"}
+                      </Text>
+                    </View>
+                    <View>
+                      <Downarrow
+                        name="angle-down"
+                        color={Colors.downArrowColor}
+                        size={20}
+                        style={{ top: -3 }}
+                      />
+                    </View>
+                  </TouchableOpacity>
+                ) : null}
               </View>
               <View style={{ marginTop: "2%" }}>
                 {productInfo?.serviceMapping?.map((ele, i) =>
@@ -766,7 +813,6 @@ const ProductInfositeAfterEnrolling = () => {
               ) : tabButtons[1].active ? (
                 <View>
                   {filteredCompletedAssessments?.map((ele, i) => {
-                    console.log("ele", ele);
                     return (
                       <View key={i}>
                         <CommonButton
@@ -826,6 +872,12 @@ const ProductInfositeAfterEnrolling = () => {
             </ScrollView>
           </View>
         )}
+        <AllSubjectBottomSheet
+          setAllSubjectBottomSheetVisible={setAllSubjectBottomSheetVisible}
+          allSubjectBottomSheetVisible={allSubjectBottomSheetVisible}
+          productInfo={productInfo}
+          getAssessmentsAsPerSubject={getAssessmentsAsPerSubject}
+        />
       </View>
     </View>
   );
