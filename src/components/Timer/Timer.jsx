@@ -1,43 +1,72 @@
-import React, { useState, useEffect } from "react";
-import { View, Text, StyleSheet } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import React, { useState, useEffect } from 'react';
+import { View, Text, AppState, StyleSheet } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
-const Timer = ({ totalDuration, goToFinishTestSuccessScreen,isTestSubmitted }) => {
-  const [hours, setHours] = useState(0);
-  const [minutes, setMinutes] = useState(totalDuration);
-  const [seconds, setSeconds] = useState(0);
+const Timer = ({
+  totalDuration,
+  goToFinishTestSuccessScreen,
+  isTestSubmitted,
+}) => {
+  const [endTime, setEndTime] = useState(new Date());
+  const [remainingTime, setRemainingTime] = useState(totalDuration * 60); // Convert minutes to seconds
   const navigation = useNavigation();
+
+  const calculateRemainingTime = () => {
+    console.log('end time', endTime);
+    if (endTime) {
+      const currentTime = new Date();
+      const elapsedMilliseconds = currentTime - endTime;
+      const elapsedSeconds = Math.floor(elapsedMilliseconds / 1000);
+      const newRemainingTime = remainingTime - elapsedSeconds;
+      setRemainingTime(Math.max(0, newRemainingTime));
+      setEndTime(currentTime);
+    }
+  };
+
+  const handleAppStateChange = (nextAppState) => {
+    if (nextAppState === 'active') {
+      // App has come to the foreground
+      calculateRemainingTime();
+    }
+  };
+
+  useEffect(() => {
+    console.log('end time useeffect', endTime);
+    AppState.addEventListener('change', handleAppStateChange);
+
+    return () => {
+      if (AppState?.removeEventListener)
+        AppState.removeEventListener('change', handleAppStateChange);
+    };
+  }, [endTime]);
 
   useEffect(() => {
     if (isTestSubmitted) {
+      clearInterval(interval);
       return;
     }
+
     const interval = setInterval(() => {
-      if (seconds === 0) {
-        if (minutes === 0) {
-          if (hours === 0) {
-            clearInterval(interval);
-            goToFinishTestSuccessScreen();
-          } else {
-            setHours(hours - 1);
-            setMinutes(59);
-            setSeconds(59);
-          }
-        } else {
-          setMinutes(minutes - 1);
-          setSeconds(59);
-        }
-      } else {
-        setSeconds(seconds - 1);
+      calculateRemainingTime();
+
+      if (remainingTime <= 0) {
+        clearInterval(interval);
+        goToFinishTestSuccessScreen();
       }
     }, 1000);
 
+    setEndTime(new Date());
     return () => clearInterval(interval);
-  }, [seconds, minutes, hours, navigation,isTestSubmitted]);
+  }, [navigation, isTestSubmitted]);
 
   const formatTime = (time) => {
     return time < 10 ? `0${time}` : time;
   };
+
+  const hours = Math.floor(remainingTime / 3600);
+  const minutes = Math.floor((remainingTime % 3600) / 60);
+  const seconds = remainingTime % 60;
+  console.log(formatTime(hours), formatTime(minutes), formatTime(seconds));
 
   return (
     <View style={styles.container}>
@@ -50,15 +79,14 @@ const Timer = ({ totalDuration, goToFinishTestSuccessScreen,isTestSubmitted }) =
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   text: {
     fontSize: 18,
-    fontWeight: "600",
-    color: "white",
+    fontWeight: '600',
+    color: 'white',
   },
 });
 
 export default Timer;
-
