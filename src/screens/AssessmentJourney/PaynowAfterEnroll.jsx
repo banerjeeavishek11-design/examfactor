@@ -56,7 +56,6 @@ const PaynowAfterEnroll = () => {
   //   }
   // }, [selectedCoupon]);
 
-
   useEffect(() => {
     if (couponDiscountValue) {
       setCouponDiscount(couponDiscountValue);
@@ -246,19 +245,20 @@ const PaynowAfterEnroll = () => {
         </View>
       ) : (
         <View style={{ flex: 1 }}>
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={[Layout.paddingForFullScreen]}
-          >
-            <View
+           <View
               style={[
                 Layout.rowHCenter,
                 Layout.justifyContentBetween,
                 Layout.display,
-                // {backgroundColor:Colors.CardBackgroundColor }
+                Layout.paddingForFullScreen,
+                {paddingBottom:0}
               ]}
             >
-              <TouchableOpacity onPress={() => navigation.goBack()}>
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate("ProductInfositeBeforeEnroll")
+                }
+              >
                 <View
                   style={[
                     Layout.row,
@@ -280,7 +280,7 @@ const PaynowAfterEnroll = () => {
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: "7%" },
+                      { color: Colors.streakTextColor, marginLeft: "3%" },
                     ]}
                   >
                     Make Payment
@@ -314,120 +314,445 @@ const PaynowAfterEnroll = () => {
                 </View>
               </View>
             </View>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                {
-                  color: Colors.white,
-                  opacity: Opacity.opacity,
-                  marginTop: "5%",
-                },
+          <ScrollView style={[Layout.paddingForFullScreen,{paddingTop:0}]}>
+            <ScrollView
+              contentContainerStyle={[
+                styles.scrollContentContainer,
+                { flexGrow: 2, paddingBottom: "30%" },
               ]}
+              showsVerticalScrollIndicator={false}
             >
-              YOUR PRODUCT
-            </Text>
-            <View
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                Layout.autoHeight,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  borderRadius: 14,
-                  marginTop: "5%",
-                },
-              ]}
-            >
-              <View
+              <Text
                 style={[
-                  Layout.display,
-                  Layout.rowCenter,
-                  Layout.justifyContentBetween,
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  {
+                    color: Colors.white,
+                    opacity: Opacity.opacity,
+                    marginTop: "5%",
+                  },
                 ]}
               >
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    {
-                      color: Colors.white,
-                      opacity: Opacity.opacity,
-                      width: "85%",
-                    },
-                  ]}
-                >
-                  {productInfo?.productName}
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontWeightTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.buttonTextColor, marginRight: 5 },
-                  ]}
-                >
-                  ₹ {Math.floor(productInfo?.totalPriceAfterDiscount)}
-                </Text>
-              </View>
-            </View>
-
-            <View>
-              {productInfo?.addonProducts?.length > 0 ? (
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    {
-                      color: Colors.white,
-                      opacity: Opacity.opacity,
-                      marginTop: "5%",
-                    },
-                  ]}
-                >
-                  ADD-ONS
-                </Text>
-              ) : null}
-              {productInfo?.addonProducts?.map((item) => (
+                YOUR PRODUCT
+              </Text>
+              <View
+                style={[
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  Layout.autoHeight,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    borderRadius: 14,
+                    marginTop: "5%",
+                  },
+                ]}
+              >
                 <View
-                  key={item.id}
                   style={[
-                    Layout.paddingForCard,
-                    {
-                      backgroundColor: Colors.CardBackgroundColor,
-                      borderRadius: 12,
-                    },
+                    Layout.display,
+                    Layout.rowCenter,
+                    Layout.justifyContentBetween,
                   ]}
                 >
-                  <View style={[Layout.rowHCenter]}>
-                    <View style={{ width: "80%" }}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      {
+                        color: Colors.white,
+                        opacity: Opacity.opacity,
+                        width: "85%",
+                      },
+                    ]}
+                  >
+                    {productInfo?.productName}
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontWeightTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.buttonTextColor, marginRight: 5 },
+                    ]}
+                  >
+                    ₹ {Math.floor(productInfo?.totalPriceAfterDiscount)}
+                  </Text>
+                </View>
+              </View>
+
+              <View>
+                {productInfo?.addonProducts?.length > 0 ? (
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      {
+                        color: Colors.white,
+                        opacity: Opacity.opacity,
+                        marginTop: "5%",
+                      },
+                    ]}
+                  >
+                    ADD-ONS
+                  </Text>
+                ) : null}
+                {productInfo?.addonProducts?.map((item) => (
+                  <View
+                    key={item.id}
+                    style={[
+                      Layout.paddingForCard,
+                      {
+                        backgroundColor: Colors.CardBackgroundColor,
+                        borderRadius: 12,
+                      },
+                    ]}
+                  >
+                    <View style={[Layout.rowHCenter]}>
+                      <View style={{ width: "80%" }}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeExtraSmall,
+                            Fonts.fontWeightLarge,
+                            {
+                              color: Colors.white,
+                              opacity: Opacity.opacity,
+                              // width: "80%",
+                            },
+                          ]}
+                        >
+                          {item?.name}
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeExtraSmall,
+                            Fonts.fontWeightLarge,
+                            {
+                              color: Colors.white,
+                              opacity: Opacity.opacity,
+                              // width: "80%",
+                            },
+                          ]}
+                        >
+                          Price : ₹{item.price}
+                        </Text>
+                      </View>
+                      <TouchableOpacity style={{ marginLeft: "10%" }}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.buttonTextColor },
+                          ]}
+                        >
+                          ADD
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  </View>
+                ))}
+              </View>
+
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  {
+                    color: Colors.white,
+                    opacity: Opacity.opacity,
+                    marginTop: "5%",
+                  },
+                ]}
+              >
+                COUPON CODE
+              </Text>
+              <TouchableOpacity
+                style={[
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  Layout.autoHeight,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    borderRadius: 14,
+                    marginTop: "3%",
+                  },
+                ]}
+                onPress={handleApplyCoupon}
+              >
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                  ]}
+                >
+                  <View style={[Layout.rowCenter]}>
+                    <Image
+                      style={{ width: 16, height: 16 }}
+                      source={Images.profile.discountPercentage}
+                      resizeMode={"contain"}
+                    />
+                    <Text
+                      style={[
+                        Fonts.fontSizeExtraSmall,
+                        Fonts.fontWeightLarge,
+                        { color: Colors.white, marginLeft: "8%" },
+                      ]}
+                    >
+                      APPLY COUPON
+                    </Text>
+                  </View>
+                  <TouchableOpacity>
+                    <AntDesign name="right" size={16} color="white" />
+                  </TouchableOpacity>
+                </View>
+              </TouchableOpacity>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  {
+                    color: Colors.white,
+                    opacity: Opacity.opacity,
+                    marginTop: "5%",
+                  },
+                ]}
+              >
+                BILL DETAILS
+              </Text>
+              <View
+                style={[
+                  styles.totalNoOfChaptersCard,
+                  Layout.fullWidth,
+                  Layout.autoHeight,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    padding: "4%",
+                  },
+                ]}
+              >
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    {},
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    Item total
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    ₹ {Math.floor(productInfo?.totalPriceAfterDiscount)}
+                  </Text>
+                </View>
+                <View style={styles.horizontalLine} />
+                {/* {selectedCoupon && ( */}
+                {couponCode && (
+                  <>
+                    <View
+                      style={[
+                        Layout.display,
+                        Layout.row,
+                        Layout.justifyContentBetween,
+                        Layout.alignItemsCenter,
+                        {
+                          marginTop: 10,
+                        },
+                      ]}
+                    >
                       <Text
                         style={[
-                          Fonts.fontSizeExtraSmall,
-                          Fonts.fontWeightLarge,
-                          {
-                            color: Colors.white,
-                            opacity: Opacity.opacity,
-                            // width: "80%",
-                          },
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white },
                         ]}
                       >
-                        {item?.name}
+                        Applied Coupon - {couponCode}
                       </Text>
                       <Text
                         style={[
-                          Fonts.fontSizeExtraSmall,
-                          Fonts.fontWeightLarge,
-                          {
-                            color: Colors.white,
-                            opacity: Opacity.opacity,
-                            // width: "80%",
-                          },
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white },
                         ]}
                       >
-                        Price : ₹{item.price}
+                        ₹ {couponDiscountValue}
                       </Text>
                     </View>
-                    <TouchableOpacity style={{ marginLeft: "10%" }}>
+                    <View style={styles.horizontalLine} />
+                  </>
+                )}
+
+                {/* )} */}
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "5%", marginBottom: "2%" },
+                  ]}
+                >
+                  <View>
+                    <View style={[Layout.row, Layout.alignItemsCenter]}>
+                      <TouchableOpacity
+                        onPress={() => handleToggle()}
+                        activeOpacity={0.8}
+                      >
+                        <View
+                          style={[
+                            styles.checkbox,
+                            isChecked && styles.checkboxChecked,
+                          ]}
+                        >
+                          {isChecked && (
+                            <Ionicons
+                              name="checkmark-outline"
+                              size={18}
+                              color="black"
+                            />
+                          )}
+                        </View>
+                      </TouchableOpacity>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white, marginLeft: "8%" },
+                        ]}
+                      >
+                        Use Coins
+                      </Text>
+                    </View>
+                  </View>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {usedCoin}/{coinCount}
+                  </Text>
+                </View>
+                <View style={styles.horizontalLine} />
+                <View
+                  style={[
+                    Layout.display,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    Layout.alignItemsCenter,
+                    { marginTop: "3%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    Total
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {/* ₹ {getTotalAmount(productInfo?.totalPriceAfterDiscount)}.00 */}
+                    ₹ {totalAmount}.00
+                  </Text>
+                </View>
+              </View>
+              {couponsDetails?.map((val, idx) => (
+                <View
+                  key={val.code}
+                  style={[
+                    Layout.fullWidth,
+                    Layout.paddingForCard,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    {
+                      // height: 86,
+                      borderRadius: 14,
+                      backgroundColor: Colors.CardBackgroundColor,
+                      marginTop: "4%",
+                    },
+                  ]}
+                >
+                  <View
+                  // style={{ width: "88%" }}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {val.code}
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightTiny,
+                        {
+                          color: Colors.white,
+                          marginTop: "4%",
+                          opacity: Opacity.opacity,
+                        },
+                      ]}
+                    >
+                      {`Minimum cart value ${val?.discountValue?.minimumCartValue}`}
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightTiny,
+                        {
+                          color: Colors.white,
+                          marginTop: "4%",
+                          opacity: Opacity.opacity,
+                        },
+                      ]}
+                    >
+                      {`Get flat ${val?.discountValue?.discountValue}% off up to ${val?.discountValue?.maximumDiscountedAmount}`}
+                    </Text>
+                  </View>
+                  <View style={[Layout.justifyContentCenter]}>
+                    {/* <TouchableOpacity
+                    onPress={() =>
+                      isRemoveMode
+                        ? handleRemoveCoupon(idx)
+                        : handleSelectedCoupon(idx,val?.code,val?.discountValue?.maximumDiscountedAmount)
+                    }
+                  > */}
+                    <TouchableOpacity
+                      onPress={() =>
+                        isRemoveMode
+                          ? handleRemoveCoupon(idx)
+                          : handleSelectedCoupon(
+                              idx,
+                              val?.code,
+                              val?.discountValue
+                            )
+                      }
+                    >
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -435,326 +760,13 @@ const PaynowAfterEnroll = () => {
                           { color: Colors.buttonTextColor },
                         ]}
                       >
-                        ADD
+                        {isRemoveMode ? "REMOVE" : "APPLY"}
                       </Text>
                     </TouchableOpacity>
                   </View>
                 </View>
               ))}
-            </View>
-
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                {
-                  color: Colors.white,
-                  opacity: Opacity.opacity,
-                  marginTop: "5%",
-                },
-              ]}
-            >
-              COUPON CODE
-            </Text>
-            <TouchableOpacity
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                Layout.autoHeight,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  borderRadius: 14,
-                  marginTop: "3%",
-                },
-              ]}
-              onPress={handleApplyCoupon}
-            >
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                ]}
-              >
-                <View style={[Layout.rowCenter]}>
-                  <Image
-                    style={{ width: 16, height: 16 }}
-                    source={Images.profile.discountPercentage}
-                    resizeMode={"contain"}
-                  />
-                  <Text
-                    style={[
-                      Fonts.fontSizeExtraSmall,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white, marginLeft: "8%" },
-                    ]}
-                  >
-                    APPLY COUPON
-                  </Text>
-                </View>
-                <TouchableOpacity>
-                  <AntDesign name="right" size={16} color="white" />
-                </TouchableOpacity>
-              </View>
-            </TouchableOpacity>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                {
-                  color: Colors.white,
-                  opacity: Opacity.opacity,
-                  marginTop: "5%",
-                },
-              ]}
-            >
-              BILL DETAILS
-            </Text>
-            <View
-              style={[
-                styles.totalNoOfChaptersCard,
-                Layout.fullWidth,
-                Layout.autoHeight,
-                { backgroundColor: Colors.CardBackgroundColor, padding: "4%" },
-              ]}
-            >
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  {},
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Item total
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  ₹ {Math.floor(productInfo?.totalPriceAfterDiscount)}
-                </Text>
-              </View>
-              <View style={styles.horizontalLine} />
-              {/* {selectedCoupon && ( */}
-              {couponCode && (
-                <>
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.justifyContentBetween,
-                      Layout.alignItemsCenter,
-                      {
-                        marginTop: 10,
-                      },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      Applied Coupon - {couponCode}
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      ₹ {couponDiscountValue}
-                    </Text>
-                  </View>
-                  <View style={styles.horizontalLine} />
-                </>
-              )}
-
-              {/* )} */}
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  { marginTop: "5%", marginBottom: "2%" },
-                ]}
-              >
-                <View>
-                  <View style={[Layout.row, Layout.alignItemsCenter]}>
-                    <TouchableOpacity
-                      onPress={() => handleToggle()}
-                      activeOpacity={0.8}
-                    >
-                      <View
-                        style={[
-                          styles.checkbox,
-                          isChecked && styles.checkboxChecked,
-                        ]}
-                      >
-                        {isChecked && (
-                          <Ionicons
-                            name="checkmark-outline"
-                            size={18}
-                            color="black"
-                          />
-                        )}
-                      </View>
-                    </TouchableOpacity>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white, marginLeft: "8%" },
-                      ]}
-                    >
-                      Use Coins
-                    </Text>
-                  </View>
-                </View>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  {usedCoin}/{coinCount}
-                </Text>
-              </View>
-              <View style={styles.horizontalLine} />
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  Layout.alignItemsCenter,
-                  { marginTop: "3%" },
-                ]}
-              >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Total
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  {/* ₹ {getTotalAmount(productInfo?.totalPriceAfterDiscount)}.00 */}
-                  ₹ {totalAmount}.00
-                </Text>
-              </View>
-            </View>
-            {couponsDetails?.map((val, idx) => (
-              <View
-                key={val.code}
-                style={[
-                  Layout.fullWidth,
-                  Layout.paddingForCard,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  {
-                    // height: 86,
-                    borderRadius: 14,
-                    backgroundColor: Colors.CardBackgroundColor,
-                    marginTop: "4%",
-                  },
-                ]}
-              >
-                <View
-                // style={{ width: "88%" }}
-                >
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {val.code}
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightTiny,
-                      {
-                        color: Colors.white,
-                        marginTop: "4%",
-                        opacity: Opacity.opacity,
-                      },
-                    ]}
-                  >
-                    {`Minimum cart value ${val?.discountValue?.minimumCartValue}`}
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightTiny,
-                      {
-                        color: Colors.white,
-                        marginTop: "4%",
-                        opacity: Opacity.opacity,
-                      },
-                    ]}
-                  >
-                    {`Get flat ${val?.discountValue?.discountValue}% off up to ${val?.discountValue?.maximumDiscountedAmount}`}
-                  </Text>
-                </View>
-                <View style={[Layout.justifyContentCenter]}>
-                  {/* <TouchableOpacity
-                    onPress={() =>
-                      isRemoveMode
-                        ? handleRemoveCoupon(idx)
-                        : handleSelectedCoupon(idx,val?.code,val?.discountValue?.maximumDiscountedAmount)
-                    }
-                  > */}
-                  <TouchableOpacity
-                    onPress={() =>
-                      isRemoveMode
-                        ? handleRemoveCoupon(idx)
-                        : handleSelectedCoupon(
-                            idx,
-                            val?.code,
-                            val?.discountValue
-                          )
-                    }
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.buttonTextColor },
-                      ]}
-                    >
-                      {isRemoveMode ? "REMOVE" : "APPLY"}
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
-            ))}
+            </ScrollView>
           </ScrollView>
           <View style={{ justifyContent: "flex-end", flex: 1 }}>
             <View style={[styles.buttomView, { backgroundColor: "#1C1827" }]}>

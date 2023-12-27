@@ -551,7 +551,7 @@ const ProductInfositeAfterEnrolling = () => {
                     >
                       Description
                     </Text>
-                    {/<[a-z][\s\S]*>/i.test(productInfo?.summary) ? (
+                    {/<[a-z][\s\S]*>/i.test(productInfo?.productDescription) ? (
                       <HTMLView
                         value={productInfo?.productDescription}
                         stylesheet={htmlstyle}

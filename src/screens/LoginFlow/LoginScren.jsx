@@ -179,7 +179,7 @@ const Loginscreen = () => {
             </View>
           ) : (
             <View style={{ marginTop: "3%" }}>
-              <Text
+              {/* <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightSmall,
@@ -187,7 +187,7 @@ const Loginscreen = () => {
                 ]}
               >
                 Login with username & password
-              </Text>
+              </Text> */}
             </View>
           )}
 

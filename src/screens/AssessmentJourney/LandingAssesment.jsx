@@ -89,7 +89,6 @@ const LandingAssesment = () => {
 
   useFocusEffect(
     React.useCallback(() => {
-      console.log("selected goals", selectedGoals);
       const tabPath = "/post-login/AssessmentTab";
       userActivity(tabPath);
       getData();
@@ -98,7 +97,6 @@ const LandingAssesment = () => {
   );
 
   useEffect(() => {
-    console.log("selected goals changed", selectedGoals);
     getData();
     createFilterList();
     const tabPath = "/post-login/AssessmentTab";
@@ -215,15 +213,12 @@ const LandingAssesment = () => {
     if (element.subjectId === "ALL") {
       setStudentPurchasedProduct(allPurchaseProduct);
       setShowProductInCategorized(allCategorizedProduct);
-      console.log("allPurchaseProduct", allPurchaseProduct);
     } else {
-      const filteredPurchasedProducts = allPurchaseProduct.filter(
-        (product) => {
-          return product?.prop?.product?.productLineItems[0].subjects.some(
-            (subject) => subject.id === element.subjectId
-          );
-        }
-      );
+      const filteredPurchasedProducts = allPurchaseProduct.filter((product) => {
+        return product?.prop?.product?.productLineItems[0].subjects.some(
+          (subject) => subject.id === element.subjectId
+        );
+      });
       setStudentPurchasedProduct(filteredPurchasedProducts);
       const filteredCategorizedProduct = allCategorizedProduct.map((ele) => {
         let matchProductBySubject = ele?.products?.filter((product) => {
@@ -409,7 +404,7 @@ const LandingAssesment = () => {
                                 {
                                   color: Colors.white,
                                   marginLeft: "8%",
-                                  marginTop: "8%",
+                                  marginTop: "5%",
                                 },
                               ]}
                               numberOfLines={2}
@@ -464,55 +459,58 @@ const LandingAssesment = () => {
                   <>
                     {showProductInCategorized.map((item, i) => (
                       <View style={{}} key={i}>
-                        <View
-                          style={[
-                            Layout.display,
-                            Layout.rowHCenter,
-                            Layout.justifyContentBetween,
-                            { top: "3%" },
-                          ]}
-                        >
-                          <Text
+                        {item?.products?.length > 0 ? (
+                          <View
                             style={[
-                              Fonts.fontSizeTiny,
-                              Fonts.fontWeightLarge,
-                              Fonts.textUppercase,
-                              { color: Colors.textGray },
+                              Layout.display,
+                              Layout.rowHCenter,
+                              Layout.justifyContentBetween,
+                              { top: "3%" },
                             ]}
                           >
-                            {transFormProductTagName(item.tag)}
-                          </Text>
-
-                          <TouchableOpacity
-                            onPress={() => goToRecommendedScreen(item)}
-                          >
-                            <View
+                            <Text
                               style={[
-                                Layout.display,
-                                Layout.row,
-                                Layout.alignItemsCenter,
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightLarge,
+                                Fonts.textUppercase,
+                                { color: Colors.textGray },
                               ]}
                             >
-                              <Text
+                              {transFormProductTagName(item.tag)}
+                            </Text>
+
+                            <TouchableOpacity
+                              onPress={() => goToRecommendedScreen(item)}
+                            >
+                              <View
                                 style={[
-                                  Fonts.fontWeightTiny,
-                                  Fonts.fontWeightLarge,
-                                  {
-                                    color: Colors.buttonTextColor,
-                                    marginRight: 5,
-                                  },
+                                  Layout.display,
+                                  Layout.row,
+                                  Layout.alignItemsCenter,
                                 ]}
                               >
-                                SEE ALL
-                              </Text>
-                              <Image
-                                style={{ width: 7, height: 11 }}
-                                source={Images.assessment.seeAllArrow}
-                                resizeMode="contain"
-                              />
-                            </View>
-                          </TouchableOpacity>
-                        </View>
+                                <Text
+                                  style={[
+                                    Fonts.fontWeightTiny,
+                                    Fonts.fontWeightLarge,
+                                    {
+                                      color: Colors.buttonTextColor,
+                                      marginRight: 5,
+                                    },
+                                  ]}
+                                >
+                                  SEE ALL
+                                </Text>
+                                <Image
+                                  style={{ width: 7, height: 11 }}
+                                  source={Images.assessment.seeAllArrow}
+                                  resizeMode="contain"
+                                />
+                              </View>
+                            </TouchableOpacity>
+                          </View>
+                        ) : null}
+
                         <ScrollView
                           style={[Layout.display, Layout.row]}
                           horizontal
