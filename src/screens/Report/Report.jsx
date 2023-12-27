@@ -621,7 +621,7 @@ const Report = () => {
                 )}
                 {displayedData?.map((item, index) => (
                   <View
-                    key={index}
+                    key={item.assessmentId}
                     style={[
                       styles.row,
                       index % 2 === 0 ? styles.evenRow : styles.oddRow,
