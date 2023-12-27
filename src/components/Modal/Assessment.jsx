@@ -37,6 +37,7 @@ import {
   QuestionTable,
 } from '../../components';
 import { notifyMessage } from '../../utils/error-toast-API';
+import { Platform } from 'react-native';
 
 let sectionId;
 let allSectionAnswers = [];
@@ -606,13 +607,13 @@ const Assessment = (props) => {
                         qcon.contentType === 'TEXT' &&
                         qcon.data.includes(
                           '<mfenced open="[" close="]" separators="|"'
-                        )
+                        ) &&
+                        Platform.OS !== 'ios'
                       ) {
-                        const modifiedContent = qcon.data;
-                        // .replace(
-                        //   '<mfenced open="[" close="]" separators="|"',
-                        //   '<mfenced open="[" close="]" separators="|" style="border-left: 1px solid white;border-right: 1px solid white;"'
-                        // );
+                        const modifiedContent = qcon.data.replace(
+                          '<mfenced open="[" close="]" separators="|"',
+                          '<mfenced open="[" close="]" separators="|" style="border-left: 1px solid white;border-right: 1px solid white;"'
+                        );
                         return (
                           <MathJax
                             mathJaxOptions={mmlOptions}

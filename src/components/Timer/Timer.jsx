@@ -12,7 +12,6 @@ const Timer = ({
   const navigation = useNavigation();
 
   const calculateRemainingTime = () => {
-    console.log('end time', endTime);
     if (endTime) {
       const currentTime = new Date();
       const elapsedMilliseconds = currentTime - endTime;
@@ -31,7 +30,6 @@ const Timer = ({
   };
 
   useEffect(() => {
-    console.log('end time useeffect', endTime);
     AppState.addEventListener('change', handleAppStateChange);
 
     return () => {
@@ -66,7 +64,6 @@ const Timer = ({
   const hours = Math.floor(remainingTime / 3600);
   const minutes = Math.floor((remainingTime % 3600) / 60);
   const seconds = remainingTime % 60;
-  console.log(formatTime(hours), formatTime(minutes), formatTime(seconds));
 
   return (
     <View style={styles.container}>
