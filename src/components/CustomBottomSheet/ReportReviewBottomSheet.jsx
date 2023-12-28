@@ -5,21 +5,11 @@ import {
   Modal,
   TouchableOpacity,
   Image,
-} from "react-native";
-import React, { useState, useEffect } from "react";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import FontAwesome from "react-native-vector-icons/FontAwesome";
-import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
-import { Divider } from "react-native-paper";
-import { useNavigation } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import AssessmentGeneralInstructions from "./AssessmentGeneralInstructionsBottomSheet";
-import ReportQuestionBottomSheet from "./ReportQuestionBottomSheet";
-import { bookmarkIndividualQuestions } from "../../services/bookmarkService";
-import Toast from "react-native-toast-message";
-import { toastConfig } from "../../utils/toast.config";
+} from 'react-native';
+import React from 'react';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 
 const BookmarkAndReportBottomSheet = (props) => {
   const {
@@ -41,7 +31,7 @@ const BookmarkAndReportBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={reportReviewBottomSheet}
-        animationType="slide"
+        animationType='slide'
         transparent={true}
       >
         <View style={styles.modalContainer}>
@@ -54,37 +44,37 @@ const BookmarkAndReportBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name='close' size={24} color='gray' />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
                 style={styles.slideIndicator}
                 onPress={handleSlideDown}
               >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
+                <AntDesign name='minus' size={24} color='#2F2B3A' />
               </TouchableOpacity>
             </View>
             <View
               style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                marginTop: "10%",
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginTop: '10%',
               }}
             >
               <Image
-                style={{ width: 80, height: 80, alignSelf: "center" }}
+                style={{ width: 80, height: 80, alignSelf: 'center' }}
                 source={Images.icons.reportReview}
-                resizeMode={"contain"}
+                resizeMode={'contain'}
               />
             </View>
             <Text
               style={[
                 Fonts.fontSizeExtraRegular,
                 Fonts.fontWeightLarge,
-                { color: Colors.white, marginTop: "5%", textAlign: "center" },
+                { color: Colors.white, marginTop: '5%', textAlign: 'center' },
               ]}
             >
               Question has been reported !
@@ -93,7 +83,7 @@ const BookmarkAndReportBottomSheet = (props) => {
               style={[
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightSmall,
-                { color: Colors.white, marginTop: "5%", textAlign: "center" },
+                { color: Colors.white, marginTop: '5%', textAlign: 'center' },
               ]}
             >
               We appreciate your effort.
@@ -110,13 +100,13 @@ export default BookmarkAndReportBottomSheet;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     height: 250,
@@ -126,16 +116,16 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
     // marginTop: '3%'
   },
   // line: {
@@ -144,12 +134,12 @@ const styles = StyleSheet.create({
   //     marginVertical: 10,
   //   },
   line: {
-    position: "absolute",
-    top: "70%",
+    position: 'absolute',
+    top: '70%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
-    borderBottomColor: "white",
+    borderBottomColor: 'white',
   },
   // smallBtn: {
   //     height: 32,
@@ -165,6 +155,6 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
-    alignItems: "center",
+    alignItems: 'center',
   },
 });

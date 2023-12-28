@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   Category,
   LandingAssessment,
@@ -21,7 +21,7 @@ import {
   ReportScreen,
   LeaderboardScreen,
   SolutionScreen,
-  SuppportScreen,
+  SupportScreen,
   AppGuideScreen,
   ApiScreen,
   BookmarkedQuestions,
@@ -40,12 +40,10 @@ import {
   PaynowAfterEnroll,
   LogoScreen,
   SplashScreen,
-} from "../screens";
-import { createStackNavigator } from "@react-navigation/stack";
-import { useNavigation } from "@react-navigation/native";
-import { useSelector, useDispatch } from "react-redux";
-
-
+} from '../screens';
+import { createStackNavigator } from '@react-navigation/stack';
+import { useNavigation } from '@react-navigation/native';
+import { useSelector, useDispatch } from 'react-redux';
 
 const Stack = createStackNavigator();
 
@@ -126,9 +124,9 @@ const MainNavigator = () => {
   //     console.log("Error checking token validity:", error);
   //   }
   // };
-  
+
   return (
-    <Stack.Navigator  screenOptions={{ headerShown: false }}>
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
       {/* <Stack.Screen name="UnauthorizedStack" component={UnauthorizedStack} /> */}
       {/* <Stack.Screen name="LogoScreen" component={LogoScreen} /> */}
       {/* <Stack.Screen name="SplashScreen" component={SplashScreen} /> */}
@@ -143,7 +141,7 @@ const MainNavigator = () => {
       {/* <Stack.Screen name="LandingPractice" component={LandingPractice} /> */}
       {/* <Stack.Screen name="Story" component={Story} /> */}
       {/* <Stack.Screen name="Coins" component={Coins} /> */}
-        
+
       {/* <Stack.Screen name="CouponsDetails" component={CouponsDetails} /> */}
       {/* <Stack.Screen name="SubjectInsights" component={SubjectInsights} /> */}
       {/* <Stack.Screen
@@ -198,7 +196,7 @@ const MainNavigator = () => {
       {/* <Stack.Screen name="LeaderboardScreen" component={LeaderboardScreen} /> */}
       {/* <Stack.Screen name="ProfileDetails" component={ProfileDetails} /> */}
       {/* <Stack.Screen name="AppGuideScreen" component={AppGuideScreen} /> */}
-      {/* <Stack.Screen name="SuppportScreen" component={SuppportScreen} /> */}
+      {/* <Stack.Screen name="SupportScreen" component={SupportScreen} /> */}
       {/* <Stack.Screen name="ApiScreen" component={ApiScreen} /> */}
     </Stack.Navigator>
   );

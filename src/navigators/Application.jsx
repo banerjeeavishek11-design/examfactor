@@ -1,12 +1,12 @@
-import React, { useEffect } from "react";
-import { SafeAreaView, StatusBar } from "react-native";
-import { createStackNavigator } from "@react-navigation/stack";
+import React, { useEffect } from 'react';
+import { SafeAreaView, StatusBar } from 'react-native';
+import { createStackNavigator } from '@react-navigation/stack';
 import {
   DarkTheme,
   NavigationContainer,
   useNavigationContainerRef,
-} from "@react-navigation/native";
-import { Colors } from "../theme/Variables";
+} from '@react-navigation/native';
+import { Colors } from '../theme/Variables';
 import {
   AppGuideScreen,
   AssessmentInsights,
@@ -44,375 +44,375 @@ import {
   SolutionScreen,
   Startup,
   SubjectInsights,
-  SuppportScreen,
+  SupportScreen,
   Coinhistory,
   TestimonialScreen,
-} from "../screens";
-import { useTheme } from "../hooks";
-import MainNavigator from "./Main";
-import { useFlipper } from "@react-navigation/devtools";
-import { ApplicationStackParamList } from "../../@types/navigation";
-import UnauthorizedStack from "./UnauthorizedStack";
-import AuthorizecStack from "./AuthorizecStack";
-import { Assessment, NewStory, SubjectDetailsCarousel } from "../components";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getUserActivity } from "../services/studentService";
+} from '../screens';
+import { useTheme } from '../hooks';
+import MainNavigator from './Main';
+import { useFlipper } from '@react-navigation/devtools';
+import { ApplicationStackParamList } from '../../@types/navigation';
+import UnauthorizedStack from './UnauthorizedStack';
+import AuthorizecStack from './AuthorizecStack';
+import { Assessment, NewStory, SubjectDetailsCarousel } from '../components';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getUserActivity } from '../services/studentService';
 
 const Stack = createStackNavigator();
 // const Stack = createStackNavigator<ApplicationStackParamList>();
 
 // @refresh reset
 const ApplicationNavigator = (props) => {
-  console.log("props",props)
+  console.log('props', props);
   const { Layout, darkMode, NavigationTheme } = useTheme();
   const { colors } = NavigationTheme;
 
   const navigationRef = useNavigationContainerRef();
 
-  useFlipper(navigationRef);    
+  useFlipper(navigationRef);
 
   const linking = {
-    prefixes: ["examfactor://"],
+    prefixes: ['examfactor://'],
   };
 
   return (
     <SafeAreaView
-      style={[Layout.fill, { backgroundColor: Colors.screenBackgroundColor}]}
+      style={[Layout.fill, { backgroundColor: Colors.screenBackgroundColor }]}
     >
       <NavigationContainer
         linking={linking}
         theme={DarkTheme}
         ref={navigationRef}
       >
-        <StatusBar barStyle={darkMode ? "light-content" : "dark-content"} />
+        <StatusBar barStyle={darkMode ? 'light-content' : 'dark-content'} />
         <Stack.Navigator screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="Startup" component={Startup} />
+          <Stack.Screen name='Startup' component={Startup} />
           {/* <Stack.Screen name="Main" component={MainNavigator} /> */}
           <Stack.Screen
-            name="UnauthorizedStack"
+            name='UnauthorizedStack'
             component={UnauthorizedStack}
           />
-          <Stack.Screen name="Login" component={Login} />
+          <Stack.Screen name='Login' component={Login} />
           <Stack.Screen
-            name="Forgot"
+            name='Forgot'
             component={Forgot}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
-          <Stack.Screen name="Category" component={Category} />
-          <Stack.Screen name="AuthorizecStack" component={AuthorizecStack} />
+          <Stack.Screen name='Category' component={Category} />
+          <Stack.Screen name='AuthorizecStack' component={AuthorizecStack} />
           <Stack.Screen
-            name="Coins"
+            name='Coins'
             component={Coins}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="Coinhistory"
+            name='Coinhistory'
             component={Coinhistory}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="NewStory"
+            name='NewStory'
             component={NewStory}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="SubjectDetailsCarousel"
+            name='SubjectDetailsCarousel'
             component={SubjectDetailsCarousel}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
-              cardStyle: { backgroundColor: "white" },
+              cardStyle: { backgroundColor: 'white' },
             }}
           />
           <Stack.Screen
-            name="CouponsDetails"
+            name='CouponsDetails'
             component={CouponsDetails}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="SubjectInsights"
+            name='SubjectInsights'
             component={SubjectInsights}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="BookmarkedQuestions"
+            name='BookmarkedQuestions'
             component={BookmarkedQuestions}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="BlogsScreen"
+            name='BlogsScreen'
             component={BlogsScreen}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
-           <Stack.Screen
-            name="TestimonialScreen"
+          <Stack.Screen
+            name='TestimonialScreen'
             component={TestimonialScreen}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="NEOInsights"
+            name='NEOInsights'
             component={NEOInsights}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="TestInsights"
+            name='TestInsights'
             component={AssessmentInsights}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="ProductPurchased"
+            name='ProductPurchased'
             component={ProductPurchased}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="Recommended"
+            name='Recommended'
             component={Recommended}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="ProductInfositeBeforeEnroll"
+            name='ProductInfositeBeforeEnroll'
             component={ProductInfositeBeforeEnroll}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="ProductInfositeAfterEnroll"
+            name='ProductInfositeAfterEnroll'
             component={ProductInfositeAfterEnroll}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="PaynowAfterEnroll"
+            name='PaynowAfterEnroll'
             component={PaynowAfterEnroll}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="CountdownScreen"
+            name='CountdownScreen'
             component={CountdownScreen}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="Instructions"
+            name='Instructions'
             component={Instructions}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="Assessment"
+            name='Assessment'
             component={Assessment}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="FinishTestSuccess"
+            name='FinishTestSuccess'
             component={FinishTestSuccess}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="SolutionScreen"
+            name='SolutionScreen'
             component={SolutionScreen}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="NEOJourney"
+            name='NEOJourney'
             component={NEOJourney}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="NEOJourneyInstructions"
+            name='NEOJourneyInstructions'
             component={NEOJourneyInstructions}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="DiagnosticAssessment"
+            name='DiagnosticAssessment'
             component={DiagnosticAssessment}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="FinishNEOTestSuccess"
+            name='FinishNEOTestSuccess'
             component={FinishNEOTestSuccess}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="ChapterWisePreparation"
+            name='ChapterWisePreparation'
             component={ChapterWisePreparation}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="CurrentChapters"
+            name='CurrentChapters'
             component={CurrentChapters}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="ChapterWiseJourneyInstructions"
+            name='ChapterWiseJourneyInstructions'
             component={ChapterWiseJourneyInstructions}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="ChapterWiseFinish"
+            name='ChapterWiseFinish'
             component={ChapterWiseFinish}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="PayNowScreen"
+            name='PayNowScreen'
             component={PayNowScreen}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="CouponsScreen"
+            name='CouponsScreen'
             component={CouponsScreen}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="PaymentGateway"
+            name='PaymentGateway'
             component={PaymentGateway}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="PaymentCompleted"
+            name='PaymentCompleted'
             component={PaymentCompleted}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="ReportScreen"
+            name='ReportScreen'
             component={ReportScreen}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="ChapterwiseReport"
+            name='ChapterwiseReport'
             component={ChapterwiseReport}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="LeaderboardScreen"
+            name='LeaderboardScreen'
             component={LeaderboardScreen}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="ProfileDetails"
+            name='ProfileDetails'
             component={ProfileDetails}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="SuppportScreen"
-            component={SuppportScreen}
+            name='SupportScreen'
+            component={SupportScreen}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
           <Stack.Screen
-            name="AppGuideScreen"
+            name='AppGuideScreen'
             component={AppGuideScreen}
             options={{
-              drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />

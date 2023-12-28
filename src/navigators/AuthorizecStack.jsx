@@ -1,8 +1,8 @@
-import { StyleSheet, Text, View, Dimensions } from "react-native";
-import React from "react";
-import { createStackNavigator } from "@react-navigation/stack";
-import { createDrawerNavigator } from "@react-navigation/drawer";
-import BottomTabNavigator from "./TabNavigator/BottomTabNavigator";
+import { StyleSheet, Text, View, Dimensions } from 'react-native';
+import React from 'react';
+import { createStackNavigator } from '@react-navigation/stack';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+import BottomTabNavigator from './TabNavigator/BottomTabNavigator';
 import {
   AppGuideScreen,
   AssessmentInsights,
@@ -37,9 +37,9 @@ import {
   SideBarAuthedScreen,
   SolutionScreen,
   SubjectInsights,
-  SuppportScreen,
-} from "../screens";
-import { Assessment, NewStory } from "../components";
+  SupportScreen,
+} from '../screens';
+import { Assessment, NewStory } from '../components';
 
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -49,45 +49,45 @@ const AuthorizecStack = () => {
     <Drawer.Navigator
       screenOptions={{
         headerShown: false,
-        drawerPosition: "right",
+        drawerPosition: 'right',
         drawerStyle: {
           // width: Dimensions.get('window').width * 0.9,
-          width: Dimensions.get("window").width,
+          width: Dimensions.get('window').width,
         },
-        swipeEnabled:false
-      }}              
+        swipeEnabled: false,
+      }}
       drawerContent={(props) => <SideBarAuthedScreen {...props} />}
     >
       {/* <Stack.Navigator  screenOptions={{ headerShown: false }}> */}
       <Stack.Screen
-        name="BottomTabNavigator"
+        name='BottomTabNavigator'
         component={BottomTabNavigator}
         options={{
-          drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+          drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
           drawerContentContainerStyle: { paddingVertical: 20 },
         }}
       />
       <Stack.Screen
-        name="Home"
+        name='Home'
         component={Home}
         options={{
-          drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+          drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
           drawerContentContainerStyle: { paddingVertical: 20 },
         }}
       />
       <Stack.Screen
-        name="LandingAssessment"
+        name='LandingAssessment'
         component={LandingAssessment}
         options={{
-          drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+          drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
           drawerContentContainerStyle: { paddingVertical: 20 },
         }}
       />
       <Stack.Screen
-        name="LandingPractice"
+        name='LandingPractice'
         component={LandingPractice}
         options={{
-          drawerLabelStyle: { fontWeight: "bold", fontSize: 16 },
+          drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
           drawerContentContainerStyle: { paddingVertical: 20 },
         }}
       />
