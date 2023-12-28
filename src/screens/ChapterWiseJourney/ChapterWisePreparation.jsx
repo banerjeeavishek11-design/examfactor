@@ -1,24 +1,24 @@
-import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState, useEffect, useRef } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation, useRoute } from "@react-navigation/native";
-import { Badge, Provider, Searchbar } from "react-native-paper";
-import { ScrollView } from "react-native-gesture-handler";
-import { CommonButton } from "../../theme";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import Fontisto from "react-native-vector-icons/Fontisto";
-import { MakepaymentBottomSheet } from "../../components";
-import { useSelector } from "react-redux";
-import { chaptersList } from "../../services/practiceService";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getMyPurchasedProducts } from "../../services/studentService";
-import Toast from "react-native-toast-message";
-import { notifyMessage } from "../../utils/error-toast-API";
-import Cross from "react-native-vector-icons/AntDesign";
-import { userActivity } from "../../utils/userActivity";
-import WebEngage from "react-native-webengage";
+import { StyleSheet, Text, View, Image, ActivityIndicator } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import React, { useState, useEffect, useRef } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { Badge, Provider, Searchbar } from 'react-native-paper';
+import { ScrollView } from 'react-native-gesture-handler';
+import { CommonButton } from '../../theme';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import Fontisto from 'react-native-vector-icons/Fontisto';
+import { MakepaymentBottomSheet } from '../../components';
+import { useSelector } from 'react-redux';
+import { chaptersList } from '../../services/practiceService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getMyPurchasedProducts } from '../../services/studentService';
+import Toast from 'react-native-toast-message';
+import { notifyMessage } from '../../utils/error-toast-API';
+import Cross from 'react-native-vector-icons/AntDesign';
+import { userActivity } from '../../utils/userActivity';
+import WebEngage from 'react-native-webengage';
 
 var webengage = new WebEngage();
 
@@ -33,7 +33,7 @@ const ChapterWisePreparation = () => {
   const [lockedChapList, setLockedChapList] = useState([]);
   const [locked, setLocked] = useState(true);
   const [loading, setLoading] = useState(true);
-  const [searchText, setSearchText] = useState("");
+  const [searchText, setSearchText] = useState('');
   const routeParams = useRoute().params;
 
   const selectedGoals = useSelector(
@@ -71,31 +71,31 @@ const ChapterWisePreparation = () => {
 
   const getProductsList = async () => {
     setLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       const res = await getMyPurchasedProducts(accessToken);
-      console.log("product data", res.data);
+      console.log('product data', res.data);
       res.data.forEach((ele) => {
         if (ele.prop)
           ele.prop.product.serviceMapping.forEach((val) => {
-            if (val.type === "PRACTICE") {
+            if (val.type === 'PRACTICE') {
               setLocked(false);
             }
           });
       });
       manageSelectedSubject();
     } catch (error) {
-      console.log("product list error", error);
-      if (error.response.status === 401 || error.code === "invalid_grant") {
+      console.log('product list error', error);
+      if (error.response.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
+        AsyncStorage.removeItem('accessToken');
         setLoading(false);
-        notifyMessage("Login required");
+        notifyMessage('Login required');
       } else {
-        notifyMessage("Something went wrong while fetching chapters");
+        notifyMessage('Something went wrong while fetching chapters');
         navigation.goBack();
       }
     }
@@ -103,14 +103,14 @@ const ChapterWisePreparation = () => {
 
   const getChapterList = async () => {
     setLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       const chapterData = await chaptersList(
         accessToken,
         selectedSubject.subjectId
       );
       chapterData.data.chapters.sort((a, b) => a.displaySeq - b.displaySeq);
-      console.log("locked", locked);
+      console.log('locked', locked);
       if (locked) {
         setChapterList([chapterData.data.chapters[0]]);
         setMainChapList([chapterData.data.chapters[0]]);
@@ -123,17 +123,17 @@ const ChapterWisePreparation = () => {
       }
       setLoading(false);
     } catch (error) {
-      console.log("chapter list error", error);
-      if (error.response.status === 401 || error.code === "invalid_grant") {
+      console.log('chapter list error', error);
+      if (error.response.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
+        AsyncStorage.removeItem('accessToken');
         setLoading(false);
-        notifyMessage("Login required");
+        notifyMessage('Login required');
       } else {
-        notifyMessage("Something went wrong while fetching chapters");
+        notifyMessage('Something went wrong while fetching chapters');
         navigation.goBack();
       }
     }
@@ -151,14 +151,14 @@ const ChapterWisePreparation = () => {
   };
 
   const goToCoinScreen = () => {
-    navigation.navigate("Coins");
+    navigation.navigate('Coins');
   };
 
   const handleButtonPress = (subject, index) => {
-    console.log("subject", subject);
-    webengage.track("course_selected", {
+    console.log('subject', subject);
+    webengage.track('course_selected', {
       course_name: subject.subjectId,
-      course_url: "",
+      course_url: '',
     });
     setSelectedSubject(subject);
     const buttonWidth = 100; // Adjust this value as needed for your button width
@@ -181,16 +181,16 @@ const ChapterWisePreparation = () => {
   };
 
   const handleChapterSelect = (chapter, chapterName) => {
-    navigation.navigate("CurrentChapters", {
+    navigation.navigate('CurrentChapters', {
       subjectId: chapter.subjectId,
       unitId: chapter.unitId,
       chapterId: chapter.chapterId,
       chapterName,
     });
-    webengage.track("assessment_initiated", {
+    webengage.track('assessment_initiated', {
       chapter_name: chapterName,
       course_name: chapter.subjectId,
-      course_url: "",
+      course_url: '',
       time: new Date(),
     });
   };
@@ -202,9 +202,9 @@ const ChapterWisePreparation = () => {
 
   const openToast = () => {
     Toast.show({
-      type: "error",
-      text2: "Something went wrong while fetching product details",
-      position: "bottom",
+      type: 'error',
+      text2: 'Something went wrong while fetching product details',
+      position: 'bottom',
     });
   };
 
@@ -220,7 +220,7 @@ const ChapterWisePreparation = () => {
         >
           <TouchableOpacity onPress={() => navigation.goBack()}>
             <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
+              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
             >
               <Image
                 style={{
@@ -230,13 +230,13 @@ const ChapterWisePreparation = () => {
                   tintColor: Colors.streakTextColor,
                 }}
                 source={Images.header.backArrow}
-                resizeMode={"contain"}
+                resizeMode={'contain'}
               />
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: "3%" },
+                  { color: Colors.streakTextColor, marginLeft: '3%' },
                 ]}
               >
                 Chapter-wise Preparation
@@ -276,16 +276,16 @@ const ChapterWisePreparation = () => {
           {!searchText && (
             <View
               style={{
-                paddingBottom: "2%",
+                paddingBottom: '2%',
                 marginTop: 10,
                 marginBottom: 5,
-                flexDirection: "row",
+                flexDirection: 'row',
               }}
             >
               {selectedSubject?.subjectId &&
                 selectedGoals[0].exams[0].subjects.map((ele, i) => (
                   <TouchableOpacity
-                    key={i}
+                    key={ele.subject}
                     style={[
                       styles.button,
                       {
@@ -315,27 +315,27 @@ const ChapterWisePreparation = () => {
         </ScrollView>
         <View
           style={{
-            marginTop: "4%",
-            paddingBottom: "4%",
+            marginTop: '4%',
+            paddingBottom: '4%',
           }}
         >
           <Searchbar
-            placeholder="Search Chapters"
-            placeholderTextColor="rgba(275, 275, 275, 0.5)"
-            iconColor="rgba(275, 275, 275, 0.5)"
+            placeholder='Search Chapters'
+            placeholderTextColor='rgba(275, 275, 275, 0.5)'
+            iconColor='rgba(275, 275, 275, 0.5)'
             inputStyle={[Fonts.fontSizeTiny, { color: Colors.white }]}
             onChangeText={onSearchChapters}
             style={{
-              backgroundColor: "#09070E",
-              borderColor: "rgba(275, 275, 275, 0.5)",
+              backgroundColor: '#09070E',
+              borderColor: 'rgba(275, 275, 275, 0.5)',
               borderWidth: 1,
               borderRadius: 8,
               fontSize: 20,
             }}
-            clearButtonMode="while-editing"
+            clearButtonMode='while-editing'
             clearIcon={() =>
               searchText ? (
-                <Cross name="close" color={"gray"} size={20} />
+                <Cross name='close' color={'gray'} size={20} />
               ) : (
                 <></>
               )
@@ -346,7 +346,7 @@ const ChapterWisePreparation = () => {
         {loading ? (
           <View style={[styles.loader]}>
             <ActivityIndicator
-              size="large"
+              size='large'
               color={Colors.buttonBackgroundColor}
             />
           </View>
@@ -354,7 +354,7 @@ const ChapterWisePreparation = () => {
           <ScrollView showsVerticalScrollIndicator={false}>
             <View
               style={{
-                paddingBottom: "60%",
+                paddingBottom: '60%',
               }}
             >
               <View>
@@ -366,8 +366,8 @@ const ChapterWisePreparation = () => {
                         timeSubTitle={`Estimated time: ${ele.estimatedDuration} mins `}
                         icon={
                           <AntDesign
-                            name="arrowright"
-                            color={"#27D4FA"}
+                            name='arrowright'
+                            color={'#27D4FA'}
                             size={20}
                             // style={{ top: -14 }}
                           />
@@ -392,7 +392,7 @@ const ChapterWisePreparation = () => {
                       Layout.row,
                       Layout.justifyContentBetween,
                       Layout.alignItemsCenter,
-                      { marginTop: "5%" },
+                      { marginTop: '5%' },
                     ]}
                   >
                     <Text
@@ -426,8 +426,8 @@ const ChapterWisePreparation = () => {
                             timeSubTitle={`Estimated time: ${ele.estimatedDuration} mins `}
                             icon={
                               <Fontisto
-                                name="locked"
-                                color={"#27D4FA"}
+                                name='locked'
+                                color={'#27D4FA'}
                                 size={15}
                                 // style={{ top: -14 }}
                               />
@@ -448,7 +448,7 @@ const ChapterWisePreparation = () => {
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
-        keyFeature={"PRACTICE"}
+        keyFeature={'PRACTICE'}
       />
     </View>
   );
@@ -458,9 +458,9 @@ export default ChapterWisePreparation;
 
 const styles = StyleSheet.create({
   loader: {
-    marginTop: "50%",
-    justifyContent: "center",
-    alignItems: "center",
+    marginTop: '50%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   button: {
     height: 42,
@@ -468,8 +468,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.CardBackgroundColor,
     paddingLeft: 22,
     paddingRight: 22,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     margin: 6,
     marginLeft: 0,
     marginTop: 0,
@@ -485,32 +485,32 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: "#0B0B18",
+    backgroundColor: '#0B0B18',
   },
   coinContainer: {
-    flexDirection: "column",
-    alignItems: "center",
+    flexDirection: 'column',
+    alignItems: 'center',
   },
   icon: {
     width: 28,
     height: 28,
-    marginTop: "-12%",
+    marginTop: '-12%',
   },
   badge: {
-    backgroundColor: "#E53777",
+    backgroundColor: '#E53777',
     borderRadius: 12,
     minWidth: 20,
     paddingVertical: 2,
     paddingHorizontal: 6,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     top: '5%',
     zIndex: 5,
-    position: "relative",
+    position: 'relative',
   },
   badgeText: {
     fontSize: 12,
-    fontWeight: "600",
-    color: "white",
+    fontWeight: '600',
+    color: 'white',
   },
 });
