@@ -1,10 +1,10 @@
-import { StyleSheet, Text, View, Button } from "react-native";
-import React from "react";
-import SimpleLineIcons from "react-native-vector-icons/SimpleLineIcons";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { useTheme } from "../../hooks";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import { Colors } from "../../theme/Variables";
+import { StyleSheet, Text, View, Button } from 'react-native';
+import React from 'react';
+import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { useTheme } from '../../hooks';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { Colors } from '../../theme/Variables';
 
 const ChapterWiseStepper = (props) => {
   const { Layout, Fonts } = useTheme();
@@ -20,18 +20,18 @@ const ChapterWiseStepper = (props) => {
           { backgroundColor: Colors.CardBackgroundColor, borderRadius: 14 },
         ]}
       >
-        <View style={[{ display: "flex", marginTop: "5%" }, Layout.col]}>
+        <View style={[{ display: 'flex', marginTop: '5%' }, Layout.col]}>
           {data.map((ele, index, arr) => (
             <View
               key={index}
               style={[
-                { display: "flex" },
+                { display: 'flex' },
                 Layout.row,
                 Layout.justifyContentBetween,
               ]}
             >
-              <View style={[{ display: "flex", width: "95%" }, Layout.row]}>
-                <View style={{ alignItems: "center" }}>
+              <View style={[{ display: 'flex', width: '95%' }, Layout.row]}>
+                <View style={{ alignItems: 'center' }}>
                   {index == 0 ? (
                     <TouchableOpacity
                       onPress={() => handleCheckbox(ele.id)}
@@ -40,7 +40,7 @@ const ChapterWiseStepper = (props) => {
                       ]}
                     >
                       {ele.isSelected && (
-                        <AntDesign name="check" color={"black"} size={15} />
+                        <AntDesign name='check' color={'black'} size={15} />
                       )}
                     </TouchableOpacity>
                   ) : (
@@ -49,11 +49,11 @@ const ChapterWiseStepper = (props) => {
                         styles.stepperBox,
                         {
                           borderColor: !ele.completedStatus
-                            ? "#4E4E58"
-                            : "#3DD598",
+                            ? '#4E4E58'
+                            : '#3DD598',
                           backgroundColor: !ele.completedStatus
-                            ? "#222230"
-                            : "#3DD598",
+                            ? '#222230'
+                            : '#3DD598',
                         },
                       ]}
                     ></View>
@@ -69,8 +69,8 @@ const ChapterWiseStepper = (props) => {
                               arr.filter((ele) => ele.completedStatus).length -
                                 1 !=
                                 index
-                                ? "#3DD598"
-                                : "#4E4E58",
+                                ? '#3DD598'
+                                : '#4E4E58',
                           },
                         ]}
                       ></View>
@@ -82,11 +82,11 @@ const ChapterWiseStepper = (props) => {
                     style={[
                       Layout.row,
                       Layout.justifyContentBetween,
-                      { width: "100%" },
+                      { width: '100%' },
                     ]}
                   >
-                    <View style={{ marginLeft: "5%", top: -3 }}>
-                      <Text style={[styles.stepperText, { color: "#FFFFFF" }]}>
+                    <View style={{ marginLeft: '5%', top: -3 }}>
+                      <Text style={[styles.stepperText, { color: '#FFFFFF' }]}>
                         {ele.name}
                       </Text>
                     </View>
@@ -96,7 +96,7 @@ const ChapterWiseStepper = (props) => {
                         onPress={() => handleReset(ele.topicId)}
                       >
                         <SimpleLineIcons
-                          name="reload"
+                          name='reload'
                           color={Colors.white}
                           size={22}
                         />
@@ -112,7 +112,7 @@ const ChapterWiseStepper = (props) => {
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightSmall,
                           {
-                            color: ele.completedStatus ? "#3DD598" : "#96A7AF",
+                            color: ele.completedStatus ? '#3DD598' : '#96A7AF',
                           },
                         ]}
                       >
@@ -121,10 +121,10 @@ const ChapterWiseStepper = (props) => {
                     </View>
                     {!ele.weak ? (
                       <AntDesign
-                        name="star"
-                        color={"#FFAB48"}
+                        name='star'
+                        color={'#FFAB48'}
                         size={16}
-                        style={{ marginLeft: "2%" }}
+                        style={{ marginLeft: '2%' }}
                       />
                     ) : null}
                   </View>
@@ -146,13 +146,13 @@ const styles = StyleSheet.create({
     height: 16,
     borderRadius: 16,
     borderWidth: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   stepperBoxVerticalLine: {
     width: 1.5,
-    height: 40,
-    backgroundColor: "#3DD598",
+    height: 30,
+    backgroundColor: '#3DD598',
   },
 
   checkBox: {
@@ -160,10 +160,10 @@ const styles = StyleSheet.create({
     height: 16,
     borderRadius: 4,
     borderWidth: 1,
-    borderColor: "#7AF4FC",
-    backgroundColor: "#7AF4FC",
-    justifyContent: "center",
-    alignItems: "center",
+    borderColor: '#7AF4FC',
+    backgroundColor: '#7AF4FC',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 
   uncheckBox: {
@@ -171,8 +171,8 @@ const styles = StyleSheet.create({
     height: 16,
     borderRadius: 4,
     borderWidth: 1,
-    borderColor: "#4E4E58",
-    justifyContent: "center",
-    alignItems: "center",
+    borderColor: '#4E4E58',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
