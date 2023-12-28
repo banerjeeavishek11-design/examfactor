@@ -651,8 +651,7 @@ const Assessment = (props) => {
                             style={[mathjaxStyles.mathjaxContainer]}
                           />
                         );
-                      } 
-                      else if (qcon.contentType === "TEXT") {
+                      } else if (qcon.contentType === "TEXT") {
                         return (
                           <MathJax
                             mathJaxOptions={mmlOptions}
