@@ -308,7 +308,7 @@ const Home = ({ route }) => {
       .then((res) => {
         console.log('refer and earn', res.data);
         setShowFetchCoinDetails(res.data);
-        if (res.data?.status === 'success') {
+        if (res.data?.status === 'succuss') {
           setShowModal(true);
           const id = res.data.id;
           fetchCoinDetailsMsgUpdate(accessToken, id, userName);
