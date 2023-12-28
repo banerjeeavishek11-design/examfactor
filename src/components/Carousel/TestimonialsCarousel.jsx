@@ -175,8 +175,8 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
-                    Fonts.fontWeightTiny,
-                    { color: Colors.white, opacity: Opacity.opacity },
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: 0.7},
                   ]}
                 >
                   {result}

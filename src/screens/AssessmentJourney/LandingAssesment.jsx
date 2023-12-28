@@ -192,6 +192,7 @@ const LandingAssesment = () => {
     }
     return customName;
   };
+  
 
   const createFilterList = () => {
     let allSubjectList = selectedGoals[0].exams[0].subjects.map((ele) => {

@@ -478,10 +478,10 @@ const Home = ({ route }) => {
               { marginTop: '-4%' },
             ]}
           >
-            <View style={{ width: '80%' }}>
+            <View style={{ width: '70%' }}>
               <Text
                 style={[
-                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontSizeTiny,
                   Fonts.fontWeightLarge,
                   { color: Colors.white, opacity: Opacity.opacity },
                 ]}

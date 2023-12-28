@@ -154,17 +154,34 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
             </ScrollView>
             <View style={[styles.buttonContainer]}>
               <TouchableOpacity
-                style={[
-                  styles.button,
-                ]}
+                style={[styles.button]}
+                onPress={() =>
+                  setBookmarkQuestionsFilterBottomsheetVisible(false)
+                }
+              >
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.buttonBackgroundColor },
+                  ]}
+                >
+                  Cancel
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.searchButton}
                 // onPress={() => handleSearch()}
               >
-                <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightLarge,{color:Colors.buttonBackgroundColor}]}>Cancel</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.searchButton}
-              // onPress={() => handleSearch()}
-              >
-                <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightLarge,{color:Colors.CardBackgroundColor}]}>Search</Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.CardBackgroundColor },
+                  ]}
+                >
+                  Search
+                </Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -215,25 +232,25 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   buttonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    justifyContent: "space-between",
     marginTop: 15,
   },
   button: {
     flex: 1,
     padding: 15,
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 10,
-    backgroundColor:Colors.CardBackgroundColor,
-    marginRight:3
+    backgroundColor: Colors.CardBackgroundColor,
+    marginRight: 3,
   },
   searchButton: {
     flex: 1,
     padding: 15,
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 10,
-    backgroundColor:Colors.buttonBackgroundColor,
-    marginLeft:3
+    backgroundColor: Colors.buttonBackgroundColor,
+    marginLeft: 3,
   },
 });
 

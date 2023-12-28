@@ -286,7 +286,6 @@ const ProductInfositeAfterEnrolling = () => {
     completedAssessmentsForSubjectWiseFilter = temp;
   };
 
-  // let allSubject = productInfo?.linkedAssessment?.map((ele) => ele.subjects[0])
   const dupliCateSubjectCheker = (allSubject) => {
     if (allSubject?.length <= 1) {
       return true;
