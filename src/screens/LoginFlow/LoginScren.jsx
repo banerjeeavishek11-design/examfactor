@@ -6,27 +6,27 @@ import {
   Button,
   Alert,
   ActivityIndicator,
-} from "react-native";
-import React, { useState } from "react";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import Ionicons from "react-native-vector-icons/Ionicons";
-import { useNavigation } from "@react-navigation/native";
-import { TextInput } from "react-native-gesture-handler";
-import { authorize } from "react-native-app-auth";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useForm, Controller } from "react-hook-form";
-import { Brand, PrimaryGradient, TermsAndConditions } from "../../components";
-import { useSelector, useDispatch } from "react-redux";
+} from 'react-native';
+import React, { useState } from 'react';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import { useNavigation } from '@react-navigation/native';
+import { TextInput } from 'react-native-gesture-handler';
+import { authorize } from 'react-native-app-auth';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useForm, Controller } from 'react-hook-form';
+import { Brand, PrimaryGradient, TermsAndConditions } from '../../components';
+import { useSelector, useDispatch } from 'react-redux';
 // import { ReferandearnBottomsheet, ResendOTPBotomSheet } from '../../components';
-import { getStudentSelectedGoalByToken } from "../../services/studentSelectedGoalService";
-import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
-import WebEngage from "react-native-webengage";
-import { Linking } from "react-native";
-import analytics from "@react-native-firebase/analytics";
-import { config } from "../../utils/auth.config";
+import { getStudentSelectedGoalByToken } from '../../services/studentSelectedGoalService';
+import { showStudentSelectedGoalData } from '../../store/studentSelectedGoalData';
+import WebEngage from 'react-native-webengage';
+import { Linking } from 'react-native';
+import analytics from '@react-native-firebase/analytics';
+import { config } from '../../utils/auth.config';
 
 var webengage = new WebEngage();
 
@@ -37,9 +37,9 @@ const Loginscreen = () => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-  console.log("selectedGoalsfromLogin", selectedGoals);
+  console.log('selectedGoalsfromLogin', selectedGoals);
   const [isChecked, setIsChecked] = useState(true);
-  const [loginMode, setLoginMode] = useState("UserName and Password");
+  const [loginMode, setLoginMode] = useState('UserName and Password');
   const [isLoading, setIsLoading] = useState(false);
   const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
     React.useState(false);
@@ -61,12 +61,12 @@ const Loginscreen = () => {
     setIsLoading(true);
     try {
       const result = await authorize(config);
-      console.log("login result", result);
-      await AsyncStorage.setItem("refreshToken", result.refreshToken);
-      await AsyncStorage.setItem("accessToken", result.accessToken);
-      await AsyncStorage.setItem("idToken", result.idToken)
+      console.log('login result', result);
+      await AsyncStorage.setItem('refreshToken', result.refreshToken);
+      await AsyncStorage.setItem('accessToken', result.accessToken);
+      await AsyncStorage.setItem('idToken', result.idToken)
         .then(() => {
-          console.log("Login token stored successfully.", result.accessToken);
+          console.log('Login token stored successfully.', result.accessToken);
           if (selectedGoals.length > 0 && selectedGoals[0].categoryId) {
             // navigation.reset({
             //   index: 0,
@@ -78,32 +78,39 @@ const Loginscreen = () => {
           }
         })
         .catch((error) => {
-          console.log("Error storing login token: ", error);
-          Alert.alert("Login Error", error.message);
+          console.log('Error storing login token: ', error);
+          Alert.alert('Login Error', error.message);
         });
     } catch (error) {
-      console.log("Authorization error:", error);
-      Alert.alert("Login Error", error.message);
+      console.log('Authorization error:', error);
+      Alert.alert('Login Error', error.message);
     } finally {
       setIsLoading(false);
-      console.log("Authorization process completed");
+      console.log('Authorization process completed');
     }
   };
 
   const getStudentSelectedGoal = async () => {
     try {
-      const accessToken = await AsyncStorage.getItem("accessToken");
+      const accessToken = await AsyncStorage.getItem('accessToken');
       let selectedGoalsByStudent = await getStudentSelectedGoalByToken(
         accessToken
       );
       const studentId = selectedGoalsByStudent.data.studentId;
-      await AsyncStorage.setItem("studentId", studentId);
-      console.log("studentId stored in AsyncStorage:", selectedGoalsByStudent);
+      await AsyncStorage.setItem('studentId', studentId);
+      console.log('studentId stored in AsyncStorage:', selectedGoalsByStudent);
       await analytics().setUserId(studentId);
-      await analytics().logEvent("login", {
+      await analytics().logEvent('login', {
         user: studentId,
       });
       webengage.user.login(studentId);
+
+      //Phone number adding in webEngage
+      var phoneNumberPattern =
+        /^(\+\d{1,2}\s?)?(\d{10}|\d{3}-\d{3}-\d{4}|\(\d{3}\)\s?\d{3}-\d{4}|\d{4}\s\d{6})$/;
+      if (phoneNumberPattern.test(studentId));
+      webengage.user.setPhone(studentId);
+
       if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
         const subjects =
           selectedGoalsByStudent.data.selectedGoals[0].exams[0].subjects;
@@ -112,41 +119,41 @@ const Loginscreen = () => {
           showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals)
         );
         await AsyncStorage.setItem(
-          "selectedGoals",
+          'selectedGoals',
           JSON.stringify(selectedGoalsByStudent.data.selectedGoals)
         );
-        navigation.navigate("AuthorizecStack");
+        navigation.navigate('AuthorizecStack');
       } else {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Category" }],
+          routes: [{ name: 'Category' }],
         });
       }
     } catch (error) {
-      console.log("consolefromCategoryforselectedgoal", error);
+      console.log('consolefromCategoryforselectedgoal', error);
     }
   };
 
   const openPrivacyPolicy = () => {
-    Linking.openURL("https://examfactor.com/privacy-policy/");
+    Linking.openURL('https://examfactor.com/privacy-policy/');
   };
 
   const openTermsAndCondition = () => {
-    Linking.openURL("https://examfactor.com/terms-and-conditions/");
+    Linking.openURL('https://examfactor.com/terms-and-conditions/');
   };
 
   return (
-    <View style={[Layout.container, { justifyContent: "flex-end" }]}>
+    <View style={[Layout.container, { justifyContent: 'flex-end' }]}>
       {/* <ScrollView contentContainerStyle={{ flexGrow: 2, justifyContent: 'space-between',flex:1 }}> */}
       {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size="large"
+            size='large'
             color={Colors.buttonBackgroundColor}
           />
         </View>
       ) : (
-        <View style={[{ padding: "6%", paddingTop: "4%" }]}>
+        <View style={[{ padding: '6%', paddingTop: '4%' }]}>
           {/* <ScrollView> */}
           {/* <Image
               style={{ width: 140, height: 113 }}
@@ -154,7 +161,7 @@ const Loginscreen = () => {
               resizeMode={"contain"}
             /> */}
           <Brand leftAlign={true} />
-          <View style={{ width: "70%" }}>
+          <View style={{ width: '70%' }}>
             <Text
               style={[
                 Fonts.fontSizeExtraLarge,
@@ -165,8 +172,8 @@ const Loginscreen = () => {
               Welcome to ExamFactor!
             </Text>
           </View>
-          {loginMode === "Mobile" ? (
-            <View style={{ width: "70%" }}>
+          {loginMode === 'Mobile' ? (
+            <View style={{ width: '70%' }}>
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
@@ -178,7 +185,7 @@ const Loginscreen = () => {
               </Text>
             </View>
           ) : (
-            <View style={{ marginTop: "3%" }}>
+            <View style={{ marginTop: '3%' }}>
               {/* <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
@@ -191,8 +198,8 @@ const Loginscreen = () => {
             </View>
           )}
 
-          {loginMode === "Mobile" ? (
-            <View style={{ marginTop: "4%" }}>
+          {loginMode === 'Mobile' ? (
+            <View style={{ marginTop: '4%' }}>
               <Controller
                 control={control}
                 rules={{
@@ -222,7 +229,7 @@ const Loginscreen = () => {
                         style={[
                           Fonts.fontSizeExtraSmall,
                           Fonts.fontWeightRegular,
-                          { color: Colors.white, marginTop: "5%" },
+                          { color: Colors.white, marginTop: '5%' },
                         ]}
                       >
                         +91
@@ -236,43 +243,43 @@ const Loginscreen = () => {
                         Fonts.fontSizeExtraSmall,
                         {
                           color: Colors.inputFieldTextColor,
-                          textAlign: "left",
-                          paddingLeft: "0%",
-                          top: ".6%",
+                          textAlign: 'left',
+                          paddingLeft: '0%',
+                          top: '.6%',
                         },
                       ]}
                       // keyboardType="phone-pad"
-                      keyboardType="numeric"
-                      placeholder="Mobile Number"
-                      placeholderTextColor="#94939B"
+                      keyboardType='numeric'
+                      placeholder='Mobile Number'
+                      placeholderTextColor='#94939B'
                       onChangeText={onChange}
                       onBlur={onBlur}
                       // value={value}
                     />
                   </View>
                 )}
-                name="mobileNumber"
+                name='mobileNumber'
               />
               {/* {errors.mobileNumber && <Text style={{ color: 'red', marginTop: '2%', marginLeft: '1%' }}>This is required.</Text>} */}
               {errors.mobileNumber &&
-                errors.mobileNumber.type === "required" && (
+                errors.mobileNumber.type === 'required' && (
                   <Text
                     style={{
-                      color: "red",
-                      marginTop: "2%",
-                      marginLeft: "1%",
+                      color: 'red',
+                      marginTop: '2%',
+                      marginLeft: '1%',
                     }}
                   >
                     This is required.
                   </Text>
                 )}
               {errors.mobileNumber &&
-                errors.mobileNumber.type === "pattern" && (
+                errors.mobileNumber.type === 'pattern' && (
                   <Text
                     style={{
-                      color: "red",
-                      marginTop: "2%",
-                      marginLeft: "1%",
+                      color: 'red',
+                      marginTop: '2%',
+                      marginLeft: '1%',
                     }}
                   >
                     Invalid mobile number. Please enter a 10-digit numeric
@@ -289,7 +296,7 @@ const Loginscreen = () => {
                       Layout.row,
                       Layout.alignItemsCenter,
                       styles.inputField,
-                      { paddingHorizontal: 10, marginTop: "5%" },
+                      { paddingHorizontal: 10, marginTop: '5%' },
                     ]}
                   >
                     <TextInput
@@ -300,23 +307,23 @@ const Loginscreen = () => {
                         Fonts.fontSizeExtraSmall,
                         {
                           color: Colors.inputFieldTextColor,
-                          textAlign: "left",
-                          paddingLeft: "0%",
-                          top: ".6%",
+                          textAlign: 'left',
+                          paddingLeft: '0%',
+                          top: '.6%',
                         },
                       ]}
-                      placeholder="Enter referral code (optional)"
-                      placeholderTextColor="#94939B"
+                      placeholder='Enter referral code (optional)'
+                      placeholderTextColor='#94939B'
                       onChangeText={onChange}
                       onBlur={onBlur}
                     />
                   </View>
                 )}
-                name="referralCode"
+                name='referralCode'
               />
             </View>
           ) : (
-            <View style={{ marginTop: "4%" }}>
+            <View style={{ marginTop: '4%' }}>
               {/* Username */}
               {/* <Controller
                   control={control}
@@ -439,7 +446,7 @@ const Loginscreen = () => {
               ) : null}
             </View> */}
 
-          <View style={{ marginTop: "1%" }}>
+          <View style={{ marginTop: '1%' }}>
             {/* <TouchableOpacity
                 onPress={() =>
                   setLoginMode(
@@ -550,10 +557,10 @@ const Loginscreen = () => {
             style={[
               Layout.row,
               {
-                marginTop: "10%",
-                width: "97%",
-                justifyContent: "center",
-                alignItems: "center",
+                marginTop: '10%',
+                width: '97%',
+                justifyContent: 'center',
+                alignItems: 'center',
               },
             ]}
           >
@@ -563,15 +570,15 @@ const Loginscreen = () => {
                 Fonts.fontWeightSmall,
                 {
                   color: Colors.white,
-                  textAlign: "center",
-                  marginRight: "2%",
+                  textAlign: 'center',
+                  marginRight: '2%',
                 },
               ]}
             >
               By logging in, you agree to
             </Text>
             <TouchableOpacity
-              style={{ marginLeft: "2%" }}
+              style={{ marginLeft: '2%' }}
               // onPress={() => setModalVisible(true)}
               onPress={openTermsAndCondition}
             >
@@ -584,7 +591,7 @@ const Loginscreen = () => {
             <Text
               style={[
                 Fonts.fontSizeSmall,
-                { color: Colors.white, marginRight: "2%" },
+                { color: Colors.white, marginRight: '2%' },
               ]}
             >
               and
@@ -598,13 +605,13 @@ const Loginscreen = () => {
             </TouchableOpacity>
           </View>
 
-          <View style={{ justifyContent: "flex-end" }}>
+          <View style={{ justifyContent: 'flex-end' }}>
             <TouchableOpacity onPress={handleSubmit(loginSubmit)}>
               <PrimaryGradient
                 styleProp={[
                   styles.smallBtn,
                   Layout.justifyContentCenter,
-                  { height: 48, borderRadius: 12, marginTop: "4%" },
+                  { height: 48, borderRadius: 12, marginTop: '4%' },
                 ]}
               >
                 <View
@@ -626,9 +633,9 @@ const Loginscreen = () => {
                     LOGIN
                   </Text>
                   <AntDesign
-                    name="arrowright"
+                    name='arrowright'
                     size={20}
-                    style={{ marginLeft: "2%", top: -1 }}
+                    style={{ marginLeft: '2%', top: -1 }}
                   />
                 </View>
               </PrimaryGradient>
@@ -649,15 +656,15 @@ export default Loginscreen;
 
 const styles = StyleSheet.create({
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   inputField: {
     height: 48,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.3)",
+    borderColor: 'rgba(255, 255, 255, 0.3)',
     borderRadius: 12,
   },
   flag: {
@@ -666,7 +673,7 @@ const styles = StyleSheet.create({
   },
 
   checkboxContainer: {
-    backgroundColor: "transparent",
+    backgroundColor: 'transparent',
     borderWidth: 0,
     paddingHorizontal: 0,
     paddingVertical: 0,
@@ -677,15 +684,15 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   checkbox: {
     width: 22,
     height: 22,
     borderRadius: 6,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     backgroundColor: Colors.white,
   },
   checkboxChecked: {

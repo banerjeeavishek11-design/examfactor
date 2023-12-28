@@ -514,7 +514,7 @@ const ProductInfositeAfterEnrolling = () => {
                   View Details
                 </Text>
                 <Downarrow
-                  name='angle-down'
+                  name={viewDetails ? 'angle-up' : 'angle-down'}
                   color={'#27D4FA'}
                   size={20}
                   style={{ marginLeft: '1%', top: -2 }}
@@ -553,7 +553,10 @@ const ProductInfositeAfterEnrolling = () => {
                     </Text>
                     {/<[a-z][\s\S]*>/i.test(productInfo?.productDescription) ? (
                       <HTMLView
-                        value={productInfo?.productDescription}
+                        value={productInfo?.productDescription.replace(
+                          /\n|&nbsp;/g,
+                          ''
+                        )}
                         stylesheet={htmlstyle}
                       />
                     ) : (
@@ -614,7 +617,10 @@ const ProductInfositeAfterEnrolling = () => {
                     <View>
                       {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
                         <HTMLView
-                          value={productInfo?.tableofContents}
+                          value={productInfo?.tableofContents.replace(
+                            /\n|&nbsp;/g,
+                            ''
+                          )}
                           stylesheet={htmlstyle}
                         />
                       ) : (
