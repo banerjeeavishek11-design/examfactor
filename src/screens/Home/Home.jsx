@@ -137,7 +137,7 @@ const Home = ({ route }) => {
 
   useEffect(() => {
     if (refreshing) {
-      // fetchCoinDetails();
+      fetchCoinDetails();
       getCouponDetailsByToken();
       getDayStreakDetailsByToken();
       loadPlans();
@@ -305,16 +305,16 @@ const Home = ({ route }) => {
     await getCoinDetails(accessToken, userName)
       .then((res) => {
         setShowFetchCoinDetails(res.data);
-        if (res.data?.status === "success") {
+        if (res.data?.status === "failed") {
           setShowModal(true);
         }
         const id = res.data.id;
         if (res.data?.id) {
           fetchCoinDetailsMsgUpdate(accessToken, id, userName);
         }
-        setTimeout(() => {
-          setShowModal(false);
-        }, 5000);
+        // setTimeout(() => {
+        //   setShowModal(false);
+        // }, 5000);
       })
       .catch((error) => {
         console.log("errorFromFetchCoinDetails", error);

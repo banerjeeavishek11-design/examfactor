@@ -144,8 +144,6 @@ const styles = StyleSheet.create({
   bottomSheetContent: {
     height: "auto",
     borderRadius: 12,
-    // borderTopWidth: 2,
-    // borderColor: Colors.textGray,
     marginTop: "90%",
     paddingBottom: "10%",
   },
