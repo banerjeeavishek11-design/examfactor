@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
   },
   stepperBoxVerticalLine: {
     width: 1.5,
-    height: 40,
+    height: 30,
     backgroundColor: "#3DD598",
   },
 
