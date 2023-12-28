@@ -26,14 +26,14 @@ const CarouselCards = () => {
   const navigation = useNavigation();
 
 
-  // const handleEndReached = () => {
-  //   if (!shouldNavigateToLogin) {
-  //     setShouldNavigateToLogin(true);
-  //     setTimeout(() => {
-  //       navigation.navigate('Login');
-  //     }, 1000);
-  //   }
-  // };
+  const handleEndReached = () => {
+    if (!shouldNavigateToLogin) {
+      setShouldNavigateToLogin(true);
+      setTimeout(() => {
+        navigation.navigate('Login');
+      }, 1000);
+    }
+  };
 
   return (
     <View>
@@ -83,7 +83,7 @@ const CarouselCards = () => {
           );
           setSelectedIndex(newIndex);
         }}
-        // onEndReached={handleEndReached}
+        onEndReached={handleEndReached}
         onEndReachedThreshold={0.1}
       />
       <View

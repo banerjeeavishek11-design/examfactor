@@ -29,6 +29,10 @@ import Feather from "react-native-vector-icons/Feather";
 import { formatSecond2 } from "../../utils/date-time-utility";
 import { useSelector } from "react-redux";
 import { userActivity } from "../../utils/userActivity";
+import {
+  notifyMessage,
+  notifyWarningMessage,
+} from "../../utils/error-toast-API";
 
 const SubjectInsights = () => {
   const progressPercentage = 60;
@@ -133,7 +137,18 @@ const SubjectInsights = () => {
         });
       })
       .catch((error) => {
-        console.log("error", error);
+        if (error.code === "invalid_grant") {
+          console.log("Test Error", error, error.code);
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while fetching Test Insight Details");
+        }
+        console.log("errorFromFetchDetails", error);
       });
   };
 
@@ -144,9 +159,20 @@ const SubjectInsights = () => {
         console.log("resFromSubjectInsight",res.data.content)
         setAllBookmarkedQuestionsDetails(res.data.content);
       })
-      .catch((error) => {
-        console.log("errorfrombookmarkquestion", error);
-      });
+        .catch((error) => {
+          if (error.code === "invalid_grant") {
+            console.log("Bookmark Questions Error", error, error.code);
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "Login" }],
+            });
+            AsyncStorage.removeItem("accessToken");
+            notifyMessage("Login required");
+          } else {
+            notifyMessage("Something went wrong while fetching Bookmark Questions");
+          }
+          console.log("errorFromFetchDetails", error);
+        });
   };
 
   const goToBookMarkQuestionscreen = () => {
@@ -271,9 +297,9 @@ const SubjectInsights = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                  NEO INSIGHTS
+                 CHAPTER  INSIGHTS
                 </Text>
-                {/* <TouchableOpacity onPress={goToNEOInsightsScreen}>
+                <TouchableOpacity>
                   <Text
                     style={[
                       Fonts.fontWeightTiny,
@@ -283,7 +309,7 @@ const SubjectInsights = () => {
                   >
                     SEE DETAILS
                   </Text>
-                </TouchableOpacity> */}
+                </TouchableOpacity>
               </View>
               <View
                 style={[
@@ -572,7 +598,7 @@ const SubjectInsights = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                 CHAPTER INSIGHTS
+                 TEST INSIGHTS
                 </Text>
                 <TouchableOpacity onPress={goToAssessmentInsightsScreen}>
                   <Text

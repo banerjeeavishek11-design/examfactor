@@ -70,6 +70,7 @@ const SidebarUnAuthed = (props) => {
     selectOptionBeforeMakePaymentBottomSheetVisible,
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible,
   ] = useState(false);
+  const [studentIdForBookmark, setStudentIdForBookmark] = useState(null);
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
@@ -252,6 +253,14 @@ const SidebarUnAuthed = (props) => {
     }
   };
 
+  useEffect(() => {
+    const fetchData = async () => {
+      const id = await AsyncStorage.getItem('studentId');
+      setStudentIdForBookmark(id);
+    };
+    fetchData();
+  }, []);
+
   const openMakePaymentBottomSheet = () => {
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true);
   };
@@ -383,7 +392,6 @@ const SidebarUnAuthed = (props) => {
                   alignItems: 'center',
                 }}
               >
-                {/* <AntDesign name="user" size={30} style={{ color: "white" }} /> */}
                 <Image
                   style={{ width: 24, height: 22, top: -1 }}
                   source={Images.header.user}
@@ -402,15 +410,32 @@ const SidebarUnAuthed = (props) => {
               ]}
             >
               <View style={{ marginLeft: '6%' }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
-                  {profile?.fullName}
-                </Text>
+                {profile?.fullName != ' ' ? (
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {profile?.fullName}
+                  </Text>
+                ) : (
+                  <View style={{}}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightLarge,
+                        {
+                          color: Colors.white,
+                        },
+                      ]}
+                    >
+                      +91 {studentIdForBookmark}
+                    </Text>
+                  </View>
+                )}
+
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -418,7 +443,6 @@ const SidebarUnAuthed = (props) => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  {/* +91 9876543210 */}
                   {profile?.email}
                 </Text>
               </View>

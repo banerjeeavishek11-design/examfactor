@@ -540,19 +540,35 @@ const Assessment = (props) => {
                     },
                   ]}
                 >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      {
-                        color: Colors.white,
-                        opacity: Opacity.opacity,
-                        top: -1,
-                      },
-                    ]}
-                  >
-                    + {ele.positive} marks
-                  </Text>
+                  {ele.positive > 1 ? (
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        {
+                          color: Colors.white,
+                          opacity: Opacity.opacity,
+                          top: -1,
+                        },
+                      ]}
+                    >
+                      {`+${ele.positive} marks`}
+                    </Text>
+                  ) : (
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        {
+                          color: Colors.white,
+                          opacity: Opacity.opacity,
+                          top: -1,
+                        },
+                      ]}
+                    >
+                      {`+${ele.positive} mark`}
+                    </Text>
+                  )}
                 </View>
                 <View
                   style={[
@@ -568,19 +584,35 @@ const Assessment = (props) => {
                     },
                   ]}
                 >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      {
-                        color: Colors.white,
-                        opacity: Opacity.opacity,
-                        top: -1,
-                      },
-                    ]}
-                  >
-                    - {ele.negative} mark
-                  </Text>
+                  {ele.negative > 1 ? (
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        {
+                          color: Colors.white,
+                          opacity: Opacity.opacity,
+                          top: -1,
+                        },
+                      ]}
+                    >
+                      {`- ${ele.negative} marks`}
+                    </Text>
+                  ) : (
+                    <Text
+                      style={[
+                        Fonts.fontSizeTiny,
+                        Fonts.fontWeightSmall,
+                        {
+                          color: Colors.white,
+                          opacity: Opacity.opacity,
+                          top: -1,
+                        },
+                      ]}
+                    >
+                      {`- ${ele.negative} mark`}
+                    </Text>
+                  )}
                 </View>
               </View>
             </View>

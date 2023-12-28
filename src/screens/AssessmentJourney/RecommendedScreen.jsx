@@ -55,7 +55,6 @@ const Assessments = () => {
   };
 
   const handleButtonPress = (index, element) => {
-    console.log("element", element);
     const updatedData = [...filterData];
     updatedData.forEach((ele) => (ele.isChecked = false));
     updatedData[index].isChecked = true;
@@ -64,7 +63,6 @@ const Assessments = () => {
       setFilteredRecommendedProducts(item);
     } else {
       const allProductOnSpecificCategory = item?.products;
-      console.log("allProductOnSpecificCategory", allProductOnSpecificCategory);
       const filteredProducts = allProductOnSpecificCategory.filter(
         (product) => {
           return product.productLineItems[0].subjects.some(
@@ -73,7 +71,6 @@ const Assessments = () => {
         }
       );
       let obj = { tag: item?.tag, products: [...filteredProducts] };
-
       setFilteredRecommendedProducts(obj);
     }
     const buttonWidth = 100;
@@ -126,7 +123,7 @@ const Assessments = () => {
                 { color: Colors.streakTextColor, marginLeft: "2%" },
               ]}
             >
-              Recommended
+              {transFormProductTagName(item?.tag)}
             </Text>
           </View>
         </TouchableOpacity>
@@ -172,7 +169,7 @@ const Assessments = () => {
             ))}
           </View>
         </ScrollView>
-        <ScrollView style={{ marginTop: "5%" }}>
+        <ScrollView style={{ marginTop: "0%" }}>
           <View style={{}}>
             <View
               style={[Layout.display, Layout.row, Layout.justifyContentBetween]}
@@ -189,74 +186,92 @@ const Assessments = () => {
               </Text>
             </View>
             <ScrollView>
-              {filteredRecommendedProducts?.products?.map((ele) => (
-                <TouchableOpacity
-                  style={{ top: 5 }}
-                  key={ele.id}
-                  onPress={() => gotoProductInfositeBeforeEnrollScreen(ele.id)}
-                >
-                  <View
-                    style={[
-                      styles.card,
-                      Layout.paddingForCard,
-                      { paddingBottom: "10%" },
-                    ]}
-                  >
-                    <View style={[Layout.row]}>
-                      <View style={[{ width: "60%" }]}>
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            { color: Colors.white, marginTop: "6%" },
-                          ]}
-                          numberOfLines={2}
-                          ellipsizeMode="tail"
-                        >
-                          {ele?.productName}
-                        </Text>
-                        <Text
-                          style={[
-                            Fonts.fontSizeSmall,
-                            Fonts.fontWeightSmall,
-                            {
-                              color: Colors.streakTextColor,
-                              top: 5,
-                            },
-                          ]}
-                        >
-                          {ele?.studentTenure} months
-                        </Text>
-                      </View>
+              {filteredRecommendedProducts?.products.length > 0 ? (
+                <>
+                  {filteredRecommendedProducts?.products?.map((ele) => (
+                    <TouchableOpacity
+                      style={{ top: 2 }}
+                      key={ele.id}
+                      onPress={() =>
+                        gotoProductInfositeBeforeEnrollScreen(ele.id)
+                      }
+                    >
                       <View
                         style={[
-                          Layout.alignItemsEnd,
-                          { width: "40%", marginTop: "3%" },
+                          styles.card,
+                          Layout.paddingForCard,
+                          { paddingBottom: "10%" },
                         ]}
                       >
-                        <Image
-                          source={{ uri: ele?.imageUrl }}
-                          style={styles.image}
-                        />
-                      </View>
-                    </View>
+                        <View style={[Layout.row]}>
+                          <View style={[{ width: "60%" }]}>
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightLarge,
+                                { color: Colors.white, marginTop: "3%" },
+                              ]}
+                              numberOfLines={2}
+                              ellipsizeMode="tail"
+                            >
+                              {ele?.productName}
+                            </Text>
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightSmall,
+                                {
+                                  color: Colors.streakTextColor,
+                                  top: 5,
+                                },
+                              ]}
+                            >
+                              {ele?.studentTenure} months
+                            </Text>
+                          </View>
+                          <View
+                            style={[
+                              Layout.alignItemsEnd,
+                              { width: "40%", marginTop: "3%" },
+                            ]}
+                          >
+                            <Image
+                              source={{ uri: ele?.imageUrl }}
+                              style={styles.image}
+                            />
+                          </View>
+                        </View>
 
-                    <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
-                      <View style={[Layout.rowHCenter]}>
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            { left: 0, color: Colors.white },
-                          ]}
-                        >
-                          ₹ {Math.floor(ele?.totalPrice)}
-                        </Text>
+                        <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+                          <View style={[Layout.rowHCenter]}>
+                            <Text
+                              style={[
+                                Fonts.fontSizeTiny,
+                                Fonts.fontWeightLarge,
+                                { left: 0, color: Colors.white },
+                              ]}
+                            >
+                              ₹ {Math.floor(ele?.totalPrice)}
+                            </Text>
+                          </View>
+                        </View>
                       </View>
-                    </View>
-                  </View>
-                </TouchableOpacity>
-              ))}
+                    </TouchableOpacity>
+                  ))}
+                </>
+              ) : (
+                <Text
+                  style={{
+                    textAlign: "center",
+                    marginTop: "50%",
+                    fontSize: 18,
+                    fontWeight: "700",
+                    color: "white",
+                  }}
+                >
+                  Product not found
+                </Text>
+              )}
             </ScrollView>
           </View>
         </ScrollView>
@@ -306,6 +321,7 @@ const styles = StyleSheet.create({
     margin: 6,
     marginLeft: 0,
     padding: "6%",
+    paddingTop: "2%",
   },
   image: {
     width: 60,

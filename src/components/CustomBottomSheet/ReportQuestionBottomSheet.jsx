@@ -42,7 +42,6 @@ const ReportQuestionBottomSheet = (props) => {
     questionIdForReportQuestion,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
-  // const [issuess, setIssuess] = useState(lessThanThreeStarOptions);
   const [comment, setComment] = useState('');
   const [selectedIssues, setSelectedIssues] = useState([]);
   const [reportReviewBottomSheet, setReportReviewBottomSheet] = useState(false);
@@ -139,57 +138,6 @@ const ReportQuestionBottomSheet = (props) => {
                     flexDirection: 'column',
                   }}
                 >
-                  {/* {Array.from(
-                      { length: Math.ceil(issuess.length / 2) },
-                      (_, rowIndex) => (
-                        <View
-                          key={rowIndex}
-                          style={{
-                            flexDirection: "row",
-                            justifyContent: "space-between",
-                            marginBottom: 10, // Adjust the margin as needed
-                          }}
-                        >
-                          {issuess
-                            .slice(rowIndex * 2, (rowIndex + 1) * 2)
-                            .map((ele, i) => (
-                              <TouchableOpacity
-                                key={i}
-                                style={{
-                                  backgroundColor: Colors.CardBackgroundColor,
-                                  width: "48%",
-                                  height: 40,
-                                  paddingTop: 2,
-                                  display: "flex",
-                                  justifyContent: "center",
-                                  alignItems: "center",
-                                  borderRadius: 4,
-                                  borderWidth: selectedIssues.includes(ele.name)
-                                    ? 2
-                                    : 0,
-                                  borderColor: Colors.buttonBackgroundColor,
-                                }}
-                                onPress={() => toggleSelection(ele.name)}
-                              >
-                                <Text
-                                  style={[
-                                    Fonts.fontSizeTiny,
-                                    Fonts.fontWeightSmall,
-                                    Layout.textAlignCenter,
-                                    {
-                                      color: selectedIssues.includes(ele.name)
-                                        ? Colors.buttonBackgroundColor
-                                        : "#7A7A82",
-                                    },
-                                  ]}
-                                >
-                                  {ele.name}
-                                </Text>
-                              </TouchableOpacity>
-                            ))}
-                        </View>
-                      )
-                    )} */}
 
                   <View
                     style={{
@@ -198,7 +146,7 @@ const ReportQuestionBottomSheet = (props) => {
                       flexWrap: 'wrap',
                       rowGap: 10,
                       columnGap: 10,
-                      marginBottom: 10, // Adjust the margin as needed
+                      marginBottom: 10,
                     }}
                   >
                     {lessThanThreeStarOptions.map((ele) => (

@@ -10,6 +10,7 @@ import {
   TextInput,
   KeyboardAvoidingView,
   Platform,
+  Dimensions
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -43,6 +44,9 @@ const moreThanThreeStarOptions = [
   { id: 5, name: "Features are engaging", isChecked: false },
   { id: 6, name: "Overall great experience", isChecked: false },
 ];
+
+const deviceHeight = Dimensions.get("window").height;
+const bottomSheetHeight = deviceHeight * 0.7;
 
 const RateUsBottomSheet = (props) => {
   const navigation = useNavigation();
@@ -157,7 +161,7 @@ const RateUsBottomSheet = (props) => {
                   How is your experience so far?
                 </Text>
               </View>
-              <ScrollView contentContainerStyle={{paddingBottom:'20%'}} showsVerticalScrollIndicator={false}>
+              <ScrollView contentContainerStyle={{paddingBottom:'0%'}} showsVerticalScrollIndicator={false}>
                 <View style={styles.row}>
                   {starRatings.map((rating) => (
                     <TouchableOpacity
@@ -190,12 +194,12 @@ const RateUsBottomSheet = (props) => {
                     >
                       <View
                         style={{
-                          flexDirection: "row",
+                          flexDirection: 'row',
                           justifyContent: "center",
                           flexWrap: "wrap",
                           rowGap: 10,
                           columnGap: 10,
-                          marginBottom: 10, // Adjust the margin as needed
+                          marginBottom: 10,
                         }}
                       >
                         {lessThanThreeOptions.map((ele) => (
@@ -203,7 +207,6 @@ const RateUsBottomSheet = (props) => {
                             key={ele.id}
                             style={{
                               backgroundColor: Colors.CardBackgroundColor,
-                              // 48% to leave some space between buttons
                               height: 42,
                               paddingHorizontal: 12,
                               display: "flex",
@@ -219,7 +222,7 @@ const RateUsBottomSheet = (props) => {
                           >
                             <Text
                               style={[
-                                Fonts.fontSizeTiny,
+                                Fonts.fontSizeSmall,
                                 Fonts.fontWeightSmall,
                                 Layout.textAlignCenter,
                                 {
@@ -322,7 +325,8 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    height: 500,
+    // height: 500,
+    // minHeight: bottomSheetHeight,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,
