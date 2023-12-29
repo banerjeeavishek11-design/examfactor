@@ -652,8 +652,8 @@ const Solution = () => {
                 currentQuestionIndexFromSolution
               ].solution &&
                 questionsSolutions &&
-                questionsSolutions.map((qcon, index) => (
-                  <View key={index}>
+                questionsSolutions.map((qcon) => (
+                  <View key={qcon}>
                     {qcon.startsWith('https:') ? (
                       <Image
                         source={{ uri: qcon }}
@@ -830,9 +830,8 @@ const Solution = () => {
       )}
       <View
         style={[
-          Layout.row,
+          Layout.rowHCenter,
           Layout.justifyContentBetween,
-          styles.footerContainer,
           Layout.paddingForFullScreen,
           { width: '100%' },
         ]}
@@ -943,7 +942,7 @@ const styles = StyleSheet.create({
     color: '#27D4FA',
   },
   previousAndNextBtn: {
-    minWidth: '49%',
+    minWidth: '45%',
     height: 50,
     borderRadius: 9,
     marginTop: '5%',
