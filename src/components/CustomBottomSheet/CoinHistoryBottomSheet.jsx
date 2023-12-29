@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
-    height: 300,
+    height: 320,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
   button: {
     padding: 10,
     paddingTop: 11,
-    width: '85%',
+    width: '100%',
     borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
@@ -198,6 +198,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     height: 52,
     marginTop: 5,
+    width:'100%'
   },
   radioButtonContainer1: {
     flexDirection: 'row',
@@ -207,6 +208,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     height: 52,
     marginTop: 8,
+    width:'100%'
   },
   radioButtonContainer2: {
     flexDirection: 'row',

@@ -123,7 +123,7 @@ const ReferandearnBottomsheet = (props) => {
                 style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
               >
                 <Image
-                  style={{ width: 14, height: 14, marginRight: "5%" }}
+                  style={{ width: 28, height: 28, marginRight: "4%" }}
                   source={Images.header.coin}
                   resizeMode={"contain"}
                 />
@@ -132,7 +132,7 @@ const ReferandearnBottomsheet = (props) => {
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
-                    { width: "88%" },
+                    { width: "82%" },
                   ]}
                 >
                   <Text
@@ -151,14 +151,14 @@ const ReferandearnBottomsheet = (props) => {
                       { color: Colors.textGray },
                     ]}
                   >
-                    {referralDetails?.coinEarned}
+                    {referralDetails?.coinEarned || '-'}
                   </Text>
                 </View>
               </View>
               <View style={styles.line} />
               <View style={[Layout.display, Layout.row, { marginTop: "10%" }]}>
                 <Image
-                  style={{ width: 14, height: 14, marginRight: "5%" }}
+                  style={{ width: 24, height: 24, marginRight: "5%" }}
                   source={Images.homeScreen.referUnion}
                   resizeMode={"contain"}
                 />
@@ -167,7 +167,7 @@ const ReferandearnBottomsheet = (props) => {
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
-                    { width: "88%" },
+                    { width: "82%" },
                   ]}
                 >
                   <Text
@@ -186,7 +186,7 @@ const ReferandearnBottomsheet = (props) => {
                       { color: Colors.textGray },
                     ]}
                   >
-                    {referralDetails?.referrals}
+                    {referralDetails?.referrals || "-"}
                   </Text>
                 </View>
               </View>
@@ -301,7 +301,7 @@ const styles = StyleSheet.create({
   },
   line: {
     position: "absolute",
-    top: "70%",
+    top: "65%",
     left: 18,
     right: 18,
     borderBottomWidth: 1,

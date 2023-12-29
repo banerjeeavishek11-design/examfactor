@@ -30,12 +30,6 @@ const Assessments = () => {
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
 
-  // useEffect(() => {
-  //   setFilteredRecommendedProducts(getProductDataFromReduxForProduct);
-  // }, []);
-
-  console.log("filteredRecommendedProducts", filteredRecommendedProducts);
-
   useEffect(() => {
     createFilterList();
   }, [selectedGoals]);

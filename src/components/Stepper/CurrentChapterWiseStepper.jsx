@@ -86,7 +86,7 @@ const ChapterWiseStepper = (props) => {
                     ]}
                   >
                     <View style={{ marginLeft: '5%', top: -3 }}>
-                      <Text style={[styles.stepperText, { color: '#FFFFFF' }]}>
+                      <Text style={[styles.stepperText,Fonts.fontSizeTiny,Fonts.fontWeightSmall, { color: '#FFFFFF' }]}>
                         {ele.name}
                       </Text>
                     </View>

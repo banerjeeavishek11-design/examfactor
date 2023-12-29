@@ -399,7 +399,7 @@ const Home = ({ route }) => {
   return (
     <View style={[Layout.container]}>
       <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
-      <View style={{ backgroundColor: '#0D0D1B' }}>
+      <View style={{ backgroundColor: '#0D0D1B', }}>
         <Header
           goToCoinScreen={goToCoinScreen}
           openCategoryBottomSheet={openCategoryBottomSheet}

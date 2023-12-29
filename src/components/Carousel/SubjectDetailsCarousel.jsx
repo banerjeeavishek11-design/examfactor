@@ -309,7 +309,7 @@ const SubjectDetailsCarousel = ({ refresh }) => {
                 <View
                   key={index}
                   style={{
-                    marginTop: 10,
+                    marginTop: 8,
                     width: selectedIndex == index ? 20 : 8,
                     height: selectedIndex == index ? 10 : 8,
                     borderRadius: selectedIndex == index ? 5 : 4,
