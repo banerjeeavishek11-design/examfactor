@@ -1,145 +1,3 @@
-// import React, { useEffect, useState } from "react";
-// import { View } from "react-native";
-// import Carousel, { Pagination } from "react-native-snap-carousel";
-// import { useTheme } from "../../hooks";
-// import { useSelector } from "react-redux";
-// import { useNavigation } from "@react-navigation/native";
-// import AsyncStorage from "@react-native-async-storage/async-storage";
-// import { carouselList } from "../../services/carouselService";
-
-// const CarouselCards = () => {
-//   const navigation = useNavigation();
-//   const [selectedIndex, setSelectedIndex] = React.useState(0);
-//   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
-//   const isCarousel = React.useRef(null);
-//   const { Layout, Images, Fonts } = useTheme();
-//   const selectedGoals = useSelector(
-//     (state) => state.myGoalData.chooseMyGoalDataContainer
-//   );
-
-//   useEffect(() => {
-//     getCarouselList();
-//   }, []);
-
-//   let params = {
-//     active: true,
-//     catagoryCode: selectedGoals[0].categoryName,
-//     examId: selectedGoals[0].exams[0].examId,
-//     carouselType: "IMAGE",
-//     displayStatus: "ACTIVE",
-//     visibilityType: "ALL",
-//   };
-
-//   const getCarouselList = async () => {
-//     const accessToken = await AsyncStorage.getItem("accessToken");
-//     await carouselList(accessToken, params)
-//       .then((res) => {
-//         setSubjecCarouselData(res.data.content);
-//       })
-//       .catch((error) => {
-//         console.log("setSubjecCarouselData", error);
-//         if (error.response.status === 401) {
-//           navigation.reset({
-//             index: 0,
-//             routes: [{ name: "Login" }],
-//           });
-//           AsyncStorage.removeItem("accessToken");
-//         }
-//         console.log("carousel", error);
-//       });
-//   };
-
-//   return (
-//     <View style={{}}>
-//       <Carousel
-//         layoutCardOffset={9}
-//         ref={isCarousel}
-//         data={subjectCarouselData}
-//         renderItem={CarouselCardItem}
-//         sliderWidth={SLIDER_WIDTH}
-//         itemWidth={ITEM_WIDTH}
-//         onSnapToItem={(index) => setSelectedIndex(index)}
-//         useScrollView={true}
-//         // autoplay={true}
-//         // autoplayInterval={3000}
-//         // loop={true}
-//       />
-//       <Pagination
-//         dotsLength={subjectCarouselData.length}
-//         activeDotIndex={selectedIndex}
-//         carouselRef={isCarousel}
-//         containerStyle={{ top: "-5%" }}
-//         dotStyle={{
-//           width: 20,
-//           height: 10,
-//           borderRadius: 5,
-//           backgroundColor: "#FFFFFF",
-//           marginHorizontal: -8,
-//         }}
-//         inactiveDotStyle={{
-//           width: 12,
-//           height: 12,
-//           borderRadius: 10,
-//           backgroundColor: "gray",
-//           marginHorizontal: -8,
-//         }}
-//         inactiveDotOpacity={0.4}
-//         inactiveDotScale={0.6}
-//         tappableDots={true}
-//       />
-//     </View>
-//   );
-// };
-
-// export default CarouselCards;
-
-// import { StyleSheet, Dimensions, Image, Text } from "react-native";
-// import { TouchableOpacity } from "react-native-gesture-handler";
-// export const SLIDER_WIDTH = Dimensions.get("window").width;
-// export const ITEM_WIDTH = Math.round(SLIDER_WIDTH);
-
-// const CarouselCardItem = ({ item, index }) => {
-//   return (
-//     <View>
-//         <TouchableOpacity style={styles.container} key={index}>
-//           <Image source={{ uri: item.carouselUrl }} style={styles.image} />
-//         </TouchableOpacity>
-//     </View>
-//   );
-// };
-
-// const styles = StyleSheet.create({
-//   container: {
-//     backgroundColor: "white",
-//     borderRadius: 16,
-//     width: "92%",
-//     paddingBottom: 0,
-//     shadowOpacity: 0.29,
-//     shadowRadius: 4.65,
-//     elevation: 7,
-//   },
-//   image: {
-//     width: "100%",
-//     height: 150,
-//     borderRadius: 16,
-//     resizeMode:'stretch'
-//   },
-//   header: {
-//     color: "#222",
-//     fontSize: 28,
-//     fontWeight: "bold",
-//     paddingLeft: 20,
-//     paddingTop: 20,
-//   },
-//   body: {
-//     color: "#222",
-//     fontSize: 18,
-//     paddingLeft: 20,
-//     paddingLeft: 20,
-//     paddingRight: 20,
-//   },
-// });
-
 import {
   StyleSheet,
   View,
@@ -147,18 +5,18 @@ import {
   FlatList,
   Image,
   TouchableOpacity,
-} from "react-native";
-import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import { useNavigation } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { carouselList } from "../../services/carouselService";
-import { useTheme } from "../../hooks";
-import WebEngage from "react-native-webengage";
-import { Linking } from "react-native";
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { carouselList } from '../../services/carouselService';
+import { useTheme } from '../../hooks';
+import WebEngage from 'react-native-webengage';
+import { Linking } from 'react-native';
 
 var webengage = new WebEngage();
-const { width } = Dimensions.get("window");
+const { width } = Dimensions.get('window');
 const SPACING = 3;
 const ITEM_LENGTH = width * 0.92;
 const BORDER_RADIUS = 16;
@@ -218,41 +76,60 @@ const SubjectDetailsCarousel = ({ refresh }) => {
     active: true,
     categoryId: selectedGoals[0].categoryName,
     examId: selectedGoals[0].exams[0].examId,
-    carouselType: "IMAGE",
-    displayStatus: "ACTIVE",
-    visibilityType: "ALL",
+    carouselType: 'IMAGE',
+    displayStatus: 'ACTIVE',
+    visibilityType: 'ALL',
   };
 
   const getCarouselList = async () => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await carouselList(accessToken, params)
       .then((res) => {
-        console.log("banner carousel", subjectCarouselData);
+        console.log('banner carousel', subjectCarouselData);
         setSubjecCarouselData(res.data.content);
       })
       .catch((error) => {
-        console.log("setSubjecCarouselData", error);
-        if (error.code === "invalid_grant") {
+        console.log('setSubjecCarouselData', error);
+        if (error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
+          AsyncStorage.removeItem('accessToken');
         }
-        console.log("carousel", error);
+        console.log('carousel', error);
       });
   };
 
   const bannerPress = (item) => {
-    webengage.track("banner_clicked", {
+    webengage.track('banner_clicked', {
       banner_name: item.carouselId,
       banner_url: item.carouselUrl,
     });
-    if (item.pageName) {
-      //Todo: create switch case for pageName
-      // navigation.navigate("AssessmentTab");
+    if (item?.pageUrl.includes('https')) {
+      Linking.openURL(item?.pageUrl);
     } else {
-      if (item?.pageUrl) Linking.openURL(item?.pageUrl);
+      //Todo: create switch case for keys extracted from URL
+      //Pass the extracted keys in the function
+      // navigateToPage('PRACTICE_PAGE')
+    }
+  };
+
+  // add more to navigate
+  const navigateToPage = (key) => {
+    switch (key) {
+      case 'PRACTICE_PAGE':
+        navigation.navigate('PracticeTab');
+        break;
+      case 'TEST_PAGE':
+        navigation.navigate('AssessmentTab');
+        break;
+      case 'COIN_PAGE':
+        navigation.navigate('Coins');
+        break;
+      case 'SUBJECT_INSIGHT_PAGE':
+        navigation.navigate('SubjectInsights');
+        break;
     }
   };
 
@@ -314,7 +191,7 @@ const SubjectDetailsCarousel = ({ refresh }) => {
                     height: selectedIndex == index ? 10 : 8,
                     borderRadius: selectedIndex == index ? 5 : 4,
                     backgroundColor:
-                      selectedIndex == index ? "#FFFFFF" : "gray",
+                      selectedIndex == index ? '#FFFFFF' : 'gray',
                     marginLeft: 5,
                   }}
                 ></View>
@@ -331,27 +208,27 @@ export default SubjectDetailsCarousel;
 
 const styles = StyleSheet.create({
   container: {
-    width: "100%",
+    width: '100%',
   },
   itemContent: {
     marginHorizontal: SPACING * 3,
-    alignItems: "center",
-    backgroundColor: "white",
+    alignItems: 'center',
+    backgroundColor: 'white',
     borderRadius: BORDER_RADIUS + SPACING * 2,
     marginLeft: SPACING * 3,
   },
   itemImage: {
-    width: "100%",
+    width: '100%',
     height: 140,
     borderRadius: BORDER_RADIUS,
-    resizeMode: "stretch",
+    resizeMode: 'stretch',
   },
   pagination: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    marginTop: "5%",
-    marginBottom: "10%",
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: '5%',
+    marginBottom: '10%',
   },
   paginationItem: {
     width: 10,
