@@ -654,13 +654,13 @@ const Home = ({ route }) => {
               </View>
               <View style={[{ width: '32%' }]}>
                 <TouchableOpacity
-                // onPress={() =>
-                //   navigation.navigate("Instructions", {
-                //     scholarShipName: "Scholarship Test",
-                //     assessmentId,
-                //     productId: "",
-                //   })
-                // }
+                onPress={() =>
+                  navigation.navigate("Instructions", {
+                    scholarShipName: "Scholarship Test",
+                    assessmentId,
+                    productId: "",
+                  })
+                }
                 >
                   <PrimaryGradient styleProp={[styles.button]}>
                     <Text

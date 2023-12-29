@@ -57,17 +57,14 @@ const customStyles = {
 const windowWidth = Dimensions.get("window").width;
 
 const Instructions = ({ navigation }) => {
-  console.log('navigation',navigation)
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
   const { assessmentId, assessmentName, productId, scholarShipName } =
     route.params;
+    console.log()
   const [isLoading, setIsLoading] = useState(true);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
-  const [modalVisible, setModalVisible] = React.useState(false);
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
+
 
   useEffect(() => {
     getAssessmentInstructionById();
@@ -99,6 +96,7 @@ const Instructions = ({ navigation }) => {
         }
       });
   };
+  
   const goToAssessmentScreen = async (assessmentIdAndProductId) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     const { assessmentId, productId } = assessmentIdAndProductId;
@@ -139,7 +137,6 @@ const Instructions = ({ navigation }) => {
               size="large"
               color={Colors.buttonBackgroundColor}
             />
-            {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
           </View>
         ) : (
           <View style={[Layout.paddingForFullScreen]}>

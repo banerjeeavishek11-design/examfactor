@@ -13,7 +13,11 @@ import { useTheme } from "../../hooks";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import { Badge } from "react-native-paper";
 import { ScrollView } from "react-native-gesture-handler";
-import { CurrentChapterWiseStepper, PrimaryGradient } from "../../components";
+import {
+  CurrentChapterWiseStepper,
+  PrimaryGradient,
+  PracticeTestRefreshBottomSheet,
+} from "../../components";
 import {
   chapterProgress,
   resumeQuestion,
@@ -61,6 +65,11 @@ const CurrentChapters = () => {
       isActive: false,
     },
   ]);
+  const [
+    practiceTestRefreshBottomSheetVisible,
+    setPracticeTestRefreshBottomSheetVisible,
+  ] = useState(false);
+  const [getTopicId,setGetTopicId] = useState()
 
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
@@ -152,6 +161,7 @@ const CurrentChapters = () => {
       );
       console.log("reset topic data", res);
       navigateToPracticeAssessment(practiceId, [topicId]);
+      setPracticeTestRefreshBottomSheetVisible(false);
     } catch (error) {
       setLoading(false);
       console.log("reset topic", error);
@@ -167,6 +177,7 @@ const CurrentChapters = () => {
         notifyMessage(error.response.data.message);
       }
     }
+    console.log('topicIdacll')
   };
 
   const loadTopicsList = (chap, insights) => {
@@ -244,16 +255,19 @@ const CurrentChapters = () => {
   };
 
   const handleReset = (topicId) => {
-    Alert.alert(
-      "Do you want to start this topic from the beginning?",
-      "Resetting will result in the loss of previous performance data.",
-      [
-        {
-          text: "No",
-        },
-        { text: "Yes Reset The Topic", onPress: () => resetTopic(topicId) },
-      ]
-    );
+    // Alert.alert(
+    //   "Do you want to start this topic from the beginning?",
+    //   "Resetting will result in the loss of previous performance data.",
+    //   [
+    //     {
+    //       text: "No",
+    //     },
+    //     { text: "Yes Reset The Topic", onPress: () => resetTopic(topicId) },
+    //   ]
+    // );
+    // console.log('topicId',topicId)
+    setGetTopicId(topicId)
+    setPracticeTestRefreshBottomSheetVisible(true);
   };
 
   const handleStartPractice = () => {
@@ -494,6 +508,16 @@ const CurrentChapters = () => {
           </View>
         </>
       )}
+      <PracticeTestRefreshBottomSheet
+        setPracticeTestRefreshBottomSheetVisible={
+          setPracticeTestRefreshBottomSheetVisible
+        }
+        practiceTestRefreshBottomSheetVisible={
+          practiceTestRefreshBottomSheetVisible
+        }
+        getTopicId={getTopicId}
+        resetTopic={resetTopic}
+      />
     </View>
   );
 };
