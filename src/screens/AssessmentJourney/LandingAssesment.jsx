@@ -192,7 +192,6 @@ const LandingAssesment = () => {
     }
     return customName;
   };
-  
 
   const createFilterList = () => {
     let allSubjectList = selectedGoals[0].exams[0].subjects.map((ele) => {
@@ -573,22 +572,82 @@ const LandingAssesment = () => {
                                     />
                                   </View>
                                 </View>
-
                                 <View
                                   style={[
                                     Layout.rowHCenter,
                                     { marginTop: "4%" },
                                   ]}
                                 >
+                                  {ele?.totalPriceAfterDiscount !=
+                                  ele?.totalPrice ? (
+                                    <View style={[Layout.rowHCenter]}>
+                                      <Image
+                                        style={{
+                                          width: 18,
+                                          height: 18,
+                                          marginRight: "0%",
+                                          marginLeft: "4%",
+                                        }}
+                                        source={Images.header.coin}
+                                        resizeMode="contain"
+                                      />
+                                      <View style={styles.overlay} />
+                                      <Text
+                                        style={[
+                                          styles.text,
+                                          { left: 3, color: "#FEE98D" },
+                                        ]}
+                                      >
+                                        {Math.floor(ele?.totalPrice)}
+                                      </Text>
+                                    </View>
+                                  ) : null}
+
                                   <View style={[Layout.rowHCenter]}>
+                                    <Image
+                                      style={{
+                                        width: 20,
+                                        height: 20,
+                                        // left: 10,
+                                      }}
+                                      source={Images.header.coin}
+                                      resizeMode="contain"
+                                    />
                                     <Text
                                       style={[
                                         Fonts.fontSizeTiny,
                                         Fonts.fontWeightLarge,
-                                        { left: 0, color: Colors.white },
+                                        { left: 5, color: Colors.white },
                                       ]}
                                     >
-                                      ₹ {Math.floor(ele.totalPrice)}
+                                      {Math.floor(ele?.totalPriceAfterDiscount)}
+                                    </Text>
+                                  </View>
+
+                                  <View style={[Layout.rowHCenter]}>
+                                    <Text
+                                      style={[
+                                        Fonts.fontSizeSmall,
+                                        Fonts.fontWeightSmall,
+                                        {
+                                          color: Colors.white,
+                                          opacity: Opacity.opacity,
+                                          top: 2,
+                                          left: 10,
+                                        },
+                                      ]}
+                                    >
+                                      or
+                                    </Text>
+                                    <Text
+                                      style={[
+                                        Fonts.fontSizeTiny,
+                                        Fonts.fontWeightLarge,
+                                        { left: 15, color: Colors.white },
+                                      ]}
+                                    >
+                                      ₹
+                                      {Math.floor(ele?.totalPriceAfterDiscount)}
                                     </Text>
                                   </View>
                                 </View>

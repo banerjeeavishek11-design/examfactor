@@ -97,8 +97,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     (state) => state.coinStore.coinContainer
   );
 
-  useEffect(() => {
-  }, [allSubjectLinkedAssessmentData]);
+  useEffect(() => {}, [allSubjectLinkedAssessmentData]);
 
   useEffect(() => {
     getProductById();
@@ -675,7 +674,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 </View>
               )}
 
-              {/* <View style={{ marginTop: '5%' }}>
+              <View style={{ marginTop: "5%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -685,8 +684,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 >
                   Frequently asked questions
                 </Text>
-              </View> */}
-              {/* <View
+              </View>
+              <View
                 style={[
                   styles.arrowView,
                   {
@@ -701,13 +700,13 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     style={[
                       Fonts.fontSizeSmall,
                       Fonts.fontWeightSmall,
-                      { color: Colors.white, marginTop: '2%' },
+                      { color: Colors.white, marginTop: "2%" },
                     ]}
                   >
                     {productInfo?.faqs}
                   </Text>
                 )}
-              </View> */}
+              </View>
             </View>
           </ScrollView>
 
@@ -720,7 +719,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
-            <View style={[Layout.rowHCenter]}>
+            {/* <View style={[Layout.rowHCenter]}>
               <View style={[Layout.rowHCenter, {}]}>
                 <Text
                   style={[
@@ -769,7 +768,76 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               >
                 ₹ {Math.floor(productInfo?.totalPriceAfterDiscount)}
               </Text>
+            </View> */}
+
+            <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
+              {productInfo?.totalPriceAfterDiscount != productInfo?.totalPrice ? (
+                <View style={[Layout.rowHCenter]}>
+                  <Image
+                    style={{
+                      width: 18,
+                      height: 18,
+                      marginRight: "0%",
+                      marginLeft: "4%",
+                    }}
+                    source={Images.header.coin}
+                    resizeMode="contain"
+                  />
+                  <View style={styles.overlay} />
+                  <Text style={[styles.text, { left: 3, color: "#FEE98D" }]}>
+                    {Math.floor(productInfo?.totalPrice)}
+                  </Text>
+                </View>
+              ) : null}
+
+              <View style={[Layout.rowHCenter]}>
+                <Image
+                  style={{
+                    width: 20,
+                    height: 20,
+                    // left: 10,
+                  }}
+                  source={Images.header.coin}
+                  resizeMode="contain"
+                />
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { left: 5, color: Colors.white },
+                  ]}
+                >
+                  {Math.floor(productInfo?.totalPriceAfterDiscount)}
+                </Text>
+              </View>
+
+              <View style={[Layout.rowHCenter]}>
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
+                    {
+                      color: Colors.white,
+                      opacity: Opacity.opacity,
+                      top: 2,
+                      left: 10,
+                    },
+                  ]}
+                >
+                  or
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { left: 15, color: Colors.white },
+                  ]}
+                >
+                  ₹{Math.floor(productInfo?.totalPriceAfterDiscount)}
+                </Text>
+              </View>
             </View>
+
             <TouchableOpacity
               onPress={() => goToProductInfositeAfterEnrollScreen()}
             >
