@@ -77,6 +77,17 @@ const EditProfileDetailsBottomSheet = (props) => {
       })
       .catch((error) => {
         console.log('errorFromEditProfile', error);
+        setIsLoading(false);
+        if (error.code === 'invalid_grant') {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+          });
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
+        } else {
+          notifyMessage('Something went wrong while submitting');
+        }
       });
     setShowAutoProfileBottomSheet(false);
     fetchCoinDetails();
