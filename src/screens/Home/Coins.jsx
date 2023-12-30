@@ -57,7 +57,7 @@ const Coins = () => {
 
   useEffect(() => {
     const prog =
-      (getCoinScreenDetails?.currentCoins / getCoinScreenDetails?.targetCoins) *
+      (getCoinScreenDetails?.totalAddCoins / getCoinScreenDetails?.targetCoins) *
       100;
     setProgress(prog);
   }, [getCoinScreenDetails]);
@@ -95,6 +95,7 @@ const Coins = () => {
   const backToHomeScreen = () => {
     navigation.goBack();
   };
+
 
   return (
     <View style={[Layout.container]}>
@@ -385,7 +386,7 @@ const Coins = () => {
                             { marginLeft: "5%", color: "#000000" },
                           ]}
                         >
-                          {getCoinScreenDetails?.currentCoins}
+                          {getCoinScreenDetails?.totalAddCoins}
                         </Text>
                       </View>
                     </View>
