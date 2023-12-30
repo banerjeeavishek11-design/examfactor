@@ -36,6 +36,7 @@ const PaynowAfterEnroll = () => {
   const [couponDiscount, setCouponDiscount] = useState(0);
   const [usedCoin, setUsedCoin] = useState(0);
   const [coupons, setCoupons] = useState([]);
+  const [addOn, setAddOn] = useState([]);
   const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
   const selectedGoals = useSelector(
@@ -63,7 +64,13 @@ const PaynowAfterEnroll = () => {
   }, []);
 
   useEffect(() => {
-    let total = productInfo.totalPriceAfterDiscount;
+    const addOnTotal = addOn.reduce((total, item) => {
+      if (item.selected) {
+        return total + item.price;
+      }
+      return total;
+    }, 0);
+    let total = productInfo.totalPriceAfterDiscount + addOnTotal;
     if (selectedCoupon && couponDiscount) {
       const temp = total - couponDiscount;
       total = temp > 0 ? temp : 0;
@@ -80,7 +87,7 @@ const PaynowAfterEnroll = () => {
       setUsedCoin(0);
     }
     setTotalAmount(total);
-  }, [isChecked, couponDiscount]);
+  }, [isChecked, couponDiscount, addOn]);
 
   const goToCoinScreen = () => {
     navigation.navigate('Coins');
@@ -99,13 +106,27 @@ const PaynowAfterEnroll = () => {
     setIsChecked(!isChecked);
   };
 
+  const handleAddOn = (addOnId) => {
+    const temp = addOn.map((val) => {
+      if (val.id === addOnId) return { ...val, selected: !val.selected };
+      else return { ...val };
+    });
+    setAddOn(temp);
+  };
+
   const getProductById = async () => {
     getProductsByProductId(productId)
       .then((res) => {
-        // console.log("product details", res.data);
+        console.log('product details', res.data);
         setProductInfo(res.data);
         setTotalAmount(res.data.totalPriceAfterDiscount);
         setCoupons(res.data.coupons);
+        const modAddOn = res.data?.addonProducts?.map((val) => {
+          if (val.price > 0) return { ...val, selected: false };
+          else return { ...val, selected: true };
+        });
+        console.log('modAddOn', modAddOn);
+        setAddOn(modAddOn);
         setIsLoading(false);
       })
       .catch((error) => {
@@ -125,6 +146,13 @@ const PaynowAfterEnroll = () => {
 
   const goToProductInfositeAfterEnrollment = async (productId) => {
     const accessToken = await AsyncStorage.getItem('accessToken');
+    const selectedAddOn = addOn
+      .filter((item) => item.selected)
+      .map((item) => ({
+        type: 'ADD-ON',
+        id: item.id,
+        quantity: 1,
+      }));
     const orderDetails = {
       couponId: selectedCoupon?.code ? selectedCoupon.code : '',
       orderItems: [
@@ -133,6 +161,7 @@ const PaynowAfterEnroll = () => {
           id: productId,
           quantity: 1,
         },
+        ...selectedAddOn,
       ],
       paymentGateway: 'CCAVENUE',
       redeemCoin: usedCoin,
@@ -157,7 +186,7 @@ const PaynowAfterEnroll = () => {
           AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
-          notifyMessage('Something went wrong while saving order');
+          notifyMessage(error.response.data.message);
         }
       });
   };
@@ -375,7 +404,7 @@ const PaynowAfterEnroll = () => {
             </TouchableOpacity>
 
             <View>
-              {productInfo?.addonProducts?.length > 0 ? (
+              {addOn?.length > 0 ? (
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -384,13 +413,14 @@ const PaynowAfterEnroll = () => {
                       color: Colors.white,
                       opacity: Opacity.opacity,
                       marginTop: '5%',
+                      marginBottom: 10,
                     },
                   ]}
                 >
                   ADD-ONS
                 </Text>
               ) : null}
-              {productInfo?.addonProducts?.map((item, index) => (
+              {addOn?.map((item, index) => (
                 <View
                   key={item.id}
                   style={[
@@ -398,14 +428,16 @@ const PaynowAfterEnroll = () => {
                     {
                       backgroundColor: Colors.CardBackgroundColor,
                       borderRadius: 12,
-                      marginBottom:
-                        productInfo?.addonProducts.length - 1 === index
-                          ? 0
-                          : 10,
+                      marginBottom: addOn.length - 1 === index ? 0 : 10,
                     },
                   ]}
                 >
-                  <View style={[Layout.rowHCenter]}>
+                  <View
+                    style={[
+                      Layout.rowHCenter,
+                      { justifyContent: 'space-between' },
+                    ]}
+                  >
                     <View style={{ width: '80%' }}>
                       <Text
                         style={[
@@ -432,7 +464,7 @@ const PaynowAfterEnroll = () => {
                         Price : ₹{item.price}
                       </Text>
                     </View>
-                    <TouchableOpacity style={{ marginLeft: '10%' }}>
+                    <TouchableOpacity onPress={() => handleAddOn(item.id)}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -440,7 +472,7 @@ const PaynowAfterEnroll = () => {
                           { color: Colors.buttonTextColor },
                         ]}
                       >
-                        ADD
+                        {item.selected ? 'Remove' : 'ADD'}
                       </Text>
                     </TouchableOpacity>
                   </View>
