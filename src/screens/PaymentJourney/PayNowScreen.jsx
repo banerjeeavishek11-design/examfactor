@@ -29,7 +29,14 @@ const PayNowScreen = () => {
 
   useEffect(() => {
     if (selectedCoupon) {
-      setCouponDiscount(selectedCoupon.discountValue.maximumDiscountedAmount);
+      const discountedValue =
+        productInfo.totalPriceAfterDiscount *
+        (selectedCoupon.discountValue.discountValue / 100);
+      const discount =
+        discountedValue > selectedCoupon.discountValue.maximumDiscountedAmount
+          ? selectedCoupon.discountValue.maximumDiscountedAmount
+          : discountedValue;
+      setCouponDiscount(discount);
     } else {
       setCouponDiscount(0);
     }
@@ -74,6 +81,8 @@ const PayNowScreen = () => {
   const handleApplyCoupon = () => {
     navigation.navigate('CouponsScreen', {
       coupons,
+      productId,
+      productPrice: price,
     });
   };
 
