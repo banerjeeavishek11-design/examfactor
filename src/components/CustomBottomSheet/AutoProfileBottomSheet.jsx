@@ -107,7 +107,7 @@ const EditProfileDetailsBottomSheet = (props) => {
             <View style={styles.center}>
               <TouchableOpacity
                 style={styles.slideIndicator}
-                onPress={handleSlideDown}
+                // onPress={handleSlideDown}
               >
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
