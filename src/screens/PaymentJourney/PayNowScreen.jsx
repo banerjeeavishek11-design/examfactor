@@ -30,8 +30,7 @@ const PayNowScreen = () => {
   useEffect(() => {
     if (selectedCoupon) {
       const discountedValue =
-        productInfo.totalPriceAfterDiscount *
-        (selectedCoupon.discountValue.discountValue / 100);
+        price * (selectedCoupon.discountValue.discountValue / 100);
       const discount =
         discountedValue > selectedCoupon.discountValue.maximumDiscountedAmount
           ? selectedCoupon.discountValue.maximumDiscountedAmount
