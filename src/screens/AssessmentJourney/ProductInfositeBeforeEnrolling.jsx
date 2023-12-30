@@ -533,22 +533,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 ]}
               >
                 <View>
-                  {/* {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
-                    <HTMLView
-                      value={productInfo?.tableofContents}
-                      stylesheet={htmlstyle}
-                    />
-                  ) : (
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white, marginTop: "2%" },
-                      ]}
-                    >
-                      {productInfo?.tableofContents}
-                    </Text>
-                  )} */}
                   {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
                     <HTMLView value={tableofContentsHtml} stylesheet={htmlstyle} />
                   ) : (
