@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Button,
@@ -12,20 +12,20 @@ import {
   KeyboardAvoidingView,
   Platform,
   Dimensions,
-} from "react-native";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { Formik } from "formik";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import * as Yup from "yup";
-import { editMyProfile } from "../../services/myProfileService";
-import moment from "moment";
-import DateTimePicker from "@react-native-community/datetimepicker";
-import DateTimePickerModal from "react-native-modal-datetime-picker";
-import PrimaryGradient from "../LinearGradient/PrimaryGradient";
+} from 'react-native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Formik } from 'formik';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Yup from 'yup';
+import { editMyProfile } from '../../services/myProfileService';
+import moment from 'moment';
+import DateTimePicker from '@react-native-community/datetimepicker';
+import DateTimePickerModal from 'react-native-modal-datetime-picker';
+import PrimaryGradient from '../LinearGradient/PrimaryGradient';
 
-const deviceHeight = Dimensions.get("window").height;
+const deviceHeight = Dimensions.get('window').height;
 const bottomSheetHeight = deviceHeight * 0.6;
 
 const EditProfileDetailsBottomSheet = (props) => {
@@ -45,38 +45,38 @@ const EditProfileDetailsBottomSheet = (props) => {
   };
 
   const [formValues, setFormValues] = useState({
-    fullName: "",
-    dateOfBirth: "",
-    email: "",
+    fullName: '',
+    dateOfBirth: '',
+    email: '',
   });
 
   useEffect(() => {
     if (profile) {
       const formattedDate = profile.dob
-        ? moment(profile.dob).format("DD-MM-YYYY")
-        : "";
+        ? moment(profile.dob).format('DD-MM-YYYY')
+        : '';
       setFormValues({
-        fullName: profile.fullName || "",
-        dob: formattedDate || "",
-        email: profile.email || "",
+        fullName: profile.fullName || '',
+        dob: formattedDate || '',
+        email: profile.email || '',
       });
     }
   }, [profile]);
 
   const handleSubmit = async (values) => {
-    const formattedDate = moment(values.dob, "DD-MM-YYYY").toISOString();
+    const formattedDate = moment(values.dob, 'DD-MM-YYYY').toISOString();
     const dataToSend = {
       ...values,
       dob: formattedDate,
     };
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await editMyProfile(accessToken, dataToSend)
       .then((res) => {
         console.log(res.data);
-        fetchMyProfileDetails();
+        // fetchMyProfileDetails();
       })
       .catch((error) => {
-        console.log("errorFromEditProfile", error);
+        console.log('errorFromEditProfile', error);
       });
     setShowAutoProfileBottomSheet(false);
     fetchCoinDetails();
@@ -86,7 +86,7 @@ const EditProfileDetailsBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={showAutoProfileBottomSheet}
-        animationType="slide"
+        animationType='slide'
         transparent={true}
         avoidKeyboard={true}
       >
@@ -109,10 +109,10 @@ const EditProfileDetailsBottomSheet = (props) => {
                 style={styles.slideIndicator}
                 // onPress={handleSlideDown}
               >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
+                <AntDesign name='minus' size={24} color='#2F2B3A' />
               </TouchableOpacity>
             </View>
-            <View style={{ marginTop: "5%", paddingBottom: "4%" }}>
+            <View style={{ marginTop: '5%', paddingBottom: '4%' }}>
               <Text
                 style={[
                   Fonts.fontSizeRegular,
@@ -133,13 +133,13 @@ const EditProfileDetailsBottomSheet = (props) => {
               </Text>
             </View>
             <KeyboardAvoidingView
-              behavior={Platform.OS === "ios" ? "padding" : "height"}
+              behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
               enabled={true}
             >
               <ScrollView
                 contentContainerStyle={[
                   styles.scrollContentContainer,
-                  { flexGrow: 0, paddingBottom: "10%" },
+                  { flexGrow: 0, paddingBottom: '10%' },
                 ]}
                 showsVerticalScrollIndicator={false}
               >
@@ -157,13 +157,13 @@ const EditProfileDetailsBottomSheet = (props) => {
                             Fonts.fontSizeExtraSmall,
                             {
                               color: Colors.textGray,
-                              textAlign: "left",
-                              paddingLeft: "3%",
+                              textAlign: 'left',
+                              paddingLeft: '3%',
                             },
                           ]}
-                          placeholder="Full name"
-                          placeholderTextColor="#94939B"
-                          onChangeText={handleChange("fullName")}
+                          placeholder='Full name'
+                          placeholderTextColor='#94939B'
+                          onChangeText={handleChange('fullName')}
                           value={values.fullName}
                         />
                       </View>
@@ -171,7 +171,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                       <View style={styles.inputContainer}>
                         <Text style={styles.label}>Date of Birth</Text>
                         <View style={[styles.inputField, Layout.rowHCenter]}>
-                          <View style={{ width: "90%" }}>
+                          <View style={{ width: '90%' }}>
                             <TextInput
                               style={[
                                 Layout.fullWidth,
@@ -180,14 +180,14 @@ const EditProfileDetailsBottomSheet = (props) => {
                                 // Fonts.fontSizeExtraSmall,
                                 {
                                   color: Colors.textGray,
-                                  textAlign: "left",
-                                  paddingLeft: "3%",
+                                  textAlign: 'left',
+                                  paddingLeft: '3%',
                                 },
                               ]}
-                              keyboardType="phone-pad"
-                              placeholder="Select your date of birth"
-                              placeholderTextColor="#94939B"
-                              value={moment(selectedDate).format("DD-MM-YYYY")}
+                              keyboardType='phone-pad'
+                              placeholder='Select your date of birth'
+                              placeholderTextColor='#94939B'
+                              value={moment(selectedDate).format('DD-MM-YYYY')}
                               editable={false}
                             />
                           </View>
@@ -195,20 +195,20 @@ const EditProfileDetailsBottomSheet = (props) => {
                             onPress={() => setShowDatePicker(true)}
                           >
                             <AntDesign
-                              name="calendar"
+                              name='calendar'
                               size={20}
-                              style={{ marginLeft: "2%", color: "white" }}
+                              style={{ marginLeft: '2%', color: 'white' }}
                             />
                           </TouchableOpacity>
                         </View>
                         <DateTimePickerModal
                           isVisible={showDatePicker}
-                          mode="date"
+                          mode='date'
                           onConfirm={(date) => {
                             setSelectedDate(date);
                             setShowDatePicker(false);
-                            handleChange("dob")(
-                              moment(date).format("DD-MM-YYYY")
+                            handleChange('dob')(
+                              moment(date).format('DD-MM-YYYY')
                             );
                           }}
                           onCancel={() => setShowDatePicker(false)}
@@ -226,13 +226,13 @@ const EditProfileDetailsBottomSheet = (props) => {
                             Fonts.fontSizeExtraSmall,
                             {
                               color: Colors.textGray,
-                              textAlign: "left",
-                              paddingLeft: "3%",
+                              textAlign: 'left',
+                              paddingLeft: '3%',
                             },
                           ]}
-                          placeholder="Email"
-                          placeholderTextColor="#94939B"
-                          onChangeText={handleChange("email")}
+                          placeholder='Email'
+                          placeholderTextColor='#94939B'
+                          onChangeText={handleChange('email')}
                           value={values.email}
                         />
                       </View>
@@ -252,7 +252,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                                 height: 48,
                                 borderRadius: 12,
                                 flex: 1,
-                                justifyContent: "flex-end",
+                                justifyContent: 'flex-end',
                                 top: 5,
                                 opacity:
                                   values.fullName && values.dob && values.email
@@ -279,9 +279,9 @@ const EditProfileDetailsBottomSheet = (props) => {
                                 Continue
                               </Text>
                               <AntDesign
-                                name="arrowright"
+                                name='arrowright'
                                 size={20}
-                                style={{ marginLeft: "2%" }}
+                                style={{ marginLeft: '2%' }}
                               />
                             </View>
                           </PrimaryGradient>
@@ -302,13 +302,13 @@ const EditProfileDetailsBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     // height: bottomSheetHeight,
@@ -322,16 +322,16 @@ const styles = StyleSheet.create({
     // paddingBottom: "5%",
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
 
   inputContainer: {
@@ -339,12 +339,12 @@ const styles = StyleSheet.create({
   },
   label: {
     marginBottom: 8,
-    fontWeight: "bold",
+    fontWeight: 'bold',
     color: Colors.white,
   },
   input: {
     borderWidth: 1,
-    borderColor: "#fff",
+    borderColor: '#fff',
     borderRadius: 4,
     color: Colors.white,
     paddingHorizontal: 12,
@@ -354,54 +354,54 @@ const styles = StyleSheet.create({
   inputField: {
     height: 48,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.3)",
+    borderColor: 'rgba(255, 255, 255, 0.3)',
     borderRadius: 12,
   },
   errorText: {
-    color: "red",
+    color: 'red',
   },
   genderContainer: {
-    flexDirection: "row",
+    flexDirection: 'row',
     marginBottom: 16,
   },
   genderOption: {
     borderWidth: 1,
-    borderColor: "#ccc",
+    borderColor: '#ccc',
     borderRadius: 4,
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
   selectedGenderOption: {
-    backgroundColor: "blue",
+    backgroundColor: 'blue',
   },
   selectedGenderText: {
-    color: "white",
+    color: 'white',
   },
   submitButton: {
     backgroundColor: Colors.buttonBackgroundColor,
     borderRadius: 4,
     paddingVertical: 12,
-    alignItems: "center",
+    alignItems: 'center',
   },
   submitButtonText: {
     color: Colors.black,
-    fontWeight: "bold",
+    fontWeight: 'bold',
   },
   footerContainer: {
-    justifyContent: "flex-end",
+    justifyContent: 'flex-end',
   },
   previousAndNextBtn: {
     flex: 1,
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "center",
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
     borderRadius: 12,
     paddingVertical: 12,
-    marginBottom: "4%",
+    marginBottom: '4%',
     backgroundColor: Colors.coinScreenCardColor,
   },
   selectedOptionText: {
-    color: "blue",
+    color: 'blue',
   },
 });
 
