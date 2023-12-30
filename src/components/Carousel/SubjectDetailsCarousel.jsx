@@ -111,7 +111,7 @@ const SubjectDetailsCarousel = ({ refresh }) => {
     } else {
       //Todo: create switch case for keys extracted from URL
       //Pass the extracted keys in the function
-      // navigateToPage('PRACTICE_PAGE')
+      navigateToPage(item?.pageName);
     }
   };
 
