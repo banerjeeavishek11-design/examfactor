@@ -64,7 +64,7 @@ const PaynowAfterEnroll = () => {
   }, []);
 
   useEffect(() => {
-    const addOnTotal = addOn.reduce((total, item) => {
+    const addOnTotal = addOn?.reduce((total, item) => {
       if (item.selected) {
         return total + item.price;
       }
