@@ -58,6 +58,7 @@ const buttons = {
 };
 
 const htmlstyle = {
+  h2: { color: "white", fontSize: 26 },
   p: { color: "white" },
   div: { color: "white" },
 };
@@ -69,8 +70,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const [expanded, setExpanded] = useState(false);
   const [productInfo, setProductInfo] = useState([]);
   const [faqHtml, setFaqHtml] = useState("");
-  // const [linkedAssessmentData, setLinkedAssessmentData] = useState({});
-  const [coinCount, setCoinCount] = useState();
+  const [tableofContentsHtml, setTableofContentsHtml] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [tabButtons, setTabButtons] = useState([
     { id: 1, text: "To do", active: true },
@@ -109,6 +109,13 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     if (productInfo?.faqs) {
       const faq = productInfo?.faqs.replace(/\n|&nbsp;/g, "");
       setFaqHtml(faq);
+    }
+  }, [productInfo]);
+
+  useEffect(() => {
+    if (productInfo?.tableofContents) {
+      const tableofContents = productInfo?.tableofContents.replace(/\n|&nbsp;/g, "");
+      setTableofContentsHtml(tableofContents);
     }
   }, [productInfo]);
 
@@ -526,11 +533,24 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                 ]}
               >
                 <View>
-                  {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
+                  {/* {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
                     <HTMLView
                       value={productInfo?.tableofContents}
                       stylesheet={htmlstyle}
                     />
+                  ) : (
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, marginTop: "2%" },
+                      ]}
+                    >
+                      {productInfo?.tableofContents}
+                    </Text>
+                  )} */}
+                  {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
+                    <HTMLView value={tableofContentsHtml} stylesheet={htmlstyle} />
                   ) : (
                     <Text
                       style={[
@@ -693,7 +713,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   },
                 ]}
               >
-                {/<[a-z][\s\S]*>/i.test(productInfo?.tableofContents) ? (
+                {/<[a-z][\s\S]*>/i.test(productInfo?.faqs) ? (
                   <HTMLView value={faqHtml} stylesheet={htmlstyle} />
                 ) : (
                   <Text
@@ -771,7 +791,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
             </View> */}
 
             <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
-              {productInfo?.totalPriceAfterDiscount != productInfo?.totalPrice ? (
+              {productInfo?.totalPriceAfterDiscount !=
+              productInfo?.totalPrice ? (
                 <View style={[Layout.rowHCenter]}>
                   <Image
                     style={{

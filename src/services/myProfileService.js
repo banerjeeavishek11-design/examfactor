@@ -22,16 +22,6 @@ export const editMyProfile = async (token, values) => {
   });
 };
 
-// export const uploadProfilePic = async (token,values) => {
-//     return await axios.patch(`${studentService}/v1/my-profile/pic`,values,
-//     {
-//         headers: {
-//             'Content-Type': 'application/json',
-//             'Authorization': `Bearer ${token}`,
-//         }
-//     })
-// }
-
 export const uploadProfilePic = async (token, formData) => {
   return await api.patch(`${studentService}/v1/my-profile/pic`, formData, {
     headers: {

@@ -634,7 +634,7 @@ const ProfileDetails = () => {
                       { marginTop: "4%" },
                     ]}
                   >
-                    <View style={{ width: "50%" }}>
+                    <View style={{ width: "30%" }}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -645,7 +645,7 @@ const ProfileDetails = () => {
                         Email address
                       </Text>
                     </View>
-                    <View style={{ width: "50%" }}>
+                    <View style={{ width: "60%" }}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
