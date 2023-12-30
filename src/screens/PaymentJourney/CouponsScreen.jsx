@@ -5,50 +5,140 @@ import {
   Image,
   TextInput,
   ScrollView,
-} from "react-native";
-import React, { useEffect, useState } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation, useRoute } from "@react-navigation/native";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import { Badge } from "react-native-paper";
-import { PrimaryGradient } from "../../components";
-import { useDispatch, useSelector } from "react-redux";
-import { setSelectedCoupon } from "../../store/coupons";
+  ActivityIndicator,
+  TouchableOpacity,
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useNavigation, useRoute } from '@react-navigation/native';
+// import { TouchableOpacity } from 'react-native-gesture-handler';
+import { Badge } from 'react-native-paper';
+import { PrimaryGradient } from '../../components';
+import { useDispatch, useSelector } from 'react-redux';
+import { setSelectedCoupon } from '../../store/coupons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  getActiveCoupon,
+  getCouponByStudent,
+} from '../../services/couponService';
+import { notifyMessage } from '../../utils/error-toast-API';
+import Toast from 'react-native-toast-message';
 
 const CouponsScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const [selectedIndex, setSelectedIndex] = useState(-1);
-  const [couponCode, setCouponCode] = useState("");
+  const [couponCode, setCouponCode] = useState('');
   const navigation = useNavigation();
   const dispatch = useDispatch();
-  const { coupons } = useRoute().params;
+  const { coupons, productId, productPrice } = useRoute().params;
+  const [couponList, setCouponList] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
   const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
 
   useEffect(() => {
-    if (selectedCoupon) {
-      const index = coupons.findIndex(
+    getAllCoupons();
+  }, []);
+
+  useEffect(() => {
+    if (couponList.length && selectedCoupon) {
+      const index = couponList.findIndex(
         (val) => val.code === selectedCoupon.code
       );
       if (index !== -1) handleSelectedCoupon(index);
     }
-  }, []);
+  }, [couponList]);
+
+  const getAllCoupons = async () => {
+    setIsLoading(true);
+    const studentId = await AsyncStorage.getItem('studentId');
+    const accessToken = await AsyncStorage.getItem('accessToken');
+    const categoryId = selectedGoals[0].categoryName;
+    const examId = selectedGoals[0].exams[0].examId;
+
+    const studentCouponParams = {
+      studentId,
+      productId,
+      categoryId,
+      examId,
+      couponTypes: 'SPECIFIC_DISCOUNT',
+      couponTypes: 'SCHOLARSHIP_DISCOUNT',
+    };
+
+    const activeCouponParams = {
+      categoryId,
+      examId,
+      couponType: 'GENERAL_DISCOUNT',
+    };
+
+    try {
+      const studentCoupon = await getCouponByStudent(
+        accessToken,
+        studentCouponParams
+      );
+      const activeCoupon = await getActiveCoupon(
+        accessToken,
+        activeCouponParams
+      );
+      console.log('Student Coupon', studentCoupon.data);
+      console.log('Active coupon', activeCoupon.data);
+      setCouponList([...coupons, ...studentCoupon.data, ...activeCoupon.data]);
+      setIsLoading(false);
+    } catch (error) {
+      console.log('coupons screen error', error);
+      setIsLoading(false);
+      if (error.code === 'invalid_grant') {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'Login' }],
+        });
+        AsyncStorage.removeItem('accessToken');
+        notifyMessage('Login required');
+      } else {
+        notifyMessage('Something went wrong while fetching coupon details');
+      }
+    }
+  };
 
   const goToCoinScreen = () => {
-    navigation.navigate("Coins");
+    navigation.navigate('Coins');
   };
 
   const handleApplyCoupon = () => {
     if (!couponCode) return;
-    const index = coupons.findIndex((val) => val.code === couponCode);
-    if (index === -1) return;
-    handleSelectedCoupon(index);
+    const index = couponList.findIndex((val) => val.code === couponCode);
+    if (index === -1) {
+      Toast.show({
+        type: 'info',
+        text1: `${couponCode} coupon not found`,
+        position: 'bottom',
+      });
+    } else if (
+      productPrice < couponList[index].discountValue.minimumCartValue
+    ) {
+      Toast.show({
+        type: 'info',
+        text1: `${couponCode} cannot apply`,
+        text2: `Product price should be greater than ₹${couponList[index].discountValue.minimumCartValue}`,
+        position: 'bottom',
+      });
+    } else {
+      Toast.show({
+        type: 'success',
+        text1: `${couponCode} applied`,
+        position: 'bottom',
+      });
+      handleSelectedCoupon(index);
+    }
   };
 
   const handleSelectedCoupon = (index) => {
     setSelectedIndex(index);
-    dispatch(setSelectedCoupon(coupons[index]));
+    dispatch(setSelectedCoupon(couponList[index]));
   };
 
   const handleRemoveCoupon = () => {
@@ -58,39 +148,15 @@ const CouponsScreen = () => {
 
   return (
     <View style={[Layout.container]}>
-      <View style={[Layout.paddingForFullScreen]}>
-        <View
-          style={[
-            Layout.rowHCenter,
-            Layout.justifyContentBetween,
-            Layout.display,
-          ]}
-        >
-          <TouchableOpacity onPress={() => navigation.goBack()}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
-            >
-              <Image
-                style={{
-                  width: 7,
-                  height: 11,
-                  top: -1,
-                  tintColor: Colors.streakTextColor,
-                }}
-                source={Images.header.backArrow}
-                resizeMode={"contain"}
-              />
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: "7%" },
-                ]}
-              >
-                Coupon
-              </Text>
-            </View>
-          </TouchableOpacity>
+      {isLoading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator
+            size='large'
+            color={Colors.buttonBackgroundColor}
+          />
+        </View>
+      ) : (
+        <View style={[Layout.paddingForFullScreen]}>
           <View
             style={[
               Layout.rowHCenter,
@@ -98,190 +164,239 @@ const CouponsScreen = () => {
               Layout.display,
             ]}
           >
-            <TouchableOpacity onPress={goToCoinScreen}>
-              <View>
-                <Image
-                  style={{ width: 28, height: 28, marginTop: "20%" }}
-                  source={Images.header.coin}
-                  resizeMode={"contain"}
-                />
-                <Badge
-                  style={{
-                    position: "absolute",
-                    top: -1,
-                    height: 17,
-                    width: 27,
-                    right: 0,
-                    backgroundColor: "#E53777",
-                    fontSize: 12,
-                    fontWeight: "600",
-                  }}
-                  visible={coinCount > 0}
-                  size={17}
-                >
-                  {coinCount}
-                </Badge>
-              </View>
-            </TouchableOpacity>
-          </View>
-        </View>
-        <View
-          style={[
-            Layout.display,
-            Layout.row,
-            Layout.alignItemsCenter,
-            styles.inputField,
-            {
-              paddingLeft: 10,
-              marginTop: 20,
-            },
-          ]}
-        >
-          <TextInput
-            style={[
-              Layout.fullWidth,
-              Layout.justifyContentCenter,
-              Fonts.textCenter,
-              Fonts.fontSizeExtraSmall,
-              {
-                color: Colors.inputFieldTextColor,
-                textAlign: "left",
-                width: "72%",
-              },
-            ]}
-            placeholder="Enter coupon code"
-            placeholderTextColor="#94939B"
-            onChangeText={(val) => setCouponCode(val)}
-          />
-          <TouchableOpacity style={[styles.button]} onPress={handleApplyCoupon}>
-            <PrimaryGradient styleProp={[styles.button]}>
-              <Text
+            <TouchableOpacity onPress={() => navigation.goBack()}>
+              <View
                 style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.homeScreenSmallBtnText },
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  { display: 'flex' },
                 ]}
               >
-                APPLY
-              </Text>
-            </PrimaryGradient>
-          </TouchableOpacity>
-        </View>
-        {coupons.length > 0 && (
-          <Text
+                <Image
+                  style={{
+                    width: 7,
+                    height: 11,
+                    top: -1,
+                    tintColor: Colors.streakTextColor,
+                  }}
+                  source={Images.header.backArrow}
+                  resizeMode={'contain'}
+                />
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.streakTextColor, marginLeft: '7%' },
+                  ]}
+                >
+                  Coupon
+                </Text>
+              </View>
+            </TouchableOpacity>
+            <View
+              style={[
+                Layout.rowHCenter,
+                Layout.justifyContentBetween,
+                Layout.display,
+              ]}
+            >
+              <TouchableOpacity onPress={goToCoinScreen}>
+                <View>
+                  <Image
+                    style={{ width: 28, height: 28, marginTop: '20%' }}
+                    source={Images.header.coin}
+                    resizeMode={'contain'}
+                  />
+                  <Badge
+                    style={{
+                      position: 'absolute',
+                      top: -1,
+                      height: 17,
+                      width: 27,
+                      right: 0,
+                      backgroundColor: '#E53777',
+                      fontSize: 12,
+                      fontWeight: '600',
+                    }}
+                    visible={coinCount > 0}
+                    size={17}
+                  >
+                    {coinCount}
+                  </Badge>
+                </View>
+              </TouchableOpacity>
+            </View>
+          </View>
+          <View
             style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
+              Layout.display,
+              Layout.row,
+              Layout.alignItemsCenter,
+              styles.inputField,
               {
-                color: Colors.white,
-                opacity: Opacity.opacity,
-                marginTop: "10%",
+                paddingLeft: 10,
+                marginTop: 20,
               },
             ]}
           >
-            AVAILABLE COUPONS
-          </Text>
-        )}
-        <ScrollView>
-          {coupons.length === 0 ? (
+            <TextInput
+              style={[
+                Layout.fullWidth,
+                Layout.justifyContentCenter,
+                Fonts.textCenter,
+                Fonts.fontSizeExtraSmall,
+                {
+                  color: Colors.inputFieldTextColor,
+                  textAlign: 'left',
+                  width: '72%',
+                },
+              ]}
+              placeholder='Enter coupon code'
+              placeholderTextColor='#94939B'
+              onChangeText={(val) => setCouponCode(val)}
+            />
+            <TouchableOpacity
+              style={[styles.button]}
+              onPress={handleApplyCoupon}
+            >
+              <PrimaryGradient styleProp={[styles.button]}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.homeScreenSmallBtnText },
+                  ]}
+                >
+                  APPLY
+                </Text>
+              </PrimaryGradient>
+            </TouchableOpacity>
+          </View>
+          {couponList.length > 0 && (
             <Text
               style={[
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightLarge,
-                Layout.textAlignCenter,
-                { color: Colors.textGray, marginTop: "50%" },
+                {
+                  color: Colors.white,
+                  opacity: Opacity.opacity,
+                  marginTop: '10%',
+                },
               ]}
             >
-              No Available Coupons
+              AVAILABLE COUPONS
             </Text>
-          ) : (
-            coupons.map((val, idx) => (
-              <View
-                key={val.code}
+          )}
+          <ScrollView>
+            {couponList.length === 0 ? (
+              <Text
                 style={[
-                  Layout.fullWidth,
-                  Layout.paddingForCard,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                  {
-                    // height: 86,
-                    borderRadius: 14,
-                    backgroundColor: Colors.CardBackgroundColor,
-                    marginTop: "4%",
-                  },
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  Layout.textAlignCenter,
+                  { color: Colors.textGray, marginTop: '50%' },
                 ]}
               >
+                No Available Coupons
+              </Text>
+            ) : (
+              couponList.map((val, idx) => (
                 <View
-                // style={{ width: "88%" }}
+                  key={val.code}
+                  style={[
+                    Layout.fullWidth,
+                    Layout.paddingForCard,
+                    Layout.row,
+                    Layout.justifyContentBetween,
+                    {
+                      // height: 86,
+                      borderRadius: 14,
+                      backgroundColor: Colors.CardBackgroundColor,
+                      marginTop: '4%',
+                      opacity:
+                        productPrice >= val.discountValue.minimumCartValue
+                          ? 1
+                          : 0.5,
+                    },
+                  ]}
                 >
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightTiny,
-                      { color: Colors.white },
-                    ]}
+                  <View
+                  // style={{ width: "88%" }}
                   >
-                    {val.code}
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightTiny,
-                      {
-                        color: Colors.white,
-                        marginTop: "4%",
-                        opacity: Opacity.opacity,
-                      },
-                    ]}
-                  >
-                    {`Minimum cart value ${val?.discountValue?.minimumCartValue}`}
-                  </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightTiny,
-                      {
-                        color: Colors.white,
-                        marginTop: "4%",
-                        opacity: Opacity.opacity,
-                      },
-                    ]}
-                  >
-                    {`Get flat ${val?.discountValue?.discountValue}% off up to ${val?.discountValue?.maximumDiscountedAmount}`}
-                  </Text>
-                </View>
-                <View style={[Layout.justifyContentCenter]}>
-                  {selectedIndex === idx ? (
-                    <TouchableOpacity onPress={() => handleRemoveCoupon(idx)}>
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.buttonTextColor },
-                        ]}
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightTiny,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      {val.code}
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightTiny,
+                        {
+                          color: Colors.white,
+                          marginTop: '4%',
+                          opacity: Opacity.opacity,
+                        },
+                      ]}
+                    >
+                      {`Minimum cart value ${val?.discountValue?.minimumCartValue}`}
+                    </Text>
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightTiny,
+                        {
+                          color: Colors.white,
+                          marginTop: '4%',
+                          opacity: Opacity.opacity,
+                        },
+                      ]}
+                    >
+                      {`Get flat ${val?.discountValue?.discountValue}% off up to ${val?.discountValue?.maximumDiscountedAmount}`}
+                    </Text>
+                  </View>
+                  <View style={[Layout.justifyContentCenter]}>
+                    {selectedIndex === idx ? (
+                      <TouchableOpacity onPress={() => handleRemoveCoupon(idx)}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.buttonTextColor },
+                          ]}
+                        >
+                          REMOVE
+                        </Text>
+                      </TouchableOpacity>
+                    ) : (
+                      <TouchableOpacity
+                        disabled={
+                          productPrice < val.discountValue.minimumCartValue
+                        }
+                        onPress={() => handleSelectedCoupon(idx)}
                       >
-                        REMOVE
-                      </Text>
-                    </TouchableOpacity>
-                  ) : (
-                    <TouchableOpacity onPress={() => handleSelectedCoupon(idx)}>
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.buttonTextColor },
-                        ]}
-                      >
-                        APPLY
-                      </Text>
-                    </TouchableOpacity>
-                  )}
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.buttonTextColor },
+                          ]}
+                        >
+                          APPLY
+                        </Text>
+                      </TouchableOpacity>
+                    )}
+                  </View>
                 </View>
-              </View>
-            ))
-          )}
-        </ScrollView>
-      </View>
+              ))
+            )}
+          </ScrollView>
+        </View>
+      )}
     </View>
   );
 };
@@ -292,14 +407,20 @@ const styles = StyleSheet.create({
   inputField: {
     height: 48,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.3)",
+    borderColor: 'rgba(255, 255, 255, 0.3)',
     borderRadius: 12,
   },
   button: {
     height: 32,
     width: 86,
     borderRadius: 9,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  loader: {
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
