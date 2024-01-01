@@ -136,6 +136,7 @@ const ChapterWiseStepper = (props) => {
                     ]}
                   >
                     <TouchableOpacity
+                      activeOpacity={1}
                       style={{
                         marginLeft: '5%',
                         top: -3,
