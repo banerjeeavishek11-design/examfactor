@@ -5,36 +5,36 @@ import {
   Image,
   ActivityIndicator,
   Alert,
-} from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState, useEffect, useRef } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation, useRoute } from "@react-navigation/native";
-import { Badge } from "react-native-paper";
-import { ScrollView } from "react-native-gesture-handler";
+} from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import React, { useState, useEffect, useRef } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { Badge } from 'react-native-paper';
+import { ScrollView } from 'react-native-gesture-handler';
 import {
   CurrentChapterWiseStepper,
   PrimaryGradient,
   PracticeTestRefreshBottomSheet,
-} from "../../components";
+} from '../../components';
 import {
   chapterProgress,
   resumeQuestion,
   topicsList,
-} from "../../services/practiceService";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useSelector } from "react-redux";
-import { notifyMessage } from "../../utils/error-toast-API";
-import WebEngage from "react-native-webengage";
-import { subjectInsightDetails } from "../../services/subjectPreparednessService";
-import { userActivity } from "../../utils/userActivity";
+} from '../../services/practiceService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useSelector } from 'react-redux';
+import { notifyMessage } from '../../utils/error-toast-API';
+import WebEngage from 'react-native-webengage';
+import { subjectInsightDetails } from '../../services/subjectPreparednessService';
+import { userActivity } from '../../utils/userActivity';
 
 var webengage = new WebEngage();
 const FILTER = {
-  ALL: "all",
-  WEAK: "weak",
-  STRONG: "strong",
+  ALL: 'all',
+  WEAK: 'weak',
+  STRONG: 'strong',
 };
 
 const CurrentChapters = () => {
@@ -45,23 +45,23 @@ const CurrentChapters = () => {
   const [topicData, setTopicData] = useState([]);
   const [topicOriginal, setTopicOriginal] = useState([]);
   const [progress, setProgress] = useState([]);
-  const [btnText, setBtnText] = useState("START PRACTICE");
+  const [btnText, setBtnText] = useState('START PRACTICE');
   const [duration, setDuration] = useState(0);
   const [loading, setLoading] = useState(true);
   const [buttons, setButtons] = useState([
     {
       id: FILTER.ALL,
-      name: "All Areas",
+      name: 'All Areas',
       isActive: true,
     },
     {
       id: FILTER.WEAK,
-      name: "Weak Areas",
+      name: 'Weak Areas',
       isActive: false,
     },
     {
       id: FILTER.STRONG,
-      name: "Strong Areas",
+      name: 'Strong Areas',
       isActive: false,
     },
   ]);
@@ -69,7 +69,7 @@ const CurrentChapters = () => {
     practiceTestRefreshBottomSheetVisible,
     setPracticeTestRefreshBottomSheetVisible,
   ] = useState(false);
-  const [getTopicId,setGetTopicId] = useState()
+  const [getTopicId, setGetTopicId] = useState();
 
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
@@ -94,12 +94,12 @@ const CurrentChapters = () => {
   }, [progress]);
 
   const goToCoinScreen = () => {
-    navigation.navigate("Coins");
+    navigation.navigate('Coins');
   };
 
   const getTopicsList = async () => {
     setLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       const topicsData = await topicsList(
         accessToken,
@@ -120,24 +120,24 @@ const CurrentChapters = () => {
         topicsData.data,
         insightData.data.summary.subjectWiseSubTopicInfos
       );
-      console.log("progress: ", progressData.data);
+      console.log('progress: ', progressData.data);
       if (progressData.data.content[0]) {
-        console.log("progress data: ", progressData.data.content[0]);
+        console.log('progress data: ', progressData.data.content[0]);
         setProgress(progressData.data.content[0]);
       }
       setLoading(false);
     } catch (error) {
-      console.log("topic list error", error);
-      if (error.response.status === 401 || error.code === "invalid_grant") {
+      console.log('topic list error', error);
+      if (error.response.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
+        AsyncStorage.removeItem('accessToken');
         setLoading(false);
-        notifyMessage("Login required");
+        notifyMessage('Login required');
       } else {
-        notifyMessage("Something went wrong while fetching chapters details");
+        notifyMessage('Something went wrong while fetching chapters details');
         navigation.goBack();
       }
     }
@@ -150,40 +150,40 @@ const CurrentChapters = () => {
       .data.filter((val) => val.id !== topicId)
       .map((val) => val.id);
     const practiceId =
-      progress.id && progress.state === "INPROGRESS" ? progress.id : 0;
-    const accessToken = await AsyncStorage.getItem("accessToken");
+      progress.id && progress.state === 'INPROGRESS' ? progress.id : 0;
+    const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       const res = await resumeQuestion(
         accessToken,
         practiceId,
         subTopicIdList,
-        "reset"
+        'reset'
       );
-      console.log("reset topic data", res);
+      console.log('reset topic data', res);
       navigateToPracticeAssessment(practiceId, [topicId]);
       setPracticeTestRefreshBottomSheetVisible(false);
     } catch (error) {
       setLoading(false);
-      console.log("reset topic", error);
-      if (error.response.status === 401 || error.code === "invalid_grant") {
+      console.log('reset topic', error);
+      if (error.response.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
+        AsyncStorage.removeItem('accessToken');
         setLoading(false);
-        notifyMessage("Login required");
+        notifyMessage('Login required');
       } else {
         notifyMessage(error.response.data.message);
       }
     }
-    console.log('topicIdacll')
+    console.log('topicIdacll');
   };
 
   const loadTopicsList = (chap, insights) => {
     let time = 0;
     chap.topics.sort((a, b) => a.displaySeq - b.displaySeq);
-    console.log("chap", chap);
+    console.log('chap', chap);
     const temp = chap.topics.map((topic) => {
       time += topic.topicDuration;
       const subTemp = topic.subTopics.map((subTopic, i) => {
@@ -194,7 +194,7 @@ const CurrentChapters = () => {
         return {
           name: subTopic.displayNames[0].name,
           id: subTopic.subTopicId,
-          topicId: "",
+          topicId: '',
           completedStatus: false,
           displaySeq: subTopic.displaySeq,
           weak,
@@ -219,7 +219,7 @@ const CurrentChapters = () => {
   };
 
   const updateBtnText = () => {
-    if (progress.state === "INPROGRESS") setBtnText("RESUME PRACTICE");
+    if (progress.state === 'INPROGRESS') setBtnText('RESUME PRACTICE');
   };
 
   const updateTopicsProgress = () => {
@@ -266,14 +266,14 @@ const CurrentChapters = () => {
     //   ]
     // );
     // console.log('topicId',topicId)
-    setGetTopicId(topicId)
+    setGetTopicId(topicId);
     setPracticeTestRefreshBottomSheetVisible(true);
   };
 
   const handleStartPractice = () => {
     // navigation.navigate("ChapterWiseJourneyInstructions");
     const practiceId =
-      progress.id && progress.state === "INPROGRESS" ? progress.id : 0;
+      progress.id && progress.state === 'INPROGRESS' ? progress.id : 0;
     const selectedTopics = topicData
       .filter((val) => val.data[0].isSelected)
       .map((val) => val.id);
@@ -341,7 +341,7 @@ const CurrentChapters = () => {
   };
 
   const navigateToPracticeAssessment = (practiceId, selectedTopics) => {
-    navigation.navigate("DiagnosticAssessment", {
+    navigation.navigate('DiagnosticAssessment', {
       categoryId: selectedGoals[0].categoryId,
       examId: selectedGoals[0].exams[0].examId,
       subjectId,
@@ -351,10 +351,10 @@ const CurrentChapters = () => {
       practiceId,
       selectedTopics,
     });
-    webengage.track("start_practice_clicked", {
+    webengage.track('start_practice_clicked', {
       chapter_name: chapterName,
       course_name: subjectId,
-      course_url: "",
+      course_url: '',
       time: new Date(),
     });
   };
@@ -364,7 +364,7 @@ const CurrentChapters = () => {
       {loading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size="large"
+            size='large'
             color={Colors.buttonBackgroundColor}
           />
         </View>
@@ -383,7 +383,7 @@ const CurrentChapters = () => {
                   style={[
                     Layout.row,
                     Layout.alignItemsCenter,
-                    { display: "flex" },
+                    { display: 'flex' },
                   ]}
                 >
                   <Image
@@ -394,13 +394,13 @@ const CurrentChapters = () => {
                       tintColor: Colors.streakTextColor,
                     }}
                     source={Images.header.backArrow}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
                   <Text
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: "3%" },
+                      { color: Colors.streakTextColor, marginLeft: '3%' },
                     ]}
                   >
                     {chapterName}
@@ -416,7 +416,7 @@ const CurrentChapters = () => {
               <View
                 style={[
                   Layout.row,
-                  { marginTop: "2%", marginBottom: "0%", paddingBottom: "1%" },
+                  { marginTop: '2%', marginBottom: '0%', paddingBottom: '1%' },
                 ]}
               >
                 {buttons.map((button, index) => (
@@ -448,7 +448,10 @@ const CurrentChapters = () => {
           <ScrollView
             contentContainerStyle={[
               Layout.paddingForFullScreen,
-              { paddingTop: "0%" },
+              {
+                paddingTop: '0%',
+                height: topicData?.length ? 'auto' : '100%',
+              },
             ]}
           >
             {topicData?.length ? (
@@ -466,7 +469,7 @@ const CurrentChapters = () => {
                 style={[
                   {
                     color: Colors.white,
-                    marginTop: "60%",
+                    marginTop: '60%',
                   },
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightLarge,
@@ -531,8 +534,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.CardBackgroundColor,
     paddingLeft: 22,
     paddingRight: 22,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     margin: 6,
     marginLeft: 0,
     marginTop: 0,
@@ -551,12 +554,13 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: "#0B0B18",
+    backgroundColor: '#0B0B18',
   },
   buttomView: {
     height: 110,
     borderTopWidth: 1,
-    padding: "4%",
+    padding: '4%',
+    bottom: 0,
   },
   enrollBtn: {
     height: 48,
@@ -565,14 +569,14 @@ const styles = StyleSheet.create({
     paddingLeft: 20,
     paddingRight: 20,
     marginTop: 10,
-    alignItems: "center",
-    justifyContent: "center",
-    width: "100%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
