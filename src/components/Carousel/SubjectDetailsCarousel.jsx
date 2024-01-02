@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, DrawerActions } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { carouselList } from '../../services/carouselService';
 import { useTheme } from '../../hooks';
@@ -23,7 +23,7 @@ const BORDER_RADIUS = 16;
 
 let intervalId;
 
-const SubjectDetailsCarousel = ({ refresh }) => {
+const SubjectDetailsCarousel = ({ refresh, openPayment }) => {
   const navigation = useNavigation();
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [subjectCarouselData, setSubjecCarouselData] = useState([]);
@@ -109,8 +109,6 @@ const SubjectDetailsCarousel = ({ refresh }) => {
     if (item?.pageUrl.includes('https')) {
       Linking.openURL(item?.pageUrl);
     } else {
-      //Todo: create switch case for keys extracted from URL
-      //Pass the extracted keys in the function
       navigateToPage(item?.pageName);
     }
   };
@@ -129,6 +127,24 @@ const SubjectDetailsCarousel = ({ refresh }) => {
         break;
       case 'SUBJECT_INSIGHT_PAGE':
         navigation.navigate('SubjectInsights');
+        break;
+      case 'PROFILE_PAGE':
+        navigation.dispatch(DrawerActions.openDrawer());
+        break;
+      case 'PAYMENT_POPUP':
+        openPayment();
+        break;
+      case 'MAHAPACK':
+        navigation.navigate('Recommended', { item: null, tagName: 'MAHAPACK' });
+        break;
+      case 'AITS':
+        navigation.navigate('Recommended', { item: null, tagName: 'AITS' });
+        break;
+      case 'STEP_BY_STEP_TEST':
+        navigation.navigate('Recommended', {
+          item: null,
+          tagName: 'STEP_BY_STEP_TEST',
+        });
         break;
     }
   };
