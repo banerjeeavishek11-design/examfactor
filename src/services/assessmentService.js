@@ -35,6 +35,7 @@ export const getAssessmentsByAssessmentIdAndProductId = async (
   token,
   assessmentIdAndProductId
 ) => {
+  console.log('assessmentIdAndProductId',assessmentIdAndProductId)
   return await api.post(
     `${studentService}/v1/my-assessments`,
     assessmentIdAndProductId,

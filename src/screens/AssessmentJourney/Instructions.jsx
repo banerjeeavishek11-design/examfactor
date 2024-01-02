@@ -61,7 +61,6 @@ const Instructions = ({ navigation }) => {
   const route = useRoute();
   const { assessmentId, assessmentName, productId, scholarShipName } =
     route.params;
-    console.log()
   const [isLoading, setIsLoading] = useState(true);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
 
