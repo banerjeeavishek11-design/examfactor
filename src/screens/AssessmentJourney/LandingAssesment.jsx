@@ -66,7 +66,7 @@ const LandingAssesment = () => {
     navigation.navigate('ProductPurchased');
   };
   const goToRecommendedScreen = (item) => {
-    navigation.navigate('Recommended', { item });
+    navigation.navigate('Recommended', { item, tagName: '' });
   };
 
   const goToCoinScreen = () => {
@@ -589,17 +589,17 @@ const LandingAssesment = () => {
                                         style={{
                                           width: 18,
                                           height: 18,
-                                          marginRight: "0%",
-                                          marginLeft: "4%",
+                                          marginRight: '0%',
+                                          marginLeft: '4%',
                                         }}
                                         source={Images.header.coin}
-                                        resizeMode="contain"
+                                        resizeMode='contain'
                                       />
                                       <View style={styles.overlay} />
                                       <Text
                                         style={[
                                           styles.text,
-                                          { left: 3, color: "#FEE98D" },
+                                          { left: 3, color: '#FEE98D' },
                                         ]}
                                       >
                                         {Math.floor(ele?.totalPrice)}
@@ -615,7 +615,7 @@ const LandingAssesment = () => {
                                         // left: 10,
                                       }}
                                       source={Images.header.coin}
-                                      resizeMode="contain"
+                                      resizeMode='contain'
                                     />
                                     <Text
                                       style={[
