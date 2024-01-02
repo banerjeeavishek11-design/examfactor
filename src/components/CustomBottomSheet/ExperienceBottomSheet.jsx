@@ -54,7 +54,7 @@ const ExperienceBottomSheet = (props) => {
     type,
     totalTime,
     timeSpentForEachQuestion,
-    scholarShipName,
+    scholarShipTestName,
     subjectId,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
@@ -110,7 +110,7 @@ const ExperienceBottomSheet = (props) => {
           navigation.replace("FinishTestSuccess", {
             totalTime,
             timeSpentForEachQuestion,
-            scholarShipName,
+            scholarShipTestName,
           });
         } else {
           navigation.replace("ChapterWiseFinish", { subjectId });

@@ -47,3 +47,5 @@ export { default as ApiScreen } from './Report/ApiScreen';
 export { default as CouponsScreen } from './PaymentJourney/CouponsScreen';
 export { default as PaymentCompleted } from './PaymentJourney/PaymentCompleted';
 export { default as PaymentGateway } from './PaymentJourney/PaymentGateway';
+export { default as ScholarShipTestInstruction } from './ScholarShipTest/ScholarShipTestInstructionScreen';
+export { default as ScholarShipTestResult } from './ScholarShipTest/ScholarShipTestResultScreen';

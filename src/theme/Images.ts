@@ -151,5 +151,11 @@ export default function ({}: ThemeVariables) {
       couponDiscount: require('./assets/images/discount_icon.png'),
       paymentFailed: require('./assets/images/payment_failed.png'),
     },
+    scholarShipTest:{
+      scholarshipInstruction:require('./assets/images/scholarshipInstruction.png'),
+      estimitedTime:require('./assets/images/estimitedTime.png'),
+      type:require('./assets/images/type.png'),
+      description:require('./assets/images/description.png')
+    }
   };
 }

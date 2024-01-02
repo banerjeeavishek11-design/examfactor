@@ -106,7 +106,6 @@ const SidebarUnAuthed = (props) => {
     getMyProfile(accessToken)
       .then((res) => {
         setprofile(res.data);
-        console.log("profile details", res.data);
       })
       .catch((error) => {
         console.log("errorfromprofile", error);
@@ -134,8 +133,6 @@ const SidebarUnAuthed = (props) => {
       );
       setProductsPurchased(purchasedProduct.data);
       setProductList(purchasedProductDetails.data.content);
-      console.log("purchased product", purchasedProduct.data);
-      console.log("purchased product details", purchasedProductDetails.data);
     } catch (error) {
       console.log("product list error", error);
       if (error.response.status === 401 || error.code === "invalid_grant") {
@@ -228,20 +225,17 @@ const SidebarUnAuthed = (props) => {
         Authorization: `Bearer ${accessToken}`,
         Host: host,
       });
-      console.log("pdf invoice", pdfData);
       const filePath = `${dirToSave}/${uniqueFilename}`;
       if (Platform.OS === "ios") {
         await RNFetchBlob.fs.mv(pdfData.path(), filePath);
         await RNFetchBlob.fs.writeFile(filePath, pdfData.data, "base64");
         RNFetchBlob.ios.previewDocument(filePath);
       }
-      console.log("saved in ", pdfData.path());
       Toast.show({
         type: "success",
         text1: "Invoice downloaded",
         position: "bottom",
       });
-      console.log("PDF downloaded successfully");
     } catch (error) {
       console.log("Error from download invoice", error);
       Toast.show({
@@ -276,12 +270,10 @@ const SidebarUnAuthed = (props) => {
   const logOut = async () => {
     try {
       const idToken = await AsyncStorage.getItem("idToken");
-      console.log("idTokenfromlogout", idToken);
       const result = await logout(config, {
         idToken: idToken,
         postLogoutRedirectUrl: "examfactor://home",
       });
-      console.log("logout result", result);
       webengage.user.logout();
       await AsyncStorage.removeItem("accessToken");
       await AsyncStorage.removeItem("refreshToken");

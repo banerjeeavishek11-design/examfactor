@@ -27,7 +27,7 @@ const FinishTestSuccess = () => {
   const { height, width } = useWindowDimensions();
   const [isLoading, setIsLoading] = useState(true);
   const navigation = useNavigation();
-  const { totalTime, timeSpentForEachQuestion, scholarShipName } =
+  const { totalTime, timeSpentForEachQuestion, scholarShipTestName } =
     useRoute().params;
   const dispatch = useDispatch();
 
@@ -41,16 +41,16 @@ const FinishTestSuccess = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
-console.log('getSubmittedData',getSubmittedData)
+  console.log("getSubmittedData", getSubmittedData);
 
   const goToReportScreen = async () => {
-    if (totalTime && timeSpentForEachQuestion) {
+    if (totalTime && timeSpentForEachQuestion && !scholarShipTestName) {
       navigation.navigate("ReportScreen", {
         totalTime,
         timeSpentForEachQuestion,
-      });   
+      });
     } else {
-      navigation.navigate("ReportScreen");
+      navigation.navigate("ScholarShipTestResult");
     }
   };
 
@@ -79,7 +79,7 @@ console.log('getSubmittedData',getSubmittedData)
                 { width: "60%", marginTop: "5%" },
               ]}
             >
-              {scholarShipName === "Scholarship Test" ? (
+              {scholarShipTestName ? (
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
@@ -269,8 +269,8 @@ console.log('getSubmittedData',getSubmittedData)
                     width: width / 2 - 30,
                   },
                 ]}
-                onPress={() =>
-                  navigation.navigate("HomeTab")
+                onPress={
+                  () => navigation.navigate("HomeTab")
                   // navigation.reset({
                   //   index: 0,
                   //   routes: [{ name: "HomeTab" }],

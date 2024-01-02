@@ -59,11 +59,9 @@ const windowWidth = Dimensions.get("window").width;
 const Instructions = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
   const route = useRoute();
-  const { assessmentId, assessmentName, productId, scholarShipName } =
-    route.params;
+  const { assessmentId, assessmentName, productId } = route.params;
   const [isLoading, setIsLoading] = useState(true);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
-
 
   useEffect(() => {
     getAssessmentInstructionById();
@@ -95,7 +93,7 @@ const Instructions = ({ navigation }) => {
         }
       });
   };
-  
+
   const goToAssessmentScreen = async (assessmentIdAndProductId) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     const { assessmentId, productId } = assessmentIdAndProductId;
@@ -114,7 +112,6 @@ const Instructions = ({ navigation }) => {
         assessmentDetails: res?.data,
         assessmentId,
         productId,
-        scholarShipName,
         assessmentName,
         getIdFromInstruction: res?.data?.id,
       });
@@ -176,27 +173,16 @@ const Instructions = ({ navigation }) => {
                 </View>
               </TouchableOpacity>
             </View>
-            {scholarShipName === "Scholarship Test" ? (
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white, marginTop: "3%" },
-                ]}
-              >
-                {scholarShipName}
-              </Text>
-            ) : (
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
-                {assessmentName}
-              </Text>
-            )}
+            <Text
+              style={[
+                Fonts.fontSizeExtraSmall,
+                Fonts.fontWeightLarge,
+                { color: Colors.white },
+              ]}
+            >
+              {assessmentName}
+            </Text>
+
             <Text
               style={[
                 Fonts.fontSizeTiny,
@@ -261,28 +247,15 @@ const Instructions = ({ navigation }) => {
               }
             >
               {/* <PrimaryGradient styleProp={[styles.enrollBtn, Layout.alignItemsCenter, Layout.justifyContentCenter,]}> */}
-              {scholarShipName === "Scholarship Test" ? (
-                <Text
-                  style={[
-                    Fonts.fontSizeRegular,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText },
-                  ]}
-                >
-                  START JOURNEY
-                </Text>
-              ) : (
-                <Text
-                  style={[
-                    Fonts.fontSizeRegular,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText },
-                  ]}
-                >
-                  START TEST
-                </Text>
-              )}
-
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.homeScreenSmallBtnText },
+                ]}
+              >
+                START TEST
+              </Text>
               {/* </PrimaryGradient> */}
             </TouchableOpacity>
           </View>

@@ -37,7 +37,6 @@ const Loginscreen = () => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-  console.log('selectedGoalsfromLogin', selectedGoals);
   const [isChecked, setIsChecked] = useState(true);
   const [loginMode, setLoginMode] = useState('UserName and Password');
   const [isLoading, setIsLoading] = useState(false);
@@ -61,12 +60,10 @@ const Loginscreen = () => {
     setIsLoading(true);
     try {
       const result = await authorize(config);
-      console.log('login result', result);
       await AsyncStorage.setItem('refreshToken', result.refreshToken);
       await AsyncStorage.setItem('accessToken', result.accessToken);
       await AsyncStorage.setItem('idToken', result.idToken)
         .then(() => {
-          console.log('Login token stored successfully.', result.accessToken);
           if (selectedGoals.length > 0 && selectedGoals[0].categoryId) {
             // navigation.reset({
             //   index: 0,
@@ -86,7 +83,6 @@ const Loginscreen = () => {
       Alert.alert('Login Error', error.message);
     } finally {
       setIsLoading(false);
-      console.log('Authorization process completed');
     }
   };
 
@@ -97,8 +93,7 @@ const Loginscreen = () => {
         accessToken
       );
       const studentId = selectedGoalsByStudent.data.studentId;
-      await AsyncStorage.setItem('studentId', studentId);
-      console.log('studentId stored in AsyncStorage:', selectedGoalsByStudent);
+      await AsyncStorage.setItem('studentId',);
       await analytics().setUserId(studentId);
       await analytics().logEvent('login', {
         user: studentId,

@@ -1,0 +1,381 @@
+import {
+  StyleSheet,
+  Text,
+  View,
+  ActivityIndicator,
+  TouchableOpacity,
+  Image,
+} from "react-native";
+import React, { useEffect, useState } from "react";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useNavigation } from "@react-navigation/native";
+import { useRoute } from "@react-navigation/native";
+import { PrimaryGradient } from "../../components";
+import { ScrollView } from "react-native-gesture-handler";
+import { getScholarShipTestInstructionDetails } from "../../services/studentService";
+import { getAssessmentsByAssessmentIdAndProductId } from "../../services/assessmentService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  notifyMessage,
+  notifyWarningMessage,
+} from "../../utils/error-toast-API";
+
+const ScholarShipTestInstructionScreen = () => {
+  const { Layout, Images, Fonts } = useTheme();
+  const navigation = useNavigation();
+  const route = useRoute();
+  const { subjectId, subjectName } = route.params;
+  console.log('subjectId',subjectId)
+  const [isLoading, setIsLoading] = useState(false);
+  const [assessmentInstruction, setAssessmentInstruction] = useState([]);
+
+  useEffect(() => {
+    getInstructionsDetails();
+  }, []);
+
+  const getInstructionsDetails = async () => {
+    let queryParams = {
+      subjectId: subjectId,
+      state: "PUBLISHED",
+    };
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    getScholarShipTestInstructionDetails(accessToken, queryParams)
+      .then((res) => {
+        console.log("res From ScholarShip", res.data.assessment);
+        setAssessmentInstruction(res.data.assessment);
+      })
+      .catch((error) => {
+        console.log("error From Scholarship Instruction", error);
+        if (error.code === "invalid_grant") {
+          console.log("assessmentsErr", error, error.code);
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
+        } else {
+          notifyMessage(
+            "Something went wrong while fetching Scholarship Instruction details"
+          );
+        }
+        console.log("errorFromFetchInstructionsDetails", error);
+      });
+  };
+
+  const goToAssessmentScreen = async (assessmentIdAndProductId) => {
+    console.log('assessmentIdAndProductId',assessmentIdAndProductId)
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    const { assessmentId, productId } = assessmentIdAndProductId;
+    try {
+      const apiParams = productId ? assessmentIdAndProductId : { assessmentId };
+      const res = await getAssessmentsByAssessmentIdAndProductId(
+        accessToken,
+        apiParams
+      );
+      console.log("resFromAssesmentFromScholarship", res.data);
+      navigation.replace("CountdownScreen", {
+        assessmentDetails: res?.data,
+        assessmentId,
+        productId,
+        scholarShipTestName:assessmentInstruction?.assessmentName,
+        getIdFromInstruction: res?.data?.id,
+      });
+    } catch (error) {
+      console.log("error From Scholarship Test", error);
+      if (error.code === "invalid_grant") {
+        console.log("assessmentsErr", error, error.code);
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
+      } else {
+        notifyMessage(
+          "Something went wrong while fetching Scholarship Test details"
+        );
+      }
+      console.log("errorFromFetchTestDetails", error);
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      {isLoading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
+        </View>
+      ) : (
+        <View style={[Layout.paddingForFullScreen]}>
+          <View
+            style={[
+              Layout.rowHCenter,
+              Layout.justifyContentBetween,
+              Layout.display,
+            ]}
+          >
+            <TouchableOpacity onPress={() => navigation.navigate("HomeTab")}>
+              <View
+                style={[
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  { display: "flex" },
+                ]}
+              >
+                <Image
+                  style={{
+                    width: 7,
+                    height: 11,
+                    top: -1,
+                    tintColor: Colors.streakTextColor,
+                  }}
+                  source={Images.header.backArrow}
+                  resizeMode={"contain"}
+                />
+                <Text
+                  style={[
+                    Fonts.fontSizeExtraSmall,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.streakTextColor, marginLeft: "7%" },
+                  ]}
+                >
+                  Back
+                </Text>
+              </View>
+            </TouchableOpacity>
+          </View>
+          {/* <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingBottom: "10%" }}
+          > */}
+          <View>
+            <Image
+              style={{
+                width: "100%",
+                height: 300,
+                top: "3%",
+              }}
+              source={Images.scholarShipTest.scholarshipInstruction}
+              resizeMode={"contain"}
+            />
+          </View>
+          <View style={{ marginTop: "5%" }}>
+            <Text
+              style={[
+                Fonts.fontSizeExtraRegular,
+                Fonts.fontWeightLarge,
+                { color: Colors.white },
+              ]}
+            >
+              Scholarship Test of{" "}
+              <Text style={{ color: Colors.buttonBackgroundColor }}>
+                {subjectName}
+              </Text>
+            </Text>
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                {
+                  color: Colors.white,
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              GENERAL INSTRUCTIONS
+            </Text>
+          </View>
+          <View
+            style={[
+              Layout.paddingForCard,
+              {
+                backgroundColor: Colors.CardBackgroundColor,
+                borderRadius: 14,
+                top: "1%",
+                height: "auto",
+              },
+            ]}
+          >
+            {/* <View>
+              <HTMLView
+                value={assessmentInstruction}
+                stylesheet={customStyles}
+              />
+            </View> */}
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightSmall,
+                { color: Colors.white },
+              ]}
+            >
+              Read the instruction carefully before attempting the questions.
+            </Text>
+            <View style={[Layout.rowHCenter, { marginTop: "2%" }]}>
+              <Image
+                style={{
+                  width: 48,
+                  height: 48,
+                }}
+                source={Images.scholarShipTest.estimitedTime}
+                resizeMode={"contain"}
+              />
+              <View style={{ left: "30%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Estimated Time
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  {assessmentInstruction?.totalTime} minutes
+                </Text>
+              </View>
+            </View>
+
+            <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
+              <Image
+                style={{
+                  width: 48,
+                  height: 48,
+                }}
+                source={Images.scholarShipTest.type}
+                resizeMode={"contain"}
+              />
+              <View style={{ left: "30%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Type
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Multiple Choice Questions
+                </Text>
+              </View>
+            </View>
+
+            <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
+              <Image
+                style={{
+                  width: 48,
+                  height: 48,
+                  bottom: "4%",
+                }}
+                source={Images.scholarShipTest.description}
+                resizeMode={"contain"}
+              />
+              <View style={{ left: "20%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Description
+                </Text>
+                <View style={{ width: "90%", marginTop: "2%" }}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeRegular,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    Practice your stronger and weaker areas
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+
+          {/* </ScrollView> */}
+          <View style={[styles.footerContainer]}>
+            <TouchableOpacity
+              style={[
+                styles.enrollBtn,
+                Layout.alignItemsCenter,
+                Layout.justifyContentCenter,
+                { backgroundColor: Colors.buttonBackgroundColor },
+                // { width: windowWidth - 32 },
+              ]}
+              onPress={() =>
+                goToAssessmentScreen({
+                  assessmentId: assessmentInstruction?.id,
+                  productId: "",
+                })
+              }
+            >
+              {/* <PrimaryGradient styleProp={[]}> */}
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.homeScreenSmallBtnText },
+                ]}
+              >
+                START TEST
+              </Text>
+              {/* </PrimaryGradient> */}
+            </TouchableOpacity>
+          </View>
+        </View>
+      )}
+    </View>
+  );
+};
+
+export default ScholarShipTestInstructionScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.screenBackgroundColor,
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  enrollBtn: {
+    width: "100%",
+    height: 48,
+    borderRadius: 10,
+  },
+  footerContainer: {
+    top: "1%",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingTop: "3%",
+    paddingBottom: "3%",
+    backgroundColor: Colors.screenBackgroundColor,
+  },
+});

@@ -52,7 +52,7 @@ const Assessment = (props) => {
     assessmentId,
     assessmentName,
     productId,
-    scholarShipName,
+    scholarShipTestName,
     getIdFromInstruction,
   } = route.params;
   const [selected, setSelected] = useState(null);
@@ -345,6 +345,11 @@ const Assessment = (props) => {
         AsyncStorage.setItem("assessmentSubmitData", JSON.stringify(res.data));
         setFinishAssessmentBottomSheet(false);
         setIsLoading(false);
+        // if (scholarShipTestName) {
+        //   setRateUsBottomsheet(false);
+        // } else {
+        //   setRateUsBottomsheet(true);
+        // }
         setRateUsBottomsheet(true);
         allSectionAnswers = [];
         setIsTestSubmitted(true);
@@ -367,7 +372,6 @@ const Assessment = (props) => {
 
   const openFinishBottomSheet = () => {
     setFinishAssessmentBottomSheet(true);
-    console.log("click");
   };
 
   return (
@@ -435,7 +439,7 @@ const Assessment = (props) => {
             </View>
           </View>
 
-          {scholarShipName === "Scholarship Test" ? (
+          {scholarShipTestName ? (
             <Text
               style={[
                 Fonts.fontSizeExtraSmall,
@@ -450,7 +454,7 @@ const Assessment = (props) => {
                 },
               ]}
             >
-              {scholarShipName}
+              {scholarShipTestName}
             </Text>
           ) : (
             <Text
@@ -804,7 +808,7 @@ const Assessment = (props) => {
           type={"ASSESSMENT"}
           totalTime={totalTime}
           timeSpentForEachQuestion={timeSpentForEachQuestion}
-          scholarShipName={scholarShipName}
+          scholarShipTestName={scholarShipTestName}
         />
         <QuestionGridBottomSheet
           questionGridBottomSheet={questionGridBottomSheet}
@@ -814,7 +818,7 @@ const Assessment = (props) => {
           getSectionIndex={getSectionIndex}
           openFrom={"assessment"}
           assessmentInstruction={assessmentInstruction}
-          scholarShipName={scholarShipName}
+          scholarShipTestName={scholarShipTestName}
         />
         <BookmarkAndReportBottomSheet
           bookmarkAndReportbottomSheet={bookmarkAndReportbottomSheet}
@@ -853,10 +857,10 @@ const Assessment = (props) => {
                 paddingRight: "2%",
                 paddingBottom: "2%",
                 height:
-                  scholarShipName === "Scholarship Test" ? "auto" : "auto",
+                  scholarShipTestName === "Scholarship Test" ? "auto" : "auto",
               }}
             >
-              {scholarShipName === "Scholarship Test" ? null : (
+              {scholarShipTestName === "Scholarship Test" ? null : (
                 <View style={[Layout.row, Layout.justifyContentBetween]}>
                   <TouchableOpacity
                     style={[

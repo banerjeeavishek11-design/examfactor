@@ -41,7 +41,6 @@ api.interceptors.response.use(
         const result = await refresh(config, {
           refreshToken,
         });
-        console.log('new token issued', result);
         await AsyncStorage.setItem('refreshToken', result.refreshToken);
         await AsyncStorage.setItem('accessToken', result.accessToken);
         // Retry the original request with the new token

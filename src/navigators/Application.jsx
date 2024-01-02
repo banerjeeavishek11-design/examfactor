@@ -47,6 +47,8 @@ import {
   SupportScreen,
   Coinhistory,
   TestimonialScreen,
+  ScholarShipTestInstruction,
+  ScholarShipTestResult,
 } from '../screens';
 import { useTheme } from '../hooks';
 import MainNavigator from './Main';
@@ -171,6 +173,22 @@ const ApplicationNavigator = (props) => {
           <Stack.Screen
             name='TestimonialScreen'
             component={TestimonialScreen}
+            options={{
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+          <Stack.Screen
+            name='ScholarShipTestInstruction'
+            component={ScholarShipTestInstruction}
+            options={{
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+          <Stack.Screen
+            name='ScholarShipTestResult'
+            component={ScholarShipTestResult}
             options={{
               drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },

@@ -12,7 +12,7 @@ const CountdownModal = ({ navigation }) => {
     assessmentDetails,
     assessmentId,
     productId,
-    scholarShipName,
+    scholarShipTestName,
     assessmentName,
     getIdFromInstruction,
   } = route.params;
@@ -35,7 +35,7 @@ const CountdownModal = ({ navigation }) => {
         assessmentDetails,
         assessmentId,
         productId,
-        scholarShipName,
+        scholarShipTestName,
         assessmentName,
         getIdFromInstruction,
       });

@@ -16,6 +16,7 @@ export { default as MakepaymentBottomSheet } from './CustomBottomSheet/MakePayme
 export { default as CoinHistoryBottomSheet } from './CustomBottomSheet/CoinHistoryBottomSheet';
 export { default as PracticeTestRefreshBottomSheet } from './CustomBottomSheet/PracticeTestRefreshBottomSheet';
 export { default as AutoProfileBottomSheet } from './CustomBottomSheet/AutoProfileBottomSheet';
+export { default as ScholarShipTestAllSubjectBottomSheet } from './CustomBottomSheet/ScholarShipTestAllSubjectBottomSheet';
 export { default as Circularprogressbar } from './CircularProgressBar/Circularprogressbar';
 export { default as CurrentChapterWiseStepper } from './Stepper/CurrentChapterWiseStepper';
 export { default as UnitProgressChapterStepper } from './Stepper/UnitProgressChapterStepper';
