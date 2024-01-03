@@ -93,7 +93,7 @@ const Loginscreen = () => {
         accessToken
       );
       const studentId = selectedGoalsByStudent.data.studentId;
-      await AsyncStorage.setItem('studentId',);
+      await AsyncStorage.setItem('studentId',studentId);
       await analytics().setUserId(studentId);
       await analytics().logEvent('login', {
         user: studentId,
