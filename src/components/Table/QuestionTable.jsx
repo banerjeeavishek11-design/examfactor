@@ -1,12 +1,29 @@
-import { StyleSheet, Text, View } from "react-native";
-import React, { useEffect } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
+import { StyleSheet, Text, View } from 'react-native';
+import React, { useEffect } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import MathJax from '../mathJax/MathJax';
+
+const mmlOptions = {
+  styles: {
+    '#formula': {
+      color: 'white',
+      'font-size': '12',
+      'font-family': 'Poppins-SemiBold',
+    },
+  },
+  jax: ['input/MathML'],
+};
+const mathjaxStyles = {
+  mathjaxContainer: {
+    backgroundColor: 'transparent',
+  },
+};
 
 const QuestionTable = ({ content }) => {
   const { Layout, Fonts } = useTheme();
   useEffect(() => {
-    console.log("table content", content);
+    console.log('table content', content);
   }, [content]);
 
   const titleStyle = [
@@ -25,8 +42,21 @@ const QuestionTable = ({ content }) => {
     },
   ];
 
-  const handleTableRowArray = (cellContent) => {
-    return cellContent.map((val) => val.data).join("");
+  const handleTableContent = (cellContent, isRow) => {
+    const completeContent = cellContent.map((val) => val.data).join('');
+    const mathMLRegex = /<math(?:[^>]*?)>([\s\S]*?)<\/math>/i;
+    if (mathMLRegex.test(completeContent)) {
+      return (
+        <MathJax
+          mathJaxOptions={mmlOptions}
+          html={completeContent}
+          style={[mathjaxStyles.mathjaxContainer]}
+        />
+      );
+    } else {
+      if (isRow) return <Text style={rowTextStyle}>{completeContent}</Text>;
+      else return <Text style={titleStyle}>{completeContent}</Text>;
+    }
   };
 
   return (
@@ -38,28 +68,24 @@ const QuestionTable = ({ content }) => {
             Layout.autoHeight,
             {
               borderRadius: 14,
-              overflow: "hidden",
+              overflow: 'hidden',
             },
           ]}
         >
           {/* Table header */}
           <View
             style={{
-              flexDirection: "row",
+              flexDirection: 'row',
 
               backgroundColor: Colors.CardBackgroundColor,
             }}
           >
             <View style={[styles.tableHeader]}>
-              <Text style={[titleStyle]}>
-                {content.tbHeaders[0].contents[0].data}
-              </Text>
+              {handleTableContent(content.tbHeaders[0].contents, false)}
             </View>
-            <View style={{ borderRightWidth: 1, borderColor: "black" }} />
+            <View style={{ borderRightWidth: 1, borderColor: 'black' }} />
             <View style={[styles.tableHeader]}>
-              <Text style={titleStyle}>
-                {content.tbHeaders[1].contents[0].data}
-              </Text>
+              {handleTableContent(content.tbHeaders[1].contents, false)}
             </View>
           </View>
           {/* Table Rows */}
@@ -68,7 +94,7 @@ const QuestionTable = ({ content }) => {
               <View
                 key={row.tableCells[0].cellContents[0].data}
                 style={{
-                  flexDirection: "row",
+                  flexDirection: 'row',
                   paddingHorizontal: 10,
                   borderColor: Colors.textGray,
                   backgroundColor:
@@ -78,15 +104,11 @@ const QuestionTable = ({ content }) => {
                 }}
               >
                 <View style={[styles.tableRow]}>
-                  <Text style={rowTextStyle}>
-                    {handleTableRowArray(row.tableCells[0].cellContents)}
-                  </Text>
+                  {handleTableContent(row.tableCells[0].cellContents, true)}
                 </View>
-                <View style={{ borderRightWidth: 1, borderColor: "black" }} />
+                <View style={{ borderRightWidth: 1, borderColor: 'black' }} />
                 <View style={[styles.tableRow, { paddingLeft: 10 }]}>
-                  <Text style={rowTextStyle}>
-                    {handleTableRowArray(row.tableCells[1].cellContents)}
-                  </Text>
+                  {handleTableContent(row.tableCells[1].cellContents, true)}
                 </View>
               </View>
             );
@@ -101,13 +123,13 @@ export default QuestionTable;
 
 const styles = StyleSheet.create({
   tableHeader: {
-    width: "50%",
+    width: '50%',
     marginRight: 10,
     paddingHorizontal: 10,
     paddingVertical: 12,
   },
   tableRow: {
-    width: "50%",
+    width: '50%',
     marginRight: 10,
     paddingVertical: 12,
   },
