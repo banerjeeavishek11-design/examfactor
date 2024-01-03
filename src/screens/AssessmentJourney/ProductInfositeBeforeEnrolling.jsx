@@ -723,57 +723,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
-            {/* <View style={[Layout.rowHCenter]}>
-              <View style={[Layout.rowHCenter, {}]}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    {
-                      color: "#FEE98D",
-                      marginLeft: "2%",
-                      marginRight: "4%",
-                      top: 1,
-                      // textDecorationLine: 'line-through',
-                    },
-                  ]}
-                >
-                  {Math.floor(productInfo?.totalPrice)}
-                </Text>
-                <Image
-                  style={{ width: 14, height: 14, left: 2 }}
-                  source={Images.header.coin}
-                  resizeMode={"contain"}
-                />
-              </View>
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  {
-                    color: Colors.white,
-                    opacity: Opacity.opacity,
-                    marginRight: "2%",
-                    marginLeft: "2%",
-                  },
-                ]}
-              >
-                or
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  {
-                    color: Colors.white,
-                    marginRight: "3%",
-                  },
-                ]}
-              >
-                ₹ {Math.floor(productInfo?.totalPriceAfterDiscount)}
-              </Text>
-            </View> */}
-
             <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
               {productInfo?.totalPriceAfterDiscount !=
               productInfo?.totalPrice ? (
@@ -859,6 +808,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               </PrimaryGradient>
             </TouchableOpacity>
           </View>
+          
           <AllSubjectBottomSheet
             setAllSubjectBottomSheetVisible={setAllSubjectBottomSheetVisible}
             allSubjectBottomSheetVisible={allSubjectBottomSheetVisible}
