@@ -26,7 +26,7 @@ const ScholarShipTestInstructionScreen = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const { subjectId, subjectName } = route.params;
-  console.log('subjectId',subjectId)
+  console.log("subjectId", subjectId);
   const [isLoading, setIsLoading] = useState(false);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
 
@@ -65,7 +65,7 @@ const ScholarShipTestInstructionScreen = () => {
   };
 
   const goToAssessmentScreen = async (assessmentIdAndProductId) => {
-    console.log('assessmentIdAndProductId',assessmentIdAndProductId)
+    console.log("assessmentIdAndProductId", assessmentIdAndProductId);
     const accessToken = await AsyncStorage.getItem("accessToken");
     const { assessmentId, productId } = assessmentIdAndProductId;
     try {
@@ -79,7 +79,7 @@ const ScholarShipTestInstructionScreen = () => {
         assessmentDetails: res?.data,
         assessmentId,
         productId,
-        scholarShipTestName:assessmentInstruction?.assessmentName,
+        scholarShipTestName: assessmentInstruction?.assessmentName,
         getIdFromInstruction: res?.data?.id,
       });
     } catch (error) {
@@ -149,156 +149,87 @@ const ScholarShipTestInstructionScreen = () => {
               </View>
             </TouchableOpacity>
           </View>
-          {/* <ScrollView
+          <ScrollView
+            contentContainerStyle={styles.scrollViewContent}
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: "10%" }}
-          > */}
-          <View>
-            <Image
-              style={{
-                width: "100%",
-                height: 300,
-                top: "3%",
-              }}
-              source={Images.scholarShipTest.scholarshipInstruction}
-              resizeMode={"contain"}
-            />
-          </View>
-          <View style={{ marginTop: "5%" }}>
-            <Text
-              style={[
-                Fonts.fontSizeExtraRegular,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              Scholarship Test of{" "}
-              <Text style={{ color: Colors.buttonBackgroundColor }}>
-                {subjectName}
+          >
+            <View>
+              <Image
+                style={{
+                  width: "100%",
+                  height: 300,
+                  top: "3%",
+                }}
+                source={Images.scholarShipTest.scholarshipInstruction}
+                resizeMode={"contain"}
+              />
+            </View>
+            <View style={{ marginTop: "5%" }}>
+              <Text
+                style={[
+                  Fonts.fontSizeExtraRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
+                ]}
+              >
+                Scholarship Test of{" "}
+                <Text style={{ color: Colors.buttonBackgroundColor }}>
+                  {subjectName}
+                </Text>
               </Text>
-            </Text>
-            <Text
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  {
+                    color: Colors.white,
+                    opacity: Opacity.opacity,
+                  },
+                ]}
+              >
+                GENERAL INSTRUCTIONS
+              </Text>
+            </View>
+
+            <View
               style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
+                Layout.paddingForCard,
                 {
-                  color: Colors.white,
-                  opacity: Opacity.opacity,
+                  backgroundColor: Colors.CardBackgroundColor,
+                  borderRadius: 14,
+                  top: "1%",
+                  height: "auto",
                 },
               ]}
             >
-              GENERAL INSTRUCTIONS
-            </Text>
-          </View>
-          <View
-            style={[
-              Layout.paddingForCard,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                borderRadius: 14,
-                top: "1%",
-                height: "auto",
-              },
-            ]}
-          >
-            {/* <View>
-              <HTMLView
-                value={assessmentInstruction}
-                stylesheet={customStyles}
-              />
-            </View> */}
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
-              ]}
-            >
-              Read the instruction carefully before attempting the questions.
-            </Text>
-            <View style={[Layout.rowHCenter, { marginTop: "2%" }]}>
-              <Image
-                style={{
-                  width: 48,
-                  height: 48,
-                }}
-                source={Images.scholarShipTest.estimitedTime}
-                resizeMode={"contain"}
-              />
-              <View style={{ left: "30%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Estimated Time
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeRegular,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  {assessmentInstruction?.totalTime} minutes
-                </Text>
-              </View>
-            </View>
-
-            <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
-              <Image
-                style={{
-                  width: 48,
-                  height: 48,
-                }}
-                source={Images.scholarShipTest.type}
-                resizeMode={"contain"}
-              />
-              <View style={{ left: "30%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Type
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeRegular,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Multiple Choice Questions
-                </Text>
-              </View>
-            </View>
-
-            <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
-              <Image
-                style={{
-                  width: 48,
-                  height: 48,
-                  bottom: "4%",
-                }}
-                source={Images.scholarShipTest.description}
-                resizeMode={"contain"}
-              />
-              <View style={{ left: "20%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white, opacity: Opacity.opacity },
-                  ]}
-                >
-                  Description
-                </Text>
-                <View style={{ width: "90%", marginTop: "2%" }}>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white },
+                ]}
+              >
+                Read the instruction carefully before attempting the questions.
+              </Text>
+              <View style={[Layout.rowHCenter, { marginTop: "2%" }]}>
+                <Image
+                  style={{
+                    width: 48,
+                    height: 48,
+                  }}
+                  source={Images.scholarShipTest.estimitedTime}
+                  resizeMode={"contain"}
+                />
+                <View style={{ left: "30%" }}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Estimated Time
+                  </Text>
                   <Text
                     style={[
                       Fonts.fontSizeRegular,
@@ -306,45 +237,106 @@ const ScholarShipTestInstructionScreen = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    Practice your stronger and weaker areas
+                    {assessmentInstruction?.totalTime} minutes
                   </Text>
                 </View>
               </View>
-            </View>
-          </View>
 
-          {/* </ScrollView> */}
-          <View style={[styles.footerContainer]}>
-            <TouchableOpacity
-              style={[
-                styles.enrollBtn,
-                Layout.alignItemsCenter,
-                Layout.justifyContentCenter,
-                { backgroundColor: Colors.buttonBackgroundColor },
-                // { width: windowWidth - 32 },
-              ]}
-              onPress={() =>
-                goToAssessmentScreen({
-                  assessmentId: assessmentInstruction?.id,
-                  productId: "",
-                })
-              }
-            >
-              {/* <PrimaryGradient styleProp={[]}> */}
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.homeScreenSmallBtnText },
-                ]}
-              >
-                START TEST
-              </Text>
-              {/* </PrimaryGradient> */}
-            </TouchableOpacity>
-          </View>
+              <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
+                <Image
+                  style={{
+                    width: 48,
+                    height: 48,
+                  }}
+                  source={Images.scholarShipTest.type}
+                  resizeMode={"contain"}
+                />
+                <View style={{ left: "30%" }}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Type
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeRegular,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    Multiple Choice Questions
+                  </Text>
+                </View>
+              </View>
+
+              <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
+                <Image
+                  style={{
+                    width: 48,
+                    height: 48,
+                    bottom: "4%",
+                  }}
+                  source={Images.scholarShipTest.description}
+                  resizeMode={"contain"}
+                />
+                <View style={{ left: "20%" }}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    Description
+                  </Text>
+                  <View style={{ width: "90%", marginTop: "2%" }}>
+                    <Text
+                      style={[
+                        Fonts.fontSizeRegular,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      Practice your stronger and weaker areas
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            </View>
+          </ScrollView>
         </View>
       )}
+      <View style={styles.footerContainer}>
+        <TouchableOpacity
+          style={[
+            styles.enrollBtn,
+            Layout.alignItemsCenter,
+            Layout.justifyContentCenter,
+            { backgroundColor: Colors.buttonBackgroundColor },
+            // { width: windowWidth - 32 },
+          ]}
+          onPress={() =>
+            goToAssessmentScreen({
+              assessmentId: assessmentInstruction?.id,
+              productId: "",
+            })
+          }
+        >
+          <Text
+            style={[
+              Fonts.fontSizeRegular,
+              Fonts.fontWeightLarge,
+              { color: Colors.homeScreenSmallBtnText },
+            ]}
+          >
+            START TEST
+          </Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 };
@@ -362,20 +354,19 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
+  scrollViewContent: {
+    flexGrow: 1,
+    paddingBottom:'10%'
+  },
   enrollBtn: {
     width: "100%",
     height: 48,
     borderRadius: 10,
   },
   footerContainer: {
-    top: "1%",
+    position: "absolute",
     bottom: 0,
-    left: 0,
-    right: 0,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingTop: "3%",
-    paddingBottom: "3%",
-    backgroundColor: Colors.screenBackgroundColor,
+    width: "100%",
+    paddingBottom:3
   },
 });
