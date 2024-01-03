@@ -27,6 +27,7 @@ import WebEngage from 'react-native-webengage';
 import { Linking } from 'react-native';
 import analytics from '@react-native-firebase/analytics';
 import { config } from '../../utils/auth.config';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 var webengage = new WebEngage();
 
@@ -62,26 +63,22 @@ const Loginscreen = () => {
       const result = await authorize(config);
       await AsyncStorage.setItem('refreshToken', result.refreshToken);
       await AsyncStorage.setItem('accessToken', result.accessToken);
-      await AsyncStorage.setItem('idToken', result.idToken)
-        .then(() => {
-          if (selectedGoals.length > 0 && selectedGoals[0].categoryId) {
-            // navigation.reset({
-            //   index: 0,
-            //   routes: [{ name: "AuthorizecStack" }],
-            // });
-            getStudentSelectedGoal();
-          } else {
-            getStudentSelectedGoal();
-          }
-        })
-        .catch((error) => {
-          console.log('Error storing login token: ', error);
-          Alert.alert('Login Error', error.message);
-        });
+      await AsyncStorage.setItem('idToken', result.idToken);
+      // .then(() => {
+      //   if (selectedGoals.length > 0 && selectedGoals[0].categoryId) {
+      // navigation.reset({
+      //   index: 0,
+      //   routes: [{ name: "AuthorizecStack" }],
+      // });
+      //     getStudentSelectedGoal();
+      //   } else {
+      //     getStudentSelectedGoal();
+      //   }
+      // })
+      getStudentSelectedGoal();
     } catch (error) {
       console.log('Authorization error:', error);
-      Alert.alert('Login Error', error.message);
-    } finally {
+      notifyMessage(error.message);
       setIsLoading(false);
     }
   };
@@ -93,7 +90,7 @@ const Loginscreen = () => {
         accessToken
       );
       const studentId = selectedGoalsByStudent.data.studentId;
-      await AsyncStorage.setItem('studentId',studentId);
+      await AsyncStorage.setItem('studentId', studentId);
       await analytics().setUserId(studentId);
       await analytics().logEvent('login', {
         user: studentId,
@@ -124,8 +121,11 @@ const Loginscreen = () => {
           routes: [{ name: 'Category' }],
         });
       }
+      setIsLoading(false);
     } catch (error) {
       console.log('consolefromCategoryforselectedgoal', error);
+      notifyMessage(error.message);
+      setIsLoading(false);
     }
   };
 
