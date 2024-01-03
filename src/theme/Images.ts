@@ -155,7 +155,9 @@ export default function ({}: ThemeVariables) {
       scholarshipInstruction:require('./assets/images/scholarshipInstruction.png'),
       estimitedTime:require('./assets/images/estimitedTime.png'),
       type:require('./assets/images/type.png'),
-      description:require('./assets/images/description.png')
+      description:require('./assets/images/description.png'),
+      trophy:require('./assets/images/trophy.png'),
+      scholarsshipVector:require('./assets/images/scholarshipVector.png')
     }
   };
 }

@@ -31,7 +31,11 @@ const BookmarkedQuestions = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const { subjectCodeForGetBookmarkData,allBookmarkedQuestionsDetails,getBookmarkQuestions } = route.params;
+  const {
+    subjectCodeForGetBookmarkData,
+    allBookmarkedQuestionsDetails,
+    getBookmarkQuestions,
+  } = route.params;
   const [
     bookmarkQuestionsFilterBottomsheetVisible,
     setBookmarkQuestionsFilterBottomsheetVisible,
@@ -40,6 +44,7 @@ const BookmarkedQuestions = () => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [scrollViewHeight, setScrollViewHeight] = useState(0);
   const [isLastQuestion, setIsLastQuestion] = useState(false);
+  const [isFirstQuestion, setIsFirstQuestion] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   // const [bookmarkedQuestionCountAfterRemove,setBookmarkedQuestionCountAfterRemove] = useState()
   // const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] =
@@ -55,6 +60,7 @@ const BookmarkedQuestions = () => {
   }, []);
 
   useEffect(() => {
+    setIsFirstQuestion(currentQuestionIndex === 0);
     setIsLastQuestion(
       currentQuestionIndex >= allBookmarkedQuestionsDetails.length - 1
     );
@@ -95,8 +101,8 @@ const BookmarkedQuestions = () => {
     setScrollViewHeight(height);
   };
 
-  const removeFromBookmark = async(questionId) => {
-    setIsLoading(true)
+  const removeFromBookmark = async (questionId) => {
+    setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     Alert.alert(
       "Remove Question From Bookamrk",
@@ -105,7 +111,7 @@ const BookmarkedQuestions = () => {
         {
           text: "No",
           onPress: () => {
-            setIsLoading(false); 
+            setIsLoading(false);
             console.log("Canceled");
           },
           style: "cancel",
@@ -113,9 +119,9 @@ const BookmarkedQuestions = () => {
         {
           text: "Yes",
           onPress: async () => {
-            await removeBookmarksQuestions(accessToken,questionId)
+            await removeBookmarksQuestions(accessToken, questionId)
               .then((res) => {
-                getBookmarkQuestions()
+                getBookmarkQuestions();
                 console.log(res);
               })
               .catch((error) => {
@@ -191,6 +197,8 @@ const BookmarkedQuestions = () => {
     }
     return questionparts;
   };
+
+  console.log("allBookmarkedQuestionsDetails", allBookmarkedQuestionsDetails);
 
   const goToNextQuestion = () => {
     if (currentQuestionIndex < allBookmarkedQuestionsDetails.length - 1) {
@@ -320,9 +328,9 @@ const BookmarkedQuestions = () => {
                 <View style={{ width: "100%", height: "auto" }}>
                   {allBookmarkedQuestionsDetails &&
                     questionContent &&
-                    questionContent?.map((qcon, index) => (
+                    questionContent?.map((qcon) => (
                       <View
-                        key={index}
+                        key={qcon}
                         onLayout={(event) => handleContentLayout(event)}
                       >
                         {qcon.startsWith("https:") ? (
@@ -334,6 +342,7 @@ const BookmarkedQuestions = () => {
                               borderRadius: 12,
                               backgroundColor: "white",
                               padding: 3,
+                              resizeMode:'contain'
                             }}
                           />
                         ) : (
@@ -349,7 +358,6 @@ const BookmarkedQuestions = () => {
                     allBookmarkedQuestionsDetails[
                       currentQuestionIndex
                     ]?.question?.answerChoices?.map((item, index) => {
-                      // console.log("item", item);
                       const id =
                         item.id +
                         allBookmarkedQuestionsDetails[currentQuestionIndex]
@@ -442,7 +450,7 @@ const BookmarkedQuestions = () => {
                       ?.question.solution &&
                       questionsSolutions &&
                       questionsSolutions.map((qcon, index) => (
-                        <View key={index}>
+                        <View key={qcon}>
                           {qcon.startsWith("https:") ? (
                             <Image
                               source={{ uri: qcon }}
@@ -452,6 +460,7 @@ const BookmarkedQuestions = () => {
                                 borderRadius: 12,
                                 backgroundColor: "white",
                                 padding: 3,
+                                resizeMode:'contain'
                               }}
                             />
                           ) : (
@@ -496,9 +505,11 @@ const BookmarkedQuestions = () => {
                     Layout.justifyContentCenter,
                     {
                       backgroundColor: Colors.buttonBackgroundColor,
+                      opacity: isFirstQuestion ? 0.5 : 1,
                     },
                   ]}
                   onPress={goToPreviousQuestion}
+                  disabled={isFirstQuestion}
                 >
                   <Text
                     style={[

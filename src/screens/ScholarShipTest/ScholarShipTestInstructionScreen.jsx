@@ -67,7 +67,6 @@ const ScholarShipTestInstructionScreen = () => {
   };
 
   const goToAssessmentScreen = async (assessmentIdAndProductId) => {
-    console.log('assessmentIdAndProductId', assessmentIdAndProductId);
     const accessToken = await AsyncStorage.getItem('accessToken');
     const { assessmentId, productId } = assessmentIdAndProductId;
     try {
@@ -313,7 +312,7 @@ const ScholarShipTestInstructionScreen = () => {
         </View>
       )}
       {isLoading ? null : (
-        <View style={styles.footerContainer}>
+        <View style={[styles.footerContainer,Layout.paddingForFullScreen]}>
           <TouchableOpacity
             style={[
               styles.enrollBtn,
@@ -371,6 +370,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     width: '100%',
-    paddingBottom: 3,
+    // paddingBottom: 3,
   },
 });

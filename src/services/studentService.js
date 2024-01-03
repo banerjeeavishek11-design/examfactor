@@ -104,3 +104,18 @@ export const getScholarShipTestInstructionDetails = async (
     },
   });
 };
+
+
+export const getScholarShipTestResult = async (
+  token,
+  queryParams
+) => {
+  return await api.get(`${studentService}/v1/my-available-scholarship-test`, {
+    params: queryParams,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  });
+};

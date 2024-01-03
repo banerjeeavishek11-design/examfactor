@@ -345,12 +345,16 @@ const Assessment = (props) => {
         AsyncStorage.setItem("assessmentSubmitData", JSON.stringify(res.data));
         setFinishAssessmentBottomSheet(false);
         setIsLoading(false);
-        // if (scholarShipTestName) {
-        //   setRateUsBottomsheet(false);
-        // } else {
-        //   setRateUsBottomsheet(true);
-        // }
-        setRateUsBottomsheet(true);
+        if (scholarShipTestName) {
+          setRateUsBottomsheet(false);
+          navigation.replace("FinishTestSuccess", {
+            totalTime,
+            timeSpentForEachQuestion,
+            scholarShipTestName,
+          });
+        } else {
+          setRateUsBottomsheet(true);
+        }
         allSectionAnswers = [];
         setIsTestSubmitted(true);
       } catch (error) {
@@ -808,7 +812,6 @@ const Assessment = (props) => {
           type={"ASSESSMENT"}
           totalTime={totalTime}
           timeSpentForEachQuestion={timeSpentForEachQuestion}
-          scholarShipTestName={scholarShipTestName}
         />
         <QuestionGridBottomSheet
           questionGridBottomSheet={questionGridBottomSheet}

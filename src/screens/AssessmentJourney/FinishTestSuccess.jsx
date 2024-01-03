@@ -49,7 +49,8 @@ const FinishTestSuccess = () => {
         totalTime,
         timeSpentForEachQuestion,
       });
-    } else {
+    }
+    else {
       navigation.navigate("ScholarShipTestResult");
     }
   };
@@ -79,40 +80,27 @@ const FinishTestSuccess = () => {
                 { width: "60%", marginTop: "5%" },
               ]}
             >
-              {scholarShipTestName ? (
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    Layout.textAlignCenter,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Scholarship Test submitted successfully!
-                </Text>
-              ) : (
-                <Text
-                  style={[
-                    Fonts.fontSizeExtraSmall,
-                    Fonts.fontWeightLarge,
-                    Layout.textAlignCenter,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Test submitted successfully!
-                </Text>
-              )}
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  Layout.textAlignCenter,
+                  { color: Colors.white },
+                ]}
+              >
+                Success
+              </Text>
 
-              {/* <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                Layout.textAlignCenter,
-                { color: Colors.white, opacity: Opacity.opacity },
-              ]}
-            >
-              Your assessment has been submitted successfully
-            </Text> */}
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightSmall,
+                  Layout.textAlignCenter,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                Your test has been submitted successfully!
+              </Text>
             </View>
           </View>
           <View
@@ -213,12 +201,12 @@ const FinishTestSuccess = () => {
               </Text>
             </View>
           </View>
-          {/* <View style={{ alignItems: "center" }}>
+          <View style={{ alignItems: "center" }}>
           <View
             style={[Layout.row, Layout.alignItemsCenter, { marginTop: "5%" }]}
           >
             <Image
-              style={{ width: 16, height: 16, top: -1 }}
+              style={{ width: 20, height: 20, top: -1 }}
               source={Images.header.coin}
               resizeMode={"contain"}
             />
@@ -235,9 +223,9 @@ const FinishTestSuccess = () => {
               50 coins earned{" "}
             </Text>
           </View>
-        </View> */}
+        </View>
 
-          {/* <View style={[Layout.alignItemsCenter]}>
+          <View style={[Layout.alignItemsCenter]}>
             <View
               style={[
                 Layout.alignItemsCenter,
@@ -256,7 +244,7 @@ const FinishTestSuccess = () => {
                 submission.{" "}
               </Text>
             </View>
-          </View> */}
+          </View>
           <View style={{ flex: 1, justifyContent: "flex-end" }}>
             <View
               style={[Layout.rowVCenter, { justifyContent: "space-between" }]}
