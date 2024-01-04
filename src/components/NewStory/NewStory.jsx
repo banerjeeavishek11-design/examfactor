@@ -85,7 +85,7 @@ const NewStory = ({ refresh }) => {
     } catch (error) {
       console.log('story list error', error);
       setLoader(false);
-      if (error.response.status === 401 || error.code === 'invalid_grant') {
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
           routes: [{ name: 'Login' }],
@@ -96,8 +96,11 @@ const NewStory = ({ refresh }) => {
     }
   };
 
-  const updatedStory = story.map(item => ({ ...item, seen: seenStories.has(item.story_id) }));
-// console.log("updatedStory",updatedStory)
+  const updatedStory = story.map((item) => ({
+    ...item,
+    seen: seenStories.has(item.story_id),
+  }));
+  // console.log("updatedStory",updatedStory)
 
   const modifyStoryData = (data) => {
     const types = Array.from(new Set(data.map((val) => val.type)));
@@ -142,14 +145,13 @@ const NewStory = ({ refresh }) => {
       } else {
         setAllStoriesSeen(false);
       }
-  
+
       // Save seen stories to AsyncStorage when a story is seen
       AsyncStorage.setItem('seenStories', JSON.stringify([...prevSet]));
-  
+
       return prevSet;
     });
   };
-  
 
   return (
     <View>

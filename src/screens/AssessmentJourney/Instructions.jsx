@@ -7,45 +7,45 @@ import {
   Dimensions,
   ActivityIndicator,
   Alert,
-} from "react-native";
-import React, { useEffect, useState } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useRoute } from "@react-navigation/native";
-import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
-import { useSelector } from "react-redux";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Badge, Provider } from "react-native-paper";
-import { Assessment } from "../../components";
-import HTMLView from "react-native-htmlview";
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useRoute } from '@react-navigation/native';
+import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
+import { useSelector } from 'react-redux';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Badge, Provider } from 'react-native-paper';
+import { Assessment } from '../../components';
+import HTMLView from 'react-native-htmlview';
 import {
   getAssessmentsByAssessmentId,
   getAssessmentsByAssessmentIdAndProductId,
-} from "../../services/assessmentService";
+} from '../../services/assessmentService';
 import {
   notifyMessage,
   notifyWarningMessage,
-} from "../../utils/error-toast-API";
-import { userActivity } from "../../utils/userActivity";
+} from '../../utils/error-toast-API';
+import { userActivity } from '../../utils/userActivity';
 
 const customStyles = {
   p: {
     // Add your custom styles for the span tag here
     fontSize: 12,
-    fontWeight: "400",
-    color: "white",
-    marginTop: "2%",
-    textAlign: "left",
+    fontWeight: '400',
+    color: 'white',
+    marginTop: '2%',
+    textAlign: 'left',
     // marginTop: 0,
   },
   li: {
-    color: "white",
+    color: 'white',
   },
   ul: {
-    color: "white",
+    color: 'white',
   },
   ol: {
-    color: "white",
+    color: 'white',
   },
   'img[src="https://lh4.googleusercontent.com/OqmT1i0fdOvt0sBMdhW3N6FpI_FRY-4RZSaEycgInNgw-ASoArpxpdHdStkXmHFFOuyEBCJyqd6JqVMaBpmDFO7-CHxvCO24o43HLV8mEH0kujUDnJu4X06MLK056WgWtunCJmPM9EAuPPtNmiTXMKY"]':
     {
@@ -54,7 +54,7 @@ const customStyles = {
     },
 };
 
-const windowWidth = Dimensions.get("window").width;
+const windowWidth = Dimensions.get('window').width;
 
 const Instructions = ({ navigation }) => {
   const { Layout, Images, Fonts } = useTheme();
@@ -71,34 +71,34 @@ const Instructions = ({ navigation }) => {
 
   const getAssessmentInstructionById = async () => {
     let queryParams = {
-      mode: "INSTRUCTION",
+      mode: 'INSTRUCTION',
     };
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
       .then((res) => {
         setAssessmentInstruction(res.data.instructions);
         setIsLoading(false);
       })
       .catch((error) => {
-        console.log("assessmentInstruction", error);
-        if (error.response.status === 401 || error.code === "invalid_grant") {
+        console.log('assessmentInstruction', error);
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage("Something went wrong while fetching instruction");
+          notifyMessage('Something went wrong while fetching instruction');
         }
       });
   };
 
   const goToAssessmentScreen = async (assessmentIdAndProductId) => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     const { assessmentId, productId } = assessmentIdAndProductId;
     if (!assessmentId) {
-      console.error("Assessment ID is missing.");
+      console.error('Assessment ID is missing.');
       return;
     }
     try {
@@ -107,8 +107,8 @@ const Instructions = ({ navigation }) => {
         accessToken,
         apiParams
       );
-      console.log("res", res.data);
-      navigation.replace("CountdownScreen", {
+      console.log('res', res.data);
+      navigation.replace('CountdownScreen', {
         assessmentDetails: res?.data,
         assessmentId,
         productId,
@@ -116,21 +116,21 @@ const Instructions = ({ navigation }) => {
         getIdFromInstruction: res?.data?.id,
       });
     } catch (error) {
-      if (error.response.status === 400) {
-        notifyWarningMessage("Assessment already submitted");
+      if (error?.response?.status === 400) {
+        notifyWarningMessage('Assessment already submitted');
       }
-      console.error("Error from Instruction", error);
+      console.error('Error from Instruction', error);
     }
   };
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-      <View style={[{ display: "flex", flex: 1 }]}>
+      <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
+      <View style={[{ display: 'flex', flex: 1 }]}>
         {isLoading ? (
           <View style={styles.loader}>
             <ActivityIndicator
-              size="large"
+              size='large'
               color={Colors.buttonBackgroundColor}
             />
           </View>
@@ -148,7 +148,7 @@ const Instructions = ({ navigation }) => {
                   style={[
                     Layout.row,
                     Layout.alignItemsCenter,
-                    { display: "flex" },
+                    { display: 'flex' },
                   ]}
                 >
                   <Image
@@ -159,13 +159,13 @@ const Instructions = ({ navigation }) => {
                       tintColor: Colors.streakTextColor,
                     }}
                     source={Images.header.backArrow}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
                   <Text
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: "7%" },
+                      { color: Colors.streakTextColor, marginLeft: '7%' },
                     ]}
                   >
                     Back
@@ -189,7 +189,7 @@ const Instructions = ({ navigation }) => {
                 Fonts.fontWeightLarge,
                 {
                   color: Colors.white,
-                  marginTop: "5%",
+                  marginTop: '5%',
                   opacity: Opacity.opacity,
                 },
               ]}
@@ -203,15 +203,15 @@ const Instructions = ({ navigation }) => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 12,
-                  maxHeight: "80%",
-                  height: "auto",
-                  marginTop: "3%",
+                  maxHeight: '80%',
+                  height: 'auto',
+                  marginTop: '3%',
                   paddingTop: 0,
                 },
               ]}
             >
               <ScrollView showsVerticalScrollIndicator={false}>
-                <View style={{ marginLeft: "2%" }}>
+                <View style={{ marginLeft: '2%' }}>
                   <HTMLView
                     value={assessmentInstruction}
                     stylesheet={customStyles}
@@ -224,7 +224,7 @@ const Instructions = ({ navigation }) => {
         {isLoading ? (
           <View style={styles.loader}>
             <ActivityIndicator
-              size="large"
+              size='large'
               color={Colors.buttonBackgroundColor}
             />
             {/* <Text style={styles.indicatorText}>Loading purchased product details...</Text> */}
@@ -273,10 +273,10 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.screenBackgroundColor,
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   enrollBtn: {
     // width: '100%',
@@ -284,45 +284,45 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   footerContainer: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingLeft: "4%",
-    paddingRight: "4%",
-    paddingBottom: "3%",
-    paddingTop: "3%",
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingLeft: '4%',
+    paddingRight: '4%',
+    paddingBottom: '3%',
+    paddingTop: '3%',
     backgroundColor: Colors.screenBackgroundColor,
   },
   gradientBackground: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     borderRadius: 10,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
   icon: {
     width: 38,
     height: 38,
-    marginTop: "-12%",
+    marginTop: '-12%',
   },
   badge: {
-    backgroundColor: "#E53777",
+    backgroundColor: '#E53777',
     borderRadius: 12,
     minWidth: 20,
     paddingVertical: 2,
     paddingHorizontal: 6,
-    justifyContent: "center",
-    alignItems: "center",
-    top: "-1%",
+    justifyContent: 'center',
+    alignItems: 'center',
+    top: '-1%',
     zIndex: 5,
-    position: "relative",
+    position: 'relative',
   },
   badgeText: {
     fontSize: 12,
-    fontWeight: "600",
-    color: "white",
+    fontWeight: '600',
+    color: 'white',
   },
 });

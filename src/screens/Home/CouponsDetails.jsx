@@ -1,15 +1,15 @@
-import { StyleSheet, Text, View, Image, ActivityIndicator } from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useEffect, useState } from "react";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useRoute, useNavigation } from "@react-navigation/native";
-import { ScrollView } from "react-native-gesture-handler";
-import { subjectType } from "./SubjectDetails";
-import { getCouponByCouponCode } from "../../services/couponService";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import LinearGradient from "react-native-linear-gradient";
-import { notifyMessage } from "../../utils/error-toast-API";
+import { StyleSheet, Text, View, Image, ActivityIndicator } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import React, { useEffect, useState } from 'react';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useRoute, useNavigation } from '@react-navigation/native';
+import { ScrollView } from 'react-native-gesture-handler';
+import { subjectType } from './SubjectDetails';
+import { getCouponByCouponCode } from '../../services/couponService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import LinearGradient from 'react-native-linear-gradient';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const CouponsDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -34,23 +34,23 @@ const CouponsDetails = () => {
   };
 
   const getCouponByCode = async () => {
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await getCouponByCouponCode(accessToken, couponCode)
       .then((res) => {
         setShowCouponDetails(res.data);
         setIsLoading(false);
       })
       .catch((error) => {
-        console.log("coupon details error", error);
-        if (error.response.status === 401 || error.code === "invalid_grant") {
+        console.log('coupon details error', error);
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage("Something went wrong while fetching coupons");
+          notifyMessage('Something went wrong while fetching coupons');
         }
       });
   };
@@ -60,19 +60,19 @@ const CouponsDetails = () => {
       {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size="large"
+            size='large'
             color={Colors.buttonBackgroundColor}
           />
         </View>
       ) : (
         <View style={{ flex: 1 }}>
-          <View style={[Layout.paddingForFullScreen, { paddingBottom: "1%" }]}>
+          <View style={[Layout.paddingForFullScreen, { paddingBottom: '1%' }]}>
             <View
               style={[
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { display: "flex" },
+                { display: 'flex' },
               ]}
             >
               <TouchableOpacity onPress={backToHomeScreen}>
@@ -80,19 +80,19 @@ const CouponsDetails = () => {
                   style={[
                     Layout.row,
                     Layout.alignItemsCenter,
-                    { display: "flex" },
+                    { display: 'flex' },
                   ]}
                 >
                   <Image
-                    style={{ width: 7, height: 11, top: "-1%" }}
+                    style={{ width: 7, height: 11, top: '-1%' }}
                     source={Images.header.backArrow}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
                   <Text
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: "10%" },
+                      { color: Colors.streakTextColor, marginLeft: '10%' },
                     ]}
                   >
                     {showCouponDetails.code}
@@ -106,7 +106,7 @@ const CouponsDetails = () => {
               <LinearGradient
                 start={{ x: 0.0, y: 0 }}
                 end={{ x: 1, y: 1 }}
-                colors={["#FF575F", "#D63BB3", "#954BCF"]}
+                colors={['#FF575F', '#D63BB3', '#954BCF']}
                 style={styles.offersCard}
               >
                 <View
@@ -117,10 +117,10 @@ const CouponsDetails = () => {
                   ]}
                 >
                   <Image
-                    source={require("../../theme/assets/images/percentage.png")}
+                    source={require('../../theme/assets/images/percentage.png')}
                     style={{ width: 20, height: 20 }}
                   />
-                  <View style={{ width: "85%" }}>
+                  <View style={{ width: '85%' }}>
                     <View
                       style={[
                         Layout.display,
@@ -138,11 +138,11 @@ const CouponsDetails = () => {
                         {showCouponDetails.code}
                       </Text>
                       <Image
-                        source={require("../../theme/assets/images/copy.png")}
+                        source={require('../../theme/assets/images/copy.png')}
                         style={{ width: 20, height: 20 }}
                       />
                     </View>
-                    <View style={{ width: "85%", marginTop: "2%" }}>
+                    <View style={{ width: '85%', marginTop: '2%' }}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -151,7 +151,7 @@ const CouponsDetails = () => {
                         ]}
                       >
                         Get {showCouponDetails.discountValue?.discountValue}% on
-                        total payable bill up to Rs.{" "}
+                        total payable bill up to Rs.{' '}
                         {showCouponDetails.discountValue?.minimumCartValue}
                       </Text>
                     </View>
@@ -169,7 +169,7 @@ const CouponsDetails = () => {
                         Layout.justifyContentBetween,
                       ]}
                     >
-                      <View style={{ width: "60%" }}>
+                      <View style={{ width: '60%' }}>
                         <Text
                           style={[
                             Fonts.fontSizeTiny,
@@ -183,7 +183,7 @@ const CouponsDetails = () => {
                           style={[
                             Fonts.fontSizeSmall,
                             Fonts.fontWeightSmall,
-                            { color: Colors.streakTextColor, marginTop: "5%" },
+                            { color: Colors.streakTextColor, marginTop: '5%' },
                           ]}
                         >
                           {item.duration}
@@ -193,13 +193,13 @@ const CouponsDetails = () => {
                             Layout.display,
                             Layout.row,
                             Layout.alignItemsCenter,
-                            { marginTop: "5%" },
+                            { marginTop: '5%' },
                           ]}
                         >
                           <Image
-                            style={{ width: 14, height: 14, marginRight: "5%" }}
+                            style={{ width: 14, height: 14, marginRight: '5%' }}
                             source={Images.header.coin}
-                            resizeMode={"contain"}
+                            resizeMode={'contain'}
                           />
                           <Text
                             style={[
@@ -207,8 +207,8 @@ const CouponsDetails = () => {
                               Fonts.fontWeightLarge,
                               {
                                 color: Colors.coinTextColor,
-                                marginRight: "4%",
-                                marginLeft: "-2%",
+                                marginRight: '4%',
+                                marginLeft: '-2%',
                               },
                             ]}
                           >
@@ -218,7 +218,7 @@ const CouponsDetails = () => {
                             style={[
                               Fonts.fontSizeTiny,
                               Fonts.fontWeightLarge,
-                              { color: Colors.white, marginRight: "4%" },
+                              { color: Colors.white, marginRight: '4%' },
                             ]}
                           >
                             or
@@ -229,7 +229,7 @@ const CouponsDetails = () => {
                               Fonts.fontWeightLarge,
                               {
                                 color: Colors.white,
-                                marginRight: "4%",
+                                marginRight: '4%',
                                 marginLeft: 0,
                               },
                             ]}
@@ -258,39 +258,39 @@ export default CouponsDetails;
 
 const styles = StyleSheet.create({
   offersCard: {
-    width: "100%",
+    width: '100%',
     height: 90,
     // backgroundColor: "#D63BB3",
     borderRadius: 16,
     marginHorizontal: 15,
     marginLeft: 0,
     // marginTop: '5%',
-    padding: "4%",
+    padding: '4%',
     elevation: 5,
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   card: {
-    backgroundColor: "#222230",
+    backgroundColor: '#222230',
     borderRadius: 16,
     marginLeft: 0,
     marginTop: 15,
-    width: "100%",
-    height: "auto",
-    padding: "4%",
+    width: '100%',
+    height: 'auto',
+    padding: '4%',
     borderWidth: 1,
     elevation: 2,
   },
   description: {
-    fontFamily: "Poppins-Regular",
-    marginTop: "3%",
+    fontFamily: 'Poppins-Regular',
+    marginTop: '3%',
     height: 90,
-    width: "60%",
-    flexWrap: "wrap",
+    width: '60%',
+    flexWrap: 'wrap',
   },
   image: {
     width: 76,
