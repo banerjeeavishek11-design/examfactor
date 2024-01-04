@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, AppState, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
+let interval;
+
 const Timer = ({
   totalDuration,
   goToFinishTestSuccessScreen,
@@ -9,6 +11,7 @@ const Timer = ({
 }) => {
   const [endTime, setEndTime] = useState(new Date());
   const [remainingTime, setRemainingTime] = useState(totalDuration * 60); // Convert minutes to seconds
+  // const [remainingTime, setRemainingTime] = useState(10);
   const navigation = useNavigation();
 
   const calculateRemainingTime = () => {
@@ -44,18 +47,22 @@ const Timer = ({
       return;
     }
 
-    const interval = setInterval(() => {
+    interval = setInterval(() => {
       calculateRemainingTime();
-
-      if (remainingTime <= 0) {
-        clearInterval(interval);
-        goToFinishTestSuccessScreen();
-      }
     }, 1000);
 
     setEndTime(new Date());
-    return () => clearInterval(interval);
+    return () => {
+      if (interval) clearInterval(interval);
+    };
   }, [navigation, isTestSubmitted]);
+
+  useEffect(() => {
+    if (remainingTime <= 0) {
+      if (interval) clearInterval(interval);
+      goToFinishTestSuccessScreen();
+    }
+  }, [remainingTime]);
 
   const formatTime = (time) => {
     return time < 10 ? `0${time}` : time;
