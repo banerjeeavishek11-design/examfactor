@@ -192,7 +192,7 @@ const ScholarShipTestResultScreen = () => {
                       {
                         backgroundColor: Colors.CardBackgroundColor,
                         borderRadius: 8,
-                        height: 180,
+                        height: 190,
                       },
                     ]}
                   >
@@ -202,7 +202,7 @@ const ScholarShipTestResultScreen = () => {
                         {
                           backgroundColor: "#09070E",
                           borderRadius: 8,
-                          height: 150,
+                          height: 160,
                         },
                       ]}
                     >
@@ -220,10 +220,10 @@ const ScholarShipTestResultScreen = () => {
                           <Text
                             style={[
                               Fonts.fontSizeRegular,
-                              Fonts.fontWeightSmall,
+                              Fonts.fontWeightLarge,
                               {
                                 color: Colors.white,
-                                width: "60%",
+                                width: "70%",
                                 marginTop: "4%",
                               },
                             ]}

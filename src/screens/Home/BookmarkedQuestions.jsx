@@ -332,6 +332,7 @@ const BookmarkedQuestions = () => {
                       <View
                         key={qcon}
                         onLayout={(event) => handleContentLayout(event)}
+                        pointerEvents='none'
                       >
                         {qcon.startsWith("https:") ? (
                           <Image
@@ -371,7 +372,7 @@ const BookmarkedQuestions = () => {
                       return (
                         <TouchableOpacity key={id} style={{ marginTop: "0%" }}>
                           <View style={choiceStyle} pointerEvents="none">
-                            <View style={[Layout.rowHCenter]}>
+                            <View style={[Layout.rowHCenter]} pointerEvents='none'>
                               <Text
                                 style={[
                                   Fonts.fontSizeTiny,

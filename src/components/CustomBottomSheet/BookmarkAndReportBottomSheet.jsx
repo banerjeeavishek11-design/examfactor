@@ -62,12 +62,12 @@ const BookmarkAndReportBottomSheet = (props) => {
 
   useEffect(() => {
     if (isBookmarked) {
-      setIsBookmarked(false);
+      // setIsBookmarked(false);
       Toast.show({
         type: 'success',
-        text1: 'Success',
-        text2: 'Question bookmarked',
-        position: 'bottom',
+        text1: '',
+        text2: 'Question Bookmarked',
+        position: 'top',
       });
     }
   }, [isBookmarked]);
@@ -77,16 +77,26 @@ const BookmarkAndReportBottomSheet = (props) => {
     const accessToken = await AsyncStorage.getItem('accessToken');
     await bookmarkIndividualQuestions(accessToken, quesId)
       .then((res) => {
-        console.log(res.data);
         setIsBookmarked(true);
+        setbookmarkAndReportBottomSheet(false);
         setTimeout(() => {
           setIsBookmarked(false);
-        }, 3000);
+        },1000);
+
       })
       .catch((error) => {
-        console.log('error', error);
+        if (error.code === "invalid_grant") {
+          console.log("Question Bookmarked", error, error.code);
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while Bookmarked Question");
+        }
       });
-    setbookmarkAndReportBottomSheet(false);
   };
 
   const openReportQuestionBottomSheet = () => {
@@ -222,6 +232,7 @@ const BookmarkAndReportBottomSheet = (props) => {
             </TouchableOpacity>
           </View>
         </View>
+        <Toast config={toastConfig} />
       </Modal>
       <AssessmentGeneralInstructions
         setAssessmentGeneralInstrucitionsBottomSheetVisible={
@@ -242,7 +253,6 @@ const BookmarkAndReportBottomSheet = (props) => {
         type={type}
         assessmentId={assessmentId}
       />
-      <Toast config={toastConfig} />
     </View>
   );
 };
