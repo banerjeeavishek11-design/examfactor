@@ -64,12 +64,13 @@ const PaynowAfterEnroll = () => {
   }, []);
 
   useEffect(() => {
-    const addOnTotal = addOn?.reduce((total, item) => {
-      if (item.selected) {
-        return total + item.price;
-      }
-      return total;
-    }, 0);
+    const addOnTotal =
+      addOn?.reduce((total, item) => {
+        if (item.selected) {
+          return total + item.price;
+        }
+        return total;
+      }, 0) ?? 0;
     let total = productInfo.totalPriceAfterDiscount + addOnTotal;
     if (selectedCoupon && couponDiscount) {
       const temp = total - couponDiscount;
