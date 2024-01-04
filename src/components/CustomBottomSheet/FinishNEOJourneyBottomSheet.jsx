@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Modal,
@@ -6,20 +6,20 @@ import {
   Text,
   ActivityIndicator,
   // TouchableOpacity,
-} from "react-native";
+} from 'react-native';
 import {
   TouchableOpacity,
   GestureHandlerRootView,
-} from "react-native-gesture-handler";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { Divider } from "react-native-paper";
-import { useNavigation } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { practiceById, verifyAnswer } from "../../services/practiceService";
-import { notifyMessage } from "../../utils/error-toast-API";
-import ExperienceBottomSheet from "./ExperienceBottomSheet";
+} from 'react-native-gesture-handler';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Divider } from 'react-native-paper';
+import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { practiceById, verifyAnswer } from '../../services/practiceService';
+import { notifyMessage } from '../../utils/error-toast-API';
+import ExperienceBottomSheet from './ExperienceBottomSheet';
 
 const ReferandearnBottomsheet = (props) => {
   const {
@@ -48,12 +48,12 @@ const ReferandearnBottomsheet = (props) => {
   // };
 
   useEffect(() => {
-    if (finishNEOJourneyBottomSheetVisible && status !== "COMPLETED")
+    if (finishNEOJourneyBottomSheetVisible && status !== 'COMPLETED')
       finishStats();
   }, [finishNEOJourneyBottomSheetVisible, status]);
 
   useEffect(() => {
-    if (status === "COMPLETED" && ansStats?.answered) setStats({ ...ansStats });
+    if (status === 'COMPLETED' && ansStats?.answered) setStats({ ...ansStats });
   }, [status, ansStats]);
 
   // const handleFinish = () => {
@@ -72,22 +72,22 @@ const ReferandearnBottomsheet = (props) => {
 
   const finishStats = async () => {
     setLoader(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       const res = await practiceById(accessToken, practiceId);
-      console.log("finish data", res.data);
+      console.log('finish data', res.data);
       setStats(res.data);
       setLoader(false);
     } catch (error) {
-      console.log("finish answer error", error);
-      if (error.response.status === 401 || error.code === "invalid_grant") {
+      console.log('finish answer error', error);
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
+        AsyncStorage.removeItem('accessToken');
         setLoader(false);
-        notifyMessage("Login required");
+        notifyMessage('Login required');
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();
@@ -97,26 +97,26 @@ const ReferandearnBottomsheet = (props) => {
 
   const finishPractice = async () => {
     setBtnLoader(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     try {
-      const res = await verifyAnswer(accessToken, practiceId, "finish", {
+      const res = await verifyAnswer(accessToken, practiceId, 'finish', {
         duration: 0,
       });
-      console.log("finished ", res.data);
+      console.log('finished ', res.data);
       // navigation.navigate("ChapterWiseFinish", { subjectId });
       setfinishNEOJourneyBottomSheetVisible(false);
       setRateUsBottomsheet(true);
       setBtnLoader(false);
     } catch (error) {
-      console.log("finished", error);
-      if (error.response.status === 401 || error.code === "invalid_grant") {
+      console.log('finished', error);
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
+        AsyncStorage.removeItem('accessToken');
         setBtnLoader(false);
-        notifyMessage("Login required");
+        notifyMessage('Login required');
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();
@@ -128,7 +128,7 @@ const ReferandearnBottomsheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={finishNEOJourneyBottomSheetVisible}
-        animationType="slide"
+        animationType='slide'
         transparent={true}
         // onRequestClose={closeBottomSheet}
       >
@@ -152,14 +152,14 @@ const ReferandearnBottomsheet = (props) => {
             {loader ? (
               <View
                 style={{
-                  width: "100%",
-                  justifyContent: "center",
-                  alignContent: "center",
-                  height: "40%",
+                  width: '100%',
+                  justifyContent: 'center',
+                  alignContent: 'center',
+                  height: '40%',
                 }}
               >
                 <ActivityIndicator
-                  size={"large"}
+                  size={'large'}
                   color={Colors.buttonBackgroundColor}
                 />
               </View>
@@ -170,10 +170,10 @@ const ReferandearnBottomsheet = (props) => {
                     style={styles.slideIndicator}
                     // onPress={handleSlideDown}
                   >
-                    <AntDesign name="minus" size={24} color="#2F2B3A" />
+                    <AntDesign name='minus' size={24} color='#2F2B3A' />
                   </TouchableOpacity>
                 </View>
-                <View style={{ marginTop: "5%" }}>
+                <View style={{ marginTop: '5%' }}>
                   <Text
                     style={[
                       Fonts.fontSizeRegular,
@@ -224,7 +224,7 @@ const ReferandearnBottomsheet = (props) => {
                     {
                       backgroundColor: Colors.CardBackgroundColor,
                       borderRadius: 14,
-                      marginTop: "5%",
+                      marginTop: '5%',
                     },
                   ]}
                 >
@@ -234,7 +234,7 @@ const ReferandearnBottomsheet = (props) => {
                       Layout.row,
                       Layout.justifyContentBetween,
                       Layout.alignItemsCenter,
-                      { marginTop: "4%" },
+                      { marginTop: '4%' },
                     ]}
                   >
                     <Text
@@ -256,14 +256,14 @@ const ReferandearnBottomsheet = (props) => {
                       {stats.answered}
                     </Text>
                   </View>
-                  <Divider style={{ marginTop: "4%" }} />
+                  <Divider style={{ marginTop: '4%' }} />
                   <View
                     style={[
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
                       Layout.alignItemsCenter,
-                      { marginTop: "4%" },
+                      { marginTop: '4%' },
                     ]}
                   >
                     <Text
@@ -285,14 +285,14 @@ const ReferandearnBottomsheet = (props) => {
                       {stats.correctCount}
                     </Text>
                   </View>
-                  <Divider style={{ marginTop: "4%" }} />
+                  <Divider style={{ marginTop: '4%' }} />
                   <View
                     style={[
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
                       Layout.alignItemsCenter,
-                      { marginTop: "4%" },
+                      { marginTop: '4%' },
                     ]}
                   >
                     <Text
@@ -321,7 +321,7 @@ const ReferandearnBottomsheet = (props) => {
                     Layout.alignItemsCenter,
                     Layout.justifyContentBetween,
                     Layout.fullWidth,
-                    { marginVertical: "10%", flex: 1, width: "50%" },
+                    { marginVertical: '10%', flex: 1, width: '50%' },
                   ]}
                 >
                   {/* {stats.reattemptedAllowed && (
@@ -358,7 +358,7 @@ const ReferandearnBottomsheet = (props) => {
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightRegular,
                         {
-                          marginLeft: "6%",
+                          marginLeft: '6%',
                           color: Colors.buttonBackgroundColor,
                         },
                       ]}
@@ -392,7 +392,7 @@ const ReferandearnBottomsheet = (props) => {
                         style={[
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightRegular,
-                          { marginLeft: "6%", color: Colors.black },
+                          { marginLeft: '6%', color: Colors.black },
                         ]}
                       >
                         Finish
@@ -409,7 +409,7 @@ const ReferandearnBottomsheet = (props) => {
         setRateUsBottomsheet={setRateUsBottomsheet}
         rateUsBottomSheet={rateUsBottomSheet}
         assessmentId={practiceId}
-        type={"PRACTICE"}
+        type={'PRACTICE'}
         subjectId={subjectId}
       />
     </View>
@@ -419,50 +419,50 @@ const ReferandearnBottomsheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
-    height: "auto",
+    height: 'auto',
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
-    paddingBottom: "10%",
+    paddingBottom: '10%',
     borderTopWidth: 2,
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "70%",
+    position: 'absolute',
+    top: '70%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
-    borderBottomColor: "white",
+    borderBottomColor: 'white',
   },
   previousAndNextBtn: {
     // flex: 1,
     height: 48,
     borderRadius: 9,
-    marginTop: "2%",
-    justifyContent: "center",
-    alignItems: "center",
-    flexDirection: "row",
+    marginTop: '2%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
   },
   // progresJourneyView: {
   //     marginTop: '8%',
@@ -510,52 +510,52 @@ const styles = StyleSheet.create({
   // },
 
   progresJourneyView: {
-    marginTop: "8%",
+    marginTop: '8%',
     borderWidth: 2,
     borderColor: Colors.earnAdisCountCOuponText,
     borderRadius: 16,
-    backgroundColor: "rgba(255, 171, 72, 0.2)",
-    position: "relative",
+    backgroundColor: 'rgba(255, 171, 72, 0.2)',
+    position: 'relative',
   },
   calloutArrow: {
     width: 0,
     height: 0,
-    backgroundColor: "transparent",
-    borderStyle: "solid",
+    backgroundColor: 'transparent',
+    borderStyle: 'solid',
     borderTopWidth: 10, // Change to 10
     borderRightWidth: 10,
     borderBottomWidth: 0, // Change to 0
     borderLeftWidth: 10,
-    borderTopColor: "#3E2906", // Change to '#3E2906'
-    borderRightColor: "transparent",
-    borderBottomColor: "transparent", // Change to 'transparent'
-    borderLeftColor: "transparent",
-    position: "absolute",
+    borderTopColor: '#3E2906', // Change to '#3E2906'
+    borderRightColor: 'transparent',
+    borderBottomColor: 'transparent', // Change to 'transparent'
+    borderLeftColor: 'transparent',
+    position: 'absolute',
     bottom: -10, // Change to negative value
-    left: "55%",
+    left: '55%',
     transform: [{ translateX: -5 }],
   },
   calloutArrow2: {
     width: 0,
     height: 0,
-    backgroundColor: "transparent",
-    borderStyle: "solid",
+    backgroundColor: 'transparent',
+    borderStyle: 'solid',
     borderTopWidth: 10,
     borderRightWidth: 10,
     borderBottomWidth: 0,
     borderLeftWidth: 10,
     borderTopColor: Colors.earnAdisCountCOuponText,
-    borderRightColor: "transparent",
-    borderBottomColor: "transparent",
-    borderLeftColor: "transparent",
-    position: "absolute",
+    borderRightColor: 'transparent',
+    borderBottomColor: 'transparent',
+    borderLeftColor: 'transparent',
+    position: 'absolute',
     bottom: -12, // Change to negative value
-    left: "55%",
+    left: '55%',
     transform: [{ translateX: -5 }],
   },
 
   calloutText: {
-    color: "white",
+    color: 'white',
     fontSize: 16,
   },
 });

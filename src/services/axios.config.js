@@ -34,7 +34,7 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
     console.log('token error', error);
-    if (error.response.status === 401 && !originalRequest.retry) {
+    if (error?.response?.status === 401 && !originalRequest.retry) {
       originalRequest.retry = true;
       try {
         const refreshToken = await AsyncStorage.getItem('refreshToken');

@@ -44,7 +44,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet }) => {
       })
       .catch(async (error) => {
         console.log('errorfromCoin', error);
-        if (error.response.status === 401 || error.code === 'invalid_grant') {
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
             routes: [{ name: 'Login' }],

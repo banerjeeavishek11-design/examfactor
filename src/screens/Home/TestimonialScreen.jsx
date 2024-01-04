@@ -7,28 +7,28 @@ import {
   Image,
   TouchableOpacity,
   ActivityIndicator,
-} from "react-native";
-import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import { useNavigation } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { testimonialList } from "../../services/testimonialService";
-import HTMLView from "react-native-htmlview";
-import { useTheme } from "../../hooks";
-import { Colors, Opacity } from "../../theme/Variables";
-import Icon from "react-native-vector-icons/FontAwesome";
-import RenderHTML from "react-native-render-html";
-import { notifyMessage } from "../../utils/error-toast-API";
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { testimonialList } from '../../services/testimonialService';
+import HTMLView from 'react-native-htmlview';
+import { useTheme } from '../../hooks';
+import { Colors, Opacity } from '../../theme/Variables';
+import Icon from 'react-native-vector-icons/FontAwesome';
+import RenderHTML from 'react-native-render-html';
+import { notifyMessage } from '../../utils/error-toast-API';
 
-const { width } = Dimensions.get("window");
+const { width } = Dimensions.get('window');
 const SPACING = 3;
 const ITEM_LENGTH = width * 0.92;
 const BORDER_RADIUS = 16;
 
-const filledStar = "star";
-const emptyStar = "star-o";
+const filledStar = 'star';
+const emptyStar = 'star-o';
 const starSize = 15;
-const starColor = "#FFAB48";
+const starColor = '#FFAB48';
 
 const TestimonialScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -43,7 +43,6 @@ const TestimonialScreen = () => {
   useEffect(() => {
     getCarouselList();
   }, [selectedGoals]);
-
 
   const renderStars = (rating) => {
     const stars = [];
@@ -72,7 +71,7 @@ const TestimonialScreen = () => {
 
   const getCarouselList = async () => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await testimonialList(accessToken, params)
       .then((res) => {
         setSubjecCarouselData(res.data.content);
@@ -80,15 +79,15 @@ const TestimonialScreen = () => {
       })
       .catch((error) => {
         console.log(error);
-        if (error.response.status === 401 || error.code === "invalid_grant") {
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
-          notifyMessage("Something went wrong while fetching testimonials");
+          notifyMessage('Something went wrong while fetching testimonials');
         }
         setIsLoading(false);
       });
@@ -96,18 +95,18 @@ const TestimonialScreen = () => {
 
   return (
     <View style={[Layout.container]}>
-      <View style={[Layout.paddingForFullScreen, { paddingBottom: "2%" }]}>
+      <View style={[Layout.paddingForFullScreen, { paddingBottom: '2%' }]}>
         <View
           style={[
             Layout.row,
             Layout.justifyContentBetween,
             Layout.alignItemsCenter,
-            { display: "flex", paddingBottom: "2%" },
+            { display: 'flex', paddingBottom: '2%' },
           ]}
         >
-          <TouchableOpacity onPress={() => navigation.navigate("HomeTab")}>
+          <TouchableOpacity onPress={() => navigation.navigate('HomeTab')}>
             <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
+              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
             >
               <Image
                 style={{
@@ -117,13 +116,13 @@ const TestimonialScreen = () => {
                   top: -1,
                 }}
                 source={Images.header.backArrow}
-                resizeMode={"contain"}
+                resizeMode={'contain'}
               />
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: "5%" },
+                  { color: Colors.streakTextColor, marginLeft: '5%' },
                 ]}
               >
                 TESTIMONIALS
@@ -135,7 +134,7 @@ const TestimonialScreen = () => {
           {isLoading ? (
             <View style={styles.loader}>
               <ActivityIndicator
-                size="large"
+                size='large'
                 color={Colors.buttonBackgroundColor}
               />
             </View>
@@ -146,9 +145,9 @@ const TestimonialScreen = () => {
           ) : (
             <FlatList
               data={subjectCarouselData}
-              contentContainerStyle={{ paddingBottom: "20%" }}
+              contentContainerStyle={{ paddingBottom: '20%' }}
               renderItem={({ item, index }) => {
-                result = item.summary?.replace(/(<([^>]+)>)/gi, "");
+                result = item.summary?.replace(/(<([^>]+)>)/gi, '');
                 const capitalizedTesimonialTypeName =
                   item?.testimonialType?.charAt(0).toUpperCase() +
                   item?.testimonialType?.slice(1).toLowerCase();
@@ -158,20 +157,20 @@ const TestimonialScreen = () => {
                       width: ITEM_LENGTH,
                       height: 200,
                       backgroundColor: Colors.CardBackgroundColor,
-                      justifyContent: "center",
+                      justifyContent: 'center',
                       borderRadius: BORDER_RADIUS,
-                      padding: "4%",
-                      paddingTop: "0%",
-                      marginTop: "4%",
-                      paddingBottom: "10%",
+                      padding: '4%',
+                      paddingTop: '0%',
+                      marginTop: '4%',
+                      paddingBottom: '10%',
                     }}
                   >
                     <View
                       style={[
                         {
-                          display: "flex",
-                          flexDirection: "row",
-                          alignItems: "center",
+                          display: 'flex',
+                          flexDirection: 'row',
+                          alignItems: 'center',
                         },
                       ]}
                     >
@@ -181,13 +180,13 @@ const TestimonialScreen = () => {
                           style={{ height: 56, width: 56, borderRadius: 100 }}
                         />
                       )}
-                      <View style={{ marginLeft: "3%" }}>
+                      <View style={{ marginLeft: '3%' }}>
                         <Text
                           style={[
                             {
-                              color: "white",
+                              color: 'white',
                               fontSize: 14,
-                              fontWeight: "700",
+                              fontWeight: '700',
                             },
                           ]}
                         >
@@ -196,8 +195,8 @@ const TestimonialScreen = () => {
                         <Text
                           style={[
                             {
-                              color: "#96A7AF",
-                              marginTop: "4%",
+                              color: '#96A7AF',
+                              marginTop: '4%',
                               fontSize: 12,
                               fontWeight: 400,
                             },
@@ -205,15 +204,15 @@ const TestimonialScreen = () => {
                         >
                           {capitalizedTesimonialTypeName}
                         </Text>
-                        <View style={{ flexDirection: "row", marginTop: "4%" }}>
+                        <View style={{ flexDirection: 'row', marginTop: '4%' }}>
                           {renderStars(item?.rating)}
                         </View>
                       </View>
                     </View>
                     <View
                       style={{
-                        width: "100%",
-                        marginTop: "3%",
+                        width: '100%',
+                        marginTop: '3%',
                       }}
                     >
                       <Text
@@ -247,15 +246,15 @@ export default TestimonialScreen;
 const styles = StyleSheet.create({
   htmlContent: {
     fontSize: 14,
-    fontWeight: "400",
-    color: "white",
-    fontFamily: "Poppins-Regular",
+    fontWeight: '400',
+    color: 'white',
+    fontFamily: 'Poppins-Regular',
     // width:'95%'
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

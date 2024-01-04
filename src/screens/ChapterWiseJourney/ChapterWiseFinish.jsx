@@ -5,24 +5,24 @@ import {
   Image,
   TouchableOpacity,
   ActivityIndicator,
-} from "react-native";
-import React, { useEffect, useState } from "react";
-import { useTheme } from "../../hooks";
-import { Colors, Opacity } from "../../theme/Variables";
-import { Progressbar, Concentrix } from "../../components";
-import { Divider } from "react-native-paper";
-import { ScrollView } from "react-native-gesture-handler";
-import { useNavigation, useRoute } from "@react-navigation/native";
-import { notifyMessage } from "../../utils/error-toast-API";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { summaryReport } from "../../services/practiceService";
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { useTheme } from '../../hooks';
+import { Colors, Opacity } from '../../theme/Variables';
+import { Progressbar, Concentrix } from '../../components';
+import { Divider } from 'react-native-paper';
+import { ScrollView } from 'react-native-gesture-handler';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { notifyMessage } from '../../utils/error-toast-API';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { summaryReport } from '../../services/practiceService';
 
 const ChapterWiseFinish = () => {
   const { Images, Fonts, Layout } = useTheme();
   const navigation = useNavigation();
   const { subjectId } = useRoute().params;
   const [scoreStats, setScoreStats] = useState({
-    subjectName: "",
+    subjectName: '',
     achievableScore: 0,
     completionPercentage: 0,
   });
@@ -30,8 +30,8 @@ const ChapterWiseFinish = () => {
   const [strong, setStrong] = useState(0);
   const [imageText, setImageText] = useState({
     image: Images.practiceJourney.practiceYellow,
-    title: "Keep working!",
-    subText: "You need to answer more questions to know your updated score",
+    title: 'Keep working!',
+    subText: 'You need to answer more questions to know your updated score',
     color: Colors.mocksSubTitleColor,
   });
   const [loading, setLoading] = useState(false);
@@ -42,11 +42,11 @@ const ChapterWiseFinish = () => {
 
   const summaryReportGenerate = async () => {
     setLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       const res = await summaryReport(accessToken);
 
-      console.log("practice summary ", res.data);
+      console.log('practice summary ', res.data);
       const subjectSummary = res.data.find(
         (val) => val.subjectCode === subjectId
       );
@@ -61,15 +61,15 @@ const ChapterWiseFinish = () => {
         setLoading(false);
       }
     } catch (error) {
-      console.log("practice summary", error);
-      if (error.response.status === 401 || error.code === "invalid_grant") {
+      console.log('practice summary', error);
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
+        AsyncStorage.removeItem('accessToken');
         setLoading(false);
-        notifyMessage("Login required");
+        notifyMessage('Login required');
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();
@@ -83,8 +83,8 @@ const ChapterWiseFinish = () => {
     ) {
       setImageText({
         image: Images.practiceJourney.practiceGreen,
-        title: "Well done!",
-        subText: "You have improved your score. Keep up the good work!",
+        title: 'Well done!',
+        subText: 'You have improved your score. Keep up the good work!',
         color: Colors.correctAnswerColor,
       });
     }
@@ -104,7 +104,7 @@ const ChapterWiseFinish = () => {
   };
 
   const handleSubjectInsight = () => {
-    navigation.navigate("SubjectInsights", { subjectId });
+    navigation.navigate('SubjectInsights', { subjectId });
   };
 
   return (
@@ -112,7 +112,7 @@ const ChapterWiseFinish = () => {
       {loading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size="large"
+            size='large'
             color={Colors.buttonBackgroundColor}
           />
         </View>
@@ -120,11 +120,11 @@ const ChapterWiseFinish = () => {
         <>
           <ScrollView>
             <View style={[Layout.paddingForFullScreen]}>
-              <View style={[Layout.alignItemsCenter, { marginTop: "5%" }]}>
+              <View style={[Layout.alignItemsCenter, { marginTop: '5%' }]}>
                 <Image
                   style={{ width: 40, height: 40 }}
                   source={imageText.image}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
               </View>
               <Text
@@ -132,7 +132,7 @@ const ChapterWiseFinish = () => {
                   Fonts.fontSizeExtraRegular,
                   Fonts.fontWeightLarge,
                   Layout.textAlignCenter,
-                  { color: imageText.color, marginTop: "2%" },
+                  { color: imageText.color, marginTop: '2%' },
                 ]}
               >
                 {imageText.title}
@@ -146,7 +146,7 @@ const ChapterWiseFinish = () => {
                   },
                 ]}
               >
-                <View style={{ width: "60%" }}>
+                <View style={{ width: '60%' }}>
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
@@ -170,12 +170,12 @@ const ChapterWiseFinish = () => {
                   style={[
                     Fonts.fontSizeLarge,
                     Fonts.fontSizeExtraSmall,
-                    { color: Colors.white, marginTop: "5%" },
+                    { color: Colors.white, marginTop: '5%' },
                   ]}
                 >
                   {scoreStats.subjectName}
                 </Text>
-                <View style={{ marginTop: "3%" }}>
+                <View style={{ marginTop: '3%' }}>
                   <Concentrix scorePercentage={scoreStats.achievableScore} />
                 </View>
                 <Progressbar percentage={scoreStats.completionPercentage} />
@@ -188,7 +188,7 @@ const ChapterWiseFinish = () => {
                   {
                     color: Colors.white,
                     opacity: Opacity.opacity,
-                    marginTop: "5%",
+                    marginTop: '5%',
                   },
                 ]}
               >
@@ -202,7 +202,7 @@ const ChapterWiseFinish = () => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     borderRadius: 14,
-                    marginTop: "2%",
+                    marginTop: '2%',
                   },
                 ]}
               >
@@ -212,7 +212,7 @@ const ChapterWiseFinish = () => {
                     Layout.row,
                     Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
-                    { marginTop: "4%" },
+                    { marginTop: '4%' },
                   ]}
                 >
                   <Text
@@ -234,14 +234,14 @@ const ChapterWiseFinish = () => {
                     {weak}
                   </Text>
                 </View>
-                <Divider style={{ marginTop: "4%" }} />
+                <Divider style={{ marginTop: '4%' }} />
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
-                    { marginTop: "4%" },
+                    { marginTop: '4%' },
                   ]}
                 >
                   <Text
@@ -291,13 +291,13 @@ const ChapterWiseFinish = () => {
                 Layout.justifyContentCenter,
                 { backgroundColor: Colors.CardBackgroundColor },
               ]}
-              onPress={() => navigation.navigate("HomeTab")}
+              onPress={() => navigation.navigate('HomeTab')}
             >
               <Text
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightRegular,
-                  { marginLeft: "6%", color: Colors.buttonBackgroundColor },
+                  { marginLeft: '6%', color: Colors.buttonBackgroundColor },
                 ]}
               >
                 Go To Home
@@ -319,7 +319,7 @@ const ChapterWiseFinish = () => {
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightRegular,
-                  { marginLeft: "6%", color: Colors.black },
+                  { marginLeft: '6%', color: Colors.black },
                 ]}
               >
                 See Insights
@@ -338,22 +338,22 @@ const styles = StyleSheet.create({
   subjectAchiveScoreView: {
     backgroundColor: Colors.commonCardBackgroundColor,
     borderRadius: 12,
-    marginTop: "3%",
-    alignItems: "center",
-    paddingBottom: "4%",
+    marginTop: '3%',
+    alignItems: 'center',
+    paddingBottom: '4%',
   },
   previousAndNextBtn: {
-    width: "49%",
+    width: '49%',
     height: 48,
     borderRadius: 9,
-    marginTop: "2%",
-    justifyContent: "center",
-    alignItems: "center",
+    marginTop: '2%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
