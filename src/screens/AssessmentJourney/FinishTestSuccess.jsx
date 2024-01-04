@@ -49,11 +49,15 @@ const FinishTestSuccess = () => {
         totalTime,
         timeSpentForEachQuestion,
       });
-    }
-    else {
-      navigation.navigate("ScholarShipTestResult",{scholarShipTestName});
+    } else {
+      navigation.navigate("ScholarShipTestResult", { scholarShipTestName });
     }
   };
+
+  const correctCount = getSubmittedData?.correctCount || 0;
+  const incorrectCount = getSubmittedData?.incorrectCount || 0;
+
+  const positiveValue = Math.max(correctCount - incorrectCount, 0);
 
   return (
     <View style={[Layout.container, { flex: 1 }]}>
@@ -201,50 +205,59 @@ const FinishTestSuccess = () => {
               </Text>
             </View>
           </View>
-          <View style={{ alignItems: "center" }}>
-          <View
-            style={[Layout.row, Layout.alignItemsCenter, { marginTop: "5%" }]}
-          >
-            <Image
-              style={{ width: 20, height: 20, top: -1 }}
-              source={Images.header.coin}
-              resizeMode={"contain"}
-            />
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightLarge,
-                {
-                  color: Colors.progresJourneyCardBorderColor,
-                  marginLeft: "2%",
-                },
-              ]}
-            >
-              50 coins earned{" "}
-            </Text>
-          </View>
-        </View>
+          {positiveValue > 0 && correctCount > incorrectCount && (
+            <View>
+              <View style={{ alignItems: "center" }}>
+                <View
+                  style={[
+                    Layout.row,
+                    Layout.alignItemsCenter,
+                    { marginTop: "5%" },
+                  ]}
+                >
+                  <Image
+                    style={{ width: 20, height: 20, top: -1 }}
+                    source={Images.header.coin}
+                    resizeMode={"contain"}
+                  />
 
-          <View style={[Layout.alignItemsCenter]}>
-            <View
-              style={[
-                Layout.alignItemsCenter,
-                { width: "70%", marginTop: "5%" },
-              ]}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  Layout.textAlignCenter,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
-              >
-                For demonstrating more than 50% accuracy in your test
-                submission.{" "}
-              </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      {
+                        color: Colors.progresJourneyCardBorderColor,
+                        marginLeft: "2%",
+                      },
+                    ]}
+                  >
+                    {positiveValue} coins earned
+                  </Text>
+                </View>
+              </View>
+              <View style={[Layout.alignItemsCenter]}>
+                <View
+                  style={[
+                    Layout.alignItemsCenter,
+                    { width: "70%", marginTop: "5%" },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      Layout.textAlignCenter,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    For demonstrating more than 50% accuracy in your test
+                    submission.{" "}
+                  </Text>
+                </View>
+              </View>
             </View>
-          </View>
+          )}
+
           <View style={{ flex: 1, justifyContent: "flex-end" }}>
             <View
               style={[Layout.rowVCenter, { justifyContent: "space-between" }]}

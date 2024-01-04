@@ -16,7 +16,7 @@ const CoinEarnModal = (props) => {
           <View style={[{ position: 'relative' }]}>
             <View
               style={[
-                { position: 'absolute', zIndex: 10, bottom: 180, left: 120 },
+                { position: 'absolute', zIndex: 10, bottom: 210, left: 120 },
               ]}
             >
               <Image
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   bottomSheetContent: {
-    height: 230,
+    height: 260,
     borderRadius: 12,
     marginTop: '90%',
     paddingBottom: '10%',

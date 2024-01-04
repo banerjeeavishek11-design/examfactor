@@ -193,7 +193,8 @@ const CouponsScreen = () => {
                 </Text>
               </View>
             </TouchableOpacity>
-            <View
+
+            {/* <View
               style={[
                 Layout.rowHCenter,
                 Layout.justifyContentBetween,
@@ -225,7 +226,34 @@ const CouponsScreen = () => {
                   </Badge>
                 </View>
               </TouchableOpacity>
-            </View>
+            </View> */}
+             <View
+                style={[
+                  Layout.rowHCenter,
+                  Layout.justifyContentBetween,
+                  Layout.display,
+                ]}
+              >
+                <View
+                  style={[
+                    Layout.rowHCenter,
+                    Layout.justifyContentBetween,
+                    Layout.display,
+                  ]}
+                >
+                  <TouchableOpacity onPress={goToCoinScreen}>
+                    <View style={styles.badge}>
+                      <Text style={styles.badgeText}>{coinCount}</Text>
+                    </View>
+                    <Image
+                      style={styles.icon}
+                      source={Images.header.coin}
+                      resizeMode='contain'
+                    />
+                  </TouchableOpacity>
+                </View>
+              </View>
+
           </View>
           <View
             style={[
@@ -264,7 +292,7 @@ const CouponsScreen = () => {
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText },
+                    { color: Colors.homeScreenSmallBtnText,top:1 },
                   ]}
                 >
                   APPLY
@@ -422,5 +450,27 @@ const styles = StyleSheet.create({
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  icon: {
+    width: 38,
+    height: 38,
+    marginTop: '-12%',
+  },
+  badge: {
+    backgroundColor: '#E53777',
+    borderRadius: 12,
+    minWidth: 20,
+    paddingVertical: 2,
+    paddingHorizontal: 6,
+    justifyContent: 'center',
+    alignItems: 'center',
+    top: '5%',
+    zIndex: 5,
+    position: 'relative',
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: 'white',
   },
 });
