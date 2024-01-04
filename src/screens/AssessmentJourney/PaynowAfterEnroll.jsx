@@ -148,7 +148,7 @@ const PaynowAfterEnroll = () => {
   const goToProductInfositeAfterEnrollment = async (productId) => {
     const accessToken = await AsyncStorage.getItem('accessToken');
     const selectedAddOn = addOn
-      .filter((item) => item.selected)
+      ?.filter((item) => item.selected)
       .map((item) => ({
         type: 'ADD-ON',
         id: item.id,
@@ -162,7 +162,7 @@ const PaynowAfterEnroll = () => {
           id: productId,
           quantity: 1,
         },
-        ...selectedAddOn,
+        ...(selectedAddOn ?? []),
       ],
       paymentGateway: 'CCAVENUE',
       redeemCoin: usedCoin,
