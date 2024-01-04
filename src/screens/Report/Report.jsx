@@ -67,13 +67,14 @@ const Report = () => {
     setIsLoading(true);
     const accessToken = await AsyncStorage.getItem('accessToken');
     let sumbmitId = sessionId || getSubmittedData?.id;
-    await getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
+    getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
       .then((res) => {
         dispatch(showViewReport(res.data));
         setReportDetailsData(res.data);
         setScoreFromProduct(res.data?.score);
         getLeaderBoardDetailsByAssessmentId(res.data?.score);
         setIsLoading(false);
+        console.log('report details', res.data);
       })
       .catch((error) => {
         setIsLoading(false);
@@ -99,7 +100,7 @@ const Report = () => {
       assessmentId || getSubmittedData?.assessmentId;
     setStudentId(studentId);
     let topLimit = 5;
-    await getLeaderBoardDetails(
+    getLeaderBoardDetails(
       accessToken,
       studentId,
       score,
@@ -136,6 +137,13 @@ const Report = () => {
 
   const findTimePercent = (seconds) => {
     return Math.floor((seconds / (totalTime * 60)) * 100);
+  };
+
+  const handlePracticeChapterWise = () => {
+    navigation.navigate('ChapterwiseReport', {
+      assessmentName: reportDetailsData?.assessmentName,
+      topicList: reportDetailsData?.weakChapterList,
+    });
   };
 
   return (
@@ -485,69 +493,74 @@ const Report = () => {
               </View>
             </View>
             <>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  {
-                    color: Colors.white,
-                    marginTop: '5%',
-                    opacity: Opacity.opacity,
-                  },
-                ]}
-              >
-                CHAPTER-WISE REPORT
-              </Text>
-              <View
-                style={[
-                  Layout.fullWidth,
-                  Layout.paddingForCard,
-                  Layout.autoHeight,
-                  {
-                    backgroundColor: Colors.CardBackgroundColor,
-                    borderRadius: 14,
-                    marginTop: '3%',
-                  },
-                ]}
-              >
-                <View style={[Layout.row]}>
-                  <AntDesign name='star' color={'#FFAB48'} size={19} />
-                  <View style={{ width: '80%' }}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white, marginLeft: '4%' },
-                      ]}
-                    >
-                      We have identified{' '}
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.progresJourneyCardBorderColor },
-                        ]}
-                      >
-                        2 Chapters that you should definitely practice
-                      </Text>
-                    </Text>
-                    <TouchableOpacity
-                      style={{ marginLeft: '4%', marginTop: '3%' }}
-                      onPress={() => navigation.navigate('PracticeTab')}
-                    >
-                      <Text
-                        style={[
-                          Fonts.fontSizeRegular,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.buttonTextColor },
-                        ]}
-                      >
-                        PRACTISE CHAPTER WISE
-                      </Text>
-                    </TouchableOpacity>
+              {reportDetailsData?.weakChapterList?.length ? (
+                <>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      {
+                        color: Colors.white,
+                        marginTop: '5%',
+                        opacity: Opacity.opacity,
+                      },
+                    ]}
+                  >
+                    CHAPTER-WISE REPORT
+                  </Text>
+                  <View
+                    style={[
+                      Layout.fullWidth,
+                      Layout.paddingForCard,
+                      Layout.autoHeight,
+                      {
+                        backgroundColor: Colors.CardBackgroundColor,
+                        borderRadius: 14,
+                        marginTop: '3%',
+                      },
+                    ]}
+                  >
+                    <View style={[Layout.row]}>
+                      <AntDesign name='star' color={'#FFAB48'} size={19} />
+                      <View style={{ width: '80%' }}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.white, marginLeft: '4%' },
+                          ]}
+                        >
+                          We have identified{' '}
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              { color: Colors.progresJourneyCardBorderColor },
+                            ]}
+                          >
+                            {reportDetailsData?.weakChapterList?.length}{' '}
+                            Chapters that you should definitely practice
+                          </Text>
+                        </Text>
+                        <TouchableOpacity
+                          style={{ marginLeft: '4%', marginTop: '3%' }}
+                          onPress={handlePracticeChapterWise}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeRegular,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.buttonTextColor },
+                            ]}
+                          >
+                            PRACTISE CHAPTER WISE
+                          </Text>
+                        </TouchableOpacity>
+                      </View>
+                    </View>
                   </View>
-                </View>
-              </View>
+                </>
+              ) : null}
               <View
                 style={[
                   Layout.display,

@@ -1,62 +1,99 @@
-import { StyleSheet, Text, View,Image } from 'react-native';
+import { StyleSheet, Text, View, Image } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import React from 'react'
-import { Colors } from '../../theme/Variables'
+import React from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
-import { useNavigation, DrawerActions } from '@react-navigation/native';
+import {
+  useNavigation,
+  DrawerActions,
+  useRoute,
+} from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import { PrimaryGradient } from '../../components';
 
 const ChapterwiseReport = () => {
-    const { Layout, Images, Fonts } = useTheme();
-    const navigation = useNavigation();
+  const { Layout, Images, Fonts } = useTheme();
+  const navigation = useNavigation();
+  const { assessmentName, topicList } = useRoute().params;
 
-    const backToReportScreen = () => {
-        navigation.goBack()
-    }
-    const goToCoinScreen = () => {
-        navigation.navigate('Coins');
-    }
-    const buttons = {
-        DIAGNOSTIC: {
-            name: '2.1 Science  -  Thermodynamics',
-            buttonDetails: [
-                { id: 1, title: 'Science  -  Thermodynamics', subTitle: '20 Questions •  30 mins', concepts: '4 strong & 5 weak concepts identified with NEO' },
-                { id: 2, title: 'Physics  -  Magnetism', subTitle: '20 Questions •  30 mins', concepts: '4 strong & 5 weak concepts identified with NEO' },
-                { id: 2, title: 'Physics  -  Magnetism', subTitle: '20 Questions •  30 mins', concepts: '4 strong & 5 weak concepts identified with NEO' },
-                { id: 2, title: 'Physics  -  Magnetism', subTitle: '20 Questions •  30 mins', concepts: '4 strong & 5 weak concepts identified with NEO' },
+  const backToReportScreen = () => {
+    navigation.goBack();
+  };
 
-            ]
-        },
-    }
+  const goToCoinScreen = () => {
+    navigation.navigate('Coins');
+  };
 
-    return (
-        <View style={[Layout.container]}>
-            <View style={[Layout.paddingForFullScreen,]}>
-                <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter,]}>
-                    <TouchableOpacity onPress={backToReportScreen}>
-                        <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
-                            <Image
-                                style={{ width: 7, height: 11, }}
-                                source={Images.header.backArrow}
-                                resizeMode={'contain'}
-                            />
-                            <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.streakTextColor, marginLeft: '5%' }]}>Chapter-wise Report</Text>
-                        </View>
-                    </TouchableOpacity>
-                    <TouchableOpacity onPress={goToCoinScreen}>
-                        <Image
-                            style={{ width: 28, height: 28, }}
-                            source={Images.header.coin}
-                            resizeMode={'contain'}
-                        />
-                    </TouchableOpacity>
-                </View>
+  const handlePractice = () => {
+    navigation.navigate('ChapterWisePreparation');
+  };
+
+  return (
+    <View style={[Layout.container]}>
+      <View style={[Layout.paddingForFullScreen]}>
+        <View
+          style={[
+            Layout.row,
+            Layout.justifyContentBetween,
+            Layout.alignItemsCenter,
+          ]}
+        >
+          <TouchableOpacity onPress={backToReportScreen}>
+            <View
+              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
+            >
+              <Image
+                style={{ width: 7, height: 11 }}
+                source={Images.header.backArrow}
+                resizeMode={'contain'}
+              />
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.streakTextColor, marginLeft: '5%' },
+                ]}
+              >
+                Chapter-wise Report
+              </Text>
             </View>
-            <ScrollView>
-                <View style={[Layout.paddingForFullScreen,{paddingTop:'0%'}]}>
-                    <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white,}]}>{buttons.DIAGNOSTIC.name}</Text>
+          </TouchableOpacity>
+          {/* <TouchableOpacity onPress={goToCoinScreen}>
+            <Image
+              style={{ width: 28, height: 28 }}
+              source={Images.header.coin}
+              resizeMode={'contain'}
+            />
+          </TouchableOpacity> */}
+        </View>
+      </View>
+      <ScrollView>
+        <View style={[Layout.paddingForFullScreen, { paddingTop: '0%' }]}>
+          {/* PRACTICE CHAPTER WISE REPORT */}
+          <Text
+            style={[
+              Fonts.fontSizeExtraSmall,
+              Fonts.fontWeightLarge,
+              { color: Colors.white, opacity: Opacity.opacity },
+            ]}
+          >
+            {assessmentName}
+          </Text>
+          <View>
+            {topicList.map((ele, index) => (
+              <View key={ele}>
+                <CommonButton
+                  title={`C${index + 1}: ${ele}`}
+                  titleColor={Colors.white}
+                />
+              </View>
+            ))}
+          </View>
+
+          {/* NEW JOURNEY CHAPTER WISE REPORT */}
+          {/* <Text style={[Fonts.fontSizeExtraSmall, Fonts.fontWeightLarge, { color: Colors.white,}]}>{buttons.DIAGNOSTIC.name}</Text>
                     <View>
                         {buttons.DIAGNOSTIC.buttonDetails.map((ele,index) =>
                             <View key={index}>
@@ -72,16 +109,40 @@ const ChapterwiseReport = () => {
                                 </View>
                             </View>
                         )}
-                    </View>
-                </View>
-            </ScrollView>
-            <View style={[Layout.paddingForFullScreen,]}>
-
-            </View>
+                    </View> */}
         </View>
-    )
-}
+      </ScrollView>
+      <View style={[Layout.paddingForFullScreen]}>
+        <TouchableOpacity onPress={handlePractice}>
+          <PrimaryGradient
+            styleProp={[
+              styles.practiceWiseBtn,
+              Layout.alignItemsCenter,
+              Layout.justifyContentCenter,
+            ]}
+          >
+            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
+              Practice Chapter Wise
+            </Text>
+          </PrimaryGradient>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+};
 
 export default ChapterwiseReport;
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+  practiceWiseBtn: {
+    height: 48,
+    borderRadius: 7,
+    backgroundColor: Colors.buttonBackgroundColor,
+    paddingLeft: 20,
+    paddingRight: 20,
+    marginTop: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+  },
+});
