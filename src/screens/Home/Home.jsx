@@ -32,7 +32,7 @@ import {
   ScholarShipTestAllSubjectBottomSheet,
 } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { getCouponDetails } from "../../services/couponService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import LinearGradient from "react-native-linear-gradient";
@@ -44,7 +44,10 @@ import {
   notifyWarningMessage,
 } from "../../utils/error-toast-API";
 import { getAssessmentsData } from "../../services/assessmentService";
-import { getSocialProofText } from "../../services/studentService";
+import {
+  getSocialProofText,
+  getScholarShipTestResult,
+} from "../../services/studentService";
 import WebEngage from "react-native-webengage";
 import { userActivity } from "../../utils/userActivity";
 import {
@@ -102,6 +105,8 @@ const Home = ({ route }) => {
     openScholarShipTestAllSubjectBottomSheetVisible,
     setOpenScholarShipTestAllSubjectBottomSheetVisible,
   ] = useState(false);
+  const [scholarShipResult, setScholarShipResult] = useState();
+  const [isCouponValid, setIsCouponValid] = useState(false);
   const isInitialRender = useRef(true);
 
   useEffect(() => {
@@ -110,6 +115,7 @@ const Home = ({ route }) => {
     getCouponDetailsByToken();
     getDayStreakDetailsByToken();
     loadPlans();
+    getScholarShipTestResultDetailsByStudentId();
     const tabPath = "/post-login/HomeTab";
     userActivity(tabPath);
   }, []);
@@ -149,8 +155,15 @@ const Home = ({ route }) => {
       getCouponDetailsByToken();
       getDayStreakDetailsByToken();
       loadPlans();
+      getScholarShipTestResultDetailsByStudentId();
     }
   }, [refreshing]);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      getScholarShipTestResultDetailsByStudentId();
+    }, [])
+  );
 
   useEffect(() => {
     const getAssessments = async () => {
@@ -168,7 +181,6 @@ const Home = ({ route }) => {
           // setAssessmentId(res.data.content[0]?.id);
         })
         .catch((error) => {
-          console.log("assessmentsError", error, error.code);
           if (error.code === "invalid_grant") {
             console.log("assessmentsErr", error, error.code);
             navigation.reset({
@@ -314,6 +326,7 @@ const Home = ({ route }) => {
     getMyProfile(accessToken)
       .then((res) => {
         const { fullName, dob, email } = res.data;
+        console.log("fullName, dob, email", fullName, dob, email);
         if (!fullName || !dob || !email) {
           setShowAutoProfileBottomSheet(true);
         } else {
@@ -368,9 +381,7 @@ const Home = ({ route }) => {
 
   const fetchCoinDetailsMsgUpdate = async (accessToken, id, userName) => {
     getCoinDetailsMsgUpdate(accessToken, id, userName)
-      .then((res) => {
-        console.log("fetchDataFromPatchCall", res);
-      })
+      .then((res) => {})
       .catch((error) => {
         console.log("errorFromFetchCoinDetails", error);
         if (error.code === "invalid_grant") {
@@ -387,6 +398,51 @@ const Home = ({ route }) => {
         console.log("errorFromFetchDetails", error);
       });
   };
+
+  const getScholarShipTestResultDetailsByStudentId = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    const studentId = await AsyncStorage.getItem("studentId");
+    let queryParams = {
+      studentId: studentId,
+      result: "assigncoupon",
+    };
+    getScholarShipTestResult(accessToken, queryParams)
+      .then((res) => {
+        console.log(
+          "res from scholarship result from home on first rendering",
+          res.data
+        );
+        setScholarShipResult(res.data);
+      })
+      .catch((error) => {
+        console.log("error from scholarship result", error);
+        if (error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
+        } else {
+          notifyMessage(
+            "Something went wrong while fetching scholarship result"
+          );
+        }
+        console.log("error From scholarship result", error);
+      });
+  };
+
+  useEffect(() => {
+    // Assuming scholarshipCouponValidity is in UTC format
+    const couponValidityDate = new Date(
+      scholarShipResult?.scholarshipCouponValidity
+    );
+    console.log("couponValidityDate", couponValidityDate);
+    const currentDate = new Date();
+
+    // Compare the dates
+    setIsCouponValid(currentDate < couponValidityDate);
+  }, [scholarShipResult?.scholarshipCouponValidity]);
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
@@ -688,23 +744,50 @@ const Home = ({ route }) => {
                   earn a discount coupon
                 </Text>
               </View>
-              <View style={[{ width: "32%" }]}>
-                <TouchableOpacity
-                  onPress={() => setOpenScholarShipTestAllSubjectBottomSheetVisible(true)}
-                >
-                  <PrimaryGradient styleProp={[styles.button]}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.homeScreenSmallBtnText },
-                      ]}
-                    >
-                      START
-                    </Text>
-                  </PrimaryGradient>
-                </TouchableOpacity>
-              </View>
+              {isCouponValid ? (
+                <View style={[{ width: "32%" }]}>
+                  <TouchableOpacity
+                    onPress={() =>
+                      navigation.navigate("ScholarShipTestResult", {
+                        showScholarShipResult: "true",
+                        assessmentIdFromScholarshipResult:scholarShipResult?.assessmentId
+                      })
+                    }
+                  >
+                    <PrimaryGradient styleProp={[styles.button]}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                        Redeem
+                      </Text>
+                    </PrimaryGradient>
+                  </TouchableOpacity>
+                </View>
+              ) : (
+                <View style={[{ width: "32%" }]}>
+                  <TouchableOpacity
+                    onPress={() =>
+                      setOpenScholarShipTestAllSubjectBottomSheetVisible(true)
+                    }
+                  >
+                    <PrimaryGradient styleProp={[styles.button]}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                        START
+                      </Text>
+                    </PrimaryGradient>
+                  </TouchableOpacity>
+                </View>
+              )}
             </View>
           </View>
 
@@ -1282,7 +1365,9 @@ const Home = ({ route }) => {
         setOpenScholarShipTestAllSubjectBottomSheetVisible={
           setOpenScholarShipTestAllSubjectBottomSheetVisible
         }
-        openScholarShipTestAllSubjectBottomSheetVisible={openScholarShipTestAllSubjectBottomSheetVisible}
+        openScholarShipTestAllSubjectBottomSheetVisible={
+          openScholarShipTestAllSubjectBottomSheetVisible
+        }
       />
     </View>
   );

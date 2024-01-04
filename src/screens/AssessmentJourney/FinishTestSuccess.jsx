@@ -51,7 +51,7 @@ const FinishTestSuccess = () => {
       });
     }
     else {
-      navigation.navigate("ScholarShipTestResult");
+      navigation.navigate("ScholarShipTestResult",{scholarShipTestName});
     }
   };
 

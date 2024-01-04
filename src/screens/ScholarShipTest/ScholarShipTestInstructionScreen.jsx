@@ -3,15 +3,16 @@ import {
   Text,
   View,
   ActivityIndicator,
-  TouchableOpacity,
+  // TouchableOpacity,
   Image,
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
+import {TouchableOpacity} from 'react-native-gesture-handler';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { useRoute } from '@react-navigation/native';
-import { PrimaryGradient } from '../../components';
+import { PrimaryGradient,TimeSpentTimer } from '../../components';
 import { ScrollView } from 'react-native-gesture-handler';
 import { getScholarShipTestInstructionDetails } from '../../services/studentService';
 import { getAssessmentsByAssessmentIdAndProductId } from '../../services/assessmentService';
@@ -26,9 +27,9 @@ const ScholarShipTestInstructionScreen = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const { subjectId, subjectName } = route.params;
-  console.log('subjectId', subjectId);
   const [isLoading, setIsLoading] = useState(false);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
+  
 
   useEffect(() => {
     getInstructionsDetails();
@@ -67,6 +68,7 @@ const ScholarShipTestInstructionScreen = () => {
   };
 
   const goToAssessmentScreen = async (assessmentIdAndProductId) => {
+    console.log('btn click')
     const accessToken = await AsyncStorage.getItem('accessToken');
     const { assessmentId, productId } = assessmentIdAndProductId;
     try {
@@ -120,7 +122,7 @@ const ScholarShipTestInstructionScreen = () => {
               Layout.display,
             ]}
           >
-            <TouchableOpacity onPress={() => navigation.navigate('HomeTab')}>
+            <TouchableOpacity onPress={() => navigation.goBack()}>
               <View
                 style={[
                   Layout.row,
