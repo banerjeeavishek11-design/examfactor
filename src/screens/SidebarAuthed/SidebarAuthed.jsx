@@ -8,8 +8,11 @@ import {
 } from 'react-native';
 import { Linking } from 'react-native';
 import React, { useState, useEffect } from 'react';
-import { DrawerContentScrollView } from '@react-navigation/drawer';
-import { DrawerActions, useFocusEffect } from '@react-navigation/native';
+import {
+  DrawerContentScrollView,
+  useDrawerStatus,
+} from '@react-navigation/drawer';
+import { DrawerActions } from '@react-navigation/native';
 import { useTheme } from '../../hooks';
 import { Colors, Opacity } from '../../theme/Variables';
 import LinearGradient from 'react-native-linear-gradient';
@@ -79,19 +82,15 @@ const SidebarUnAuthed = (props) => {
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
 
-  // useEffect(() => {
-  //   getMyProfileDetails();
-  //   loadPlans();
-  //   getProductDetails();
-  // }, []);
+  const isDrawerOpen = useDrawerStatus() === 'open';
 
-  useFocusEffect(
-    React.useCallback(() => {
+  useEffect(() => {
+    if (isDrawerOpen) {
       getMyProfileDetails();
       loadPlans();
       getProductDetails();
-    }, [])
-  );
+    }
+  }, [isDrawerOpen]);
 
   const closeDrawer = () => {
     navigation.dispatch(DrawerActions.closeDrawer());
@@ -127,12 +126,18 @@ const SidebarUnAuthed = (props) => {
       const accessToken = await AsyncStorage.getItem('accessToken');
       const purchasedProduct = await getMyPurchasedProducts(accessToken, true);
       const productIds = purchasedProduct.data.map((val) => val.productId);
-      const purchasedProductDetails = await getPurchasedProductList(
-        accessToken,
-        productIds
-      );
+      if (productIds?.length) {
+        const purchasedProductDetails = await getPurchasedProductList(
+          accessToken,
+          productIds
+        );
+        setProductList(purchasedProductDetails.data.content);
+        console.log('purchasedProductDetails', purchasedProductDetails.data);
+      } else {
+        setProductList([]);
+      }
+      console.log('purchasedProduct', purchasedProduct.data);
       setProductsPurchased(purchasedProduct.data);
-      setProductList(purchasedProductDetails.data.content);
     } catch (error) {
       console.log('product list error', error);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
@@ -616,87 +621,94 @@ const SidebarUnAuthed = (props) => {
             </View>
           </View>
         </View>
+        {productList?.length ? (
+          <>
+            <Text
+              style={[
+                Fonts.fontWeightTiny,
+                Fonts.fontWeightLarge,
+                {
+                  color: Colors.white,
+                  marginTop: '5%',
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              BILLING INFORMATION
+            </Text>
 
-        <Text
-          style={[
-            Fonts.fontWeightTiny,
-            Fonts.fontWeightLarge,
-            { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity },
-          ]}
-        >
-          BILLING INFORMATION
-        </Text>
-
-        <View
-          style={[
-            styles.reedemCard,
-            Layout.fullWidth,
-            Layout.paddingForCard,
-            { backgroundColor: Colors.CardBackgroundColor, height: 'auto' },
-          ]}
-        >
-          {productList.map((ele, idx) => (
-            <View key={ele.id}>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  {
-                    color: Colors.white,
-                    opacity: Opacity.opacity,
-                    marginTop: '2%',
-                  },
-                ]}
-              >
-                {ele.productName}
-              </Text>
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  {
-                    color: Colors.white,
-                    opacity: Opacity.opacity,
-                    marginTop: '3%',
-                  },
-                ]}
-              >
-                Payment{' '}
-                {ele.totalPriceAfterDiscount.toLocaleString('en-IN', {
-                  style: 'currency',
-                  currency: 'INR',
-                })}{' '}
-                on {moment(ele.startDate).format('MMM Do, YYYY')}
-              </Text>
-              <View style={{ width: '60%', marginTop: '3%' }}>
-                <TouchableOpacity
-                  style={[Layout.rowHCenter]}
-                  onPress={() => downloadInvoice(ele.id)}
-                >
+            <View
+              style={[
+                styles.reedemCard,
+                Layout.fullWidth,
+                Layout.paddingForCard,
+                { backgroundColor: Colors.CardBackgroundColor, height: 'auto' },
+              ]}
+            >
+              {productList.map((ele, idx) => (
+                <View key={ele.id}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.buttonBackgroundColor },
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.white,
+                        opacity: Opacity.opacity,
+                        marginTop: '2%',
+                      },
                     ]}
                   >
-                    Download Invoice
+                    {ele.productName}
                   </Text>
-                  {/* <TouchableOpacity
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.white,
+                        opacity: Opacity.opacity,
+                        marginTop: '3%',
+                      },
+                    ]}
+                  >
+                    Payment{' '}
+                    {ele.totalPriceAfterDiscount.toLocaleString('en-IN', {
+                      style: 'currency',
+                      currency: 'INR',
+                    })}{' '}
+                    on {moment(ele.startDate).format('MMM Do, YYYY')}
+                  </Text>
+                  <View style={{ width: '60%', marginTop: '3%' }}>
+                    <TouchableOpacity
+                      style={[Layout.rowHCenter]}
+                      onPress={() => downloadInvoice(ele.id)}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.buttonBackgroundColor },
+                        ]}
+                      >
+                        Download Invoice
+                      </Text>
+                      {/* <TouchableOpacity
                     style={{ marginLeft: "15%" }}
                     onPress={() => downloadInvoice(ele.id)}
                   > */}
-                  <View style={{ left: '15%', bottom: '3%' }}>
-                    <AntDesign name='download' color='#7AF4FC' size={22} />
+                      <View style={{ left: '15%', bottom: '3%' }}>
+                        <AntDesign name='download' color='#7AF4FC' size={22} />
+                      </View>
+                    </TouchableOpacity>
                   </View>
-                </TouchableOpacity>
-              </View>
-              {idx + 1 === productList.length ? null : (
-                <View style={styles.horizontalLine} />
-              )}
+                  {idx + 1 === productList.length ? null : (
+                    <View style={styles.horizontalLine} />
+                  )}
+                </View>
+              ))}
             </View>
-          ))}
-        </View>
+          </>
+        ) : null}
 
         <View style={{ marginTop: 30 }}>
           <TouchableOpacity
