@@ -18,7 +18,7 @@ import { TextInput } from 'react-native-gesture-handler';
 import { authorize } from 'react-native-app-auth';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useForm, Controller } from 'react-hook-form';
-import { Brand, PrimaryGradient, TermsAndConditions } from '../../components';
+import { Brand, PrimaryGradient,} from '../../components';
 import { useSelector, useDispatch } from 'react-redux';
 // import { ReferandearnBottomsheet, ResendOTPBotomSheet } from '../../components';
 import { getStudentSelectedGoalByToken } from '../../services/studentSelectedGoalService';
@@ -639,10 +639,7 @@ const Loginscreen = () => {
           {/* </ScrollView> */}
         </View>
       )}
-      <TermsAndConditions
-        setModalVisible={setModalVisible}
-        modalVisible={modalVisible}
-      />
+ 
     </View>
   );
 };

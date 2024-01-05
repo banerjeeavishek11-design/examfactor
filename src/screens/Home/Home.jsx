@@ -55,6 +55,7 @@ import {
   getCoinDetailsMsgUpdate,
 } from "../../services/coinService";
 import { getMyProfile } from "../../services/myProfileService";
+import moment from "moment";
 
 var webengage = new WebEngage();
 
@@ -446,6 +447,10 @@ const Home = ({ route }) => {
     setIsCouponValid(currentDate < couponValidityDate);
   }, [scholarShipResult?.scholarshipCouponValidity]);
 
+  const originalDate = scholarShipResult?.scholarshipCouponValidity;
+  const parsedDate = moment(originalDate);
+  const formattedDate = parsedDate.format("MMM D, YYYY");
+
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
     setTimeout(() => {
@@ -705,46 +710,106 @@ const Home = ({ route }) => {
               ></ImageBackground>
             </View>
             <View style={styles.getRewardView}>
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightLarge,
-                  Layout.textAlignCenter,
-                  { color: Colors.white },
-                ]}
-              >
-                GET REWARDS
-              </Text>
+              {isCouponValid ? (
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightLarge,
+                    Layout.textAlignCenter,
+                    { color: Colors.white },
+                  ]}
+                >
+                  COLLECT REWARD
+                </Text>
+              ) : (
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightLarge,
+                    Layout.textAlignCenter,
+                    { color: Colors.white },
+                  ]}
+                >
+                  GET REWARDS
+                </Text>
+              )}
             </View>
             <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
               <View style={[{ width: "65%" }]}>
-                <Text
-                  style={[
-                    Fonts.fontSizeLarge,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white, marginTop: "3%" },
-                  ]}
-                >
-                  Scholarship Test
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    { color: "rgba(255, 255, 255, 0.7)", marginTop: "2%" },
-                  ]}
-                >
-                  Take this 10 minute quiz and
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.earnAdisCountCOuponText, marginTop: "1%" },
-                  ]}
-                >
-                  earn a discount coupon
-                </Text>
+                {isCouponValid ? (
+                  <Text
+                    style={[
+                      Fonts.fontSizeLarge,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.white, marginTop: "3%", width: "80%" },
+                    ]}
+                  >
+                    You have won{" "}
+                    <Text style={{ color: Colors.earnAdisCountCOuponText }}>
+                      {scholarShipResult?.coupon?.discountValue?.discountValue}%
+                      scholarship
+                    </Text>
+                  </Text>
+                ) : (
+                  <Text
+                    style={[
+                      Fonts.fontSizeLarge,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.white, marginTop: "3%" },
+                    ]}
+                  >
+                    Scholarship Test
+                  </Text>
+                )}
+                {isCouponValid ? (
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: "rgba(255, 255, 255, 0.7)", marginTop: "2%" },
+                    ]}
+                  >
+                    Expires on {formattedDate}
+                  </Text>
+                ) : (
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: "rgba(255, 255, 255, 0.7)", marginTop: "2%" },
+                    ]}
+                  >
+                    Take this 10 minute quiz and
+                  </Text>
+                )}
+                {isCouponValid ? (
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      {
+                        color:"#49E1FB",
+                        marginTop: "1%",
+                        fontFamily: 'Poppins-Italic',
+                      },
+                    ]}
+                  >
+                   You can avail to buy any product
+                  </Text>
+                ) : (
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.earnAdisCountCOuponText,
+                        marginTop: "1%",
+                      },
+                    ]}
+                  >
+                    earn a discount coupon
+                  </Text>
+                )}
               </View>
               {isCouponValid ? (
                 <View style={[{ width: "32%" }]}>
