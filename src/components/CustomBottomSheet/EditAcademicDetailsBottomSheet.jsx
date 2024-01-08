@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Button,
@@ -11,15 +11,15 @@ import {
   TextInput,
   Picker,
   KeyboardAvoidingView,
-} from "react-native";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { Formik } from "formik";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { editMyProfile } from "../../services/myProfileService";
-import PrimaryGradient from "../LinearGradient/PrimaryGradient";
-import { Divider } from "react-native-paper";
+} from 'react-native';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Formik } from 'formik';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { editMyProfile } from '../../services/myProfileService';
+import PrimaryGradient from '../LinearGradient/PrimaryGradient';
+import { Divider } from 'react-native-paper';
 
 const EditProfileDetailsBottomSheet = (props) => {
   const {
@@ -30,17 +30,17 @@ const EditProfileDetailsBottomSheet = (props) => {
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const [showDropdown, setShowDropdown] = useState(false);
-  const [selectedTargetYear, setSelectedTargetYear] = useState("");
+  const [selectedTargetYear, setSelectedTargetYear] = useState('');
 
   useEffect(() => {
     if (profile) {
       setFormValues({
-        school: profile.academic?.school || "",
-        coachingClass: profile?.academic?.coachingClass || "",
-        targetYear: profile?.academic?.targetYear || "",
-        currentGrade: profile.academic?.currentGrade || "",
+        school: profile.academic?.school || '',
+        coachingClass: profile?.academic?.coachingClass || '',
+        targetYear: profile?.academic?.targetYear || '',
+        currentGrade: profile.academic?.currentGrade || '',
       });
-      setSelectedTargetYear(profile?.academic?.targetYear || "");
+      setSelectedTargetYear(profile?.academic?.targetYear || '');
     }
   }, [profile]);
 
@@ -51,14 +51,14 @@ const EditProfileDetailsBottomSheet = (props) => {
 
   const handleSlideDown = () => {
     setEditAcademicDetailsBottomSheet(false);
-    setShowDropdown(false)
+    setShowDropdown(false);
   };
 
   const [formValues, setFormValues] = useState({
-    school: "",
-    coachingClass: "",
-    targetYear: "",
-    currentGrade: "",
+    school: '',
+    coachingClass: '',
+    targetYear: '',
+    currentGrade: '',
   });
 
   const handleSubmit = async (values) => {
@@ -69,14 +69,14 @@ const EditProfileDetailsBottomSheet = (props) => {
       currentGrade: values.currentGrade,
     };
     const updatedProfile = { ...profile, academic: updatedAcademic };
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await editMyProfile(accessToken, updatedProfile)
       .then((res) => {
         console.log(res.data);
         getMyProfileDetails();
       })
       .catch((error) => {
-        console.log("errorFromEditProfile", error);
+        console.log('errorFromEditProfile', error);
       });
     setEditAcademicDetailsBottomSheet(false);
   };
@@ -89,7 +89,7 @@ const EditProfileDetailsBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={editAcademicDetailsBottomSheet}
-        animationType="slide"
+        animationType='slide'
         transparent={true}
       >
         <View style={styles.modalContainer}>
@@ -102,19 +102,19 @@ const EditProfileDetailsBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name='close' size={24} color='gray' />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
                 style={styles.slideIndicator}
                 onPress={handleSlideDown}
               >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
+                <AntDesign name='minus' size={24} color='#2F2B3A' />
               </TouchableOpacity>
             </View>
-            <View style={{ marginTop: "5%", paddingBottom: "4%" }}>
+            <View style={{ marginTop: '5%', paddingBottom: '4%' }}>
               <Text
                 style={[
                   Fonts.fontSizeRegular,
@@ -126,7 +126,7 @@ const EditProfileDetailsBottomSheet = (props) => {
               </Text>
             </View>
             <KeyboardAvoidingView
-              behavior={Platform.OS === "ios" ? "padding" : "height"}
+              behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
               enabled={true}
             >
               <ScrollView
@@ -147,13 +147,13 @@ const EditProfileDetailsBottomSheet = (props) => {
                             Fonts.fontSizeExtraSmall,
                             {
                               color: Colors.textGray,
-                              textAlign: "left",
-                              paddingLeft: "3%",
+                              textAlign: 'left',
+                              paddingLeft: '3%',
                             },
                           ]}
-                          placeholder="Enter your School Name"
-                          placeholderTextColor="#94939B"
-                          onChangeText={handleChange("school")}
+                          placeholder='Enter your School Name'
+                          placeholderTextColor='#94939B'
+                          onChangeText={handleChange('school')}
                           value={values.school}
                         />
                       </View>
@@ -168,13 +168,13 @@ const EditProfileDetailsBottomSheet = (props) => {
                             Fonts.fontSizeExtraSmall,
                             {
                               color: Colors.textGray,
-                              textAlign: "left",
-                              paddingLeft: "3%",
+                              textAlign: 'left',
+                              paddingLeft: '3%',
                             },
                           ]}
-                          placeholder="Coaching class"
-                          placeholderTextColor="#94939B"
-                          onChangeText={handleChange("coachingClass")}
+                          placeholder='Coaching class'
+                          placeholderTextColor='#94939B'
+                          onChangeText={handleChange('coachingClass')}
                           value={values.coachingClass}
                         />
                       </View>
@@ -197,15 +197,15 @@ const EditProfileDetailsBottomSheet = (props) => {
                               Fonts.fontSizeTiny,
                               {
                                 color: Colors.textGray,
-                                alignItems: "center",
-                                paddingLeft: "3%",
+                                alignItems: 'center',
+                                paddingLeft: '3%',
                               },
                             ]}
                             // keyboardType="phone-pad"
                             editable={false}
-                            placeholder="Target year"
-                            placeholderTextColor="#94939B"
-                            onChangeText={handleChange("targetYear")}
+                            placeholder='Target year'
+                            placeholderTextColor='#94939B'
+                            onChangeText={handleChange('targetYear')}
                             value={selectedTargetYear}
                             onFocus={() => setShowDropdown(true)}
                           />
@@ -214,10 +214,10 @@ const EditProfileDetailsBottomSheet = (props) => {
                               style={{
                                 width: 10,
                                 height: 28,
-                                marginRight: "6%",
+                                marginRight: '6%',
                               }}
                               source={Images.profile.down}
-                              resizeMode={"contain"}
+                              resizeMode={'contain'}
                             />
                           </TouchableOpacity>
                         </TouchableOpacity>
@@ -242,20 +242,20 @@ const EditProfileDetailsBottomSheet = (props) => {
                                     style={{
                                       width: 10,
                                       height: 30,
-                                      marginRight: "6%",
+                                      marginRight: '6%',
+                                      marginTop: 7,
                                     }}
                                     source={Images.profile.success}
-                                    resizeMode={"contain"}
+                                    resizeMode={'contain'}
                                   />
                                 )}
                               </View>
                               {targetYearOptions.length - 1 != i && (
                                 <Divider
                                   style={{
-                                    width: "100%",
-                                    top: 7,
+                                    width: '100%',
                                     opacity: Opacity.opacity,
-                                    borderColor: "white",
+                                    borderColor: 'white',
                                   }}
                                 />
                               )}
@@ -275,13 +275,13 @@ const EditProfileDetailsBottomSheet = (props) => {
                             Fonts.fontSizeExtraSmall,
                             {
                               color: Colors.textGray,
-                              textAlign: "left",
-                              paddingLeft: "3%",
+                              textAlign: 'left',
+                              paddingLeft: '3%',
                             },
                           ]}
-                          placeholder="Current grade"
-                          placeholderTextColor="#94939B"
-                          onChangeText={handleChange("currentGrade")}
+                          placeholder='Current grade'
+                          placeholderTextColor='#94939B'
+                          onChangeText={handleChange('currentGrade')}
                           value={values.currentGrade}
                         />
                       </View>
@@ -290,7 +290,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                       <View
                         style={{
                           flex: 1,
-                          justifyContent: "flex-end",
+                          justifyContent: 'flex-end',
                           top: 5,
                         }}
                       >
@@ -319,9 +319,9 @@ const EditProfileDetailsBottomSheet = (props) => {
                                 SAVE
                               </Text>
                               <AntDesign
-                                name="arrowright"
+                                name='arrowright'
                                 size={20}
-                                style={{ marginLeft: "2%" }}
+                                style={{ marginLeft: '2%' }}
                               />
                             </View>
                           </PrimaryGradient>
@@ -343,13 +343,13 @@ const EditProfileDetailsBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     // height:showDropdown === true ?  ,
@@ -360,19 +360,19 @@ const styles = StyleSheet.create({
   },
   scrollContentContainer: {
     flexGrow: 2,
-    paddingBottom: "5%",
+    paddingBottom: '5%',
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
 
   inputContainer: {
@@ -380,12 +380,12 @@ const styles = StyleSheet.create({
   },
   label: {
     marginBottom: 8,
-    fontWeight: "bold",
+    fontWeight: 'bold',
     color: Colors.white,
   },
   input: {
     borderWidth: 1,
-    borderColor: "#fff",
+    borderColor: '#fff',
     borderRadius: 4,
     color: Colors.white,
     paddingHorizontal: 12,
@@ -395,64 +395,64 @@ const styles = StyleSheet.create({
   inputField: {
     height: 48,
     borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.3)",
+    borderColor: 'rgba(255, 255, 255, 0.3)',
     borderRadius: 12,
   },
   errorText: {
-    color: "red",
+    color: 'red',
   },
   genderContainer: {
-    flexDirection: "row",
+    flexDirection: 'row',
     marginBottom: 16,
   },
   genderOption: {
     borderWidth: 1,
-    borderColor: "#ccc",
+    borderColor: '#ccc',
     borderRadius: 4,
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
   selectedGenderOption: {
-    backgroundColor: "blue",
+    backgroundColor: 'blue',
   },
   selectedGenderText: {
-    color: "white",
+    color: 'white',
   },
   submitButton: {
     backgroundColor: Colors.buttonBackgroundColor,
     borderRadius: 4,
     paddingVertical: 12,
-    alignItems: "center",
+    alignItems: 'center',
   },
   submitButtonText: {
     color: Colors.black,
-    fontWeight: "bold",
+    fontWeight: 'bold',
   },
   footerContainer: {
-    justifyContent: "flex-end",
+    justifyContent: 'flex-end',
   },
   previousAndNextBtn: {
     flex: 1,
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "center",
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
     borderRadius: 12,
     paddingVertical: 12,
-    marginBottom: "4%",
+    marginBottom: '4%',
     backgroundColor: Colors.coinScreenCardColor,
   },
   selectedOptionText: {
-    color: "blue",
+    color: 'blue',
   },
 
   dropdownContainer: {
-    position: "absolute",
+    position: 'absolute',
     bottom: -5,
     left: 0,
     right: 0,
-    backgroundColor: "#22222F",
+    backgroundColor: '#22222F',
     // borderWidth: 1,
-    borderColor: "#E5E5E5",
+    borderColor: '#E5E5E5',
     borderRadius: 12,
     elevation: 2,
     zIndex: 1,
@@ -464,16 +464,15 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: Colors.white,
     paddingHorizontal: 15,
-    flex: 1,
-    textAlignVertical: "center",
-    top: 2,
-    flexDirection: "row",
-    height: 50,
+    paddingTop: 5,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   dropdownRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     height: 50,
   },
 });
