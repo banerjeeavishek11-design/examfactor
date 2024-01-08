@@ -233,7 +233,8 @@ const DiagnosticAssessment = () => {
         correct: ans.correct,
         borderColor: '#ffffff33',
         isSelected: false,
-        ansContent: getCompleteText(ans.answerChoiceContents),
+        // ansContent: getCompleteText(ans.answerChoiceContents),
+        ansContent: [...ans.answerChoiceContents],
       };
     });
     setOptions(modified);
