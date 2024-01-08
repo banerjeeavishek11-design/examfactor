@@ -107,7 +107,6 @@ const SidebarUnAuthed = (props) => {
         setprofile(res.data);
       })
       .catch((error) => {
-        console.log('errorfromprofile', error);
         if (error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
@@ -120,6 +119,8 @@ const SidebarUnAuthed = (props) => {
         }
       });
   };
+
+console.log("profile",profile)
 
   const getProductDetails = async () => {
     try {

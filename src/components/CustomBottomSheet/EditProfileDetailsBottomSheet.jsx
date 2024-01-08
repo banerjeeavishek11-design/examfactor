@@ -11,7 +11,7 @@ import {
   TextInput,
   KeyboardAvoidingView,
   Platform,
-  Dimensions
+  Dimensions,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -105,43 +105,44 @@ const EditProfileDetailsBottomSheet = (props) => {
         transparent={true}
         avoidKeyboard={true}
       >
-        <View style={styles.modalContainer}>
-          <View
-            style={[
-              styles.bottomSheetContent,
-              Layout.paddingForCard,
-              { backgroundColor: Colors.bottomTabBackgroundColor },
-            ]}
-          >
-            <TouchableOpacity
-              onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          enabled={true}
+          style={styles.modalContainer}
+        >
+          {/* <View style={styles.modalContainer}> */}
+            <View
+              style={[
+                styles.bottomSheetContent,
+                Layout.paddingForCard,
+                { backgroundColor: Colors.bottomTabBackgroundColor },
+              ]}
             >
-              <AntDesign name="close" size={24} color="gray" />
-            </TouchableOpacity>
-            <View style={styles.center}>
               <TouchableOpacity
-                style={styles.slideIndicator}
                 onPress={handleSlideDown}
+                style={{ position: "absolute", top: -35, left: "98%" }}
               >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
+                <AntDesign name="close" size={24} color="gray" />
               </TouchableOpacity>
-            </View>
-            <View style={{ marginTop: "5%", paddingBottom: "4%" }}>
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
-                Edit personal details
-              </Text>
-            </View>
-            <KeyboardAvoidingView
-              behavior={Platform.OS === "ios" ? "padding" : "height"}
-              enabled={true}
-            >
+              <View style={styles.center}>
+                <TouchableOpacity
+                  style={styles.slideIndicator}
+                  onPress={handleSlideDown}
+                >
+                  <AntDesign name="minus" size={24} color="#2F2B3A" />
+                </TouchableOpacity>
+              </View>
+              <View style={{ marginTop: "5%", paddingBottom: "4%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Edit personal details
+                </Text>
+              </View>
               <ScrollView
                 contentContainerStyle={[
                   styles.scrollContentContainer,
@@ -361,13 +362,13 @@ const EditProfileDetailsBottomSheet = (props) => {
                             Fonts.fontSizeExtraSmall,
                             {
                               color: Colors.textGray,
-                              textAlign: 'left',
-                              paddingLeft: '3%',
+                              textAlign: "left",
+                              paddingLeft: "3%",
                             },
                           ]}
-                          placeholder='Email'
-                          placeholderTextColor='#94939B'
-                          onChangeText={handleChange('email')}
+                          placeholder="Email"
+                          placeholderTextColor="#94939B"
+                          onChangeText={handleChange("email")}
                           value={values.email}
                         />
                       </View>
@@ -481,9 +482,9 @@ const EditProfileDetailsBottomSheet = (props) => {
                   )}
                 </Formik>
               </ScrollView>
-            </KeyboardAvoidingView>
-          </View>
-        </View>
+            </View>
+          {/* </View> */}
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
