@@ -383,6 +383,7 @@ const Assessment = (props) => {
       if (val?.contentType === 'IMAGE') {
         return (
           <Image
+            key={val.data}
             source={{
               uri: val.data,
             }}
@@ -399,6 +400,7 @@ const Assessment = (props) => {
       } else if (val?.contentType === 'TEXT') {
         return (
           <MathJax
+            key={val.data}
             mathJaxOptions={mmlOptions}
             html={`<div>${val.data}</div>`}
             style={[mathjaxStyles.mathjaxContainer]}
