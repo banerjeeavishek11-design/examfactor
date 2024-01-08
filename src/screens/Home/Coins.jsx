@@ -98,11 +98,9 @@ const Coins = () => {
     navigation.goBack();
   };
 
-
   const openTermsAndCondition = () => {
     Linking.openURL('https://www.examfactor.com/terms-and-conditions/');
   };
-
 
   return (
     <View style={[Layout.container]}>

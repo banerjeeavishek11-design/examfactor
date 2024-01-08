@@ -198,7 +198,39 @@ const BookmarkedQuestions = () => {
     return questionparts;
   };
 
-  console.log("allBookmarkedQuestionsDetails", allBookmarkedQuestionsDetails);
+  const renderOption = (optionContent) => {
+    const content = optionContent?.map((val) => {
+      if (val?.contentType === "IMAGE") {
+        return (
+          <Image
+            key={val.data}
+            source={{
+              uri: val.data,
+            }}
+            style={{
+              width: "90%",
+              height: 250,
+              borderRadius: 12,
+              backgroundColor: "white",
+              marginVertical: 10,
+              resizeMode: "contain",
+            }}
+          />
+        );
+      } else if (val?.contentType === "TEXT") {
+        return (
+          <MathJax
+            key={val.data}
+            mathJaxOptions={mmlOptions}
+            html={`<div>${val.data}</div>`}
+            style={[mathjaxStyles.mathjaxContainer]}
+          />
+        );
+      } else return null;
+    });
+
+    return content;
+  };
 
   const goToNextQuestion = () => {
     if (currentQuestionIndex < allBookmarkedQuestionsDetails.length - 1) {
@@ -332,7 +364,7 @@ const BookmarkedQuestions = () => {
                       <View
                         key={qcon}
                         onLayout={(event) => handleContentLayout(event)}
-                        pointerEvents='none'
+                        pointerEvents="none"
                       >
                         {qcon.startsWith("https:") ? (
                           <Image
@@ -343,7 +375,7 @@ const BookmarkedQuestions = () => {
                               borderRadius: 12,
                               backgroundColor: "white",
                               padding: 3,
-                              resizeMode:'contain'
+                              resizeMode: "contain",
                             }}
                           />
                         ) : (
@@ -372,7 +404,10 @@ const BookmarkedQuestions = () => {
                       return (
                         <TouchableOpacity key={id} style={{ marginTop: "0%" }}>
                           <View style={choiceStyle} pointerEvents="none">
-                            <View style={[Layout.rowHCenter]} pointerEvents='none'>
+                            <View
+                              style={[Layout.rowHCenter]}
+                              pointerEvents="none"
+                            >
                               <Text
                                 style={[
                                   Fonts.fontSizeTiny,
@@ -402,11 +437,12 @@ const BookmarkedQuestions = () => {
                                   },
                                 ]}
                               >
-                                <MathJax
+                                {/* <MathJax
                                   mathJaxOptions={mmlOptions}
                                   html={`<div>${item.answerChoiceContents[0].data}</div>`}
                                   style={[mathjaxStyles.mathjaxContainer]}
-                                />
+                                /> */}
+                                {renderOption(item.answerChoiceContents)}
                               </View>
                             </View>
                           </View>
@@ -461,7 +497,7 @@ const BookmarkedQuestions = () => {
                                 borderRadius: 12,
                                 backgroundColor: "white",
                                 padding: 3,
-                                resizeMode:'contain'
+                                resizeMode: "contain",
                               }}
                             />
                           ) : (

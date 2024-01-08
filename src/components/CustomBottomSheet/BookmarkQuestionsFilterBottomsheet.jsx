@@ -90,9 +90,9 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
             </View>
             <ScrollView showsVerticalScrollIndicator={false}>
               <View>
-                {allChapterWithTopics?.map((item, index) => (
+                {allChapterWithTopics?.map((item) => (
                   <View
-                    key={index}
+                    key={item.chapterId}
                     style={[
                       Layout.fullWidth,
                       Layout.paddingForCard,
@@ -111,33 +111,36 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                         { color: Colors.white },
                       ]}
                     >
-                      {item.chapterDesc}
+                      {item?.chapterDesc}
                     </Text>
-                    {item.topics.map((topic, index) => (
+                    {item.topics.map((topic) => (
                       <View
-                        key={index}
+                        key={topic.topicId}
                         style={[
                           Layout.row,
                           Layout.alignItemsCenter,
                           Layout.justifyContentBetween,
-                          { width: "99%" },
+                          { width: "100%" },
                         ]}
                       >
-                        <Text
-                          style={[
-                            Fonts.fontSizeSmall,
-                            Fonts.fontWeightSmall,
-                            { color: Colors.streakTextColor },
-                          ]}
-                        >
-                          {topic.topicDesc}
-                        </Text>
+                        <View style={{width:'90%'}}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              { color: Colors.streakTextColor },
+                            ]}
+                          >
+                            {topic?.topicDesc}
+                          </Text>
+                        </View>
+
                         <TouchableOpacity
                           onPress={() => handleToggle(topic.topicDesc)}
                           activeOpacity={0.8}
                         >
                           <View style={[styles.checkbox]}>
-                            {selectedTopics.includes(topic.topicDesc) && ( // Check if topic is selected
+                            {selectedTopics.includes(topic.topicDesc) && (
                               <Ionicons
                                 name="checkmark-outline"
                                 size={18}
