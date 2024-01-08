@@ -378,6 +378,38 @@ const Assessment = (props) => {
     setFinishAssessmentBottomSheet(true);
   };
 
+  const renderOption = (optionContent) => {
+    const content = optionContent?.map((val) => {
+      if (val?.contentType === 'IMAGE') {
+        return (
+          <Image
+            source={{
+              uri: val.data,
+            }}
+            style={{
+              width: '90%',
+              height: 250,
+              borderRadius: 12,
+              backgroundColor: 'white',
+              marginVertical: 10,
+              resizeMode: 'contain',
+            }}
+          />
+        );
+      } else if (val?.contentType === 'TEXT') {
+        return (
+          <MathJax
+            mathJaxOptions={mmlOptions}
+            html={`<div>${val.data}</div>`}
+            style={[mathjaxStyles.mathjaxContainer]}
+          />
+        );
+      } else return null;
+    });
+
+    return content;
+  };
+
   return (
     <View style={styles.container}>
       {isLoading ? (
@@ -758,7 +790,7 @@ const Assessment = (props) => {
                                 },
                               ]}
                             >
-                              {item.answerChoiceContents[0].data.startsWith(
+                              {/* {item.answerChoiceContents[0].data.startsWith(
                                 'https:'
                               ) ? (
                                 <Image
@@ -766,11 +798,12 @@ const Assessment = (props) => {
                                     uri: item.answerChoiceContents[0].data,
                                   }}
                                   style={{
-                                    width: '100%',
-                                    height: 300,
+                                    width: '90%',
+                                    height: 250,
                                     borderRadius: 12,
                                     backgroundColor: 'white',
-                                    padding: 3,
+                                    marginVertical: 10,
+                                    resizeMode: 'contain',
                                   }}
                                 />
                               ) : (
@@ -779,7 +812,8 @@ const Assessment = (props) => {
                                   html={`<div>${item.answerChoiceContents[0].data}</div>`}
                                   style={[mathjaxStyles.mathjaxContainer]}
                                 />
-                              )}
+                              )} */}
+                              {renderOption(item.answerChoiceContents)}
                             </View>
                           </View>
                         </View>
