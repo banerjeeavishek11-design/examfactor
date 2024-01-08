@@ -466,9 +466,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     flex: 1,
     textAlignVertical: "center",
-    // top: 2,
     flexDirection: "row",
-    // height: 50,
   },
   dropdownRow: {
     flexDirection: "row",
