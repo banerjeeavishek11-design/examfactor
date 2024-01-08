@@ -350,7 +350,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                         />
                       </View>
 
-                      {/* <View style={styles.inputContainer}>
+                      <View style={styles.inputContainer}>
                         <Text style={styles.label}>Email</Text>
                         <TextInput
                           style={[
@@ -370,7 +370,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                           onChangeText={handleChange('email')}
                           value={values.email}
                         />
-                      </View> */}
+                      </View>
 
                       <View style={styles.inputContainer}>
                         <Text style={styles.label}>
