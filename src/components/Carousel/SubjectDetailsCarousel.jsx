@@ -44,7 +44,12 @@ const SubjectDetailsCarousel = ({ refresh, openPayment }) => {
   }, []);
 
   useEffect(() => {
-    if (refresh) getCarouselList();
+    if (refresh) {
+      getCarouselList();
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
+    }
   }, [refresh]);
 
   useEffect(() => {

@@ -27,6 +27,9 @@ const api = axios.create({
 // );
 
 // Add a response interceptor
+let isRefreshing = false;
+let refreshPromise = null;
+
 api.interceptors.response.use(
   (response) => {
     return response;
@@ -36,22 +39,58 @@ api.interceptors.response.use(
     console.log('token error', error);
     if (error?.response?.status === 401 && !originalRequest.retry) {
       originalRequest.retry = true;
-      try {
-        const refreshToken = await AsyncStorage.getItem('refreshToken');
-        const result = await refresh(config, {
-          refreshToken,
-        });
-        await AsyncStorage.setItem('refreshToken', result.refreshToken);
-        await AsyncStorage.setItem('accessToken', result.accessToken);
-        // Retry the original request with the new token
-        originalRequest.headers.Authorization = `Bearer ${result.accessToken}`;
+
+      // Check if there's already a refreshPromise ongoing
+      if (!isRefreshing) {
+        isRefreshing = true;
+
+        try {
+          const refreshToken = await AsyncStorage.getItem('refreshToken');
+          const result = await refresh(config, {
+            refreshToken,
+          });
+
+          await AsyncStorage.setItem('refreshToken', result.refreshToken);
+          await AsyncStorage.setItem('accessToken', result.accessToken);
+
+          // Set the new token in the originalRequest header
+          originalRequest.headers.Authorization = `Bearer ${result.accessToken}`;
+          // Retry the original request with the new token
+          return axios(originalRequest);
+        } catch (err) {
+          // Handle refresh token error or redirect to login
+          console.log('refresh token error', err);
+          return Promise.reject(err);
+        } finally {
+          // Reset the refreshing state and resolve the promise
+          isRefreshing = false;
+          refreshPromise = null;
+        }
+      } else {
+        // If there's an ongoing refresh, wait for it to finish
+        if (!refreshPromise) {
+          refreshPromise = new Promise((resolve) => {
+            const interval = setInterval(() => {
+              if (!isRefreshing) {
+                clearInterval(interval);
+                resolve();
+              }
+            }, 100);
+          });
+        }
+
+        await refreshPromise;
+
+        // Set the new token in the originalRequest header
+        originalRequest.headers.Authorization = `Bearer ${await AsyncStorage.getItem(
+          'accessToken'
+        )}`;
+
+        // Retry the original request with the new token after waiting
         return axios(originalRequest);
-      } catch (err) {
-        // Handle refresh token error or redirect to login
-        console.log('refresh token error', err);
-        return Promise.reject(err);
       }
     }
+
     return Promise.reject(error);
   }
 );
