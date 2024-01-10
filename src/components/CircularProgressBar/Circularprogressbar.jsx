@@ -12,7 +12,7 @@ const ProgressBar = ({ progress, fontColor, alignment }) => {
         } else if (alignment === 'left') {
             return 'start';
         } else {
-            return 'middle'; // Default to center alignment
+            return 'middle'; 
         }
     };
 

@@ -25,7 +25,7 @@ import { useSelector } from "react-redux";
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const progress = 10;
+  const progress = 100;
   const [buttons, setButtons] = useState([
     { id: 3, text: "Physics", active: true },
     { id: 4, text: "Mathematics", active: false },

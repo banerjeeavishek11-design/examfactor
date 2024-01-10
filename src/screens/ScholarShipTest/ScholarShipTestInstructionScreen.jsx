@@ -66,6 +66,8 @@ const ScholarShipTestInstructionScreen = () => {
       });
   };
 
+  console.log("assessmentInstruction",assessmentInstruction?.id)
+
   const goToAssessmentScreen = async (assessmentIdAndProductId) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     const { assessmentId, productId } = assessmentIdAndProductId;

@@ -82,7 +82,7 @@ export default function ({}: ThemeVariables) {
       finishFlag: require('../theme/assets/images/finish_flag.png'),
     },
     homeScreen: {
-      group: require('./assets/images/socialGroup.png'),
+      group: require('./assets/images/socialgroup.png'),
       smile: require('./assets/images/smile.png'),
       streak: require('./assets/images/streak.png'),
       backgroundStreak: require('./assets/images/backgroundstreak.png'),
