@@ -24,7 +24,7 @@ const ReportsChart = () => {
     (value) => (value / totalQuestions) * 100
   );
 
-  const colors = ["#3DD598", "#FF575F", "#FFC542", "#3D3D4B"];
+  const colors = ["#3DD598", "#FF575F", "#FFC542", "#3D3D4B" ,];
 
   // Calculate total value for all segments
   const totalValue = values.reduce((sum, value) => sum + value, 0);

@@ -20,6 +20,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   notifyMessage,
   notifyWarningMessage,
+  notifyInfoMessage
 } from "../../utils/error-toast-API";
 
 const ScholarShipTestInstructionScreen = () => {
@@ -48,7 +49,7 @@ const ScholarShipTestInstructionScreen = () => {
         setIsLoading(false);
       })
       .catch((error) => {
-        console.log("error From Scholarship Instruction", error);
+        console.log("error From Scholarship Instruction", error.response.data.message);
         if (error.code === "invalid_grant") {
           console.log("assessmentsErr", error, error.code);
           navigation.reset({
@@ -57,17 +58,15 @@ const ScholarShipTestInstructionScreen = () => {
           });
           AsyncStorage.removeItem("accessToken");
           notifyMessage("Login required");
-        } else {
-          notifyMessage("Problem in fetching Scholarship Instruction details");
+        } else if(error.response.data.message === "Assessment not found"){
+          notifyInfoMessage("No Scholarship Test Present For This Subject");
           navigation.goBack();
         }
         setIsLoading(false);
-        console.log("errorFromFetchInstructionsDetails", error);
       });
   };
 
   const goToAssessmentScreen = async (assessmentIdAndProductId) => {
-    console.log("btn click");
     const accessToken = await AsyncStorage.getItem("accessToken");
     const { assessmentId, productId } = assessmentIdAndProductId;
     try {
@@ -76,7 +75,6 @@ const ScholarShipTestInstructionScreen = () => {
         accessToken,
         apiParams
       );
-      console.log("resFromAssesmentFromScholarship", res.data);
       navigation.replace("CountdownScreen", {
         assessmentDetails: res?.data,
         assessmentId,

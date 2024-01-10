@@ -55,6 +55,7 @@ const ScholarShipTestResultScreen = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
+
   useEffect(() => {
     getScholarShipTestResultDetailsByStudentId();
   }, []);
@@ -176,7 +177,7 @@ const ScholarShipTestResultScreen = () => {
           >
             <View style={[Layout.paddingForFullScreen, { paddingTop: 0 }]}>
               {/* TimerScreen Section */}
-              {!resultContentShow && showScholarShipResult != "true" && (
+              {!resultContentShow && !showScholarShipResult  && (
                 <TimeSpentTimer
                   pauseTime={pauseTime}
                   scholarShipTestName={scholarShipTestName}
@@ -456,7 +457,7 @@ const ScholarShipTestResultScreen = () => {
                           resizeMode={"contain"}
                         />
                         <View style={[Layout.rowHCenter, { width: "100%" }]}>
-                          <View style={{ width: "80%" }}>
+                          <View style={{ width: "75%" }}>
                             <Text
                               style={[
                                 Fonts.fontSizeTiny,
@@ -476,7 +477,7 @@ const ScholarShipTestResultScreen = () => {
                               You can attempt once again to get more Scholarship
                             </Text>
                           </View>
-                          <View style={{ width: "30%" }}>
+                          <View style={{ width: "25%" }}>
                             <Pressable
                               onPress={() =>
                                 setOpenScholarShipTestAllSubjectBottomSheetVisible(
