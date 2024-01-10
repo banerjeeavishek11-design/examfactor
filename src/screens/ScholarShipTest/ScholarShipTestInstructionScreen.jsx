@@ -15,12 +15,15 @@ import { useRoute } from "@react-navigation/native";
 import { PrimaryGradient, TimeSpentTimer } from "../../components";
 import { ScrollView } from "react-native-gesture-handler";
 import { getScholarShipTestInstructionDetails } from "../../services/studentService";
-import { getAssessmentsByAssessmentIdAndProductId } from "../../services/assessmentService";
+import {
+  getAssessmentsByAssessmentIdAndProductId,
+  getAssessmentsByAssessmentId,
+} from "../../services/assessmentService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   notifyMessage,
   notifyWarningMessage,
-  notifyInfoMessage
+  notifyInfoMessage,
 } from "../../utils/error-toast-API";
 
 const ScholarShipTestInstructionScreen = () => {
@@ -30,12 +33,14 @@ const ScholarShipTestInstructionScreen = () => {
   const { subjectId, subjectName } = route.params;
   const [isLoading, setIsLoading] = useState(false);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
+  const [scholarShipInstructionsDetails, setScholarShipInstructionsDetails] =
+    useState();
 
   useEffect(() => {
-    getInstructionsDetails();
+    getScholarShipDetails();
   }, []);
 
-  const getInstructionsDetails = async () => {
+  const getScholarShipDetails = async () => {
     setIsLoading(true);
     let queryParams = {
       subjectId: subjectId,
@@ -44,12 +49,15 @@ const ScholarShipTestInstructionScreen = () => {
     const accessToken = await AsyncStorage.getItem("accessToken");
     getScholarShipTestInstructionDetails(accessToken, queryParams)
       .then((res) => {
-        console.log("res From ScholarShip", res.data.assessment);
         setAssessmentInstruction(res.data.assessment);
+        getScholarShipInstructionsById(res?.data?.assessment?.id);
         setIsLoading(false);
       })
       .catch((error) => {
-        console.log("error From Scholarship Instruction", error.response.data.message);
+        console.log(
+          "error From Scholarship Instruction",
+          error.response.data.message
+        );
         if (error.code === "invalid_grant") {
           console.log("assessmentsErr", error, error.code);
           navigation.reset({
@@ -58,7 +66,7 @@ const ScholarShipTestInstructionScreen = () => {
           });
           AsyncStorage.removeItem("accessToken");
           notifyMessage("Login required");
-        } else if(error.response.data.message === "Assessment not found"){
+        } else if (error.response.data.message === "Assessment not found") {
           notifyInfoMessage("No Scholarship Test Present For This Subject");
           navigation.goBack();
         }
@@ -66,7 +74,30 @@ const ScholarShipTestInstructionScreen = () => {
       });
   };
 
-  console.log("assessmentInstruction",assessmentInstruction?.id)
+  const getScholarShipInstructionsById = async (id) => {
+    let queryParams = {
+      mode: "INSTRUCTION",
+    };
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getAssessmentsByAssessmentId(accessToken, queryParams, id)
+      .then((res) => {
+        setScholarShipInstructionsDetails(res.data);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        console.log("assessmentInstruction", error);
+        if (error?.response?.status === 401 || error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while fetching instruction");
+        }
+      });
+  };
 
   const goToAssessmentScreen = async (assessmentIdAndProductId) => {
     const accessToken = await AsyncStorage.getItem("accessToken");
@@ -239,7 +270,7 @@ const ScholarShipTestInstructionScreen = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {assessmentInstruction?.totalTime} minutes
+                    {scholarShipInstructionsDetails?.totalTime} minutes
                   </Text>
                 </View>
               </View>
@@ -270,6 +301,7 @@ const ScholarShipTestInstructionScreen = () => {
                       { color: Colors.white },
                     ]}
                   >
+                    {scholarShipInstructionsDetails?.totalNoOfQuestions}{" "}
                     Multiple Choice Questions
                   </Text>
                 </View>

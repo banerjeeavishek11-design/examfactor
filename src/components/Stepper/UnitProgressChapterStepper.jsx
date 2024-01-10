@@ -4,6 +4,7 @@ import AntDesign from "react-native-vector-icons/AntDesign";
 import { useTheme } from "../../hooks";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import DiagonisticTopicAndSubtopicBottomSheet from "../CustomBottomSheet/DiagonisticTopicAndSubtopicBottomSheet";
+import { Colors, Opacity } from "../../theme/Variables";
 
 const data = [
   { id: 1, chapterName: "Electric Flux", chapterTopic: "", completedStatus: 2 },
@@ -15,8 +16,8 @@ const data = [
   },
   {
     id: 3,
-    chapterName: "Heating effect of electric current and its applications",
-    chapterTopic: "Electric field",
+    chapterName: "Electric field ",
+    chapterTopic: "Heating effect of electric current and its applications",
     completedStatus: 1,
   },
   {
@@ -40,13 +41,12 @@ const ChapterStepper = () => {
     diagonisticTopicAndSubTopicBottomSheetVisible,
     setDiagonisticTopicAndSubTopicBottomSheetVisible,
   ] = useState(false);
-  const [chapterName,setChapterName] = useState('')
-
+  const [chapterName, setChapterName] = useState("");
 
   const buttonClick = (name) => {
     console.log(name);
     setDiagonisticTopicAndSubTopicBottomSheetVisible(true);
-    setChapterName(name)
+    setChapterName(name);
   };
 
   return (
@@ -96,23 +96,35 @@ const ChapterStepper = () => {
               </View>
             </View>
             <View style={{ marginLeft: "10%" }}>
-              {ele.chapterTopic ? (
-                <Text
-                  style={{
-                    color: ele.completedStatus === 1 ? "#7AF4FC" : null,
-                  }}
-                >
-                  {ele.chapterTopic}
-                </Text>
-              ) : null}
               <Text
                 style={[
                   styles.stepperText,
-                  { color: ele.completedStatus === 2 ? "#3DD598" : "#FFFFFF" },
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  {
+                    color:
+                      ele.completedStatus === 2
+                        ? "#3DD598"
+                        : "#FFFFFF"
+                       
+                  },
                 ]}
               >
                 {ele.chapterName}
               </Text>
+              {ele.chapterTopic ? (
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
+                    {
+                      color: Colors.white,
+                    },
+                  ]}
+                >
+                  {ele.chapterTopic}
+                </Text>
+              ) : null}
             </View>
           </View>
           <View>

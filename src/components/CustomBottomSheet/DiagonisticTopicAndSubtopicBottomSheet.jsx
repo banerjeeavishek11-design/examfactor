@@ -7,6 +7,7 @@ import {
   Text,
   Image,
   Clipboard,
+  Dimensions
 } from "react-native";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -19,6 +20,7 @@ import {
   notifyWarningMessage,
 } from "../../utils/error-toast-API";
 import { ScrollView } from "react-native-gesture-handler";
+import { Item } from "react-native-paper/lib/typescript/src/components/Drawer/Drawer";
 
 const data = [
   {
@@ -28,19 +30,19 @@ const data = [
       {
         id: 1,
         subTopic: "Drift of electrons & origin of resistance",
-        completedStatus: true,
+        strongArea: true,
       },
       {
-        id: 1,
+        id: 2,
         subTopic: "Electric current and voltage",
-        completedStatus: true,
+        strongArea: true,
       },
-      { id: 1, subTopic: "Resistivity, and Ohm's law" },
-      { id: 1, subTopic: "Electric power and DC circuits" },
-      // { id: 1, subTopic: "Resistivity, and Ohm's law" },
-      // { id: 1, subTopic: "Resistivity, and Ohm's law" },
-      // { id: 1, subTopic: "Resistivity, and Ohm's law" },
-      // { id: 1, subTopic: "Resistivity, and Ohm's law" },
+      { id: 3, subTopic: "Resistivity, and Ohm's law", strongArea: true },
+      { id: 4, subTopic: "Electric power and DC circuits" },
+      //   { id: 5, subTopic: "Resistivity, and Ohm's law" },
+      //   { id: 6, subTopic: "Resistivity, and Ohm's law" },
+      //   { id: 7, subTopic: "Resistivity, and Ohm's law" },
+      //   { id: 8, subTopic: "Resistivity, and Ohm's law" },
     ],
     completedStatus: 2,
   },
@@ -48,12 +50,17 @@ const data = [
     id: 2,
     chapterName: "Electric charges and their conservation",
     chapterTopic: [
-      { id: 1, subTopic: "Drift of electrons & origin of resistance" },
+      {
+        id: 1,
+        subTopic: "Drift of electrons & origin of resistance",
+        strongArea: true,
+      },
       { id: 1, subTopic: "Electric current and voltage" },
-      { id: 1, subTopic: "Resistivity, and Ohm's law" },
-      { id: 1, subTopic: "Electric power and DC circuits" },
+      { id: 1, subTopic: "Resistivity, and Ohm's law", strongArea: true },
+      { id: 1, subTopic: "Electric power and DC circuits", strongArea: true },
+      { id: 1, subTopic: "Combination of cells", strongArea: true },
     ],
-    completedStatus: 1,
+    completedStatus: 2,
   },
   {
     id: 3,
@@ -64,7 +71,7 @@ const data = [
       { id: 1, subTopic: "Resistivity, and Ohm's law" },
       { id: 1, subTopic: "Electric power and DC circuits" },
     ],
-    completedStatus: 0,
+    completedStatus: 1,
   },
   {
     id: 4,
@@ -78,6 +85,9 @@ const data = [
     completedStatus: 0,
   },
 ];
+
+const deviceHeight = Dimensions.get("window").height;
+const bottomSheetHeight = deviceHeight * 0.7;
 
 const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
   const {
@@ -131,6 +141,20 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                 {chapterName}
               </Text>
             </View>
+            <View style={[{backgroundColor:Colors.CardBackgroundColor,width:110,borderRadius:4,height:35,alignItems:'flex-start',justifyContent:'center',}]}>
+              <View style={[Layout.rowHCenter,{left:8}]}>
+                <AntDesign name="star" color={"#FFAB48"} size={14} />
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white,left:5,opacity:Opacity.opacity },
+                  ]}
+                >
+                  Strong Area
+                </Text>
+              </View>
+            </View>
             <View
               style={[
                 Layout.fullWidth,
@@ -140,38 +164,52 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
                   marginTop: "5%",
-                  //   paddingLeft:6
                 },
               ]}
             >
               <ScrollView
-                contentContainerStyle={[{ flexGrow: 1, paddingBottom: "25%" }]}
+                contentContainerStyle={[{ flexGrow: 1, paddingBottom: "35%" }]}
                 showsVerticalScrollIndicator={false}
               >
-                {data.map((ele, index) => {
-                  return (
+                <View>
+                  {data.map((ele, i) => (
                     <View
                       key={ele.id}
-                      style={[
-                        { display: "flex", marginLeft: "2%" },
-                        Layout.row,
-                        Layout.justifyContentBetween,
-                      ]}
+                      style={[Layout.row, { marginLeft: "2%", width: "90%" }]}
                     >
                       <View
-                        style={[{ display: "flex", width: "90%" }, Layout.row]}
-                      >
-                        <View style={{ alignItems: "center" }}>
+                        style={{
+                          width: 2,
+                          height: "100%",
+                          marginLeft: 10,
+                          backgroundColor:
+                            ele.completedStatus === 2 ? "#3DD598" : "#4E4E58",
+                          borderRadius: 10,
+                        }}
+                      ></View>
+
+                      <View style={{ marginBottom: 10 }}>
+                        <View
+                          style={{
+                            flexDirection: "row",
+                            justifyContent: "flex-start",
+                            alignItems: "center",
+                            gap: 10,
+                            right: 13,
+                          }}
+                        >
                           <View
                             style={[
                               styles.stepperBox,
                               {
                                 borderColor:
                                   ele.completedStatus === 0
-                                    ? "#4E4E58"
-                                    : "#3DD598",
+                                    ? "#3DD598"
+                                    : "transparent",
                                 backgroundColor:
-                                  ele.completedStatus === 2 ? "#3DD598" : "",
+                                  ele.completedStatus === 2
+                                    ? "#3DD598"
+                                    : Colors.CardBackgroundColor,
                               },
                             ]}
                           >
@@ -190,68 +228,76 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                               />
                             ) : null}
                           </View>
-
-                          <View>
-                            {index != data.length - 1 ? (
-                              <View
-                                style={[
-                                  styles.stepperBoxVerticalLine,
-                                  {
-                                    backgroundColor:
-                                      ele.completedStatus === 2
-                                        ? "#3DD598"
-                                        : "#4E4E58",
-                                  },
-                                ]}
-                              ></View>
-                            ) : null}
-                          </View>
-                        </View>
-
-                        <View style={{ marginLeft: "3%" }}>
                           <Text
                             style={[
-                              styles.stepperText,
-                              {
-                                // color:
-                                //   ele.completedStatus === 2
-                                //     ? "#3DD598"
-                                //     : "#FFFFFF",
-                                color:Colors.white
-                              },
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.white },
                             ]}
                           >
                             {ele.chapterName}
                           </Text>
+                        </View>
+                        {ele?.chapterTopic?.map((item,i) => (
+                          <View
+                            key={item.subTopic}
+                            style={[
+                              Layout.rowHCenter,
+                              {
+                                justifyContent: "flex-start",
+                                right: 4.5,
+                                marginTop: "6%",
+                                marginBottom: i === ele.chapterTopic.length - 1 ? '20%' : 0,
+                              },
+                            ]}
+                          >
+                            {ele.completedStatus == 2 ? (
+                              <View
+                                style={{
+                                  width: 7,
+                                  height: 7,
+                                  backgroundColor: "#3DD598",
+                                  borderRadius: 999,
+                                }}
+                              ></View>
+                            ) : null}
 
-                          {ele?.chapterTopic?.map((item, i) => (
                             <View
-                              style={{ marginTop: "5%" }}
-                              key={item.subTopic}
+                              style={[Layout.rowHCenter, { marginLeft: "8%",}]}
                             >
                               <Text
                                 style={[
-                                  styles.stepperText,
+                                  Fonts.fontSizeSmall,
+                                  Fonts.fontWeightSmall,
                                   {
                                     color:
-                                      item.completedStatus === true
+                                      ele.completedStatus === 2
                                         ? "#3DD598"
-                                        : Colors.white,
-
-                                    opacity:
-                                      item.completedStatus === true ? 1 : 0.5,
+                                        : Colors.streakTextColor,
+                                    marginTop: "2%",
                                   },
                                 ]}
                               >
                                 {item.subTopic}
                               </Text>
+                              <View
+                                style={{ marginLeft: "2%", marginTop: "2%" }}
+                              >
+                                {item.strongArea === true ? (
+                                  <AntDesign
+                                    name="star"
+                                    color={"#FFAB48"}
+                                    size={14}
+                                  />
+                                ) : null}
+                              </View>
                             </View>
-                          ))}
-                        </View>
+                          </View>
+                        ))}
                       </View>
                     </View>
-                  );
-                })}
+                  ))}
+                </View>
               </ScrollView>
             </View>
           </View>
@@ -270,10 +316,10 @@ const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
     justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    backgroundColor: "rgba(0, 0, 0, 1)",
   },
   bottomSheetContent: {
-    height: 650,
+    height: bottomSheetHeight,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,
@@ -296,13 +342,13 @@ const styles = StyleSheet.create({
     width: 25,
     height: 25,
     borderRadius: 15,
-    borderWidth: 1,
+    borderWidth: 2,
     justifyContent: "center",
     alignItems: "center",
   },
   stepperBoxVerticalLine: {
     width: 1,
-    minHeight: 220,
+    minHeight: 150,
     backgroundColor: "#3DD598",
   },
   stepperText: {

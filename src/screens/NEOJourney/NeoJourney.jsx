@@ -143,42 +143,18 @@ const NeoJourney = () => {
                 Layout.display,
               ]}
             >
-              {/* <TouchableOpacity onPress={goToCoinScreen}>
-                <View>
-                  <Image
-                    style={{ width: 28, height: 28, marginTop: "20%" }}
-                    source={Images.header.coin}
-                    resizeMode={"contain"}
-                  />
-                  <Badge
-                    style={{
-                      position: "absolute",
-                      top: -1,
-                      height: 17,
-                      width: 27,
-                      right: 0,
-                      backgroundColor: "#E53777",
-                      fontSize: 12,
-                      fontWeight: "600",
-                    }}
-                    visible={coinCount > 0}
-                    size={17}
-                  >
-                    {coinCount}
-                  </Badge>
-                </View>
-              </TouchableOpacity> */}
+             
               <TouchableOpacity onPress={goToCoinScreen}>
-                <View style={styles.coinContainer}>
-                  <View style={styles.badge}>
-                    <Text style={styles.badgeText}>{coinCount}</Text>
-                  </View>
-                  <Image
-                    style={styles.icon}
-                    source={Images.header.coin}
-                    resizeMode="contain"
-                  />
-                </View>
+              <View style={[styles.container]}>
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>{coinCount}</Text>
+              </View>
+              <Image
+                style={styles.icon}
+                source={Images.header.coin}
+                resizeMode='contain'
+              />
+            </View>
               </TouchableOpacity>
             </View>
           </View>
@@ -309,26 +285,27 @@ const NeoJourney = () => {
             >
               <View>
                 <TouchableOpacity onPress={handleStartNeoJourney}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.buttonTextColor },
+                  <PrimaryGradient
+                    styleProp={[
+                      styles.enrollBtn,
+                      Layout.alignItemsCenter,
+                      Layout.justifyContentCenter,
                     ]}
                   >
-                    START YOUR JOURNEY
-                  </Text>
+                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>
+                      START YOUR JOURNEY
+                    </Text>
+                  </PrimaryGradient>
                 </TouchableOpacity>
               </View>
               <View>
                 <Text
                   style={[
                     Fonts.fontSizeSmall,
-                    Fonts.fontWeightTiny,
+                    Fonts.fontWeightLarge,
                     {
-                      color: Colors.white,
+                      color: "#49E1FB",
                       textAlign: "right",
-                      opacity: Opacity.opacity,
                     },
                   ]}
                 >
@@ -478,14 +455,14 @@ const NeoJourney = () => {
                 style={[
                   Fonts.fontSizeRegular,
                   Fonts.fontWeightRegular,
-                  { color: Colors.buttonTextColor },
+                  { color: '#437681' },
                 ]}
               >
                 Spot weak areas
               </Text>
               <AntDesign
                 name="arrowright"
-                color={"#27D4FA"}
+                color={"#437681"}
                 size={20}
                 style={{ marginLeft: "6%" }}
               />
@@ -504,14 +481,14 @@ const NeoJourney = () => {
                 style={[
                   Fonts.fontSizeRegular,
                   Fonts.fontWeightRegular,
-                  { color: Colors.buttonTextColor },
+                  { color: '#437681' },
                 ]}
               >
                 Enhance strong areas
               </Text>
               <AntDesign
                 name="arrowright"
-                color={"#27D4FA"}
+                color={"#437681"}
                 size={20}
                 style={{ marginLeft: "6%" }}
               />
@@ -551,7 +528,7 @@ const NeoJourney = () => {
                 style={[
                   Fonts.fontSizeSmall,
                   Fonts.fontWeightSmall,
-                  { color: Colors.white, marginLeft: "2%" },
+                  { color: Colors.white, marginLeft: "2%",opacity:Opacity.opacity },
                 ]}
               >
                 20 coins on chapter completion
@@ -569,7 +546,7 @@ const NeoJourney = () => {
                 style={[
                   Fonts.fontSizeSmall,
                   Fonts.fontWeightSmall,
-                  { color: Colors.white, marginLeft: "2%" },
+                  { color: Colors.white, marginLeft: "2%",opacity:Opacity.opacity },
                 ]}
               >
                 50 coins on unit completion
@@ -678,6 +655,7 @@ const styles = StyleSheet.create({
   divider: {
     height: 1,
     backgroundColor: "#0B0B18",
+    borderWidth:1
   },
   unitProgressCard: {
     width: "100%",
@@ -706,6 +684,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 14,
     borderTopLeftRadius: 14,
     borderTopWidth: 1,
+    borderTopColor: Colors.white,
     padding: "5%",
   },
   enrollBtn: {
@@ -727,21 +706,21 @@ const styles = StyleSheet.create({
     marginTop: "-12%",
   },
   badge: {
-    backgroundColor: "#E53777",
+    backgroundColor: '#E53777',
     borderRadius: 12,
     minWidth: 20,
     paddingVertical: 2,
     paddingHorizontal: 6,
-    justifyContent: "center",
-    alignItems: "center",
-    top: "-1%",
+    justifyContent: 'center',
+    alignItems: 'center',
+    top: '5%',
     zIndex: 5,
-    position: "relative",
+    position: 'relative',
   },
   badgeText: {
     fontSize: 12,
-    fontWeight: "600",
-    color: "white",
+    fontWeight: '600',
+    color: 'white',
   },
   activeButton: {
     color: Colors.buttonBorderColor,

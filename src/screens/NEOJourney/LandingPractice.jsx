@@ -90,11 +90,11 @@ const LandingPractice = () => {
                 <View
                   style={[
                     {
-                      justifyContent: "flex-end",
+                      justifyContent:'center',
                       backgroundColor: "#4A4A5A",
-                      width: 86,
-                      height: 20,
-                      borderRadius: 5,
+                      width: 120,
+                      height: 25,
+                      borderRadius: 3,
                     },
                   ]}
                 >
@@ -102,7 +102,7 @@ const LandingPractice = () => {
                     style={[
                       Fonts.fontSizeSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.white, textAlign: "center" },
+                      { color: Colors.white,textAlign:'center',justifyContent:'center',top:1 },
                     ]}
                   >
                     CRASH COURSE
