@@ -16,3 +16,12 @@ export const notifyWarningMessage = (msg) => {
     position: "bottom",
   });
 };
+
+export const notifyInfoMessage = (msg) => {
+  Toast.show({
+    type: "info",
+    text1: "",
+    text2: msg,
+    position: "bottom",
+  });
+};

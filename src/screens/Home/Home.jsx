@@ -426,24 +426,18 @@ const Home = ({ route }) => {
           });
           AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
-        } else {
-          notifyMessage(
-            'Something went wrong while fetching scholarship result'
-          );
         }
         console.log('error From scholarship result', error);
       });
   };
 
   useEffect(() => {
-    // Assuming scholarshipCouponValidity is in UTC format
     const couponValidityDate = new Date(
       scholarShipResult?.scholarshipCouponValidity
     );
     console.log('couponValidityDate', couponValidityDate);
     const currentDate = new Date();
 
-    // Compare the dates
     setIsCouponValid(currentDate < couponValidityDate);
   }, [scholarShipResult?.scholarshipCouponValidity]);
 
@@ -1635,7 +1629,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 50,
-    borderColor: 'white',
+    borderColor: '#fff',
     borderWidth: 1,
   },
 });

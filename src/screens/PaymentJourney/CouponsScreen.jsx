@@ -7,31 +7,32 @@ import {
   ScrollView,
   ActivityIndicator,
   TouchableOpacity,
-} from 'react-native';
-import React, { useEffect, useState } from 'react';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { useNavigation, useRoute } from '@react-navigation/native';
+} from "react-native";
+import React, { useEffect, useState } from "react";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useNavigation, useRoute } from "@react-navigation/native";
 // import { TouchableOpacity } from 'react-native-gesture-handler';
-import { Badge } from 'react-native-paper';
-import { PrimaryGradient } from '../../components';
-import { useDispatch, useSelector } from 'react-redux';
-import { setSelectedCoupon } from '../../store/coupons';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Badge } from "react-native-paper";
+import { PrimaryGradient } from "../../components";
+import { useDispatch, useSelector } from "react-redux";
+import { setSelectedCoupon } from "../../store/coupons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   getActiveCoupon,
   getCouponByStudent,
-} from '../../services/couponService';
-import { notifyMessage } from '../../utils/error-toast-API';
-import Toast from 'react-native-toast-message';
+} from "../../services/couponService";
+import { notifyMessage } from "../../utils/error-toast-API";
+import Toast from "react-native-toast-message";
 
 const CouponsScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
-  const [selectedIndex, setSelectedIndex] = useState(-1);
-  const [couponCode, setCouponCode] = useState('');
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const { coupons, productId, productPrice } = useRoute().params;
+  const [selectedIndex, setSelectedIndex] = useState(-1);
+  const [couponCode, setCouponCode] = useState("");
+  const [isButtonDisabled, setButtonDisabled] = useState(true);
   const [couponList, setCouponList] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
@@ -55,8 +56,8 @@ const CouponsScreen = () => {
 
   const getAllCoupons = async () => {
     setIsLoading(true);
-    const studentId = await AsyncStorage.getItem('studentId');
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const studentId = await AsyncStorage.getItem("studentId");
+    const accessToken = await AsyncStorage.getItem("accessToken");
     const categoryId = selectedGoals[0].categoryName;
     const examId = selectedGoals[0].exams[0].examId;
 
@@ -65,14 +66,14 @@ const CouponsScreen = () => {
       productId,
       categoryId,
       examId,
-      couponTypes: 'SPECIFIC_DISCOUNT',
-      couponTypes: 'SCHOLARSHIP_DISCOUNT',
+      couponTypes: "SPECIFIC_DISCOUNT",
+      couponTypes: "SCHOLARSHIP_DISCOUNT",
     };
 
     const activeCouponParams = {
       categoryId,
       examId,
-      couponType: 'GENERAL_DISCOUNT',
+      couponType: "GENERAL_DISCOUNT",
     };
 
     try {
@@ -84,28 +85,28 @@ const CouponsScreen = () => {
         accessToken,
         activeCouponParams
       );
-      console.log('Student Coupon', studentCoupon.data);
-      console.log('Active coupon', activeCoupon.data);
+      console.log("Student Coupon", studentCoupon.data);
+      console.log("Active coupon", activeCoupon.data);
       setCouponList([...coupons, ...studentCoupon.data, ...activeCoupon.data]);
       setIsLoading(false);
     } catch (error) {
-      console.log('coupons screen error', error);
+      console.log("coupons screen error", error);
       setIsLoading(false);
-      if (error.code === 'invalid_grant') {
+      if (error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Login' }],
+          routes: [{ name: "Login" }],
         });
-        AsyncStorage.removeItem('accessToken');
-        notifyMessage('Login required');
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
       } else {
-        notifyMessage('Something went wrong while fetching coupon details');
+        notifyMessage("Something went wrong while fetching coupon details");
       }
     }
   };
 
   const goToCoinScreen = () => {
-    navigation.navigate('Coins');
+    navigation.navigate("Coins");
   };
 
   const handleApplyCoupon = () => {
@@ -113,24 +114,24 @@ const CouponsScreen = () => {
     const index = couponList.findIndex((val) => val.code === couponCode);
     if (index === -1) {
       Toast.show({
-        type: 'info',
+        type: "info",
         text1: `${couponCode} coupon not found`,
-        position: 'bottom',
+        position: "bottom",
       });
     } else if (
       productPrice < couponList[index].discountValue.minimumCartValue
     ) {
       Toast.show({
-        type: 'info',
+        type: "info",
         text1: `${couponCode} cannot apply`,
         text2: `Product price should be greater than ₹${couponList[index].discountValue.minimumCartValue}`,
-        position: 'bottom',
+        position: "bottom",
       });
     } else {
       Toast.show({
-        type: 'success',
+        type: "success",
         text1: `${couponCode} applied`,
-        position: 'bottom',
+        position: "bottom",
       });
       handleSelectedCoupon(index);
     }
@@ -146,12 +147,17 @@ const CouponsScreen = () => {
     dispatch(setSelectedCoupon(null));
   };
 
+  const onTextChange = (val) => {
+    setCouponCode(val);
+    setButtonDisabled(val === "");
+  };
+
   return (
     <View style={[Layout.container]}>
       {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size='large'
+            size="large"
             color={Colors.buttonBackgroundColor}
           />
         </View>
@@ -169,7 +175,7 @@ const CouponsScreen = () => {
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { display: 'flex' },
+                  { display: "flex" },
                 ]}
               >
                 <Image
@@ -180,13 +186,13 @@ const CouponsScreen = () => {
                     tintColor: Colors.streakTextColor,
                   }}
                   source={Images.header.backArrow}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: '7%' },
+                    { color: Colors.streakTextColor, marginLeft: "7%" },
                   ]}
                 >
                   Coupon
@@ -227,33 +233,32 @@ const CouponsScreen = () => {
                 </View>
               </TouchableOpacity>
             </View> */}
-             <View
+            <View
+              style={[
+                Layout.rowHCenter,
+                Layout.justifyContentBetween,
+                Layout.display,
+              ]}
+            >
+              <View
                 style={[
                   Layout.rowHCenter,
                   Layout.justifyContentBetween,
                   Layout.display,
                 ]}
               >
-                <View
-                  style={[
-                    Layout.rowHCenter,
-                    Layout.justifyContentBetween,
-                    Layout.display,
-                  ]}
-                >
-                  <TouchableOpacity onPress={goToCoinScreen}>
-                    <View style={styles.badge}>
-                      <Text style={styles.badgeText}>{coinCount}</Text>
-                    </View>
-                    <Image
-                      style={styles.icon}
-                      source={Images.header.coin}
-                      resizeMode='contain'
-                    />
-                  </TouchableOpacity>
-                </View>
+                <TouchableOpacity onPress={goToCoinScreen}>
+                  <View style={styles.badge}>
+                    <Text style={styles.badgeText}>{coinCount}</Text>
+                  </View>
+                  <Image
+                    style={styles.icon}
+                    source={Images.header.coin}
+                    resizeMode="contain"
+                  />
+                </TouchableOpacity>
               </View>
-
+            </View>
           </View>
           <View
             style={[
@@ -275,24 +280,25 @@ const CouponsScreen = () => {
                 Fonts.fontSizeExtraSmall,
                 {
                   color: Colors.inputFieldTextColor,
-                  textAlign: 'left',
-                  width: '72%',
+                  textAlign: "left",
+                  width: "72%",
                 },
               ]}
-              placeholder='Enter coupon code'
-              placeholderTextColor='#94939B'
-              onChangeText={(val) => setCouponCode(val)}
+              placeholder="Enter coupon code"
+              placeholderTextColor="#94939B"
+              onChangeText={onTextChange}
             />
             <TouchableOpacity
-              style={[styles.button]}
+              style={[styles.button, { opacity: isButtonDisabled ? 0.5 : 1 }]}
               onPress={handleApplyCoupon}
+              disabled={isButtonDisabled}
             >
               <PrimaryGradient styleProp={[styles.button]}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText,top:1 },
+                    { color: Colors.homeScreenSmallBtnText, top: 1 },
                   ]}
                 >
                   APPLY
@@ -308,7 +314,7 @@ const CouponsScreen = () => {
                 {
                   color: Colors.white,
                   opacity: Opacity.opacity,
-                  marginTop: '10%',
+                  marginTop: "10%",
                 },
               ]}
             >
@@ -322,7 +328,7 @@ const CouponsScreen = () => {
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightLarge,
                   Layout.textAlignCenter,
-                  { color: Colors.textGray, marginTop: '50%' },
+                  { color: Colors.textGray, marginTop: "50%" },
                 ]}
               >
                 No Available Coupons
@@ -340,7 +346,7 @@ const CouponsScreen = () => {
                       // height: 86,
                       borderRadius: 14,
                       backgroundColor: Colors.CardBackgroundColor,
-                      marginTop: '4%',
+                      marginTop: "4%",
                       opacity:
                         productPrice >= val.discountValue.minimumCartValue
                           ? 1
@@ -366,7 +372,7 @@ const CouponsScreen = () => {
                         Fonts.fontWeightTiny,
                         {
                           color: Colors.white,
-                          marginTop: '4%',
+                          marginTop: "4%",
                           opacity: Opacity.opacity,
                         },
                       ]}
@@ -379,7 +385,7 @@ const CouponsScreen = () => {
                         Fonts.fontWeightTiny,
                         {
                           color: Colors.white,
-                          marginTop: '4%',
+                          marginTop: "4%",
                           opacity: Opacity.opacity,
                         },
                       ]}
@@ -435,42 +441,42 @@ const styles = StyleSheet.create({
   inputField: {
     height: 48,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
+    borderColor: "rgba(255, 255, 255, 0.3)",
     borderRadius: 12,
   },
   button: {
     height: 32,
     width: 86,
     borderRadius: 9,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
   loader: {
-    minHeight: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   icon: {
     width: 38,
     height: 38,
-    marginTop: '-12%',
+    marginTop: "-12%",
   },
   badge: {
-    backgroundColor: '#E53777',
+    backgroundColor: "#E53777",
     borderRadius: 12,
     minWidth: 20,
     paddingVertical: 2,
     paddingHorizontal: 6,
-    justifyContent: 'center',
-    alignItems: 'center',
-    top: '5%',
+    justifyContent: "center",
+    alignItems: "center",
+    top: "5%",
     zIndex: 5,
-    position: 'relative',
+    position: "relative",
   },
   badgeText: {
     fontSize: 12,
-    fontWeight: '600',
-    color: 'white',
+    fontWeight: "600",
+    color: "white",
   },
 });
