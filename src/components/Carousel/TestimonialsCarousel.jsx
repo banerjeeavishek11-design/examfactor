@@ -76,7 +76,6 @@ const TestimonialsCarousel = ({ rating, refresh }) => {
     await testimonialList(accessToken, params)
       .then((res) => {
         setSubjecCarouselData(res.data.content);
-        console.log('res.data.content', res.data.content);
       })
       .catch((error) => {
         console.log(error);

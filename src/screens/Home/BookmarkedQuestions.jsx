@@ -19,6 +19,7 @@ import {
   BookmarkQuestionsFilterBottomsheet,
   MathJax,
   PrimaryGradient,
+  ContentParser,
 } from "../../components";
 import { getChaptersWithTopics } from "../../services/filterChapterService";
 import {
@@ -358,7 +359,7 @@ const BookmarkedQuestions = () => {
               </View>
               <View style={[Layout.row, Layout.justifyContentBetween]}>
                 <View style={{ width: "100%", height: "auto" }}>
-                  {allBookmarkedQuestionsDetails &&
+                  {/* {allBookmarkedQuestionsDetails &&
                     questionContent &&
                     questionContent?.map((qcon) => (
                       <View
@@ -386,7 +387,18 @@ const BookmarkedQuestions = () => {
                           />
                         )}
                       </View>
-                    ))}
+                    ))} */}
+                  {allBookmarkedQuestionsDetails && (
+                    <View pointerEvents="none">
+                      <ContentParser
+                        content={
+                          allBookmarkedQuestionsDetails[currentQuestionIndex]
+                            ?.question.questionContents
+                        }
+                      />
+                    </View>
+                  )}
+
                   {allBookmarkedQuestionsDetails &&
                     allBookmarkedQuestionsDetails[
                       currentQuestionIndex
@@ -437,11 +449,6 @@ const BookmarkedQuestions = () => {
                                   },
                                 ]}
                               >
-                                {/* <MathJax
-                                  mathJaxOptions={mmlOptions}
-                                  html={`<div>${item.answerChoiceContents[0].data}</div>`}
-                                  style={[mathjaxStyles.mathjaxContainer]}
-                                /> */}
                                 {renderOption(item.answerChoiceContents)}
                               </View>
                             </View>
@@ -460,6 +467,17 @@ const BookmarkedQuestions = () => {
                         </TouchableOpacity>
                       );
                     })}
+
+                  {/* {allBookmarkedQuestionsDetails && (
+                    <View pointerEvents="none">
+                      <ContentParser
+                        content={
+                          allBookmarkedQuestionsDetails[currentQuestionIndex]
+                            ?.question.solution
+                        }
+                      />
+                    </View>
+                  )} */}
 
                   <Text
                     style={[

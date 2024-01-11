@@ -23,7 +23,7 @@ const mathjaxStyles = {
 const QuestionTable = ({ content }) => {
   const { Layout, Fonts } = useTheme();
   useEffect(() => {
-    console.log('table content', content);
+    // console.log('table content', content);
   }, [content]);
 
   const titleStyle = [

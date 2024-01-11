@@ -74,7 +74,6 @@ const Report = () => {
         setScoreFromProduct(res.data?.score);
         getLeaderBoardDetailsByAssessmentId(res.data?.score);
         setIsLoading(false);
-        console.log('report details', res.data);
       })
       .catch((error) => {
         setIsLoading(false);

@@ -22,12 +22,12 @@ const ContentParser = ({ content }) => {
   const [parsed, setParsed] = useState([]);
 
   useEffect(() => {
-    console.log("parsed", parsed);
+    // console.log("parsed", parsed);
   }, [parsed]);
 
   useEffect(() => {
     if (content?.length) {
-      console.log("content", content);
+      // console.log("content", content);
       structureData();
     }
   }, [content]);

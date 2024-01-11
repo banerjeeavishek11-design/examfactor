@@ -129,6 +129,7 @@ const DiagnosticAssessment = () => {
       }
       console.log('quiz data:', quizData.data);
       setQuestion(quizData.data.question);
+      console.log('question.questionContents',question.questionContents)
       createOptionStructure(quizData.data.question);
       setPracId(practiceId ? practiceId : quizData.data.practiceId);
       setLoading(false);
@@ -311,10 +312,12 @@ const DiagnosticAssessment = () => {
     if (contentArr?.length) {
       const data = contentArr.map((ques) => ques.data).join(' ');
       // console.log(data);
-      return data;
+      return data;  
     }
     return '';
   };
+
+
 
   return (
     <View style={[Layout.container]}>

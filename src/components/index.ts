@@ -39,6 +39,7 @@ export { default as ViewSolutionBottomSheet } from './CustomBottomSheet/ViewSolu
 export { default as ThanksForYourFeedbackBottomSheet } from './CustomBottomSheet/ThanksForYourFeedbackBottomSheet';
 export {default as SelectOptionBeforeMakePaymentBottomSheet} from './CustomBottomSheet/SelectOptionBeforeMakePaymentBottomSheet';
 export {default as DiagonisticTopicAndSubtopicBottomSheet} from './CustomBottomSheet/DiagonisticTopicAndSubtopicBottomSheet';
+export {default as MaximumQuestionAttemptBottomSheet} from './CustomBottomSheet/MaximumQuestionAttemptBottomSheet';
 export {default as AllSubjectBottomSheet} from './CustomBottomSheet/AllSubjectBottomSheet';
 export { default as OptionCard } from './OptionCard/OptionCard';
 export { default as ProgressGamify } from './Stepper/ProgressGamify';

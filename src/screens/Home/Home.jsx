@@ -411,10 +411,6 @@ const Home = ({ route }) => {
     };
     getScholarShipTestResult(accessToken, queryParams)
       .then((res) => {
-        console.log(
-          'res from scholarship result from home on first rendering',
-          res.data
-        );
         setScholarShipResult(res.data);
       })
       .catch((error) => {

@@ -24,7 +24,12 @@ import {
   BookmarkAndReportBottomSheet,
 } from "../../components";
 import { testAllQuestionSolution } from "../../services/testViewSolutionService";
-import { PrimaryGradient, MathJax, QuestionTable } from "../../components";
+import {
+  PrimaryGradient,
+  MathJax,
+  QuestionTable,
+  ContentParser,
+} from "../../components";
 // import { FontAwesome } from '@expo/vector-icons';
 
 const Solution = () => {
@@ -165,42 +170,6 @@ const Solution = () => {
     return questionparts;
   };
 
-  const handleContentLayout = (event) => {
-    const { height } = event.nativeEvent.layout;
-    // Set the height of the ScrollView based on the content's height
-    setScrollViewHeight(height);
-  };
-
-  // const isCorrect = (item) => {
-  //   if (
-  //     item.id ==
-  //       viewReportDetails.sections[sectionIndex].answers[
-  //         currentQuestionIndexFromSolution
-  //       ].answers[0] &&
-  //     viewReportDetails.sections[sectionIndex].answers[
-  //       currentQuestionIndexFromSolution
-  //     ].correct === false
-  //   ) {
-  //     return { color: "#F55757", text: "Your Answer Is Incorrect", icon: "times" };
-  //   }
-  //   if (
-  //     item.id ==
-  //       viewReportDetails.sections[sectionIndex].answers[
-  //         currentQuestionIndexFromSolution
-  //       ].answers[0] &&
-  //     viewReportDetails.sections[sectionIndex].answers[
-  //       currentQuestionIndexFromSolution
-  //     ].correct === true
-  //   ) {
-  //     return { color: "#3DD598", text: "Your Answer Is Correct", icon: "check" };
-  //   }
-  //   if (item.id && item.correct) {
-  //     return { color: "#3DD598",  };
-  //   } else {
-  //     return { color: "1px solid rgba(255, 255, 255, 0.2);",  };
-  //   }
-  // };
-
   const isCorrect = (item) => {
     const correctAnswer =
       viewReportDetails.sections[sectionIndex].answers[
@@ -307,7 +276,6 @@ const Solution = () => {
     return content;
   };
 
-  // const questionContent = allQuestionsContent();
   const questionsSolutions = allQuestionsSolutions();
 
   return (
@@ -352,7 +320,7 @@ const Solution = () => {
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: "10%" },
+                      { color: Colors.streakTextColor, marginLeft: "5%" },
                     ]}
                   >
                     Solutions
@@ -472,7 +440,7 @@ const Solution = () => {
               </View>
             </View>
 
-            <View>
+            {/* <View>
               <Text
                 style={[
                   Fonts.fontSizeTiny,
@@ -482,8 +450,8 @@ const Solution = () => {
               >
                 Choose the correct option
               </Text>
-            </View>
-            {viewReportDetails.sections[sectionIndex].questions &&
+            </View> */}
+            {/* {viewReportDetails.sections[sectionIndex].questions &&
             questionContent.length
               ? questionContent.map((qcon, index) => {
                   const id =
@@ -546,7 +514,19 @@ const Solution = () => {
                     </View>
                   );
                 })
-              : null}
+              : null} */}
+
+            {viewReportDetails.sections[sectionIndex].questions && (
+              <View pointerEvents="none">
+                <ContentParser
+                  content={
+                    viewReportDetails.sections[sectionIndex].questions[
+                      currentQuestionIndexFromSolution
+                    ]?.questionContents
+                  }
+                />
+              </View>
+            )}
 
             {viewReportDetails.sections[sectionIndex].questions &&
               viewReportDetails.sections[sectionIndex].questions.length >
