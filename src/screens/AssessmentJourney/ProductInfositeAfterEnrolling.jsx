@@ -29,7 +29,7 @@ import { host, productService } from "../../environment/Environment";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { generateUniqueFilename } from "../../utils/utility-methods";
 import RNFetchBlob from "rn-fetch-blob";
-import { AllSubjectBottomSheet } from "../../components";
+import { AllSubjectBottomSheet, PrimaryGradient } from "../../components";
 
 import { t } from "i18next";
 
@@ -82,7 +82,7 @@ const buttons = {
 
 const htmlstyle = {
   h2: { color: "white", fontSize: 26 },
-  p: { color: "white", },
+  p: { color: "white" },
   div: { color: "white" },
 };
 
@@ -786,45 +786,43 @@ const ProductInfositeAfterEnrolling = () => {
               </View>
               {tabButtons[0].active ? (
                 <View>
-                  <View>
-                    {filteredInprogressAssessments?.map((ele, i) => (
-                      <View key={i}>
-                        <CommonButton
-                          title={ele.assessmentName}
-                          subTitle={ele.totalNoOfQuestions}
-                          Question={<Text>Questions • </Text>}
-                          time={ele.totalTime}
-                          icon={
-                            <Rightarrow
-                              name="arrowright"
-                              color={"#27D4FA"}
-                              size={25}
-                              style={{ marginTop: "2%" }}
-                            />
-                          }
-                          titleColor={Colors.white}
-                          subTitleColor={Colors.white}
-                          subTitleOpacity={Opacity.opacity}
-                          onPress={() => goToInstructionsScreen(ele)}
-                        />
-                      </View>
-                    ))}
-                    {!filteredInprogressAssessments.length && (
-                      <Text
-                        style={[
-                          Fonts.fontSizeRegular,
-                          Fonts.fontWeightSmall,
-                          {
-                            color: Colors.white,
-                            textAlign: "center",
-                            marginTop: "10%",
-                          },
-                        ]}
-                      >
-                        No Data Found
-                      </Text>
-                    )}
-                  </View>
+                  {filteredInprogressAssessments?.map((ele, i) => (
+                    <View key={i}>
+                      <CommonButton
+                        title={ele.assessmentName}
+                        subTitle={ele.totalNoOfQuestions}
+                        Question={<Text>Questions • </Text>}
+                        time={ele.totalTime}
+                        icon={
+                          <Rightarrow
+                            name="arrowright"
+                            color={"#27D4FA"}
+                            size={25}
+                            style={{ marginTop: "2%" }}
+                          />
+                        }
+                        titleColor={Colors.white}
+                        subTitleColor={Colors.white}
+                        subTitleOpacity={Opacity.opacity}
+                        onPress={() => goToInstructionsScreen(ele)}
+                      />
+                    </View>
+                  ))}
+                  {!filteredInprogressAssessments.length && (
+                    <Text
+                      style={[
+                        Fonts.fontSizeRegular,
+                        Fonts.fontWeightSmall,
+                        {
+                          color: Colors.white,
+                          textAlign: "center",
+                          marginTop: "10%",
+                        },
+                      ]}
+                    >
+                      No Data Found
+                    </Text>
+                  )}
                 </View>
               ) : tabButtons[1].active ? (
                 <View>
@@ -861,20 +859,64 @@ const ProductInfositeAfterEnrolling = () => {
                       </View>
                     );
                   })}
-                  {!filteredCompletedAssessments.length && (
-                    <Text
+                  {!filteredCompletedAssessments.length   && (
+                    <View
                       style={[
-                        Fonts.fontSizeRegular,
-                        Fonts.fontWeightSmall,
+                        Layout.paddingForCard,
                         {
-                          color: Colors.white,
-                          textAlign: "center",
-                          marginTop: "10%",
+                          height: 418,
+                          width: "100%",
+                          backgroundColor: Colors.CardBackgroundColor,
+                          borderRadius: 8,
                         },
                       ]}
                     >
-                      No Data Found
-                    </Text>
+                      <View style={[Layout.alignItemsCenter]}>
+                        <Image
+                          style={{ width: 252, height: 268 }}
+                          source={Images.assessment.completedMock}
+                          resizeMode="contain"
+                        />
+                        <Text
+                          style={[
+                            Fonts.fontSizeRegular,
+                            Fonts.fontWeightTiny,
+                            { color: Colors.white },
+                          ]}
+                        >
+                          Please complete the mock
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeSmall,
+                            Fonts.fontWeightSmall,
+                            { color: Colors.white },
+                          ]}
+                        >
+                          Nothing have been completed
+                        </Text>
+                        <TouchableOpacity
+                          onPress={() => handleClick(tabButtons[0].id)}
+                        >
+                          <PrimaryGradient
+                            styleProp={[
+                              styles.enrollBtn,
+                              Layout.alignItemsCenter,
+                              Layout.justifyContentCenter,
+                            ]}
+                          >
+                            <Text
+                              style={[
+                                Fonts.fontSizeRegular,
+                                Fonts.fontWeightLarge,
+                              ]}
+                            >
+                              Go to To do
+                            </Text>
+                          </PrimaryGradient>
+                        </TouchableOpacity>
+                      </View>
+                    </View>
                   )}
                 </View>
               ) : //  tabButtons[2].active ? (
@@ -889,6 +931,62 @@ const ProductInfositeAfterEnrolling = () => {
               //   </Text>
               // ) :
               null}
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.textGray, marginTop: "3%" },
+                ]}
+              >
+                LIVE
+              </Text>
+              <View style={{ bottom: "1%" }}>
+                <CommonButton
+                  title={`Conductors and insulators`}
+                  subTitle={`Test will be`}
+                  // Question={<Text>Questions • </Text>}
+                  time={120}
+                  live={
+                    <View
+                      style={[
+                        {
+                          backgroundColor: "#FF575F",
+                          height: 18,
+                          width: 41,
+                          borderRadius: 2,
+                          justifyContent: "center",
+                          alignItems: "center",
+                          bottom: 1,
+                          marginLeft: "2%",
+                          marginRight: "3%",
+                        },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeSmall,
+                          Fonts.fontWeightSmall,
+                          { color: Colors.white, textAlign: "center" },
+                        ]}
+                      >
+                        • Live
+                      </Text>
+                    </View>
+                  }
+                  icon={
+                    <Rightarrow
+                      name="arrowright"
+                      color={"#27D4FA"}
+                      size={25}
+                      style={{ marginTop: "2%" }}
+                    />
+                  }
+                  titleColor={Colors.white}
+                  subTitleColor={Colors.white}
+                  subTitleOpacity={Opacity.opacity}
+                  // onPress={() => goToInstructionsScreen(ele)}
+                />
+              </View>
             </ScrollView>
           </View>
         )}
@@ -970,5 +1068,16 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "600",
     color: "white",
+  },
+  enrollBtn: {
+    height: 42,
+    width: 208,
+    borderRadius: 7,
+    backgroundColor: Colors.buttonBackgroundColor,
+    paddingLeft: 20,
+    paddingRight: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: "6%",
   },
 });

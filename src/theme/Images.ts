@@ -52,6 +52,8 @@ export default function ({}: ThemeVariables) {
       clearResponse: require('./assets/images/clearresponse.png'),
       finishTestTick: require('./assets/images/finishTest.png'),
       viewInstructions: require('./assets/images/viewinstructions.png'),
+      live:require('./assets/images/live.png'),
+      completedMock:require('./assets/images/completedmock.png'),
     },
     instructions: {
       attempted: require('./assets/images/attempted.png'),

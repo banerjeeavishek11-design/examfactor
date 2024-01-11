@@ -40,3 +40,16 @@ export function formatSecond2(seconds) {
     return `${remainingSecondsAfterMinutes}s`;
   }
 }
+
+
+export function formatMinutes(minutes) {
+  if (minutes < 60) {
+    return `${minutes} ${minutes === 1 ? 'min' : 'mins'}`;
+  } else {
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+    const formattedHours = hours.toString().padStart(2, '0');
+    const formattedMinutes = remainingMinutes.toString().padStart(2, '0');
+    return `${formattedHours}:${formattedMinutes} hrs`;
+  }
+}
