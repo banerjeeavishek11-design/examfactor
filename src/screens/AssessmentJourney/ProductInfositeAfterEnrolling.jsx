@@ -859,7 +859,7 @@ const ProductInfositeAfterEnrolling = () => {
                       </View>
                     );
                   })}
-                  {!filteredCompletedAssessments.length   && (
+                  {!filteredCompletedAssessments.length && (
                     <View
                       style={[
                         Layout.paddingForCard,
