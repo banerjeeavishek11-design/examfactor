@@ -1,9 +1,9 @@
-import React from "react";
-import { View, Text } from "react-native";
-import { Svg, Path } from "react-native-svg";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useSelector } from "react-redux";
+import React from 'react';
+import { View, Text } from 'react-native';
+import { Svg, Path } from 'react-native-svg';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useSelector } from 'react-redux';
 const ReportsChart = () => {
   const { Layout, Images, Fonts } = useTheme();
   const viewReportDetails = useSelector(
@@ -24,10 +24,10 @@ const ReportsChart = () => {
     (value) => (value / totalQuestions) * 100
   );
 
-  const colors = ["#3DD598", "#FF575F", "#FFC542", "#3D3D4B" ,];
+  const colors = ['#3DD598', '#FF575F', '#FFC542', '#3D3D4B'];
 
   // Calculate total value for all segments
-  const totalValue = values.reduce((sum, value) => sum + value, 0);
+  const totalValue = values.reduce((sum, value) => sum + value, 0.01);
 
   // Calculate angles for each segment
   const angles = values.map((value) => (value / totalValue) * Math.PI * 2);
@@ -81,21 +81,21 @@ const ReportsChart = () => {
 
   return (
     <View style={[Layout.row]}>
-      <View style={{ width: "60%" }}>
+      <View style={{ width: '60%' }}>
         <Svg width={200} height={200}>
           {renderSegments()}
           <View>
             <Text
               x={100}
               y={100}
-              fill="#000"
+              fill='#000'
               style={[
                 Fonts.fontSizeSmall,
                 Fonts.fontWeightSmall,
                 {
-                  textAlign: "center",
-                  justifyContent: "center",
-                  marginTop: "40%",
+                  textAlign: 'center',
+                  justifyContent: 'center',
+                  marginTop: '40%',
                   color: Colors.white,
                   opacity: Opacity.opacity,
                 },
@@ -108,8 +108,8 @@ const ReportsChart = () => {
                 Fonts.fontSizeSmall,
                 Fonts.fontWeightSmall,
                 {
-                  textAlign: "center",
-                  justifyContent: "center",
+                  textAlign: 'center',
+                  justifyContent: 'center',
                   color: Colors.white,
                   opacity: Opacity.opacity,
                 },
@@ -121,7 +121,7 @@ const ReportsChart = () => {
         </Svg>
       </View>
       <View
-        style={[{ marginTop: "0%", justifyContent: "center", width: "40%" }]}
+        style={[{ marginTop: '0%', justifyContent: 'center', width: '40%' }]}
       >
         <View style={[Layout.rowHCenter, { left: 10 }]}>
           <View
@@ -130,7 +130,7 @@ const ReportsChart = () => {
                 width: 15,
                 height: 8,
                 borderRadius: 16,
-                backgroundColor: "#3DD598",
+                backgroundColor: '#3DD598',
               },
             ]}
           ></View>
@@ -148,14 +148,14 @@ const ReportsChart = () => {
             Correct ({viewReportDetails.correctCount})
           </Text>
         </View>
-        <View style={[Layout.rowHCenter, { left: 10, marginTop: "20%" }]}>
+        <View style={[Layout.rowHCenter, { left: 10, marginTop: '20%' }]}>
           <View
             style={[
               {
                 width: 15,
                 height: 8,
                 borderRadius: 16,
-                backgroundColor: "#FF575F",
+                backgroundColor: '#FF575F',
               },
             ]}
           ></View>
@@ -173,14 +173,14 @@ const ReportsChart = () => {
             Incorrect ({viewReportDetails.incorrectCount})
           </Text>
         </View>
-        <View style={[Layout.rowHCenter, { left: 10, marginTop: "20%" }]}>
+        <View style={[Layout.rowHCenter, { left: 10, marginTop: '20%' }]}>
           <View
             style={[
               {
                 width: 15,
                 height: 8,
                 borderRadius: 16,
-                backgroundColor: "#FFC542",
+                backgroundColor: '#FFC542',
               },
             ]}
           ></View>
