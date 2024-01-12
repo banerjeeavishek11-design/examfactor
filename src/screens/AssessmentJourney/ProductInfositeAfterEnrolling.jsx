@@ -107,6 +107,12 @@ const ProductInfositeAfterEnrolling = () => {
   const [tableofContentsHtml, setTableofContentsHtml] = useState("");
   const { productId } = route.params;
   const launchDate = moment(productInfo?.launchDate).format("LL");
+  const [filteredAssessmentType, setFilteredAssessmentType] = useState([]);
+  const [filterUniqueAssessmentType, setFilterUniqueAssessmentType] = useState(
+    []
+  );
+  const [allSubjectLinkedAssessmentData, setAllSubjectLinkedAssessmentData] =
+    useState();
 
   const [tabButtons, setTabButtons] = useState([
     { id: 1, text: "To do", active: true },
@@ -209,6 +215,7 @@ const ProductInfositeAfterEnrolling = () => {
   };
 
   const goToInstructionsScreen = (element) => {
+    console.log('element',element)
     let assessmentId = element.assessmentId;
     let assessmentName = element.assessmentName;
     navigation.navigate("Instructions", {
@@ -267,6 +274,46 @@ const ProductInfositeAfterEnrolling = () => {
     setFilteredInprogressAssessments(temp);
     toDoAssessmentsForSubjectWiseFilter = temp;
   };
+
+  useEffect(() => {
+    if (filteredInprogressAssessments) {
+      const assessmentType = filteredInprogressAssessments.map(
+        (ele) => ele.assessmentType
+      );
+      setFilteredAssessmentType(assessmentType);
+    }
+  }, [filteredInprogressAssessments]);
+
+  useEffect(() => {
+    if (filteredAssessmentType) {
+      const uniqueAssessmentType = Array.from(new Set(filteredAssessmentType));
+      setFilterUniqueAssessmentType(uniqueAssessmentType);
+    }
+  }, [filteredAssessmentType]);
+
+  const linkedAssessmentData = filterUniqueAssessmentType.map((val) => {
+    const productDetails = filteredInprogressAssessments
+      .filter((ele) => ele?.assessmentType === val)
+      .map((res) => {
+        return {
+          assessmentId:res.assessmentId,
+          assessmentName: res.assessmentName,
+          totalNoOfQuestions: res.totalNoOfQuestions,
+          totalTime: res.totalTime,
+          subjects: res.subjects,
+        };
+      });
+    return {
+      assessmentType: val,
+      productDetails,
+    };
+  });
+
+  useEffect(() => {
+    setAllSubjectLinkedAssessmentData(linkedAssessmentData);
+  }, [filterUniqueAssessmentType]);
+
+  useEffect(() => {}, [allSubjectLinkedAssessmentData]);
 
   const handleCompleted = (product) => {
     const temp = product.linkedAssessment?.filter((ele) => {
@@ -460,11 +507,11 @@ const ProductInfositeAfterEnrolling = () => {
                     {" "}
                     {productInfo?.prodctRating} •
                   </Text>
-                  {/* <Text
+                  <Text
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightSmall,
-                      { color: '#FFAB48', marginTop: '1%' },
+                      { color: "#FFAB48", marginTop: "1%" },
                     ]}
                   >
                     {" "}
@@ -475,10 +522,10 @@ const ProductInfositeAfterEnrolling = () => {
                       style={[
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightSmall,
-                        { color: Colors.white, marginTop: '1%' },
+                        { color: Colors.white, marginTop: "1%" },
                       ]}
                     >
-                      {' '}
+                      {" "}
                       {productInfo?.reviewComment} bought this pack
                     </Text>
                   ) : (
@@ -486,12 +533,12 @@ const ProductInfositeAfterEnrolling = () => {
                       style={[
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightSmall,
-                        { color: Colors.white, marginTop: '1%' },
+                        { color: Colors.white, marginTop: "1%" },
                       ]}
                     >
                       bought this pack
                     </Text>
-                  )} */}
+                  )}
                 </View>
                 <Text
                   style={[
@@ -760,7 +807,7 @@ const ProductInfositeAfterEnrolling = () => {
                 ))}
               </View>
 
-              <View style={{ marginTop: "2%" }}>
+              {/* <View style={{ marginTop: "2%" }}>
                 {productInfo?.serviceMapping?.map((ele, i) =>
                   ele.serviceItems?.map((item) => (
                     <View key={i} style={[Layout.row, { width: "92%" }]}>
@@ -783,32 +830,149 @@ const ProductInfositeAfterEnrolling = () => {
                     </View>
                   ))
                 )}
-              </View>
+              </View> */}
               {tabButtons[0].active ? (
+                // <View>
+                //   {filteredInprogressAssessments?.map((ele, i) => (
+                //     <View key={i}>
+                //       <CommonButton
+                //         title={ele.assessmentName}
+                //         subTitle={ele.totalNoOfQuestions}
+                //         Question={<Text>Questions • </Text>}
+                //         time={ele.totalTime}
+                //         icon={
+                //           <Rightarrow
+                //             name="arrowright"
+                //             color={"#27D4FA"}
+                //             size={25}
+                //             style={{ marginTop: "2%" }}
+                //           />
+                //         }
+                //         titleColor={Colors.white}
+                //         subTitleColor={Colors.white}
+                //         subTitleOpacity={Opacity.opacity}
+                //         onPress={() => goToInstructionsScreen(ele)}
+                //       />
+                //     </View>
+                //   ))}
+                //   {!filteredInprogressAssessments.length && (
+                //     <Text
+                //       style={[
+                //         Fonts.fontSizeRegular,
+                //         Fonts.fontWeightSmall,
+                //         {
+                //           color: Colors.white,
+                //           textAlign: "center",
+                //           marginTop: "10%",
+                //         },
+                //       ]}
+                //     >
+                //       No Data Found
+                //     </Text>
+                //   )}
+                // </View>
                 <View>
-                  {filteredInprogressAssessments?.map((ele, i) => (
-                    <View key={i}>
-                      <CommonButton
-                        title={ele.assessmentName}
-                        subTitle={ele.totalNoOfQuestions}
-                        Question={<Text>Questions • </Text>}
-                        time={ele.totalTime}
-                        icon={
-                          <Rightarrow
-                            name="arrowright"
-                            color={"#27D4FA"}
-                            size={25}
-                            style={{ marginTop: "2%" }}
-                          />
-                        }
-                        titleColor={Colors.white}
-                        subTitleColor={Colors.white}
-                        subTitleOpacity={Opacity.opacity}
-                        onPress={() => goToInstructionsScreen(ele)}
-                      />
+                  {allSubjectLinkedAssessmentData?.map((ele) => (
+                    <View key={ele.assessmentType}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          {
+                            color: Colors.white,
+                            marginTop: "3%",
+                            opacity: Opacity.opacity,
+                          },
+                        ]}
+                      >
+                        {ele?.assessmentType.replace(/_/g, " ")}
+                      </Text>
+                      {ele?.assessmentType ===
+                        "SELF_PACED_MOCK_FULL_SYLLABUS" && (
+                        <View>
+                          {ele.productDetails.map((sub) => (
+                            <View key={sub.assessmentName} style={{ top: -10 }}>
+                              <CommonButton
+                                title={sub.assessmentName}
+                                subTitle={sub.totalNoOfQuestions}
+                                Question={<Text>Questions • </Text>}
+                                time={sub.totalTime}
+                                icon={
+                                  <Rightarrow
+                                    name="arrowright"
+                                    color={"#27D4FA"}
+                                    size={25}
+                                    style={{ marginTop: "2%" }}
+                                  />
+                                }
+                                titleColor={Colors.white}
+                                subTitleColor={Colors.white}
+                                subTitleOpacity={Opacity.opacity}
+                                onPress={() => goToInstructionsScreen(sub)}
+                              />
+                            </View>
+                          ))}
+                        </View>
+                      )}
+                      {ele?.assessmentType === "LIVE_MOCK_FULL_SYLLABUS" && (
+                        <View>
+                          {ele.productDetails.map((sub) => (
+                            <View key={sub.assessmentName} style={{ top: -10 }}>
+                              <CommonButton
+                                title={sub.assessmentName}
+                                subTitle={sub.totalNoOfQuestions}
+                                Question={<Text>Questions • </Text>}
+                                time={sub.totalTime}
+                                live={
+                                  <View
+                                    style={[
+                                      {
+                                        backgroundColor: "#FF575F",
+                                        height: 18,
+                                        width: 41,
+                                        borderRadius: 2,
+                                        justifyContent: "center",
+                                        alignItems: "center",
+                                        bottom: 1,
+                                        marginLeft: "2%",
+                                        marginRight: "3%",
+                                      },
+                                    ]}
+                                  >
+                                    <Text
+                                      style={[
+                                        Fonts.fontSizeSmall,
+                                        Fonts.fontWeightSmall,
+                                        {
+                                          color: Colors.white,
+                                          textAlign: "center",
+                                        },
+                                      ]}
+                                    >
+                                      • Live
+                                    </Text>
+                                  </View>
+                                }
+                                icon={
+                                  <Rightarrow
+                                    name="arrowright"
+                                    color={"#27D4FA"}
+                                    size={25}
+                                    style={{ marginTop: "2%" }}
+                                  />
+                                }
+                                titleColor={Colors.white}
+                                subTitleColor={Colors.white}
+                                subTitleOpacity={Opacity.opacity}
+                                // onPress={() => goToInstructionsScreen(ele)}
+                              />
+                            </View>
+                          ))}
+                        </View>
+                      )}
                     </View>
                   ))}
-                  {!filteredInprogressAssessments.length && (
+                  {!allSubjectLinkedAssessmentData.length && (
                     <Text
                       style={[
                         Fonts.fontSizeRegular,
@@ -868,6 +1032,7 @@ const ProductInfositeAfterEnrolling = () => {
                           width: "100%",
                           backgroundColor: Colors.CardBackgroundColor,
                           borderRadius: 8,
+                          marginTop:'5%'
                         },
                       ]}
                     >
@@ -931,62 +1096,6 @@ const ProductInfositeAfterEnrolling = () => {
               //   </Text>
               // ) :
               null}
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.textGray, marginTop: "3%" },
-                ]}
-              >
-                LIVE
-              </Text>
-              <View style={{ bottom: "1%" }}>
-                <CommonButton
-                  title={`Conductors and insulators`}
-                  subTitle={`Test will be`}
-                  // Question={<Text>Questions • </Text>}
-                  time={120}
-                  live={
-                    <View
-                      style={[
-                        {
-                          backgroundColor: "#FF575F",
-                          height: 18,
-                          width: 41,
-                          borderRadius: 2,
-                          justifyContent: "center",
-                          alignItems: "center",
-                          bottom: 1,
-                          marginLeft: "2%",
-                          marginRight: "3%",
-                        },
-                      ]}
-                    >
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.white, textAlign: "center" },
-                        ]}
-                      >
-                        • Live
-                      </Text>
-                    </View>
-                  }
-                  icon={
-                    <Rightarrow
-                      name="arrowright"
-                      color={"#27D4FA"}
-                      size={25}
-                      style={{ marginTop: "2%" }}
-                    />
-                  }
-                  titleColor={Colors.white}
-                  subTitleColor={Colors.white}
-                  subTitleOpacity={Opacity.opacity}
-                  // onPress={() => goToInstructionsScreen(ele)}
-                />
-              </View>
             </ScrollView>
           </View>
         )}

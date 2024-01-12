@@ -5,22 +5,22 @@ import {
   Image,
   ImageBackground,
   Platform,
-} from 'react-native';
-import { Linking } from 'react-native';
-import React, { useState, useEffect } from 'react';
+} from "react-native";
+import { Linking } from "react-native";
+import React, { useState, useEffect } from "react";
 import {
   DrawerContentScrollView,
   useDrawerStatus,
-} from '@react-navigation/drawer';
-import { DrawerActions } from '@react-navigation/native';
-import { useTheme } from '../../hooks';
-import { Colors, Opacity } from '../../theme/Variables';
-import LinearGradient from 'react-native-linear-gradient';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import { useNavigation } from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import appVersion from '../../../package.json';
+} from "@react-navigation/drawer";
+import { DrawerActions } from "@react-navigation/native";
+import { useTheme } from "../../hooks";
+import { Colors, Opacity } from "../../theme/Variables";
+import LinearGradient from "react-native-linear-gradient";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import { useNavigation } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import appVersion from "../../../package.json";
 import {
   ReferandearnBottomsheet,
   RateUsBotttomSheet,
@@ -29,23 +29,24 @@ import {
   MakepaymentBottomSheet,
   TermsAndConditions,
   SelectOptionBeforeMakePaymentBottomSheet,
-} from '../../components';
-import { getMyProfile } from '../../services/myProfileService';
-import { useSelector } from 'react-redux';
+  ScholarShipTestAllSubjectBottomSheet,
+} from "../../components";
+import { getMyProfile } from "../../services/myProfileService";
+import { useSelector } from "react-redux";
 import {
   getProductsData,
   getPurchasedProductList,
-} from '../../services/productService';
-import { logout } from 'react-native-app-auth';
-import { notifyMessage } from '../../utils/error-toast-API';
-import { config } from '../../utils/auth.config';
-import WebEngage from 'react-native-webengage';
-import { getMyPurchasedProducts } from '../../services/studentService';
-import moment from 'moment';
-import { host, studentService } from '../../environment/Environment';
-import RNFetchBlob from 'rn-fetch-blob';
-import { generateUniqueFilename } from '../../utils/utility-methods';
-import Toast from 'react-native-toast-message';
+} from "../../services/productService";
+import { logout } from "react-native-app-auth";
+import { notifyMessage } from "../../utils/error-toast-API";
+import { config } from "../../utils/auth.config";
+import WebEngage from "react-native-webengage";
+import { getMyPurchasedProducts } from "../../services/studentService";
+import moment from "moment";
+import { host, studentService } from "../../environment/Environment";
+import RNFetchBlob from "rn-fetch-blob";
+import { generateUniqueFilename } from "../../utils/utility-methods";
+import Toast from "react-native-toast-message";
 
 var webengage = new WebEngage();
 
@@ -75,6 +76,7 @@ const SidebarUnAuthed = (props) => {
   ] = useState(false);
   const [studentIdForBookmark, setStudentIdForBookmark] = useState(null);
 
+
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
@@ -82,7 +84,7 @@ const SidebarUnAuthed = (props) => {
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
 
-  const isDrawerOpen = useDrawerStatus() === 'open';
+  const isDrawerOpen = useDrawerStatus() === "open";
 
   useEffect(() => {
     if (isDrawerOpen) {
@@ -97,34 +99,34 @@ const SidebarUnAuthed = (props) => {
   };
 
   const goToProfileDetailsScreen = () => {
-    navigation.navigate('ProfileDetails', { profile });
+    navigation.navigate("ProfileDetails", { profile });
   };
 
   const getMyProfileDetails = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     getMyProfile(accessToken)
       .then((res) => {
         setprofile(res.data);
       })
       .catch((error) => {
-        if (error.code === 'invalid_grant') {
+        if (error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
-          notifyMessage('Something went wrong while fetching profile details');
+          notifyMessage("Something went wrong while fetching profile details");
         }
       });
   };
 
-console.log("profile",profile)
+  console.log("profile", profile);
 
   const getProductDetails = async () => {
     try {
-      const accessToken = await AsyncStorage.getItem('accessToken');
+      const accessToken = await AsyncStorage.getItem("accessToken");
       const purchasedProduct = await getMyPurchasedProducts(accessToken, true);
       const productIds = purchasedProduct.data.map((val) => val.productId);
       if (productIds?.length) {
@@ -133,39 +135,39 @@ console.log("profile",profile)
           productIds
         );
         setProductList(purchasedProductDetails.data.content);
-        console.log('purchasedProductDetails', purchasedProductDetails.data);
+        console.log("purchasedProductDetails", purchasedProductDetails.data);
       } else {
         setProductList([]);
       }
-      console.log('purchasedProduct', purchasedProduct.data);
+      console.log("purchasedProduct", purchasedProduct.data);
       setProductsPurchased(purchasedProduct.data);
     } catch (error) {
-      console.log('product list error', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+      console.log("product list error", error);
+      if (error?.response?.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Login' }],
+          routes: [{ name: "Login" }],
         });
-        AsyncStorage.removeItem('accessToken');
+        AsyncStorage.removeItem("accessToken");
         setLoading(false);
-        notifyMessage('Login required');
+        notifyMessage("Login required");
       } else {
-        notifyMessage('Something went wrong while fetching product');
+        notifyMessage("Something went wrong while fetching product");
       }
     }
   };
 
   const loadPlans = async () => {
     setLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       const res = await getProductsData(accessToken, {
         active: true,
         catagoryCode: selectedGoals[0].categoryName,
         examId: selectedGoals[0].exams[0].examId,
-        keyFeature: 'PRACTICE',
-        state: 'PUBLISHED',
-        sort: 'rowCreatedDate dsc',
+        keyFeature: "PRACTICE",
+        state: "PUBLISHED",
+        sort: "rowCreatedDate dsc",
       });
       setPlansOptions(
         res.data.content.map((val) => {
@@ -181,17 +183,17 @@ console.log("profile",profile)
       );
       setLoading(false);
     } catch (error) {
-      console.log('product list error', error);
+      console.log("product list error", error);
       setLoading(false);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+      if (error?.response?.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Login' }],
+          routes: [{ name: "Login" }],
         });
-        AsyncStorage.removeItem('accessToken');
-        notifyMessage('Login required');
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
       } else {
-        notifyMessage('Something went wrong while fetching prices');
+        notifyMessage("Something went wrong while fetching prices");
         setmakePaymentBottomSheetVisible(false);
       }
     }
@@ -202,11 +204,11 @@ console.log("profile",profile)
       (val) => val.productId === productId
     )?.referenceOrderId;
 
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     const { dirs } = RNFetchBlob.fs;
     const dirToSave =
-      Platform.OS == 'ios' ? dirs.DocumentDir : dirs.DownloadDir;
-    const filename = 'invoice.pdf';
+      Platform.OS == "ios" ? dirs.DocumentDir : dirs.DownloadDir;
+    const filename = "invoice.pdf";
     const uniqueFilename = generateUniqueFilename(filename);
     try {
       const pdfData = await RNFetchBlob.config({
@@ -215,47 +217,47 @@ console.log("profile",profile)
           fileCache: true,
           title: uniqueFilename,
           path: `${dirToSave}/${uniqueFilename}`,
-          appendExt: 'pdf',
+          appendExt: "pdf",
         },
         addAndroidDownloads: {
           useDownloadManager: true,
           notification: true,
           title: uniqueFilename,
           mediaScannable: true,
-          mime: 'application/pdf',
+          mime: "application/pdf",
           path: `${dirToSave}/${uniqueFilename}`,
-          appendExt: 'pdf',
+          appendExt: "pdf",
         },
-      }).fetch('GET', `${studentService}/v1/payment/invoice/${orderId}`, {
-        'Content-Type': 'application/octet-stream',
+      }).fetch("GET", `${studentService}/v1/payment/invoice/${orderId}`, {
+        "Content-Type": "application/octet-stream",
         Authorization: `Bearer ${accessToken}`,
         Host: host,
       });
       const filePath = `${dirToSave}/${uniqueFilename}`;
-      if (Platform.OS === 'ios') {
+      if (Platform.OS === "ios") {
         await RNFetchBlob.fs.mv(pdfData.path(), filePath);
-        await RNFetchBlob.fs.writeFile(filePath, pdfData.data, 'base64');
+        await RNFetchBlob.fs.writeFile(filePath, pdfData.data, "base64");
         RNFetchBlob.ios.previewDocument(filePath);
       }
       Toast.show({
-        type: 'success',
-        text1: 'Invoice downloaded',
-        position: 'bottom',
+        type: "success",
+        text1: "Invoice downloaded",
+        position: "bottom",
       });
     } catch (error) {
-      console.log('Error from download invoice', error);
+      console.log("Error from download invoice", error);
       Toast.show({
-        type: 'error',
-        text1: 'Download Error',
-        text2: 'There is some issue while downloading the invoice',
-        position: 'bottom',
+        type: "error",
+        text1: "Download Error",
+        text2: "There is some issue while downloading the invoice",
+        position: "bottom",
       });
     }
   };
 
   useEffect(() => {
     const fetchData = async () => {
-      const id = await AsyncStorage.getItem('studentId');
+      const id = await AsyncStorage.getItem("studentId");
       setStudentIdForBookmark(id);
     };
     fetchData();
@@ -266,71 +268,60 @@ console.log("profile",profile)
   };
 
   const openTermsAndCondition = () => {
-    Linking.openURL('https://examfactor.com/terms-and-conditions/');
+    Linking.openURL("https://examfactor.com/terms-and-conditions/");
   };
 
   const openPrivacyPolicy = () => {
-    Linking.openURL('https://examfactor.com/privacy-policy/');
+    Linking.openURL("https://examfactor.com/privacy-policy/");
   };
 
   const logOut = async () => {
     try {
-      const idToken = await AsyncStorage.getItem('idToken');
+      const idToken = await AsyncStorage.getItem("idToken");
       const result = await logout(config, {
         idToken: idToken,
-        postLogoutRedirectUrl: 'examfactor://home',
+        postLogoutRedirectUrl: "examfactor://home",
       });
       webengage.user.logout();
-      await AsyncStorage.removeItem('accessToken');
-      await AsyncStorage.removeItem('refreshToken');
-      await AsyncStorage.removeItem('idToken');
-      await AsyncStorage.removeItem('selectedGoals');
+      await AsyncStorage.removeItem("accessToken");
+      await AsyncStorage.removeItem("refreshToken");
+      await AsyncStorage.removeItem("idToken");
+      await AsyncStorage.removeItem("selectedGoals");
       navigation.reset({
         index: 0,
-        routes: [{ name: 'Login' }],
+        routes: [{ name: "Login" }],
       });
     } catch (err) {
-      console.log('logout error', err);
-      notifyMessage('Something went wrong while logging out');
+      console.log("logout error", err);
+      notifyMessage("Something went wrong while logging out");
     }
   };
 
   return (
     <View style={[Layout.container]}>
-      <View>
-        <ReferandearnBottomsheet
-          setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible}
-          referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible}
-        />
-        <RateUsBotttomSheet
-          setRateUsBottomsheet={setRateUsBottomsheet}
-          rateUsBottomSheet={rateUsBottomSheet}
-          type={'PROFILE'}
-        />
-      </View>
       <View
         style={[
           Layout.row,
           Layout.justifyContentBetween,
           Layout.alignItemsCenter,
           Layout.paddingForFullScreen,
-          { paddingBottom: '2%' },
+          { paddingBottom: "2%" },
         ]}
       >
         <TouchableOpacity onPress={closeDrawer}>
           <View
-            style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
+            style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
           >
             <Image
               style={{ width: 7, height: 11, top: -1 }}
               source={Images.header.backArrow}
-              resizeMode={'contain'}
+              resizeMode={"contain"}
             />
             <Text
               style={[
                 Fonts.fontSizeExtraSmall,
                 Fonts.fontWeightLarge,
-                { color: Colors.streakTextColor, marginLeft: '8%' },
+                { color: Colors.streakTextColor, marginLeft: "8%" },
               ]}
             >
               Profile
@@ -341,11 +332,12 @@ console.log("profile",profile)
       <DrawerContentScrollView
         {...props}
         contentContainerStyle={{
-          paddingLeft: '4%',
-          paddingRight: '4%',
-          paddingTop: '4%',
-          paddingBottom: '4%',
+          paddingLeft: "4%",
+          paddingRight: "4%",
+          paddingTop: "4%",
+          paddingBottom: "4%",
         }}
+        showsVerticalScrollIndicator={false}
       >
         <TouchableOpacity
           style={[
@@ -367,15 +359,15 @@ console.log("profile",profile)
                   width: 42,
                   borderRadius: 100,
                   // opacity:0.4,
-                  backgroundColor: 'C0C0C0',
-                  justifyContent: 'center',
-                  alignItems: 'center',
+                  backgroundColor: "C0C0C0",
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
               >
                 <Image
                   style={[{ width: 42, height: 42, borderRadius: 100 }]}
                   source={{ uri: profile?.fileUrl }}
-                  resizeMode='cover'
+                  resizeMode="cover"
                 />
               </View>
             ) : (
@@ -384,16 +376,16 @@ console.log("profile",profile)
                   height: 42,
                   width: 42,
                   borderRadius: 100,
-                  backgroundColor: '#3F3D3D',
+                  backgroundColor: "#3F3D3D",
                   // opacity:0.4,
-                  justifyContent: 'center',
-                  alignItems: 'center',
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
               >
                 <Image
                   style={{ width: 24, height: 22, top: -1 }}
                   source={Images.header.user}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
               </View>
             )}
@@ -407,8 +399,8 @@ console.log("profile",profile)
                 { flex: 1 },
               ]}
             >
-              <View style={{ marginLeft: '6%' }}>
-                {profile?.fullName != ' ' ? (
+              <View style={{ marginLeft: "6%" }}>
+                {profile?.fullName != " " ? (
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -441,13 +433,13 @@ console.log("profile",profile)
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  {profile?.email}
+                   {studentIdForBookmark}
                 </Text>
               </View>
               <AntDesign
-                name='right'
+                name="right"
                 size={20}
-                style={{ marginLeft: '2%', color: 'white' }}
+                style={{ marginLeft: "2%", color: "white" }}
               />
             </View>
           </View>
@@ -457,7 +449,7 @@ console.log("profile",profile)
           style={[
             Fonts.fontWeightTiny,
             Fonts.fontWeightLarge,
-            { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity },
+            { color: Colors.white, marginTop: "5%", opacity: Opacity.opacity },
           ]}
         >
           SUBSCRIPTIONS
@@ -486,7 +478,7 @@ console.log("profile",profile)
               Layout.justifyContentBetween,
             ]}
           >
-            <View style={{ width: '50%' }}>
+            <View style={{ width: "50%" }}>
               <Text
                 style={[
                   Fonts.fontSizeTiny,
@@ -500,17 +492,17 @@ console.log("profile",profile)
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { width: '50%', marginTop: '3%' },
+                  { width: "50%", marginTop: "3%" },
                 ]}
               >
                 <Text
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white },
+                    { color: Colors.white,opacity:Opacity.opacity},
                   ]}
                 >
-                  starting{' '}
+                  starting{" "}
                 </Text>
                 <Text
                   style={[
@@ -519,12 +511,12 @@ console.log("profile",profile)
                     { color: Colors.white },
                   ]}
                 >
-                  {' '}
+                  {" "}
                   ₹{planOptions[0]?.price}
                 </Text>
               </View>
             </View>
-            <View style={{ width: 90, marginTop: '3%' }}>
+            <View style={{ width: 90, marginTop: "3%" }}>
               <TouchableOpacity onPress={openMakePaymentBottomSheet}>
                 <PrimaryGradient styleProp={[styles.button]}>
                   <Text
@@ -545,7 +537,7 @@ console.log("profile",profile)
           style={[
             Fonts.fontWeightTiny,
             Fonts.fontWeightLarge,
-            { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity },
+            { color: Colors.white, marginTop: "5%", opacity: Opacity.opacity },
           ]}
         >
           WALLET
@@ -567,16 +559,16 @@ console.log("profile",profile)
               style={[styles.backgroundImage, Layout.fill]}
             ></ImageBackground>
           </View>
-          <View style={{ width: '64%' }}>
+          <View style={{ width: "64%" }}>
             <View
               style={[Layout.display, Layout.row, Layout.justifyContentBetween]}
             >
               <Image
-                style={{ width: 28, height: 28, marginRight: '5%' }}
+                style={{ width: 28, height: 28, marginRight: "5%" }}
                 source={Images.header.coin}
-                resizeMode={'contain'}
+                resizeMode={"contain"}
               />
-              <View style={{ width: '90%' }}>
+              <View style={{ width: "90%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -590,21 +582,23 @@ console.log("profile",profile)
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { color: Colors.streakTextColor, marginTop: '2%' },
+                    { color: Colors.streakTextColor, marginTop: "2%" },
                   ]}
                 >
-                  Redeem your coins to buy assessment tests!
+                  Redeem your coins to buy tests!
                 </Text>
               </View>
               <View
                 style={{
                   width: 75,
-                  marginTop: '3%',
+                  marginTop: "3%",
                   marginLeft: 20,
                 }}
               >
                 <TouchableOpacity
-                  onPress={() => setCoinRedemptionBottomSheetVisible(true)}
+                  onPress={() =>
+                    setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true)
+                  }
                 >
                   <PrimaryGradient styleProp={[styles.button]}>
                     <Text
@@ -630,7 +624,7 @@ console.log("profile",profile)
                 Fonts.fontWeightLarge,
                 {
                   color: Colors.white,
-                  marginTop: '5%',
+                  marginTop: "5%",
                   opacity: Opacity.opacity,
                 },
               ]}
@@ -643,7 +637,7 @@ console.log("profile",profile)
                 styles.reedemCard,
                 Layout.fullWidth,
                 Layout.paddingForCard,
-                { backgroundColor: Colors.CardBackgroundColor, height: 'auto' },
+                { backgroundColor: Colors.CardBackgroundColor, height: "auto" },
               ]}
             >
               {productList.map((ele, idx) => (
@@ -655,7 +649,7 @@ console.log("profile",profile)
                       {
                         color: Colors.white,
                         opacity: Opacity.opacity,
-                        marginTop: '2%',
+                        marginTop: "2%",
                       },
                     ]}
                   >
@@ -668,18 +662,18 @@ console.log("profile",profile)
                       {
                         color: Colors.white,
                         opacity: Opacity.opacity,
-                        marginTop: '3%',
+                        marginTop: "3%",
                       },
                     ]}
                   >
-                    Payment{' '}
-                    {ele.totalPriceAfterDiscount.toLocaleString('en-IN', {
-                      style: 'currency',
-                      currency: 'INR',
-                    })}{' '}
-                    on {moment(ele.startDate).format('MMM Do, YYYY')}
+                    Payment{" "}
+                    {ele.totalPriceAfterDiscount.toLocaleString("en-IN", {
+                      style: "currency",
+                      currency: "INR",
+                    })}{" "}
+                    on {moment(ele.startDate).format("MMM Do, YYYY")}
                   </Text>
-                  <View style={{ width: '60%', marginTop: '3%' }}>
+                  <View style={{ width: "60%", marginTop: "3%" }}>
                     <TouchableOpacity
                       style={[Layout.rowHCenter]}
                       onPress={() => downloadInvoice(ele.id)}
@@ -697,8 +691,8 @@ console.log("profile",profile)
                     style={{ marginLeft: "15%" }}
                     onPress={() => downloadInvoice(ele.id)}
                   > */}
-                      <View style={{ left: '15%', bottom: '3%' }}>
-                        <AntDesign name='download' color='#7AF4FC' size={22} />
+                      <View style={{ left: "15%", bottom: "3%" }}>
+                        <AntDesign name="download" color="#7AF4FC" size={22} />
                       </View>
                     </TouchableOpacity>
                   </View>
@@ -711,6 +705,221 @@ console.log("profile",profile)
           </>
         ) : null}
 
+        <Text
+          style={[
+            Fonts.fontWeightTiny,
+            Fonts.fontWeightLarge,
+            { color: Colors.white, marginTop: "5%" },
+          ]}
+        >
+          Survey
+        </Text>
+
+        <TouchableOpacity
+          style={[
+            Layout.fullWidth,
+            Layout.paddingForCard,
+            {
+              backgroundColor: Colors.CardBackgroundColor,
+              borderRadius: 14,
+              height: 72,
+              marginTop: "3%",
+            },
+          ]}
+          onPress={() =>
+            Linking.openURL(
+              "https://exam-factors.surveysparrow.com/s/Survey-2---Bugs-and-Errors/tt-9r4VmeXTPTwiJvpnZL3JGh?"
+            )
+          }
+        >
+          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+            <Image
+              style={{ width: 38, height: 38 }}
+              source={Images.profile.bugsAnderror}
+              resizeMode={"contain"}
+            />
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                { flex: 1 },
+              ]}
+            >
+              <View style={{ marginLeft: "6%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Bugs & Error
+                </Text>
+              </View>
+              <AntDesign
+                name="right"
+                size={20}
+                style={{ marginLeft: "2%", color: "white" }}
+              />
+            </View>
+          </View>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[
+            Layout.fullWidth,
+            Layout.paddingForCard,
+            {
+              backgroundColor: Colors.CardBackgroundColor,
+              borderRadius: 14,
+              height: 72,
+              marginTop: "3%",
+            },
+          ]}
+          onPress={() =>
+            Linking.openURL(
+              "https://exam-factors.surveysparrow.com/s/Survey-1---User-Testing/tt-vgsciFGwwnenj3fMdoLdNi?"
+            )
+          }
+        >
+          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+            <Image
+              style={{ width: 38, height: 38 }}
+              source={Images.profile.accessibility}
+              resizeMode={"contain"}
+            />
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                { flex: 1 },
+              ]}
+            >
+              <View style={{ marginLeft: "6%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Usability & Accessibility
+                </Text>
+              </View>
+              <AntDesign
+                name="right"
+                size={20}
+                style={{ marginLeft: "2%", color: "white" }}
+              />
+            </View>
+          </View>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[
+            Layout.fullWidth,
+            Layout.paddingForCard,
+            {
+              backgroundColor: Colors.CardBackgroundColor,
+              borderRadius: 14,
+              height: 72,
+              marginTop: "3%",
+            },
+          ]}
+          onPress={() =>
+            Linking.openURL(
+              "https://exam-factors.surveysparrow.com/s/Open-Beta---Price-Testing/tt-ufaMBywmQXvtNzLxDL66Rk"
+            )
+          }
+        >
+          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+            <Image
+              style={{ width: 38, height: 38 }}
+              source={Images.profile.pricing}
+              resizeMode={"contain"}
+            />
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                { flex: 1 },
+              ]}
+            >
+              <View style={{ marginLeft: "6%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Pricing
+                </Text>
+              </View>
+              <AntDesign
+                name="right"
+                size={20}
+                style={{ marginLeft: "2%", color: "white" }}
+              />
+            </View>
+          </View>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[
+            Layout.fullWidth,
+            Layout.paddingForCard,
+            {
+              backgroundColor: Colors.CardBackgroundColor,
+              borderRadius: 14,
+              height: 72,
+              marginTop: "3%",
+            },
+          ]}
+          onPress={() =>
+            Linking.openURL(
+              " https://exam-factors.surveysparrow.com/s/NPS---Open-Beta/tt-8mX6gDYuyLNzMQiKDYFyBk"
+            )
+          }
+        >
+          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
+            <Image
+              style={{ width: 38, height: 38 }}
+              source={Images.profile.nps}
+              resizeMode={"contain"}
+            />
+            <View
+              style={[
+                Layout.display,
+                Layout.row,
+                Layout.alignItemsCenter,
+                Layout.justifyContentBetween,
+                { flex: 1 },
+              ]}
+            >
+              <View style={{ marginLeft: "6%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Net Promoter Score (NPS)
+                </Text>
+              </View>
+              <AntDesign
+                name="right"
+                size={20}
+                style={{ marginLeft: "2%", color: "white" }}
+              />
+            </View>
+          </View>
+        </TouchableOpacity>
+
         <View style={{ marginTop: 30 }}>
           <TouchableOpacity
             onPress={() => setreferAndEarnBottomsheetVisible(true)}
@@ -718,14 +927,14 @@ console.log("profile",profile)
             <LinearGradient
               start={{ x: 0.0, y: 0.0 }}
               end={{ x: 1.0, y: 0.0 }}
-              colors={['#F0C654', '#F3D678', '#D6BDA6']}
+              colors={["#F0C654", "#F3D678", "#D6BDA6"]}
               style={[
                 Layout.fullWidth,
                 Layout.paddingForCard,
                 {
                   borderRadius: 16,
                   height: 67,
-                  paddingTop: '2%',
+                  paddingTop: "2%",
                 },
               ]}
             >
@@ -742,7 +951,7 @@ console.log("profile",profile)
                 <Image
                   style={{ width: 23, height: 12 }}
                   source={Images.homeScreen.referRightArrow}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
               </View>
               <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
@@ -756,63 +965,12 @@ console.log("profile",profile)
           style={[
             Fonts.fontWeightTiny,
             Fonts.fontWeightLarge,
-            { color: Colors.white, marginTop: '5%', opacity: Opacity.opacity },
+            { color: Colors.white, marginTop: 25, opacity: Opacity.opacity },
           ]}
         >
           HELP & SUPPORT
         </Text>
 
-        {/* <TouchableOpacity
-          style={[
-            Layout.fullWidth,
-            Layout.paddingForCard,
-            {
-              backgroundColor: Colors.CardBackgroundColor,
-              borderRadius: 14,
-              height: 72,
-              marginTop: '3%',
-            },
-          ]}
-          onPress={() =>
-            Linking.openURL(
-              'https://exam-factors.surveysparrow.com/s/Survey-2---Bugs-and-Errors/tt-9r4VmeXTPTwiJvpnZL3JGh?'
-            )
-          }
-        >
-          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-            <Image
-              style={{ width: 38, height: 38 }}
-              source={Images.profile.bugsAnderror}
-              resizeMode={'contain'}
-            />
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                Layout.justifyContentBetween,
-                { flex: 1 },
-              ]}
-            >
-              <View style={{ marginLeft: '6%' }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Bugs & Error
-                </Text>
-              </View>
-              <AntDesign
-                name='right'
-                size={20}
-                style={{ marginLeft: '2%', color: 'white' }}
-              />
-            </View>
-          </View>
-        </TouchableOpacity>
         <TouchableOpacity
           style={[
             Layout.fullWidth,
@@ -821,161 +979,7 @@ console.log("profile",profile)
               backgroundColor: Colors.CardBackgroundColor,
               borderRadius: 14,
               height: 72,
-              marginTop: '3%',
-            },
-          ]}
-          onPress={() =>
-            Linking.openURL(
-              'https://exam-factors.surveysparrow.com/s/Survey-1---User-Testing/tt-vgsciFGwwnenj3fMdoLdNi?'
-            )
-          }
-        >
-          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-            <Image
-              style={{ width: 38, height: 38 }}
-              source={Images.profile.accessibility}
-              resizeMode={'contain'}
-            />
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                Layout.justifyContentBetween,
-                { flex: 1 },
-              ]}
-            >
-              <View style={{ marginLeft: '6%' }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Usability & Accessibility
-                </Text>
-              </View>
-              <AntDesign
-                name='right'
-                size={20}
-                style={{ marginLeft: '2%', color: 'white' }}
-              />
-            </View>
-          </View>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[
-            Layout.fullWidth,
-            Layout.paddingForCard,
-            {
-              backgroundColor: Colors.CardBackgroundColor,
-              borderRadius: 14,
-              height: 72,
-              marginTop: '3%',
-            },
-          ]}
-          onPress={() =>
-            Linking.openURL(
-              'https://exam-factors.surveysparrow.com/s/Open-Beta---Price-Testing/tt-ufaMBywmQXvtNzLxDL66Rk'
-            )
-          }
-        >
-          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-            <Image
-              style={{ width: 38, height: 38 }}
-              source={Images.profile.pricing}
-              resizeMode={'contain'}
-            />
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                Layout.justifyContentBetween,
-                { flex: 1 },
-              ]}
-            >
-              <View style={{ marginLeft: '6%' }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Pricing
-                </Text>
-              </View>
-              <AntDesign
-                name='right'
-                size={20}
-                style={{ marginLeft: '2%', color: 'white' }}
-              />
-            </View>
-          </View>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[
-            Layout.fullWidth,
-            Layout.paddingForCard,
-            {
-              backgroundColor: Colors.CardBackgroundColor,
-              borderRadius: 14,
-              height: 72,
-              marginTop: '3%',
-            },
-          ]}
-          onPress={() =>
-            Linking.openURL(
-              ' https://exam-factors.surveysparrow.com/s/NPS---Open-Beta/tt-8mX6gDYuyLNzMQiKDYFyBk'
-            )
-          }
-        >
-          <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
-            <Image
-              style={{ width: 38, height: 38 }}
-              source={Images.profile.nps}
-              resizeMode={'contain'}
-            />
-            <View
-              style={[
-                Layout.display,
-                Layout.row,
-                Layout.alignItemsCenter,
-                Layout.justifyContentBetween,
-                { flex: 1 },
-              ]}
-            >
-              <View style={{ marginLeft: '6%' }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Net Promoter Score (NPS)
-                </Text>
-              </View>
-              <AntDesign
-                name='right'
-                size={20}
-                style={{ marginLeft: '2%', color: 'white' }}
-              />
-            </View>
-          </View>
-        </TouchableOpacity> */}
-
-        <TouchableOpacity
-          style={[
-            Layout.fullWidth,
-            Layout.paddingForCard,
-            {
-              backgroundColor: Colors.CardBackgroundColor,
-              borderRadius: 14,
-              height: 72,
-              marginTop: '3%',
+              marginTop: "3%",
             },
           ]}
           onPress={() => setRateUsBottomsheet(true)}
@@ -984,7 +988,7 @@ console.log("profile",profile)
             <Image
               style={{ width: 38, height: 38 }}
               source={Images.profile.ratingUs}
-              resizeMode={'contain'}
+              resizeMode={"contain"}
             />
             <View
               style={[
@@ -995,7 +999,7 @@ console.log("profile",profile)
                 { flex: 1 },
               ]}
             >
-              <View style={{ marginLeft: '6%' }}>
+              <View style={{ marginLeft: "6%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -1016,9 +1020,9 @@ console.log("profile",profile)
                 </Text>
               </View>
               <AntDesign
-                name='right'
+                name="right"
                 size={20}
-                style={{ marginLeft: '2%', color: 'white' }}
+                style={{ marginLeft: "2%", color: "white" }}
               />
             </View>
           </View>
@@ -1032,16 +1036,16 @@ console.log("profile",profile)
               backgroundColor: Colors.CardBackgroundColor,
               borderRadius: 14,
               height: 72,
-              marginTop: '3%',
+              marginTop: "3%",
             },
           ]}
-          onPress={() => navigation.navigate('SupportScreen')}
+          onPress={() => navigation.navigate("SupportScreen")}
         >
           <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
             <Image
               style={{ width: 38, height: 38 }}
               source={Images.profile.supportUs}
-              resizeMode={'contain'}
+              resizeMode={"contain"}
             />
             <View
               style={[
@@ -1052,7 +1056,7 @@ console.log("profile",profile)
                 { flex: 1 },
               ]}
             >
-              <View style={{ marginLeft: '6%' }}>
+              <View style={{ marginLeft: "6%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -1073,9 +1077,9 @@ console.log("profile",profile)
                 </Text>
               </View>
               <AntDesign
-                name='right'
+                name="right"
                 size={20}
-                style={{ marginLeft: '2%', color: 'white' }}
+                style={{ marginLeft: "2%", color: "white" }}
               />
             </View>
           </View>
@@ -1089,16 +1093,16 @@ console.log("profile",profile)
               backgroundColor: Colors.CardBackgroundColor,
               borderRadius: 14,
               height: 72,
-              marginTop: '3%',
+              marginTop: "3%",
             },
           ]}
-          onPress={() => navigation.navigate('AppGuideScreen')}
+          onPress={() => navigation.navigate("AppGuideScreen")}
         >
           <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
             <Image
               style={{ width: 38, height: 38 }}
               source={Images.profile.appGuide}
-              resizeMode={'contain'}
+              resizeMode={"contain"}
             />
             <View
               style={[
@@ -1109,7 +1113,7 @@ console.log("profile",profile)
                 { flex: 1 },
               ]}
             >
-              <View style={{ marginLeft: '6%' }}>
+              <View style={{ marginLeft: "6%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -1130,9 +1134,9 @@ console.log("profile",profile)
                 </Text>
               </View>
               <AntDesign
-                name='right'
+                name="right"
                 size={20}
-                style={{ marginLeft: '2%', color: 'white' }}
+                style={{ marginLeft: "2%", color: "white" }}
               />
             </View>
           </View>
@@ -1143,7 +1147,7 @@ console.log("profile",profile)
             style={[
               Fonts.fontSizeLarge,
               Fonts.fontWeightRegular,
-              { color: Colors.buttonTextColor, textAlign: 'center' },
+              { color: Colors.buttonTextColor, textAlign: "center" },
             ]}
           >
             LOGOUT
@@ -1168,8 +1172,8 @@ console.log("profile",profile)
                 Layout.textAlignCenter,
                 {
                   color: Colors.buttonTextColor,
-                  marginTop: '5%',
-                  marginRight: '4%',
+                  marginTop: "5%",
+                  marginRight: "4%",
                 },
               ]}
             >
@@ -1187,8 +1191,8 @@ console.log("profile",profile)
                 Layout.textAlignCenter,
                 {
                   color: Colors.buttonTextColor,
-                  marginTop: '5%',
-                  marginLeft: '4%',
+                  marginTop: "5%",
+                  marginLeft: "4%",
                 },
               ]}
             >
@@ -1201,7 +1205,7 @@ console.log("profile",profile)
             Fonts.fontSizeTiny,
             Fonts.fontWeightLarge,
             Layout.textAlignCenter,
-            { color: Colors.textGray, marginTop: '2%' },
+            { color: Colors.textGray, marginTop: "2%" },
           ]}
         >
           APP VERSION {appVersion.version}
@@ -1224,6 +1228,17 @@ console.log("profile",profile)
           selectOptionBeforeMakePaymentBottomSheetVisible={
             selectOptionBeforeMakePaymentBottomSheetVisible
           }
+          keyFeature={'PRACTICE'}
+        />
+
+        <ReferandearnBottomsheet
+          setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible}
+          referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible}
+        />
+        <RateUsBotttomSheet
+          setRateUsBottomsheet={setRateUsBottomsheet}
+          rateUsBottomSheet={rateUsBottomSheet}
+          type={"PROFILE"}
         />
         <TermsAndConditions
           setModalVisible={setModalVisible}
@@ -1240,48 +1255,48 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 5,
     padding: 8,
-    alignItems: 'center',
-    borderColor: '#31569A',
+    alignItems: "center",
+    borderColor: "#31569A",
     height: 42,
   },
   loginButtonText: {
-    color: '#31569A',
+    color: "#31569A",
     lineHeight: 24,
   },
   planCard: {
     height: 110,
     borderRadius: 14,
-    marginTop: '3%',
+    marginTop: "3%",
     elevation: 5,
   },
   backgroundContainerStar: {
-    position: 'absolute',
+    position: "absolute",
     width: 95,
     height: 93,
   },
   backgroundImage: {
-    resizeMode: 'cover',
+    resizeMode: "cover",
   },
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
-    alignItems: 'center',
+    alignItems: "center",
   },
   reedemCard: {
     height: 85,
     borderRadius: 14,
-    marginTop: '3%',
+    marginTop: "3%",
     elevation: 5,
   },
   backgroundContainerCoin: {
-    position: 'absolute',
+    position: "absolute",
     width: 80,
     height: 77,
   },
   horizontalLine: {
-    borderBottomColor: '#FFFFFF',
+    borderBottomColor: "#FFFFFF",
     opacity: Opacity.opacity,
     borderBottomWidth: 1,
     marginVertical: 10,

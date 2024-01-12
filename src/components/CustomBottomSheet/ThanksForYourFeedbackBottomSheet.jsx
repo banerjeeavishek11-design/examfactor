@@ -8,7 +8,7 @@ import {
   Image,
   Clipboard,
 } from "react-native";
-import { Colors } from "../../theme/Variables";
+import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
@@ -64,39 +64,47 @@ const ThanksForYourFeedbackBottomSheet = (props) => {
               >
                 <Image
                   style={{ width: 80, height: 80 }}
-                  source={Images.profile.feebback}
+                  source={Images.assessment.finishTestTick}
                   resizeMode={"contain"}
                 />
               </View>
-              <Text
-                style={[
-                  Fonts.fontSizeLarge,
-                  Fonts.fontWeightLarge,
-                  Layout.textAlignCenter,
-                  { color: Colors.white, marginTop: "5%" },
-                ]}
-              >
-                Thanks for your feedback!
-              </Text>
+              <View style={{width:'60%',alignSelf:'center'}}>
+                <Text
+                  style={[
+                    Fonts.fontSizeLarge,
+                    Fonts.fontWeightLarge,
+                    Layout.textAlignCenter,
+                    { color: Colors.white, marginTop: "5%" },
+                  ]}
+                >
+                  Thank you for your Valuable time
+                </Text>
+              </View>
+
               <View
                 style={{
                   width: "100%",
-                  marginTop: "5%",
+                  marginTop: "3%",
                 }}
               >
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
+                    Fonts.fontWeightSmall,
                     Layout.textAlignCenter,
-                    { color: Colors.white, width: "80%", alignSelf: "center" },
+                    {
+                      color: Colors.white,
+                      width: "75%",
+                      alignSelf: "center",
+                      opacity: Opacity.opacity,
+                    },
                   ]}
                 >
-                  Your appreciation motivate us to provide better quality.
+                  We appreciate for your time and effort for us.
                 </Text>
               </View>
 
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 style={styles.buttonContainer}
                 onPress={()=>setThanksForYourFeedbackBottomSheetVisible(false)}
               >
@@ -118,7 +126,7 @@ const ThanksForYourFeedbackBottomSheet = (props) => {
                     />
                   </View>
                 </PrimaryGradient>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
             </View>
           </View>
         </View>

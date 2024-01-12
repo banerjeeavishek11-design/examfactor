@@ -131,7 +131,7 @@ const FinishTestSuccess = () => {
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightSmall,
-                  { color: Colors.white },
+                  { color: Colors.white,opacity:Opacity.opacity },
                 ]}
               >
                 Answered
@@ -160,7 +160,7 @@ const FinishTestSuccess = () => {
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightSmall,
-                  { color: Colors.white },
+                  { color: Colors.white,opacity:Opacity.opacity },
                 ]}
               >
                 Correct
@@ -189,7 +189,7 @@ const FinishTestSuccess = () => {
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightSmall,
-                  { color: Colors.white },
+                  { color: Colors.white,opacity:Opacity.opacity },
                 ]}
               >
                 Incorrect

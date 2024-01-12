@@ -254,7 +254,7 @@ const carouselData = [
     source: require('../../theme/assets/images/splashimg3.png'),
     type: 'image',
     url: 'https://www.examfactor.com/blog/Bouncing-Back-A-Guide-for-Class-12-Students-Reappearing-in-the-CUET-Examination-2024.html',
-    text: '5000+ aspirants believe in Examfactor.',
+    text: '5000+ aspirants believe in ExamFactor.',
     subTitle:
       'Unlock Your Potential through Self-Awareness Prepare for CUET/CBSE/ICSE',
   },

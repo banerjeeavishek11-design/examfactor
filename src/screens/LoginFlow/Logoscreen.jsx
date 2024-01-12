@@ -50,7 +50,7 @@ const Logoscreen = ({ navigation }) => {
             { color: Colors.white, marginTop: "5%" },
           ]}
         >
-          Examfactor
+          ExamFactor
         </Text>
       </View>
     </View>

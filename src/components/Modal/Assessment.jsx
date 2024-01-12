@@ -290,13 +290,13 @@ const Assessment = (props) => {
     if (sectionQustions.length - 1 == currentIndex) {
       setFinishAssessmentBottomSheet(true);
     } else {
-    if (
-      currentIndex == assessmentInstruction[sectionIndex]?.maxQuestionToAttempt
-    ) {
-      setCurrentQuestionIndex(currentIndex + 1);
-    } else {
-      setMaximumQuestionAttemptBottomSheetVisible(true);
-    }
+      if (
+        currentIndex < assessmentInstruction[sectionIndex]?.maxQuestionToAttempt
+      ) {
+        setCurrentQuestionIndex(currentIndex + 1);
+      } else {
+        setMaximumQuestionAttemptBottomSheetVisible(true);
+      }
     }
     setClickedButton(status);
     setSelected(null);
@@ -867,8 +867,10 @@ const Assessment = (props) => {
           maximumQuestionAttemptBottomSheetVisible={
             maximumQuestionAttemptBottomSheetVisible
           }
-          QuestionsLength={sectionQustions.length}
-          MaximumQuestionAtemptLength ={assessmentInstruction[sectionIndex]?.maxQuestionToAttempt}
+          QuestionsLength={sectionQustions?.length}
+          MaximumQuestionAtemptLength={
+            assessmentInstruction[sectionIndex]?.maxQuestionToAttempt
+          }
         />
       </View>
       <View style={{ position: "absolute", bottom: 0, left: 0, right: 0 }}>
@@ -904,7 +906,7 @@ const Assessment = (props) => {
                         backgroundColor: Colors.CardBackgroundColor,
                         opacity: isCheckAnswerEnabled() ? 1 : 0.5,
                         borderColor: Colors.white,
-                        borderWidth: 1,
+                        // borderWidth: 1,
                       },
                       clickedButton === "SaveAndMarkForReview" &&
                         styles.clickedButton,
@@ -921,7 +923,7 @@ const Assessment = (props) => {
                       style={[
                         Fonts.fontSizeSmall,
                         Fonts.fontWeightLarge,
-                        { color: Colors.buttonTextColor, marginLeft: "6%" },
+                        { color: Colors.white, marginLeft: "6%" },
                       ]}
                     >
                       Save & mark for review
@@ -937,7 +939,7 @@ const Assessment = (props) => {
                         backgroundColor: Colors.CardBackgroundColor,
                         opacity: isCheckAnswerEnabled() ? 1 : 0.5,
                         borderColor: Colors.white,
-                        borderWidth: 1,
+                        // borderWidth: 1,
                       },
                     ]}
                     disabled={!isCheckAnswerEnabled()}
@@ -952,7 +954,7 @@ const Assessment = (props) => {
                       style={[
                         Fonts.fontSizeSmall,
                         Fonts.fontWeightLarge,
-                        { color: Colors.buttonTextColor },
+                        { color: Colors.white },
                       ]}
                     >
                       Mark for review & next
@@ -972,7 +974,7 @@ const Assessment = (props) => {
                       backgroundColor: Colors.CardBackgroundColor,
                       opacity: isCheckAnswerEnabled() ? 1 : 0.5,
                       borderColor: Colors.white,
-                      borderWidth: 1,
+                      // borderWidth: 1,
                     },
                   ]}
                   disabled={!isCheckAnswerEnabled()}
@@ -983,23 +985,23 @@ const Assessment = (props) => {
                     style={[
                       Fonts.fontSizeSmall,
                       Fonts.fontWeightLarge,
-                      { marginLeft: "6%", color: Colors.buttonTextColor },
+                      { marginLeft: "6%", color: Colors.white },
                     ]}
                   >
                     Clear Response
                   </Text>
                 </TouchableOpacity>
-                <TouchableOpacity
+
+                {/* <TouchableOpacity
                   style={[
                     styles.previousAndNextBtn,
                     Layout.alignItemsCenter,
                     Layout.row,
                     Layout.justifyContentCenter,
                     {
-                      backgroundColor: Colors.CardBackgroundColor,
+                      backgroundColor: Colors.buttonTextColor,
                       opacity: isCheckAnswerEnabled() ? 1 : 0.5,
                       borderColor: Colors.white,
-                      borderWidth: 1,
                     },
                   ]}
                   disabled={!isCheckAnswerEnabled()}
@@ -1011,11 +1013,44 @@ const Assessment = (props) => {
                     style={[
                       Fonts.fontSizeSmall,
                       Fonts.fontWeightLarge,
-                      { marginLeft: "6%", color: Colors.buttonTextColor },
+                      { marginLeft: "6%", color: Colors.black },
                     ]}
                   >
                     Save & Next
                   </Text>
+                </TouchableOpacity> */}
+
+                <TouchableOpacity
+                  disabled={!isCheckAnswerEnabled()}
+                  onPress={() =>
+                    saveAndNextQuestion("SAVE_AND_NEXT", currentQuestionIndex)
+                  }
+                  style={{width:'98%',marginLeft:'2.5%'}}
+                >
+                  <PrimaryGradient
+                    styleProp={[
+                      styles.previousAndNextBtn,
+                      Layout.alignItemsCenter,
+                      Layout.row,
+                      Layout.justifyContentCenter,
+                      {
+                        backgroundColor: Colors.buttonTextColor,
+                        opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                        borderColor: Colors.white,
+                        
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightLarge,
+                        { marginLeft: "6%", color: Colors.black },
+                      ]}
+                    >
+                      Save & Next
+                    </Text>
+                  </PrimaryGradient>
                 </TouchableOpacity>
               </View>
             </View>

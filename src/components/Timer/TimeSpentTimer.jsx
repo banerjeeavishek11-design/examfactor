@@ -5,7 +5,7 @@ import { Colors, Opacity } from "../../theme/Variables";
 
 let interval;
 
-const TimeSpentTimer = ({ pauseTime, scholarShipTestName }) => {
+const TimeSpentTimer = ({ pauseTime, scholarShipTestName,showScholarShipResult }) => {
   const { Images, Fonts, Layout } = useTheme();
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(0);
@@ -67,7 +67,7 @@ const TimeSpentTimer = ({ pauseTime, scholarShipTestName }) => {
 
   return (
     <View style={styles.container}>
-      {!scholarShipTestName ? (
+      {!scholarShipTestName && !showScholarShipResult ? (
         <Text style={styles.text}>
           {formatTime(hours)}:{formatTime(minutes)}:{formatTime(seconds)}
         </Text>

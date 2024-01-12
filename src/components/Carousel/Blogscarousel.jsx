@@ -201,7 +201,7 @@ const carouselData = [
     type: 'image',
     url: 'https://www.examfactor.com/blog/A-Roadmap-to-Crack-the-CUET-2024-with-ExamFactor.html',
     duration: '3 day to go',
-    text: 'A Roadmap to Crack the CUET 2024 with Examfactor',
+    text: 'A Roadmap to Crack the CUET 2024 with ExamFactor',
   },
   {
     id: 3,
