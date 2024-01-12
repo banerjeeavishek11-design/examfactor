@@ -215,7 +215,7 @@ const ProductInfositeAfterEnrolling = () => {
   };
 
   const goToInstructionsScreen = (element) => {
-    console.log('element',element)
+    console.log("element", element);
     let assessmentId = element.assessmentId;
     let assessmentName = element.assessmentName;
     navigation.navigate("Instructions", {
@@ -296,7 +296,7 @@ const ProductInfositeAfterEnrolling = () => {
       .filter((ele) => ele?.assessmentType === val)
       .map((res) => {
         return {
-          assessmentId:res.assessmentId,
+          assessmentId: res.assessmentId,
           assessmentName: res.assessmentName,
           totalNoOfQuestions: res.totalNoOfQuestions,
           totalTime: res.totalTime,
@@ -887,8 +887,7 @@ const ProductInfositeAfterEnrolling = () => {
                       >
                         {ele?.assessmentType.replace(/_/g, " ")}
                       </Text>
-                      {ele?.assessmentType ===
-                        "SELF_PACED_MOCK_FULL_SYLLABUS" && (
+                      {ele?.assessmentType != "LIVE_MOCK_FULL_SYLLABUS" && (
                         <View>
                           {ele.productDetails.map((sub) => (
                             <View key={sub.assessmentName} style={{ top: -10 }}>
@@ -1032,7 +1031,7 @@ const ProductInfositeAfterEnrolling = () => {
                           width: "100%",
                           backgroundColor: Colors.CardBackgroundColor,
                           borderRadius: 8,
-                          marginTop:'5%'
+                          marginTop: "5%",
                         },
                       ]}
                     >

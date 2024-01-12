@@ -697,8 +697,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     >
                       {ele?.assessmentType.replace(/_/g, " ")}
                     </Text>
-                    {ele?.assessmentType ===
-                      "SELF_PACED_MOCK_FULL_SYLLABUS" && (
+                    {ele?.assessmentType != "LIVE_MOCK_FULL_SYLLABUS" && (
                       <View>
                         {ele.productDetails.map((sub) => (
                           <View key={sub.assessmentName} style={{ top: -10 }}>
