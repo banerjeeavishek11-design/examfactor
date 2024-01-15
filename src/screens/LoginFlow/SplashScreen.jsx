@@ -1,4 +1,3 @@
-
 import {
   StyleSheet,
   Text,
@@ -24,7 +23,6 @@ const CarouselCards = () => {
   const [shouldNavigateToLogin, setShouldNavigateToLogin] = useState(false);
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-
 
   const handleEndReached = () => {
     if (!shouldNavigateToLogin) {
@@ -129,11 +127,12 @@ const CarouselCardItem = ({ item }) => {
         <Image
           source={item.source}
           style={{
-            height:355,
+            height: 355,
             width: '100%',
             borderRadius: 14,
             borderBottomLeftRadius: 0,
             borderBottomRightRadius: 0,
+            resizeMode: 'contain',
           }}
         />
       </View>
