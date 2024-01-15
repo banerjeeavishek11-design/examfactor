@@ -1,20 +1,20 @@
-import { StyleSheet, View, Image } from "react-native";
-import React, { useEffect, useState } from "react";
-import MathJax from "../mathJax/MathJax";
-import QuestionTable from "../Table/QuestionTable";
+import { StyleSheet, View, Image } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import MathJax from '../mathJax/MathJax';
+import QuestionTable from '../Table/QuestionTable';
 
 const mmlOptions = {
   styles: {
-    "#formula": {
-      color: "white",
-      "font-family": "Poppins-SemiBold",
+    '#formula': {
+      color: 'white',
+      'font-family': 'Poppins-SemiBold',
     },
   },
-  jax: ["input/MathML"],
+  jax: ['input/MathML'],
 };
 const mathjaxStyles = {
   mathjaxContainer: {
-    backgroundColor: "transparent",
+    backgroundColor: 'transparent',
   },
 };
 
@@ -22,7 +22,7 @@ const ContentParser = ({ content }) => {
   const [parsed, setParsed] = useState([]);
 
   useEffect(() => {
-    // console.log("parsed", parsed);
+    // console.log('parsed', parsed);
   }, [parsed]);
 
   useEffect(() => {
@@ -34,12 +34,12 @@ const ContentParser = ({ content }) => {
 
   const structureData = () => {
     const temp = [];
-    let text = "";
+    let text = '';
     let flag = false;
-    let data = "";
+    let data = '';
     content.forEach((ele, i) => {
-      if (ele.contentType === "TEXT") {
-        if (ele.startPosition === "NEW_LINE" && i > 0) {
+      if (ele.contentType === 'TEXT') {
+        if (ele.startPosition === 'NEW_LINE' && i > 0) {
           temp.push({
             contentType: ele.contentType,
             data: text,
@@ -53,20 +53,20 @@ const ContentParser = ({ content }) => {
           flag = true;
         }
       }
-      if (ele.contentType === "IMAGE" || ele.contentType === "TABLE") {
+      if (ele.contentType === 'IMAGE' || ele.contentType === 'TABLE') {
         flag = true;
         if (i > 0 && text) {
           temp.push({
             contentType: content[i - 1].contentType,
             data: text,
           });
-          text = "";
+          text = '';
         }
       }
-      if (ele.contentType === "IMAGE") {
+      if (ele.contentType === 'IMAGE') {
         data = ele.data;
       }
-      if (ele.contentType === "TABLE") {
+      if (ele.contentType === 'TABLE') {
         data = ele.dataTableContent;
       }
       if (flag) {
@@ -82,7 +82,7 @@ const ContentParser = ({ content }) => {
 
   const getParsedType = (type, data) => {
     switch (type) {
-      case "TEXT":
+      case 'TEXT':
         return (
           <MathJax
             mathJaxOptions={mmlOptions}
@@ -90,21 +90,21 @@ const ContentParser = ({ content }) => {
             style={[mathjaxStyles.mathjaxContainer]}
           />
         );
-      case "IMAGE":
+      case 'IMAGE':
         return (
           <Image
             source={{ uri: data }}
             style={{
-              width: "100%",
+              width: '100%',
               height: 200,
               borderRadius: 12,
-              backgroundColor: "white",
+              backgroundColor: 'white',
               padding: 3,
-              resizeMode: "contain",
+              resizeMode: 'contain',
             }}
           />
         );
-      case "TABLE":
+      case 'TABLE':
         return <QuestionTable content={data} />;
       default:
         return <></>;
@@ -113,9 +113,9 @@ const ContentParser = ({ content }) => {
 
   return (
     <View>
-      {parsed.map((val) => {
+      {parsed.map((val, index) => {
         return (
-          <View key={val.data} pointerEvents="none">
+          <View key={val.data + index} pointerEvents='none'>
             {getParsedType(val.contentType, val.data)}
           </View>
         );
