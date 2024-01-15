@@ -6,27 +6,27 @@ import {
   Image,
   ActivityIndicator,
   Alert,
-} from 'react-native';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState, useEffect } from 'react';
-import { Divider, Badge, Provider, DataTable } from 'react-native-paper';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { useSelector, useDispatch } from 'react-redux';
-import { useNavigation } from '@react-navigation/native';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { useRoute } from '@react-navigation/native';
-import { Reportcharts } from '../../components';
-import { formatSecond2 } from '../../utils/date-time-utility';
-import TopicWiseTable from './TopicWiseTable';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+} from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import React, { useState, useEffect } from "react";
+import { Divider, Badge, Provider, DataTable } from "react-native-paper";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useSelector, useDispatch } from "react-redux";
+import { useNavigation } from "@react-navigation/native";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import { useRoute } from "@react-navigation/native";
+import { Reportcharts } from "../../components";
+import { formatSecond2 } from "../../utils/date-time-utility";
+import TopicWiseTable from "./TopicWiseTable";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   getViewReportByAssessmentSubmitId,
   getLeaderBoardDetails,
-} from '../../services/studentService';
-import { notifyMessage } from '../../utils/error-toast-API';
-import { showViewReport } from '../../store/viewReportData';
-import { useSafeAreaFrame } from 'react-native-safe-area-context';
+} from "../../services/studentService";
+import { notifyMessage } from "../../utils/error-toast-API";
+import { showViewReport } from "../../store/viewReportData";
+import { useSafeAreaFrame } from "react-native-safe-area-context";
 
 const Report = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -40,6 +40,7 @@ const Report = () => {
   const [studentId, setStudentId] = useState(null);
   const [scoreFromProduct, setScoreFromProduct] = useState();
   const [studentIdIndex, setStudentIdIndex] = useState();
+  const [specificStudentId, setSpecificStudentId] = useState();
 
   const getSubmittedData = useSelector(
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
@@ -53,22 +54,17 @@ const Report = () => {
     try {
       await getReportDetails();
     } catch (error) {
-      console.error('Error fetching data:', error);
+      console.error("Error fetching data:", error);
     }
   };
 
-  useEffect(() => {
-    setStudentIdIndex(
-      leaderBoardDetails.findIndex((item) => item.studentId === studentId)
-    );
-  }, [leaderBoardDetails]);
-
   const getReportDetails = async () => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     let sumbmitId = sessionId || getSubmittedData?.id;
     getViewReportByAssessmentSubmitId(accessToken, sumbmitId)
       .then((res) => {
+        console.log("res.data1", res.data);
         dispatch(showViewReport(res.data));
         setReportDetailsData(res.data);
         setScoreFromProduct(res.data?.score);
@@ -77,24 +73,24 @@ const Report = () => {
       })
       .catch((error) => {
         setIsLoading(false);
-        console.log('errorgetingfromReport', error);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+        console.log("errorgetingfromReport", error);
+        if (error?.response?.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
-          notifyMessage('Something went wrong while Featching ReportDetails');
+          notifyMessage("Something went wrong while Featching ReportDetails");
         }
       });
   };
 
   const getLeaderBoardDetailsByAssessmentId = async (score) => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
-    const studentId = await AsyncStorage.getItem('studentId');
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    const studentId = await AsyncStorage.getItem("studentId");
     const assessmentIdForLeaderBoard =
       assessmentId || getSubmittedData?.assessmentId;
     setStudentId(studentId);
@@ -107,22 +103,28 @@ const Report = () => {
       assessmentIdForLeaderBoard
     )
       .then((res) => {
+        const temp = [...res.data];
+        const student = temp.find((ele) => ele.studentId === studentId);
+        if (student) {
+          setSpecificStudentId(student);
+        }
         setLeaderBoardDetails(res.data);
+        console.log("res.data", res.data);
         setIsLoading(false);
       })
       .catch((error) => {
         setIsLoading(false);
-        console.log('errorgetingfromLeaderboard', error);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+        console.log("errorgetingfromLeaderboard", error);
+        if (error?.response?.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
           notifyMessage(
-            'Something went wrong while Featching LeaderBoardDetails'
+            "Something went wrong while Featching LeaderBoardDetails"
           );
         }
       });
@@ -131,7 +133,7 @@ const Report = () => {
   const displayedData = leaderBoardDetails.slice(0, 5);
 
   const goToSolutionScreen = () => {
-    navigation.navigate('SolutionScreen');
+    navigation.navigate("SolutionScreen");
   };
 
   const findTimePercent = (seconds) => {
@@ -139,7 +141,7 @@ const Report = () => {
   };
 
   const handlePracticeChapterWise = () => {
-    navigation.navigate('ChapterwiseReport', {
+    navigation.navigate("ChapterwiseReport", {
       assessmentName: reportDetailsData?.assessmentName,
       topicList: reportDetailsData?.weakChapterList,
     });
@@ -150,7 +152,7 @@ const Report = () => {
       {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size='large'
+            size="large"
             color={Colors.buttonBackgroundColor}
           />
         </View>
@@ -158,7 +160,7 @@ const Report = () => {
         <ScrollView>
           <View
             style={[
-              { paddingHorizontal: 5, paddingBottom: '10%', paddingTop: '4%' },
+              { paddingHorizontal: 5, paddingBottom: "10%", paddingTop: "4%" },
             ]}
           >
             <View
@@ -174,7 +176,7 @@ const Report = () => {
                   style={[
                     Layout.row,
                     Layout.alignItemsCenter,
-                    { display: 'flex' },
+                    { display: "flex" },
                   ]}
                 >
                   <Image
@@ -185,13 +187,13 @@ const Report = () => {
                       top: -1,
                     }}
                     source={Images.header.backArrow}
-                    resizeMode={'contain'}
+                    resizeMode={"contain"}
                   />
                   <Text
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: '10%' },
+                      { color: Colors.streakTextColor, marginLeft: "10%" },
                     ]}
                   >
                     Back
@@ -205,12 +207,12 @@ const Report = () => {
                 Fonts.fontWeightLarge,
                 {
                   color: Colors.white,
-                  marginTop: '2%',
+                  marginTop: "2%",
                   opacity: Opacity.opacity,
                 },
               ]}
             >
-              Report: {reportDetailsData?.assessmentName || '-'}
+              Report: {reportDetailsData?.assessmentName || "-"}
             </Text>
             <View
               style={[
@@ -220,12 +222,12 @@ const Report = () => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: '5%',
+                  marginTop: "5%",
                 },
               ]}
             >
               <Reportcharts />
-              <Divider style={{ marginTop: '0%' }} />
+              <Divider style={{ marginTop: "0%" }} />
               <View>
                 <TouchableOpacity
                   style={[
@@ -242,18 +244,18 @@ const Report = () => {
                       Fonts.fontWeightLarge,
                       {
                         color: Colors.buttonTextColor,
-                        paddingLeft: '3%',
-                        marginTop: '3%',
+                        paddingLeft: "3%",
+                        marginTop: "3%",
                       },
                     ]}
                   >
                     VIEW SOLUTION
                   </Text>
                   <AntDesign
-                    name='arrowright'
+                    name="arrowright"
                     size={20}
                     style={{
-                      paddingRight: '3%',
+                      paddingRight: "3%",
                       color: Colors.buttonBackgroundColor,
                     }}
                   />
@@ -268,7 +270,7 @@ const Report = () => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: '5%',
+                  marginTop: "5%",
                 },
               ]}
             >
@@ -279,18 +281,18 @@ const Report = () => {
                   style={{
                     width: 20,
                     height: 20,
-                    marginRight: '5%',
+                    marginRight: "5%",
                     opacity: Opacity.opacity,
                   }}
                   source={Images.report.score}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
-                    { width: '88%' },
+                    { width: "88%" },
                   ]}
                 >
                   <Text
@@ -309,32 +311,32 @@ const Report = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {reportDetailsData?.score || '-'}/
-                    {reportDetailsData?.fullMark || '-'}
+                    {reportDetailsData?.score || "-"}/
+                    {reportDetailsData?.fullMark || "-"}
                   </Text>
                 </View>
               </View>
-              <Divider style={{ marginTop: '5%' }} />
+              <Divider style={{ marginTop: "5%" }} />
 
               <View
                 style={[
                   Layout.display,
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { marginTop: '5%' },
+                  { marginTop: "5%" },
                 ]}
               >
                 <Image
-                  style={{ width: 20, height: 20, marginRight: '5%' }}
+                  style={{ width: 20, height: 20, marginRight: "5%" }}
                   source={Images.report.accuracy}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
-                    { width: '88%' },
+                    { width: "88%" },
                   ]}
                 >
                   <Text
@@ -353,7 +355,7 @@ const Report = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {reportDetailsData?.accuracy || '-'}
+                    {reportDetailsData?.accuracy || "-"}
                   </Text>
                 </View>
               </View>
@@ -400,32 +402,32 @@ const Report = () => {
                   </Text>
                 </View>
               </View> */}
-              <Divider style={{ marginTop: '5%' }} />
+              <Divider style={{ marginTop: "5%" }} />
 
               <View
                 style={[
                   Layout.display,
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { marginTop: '5%' },
+                  { marginTop: "5%" },
                 ]}
               >
                 <Image
                   style={{
                     width: 20,
                     height: 20,
-                    marginRight: '5%',
+                    marginRight: "5%",
                     opacity: Opacity.opacity,
                   }}
                   source={Images.report.percentage}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
-                    { width: '88%' },
+                    { width: "88%" },
                   ]}
                 >
                   <Text
@@ -444,30 +446,30 @@ const Report = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {Number(reportDetailsData?.percentage).toFixed(2) || '-'}%
+                    {Number(reportDetailsData?.percentage).toFixed(2) || "-"}%
                   </Text>
                 </View>
               </View>
-              <Divider style={{ marginTop: '5%' }} />
+              <Divider style={{ marginTop: "5%" }} />
               <View
                 style={[
                   Layout.display,
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { marginTop: '5%' },
+                  { marginTop: "5%" },
                 ]}
               >
                 <Image
-                  style={{ width: 20, height: 20, marginRight: '5%' }}
+                  style={{ width: 20, height: 20, marginRight: "5%" }}
                   source={Images.report.percentile}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
-                    { width: '88%' },
+                    { width: "88%" },
                   ]}
                 >
                   <Text
@@ -486,7 +488,7 @@ const Report = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {reportDetailsData?.percentile || '-'}
+                    {reportDetailsData?.percentile || "-"}
                   </Text>
                 </View>
               </View>
@@ -500,7 +502,7 @@ const Report = () => {
                       Fonts.fontWeightLarge,
                       {
                         color: Colors.white,
-                        marginTop: '5%',
+                        marginTop: "5%",
                         opacity: Opacity.opacity,
                       },
                     ]}
@@ -515,21 +517,21 @@ const Report = () => {
                       {
                         backgroundColor: Colors.CardBackgroundColor,
                         borderRadius: 14,
-                        marginTop: '3%',
+                        marginTop: "3%",
                       },
                     ]}
                   >
                     <View style={[Layout.row]}>
-                      <AntDesign name='star' color={'#FFAB48'} size={19} />
-                      <View style={{ width: '80%' }}>
+                      <AntDesign name="star" color={"#FFAB48"} size={19} />
+                      <View style={{ width: "80%" }}>
                         <Text
                           style={[
                             Fonts.fontSizeTiny,
                             Fonts.fontWeightSmall,
-                            { color: Colors.white, marginLeft: '4%' },
+                            { color: Colors.white, marginLeft: "4%" },
                           ]}
                         >
-                          We have identified{' '}
+                          We have identified{" "}
                           <Text
                             style={[
                               Fonts.fontSizeTiny,
@@ -537,12 +539,12 @@ const Report = () => {
                               { color: Colors.progresJourneyCardBorderColor },
                             ]}
                           >
-                            {reportDetailsData?.weakChapterList?.length}{' '}
+                            {reportDetailsData?.weakChapterList?.length}{" "}
                             Chapters that you should definitely practice
                           </Text>
                         </Text>
                         <TouchableOpacity
-                          style={{ marginLeft: '4%', marginTop: '3%' }}
+                          style={{ marginLeft: "4%", marginTop: "3%" }}
                           onPress={handlePracticeChapterWise}
                         >
                           <Text
@@ -565,7 +567,7 @@ const Report = () => {
                   Layout.display,
                   Layout.row,
                   Layout.justifyContentBetween,
-                  { marginTop: '5%' },
+                  { marginTop: "5%" },
                 ]}
               >
                 <Text
@@ -601,33 +603,29 @@ const Report = () => {
               </View>
               <View style={styles.content}>
                 {leaderBoardDetails && (
-                  <View style={styles.header}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      {studentIdIndex !== -1
-                        ? leaderBoardDetails[studentIdIndex]?.studentId
-                            .charAt(0)
-                            .toUpperCase() +
-                          leaderBoardDetails[studentIdIndex]?.studentId.slice(1)
-                        : 'Not Available'}
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      (your rank){' '}
-                      {studentIdIndex !== -1
-                        ? leaderBoardDetails[studentIdIndex]?.percentile
-                        : 'Not Available'}
-                    </Text>
+                  <View>
+                    {specificStudentId ? (
+                      <View style={styles.header}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.white },
+                          ]}
+                        >
+                          {specificStudentId?.studentName}
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            { color: Colors.white },
+                          ]}
+                        >
+                          (your rank) {specificStudentId?.percentile}
+                        </Text>
+                      </View>
+                    ) : null}
                   </View>
                 )}
                 {displayedData?.map((item, index) => (
@@ -643,13 +641,13 @@ const Report = () => {
                       style={[
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightSmall,
-                        { color: Colors.textGray },
+                        { color: Colors.textGray, width: "75%" },
                       ]}
                     >
-                      {item?.studentId
-                        ? item.studentId.charAt(0).toUpperCase() +
-                          item.studentId.slice(1)
-                        : ''}
+                      {item?.studentName
+                        ? item.studentName.charAt(0).toUpperCase() +
+                          item.studentName.slice(1)
+                        : ""}
                     </Text>
                     <Text
                       style={[
@@ -671,7 +669,7 @@ const Report = () => {
                     Fonts.fontWeightLarge,
                     {
                       color: Colors.white,
-                      marginTop: '8%',
+                      marginTop: "8%",
                       opacity: Opacity.opacity,
                     },
                   ]}
@@ -686,7 +684,7 @@ const Report = () => {
                     {
                       backgroundColor: Colors.CardBackgroundColor,
                       borderRadius: 14,
-                      marginTop: '3%',
+                      marginTop: "3%",
                     },
                   ]}
                 >
@@ -707,9 +705,9 @@ const Report = () => {
                     >
                       <View
                         style={{
-                          flexDirection: 'row',
-                          alignItems: 'center',
-                          width: '100%',
+                          flexDirection: "row",
+                          alignItems: "center",
+                          width: "100%",
                         }}
                       >
                         <Text
@@ -727,7 +725,7 @@ const Report = () => {
                         </Text>
                         <View
                           style={{
-                            width: '65%',
+                            width: "65%",
                             height: 6,
                             borderRadius: 6,
                             backgroundColor: Colors.white,
@@ -738,7 +736,7 @@ const Report = () => {
                               width:
                                 reportDetailsData?.percentage < 0
                                   ? 0
-                                  : reportDetailsData?.percentage + '%',
+                                  : reportDetailsData?.percentage + "%",
                               height: 6,
                               borderRadius: 6,
                               backgroundColor: Colors.correctAnswerColor,
@@ -762,9 +760,9 @@ const Report = () => {
                       {reportDetailsData?.previuosAttemptSummary?.score ? (
                         <View
                           style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            width: '100%',
+                            flexDirection: "row",
+                            alignItems: "center",
+                            width: "100%",
                             marginTop: 5,
                           }}
                         >
@@ -783,7 +781,7 @@ const Report = () => {
                           </Text>
                           <View
                             style={{
-                              width: '65%',
+                              width: "65%",
                               height: 6,
                               borderRadius: 6,
                               backgroundColor: Colors.white,
@@ -796,7 +794,7 @@ const Report = () => {
                                     ?.precentage < 0
                                     ? 0
                                     : reportDetailsData?.previuosAttemptSummary
-                                        ?.precentage + '%',
+                                        ?.precentage + "%",
                                 height: 6,
                                 borderRadius: 6,
                                 backgroundColor: Colors.correctAnswerColor,
@@ -837,9 +835,9 @@ const Report = () => {
                     >
                       <View
                         style={{
-                          flexDirection: 'row',
-                          alignItems: 'center',
-                          width: '100%',
+                          flexDirection: "row",
+                          alignItems: "center",
+                          width: "100%",
                         }}
                       >
                         <Text
@@ -857,7 +855,7 @@ const Report = () => {
                         </Text>
                         <View
                           style={{
-                            width: '65%',
+                            width: "65%",
                             height: 6,
                             borderRadius: 6,
                             backgroundColor: Colors.white,
@@ -868,7 +866,7 @@ const Report = () => {
                               width:
                                 reportDetailsData?.percentage < 0
                                   ? 0
-                                  : reportDetailsData?.percentage + '%',
+                                  : reportDetailsData?.percentage + "%",
                               height: 6,
                               borderRadius: 6,
                               backgroundColor: Colors.correctAnswerColor,
@@ -891,9 +889,9 @@ const Report = () => {
                       {reportDetailsData?.previuosAttemptSummary?.precentage ? (
                         <View
                           style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            width: '100%',
+                            flexDirection: "row",
+                            alignItems: "center",
+                            width: "100%",
                             marginTop: 5,
                           }}
                         >
@@ -912,7 +910,7 @@ const Report = () => {
                           </Text>
                           <View
                             style={{
-                              width: '65%',
+                              width: "65%",
                               height: 6,
                               borderRadius: 6,
                               backgroundColor: Colors.white,
@@ -925,7 +923,7 @@ const Report = () => {
                                     ?.precentage < 0
                                     ? 0
                                     : reportDetailsData?.previuosAttemptSummary
-                                        ?.precentage + '%',
+                                        ?.precentage + "%",
                                 height: 6,
                                 borderRadius: 6,
                                 backgroundColor:
@@ -970,9 +968,9 @@ const Report = () => {
                     >
                       <View
                         style={{
-                          flexDirection: 'row',
-                          alignItems: 'center',
-                          width: '100%',
+                          flexDirection: "row",
+                          alignItems: "center",
+                          width: "100%",
                         }}
                       >
                         <Text
@@ -990,18 +988,18 @@ const Report = () => {
                         </Text>
                         <View
                           style={{
-                            width: '65%',
+                            width: "65%",
                             height: 6,
                             borderRadius: 6,
                             backgroundColor: Colors.white,
-                            overflow: 'hidden',
+                            overflow: "hidden",
                           }}
                         >
                           <View
                             style={{
                               width:
                                 findTimePercent(reportDetailsData?.timeSpent) +
-                                '%',
+                                "%",
                               height: 6,
                               borderRadius: 6,
                               backgroundColor: Colors.correctAnswerColor,
@@ -1024,9 +1022,9 @@ const Report = () => {
                       {reportDetailsData?.previuosAttemptSummary?.timeSpent ? (
                         <View
                           style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            width: '100%',
+                            flexDirection: "row",
+                            alignItems: "center",
+                            width: "100%",
                             marginTop: 5,
                           }}
                         >
@@ -1045,7 +1043,7 @@ const Report = () => {
                           </Text>
                           <View
                             style={{
-                              width: '65%',
+                              width: "65%",
                               height: 6,
                               borderRadius: 6,
                               backgroundColor: Colors.white,
@@ -1057,7 +1055,7 @@ const Report = () => {
                                   findTimePercent(
                                     reportDetailsData?.previuosAttemptSummary
                                       ?.timeSpent
-                                  ) + '%',
+                                  ) + "%",
                                 height: 6,
                                 borderRadius: 6,
                                 backgroundColor:
@@ -1104,43 +1102,43 @@ const styles = StyleSheet.create({
   button: {
     height: 42,
     borderRadius: 12,
-    backgroundColor: '#22222F',
+    backgroundColor: "#22222F",
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     margin: 6,
     borderWidth: 1,
-    borderColor: '#22222F',
+    borderColor: "#22222F",
   },
   activeButton: {
-    borderColor: '#27D4FA',
+    borderColor: "#27D4FA",
   },
   buttonText: {
     color: Colors.streakTextColor,
   },
   activeButtonText: {
-    color: '#27D4FA',
+    color: "#27D4FA",
   },
   content: {
     borderRadius: 14,
-    marginTop: '5%',
+    marginTop: "5%",
   },
   header: {
-    backgroundColor: '#2C2C39',
+    backgroundColor: "#2C2C39",
     height: 45,
     borderRadius: 14,
     borderBottomLeftRadius: 0,
     borderBottomRightRadius: 0,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 16,
   },
   row: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     height: 45,
     paddingHorizontal: 16,
   },
@@ -1149,19 +1147,19 @@ const styles = StyleSheet.create({
     // color: '#FFFFFF',
   },
   evenRow: {
-    backgroundColor: '#222230',
+    backgroundColor: "#222230",
   },
   oddRow: {
-    backgroundColor: '#2C2C39',
+    backgroundColor: "#2C2C39",
   },
   lastRow: {
     borderBottomLeftRadius: 14,
     borderBottomRightRadius: 14,
   },
   loader: {
-    minHeight: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

@@ -31,6 +31,7 @@ const ProfileDetails = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const route = useRoute();
+  const phoneNumber = "931-356-2823";
   // const { profile } = route.params;
 
   const [editProfileDetailsBottomSheet, setEditProfileDetailsBottomSheet] =
@@ -51,6 +52,14 @@ const ProfileDetails = () => {
     getMyProfileDetails();
     const tabPath = `/post-login/HomeTab/ProfileDetails/`;
     userActivity(tabPath);
+  }, []);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const id = await AsyncStorage.getItem("studentId");
+      setStudentIdForBookmark(id);
+    };
+    fetchData();
   }, []);
 
   const imagePicker = async () => {
@@ -119,6 +128,7 @@ const ProfileDetails = () => {
     getMyProfile(accessToken)
       .then((res) => {
         setprofile(res.data);
+        console.log("res.data", res.data);
         dispatch(showProfileDetails(res.data));
         AsyncStorage.setItem("userProfileData", JSON.stringify(res.data));
       })
@@ -164,13 +174,16 @@ const ProfileDetails = () => {
     return `${maskedLocalPart}@${domainPart}`;
   };
 
-  useEffect(() => {
-    const fetchData = async () => {
-      const id = await AsyncStorage.getItem("studentId");
-      setStudentIdForBookmark(id);
-    };
-    fetchData();
-  }, []);
+  const handleCallPress = () => {
+    const phoneNumberWithPrefix = `tel:${phoneNumber}`;
+    Linking.openURL(phoneNumberWithPrefix)
+      .then((result) => {
+        console.log("Opened phone dialer successfully:", result);
+      })
+      .catch((error) => {
+        console.log("Error opening phone dialer:", error);
+      });
+  };
 
   return (
     <View style={[Layout.container]}>
@@ -298,7 +311,7 @@ const ProfileDetails = () => {
             >
               <Text
                 style={[
-                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontSizeSmall,
                   Fonts.fontWeightLarge,
                   Layout.textAlignCenter,
                   { color: Colors.buttonTextColor },
@@ -343,89 +356,94 @@ const ProfileDetails = () => {
                             </View>
                         </View>
                     </Modal> */}
-          {/* {profile?.phoneNumber != null || studentIdForBookmark ? (
-            <View>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  {
-                    color: Colors.white,
-                    marginTop: "5%",
-                    opacity: Opacity.opacity,
-                  },
-                ]}
-              >
-                REGISTERED PHONE NUMBER
-              </Text>
+
+          <View>
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
+                {
+                  color: Colors.white,
+                  marginTop: "5%",
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              REGISTERED PHONE NUMBER
+            </Text>
+            <View
+              style={[
+                Layout.fullWidth,
+                Layout.autoHeight,
+                Layout.paddingForCard,
+                {
+                  backgroundColor: Colors.CardBackgroundColor,
+                  borderRadius: 14,
+                  marginTop: "5%",
+                },
+              ]}
+            >
               <View
                 style={[
-                  Layout.fullWidth,
-                  Layout.autoHeight,
-                  Layout.paddingForCard,
-                  {
-                    backgroundColor: Colors.CardBackgroundColor,
-                    borderRadius: 14,
-                    marginTop: "5%",
-                  },
+                  Layout.display,
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  Layout.alignItemsCenter,
                 ]}
               >
-                <View
+                <Text
                   style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.justifyContentBetween,
-                    Layout.alignItemsCenter,
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white, opacity: Opacity.opacity },
-                    ]}
-                  >
-                    Phone number
-                  </Text>
-                  {profile?.phoneNumber != null ? (
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      {profile?.phoneNumber}
-                    </Text>
-                  ) : (
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      {studentIdForBookmark}
-                    </Text>
-                  )}
-                </View>
+                  Phone number
+                </Text>
+
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  {profile?.phoneNumber || "-"}
+                </Text>
               </View>
             </View>
-          ) : null} */}
+          </View>
 
-          {/* <Text
-            style={[
-              Fonts.fontSizeSmall,
-              Fonts.fontWeightSmall,
-              { color: Colors.white, marginTop: "3%" },
-            ]}
-          >
-            To update your mobile number, please give a missed call to our
-            customer support at{" "}
-            <Text style={{ color: Colors.buttonBorderColor }}>
-              +91 931-356-2823
-            </Text>{" "}
-          </Text> */}
+          <View style={[Layout.rowHCenter, { width: "90%", marginTop: "3%" }]}>
+            <Text
+              style={[
+                Fonts.fontSizeSmall,
+                Fonts.fontWeightSmall,
+                {
+                  color: Colors.white,
+                  opacity: Opacity.opacity,
+                },
+              ]}
+            >
+              To update your mobile number, please give a missed call to our
+              customer support at{" "}
+              <Text
+                style={{ color: Colors.buttonBorderColor}}
+              >
+                +91 931-356-2823
+              </Text>
+            </Text>
+
+            {/* <TouchableOpacity style={[]} onPress={handleCallPress}>
+                <Text
+                  style={[
+                    { color: Colors.white,},
+                  ]}
+                >
+                  +91-{phoneNumber}
+                </Text>
+              </TouchableOpacity> */}
+          </View>
 
           {loading ? (
             <View
@@ -440,21 +458,21 @@ const ProfileDetails = () => {
             </View>
           ) : (
             <View>
-              <Text
+              {/* <Text
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightLarge,
                   {
                     color: Colors.white,
-                    marginTop: '3%',
-                    // opacity: Opacity.opacity,
+                    marginTop: "3%",
+                    opacity: Opacity.opacity,
                   },
                 ]}
               >
                 {profile?.fullName || "--"}
-              </Text>
+              </Text> */}
 
-              <Text
+              {/* <Text
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightLarge,
@@ -465,7 +483,7 @@ const ProfileDetails = () => {
                 ]}
               >
                 {profile?.email || "--"}
-              </Text>
+              </Text> */}
 
               <View>
                 <View

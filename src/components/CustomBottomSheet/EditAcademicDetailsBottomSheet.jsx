@@ -81,9 +81,15 @@ const EditProfileDetailsBottomSheet = (props) => {
     setEditAcademicDetailsBottomSheet(false);
   };
 
+const openDropDown=()=>{
+  setShowDropdown(true);
+}
+
   const handleInputPress = () => {
-    setShowDropdown(true);
+    setShowDropdown(!showDropdown);
   };
+
+
 
   return (
     <View style={styles.container}>
@@ -207,7 +213,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                           placeholderTextColor="#94939B"
                           onChangeText={handleChange("targetYear")}
                           value={selectedTargetYear}
-                          onFocus={() => setShowDropdown(true)}
+                          onFocus={() =>openDropDown()}
                         />
                         <TouchableOpacity onPress={handleInputPress}>
                           <Image
