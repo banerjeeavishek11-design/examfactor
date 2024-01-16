@@ -53,7 +53,7 @@ const SubjectDetailsCarousel = ({ refresh, openPayment }) => {
   }, [refresh]);
 
   useEffect(() => {
-    if (subjectCarouselData.length) {
+    if (subjectCarouselData?.length > 1) {
       intervalId = setInterval(() => {
         setSelectedIndex((prev) =>
           prev < subjectCarouselData.length ? prev + 1 : 0
