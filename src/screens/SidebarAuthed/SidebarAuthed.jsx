@@ -76,7 +76,6 @@ const SidebarUnAuthed = (props) => {
   ] = useState(false);
   const [studentIdForBookmark, setStudentIdForBookmark] = useState(null);
 
-
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
@@ -169,18 +168,15 @@ const SidebarUnAuthed = (props) => {
         state: "PUBLISHED",
         sort: "rowCreatedDate dsc",
       });
-      setPlansOptions(
-        res.data.content.map((val) => {
+      const plan = res.data.content
+        .map((val) => {
           return {
-            months: val.studentTenure,
             price: val.totalPriceAfterDiscount,
-            summary: val.faqs,
-            coupons: val.coupons.sort(
-              (a, b) => a.displayOrder - b.displayOrder
-            ),
+            productVisibility: val.productVisibility,
           };
         })
-      );
+        .filter((ele) => ele.productVisibility === "YES");
+      setPlansOptions(plan);
       setLoading(false);
     } catch (error) {
       console.log("product list error", error);
@@ -433,7 +429,7 @@ const SidebarUnAuthed = (props) => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                   {studentIdForBookmark}
+                  {studentIdForBookmark}
                 </Text>
               </View>
               <AntDesign
@@ -499,7 +495,7 @@ const SidebarUnAuthed = (props) => {
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white,opacity:Opacity.opacity},
+                    { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
                   starting{" "}
@@ -597,7 +593,9 @@ const SidebarUnAuthed = (props) => {
               >
                 <TouchableOpacity
                   onPress={() =>
-                    setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(true)
+                    setselectOptionBeforeMakePaymentBottomSheetVisibleVisible(
+                      true
+                    )
                   }
                 >
                   <PrimaryGradient styleProp={[styles.button]}>
@@ -1228,7 +1226,7 @@ const SidebarUnAuthed = (props) => {
           selectOptionBeforeMakePaymentBottomSheetVisible={
             selectOptionBeforeMakePaymentBottomSheetVisible
           }
-          keyFeature={'PRACTICE'}
+          keyFeature={"PRACTICE"}
         />
 
         <ReferandearnBottomsheet

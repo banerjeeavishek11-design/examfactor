@@ -5,8 +5,10 @@ import {
   StatusBar,
   Image,
   ScrollView,
+  ActivityIndicator,
+  TouchableOpacity,
 } from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
+// import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
@@ -21,6 +23,10 @@ import { Colors, Opacity } from "../../theme/Variables";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Badge, Provider } from "react-native-paper";
 import { useSelector } from "react-redux";
+import { chaptersList } from "../../services/practiceService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { notifyMessage } from "../../utils/error-toast-API";
+import { getDiagnosticsDetails } from "../../services/studentService";
 
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -31,21 +37,21 @@ const NeoJourney = () => {
     { id: 4, text: "Mathematics", active: false },
     { id: 5, text: "Chemistry", active: false },
   ]);
-  const [activeButton, setActiveButton] = useState("button1");
+  const [activeButton, setActiveButton] = useState("button2");
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [chapLoading, setChapLoading] = useState(false);
   const scrollViewRef = useRef(null);
 
-  const chapterList = [
-    chaptersList1,
-    chaptersList2,
-    chaptersList3,
-    chaptersList4,
-  ];
+  // const chapterList = [
+  //   chaptersList1,
+  //   chaptersList2,
+  //   chaptersList3,
+  //   chaptersList4,
+  // ];
   const [chapListIndex, setChapListIndex] = useState(0);
-  const [currentChapList, setCurrentChapList] = useState(
-    chapterList[chapListIndex]
-  );
+  const [chapList, setChapList] = useState([]);
 
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
   const selectedGoals = useSelector(
@@ -54,6 +60,7 @@ const NeoJourney = () => {
   const [selectedSubject, setSelectedSubject] = useState(
     selectedGoals[0].exams[0].subjects[0]
   );
+  const [selectedChapterUnitId, setSelectedChapterUnitId] = useState();
 
   const handleButtonPress = (subject, index) => {
     setSelectedSubject(subject);
@@ -74,14 +81,14 @@ const NeoJourney = () => {
   const handleChapterChangePress = (type) => {
     const index = chapListIndex;
     if (type === "right") {
-      if (index + 1 >= chapterList.length) {
+      if (index + 1 >= chapList.length) {
         setChapListIndex(0);
       } else {
         setChapListIndex((prev) => prev + 1);
       }
     } else {
       if (index - 1 < 0) {
-        setChapListIndex(chapterList.length - 1);
+        setChapListIndex(chapList.length - 1);
       } else {
         setChapListIndex((prev) => prev - 1);
       }
@@ -93,8 +100,76 @@ const NeoJourney = () => {
   };
 
   useEffect(() => {
-    setCurrentChapList([...chapterList[chapListIndex]]);
-  }, [chapListIndex]);
+    getChapterList();
+  }, []);
+
+  const getChapterList = async () => {
+    setIsLoading(true);
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      const chapterData = await chaptersList(
+        accessToken,
+        selectedSubject.subjectId
+      );
+      chapterData.data.chapters.sort((a, b) => a.displaySeq - b.displaySeq);
+      setChapList(chapterData.data.chapters);
+      console.log(chapterData.data.chapters);
+      setIsLoading(false);
+    } catch (error) {
+      console.log("chapter list error", error);
+      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        setIsLoading(false);
+        notifyMessage("Login required");
+      } else {
+        notifyMessage("Something went wrong while fetching chapters");
+        navigation.goBack();
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (chapList[chapListIndex]?.unitId) {
+      setSelectedChapterUnitId(chapList[chapListIndex]?.unitId);
+      getDiagnosticsDetailsByUnitId();
+    }
+  }, [chapList, chapListIndex]);
+
+  const getDiagnosticsDetailsByUnitId = async () => {
+    setChapLoading(true);
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    let queryParams = {
+      sort: [],
+      subjectId: selectedSubject.subjectId,
+      unitId: chapList[chapListIndex]?.unitId,
+    };
+    getDiagnosticsDetails(accessToken, queryParams)
+      .then((res) => {
+        console.log("resFrom.Diagnostics", res.data);
+        setChapLoading(false);
+      })
+      .catch((error) => {
+        console.log("error From Diagnostics", error);
+        if (error?.response?.status === 401 || error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          setChapLoading(false);
+          notifyMessage("Login required");
+        } else {
+          notifyMessage(
+            "Something went wrong while fetching diagnostics details"
+          );
+          navigation.goBack();
+        }
+      });
+  };
 
   return (
     <View style={[Layout.container]}>
@@ -143,18 +218,17 @@ const NeoJourney = () => {
                 Layout.display,
               ]}
             >
-             
               <TouchableOpacity onPress={goToCoinScreen}>
-              <View style={[styles.container]}>
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>{coinCount}</Text>
-              </View>
-              <Image
-                style={styles.icon}
-                source={Images.header.coin}
-                resizeMode='contain'
-              />
-            </View>
+                <View style={[styles.container]}>
+                  <View style={styles.badge}>
+                    <Text style={styles.badgeText}>{coinCount}</Text>
+                  </View>
+                  <Image
+                    style={styles.icon}
+                    source={Images.header.coin}
+                    resizeMode="contain"
+                  />
+                </View>
               </TouchableOpacity>
             </View>
           </View>
@@ -167,7 +241,7 @@ const NeoJourney = () => {
               {selectedSubject?.subjectId &&
                 selectedGoals[0].exams[0].subjects.map((ele, i) => (
                   <TouchableOpacity
-                    key={i}
+                    key={ele.subject}
                     style={[
                       styles.button,
                       {
@@ -194,178 +268,188 @@ const NeoJourney = () => {
                 ))}
             </View>
           </ScrollView>
-          <View
-            style={[
-              Layout.row,
-              Layout.alignItemsCenter,
-              Layout.justifyContentBetween,
-            ]}
-          >
-            <TouchableOpacity
-              onPress={() => handleChapterChangePress("left")}
-              style={{ flex: 1 }}
-            >
-              <AntDesign name="arrowleft" color={"#27D4FA"} size={20} />
-            </TouchableOpacity>
-            <Text
-              style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              Unit 1: Electrostatics
-            </Text>
-            <TouchableOpacity
-              onPress={() => handleChapterChangePress("right")}
-              style={{}}
-            >
-              <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
-            </TouchableOpacity>
-          </View>
+          {isLoading ? null : (
+            <View style={[Layout.rowHCenter, Layout.justifyContentBetween]}>
+              <TouchableOpacity
+                onPress={() => handleChapterChangePress("left")}
+                disabled={chapListIndex === 0}
+                style={{ opacity: chapListIndex === 0 ? 0.5 : 1 }}
+              >
+                <AntDesign name="arrowleft" color={"#27D4FA"} size={20} />
+              </TouchableOpacity>
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  Layout.textAlignCenter,
+                  { color: Colors.white, width: "80%" },
+                ]}
+              >
+                Unit {chapListIndex + 1}: {chapList[chapListIndex]?.chapterDesc}
+              </Text>
+              <TouchableOpacity
+                onPress={() => handleChapterChangePress("right")}
+                style={{
+                  opacity: chapListIndex === chapList.length - 1 ? 0.5 : 1,
+                }}
+                disabled={chapListIndex === chapList.length - 1}
+              >
+                <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
+              </TouchableOpacity>
+            </View>
+          )}
         </View>
       </View>
-      <ScrollView>
-        <View style={[Layout.paddingForFullScreen]}>
-          <View
-            style={[
-              Layout.fullWidth,
-              styles.subjectCard,
-              {
-                height: 175,
-                backgroundColor: Colors.CardBackgroundColor,
-                borderRadius: 14,
-                paddingBottom: "20%",
-              },
-            ]}
-          >
+
+      {isLoading || chapLoading ? (
+        <View style={styles.loader}>
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
+        </View>
+      ) : (
+        <ScrollView>
+          <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
-                Layout.row,
-                Layout.justifyContentBetween,
-                { padding: "4%" },
+                Layout.fullWidth,
+                styles.subjectCard,
+                {
+                  height: 175,
+                  backgroundColor: Colors.CardBackgroundColor,
+                  borderRadius: 14,
+                  paddingBottom: "20%",
+                },
               ]}
             >
-              <View style={{ width: "65%" }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontSizeLarge,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Ch 1: Electric Flux
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontSizeSmall,
-                    {
-                      color: Colors.white,
-                      marginTop: "3%",
-                      opacity: Opacity.opacity,
-                    },
-                  ]}
-                >
-                  Heating effect of electric current and its applications
-                </Text>
-              </View>
-              <View>
-                <Circularprogressbar progress={progress} />
-              </View>
-            </View>
-            <View style={styles.divider} />
-            <View
-              style={[
-                Layout.row,
-                Layout.alignItemsCenter,
-                Layout.justifyContentBetween,
-                { padding: "4%" },
-              ]}
-            >
-              <View>
-                <TouchableOpacity onPress={handleStartNeoJourney}>
-                  <PrimaryGradient
-                    styleProp={[
-                      styles.enrollBtn,
-                      Layout.alignItemsCenter,
-                      Layout.justifyContentCenter,
+              <View
+                style={[
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  { padding: "4%" },
+                ]}
+              >
+                <View style={{ width: "65%" }}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontSizeLarge,
+                      { color: Colors.white },
                     ]}
                   >
-                    <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>
-                      START YOUR JOURNEY
-                    </Text>
-                  </PrimaryGradient>
-                </TouchableOpacity>
+                    Ch 1: Electric Flux
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontSizeSmall,
+                      {
+                        color: Colors.white,
+                        marginTop: "3%",
+                        opacity: Opacity.opacity,
+                      },
+                    ]}
+                  >
+                    Heating effect of electric current and its applications
+                  </Text>
+                </View>
+                <View>
+                  <Circularprogressbar progress={progress} />
+                </View>
               </View>
-              <View>
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightLarge,
-                    {
-                      color: "#49E1FB",
-                      textAlign: "right",
-                    },
-                  ]}
-                >
-                  3/3
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    {
-                      color: Colors.white,
-                      textAlign: "right",
-                      opacity: Opacity.opacity,
-                    },
-                  ]}
-                >
-                  attempts remaining
-                </Text>
+              <View style={styles.divider} />
+              <View
+                style={[
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  Layout.justifyContentBetween,
+                  { padding: "4%" },
+                ]}
+              >
+                <View>
+                  <TouchableOpacity onPress={handleStartNeoJourney}>
+                    <PrimaryGradient
+                      styleProp={[
+                        styles.enrollBtn,
+                        Layout.alignItemsCenter,
+                        Layout.justifyContentCenter,
+                      ]}
+                    >
+                      <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>
+                        START YOUR JOURNEY
+                      </Text>
+                    </PrimaryGradient>
+                  </TouchableOpacity>
+                </View>
+                <View>
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightLarge,
+                      {
+                        color: "#49E1FB",
+                        textAlign: "right",
+                      },
+                    ]}
+                  >
+                    3/3
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      {
+                        color: Colors.white,
+                        textAlign: "right",
+                        opacity: Opacity.opacity,
+                      },
+                    ]}
+                  >
+                    attempts remaining
+                  </Text>
+                </View>
               </View>
             </View>
-          </View>
-          <View style={styles.unitProgressCard}>
-            <View
-              style={[
-                Layout.row,
-                Layout.alignItemsCenter,
-                Layout.justifyContentBetween,
-              ]}
-            >
-              <View>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
-                  Unit Progress
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.textGray },
-                  ]}
-                >
-                  Estimated time:{" "}
-                </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeSmall,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.textGray },
-                  ]}
-                >
-                  10-30 mins per chapter{" "}
-                </Text>
-              </View>
-              <View style={[Layout.row]}>
-                <TouchableOpacity
+            <View style={styles.unitProgressCard}>
+              <View
+                style={[
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  Layout.justifyContentBetween,
+                ]}
+              >
+                <View>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    Unit Progress
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.textGray },
+                    ]}
+                  >
+                    Estimated time:{" "}
+                  </Text>
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.textGray },
+                    ]}
+                  >
+                    10-30 mins per chapter{" "}
+                  </Text>
+                </View>
+                <View style={[Layout.row]}>
+                  {/* <TouchableOpacity
                   onPress={() => handleButtonClick("button1")}
                   style={[
                     styles.button1,
@@ -380,8 +464,8 @@ const NeoJourney = () => {
                       activeButton === "button1" && { tintColor: "#27D4FA" },
                     ]}
                   />
-                </TouchableOpacity>
-                <TouchableOpacity
+                </TouchableOpacity> */}
+                  {/* <TouchableOpacity
                   onPress={() => handleButtonClick("button2")}
                   style={[
                     styles.button1,
@@ -396,11 +480,11 @@ const NeoJourney = () => {
                       activeButton === "button2" && { tintColor: "#27D4FA" },
                     ]}
                   />
-                </TouchableOpacity>
+                </TouchableOpacity> */}
+                </View>
               </View>
-            </View>
-            <View>
-              {activeButton === "button1" && (
+              <View>
+                {/* {activeButton === "button2" && (
                 <View
                   style={{
                     color: "white",
@@ -408,219 +492,247 @@ const NeoJourney = () => {
                 >
                   <ProgressGamify chaptersList={currentChapList} />
                 </View>
-              )}
-              {activeButton === "button2" && (
-                <View>
-                  <UnitProgressChapterStepper />
-                </View>
-              )}
-            </View>
-          </View>
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.paddingForCard,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                height: "auto",
-                borderRadius: 14,
-                marginTop: "4%",
-                paddingLeft: 0,
-                paddingRight: 0,
-              },
-            ]}
-          >
-            <View style={{ paddingLeft: "4%", paddingRight: "4%" }}>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
-                Complete the Unit and unlock our custom Unit test feature:
-              </Text>
+              )} */}
+                {activeButton === "button2" && (
+                  <View>
+                    <UnitProgressChapterStepper />
+                  </View>
+                )}
+              </View>
             </View>
             <View
-              style={[styles.divider, { marginTop: "3%", marginBottom: "3%" }]}
-            />
-            <TouchableOpacity
               style={[
-                Layout.row,
-                Layout.justifyContentBetween,
-                { paddingLeft: "4%", paddingRight: "4%" },
+                Layout.fullWidth,
+                Layout.paddingForCard,
+                {
+                  backgroundColor: Colors.CardBackgroundColor,
+                  height: "auto",
+                  borderRadius: 14,
+                  marginTop: "4%",
+                  paddingLeft: 0,
+                  paddingRight: 0,
+                },
               ]}
             >
-              <Text
+              <View style={{ paddingLeft: "4%", paddingRight: "4%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  Complete the Unit and unlock our custom Unit test feature:
+                </Text>
+              </View>
+              <View
                 style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightRegular,
-                  { color: '#437681' },
+                  styles.divider,
+                  { marginTop: "3%", marginBottom: "3%" },
+                ]}
+              />
+              <TouchableOpacity
+                style={[
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  { paddingLeft: "4%", paddingRight: "4%" },
                 ]}
               >
-                Spot weak areas
-              </Text>
-              <AntDesign
-                name="arrowright"
-                color={"#437681"}
-                size={20}
-                style={{ marginLeft: "6%" }}
-              />
-            </TouchableOpacity>
-            <View
-              style={[styles.divider, { marginTop: "3%", marginBottom: "3%" }]}
-            />
-            <TouchableOpacity
-              style={[
-                Layout.row,
-                Layout.justifyContentBetween,
-                { paddingLeft: "4%", paddingRight: "4%" },
-              ]}
-            >
-              <Text
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightRegular,
+                    { color: "#437681" },
+                  ]}
+                >
+                  Spot weak areas
+                </Text>
+                <AntDesign
+                  name="arrowright"
+                  color={"#437681"}
+                  size={20}
+                  style={{ marginLeft: "6%" }}
+                />
+              </TouchableOpacity>
+              <View
                 style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightRegular,
-                  { color: '#437681' },
+                  styles.divider,
+                  { marginTop: "3%", marginBottom: "3%" },
+                ]}
+              />
+              <TouchableOpacity
+                style={[
+                  Layout.row,
+                  Layout.justifyContentBetween,
+                  { paddingLeft: "4%", paddingRight: "4%" },
                 ]}
               >
-                Enhance strong areas
-              </Text>
-              <AntDesign
-                name="arrowright"
-                color={"#437681"}
-                size={20}
-                style={{ marginLeft: "6%" }}
-              />
-            </TouchableOpacity>
-          </View>
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightRegular,
+                    { color: "#437681" },
+                  ]}
+                >
+                  Enhance strong areas
+                </Text>
+                <AntDesign
+                  name="arrowright"
+                  color={"#437681"}
+                  size={20}
+                  style={{ marginLeft: "6%" }}
+                />
+              </TouchableOpacity>
+            </View>
 
-          <View
-            style={[
-              Layout.fullWidth,
-              Layout.paddingForCard,
-              {
-                backgroundColor: Colors.CardBackgroundColor,
-                height: 100,
-                borderRadius: 14,
-                marginTop: "4%",
-              },
-            ]}
-          >
-            <Text
+            <View
               style={[
-                Fonts.fontSizeSmall,
-                Fonts.fontWeightSmall,
-                { color: Colors.white, opacity: Opacity.opacity },
+                Layout.fullWidth,
+                Layout.paddingForCard,
+                {
+                  backgroundColor: Colors.CardBackgroundColor,
+                  height: 100,
+                  borderRadius: 14,
+                  marginTop: "4%",
+                },
               ]}
             >
-              You will earn
-            </Text>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { marginTop: "2%" }]}
-            >
-              <Image
-                style={{ width: 16, height: 16 }}
-                source={Images.header.coin}
-                resizeMode={"contain"}
-              />
               <Text
                 style={[
                   Fonts.fontSizeSmall,
                   Fonts.fontWeightSmall,
-                  { color: Colors.white, marginLeft: "2%",opacity:Opacity.opacity },
+                  { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
-                20 coins on chapter completion
+                You will earn
               </Text>
-            </View>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { marginTop: "2%" }]}
-            >
-              <Image
-                style={{ width: 16, height: 16 }}
-                source={Images.header.coin}
-                resizeMode={"contain"}
-              />
-              <Text
+              <View
                 style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, marginLeft: "2%",opacity:Opacity.opacity },
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  { marginTop: "2%" },
                 ]}
               >
-                50 coins on unit completion
-              </Text>
+                <Image
+                  style={{ width: 16, height: 16 }}
+                  source={Images.header.coin}
+                  resizeMode={"contain"}
+                />
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
+                    {
+                      color: Colors.white,
+                      marginLeft: "2%",
+                      opacity: Opacity.opacity,
+                    },
+                  ]}
+                >
+                  20 coins on chapter completion
+                </Text>
+              </View>
+              <View
+                style={[
+                  Layout.row,
+                  Layout.alignItemsCenter,
+                  { marginTop: "2%" },
+                ]}
+              >
+                <Image
+                  style={{ width: 16, height: 16 }}
+                  source={Images.header.coin}
+                  resizeMode={"contain"}
+                />
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
+                    {
+                      color: Colors.white,
+                      marginLeft: "2%",
+                      opacity: Opacity.opacity,
+                    },
+                  ]}
+                >
+                  50 coins on unit completion
+                </Text>
+              </View>
             </View>
           </View>
-        </View>
-      </ScrollView>
-      <View
-        style={[
-          styles.buttomView,
-          Layout.row,
-          Layout.alignItemsCenter,
-          Layout.justifyContentBetween,
-          { backgroundColor: Colors.bottomTabBackgroundColor },
-        ]}
-      >
+        </ScrollView>
+      )}
+
+      {isLoading || chapLoading? null : (
         <View
           style={[
-            Layout.col,
+            styles.buttomView,
+            Layout.row,
             Layout.alignItemsCenter,
-            Layout.justifyContentCenter,
+            Layout.justifyContentBetween,
+            { backgroundColor: Colors.bottomTabBackgroundColor },
           ]}
         >
-          <Text
+          <View
             style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightSmall,
-              { color: Colors.white },
-            ]}
-          >
-            Get unlimited access
-          </Text>
-          <View style={[Layout.rowCenter]}>
-            <Text
-              style={[
-                Fonts.fontSizeRegular,
-                Fonts.fontWeightLarge,
-                { color: Colors.white },
-              ]}
-            >
-              ₹ 2,199
-            </Text>
-            <Text
-              style={[
-                Fonts.fontSizeSmall,
-                Fonts.fontWeightSmall,
-                { color: Colors.white, opacity: Opacity.opacity },
-              ]}
-            >
-              {" "}
-              for 3 months
-            </Text>
-          </View>
-        </View>
-        <TouchableOpacity
-          onPress={() => setmakePaymentBottomSheetVisible(true)}
-        >
-          <PrimaryGradient
-            styleProp={[
-              styles.enrollBtn,
+              Layout.col,
               Layout.alignItemsCenter,
               Layout.justifyContentCenter,
             ]}
           >
-            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>
-              BUY NOW
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightSmall,
+                { color: Colors.white },
+              ]}
+            >
+              Get unlimited access
             </Text>
-          </PrimaryGradient>
-        </TouchableOpacity>
-      </View>
+            <View style={[Layout.rowCenter]}>
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
+                ]}
+              >
+                ₹ 2,199
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
+                ]}
+              >
+                {" "}
+                for 3 months
+              </Text>
+            </View>
+          </View>
+          <TouchableOpacity
+            onPress={() => setmakePaymentBottomSheetVisible(true)}
+          >
+            <PrimaryGradient
+              styleProp={[
+                styles.enrollBtn,
+                Layout.alignItemsCenter,
+                Layout.justifyContentCenter,
+              ]}
+            >
+              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightRegular]}>
+                BUY NOW
+              </Text>
+            </PrimaryGradient>
+          </TouchableOpacity>
+        </View>
+      )}
+
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
+        keyFeature={'PRACTICE'}
       />
     </View>
   );
@@ -629,6 +741,12 @@ const NeoJourney = () => {
 export default NeoJourney;
 
 const styles = StyleSheet.create({
+  loader: {
+    minHeight: "70%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  },
   button: {
     height: 42,
     borderRadius: 12,
@@ -655,7 +773,7 @@ const styles = StyleSheet.create({
   divider: {
     height: 1,
     backgroundColor: "#0B0B18",
-    borderWidth:1
+    borderWidth: 1,
   },
   unitProgressCard: {
     width: "100%",
@@ -706,21 +824,21 @@ const styles = StyleSheet.create({
     marginTop: "-12%",
   },
   badge: {
-    backgroundColor: '#E53777',
+    backgroundColor: "#E53777",
     borderRadius: 12,
     minWidth: 20,
     paddingVertical: 2,
     paddingHorizontal: 6,
-    justifyContent: 'center',
-    alignItems: 'center',
-    top: '5%',
+    justifyContent: "center",
+    alignItems: "center",
+    top: "5%",
     zIndex: 5,
-    position: 'relative',
+    position: "relative",
   },
   badgeText: {
     fontSize: 12,
-    fontWeight: '600',
-    color: 'white',
+    fontWeight: "600",
+    color: "white",
   },
   activeButton: {
     color: Colors.buttonBorderColor,

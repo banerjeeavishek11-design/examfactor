@@ -119,3 +119,18 @@ export const getScholarShipTestResult = async (
     },
   });
 };
+
+
+export const getDiagnosticsDetails = async (
+  token,
+  queryParams
+) => {
+  return await api.get(`${studentService}/v1/my-diagnostics`, {
+    params: queryParams,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  });
+};
