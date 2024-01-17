@@ -396,7 +396,7 @@ const SidebarUnAuthed = (props) => {
               ]}
             >
               <View style={{ marginLeft: "6%" }}>
-                {profile?.fullName != " " ? (
+                {profile?.fullName  ? (
                   <Text
                     style={[
                       Fonts.fontSizeTiny,

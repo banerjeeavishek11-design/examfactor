@@ -1258,7 +1258,7 @@ const Home = ({ route }) => {
                       { color: Colors.streakTextColor },
                     ]}
                   >
-                    Redeem your coins to buy assessment tests!
+                    Redeem your coins to buy tests!
                   </Text>
                 </View>
                 <View style={{ width: "42%" }}>

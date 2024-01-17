@@ -32,6 +32,7 @@ const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const progress = 100;
+  const scrollViewRef = useRef(null);
   const [buttons, setButtons] = useState([
     { id: 3, text: "Physics", active: true },
     { id: 4, text: "Mathematics", active: false },
@@ -42,7 +43,8 @@ const NeoJourney = () => {
     useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [chapLoading, setChapLoading] = useState(false);
-  const scrollViewRef = useRef(null);
+  const [topicList, setTopicList] = useState();
+  const [selectedTopic, setSelectedTopic] = useState();
 
   // const chapterList = [
   //   chaptersList1,
@@ -60,7 +62,6 @@ const NeoJourney = () => {
   const [selectedSubject, setSelectedSubject] = useState(
     selectedGoals[0].exams[0].subjects[0]
   );
-  const [selectedChapterUnitId, setSelectedChapterUnitId] = useState();
 
   const handleButtonPress = (subject, index) => {
     setSelectedSubject(subject);
@@ -103,6 +104,17 @@ const NeoJourney = () => {
     getChapterList();
   }, []);
 
+  useEffect(() => {
+    if (chapList[chapListIndex]?.unitId) {
+      getDiagnosticsDetailsByUnitId();
+      chapList[chapListIndex].topics.sort(
+        (a, b) => a.displaySeq - b.displaySeq
+      );
+      setTopicList(chapList[chapListIndex].topics);
+      setSelectedTopic(chapList[chapListIndex].topics[0]);
+    }
+  }, [chapList, chapListIndex]);
+
   const getChapterList = async () => {
     setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
@@ -131,13 +143,6 @@ const NeoJourney = () => {
       }
     }
   };
-
-  useEffect(() => {
-    if (chapList[chapListIndex]?.unitId) {
-      setSelectedChapterUnitId(chapList[chapListIndex]?.unitId);
-      getDiagnosticsDetailsByUnitId();
-    }
-  }, [chapList, chapListIndex]);
 
   const getDiagnosticsDetailsByUnitId = async () => {
     setChapLoading(true);
@@ -169,6 +174,13 @@ const NeoJourney = () => {
           navigation.goBack();
         }
       });
+  };
+
+  const showSelectedTopic = (topicId) => {
+    const temp = topicList.find((ele) => ele.id === topicId);
+    if (temp) {
+      setSelectedTopic(temp);
+    }
   };
 
   return (
@@ -204,7 +216,7 @@ const NeoJourney = () => {
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: "7%" },
+                    { color: Colors.streakTextColor, marginLeft: "4%" },
                   ]}
                 >
                   NEO Journey
@@ -301,22 +313,21 @@ const NeoJourney = () => {
         </View>
       </View>
 
-      {isLoading || chapLoading ? (
+      {/* {isLoading || chapLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
             size="large"
             color={Colors.buttonBackgroundColor}
           />
         </View>
-      ) : (
+      ) : ( */}
         <ScrollView>
           <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
                 Layout.fullWidth,
-                styles.subjectCard,
                 {
-                  height: 175,
+                  height: 220,
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
                   paddingBottom: "20%",
@@ -330,7 +341,7 @@ const NeoJourney = () => {
                   { padding: "4%" },
                 ]}
               >
-                <View style={{ width: "65%" }}>
+                <View style={{ width: "60%" }}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -338,7 +349,7 @@ const NeoJourney = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    Ch 1: Electric Flux
+                    Ch 1: fdbfsbfnsffs
                   </Text>
                   <Text
                     style={[
@@ -411,12 +422,14 @@ const NeoJourney = () => {
                 </View>
               </View>
             </View>
+
             <View style={styles.unitProgressCard}>
               <View
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
+                  Layout.paddingForCard
                 ]}
               >
                 <View>
@@ -495,7 +508,17 @@ const NeoJourney = () => {
               )} */}
                 {activeButton === "button2" && (
                   <View>
-                    <UnitProgressChapterStepper />
+                    <UnitProgressChapterStepper
+                      list={topicList?.map((ele) => {
+                        return {
+                          id: ele.topicId,
+                          name: ele.displayNames[0].name,
+                          description: ele.topicDesc,
+                          completedStatus: 0,
+                        };
+                      })}
+                      handlePress={showSelectedTopic}
+                    />
                   </View>
                 )}
               </View>
@@ -661,9 +684,9 @@ const NeoJourney = () => {
             </View>
           </View>
         </ScrollView>
-      )}
+      {/* // )} */}
 
-      {isLoading || chapLoading? null : (
+      {/* {isLoading || chapLoading ? null : ( */}
         <View
           style={[
             styles.buttomView,
@@ -727,12 +750,12 @@ const NeoJourney = () => {
             </PrimaryGradient>
           </TouchableOpacity>
         </View>
-      )}
+      {/* // )} */}
 
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
-        keyFeature={'PRACTICE'}
+        keyFeature={"PRACTICE"}
       />
     </View>
   );
@@ -780,8 +803,8 @@ const styles = StyleSheet.create({
     height: "auto",
     backgroundColor: Colors.CardBackgroundColor,
     borderRadius: 14,
-    marginTop: "3%",
-    padding: "4%",
+    marginTop:'4%',
+    paddingBottom:'6%'
   },
 
   button1: {

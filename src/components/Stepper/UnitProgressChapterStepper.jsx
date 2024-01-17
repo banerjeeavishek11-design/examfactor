@@ -1,5 +1,5 @@
-import { StyleSheet, Text, View, Image } from "react-native";
-import React, { useState } from "react";
+import { StyleSheet, Text, View, Image, Pressable } from "react-native";
+import React, { useEffect, useState } from "react";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { useTheme } from "../../hooks";
 import { TouchableOpacity } from "react-native-gesture-handler";
@@ -35,46 +35,73 @@ const data = [
   { id: 6, chapterName: "Electric Flux", chapterTopic: "", completedStatus: 0 },
 ];
 
-const ChapterStepper = () => {
+const ChapterStepper = ({ list, handlePress }) => {
+  console.log("list", list);
   const { Layout, Images, Fonts } = useTheme();
   const [
     diagonisticTopicAndSubTopicBottomSheetVisible,
     setDiagonisticTopicAndSubTopicBottomSheetVisible,
   ] = useState(false);
-  const [chapterName, setChapterName] = useState("");
+  const [selectedId, setSelectedId] = useState();
+
+  useEffect(() => {
+    if (list) {
+      setSelectedId(list[0]?.id);
+    }
+  }, [list]);
 
   const buttonClick = (name) => {
     console.log(name);
     setDiagonisticTopicAndSubTopicBottomSheetVisible(true);
-    setChapterName(name);
+  };
+
+  const handleChapterPress = (id) => {
+    setSelectedId(id);
+    handlePress(id);
   };
 
   return (
     <View style={[{ display: "flex", marginTop: "8%" }, Layout.col]}>
-      {data.map((ele, index) => (
+      {list?.map((ele, index) => (
         <View
-          key={index}
+          key={ele.id}
           style={[
-            { display: "flex" },
+            {
+              display: "flex",
+              // backgroundColor: selectedId === ele.id ? "#445356" : null,
+            
+            },
             Layout.row,
             Layout.justifyContentBetween,
           ]}
         >
-          <View style={[{ display: "flex", width: "70%" }, Layout.row]}>
+          <View
+            style={[
+              {
+                display: "flex",
+                width: "70%",
+                paddingLeft: "4%",
+                paddingRight: "4%",
+              },
+              Layout.row,
+            ]}
+          >
             <View style={{ alignItems: "center" }}>
               <View
                 style={[
                   styles.stepperBox,
                   {
-                    borderColor:
-                      ele.completedStatus === 0 ? "#4E4E58" : "#3DD598",
-                    backgroundColor: ele.completedStatus === 2 ? "#3DD598" : "",
+                    // borderColor:
+                    //   ele.completedStatus === 0 ? "#4E4E58" : "#3DD598",
+                    borderColor: "#3DD598",
+                    borderWidth:2,  
+                    backgroundColor: ele.completedStatus === 1 ? "#3DD598" : "",
                   },
                 ]}
               >
-                {ele.completedStatus == 2 ? (
+                {ele.completedStatus == 1 ? (
                   <AntDesign name="check" color={"black"} size={18} />
-                ) : ele.completedStatus === 1 ? (
+                ) : selectedId === ele.id ? (
                   <Image
                     source={Images.practiceJourney.stepperAnimatedIcon}
                     style={[styles.buttonImage, { width: 70, height: 70 }]}
@@ -82,7 +109,7 @@ const ChapterStepper = () => {
                 ) : null}
               </View>
               <View>
-                {index != data.length - 1 ? (
+                {index != list?.length - 1 ? (
                   <View
                     style={[
                       styles.stepperBoxVerticalLine,
@@ -95,25 +122,29 @@ const ChapterStepper = () => {
                 ) : null}
               </View>
             </View>
-            <View style={{ marginLeft: "10%" }}>
+            <Pressable
+              style={{ marginLeft: "10%" }}
+              onPress={() => handleChapterPress(ele.id)}
+            >
               <Text
                 style={[
-                  styles.stepperText,
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightLarge,
                   {
                     color:
-                      ele.completedStatus === 2
+                      ele.completedStatus === 1
                         ? "#3DD598"
-                        : "#FFFFFF"
-                       
+                        : selectedId === ele.id
+                        ? Colors.buttonBorderColor
+                        : "#FFFFFF",
                   },
                 ]}
               >
-                {ele.chapterName}
+                {ele?.name}
               </Text>
-              {ele.chapterTopic ? (
+              {/* {ele?.description ? (
                 <Text
+                  numberOfLines={1}
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
@@ -122,20 +153,20 @@ const ChapterStepper = () => {
                     },
                   ]}
                 >
-                  {ele.chapterTopic}
+                  {ele.description}
                 </Text>
-              ) : null}
-            </View>
+              ) : null} */}
+            </Pressable>
           </View>
-          <View>
-            <TouchableOpacity onPress={() => buttonClick(ele.chapterName)}>
+          <View style={{paddingRight:'4%'}}>
+            <TouchableOpacity onPress={() => buttonClick(ele.name)}>
               <AntDesign
                 name="right"
                 color={
-                  ele.completedStatus === 2
+                  ele.completedStatus === 1
                     ? "#3DD598"
-                    : ele.completedStatus === 1
-                    ? "#27D4FA"
+                    : selectedId === ele.id
+                    ? Colors.buttonBorderColor
                     : "#FFFFFF"
                 }
                 size={18}
@@ -151,7 +182,7 @@ const ChapterStepper = () => {
         diagonisticTopicAndSubTopicBottomSheetVisible={
           diagonisticTopicAndSubTopicBottomSheetVisible
         }
-        chapterName={chapterName}
+        list={list}
       />
     </View>
   );
@@ -172,9 +203,6 @@ const styles = StyleSheet.create({
     width: 1,
     height: 70,
     backgroundColor: "#3DD598",
-  },
-  stepperText: {
-    textAlign: "justify",
   },
 });
 

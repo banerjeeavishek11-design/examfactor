@@ -10,7 +10,7 @@ import {
   TextInput,
   KeyboardAvoidingView,
   Platform,
-  Dimensions
+  Dimensions,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -109,6 +109,9 @@ const RateUsBottomSheet = (props) => {
         setSelectedRating(0);
         setComment("");
         setThanksForYourFeedbackBottomSheetVisible(true);
+        setTimeout(() => {
+          setThanksForYourFeedbackBottomSheetVisible(false);
+        }, 2000);
       })
       .catch((error) => {
         console.log("errorFromRating", error);
@@ -161,7 +164,10 @@ const RateUsBottomSheet = (props) => {
                   How is your experience so far?
                 </Text>
               </View>
-              <ScrollView contentContainerStyle={{paddingBottom:'0%'}} showsVerticalScrollIndicator={false}>
+              <ScrollView
+                contentContainerStyle={{ paddingBottom: "0%" }}
+                showsVerticalScrollIndicator={false}
+              >
                 <View style={styles.row}>
                   {starRatings.map((rating) => (
                     <TouchableOpacity
@@ -194,7 +200,7 @@ const RateUsBottomSheet = (props) => {
                     >
                       <View
                         style={{
-                          flexDirection: 'row',
+                          flexDirection: "row",
                           justifyContent: "center",
                           flexWrap: "wrap",
                           rowGap: 10,
