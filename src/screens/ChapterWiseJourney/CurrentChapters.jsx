@@ -444,13 +444,12 @@ const CurrentChapters = () => {
               </View>
             </ScrollView>
           </View>
-
           <ScrollView
             contentContainerStyle={[
               Layout.paddingForFullScreen,
               {
                 paddingTop: '0%',
-                height: topicData?.length ? 'auto' : '100%',
+                height: topicData?.length > 8 ? 'auto' : '100%',
               },
             ]}
           >
@@ -483,7 +482,9 @@ const CurrentChapters = () => {
           <View
             style={[
               styles.buttomView,
-              { backgroundColor: Colors.bottomTabBackgroundColor },
+              {
+                backgroundColor: Colors.bottomTabBackgroundColor,
+              },
             ]}
           >
             <Text

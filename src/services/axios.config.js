@@ -5,7 +5,7 @@ import { config } from '../utils/auth.config';
 // Create an instance of Axios with custom configuration (optional)
 //
 const api = axios.create({
-  timeout: 20000, // Request timeout in milliseconds
+  timeout: 200000, // Request timeout in milliseconds
 });
 
 // Add a request interceptor
