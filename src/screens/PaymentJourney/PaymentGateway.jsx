@@ -1,22 +1,31 @@
-import { ActivityIndicator, StyleSheet, View } from "react-native";
-import React, { useState } from "react";
-import WebView from "react-native-webview";
-import { useNavigation, useRoute } from "@react-navigation/native";
-import { Colors } from "../../theme/Variables";
+import {
+  ActivityIndicator,
+  StyleSheet,
+  View,
+  Image,
+  TouchableOpacity,
+} from 'react-native';
+import React, { useState } from 'react';
+import WebView from 'react-native-webview';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { Text } from 'react-native';
 
 export default PaymentGateway = () => {
+  const { Layout, Images, Fonts } = useTheme();
   const { payment } = useRoute().params;
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
 
   const checkUrlChange = (getUrl) => {
-    console.log("getUrl", getUrl);
+    console.log('getUrl', getUrl);
     // Regular expression to validate a URL
     const urlPattern = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/;
     if (getUrl && getUrl.url && getUrl.url.match(urlPattern)) {
       const match = getUrl.url.match(/[?&]oId=([^&]+)/);
       if (match) {
-        navigation.navigate("PaymentCompleted", {
+        navigation.navigate('PaymentCompleted', {
           orderId: match[1],
         });
       }
@@ -29,14 +38,42 @@ export default PaymentGateway = () => {
         <View
           style={{
             backgroundColor: Colors.screenBackgroundColor,
-            height: "100%",
-            width: "100%",
+            height: '100%',
+            width: '100%',
           }}
         >
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <View
+              style={[
+                Layout.row,
+                Layout.alignItemsCenter,
+                { display: 'flex', padding: 10 },
+              ]}
+            >
+              <Image
+                style={{
+                  width: 7,
+                  height: 11,
+                  tintColor: Colors.streakTextColor,
+                }}
+                source={Images.header.backArrow}
+                resizeMode={'contain'}
+              />
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.streakTextColor, marginLeft: 5 },
+                ]}
+              >
+                Back
+              </Text>
+            </View>
+          </TouchableOpacity>
           {loading && (
             <View style={styles.loader}>
               <ActivityIndicator
-                size="large"
+                size='large'
                 color={Colors.buttonBackgroundColor}
               />
             </View>
@@ -105,9 +142,9 @@ export default PaymentGateway = () => {
 
 const styles = StyleSheet.create({
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

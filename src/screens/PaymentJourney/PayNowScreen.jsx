@@ -88,7 +88,7 @@ const PayNowScreen = () => {
   const handleBuyNow = async () => {
     const accessToken = await AsyncStorage.getItem('accessToken');
     const orderDetails = {
-      couponId: selectedCoupon?.code ? selectedCoupon.code : '',
+      couponId: selectedCoupon?.id ? selectedCoupon.id : '',
       orderItems: [
         {
           type: 'PRODUCT',

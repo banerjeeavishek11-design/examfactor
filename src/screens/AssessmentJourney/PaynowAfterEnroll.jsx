@@ -154,8 +154,9 @@ const PaynowAfterEnroll = () => {
         id: item.id,
         quantity: 1,
       }));
+    console.log('selectedCoupon', selectedCoupon);
     const orderDetails = {
-      couponId: selectedCoupon?.code ? selectedCoupon.code : '',
+      couponId: selectedCoupon?.id ? selectedCoupon.id : '',
       orderItems: [
         {
           type: 'PRODUCT',
