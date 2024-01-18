@@ -6,3 +6,7 @@ export const generateUniqueFilename = (filename) => {
     .slice(0, -1)
     .join('.')}_${timestamp}.${extension}`;
 };
+
+export const isPhoneNumber=(phone)=>{
+  return /^\+?[0-9]+$/.test(phone)
+}

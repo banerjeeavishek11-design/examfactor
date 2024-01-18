@@ -45,7 +45,10 @@ import { getMyPurchasedProducts } from "../../services/studentService";
 import moment from "moment";
 import { host, studentService } from "../../environment/Environment";
 import RNFetchBlob from "rn-fetch-blob";
-import { generateUniqueFilename } from "../../utils/utility-methods";
+import {
+  generateUniqueFilename,
+  isPhoneNumber,
+} from "../../utils/utility-methods";
 import Toast from "react-native-toast-message";
 
 var webengage = new WebEngage();
@@ -75,6 +78,7 @@ const SidebarUnAuthed = (props) => {
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible,
   ] = useState(false);
   const [studentId, setStudentId] = useState(null);
+
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
@@ -256,6 +260,7 @@ const SidebarUnAuthed = (props) => {
       const id = await AsyncStorage.getItem("studentId");
       setStudentId(id);
     };
+
     fetchData();
   }, []);
 
@@ -396,7 +401,7 @@ const SidebarUnAuthed = (props) => {
               ]}
             >
               <View style={{ marginLeft: "6%" }}>
-                {profile?.fullName  ? (
+                {profile?.fullName ? (
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -406,21 +411,7 @@ const SidebarUnAuthed = (props) => {
                   >
                     {profile?.fullName}
                   </Text>
-                ) : (
-                  <View style={{}}>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        {
-                          color: Colors.white,
-                        },
-                      ]}
-                    >
-                       {studentId}
-                    </Text>
-                  </View>
-                )}
+                ) : null}
 
                 <Text
                   style={[
@@ -429,7 +420,7 @@ const SidebarUnAuthed = (props) => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                 +91 {studentId}
+                  {isPhoneNumber(studentId) ? "+91" : ""} {studentId}
                 </Text>
               </View>
               <AntDesign

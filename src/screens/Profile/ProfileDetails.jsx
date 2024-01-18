@@ -24,6 +24,7 @@ import { userActivity } from "../../utils/userActivity";
 import { notifyMessage } from "../../utils/error-toast-API";
 import RNFS from "react-native-fs";
 import Toast from "react-native-toast-message";
+import { isPhoneNumber } from "../../utils/utility-methods";
 
 const ProfileDetails = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -43,7 +44,6 @@ const ProfileDetails = () => {
   const [profile, setprofile] = useState();
   const [isLoading, setIsLoading] = useState(true);
   const [studentId, setStudentId] = useState(null);
-  const [isPhoneNumber, setIsPhoneNumber] = useState(false);
 
   const goToProfileScreen = () => {
     navigation.goBack();
@@ -67,7 +67,6 @@ const ProfileDetails = () => {
     const fetchData = async () => {
       const id = await AsyncStorage.getItem("studentId");
       setStudentId(id);
-      setIsPhoneNumber(/^\+?[0-9]+$/.test(id));
     };
 
     fetchData();
@@ -422,7 +421,7 @@ const ProfileDetails = () => {
                 >
                   Phone number
                 </Text>
-                {isPhoneNumber ? (
+                {isPhoneNumber(studentId) ? (
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -434,15 +433,7 @@ const ProfileDetails = () => {
                     +91 {studentId}
                   </Text>
                 ) : (
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    {studentId}
-                  </Text>
+                  <Text style={{ color: Colors.white }}>{"-"}</Text>
                 )}
               </View>
             </View>
