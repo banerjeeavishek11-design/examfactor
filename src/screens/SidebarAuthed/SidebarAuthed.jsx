@@ -74,7 +74,7 @@ const SidebarUnAuthed = (props) => {
     selectOptionBeforeMakePaymentBottomSheetVisible,
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible,
   ] = useState(false);
-  const [studentIdForBookmark, setStudentIdForBookmark] = useState(null);
+  const [studentId, setStudentId] = useState(null);
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
@@ -254,7 +254,7 @@ const SidebarUnAuthed = (props) => {
   useEffect(() => {
     const fetchData = async () => {
       const id = await AsyncStorage.getItem("studentId");
-      setStudentIdForBookmark(id);
+      setStudentId(id);
     };
     fetchData();
   }, []);
@@ -417,7 +417,7 @@ const SidebarUnAuthed = (props) => {
                         },
                       ]}
                     >
-                      +91 {studentIdForBookmark}
+                       {studentId}
                     </Text>
                   </View>
                 )}
@@ -429,7 +429,7 @@ const SidebarUnAuthed = (props) => {
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  {studentIdForBookmark}
+                 +91 {studentId}
                 </Text>
               </View>
               <AntDesign

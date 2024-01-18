@@ -42,7 +42,8 @@ const ProfileDetails = () => {
   const [loading, setLoading] = useState(true);
   const [profile, setprofile] = useState();
   const [isLoading, setIsLoading] = useState(true);
-  const [studentIdForBookmark, setStudentIdForBookmark] = useState(null);
+  const [studentId, setStudentId] = useState(null);
+  const [isPhoneNumber, setIsPhoneNumber] = useState(false);
 
   const goToProfileScreen = () => {
     navigation.goBack();
@@ -54,11 +55,23 @@ const ProfileDetails = () => {
     userActivity(tabPath);
   }, []);
 
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     const id = await AsyncStorage.getItem("studentId");
+  //     setStudentId(id);
+  //   };
+  //   fetchData();
+  // }, []);
+
   useEffect(() => {
     const fetchData = async () => {
       const id = await AsyncStorage.getItem("studentId");
-      setStudentIdForBookmark(id);
+      setStudentId(id);
+
+      // Check if the studentId looks like a phone number
+      setIsPhoneNumber(/^\+?[0-9]+$/.test(id));
     };
+
     fetchData();
   }, []);
 
@@ -189,14 +202,12 @@ const ProfileDetails = () => {
     // Check if the phone number is valid and has more than one digit
     if (phoneNumber && phoneNumber.length > 2) {
       const firstDigit = phoneNumber.charAt(0);
-      const encryptedDigits = '*'.repeat(phoneNumber.length - 3);
+      const encryptedDigits = "*".repeat(phoneNumber.length - 3);
       const lastTwoDigits = phoneNumber.slice(-2);
-    return `${firstDigit}${encryptedDigits}${lastTwoDigits}`;
+      return `${firstDigit}${encryptedDigits}${lastTwoDigits}`;
     }
     return phoneNumber; // Return original number if it's not valid or has only one digit
   };
-  
-
 
   return (
     <View style={[Layout.container]}>
@@ -413,16 +424,29 @@ const ProfileDetails = () => {
                 >
                   Phone number
                 </Text>
+                {isPhoneNumber ? (
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {/* {profile?.phoneNumber || studentId || "-"} */}
 
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  {profile?.phoneNumber || "-"}
-                </Text>
+                    {<Text>+91 {studentId} </Text>}
+                  </Text>
+                ) : (
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    {studentId}
+                  </Text>
+                )}
               </View>
             </View>
           </View>
@@ -440,9 +464,7 @@ const ProfileDetails = () => {
             >
               To update your mobile number, please give a missed call to our
               customer support at{" "}
-              <Text
-                style={{ color: Colors.buttonBorderColor}}
-              >
+              <Text style={{ color: Colors.buttonBorderColor }}>
                 +91 931-356-2823
               </Text>
             </Text>
@@ -715,7 +737,7 @@ const ProfileDetails = () => {
                         { color: Colors.white },
                       ]}
                     >
-                       {encryptNumber(profile?.guardianNumber) || "--"}
+                      {encryptNumber(profile?.guardianNumber) || "--"}
                     </Text>
                   </View>
                   <Divider style={{ marginTop: "4%" }} />
