@@ -148,6 +148,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.29,
     shadowRadius: 4.65,
     elevation: 7,
+    height:231
   },
   header: {
     color: '#222',

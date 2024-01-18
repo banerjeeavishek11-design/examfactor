@@ -185,6 +185,19 @@ const ProfileDetails = () => {
       });
   };
 
+  const encryptNumber = (phoneNumber) => {
+    // Check if the phone number is valid and has more than one digit
+    if (phoneNumber && phoneNumber.length > 2) {
+      const firstDigit = phoneNumber.charAt(0);
+      const encryptedDigits = '*'.repeat(phoneNumber.length - 3);
+      const lastTwoDigits = phoneNumber.slice(-2);
+    return `${firstDigit}${encryptedDigits}${lastTwoDigits}`;
+    }
+    return phoneNumber; // Return original number if it's not valid or has only one digit
+  };
+  
+
+
   return (
     <View style={[Layout.container]}>
       {/* {loading ? (
@@ -702,7 +715,7 @@ const ProfileDetails = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      {profile?.guardianNumber || "--"}
+                       {encryptNumber(profile?.guardianNumber) || "--"}
                     </Text>
                   </View>
                   <Divider style={{ marginTop: "4%" }} />
