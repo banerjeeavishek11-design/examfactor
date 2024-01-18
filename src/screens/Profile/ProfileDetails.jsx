@@ -67,8 +67,6 @@ const ProfileDetails = () => {
     const fetchData = async () => {
       const id = await AsyncStorage.getItem("studentId");
       setStudentId(id);
-
-      // Check if the studentId looks like a phone number
       setIsPhoneNumber(/^\+?[0-9]+$/.test(id));
     };
 
@@ -433,8 +431,7 @@ const ProfileDetails = () => {
                     ]}
                   >
                     {/* {profile?.phoneNumber || studentId || "-"} */}
-
-                    {<Text>+91 {studentId} </Text>}
+                    +91 {studentId}
                   </Text>
                 ) : (
                   <Text
