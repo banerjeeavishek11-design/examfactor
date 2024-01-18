@@ -72,7 +72,7 @@ const Coins = () => {
     await coinGetLevelByUsername(accessToken, storedStudentId)
       .then((res) => {
         console.log('coin res', res.data);
-        res.data.totalAddCoins = 500;
+        // res.data.totalAddCoins = 500;
         // console.log("API Response:", res.data);
         setGetConScreenDetails(res.data);
         setIsLoading(false);
