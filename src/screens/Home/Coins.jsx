@@ -5,29 +5,29 @@ import {
   Image,
   Pressable,
   ActivityIndicator,
-  Linking
-} from "react-native";
-import React, { useState, useEffect } from "react";
-import { Colors } from "../../theme/Variables";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
-import { ScrollView } from "react-native-gesture-handler";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import LinearGradient from "react-native-linear-gradient";
+  Linking,
+} from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { Colors } from '../../theme/Variables';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { useTheme } from '../../hooks';
+import { useNavigation } from '@react-navigation/native';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+import { ScrollView } from 'react-native-gesture-handler';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import LinearGradient from 'react-native-linear-gradient';
 import {
   ReferandearnBottomsheet,
   GetVoucherBottomSheet,
   PrimaryGradient,
   CoinRedemptionBottomSheet,
   SelectOptionBeforeMakePaymentBottomSheet,
-} from "../../components";
-import { useSelector } from "react-redux";
-import { coinGetLevelByUsername } from "../../services/coinService";
-import moment from "moment";
-import { notifyMessage } from "../../utils/error-toast-API";
+} from '../../components';
+import { useSelector } from 'react-redux';
+import { coinGetLevelByUsername } from '../../services/coinService';
+import moment from 'moment';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const Coins = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -66,32 +66,33 @@ const Coins = () => {
 
   const getCoinDetailsByUserName = async () => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
-    const storedStudentId = await AsyncStorage.getItem("studentId");
-    console.log("storedStudentIdFromcoin", storedStudentId);
+    const accessToken = await AsyncStorage.getItem('accessToken');
+    const storedStudentId = await AsyncStorage.getItem('studentId');
+    console.log('storedStudentIdFromcoin', storedStudentId);
     await coinGetLevelByUsername(accessToken, storedStudentId)
       .then((res) => {
-        console.log("coin res", res.data);
+        console.log('coin res', res.data);
+        res.data.totalAddCoins = 500;
         // console.log("API Response:", res.data);
         setGetConScreenDetails(res.data);
         setIsLoading(false);
       })
       .catch((error) => {
-        console.log("errorFromCoinScreen", error);
-        if (error?.response?.status === 401 || error.code === "invalid_grant") {
+        console.log('errorFromCoinScreen', error);
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         }
         setIsLoading(true);
       });
   };
 
   const originalDate = getCoinScreenDetails?.membershipDate;
-  const formattedDate = moment(originalDate).format("Do MMM, YYYY");
+  const formattedDate = moment(originalDate).format('Do MMM, YYYY');
   // console.log("Formatted Date:", formattedDate);
 
   const backToHomeScreen = () => {
@@ -107,7 +108,7 @@ const Coins = () => {
       {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size="large"
+            size='large'
             color={Colors.buttonBackgroundColor}
           />
         </View>
@@ -119,7 +120,7 @@ const Coins = () => {
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { display: "flex" },
+                { display: 'flex' },
               ]}
             >
               <TouchableOpacity onPress={backToHomeScreen}>
@@ -127,7 +128,7 @@ const Coins = () => {
                   style={[
                     Layout.row,
                     Layout.alignItemsCenter,
-                    { display: "flex" },
+                    { display: 'flex' },
                   ]}
                 >
                   <Image
@@ -138,13 +139,13 @@ const Coins = () => {
                       // top:2,
                     }}
                     source={Images.header.backArrow}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
                   <Text
                     style={[
                       Fonts.fontSizeExtraSmall,
                       Fonts.fontWeightLarge,
-                      { color: Colors.streakTextColor, marginLeft: "10%" },
+                      { color: Colors.streakTextColor, marginLeft: '10%' },
                     ]}
                   >
                     Coins
@@ -182,7 +183,7 @@ const Coins = () => {
                     {
                       width: 61,
                       height: 61,
-                      marginTop: "1%",
+                      marginTop: '1%',
                       backgroundColor: Colors.CardBackgroundColor,
                       borderRadius: 50,
                       // borderColor: Colors.buttonBorderColor,
@@ -200,19 +201,19 @@ const Coins = () => {
                       <Image
                         style={[{ width: 61, height: 61, borderRadius: 100 }]}
                         source={{ uri: profileDetails?.fileUrl }}
-                        resizeMode="cover"
+                        resizeMode='cover'
                       />
                     ) : (
                       <Image
                         style={[{ width: 61, height: 61, borderRadius: 100 }]}
                         source={getImage}
-                        resizeMode="cover"
+                        resizeMode='cover'
                       />
                     )}
                   </View>
                 </View>
               </View>
-              <View style={{ marginTop: "5%" }}>
+              <View style={{ marginTop: '5%' }}>
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
@@ -239,9 +240,9 @@ const Coins = () => {
                   Layout.autoHeight,
                   {
                     backgroundColor: Colors.coinScreenCardColor,
-                    marginTop: "5%",
+                    marginTop: '5%',
                     borderRadius: 12,
-                    padding: "4%",
+                    padding: '4%',
                   },
                 ]}
               >
@@ -252,17 +253,17 @@ const Coins = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  Earn{" "}
+                  Earn{' '}
                   <Text style={{ color: Colors.buttonTextColor }}>
                     {getCoinScreenDetails?.targetCoins}
-                  </Text>{" "}
+                  </Text>{' '}
                   Coins to Become a {getCoinScreenDetails?.targetLevel} Member
                 </Text>
                 <Text
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightSmall,
-                    { color: Colors.streakTextColor, marginTop: "2%" },
+                    { color: Colors.streakTextColor, marginTop: '2%' },
                   ]}
                 >
                   And you can even use them along the way!!
@@ -336,7 +337,7 @@ const Coins = () => {
                     Layout.rowCenter,
                     Layout.relative,
                     {
-                      marginTop: "12%",
+                      marginTop: '12%',
                     },
                   ]}
                 >
@@ -345,11 +346,11 @@ const Coins = () => {
                       width: 31,
                       height: 31,
                       left: -2,
-                      position: "absolute",
+                      position: 'absolute',
                       zIndex: 5,
                     }}
                     source={Images.homeScreen.beginnermember}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
                   <View style={styles.progressBarContainer}>
                     <View style={styles.progressBarBackground}>
@@ -363,8 +364,8 @@ const Coins = () => {
                   </View>
                   <View
                     style={{
-                      width: "83%",
-                      position: "absolute",
+                      width: '83%',
+                      position: 'absolute',
                       zIndex: 10,
                       left: 29,
                       top: 0,
@@ -382,13 +383,13 @@ const Coins = () => {
                         <Image
                           style={{ width: 15, height: 15 }}
                           source={Images.coin.coinIcon}
-                          resizeMode={"contain"}
+                          resizeMode={'contain'}
                         />
                         <Text
                           style={[
                             Fonts.fontSizeTiny,
                             Fonts.fontWeightTiny,
-                            { marginLeft: "5%", color: "#000000" },
+                            { marginLeft: '5%', color: '#000000' },
                           ]}
                         >
                           {getCoinScreenDetails?.totalAddCoins}
@@ -400,11 +401,11 @@ const Coins = () => {
                     style={{
                       width: 31,
                       height: 31,
-                      position: "absolute",
+                      position: 'absolute',
                       right: -2,
                     }}
                     source={Images.homeScreen.starmember}
-                    resizeMode={"contain"}
+                    resizeMode={'contain'}
                   />
                 </View>
 
@@ -413,7 +414,7 @@ const Coins = () => {
                     Layout.display,
                     Layout.rowCenter,
                     Layout.justifyContentBetween,
-                    { marginTop: "5%" },
+                    { marginTop: '5%' },
                   ]}
                 >
                   <Text
@@ -436,7 +437,7 @@ const Coins = () => {
                   </Text>
                 </View>
 
-                {getCoinScreenDetails?.currentCoins >=
+                {getCoinScreenDetails?.totalAddCoins >=
                 getCoinScreenDetails?.targetCoins ? (
                   <TouchableOpacity
                     onPress={() => setGetVoucherBottomSheetVisible(true)}
@@ -455,7 +456,7 @@ const Coins = () => {
                 ) : null}
               </View>
 
-              <View style={[Layout.display, Layout.row, { marginTop: "8%" }]}>
+              <View style={[Layout.display, Layout.row, { marginTop: '8%' }]}>
                 <View style={[Layout.display, Layout.row]}>
                   <Text
                     style={[
@@ -467,9 +468,9 @@ const Coins = () => {
                     {`Become a ${getCoinScreenDetails?.targetLevel} member`}
                   </Text>
                   <AntDesign
-                    name="staro"
+                    name='staro'
                     size={18}
-                    style={{ color: Colors.smallStarColor, marginLeft: "5%" }}
+                    style={{ color: Colors.smallStarColor, marginLeft: '5%' }}
                   />
                 </View>
               </View>
@@ -514,7 +515,7 @@ const Coins = () => {
                       <View>
                         <View
                           style={{
-                            alignItems: "center",
+                            alignItems: 'center',
                           }}
                         >
                           <Image
@@ -522,13 +523,13 @@ const Coins = () => {
                               width: 49,
                               height: 49,
                               borderRadius: 50,
-                              marginTop: "2%",
+                              marginTop: '2%',
                             }}
                             source={{
                               uri: getCoinScreenDetails?.targetPrize[0]
                                 ?.iconData,
                             }}
-                            resizeMode={"contain"}
+                            resizeMode={'contain'}
                           />
                         </View>
                         <View style={{ marginTop: 12 }}>
@@ -538,8 +539,8 @@ const Coins = () => {
                               Fonts.fontWeightTiny,
                               {
                                 color: Colors.coinsScreenMembersText,
-                                width: "96%",
-                                textAlign: "center",
+                                width: '96%',
+                                textAlign: 'center',
                               },
                             ]}
                           >
@@ -557,7 +558,7 @@ const Coins = () => {
                       <View>
                         <View
                           style={{
-                            alignItems: "center",
+                            alignItems: 'center',
                           }}
                         >
                           <Image
@@ -565,13 +566,13 @@ const Coins = () => {
                               width: 49,
                               height: 49,
                               borderRadius: 50,
-                              marginTop: "2%",
+                              marginTop: '2%',
                             }}
                             source={{
                               uri: getCoinScreenDetails?.targetPrize[1]
                                 ?.iconData,
                             }}
-                            resizeMode={"contain"}
+                            resizeMode={'contain'}
                           />
                         </View>
                         <View style={{ marginTop: 12 }}>
@@ -581,8 +582,8 @@ const Coins = () => {
                               Fonts.fontWeightTiny,
                               {
                                 color: Colors.coinsScreenMembersText,
-                                width: "96%",
-                                textAlign: "center",
+                                width: '96%',
+                                textAlign: 'center',
                               },
                             ]}
                           >
@@ -601,7 +602,7 @@ const Coins = () => {
                   Layout.paddingForCard,
                   {
                     backgroundColor: Colors.coinScreenCardColor,
-                    marginTop: "5%",
+                    marginTop: '5%',
                     borderRadius: 12,
                   },
                 ]}
@@ -610,7 +611,7 @@ const Coins = () => {
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightRegular,
-                    { color: Colors.white, marginTop: "3%" },
+                    { color: Colors.white, marginTop: '3%' },
                   ]}
                 >
                   What you can do to reach quickly to Star?
@@ -623,19 +624,19 @@ const Coins = () => {
                         Layout.display,
                         Layout.row,
                         Layout.alignItemsCenter,
-                        { marginTop: "3%" },
+                        { marginTop: '3%' },
                       ]}
                     >
                       <Image
                         style={{ width: 11, height: 10 }}
                         source={Images.homeScreen.quickStarTick}
-                        resizeMode={"contain"}
+                        resizeMode={'contain'}
                       />
                       <Text
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightSmall,
-                          { color: Colors.white, marginLeft: "3%" },
+                          { color: Colors.white, marginLeft: '3%' },
                         ]}
                       >
                         {ele}
@@ -643,18 +644,20 @@ const Coins = () => {
                     </View>
                   );
                 })}
-                <View style={[Layout.rowHCenter,{width:'90%',marginTop:'2%'}]}>
+                <View
+                  style={[Layout.rowHCenter, { width: '90%', marginTop: '2%' }]}
+                >
                   <Text
                     style={[
                       Fonts.fontSizeSmall,
                       Fonts.fontWeightSmall,
-                      { color: Colors.streakTextColor,  },
+                      { color: Colors.streakTextColor },
                     ]}
                   >
-                   All coins are subject to
+                    All coins are subject to
                   </Text>
                   <TouchableOpacity
-                    style={{ marginLeft: "2%" }}
+                    style={{ marginLeft: '2%' }}
                     onPress={openTermsAndCondition}
                   >
                     <Text
@@ -664,7 +667,7 @@ const Coins = () => {
                         { color: Colors.buttonTextColor },
                       ]}
                     >
-                     Terms & Conditions
+                      Terms & Conditions
                     </Text>
                   </TouchableOpacity>
                 </View>
@@ -677,7 +680,7 @@ const Coins = () => {
                   Layout.paddingForCard,
                   {
                     backgroundColor: Colors.coinScreenCardColor,
-                    marginTop: "5%",
+                    marginTop: '5%',
                     borderRadius: 14,
                   },
                 ]}
@@ -690,7 +693,7 @@ const Coins = () => {
                     Layout.justifyContentBetween,
                   ]}
                 >
-                  <View style={{ width: "60%" }}>
+                  <View style={{ width: '60%' }}>
                     <Text
                       style={[
                         Fonts.fontSizeTiny,
@@ -722,21 +725,21 @@ const Coins = () => {
                   </TouchableOpacity>
                 </View>
               </View>
-              <View style={[{ marginTop: "5%" }]}>
+              <View style={[{ marginTop: '5%' }]}>
                 <TouchableOpacity
                   onPress={() => setreferAndEarnBottomsheetVisible(true)}
                 >
                   <LinearGradient
                     start={{ x: 0.0, y: 0.0 }}
                     end={{ x: 1.0, y: 0.0 }}
-                    colors={["#F0C654", "#F3D678", "#D6BDA6"]}
+                    colors={['#F0C654', '#F3D678', '#D6BDA6']}
                     style={[
                       Layout.fullWidth,
                       Layout.paddingForCard,
                       {
                         borderRadius: 16,
                         height: 67,
-                        paddingTop: "2%",
+                        paddingTop: '2%',
                       },
                     ]}
                   >
@@ -755,7 +758,7 @@ const Coins = () => {
                       <Image
                         style={{ width: 23, height: 12 }}
                         source={Images.homeScreen.referRightArrow}
-                        resizeMode={"contain"}
+                        resizeMode={'contain'}
                       />
                     </View>
                     <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
@@ -771,7 +774,7 @@ const Coins = () => {
                   Layout.paddingForCard,
                   {
                     backgroundColor: Colors.coinScreenCardColor,
-                    marginTop: "5%",
+                    marginTop: '5%',
                     borderRadius: 14,
                   },
                 ]}
@@ -784,7 +787,7 @@ const Coins = () => {
                     Layout.justifyContentBetween,
                   ]}
                 >
-                  <View style={{ width: "60%" }}>
+                  <View style={{ width: '60%' }}>
                     <Text
                       style={[
                         Fonts.fontSizeTiny,
@@ -796,7 +799,7 @@ const Coins = () => {
                     </Text>
                   </View>
                   <TouchableOpacity
-                    onPress={() => navigation.navigate("Coinhistory")}
+                    onPress={() => navigation.navigate('Coinhistory')}
                   >
                     <PrimaryGradient styleProp={[styles.button]}>
                       <Text
@@ -837,7 +840,7 @@ const Coins = () => {
             selectOptionBeforeMakePaymentBottomSheetVisible={
               selectOptionBeforeMakePaymentBottomSheetVisible
             }
-            keyFeature={"PRACTICE"}
+            keyFeature={'PRACTICE'}
           />
         </ScrollView>
       )}
@@ -849,36 +852,36 @@ export default Coins;
 
 const styles = StyleSheet.create({
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   progressBarContainer: {
-    width: "83%",
+    width: '83%',
     height: 8,
-    backgroundColor: "white",
+    backgroundColor: 'white',
     borderRadius: 5,
-    position: "relative",
+    position: 'relative',
     left: 29,
   },
   progressBarBackground: {
     flex: 1,
     borderRadius: 5,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
   progressBar: {
-    height: "100%",
+    height: '100%',
     backgroundColor: Colors.buttonBackgroundColor,
     borderRadius: 5,
   },
 
   calloutContainer: {
-    position: "absolute",
+    position: 'absolute',
     top: -41,
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     borderWidth: 1,
-    borderColor: "#fff",
+    borderColor: '#fff',
     borderRadius: 25,
     paddingHorizontal: 4,
     paddingVertical: 2,
@@ -887,43 +890,43 @@ const styles = StyleSheet.create({
   calloutArrow: {
     width: 0,
     height: 0,
-    backgroundColor: "transparent",
-    borderStyle: "solid",
+    backgroundColor: 'transparent',
+    borderStyle: 'solid',
     borderTopWidth: 0,
     borderRightWidth: 0,
     borderBottomWidth: 0,
     borderLeftWidth: 0,
-    borderTopColor: "red",
-    borderRightColor: "transparent",
-    borderBottomColor: "transparent",
-    borderLeftColor: "transparent",
-    position: "absolute",
+    borderTopColor: 'red',
+    borderRightColor: 'transparent',
+    borderBottomColor: 'transparent',
+    borderLeftColor: 'transparent',
+    position: 'absolute',
     bottom: -10,
     left: 10,
     borderWidth: 2,
-    borderColor: "red",
+    borderColor: 'red',
   },
   calloutArrow2: {
     width: 0,
     height: 0,
-    backgroundColor: "transparent",
-    borderStyle: "solid",
+    backgroundColor: 'transparent',
+    borderStyle: 'solid',
     borderTopWidth: 15,
     borderRightWidth: 11,
     borderBottomWidth: 0,
     borderLeftWidth: 11,
-    borderTopColor: "#fff",
-    borderRightColor: "transparent",
-    borderBottomColor: "transparent",
-    borderLeftColor: "transparent",
-    position: "absolute",
+    borderTopColor: '#fff',
+    borderRightColor: 'transparent',
+    borderBottomColor: 'transparent',
+    borderLeftColor: 'transparent',
+    position: 'absolute',
     bottom: -9,
     left: 10,
   },
 
   line: {
     width: 1,
-    backgroundColor: "rgba(255, 255, 255, 0.5)",
+    backgroundColor: 'rgba(255, 255, 255, 0.5)',
     // marginVertical: '3%',
   },
   // button: {
@@ -939,7 +942,7 @@ const styles = StyleSheet.create({
     paddingLeft: 14,
     paddingTop: 9,
     borderRadius: 9,
-    display: "flex",
-    alignItems: "center",
+    display: 'flex',
+    alignItems: 'center',
   },
 });
