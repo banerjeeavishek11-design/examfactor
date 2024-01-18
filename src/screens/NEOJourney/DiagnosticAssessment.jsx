@@ -127,10 +127,10 @@ const DiagnosticAssessment = () => {
           selectedTopics
         );
       }
+      console.log('quiz data', quizData);
       if (quizData?.data) {
         console.log('quiz data:', quizData.data);
         setQuestion(quizData.data.question);
-        console.log('question.questionContents', question.questionContents);
         createOptionStructure(quizData.data.question);
         setPracId(practiceId ? practiceId : quizData.data.practiceId);
         setLoading(false);
