@@ -142,8 +142,7 @@ const ChapterWiseStepper = (props) => {
                         top: -3,
                         flexDirection: 'row',
                         gap: 5,
-                        alignItems: 'center',
-                        // width: '90%',
+                        // alignItems: 'center',
                       }}
                       onPress={toggleOpen}
                     >
@@ -152,7 +151,13 @@ const ChapterWiseStepper = (props) => {
                           styles.stepperText,
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightSmall,
-                          { color: '#FFFFFF' },
+                          {
+                            color: '#FFFFFF',
+                            maxWidth:
+                              ele.topicId && ele.completedStatus
+                                ? '91%'
+                                : '95%',
+                          },
                         ]}
                       >
                         {ele.name}
