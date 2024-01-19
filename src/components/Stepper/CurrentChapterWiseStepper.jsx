@@ -143,7 +143,7 @@ const ChapterWiseStepper = (props) => {
                         flexDirection: 'row',
                         gap: 5,
                         alignItems: 'center',
-                        width: '90%',
+                        // width: '90%',
                       }}
                       onPress={toggleOpen}
                     >

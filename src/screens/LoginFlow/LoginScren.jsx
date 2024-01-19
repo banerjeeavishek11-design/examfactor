@@ -114,7 +114,11 @@ const Loginscreen = () => {
           'selectedGoals',
           JSON.stringify(selectedGoalsByStudent.data.selectedGoals)
         );
-        navigation.navigate('AuthorizecStack');
+        // navigation.navigate('AuthorizecStack');
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'AuthorizecStack' }],
+        });
       } else {
         navigation.reset({
           index: 0,
