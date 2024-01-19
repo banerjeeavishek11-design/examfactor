@@ -134,3 +134,15 @@ export const getDiagnosticsDetails = async (
     },
   });
 };
+
+export const getDiagnosticsAttemptCount = async (
+  token,
+) => {
+  return await api.get(`${studentService}/v1/my-diagnostics-attempt-count`, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  });
+};

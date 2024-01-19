@@ -32,7 +32,7 @@ const ProgressBar = ({ progress, fontColor, alignment }) => {
                 />
                 <SvgText
                     x="50%"
-                    y="45%"
+                    y="50%"
                     fontSize="18"
                     fill={'#3DD598'}
                     textAnchor={getAlignment()}
@@ -41,7 +41,6 @@ const ProgressBar = ({ progress, fontColor, alignment }) => {
                 >
                     {progress + '%'}
                 </SvgText>
-                {/* <Text style={{ marginTop: 20 }}>{progress}%</Text> */}
             </Svg>
 
         </View>

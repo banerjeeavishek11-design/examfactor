@@ -6,52 +6,26 @@ import { TouchableOpacity } from "react-native-gesture-handler";
 import DiagonisticTopicAndSubtopicBottomSheet from "../CustomBottomSheet/DiagonisticTopicAndSubtopicBottomSheet";
 import { Colors, Opacity } from "../../theme/Variables";
 
-const data = [
-  { id: 1, chapterName: "Electric Flux", chapterTopic: "", completedStatus: 2 },
-  {
-    id: 2,
-    chapterName: "Electric charges and their conservation",
-    chapterTopic: "",
-    completedStatus: 2,
-  },
-  {
-    id: 3,
-    chapterName: "Electric field ",
-    chapterTopic: "Heating effect of electric current and its applications",
-    completedStatus: 1,
-  },
-  {
-    id: 4,
-    chapterName: "Electric potential",
-    chapterTopic: "",
-    completedStatus: 0,
-  },
-  {
-    id: 5,
-    chapterName: "Conductor & insulators",
-    chapterTopic: "",
-    completedStatus: 0,
-  },
-  { id: 6, chapterName: "Electric Flux", chapterTopic: "", completedStatus: 0 },
-];
-
 const ChapterStepper = ({ list, handlePress }) => {
-  console.log("list", list);
   const { Layout, Images, Fonts } = useTheme();
   const [
     diagonisticTopicAndSubTopicBottomSheetVisible,
     setDiagonisticTopicAndSubTopicBottomSheetVisible,
   ] = useState(false);
   const [selectedId, setSelectedId] = useState();
+  const [chapterName,setChapterName] = useState('')
 
   useEffect(() => {
-    if (list) {
+    if (list && !selectedId) {
       setSelectedId(list[0]?.id);
     }
   }, [list]);
 
-  const buttonClick = (name) => {
+  const buttonClick = (name,id) => {
     console.log(name);
+    setChapterName(name)
+    setSelectedId(id);
+    handlePress(id);
     setDiagonisticTopicAndSubTopicBottomSheetVisible(true);
   };
 
@@ -69,7 +43,6 @@ const ChapterStepper = ({ list, handlePress }) => {
             {
               display: "flex",
               // backgroundColor: selectedId === ele.id ? "#445356" : null,
-            
             },
             Layout.row,
             Layout.justifyContentBetween,
@@ -94,7 +67,7 @@ const ChapterStepper = ({ list, handlePress }) => {
                     // borderColor:
                     //   ele.completedStatus === 0 ? "#4E4E58" : "#3DD598",
                     borderColor: "#3DD598",
-                    borderWidth:2,  
+                    borderWidth: 2,
                     backgroundColor: ele.completedStatus === 1 ? "#3DD598" : "",
                   },
                 ]}
@@ -158,8 +131,8 @@ const ChapterStepper = ({ list, handlePress }) => {
               ) : null} */}
             </Pressable>
           </View>
-          <View style={{paddingRight:'4%'}}>
-            <TouchableOpacity onPress={() => buttonClick(ele.name)}>
+          <View style={{ paddingRight: "4%" }}>
+            <TouchableOpacity onPress={() => buttonClick(ele.name,ele.id)}>
               <AntDesign
                 name="right"
                 color={
@@ -182,6 +155,7 @@ const ChapterStepper = ({ list, handlePress }) => {
         diagonisticTopicAndSubTopicBottomSheetVisible={
           diagonisticTopicAndSubTopicBottomSheetVisible
         }
+        chapterName={chapterName}
         list={list}
       />
     </View>

@@ -94,7 +94,9 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
     setDiagonisticTopicAndSubTopicBottomSheetVisible,
     diagonisticTopicAndSubTopicBottomSheetVisible,
     chapterName,
+    list,
   } = props;
+  console.log('list frm diagnostics modal', list)
   const { Layout, Images, Fonts } = useTheme();
 
   const handleSlideDown = () => {
@@ -172,7 +174,7 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                 showsVerticalScrollIndicator={false}
               >
                 <View>
-                  {data.map((ele, i) => (
+                  {list?.map((ele, i) => (
                     <View
                       key={ele.id}
                       style={[Layout.row, { marginLeft: "2%", width: "90%" }]}
@@ -235,19 +237,19 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                               { color: Colors.white },
                             ]}
                           >
-                            {ele.chapterName}
+                            {ele.name}
                           </Text>
                         </View>
-                        {ele?.chapterTopic?.map((item,i) => (
+                        {ele?.subTopics?.map((item,i) => (
                           <View
-                            key={item.subTopic}
+                            key={item.displaySeq}
                             style={[
                               Layout.rowHCenter,
                               {
                                 justifyContent: "flex-start",
                                 right: 4.5,
                                 marginTop: "6%",
-                                marginBottom: i === ele.chapterTopic.length - 1 ? '20%' : 0,
+                                marginBottom: i === ele?.subTopics?.length - 1 ? '20%' : 0,
                               },
                             ]}
                           >
@@ -278,7 +280,7 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                                   },
                                 ]}
                               >
-                                {item.subTopic}
+                                {item?.displayNames[0].name}
                               </Text>
                               <View
                                 style={{ marginLeft: "2%", marginTop: "2%" }}
