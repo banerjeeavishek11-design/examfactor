@@ -369,7 +369,7 @@ const CurrentChapters = () => {
           />
         </View>
       ) : (
-        <>
+        <View style={{ height: '100%', justifyContent: 'flex-start' }}>
           <View style={[Layout.paddingForFullScreen]}>
             <View
               style={[
@@ -444,73 +444,79 @@ const CurrentChapters = () => {
               </View>
             </ScrollView>
           </View>
-          <ScrollView
-            contentContainerStyle={[
-              Layout.paddingForFullScreen,
-              {
-                paddingTop: '0%',
-                height: topicData?.length > 8 ? 'auto' : '100%',
-              },
-            ]}
-          >
-            {topicData?.length ? (
-              topicData.map((topic) => (
-                <View key={topic.id} style={{ marginBottom: 10 }}>
-                  <CurrentChapterWiseStepper
-                    data={topic.data}
-                    handleCheckbox={handleCheckbox}
-                    handleReset={handleReset}
-                  />
-                </View>
-              ))
-            ) : (
-              <Text
-                style={[
-                  {
-                    color: Colors.white,
-                    marginTop: '60%',
-                  },
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  Fonts.textCenter,
-                ]}
-              >
-                No data Available for this filter
-              </Text>
-            )}
-          </ScrollView>
           <View
-            style={[
-              styles.buttomView,
-              {
-                backgroundColor: Colors.bottomTabBackgroundColor,
-              },
-            ]}
+            style={{
+              height: '85%',
+            }}
           >
-            <Text
-              style={[
-                Fonts.fontSizeSmall,
-                Fonts.fontWeightSmall,
-                { color: Colors.white, opacity: Opacity.opacity },
+            <ScrollView
+              contentContainerStyle={[
+                Layout.paddingForFullScreen,
+                {
+                  paddingTop: '0%',
+                  height: topicData?.length ? 'auto' : '100%',
+                },
               ]}
             >
-              Estimated test time: {duration} mins
-            </Text>
-            <TouchableOpacity onPress={handleStartPractice}>
-              <PrimaryGradient
-                styleProp={[
-                  styles.enrollBtn,
-                  Layout.alignItemsCenter,
-                  Layout.justifyContentCenter,
+              {topicData?.length ? (
+                topicData.map((topic) => (
+                  <View key={topic.id} style={{ marginBottom: 10 }}>
+                    <CurrentChapterWiseStepper
+                      data={topic.data}
+                      handleCheckbox={handleCheckbox}
+                      handleReset={handleReset}
+                    />
+                  </View>
+                ))
+              ) : (
+                <Text
+                  style={[
+                    {
+                      color: Colors.white,
+                      marginTop: '60%',
+                    },
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    Fonts.textCenter,
+                  ]}
+                >
+                  No data Available for this filter
+                </Text>
+              )}
+            </ScrollView>
+            <View
+              style={[
+                styles.buttomView,
+                {
+                  backgroundColor: Colors.bottomTabBackgroundColor,
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
-                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-                  {btnText}
-                </Text>
-              </PrimaryGradient>
-            </TouchableOpacity>
+                Estimated test time: {duration} mins
+              </Text>
+              <TouchableOpacity onPress={handleStartPractice}>
+                <PrimaryGradient
+                  styleProp={[
+                    styles.enrollBtn,
+                    Layout.alignItemsCenter,
+                    Layout.justifyContentCenter,
+                  ]}
+                >
+                  <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
+                    {btnText}
+                  </Text>
+                </PrimaryGradient>
+              </TouchableOpacity>
+            </View>
           </View>
-        </>
+        </View>
       )}
       <PracticeTestRefreshBottomSheet
         setPracticeTestRefreshBottomSheetVisible={
