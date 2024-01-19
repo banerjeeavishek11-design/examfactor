@@ -1,17 +1,17 @@
-import { StyleSheet, Text, View, Image } from 'react-native';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useEffect, useState } from 'react';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import { Badge } from 'react-native-paper';
-import Ionicons from 'react-native-vector-icons/Ionicons';
-import { MakepaymentBottomSheet } from '../../components';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { useSelector } from 'react-redux';
-import { saveOrdersAfterPay } from '../../services/orderService';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { notifyMessage } from '../../utils/error-toast-API';
+import { StyleSheet, Text, View, Image } from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import React, { useEffect, useState } from "react";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useNavigation, useRoute } from "@react-navigation/native";
+import { Badge } from "react-native-paper";
+import Ionicons from "react-native-vector-icons/Ionicons";
+import { MakepaymentBottomSheet } from "../../components";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import { useSelector } from "react-redux";
+import { saveOrdersAfterPay } from "../../services/orderService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const PayNowScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -66,7 +66,7 @@ const PayNowScreen = () => {
   }, [isChecked, couponDiscount]);
 
   const goToCoinScreen = () => {
-    navigation.navigate('Coins');
+    navigation.navigate("Coins");
   };
 
   const handleToggle = () => {
@@ -78,7 +78,7 @@ const PayNowScreen = () => {
   };
 
   const handleApplyCoupon = () => {
-    navigation.navigate('CouponsScreen', {
+    navigation.navigate("CouponsScreen", {
       coupons,
       productId,
       productPrice: price,
@@ -86,39 +86,39 @@ const PayNowScreen = () => {
   };
 
   const handleBuyNow = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     const orderDetails = {
-      couponId: selectedCoupon?.id ? selectedCoupon.id : '',
+      couponId: selectedCoupon?.id ? selectedCoupon.id : "",
       orderItems: [
         {
-          type: 'PRODUCT',
+          type: "PRODUCT",
           id: productId,
           quantity: 1,
         },
       ],
-      paymentGateway: 'CCAVENUE',
+      paymentGateway: "CCAVENUE",
       redeemCoin: usedCoin,
-      redirectUrl: 'examfactor://PaymentCompleted',
+      redirectUrl: "examfactor://PaymentCompleted",
     };
-    console.log('saveOrdersAfterPay', orderDetails);
+    console.log("saveOrdersAfterPay", orderDetails);
     await saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
-        console.log('savePurchasedProductAfterPay', res.data);
-        navigation.navigate('PaymentGateway', {
+        console.log("savePurchasedProductAfterPay", res.data);
+        navigation.navigate("PaymentGateway", {
           payment: res.data,
         });
       })
       .catch((error) => {
-        console.log('saveOrdersAfterPay error', error);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+        console.log("saveOrdersAfterPay error", error);
+        if (error?.response?.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
-          notifyMessage('Something went wrong while saving order');
+          notifyMessage("Something went wrong while saving order");
         }
       });
   };
@@ -135,7 +135,7 @@ const PayNowScreen = () => {
         >
           <TouchableOpacity onPress={() => navigation.goBack()}>
             <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
+              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
             >
               <Image
                 style={{
@@ -145,13 +145,13 @@ const PayNowScreen = () => {
                   tintColor: Colors.streakTextColor,
                 }}
                 source={Images.header.backArrow}
-                resizeMode={'contain'}
+                resizeMode={"contain"}
               />
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: '3%' },
+                  { color: Colors.streakTextColor, marginLeft: "3%" },
                 ]}
               >
                 Make Payment
@@ -166,16 +166,14 @@ const PayNowScreen = () => {
             ]}
           >
             <TouchableOpacity onPress={goToCoinScreen}>
-              <View style={[styles.container]}>
-                <View style={styles.badge}>
-                  <Text style={styles.badgeText}>{coinCount}</Text>
-                </View>
-                <Image
-                  style={styles.icon}
-                  source={Images.header.coin}
-                  resizeMode='contain'
-                />
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>{coinCount}</Text>
               </View>
+              <Image
+                style={styles.icon}
+                source={Images.header.coin}
+                resizeMode="contain"
+              />
             </TouchableOpacity>
           </View>
         </View>
@@ -183,7 +181,7 @@ const PayNowScreen = () => {
           style={[
             Fonts.fontSizeTiny,
             Fonts.fontWeightLarge,
-            { color: Colors.white, opacity: Opacity.opacity, marginTop: '5%' },
+            { color: Colors.white, opacity: Opacity.opacity, marginTop: "5%" },
           ]}
         >
           YOUR PLAN
@@ -196,7 +194,7 @@ const PayNowScreen = () => {
             {
               backgroundColor: Colors.CardBackgroundColor,
               borderRadius: 14,
-              marginTop: '3%',
+              marginTop: "3%",
             },
           ]}
         >
@@ -245,7 +243,7 @@ const PayNowScreen = () => {
           style={[
             Fonts.fontSizeTiny,
             Fonts.fontWeightLarge,
-            { color: Colors.white, opacity: Opacity.opacity, marginTop: '5%' },
+            { color: Colors.white, opacity: Opacity.opacity, marginTop: "5%" },
           ]}
         >
           COUPON CODE
@@ -258,7 +256,7 @@ const PayNowScreen = () => {
             {
               backgroundColor: Colors.CardBackgroundColor,
               borderRadius: 14,
-              marginTop: '3%',
+              marginTop: "3%",
             },
           ]}
         >
@@ -275,19 +273,19 @@ const PayNowScreen = () => {
                 <Image
                   style={{ width: 16, height: 16 }}
                   source={Images.payment.couponDiscount}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.white, marginLeft: '5%' },
+                    { color: Colors.white, marginLeft: "5%" },
                   ]}
                 >
                   APPLY COUPON
                 </Text>
               </View>
-              <AntDesign name='right' color={'white'} size={15} />
+              <AntDesign name="right" color={"white"} size={15} />
             </View>
           </TouchableOpacity>
         </View>
@@ -295,7 +293,7 @@ const PayNowScreen = () => {
           style={[
             Fonts.fontSizeTiny,
             Fonts.fontWeightLarge,
-            { color: Colors.white, opacity: Opacity.opacity, marginTop: '5%' },
+            { color: Colors.white, opacity: Opacity.opacity, marginTop: "5%" },
           ]}
         >
           BILL DETAILS
@@ -305,7 +303,7 @@ const PayNowScreen = () => {
             styles.totalNoOfChaptersCard,
             Layout.fullWidth,
             Layout.autoHeight,
-            { backgroundColor: Colors.CardBackgroundColor, padding: '4%' },
+            { backgroundColor: Colors.CardBackgroundColor, padding: "4%" },
           ]}
         >
           <View
@@ -378,7 +376,7 @@ const PayNowScreen = () => {
               Layout.row,
               Layout.justifyContentBetween,
               Layout.alignItemsCenter,
-              { marginTop: '5%', marginBottom: '2%' },
+              { marginTop: "5%", marginBottom: "2%" },
             ]}
           >
             <View>
@@ -396,9 +394,9 @@ const PayNowScreen = () => {
                   >
                     {isChecked && (
                       <Ionicons
-                        name='checkmark-outline'
+                        name="checkmark-outline"
                         size={18}
-                        color='black'
+                        color="black"
                       />
                     )}
                   </View>
@@ -407,7 +405,7 @@ const PayNowScreen = () => {
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightSmall,
-                    { color: Colors.white, marginLeft: '8%' },
+                    { color: Colors.white, marginLeft: "8%" },
                   ]}
                 >
                   Use Coins
@@ -431,7 +429,7 @@ const PayNowScreen = () => {
               Layout.row,
               Layout.justifyContentBetween,
               Layout.alignItemsCenter,
-              { marginTop: '3%' },
+              { marginTop: "3%" },
             ]}
           >
             <Text
@@ -462,11 +460,11 @@ const PayNowScreen = () => {
       />
       <View
         style={{
-          justifyContent: 'flex-end',
+          justifyContent: "flex-end",
           flex: 1,
         }}
       >
-        <View style={[styles.buttomView, { backgroundColor: '#1C1827' }]}>
+        <View style={[styles.buttomView, { backgroundColor: "#1C1827" }]}>
           <TouchableOpacity
             onPress={handleBuyNow}
             style={[
@@ -491,21 +489,21 @@ export default PayNowScreen;
 const styles = StyleSheet.create({
   totalNoOfChaptersCard: {
     borderRadius: 14,
-    paddingBottom: '5%',
-    marginTop: '3%',
+    paddingBottom: "5%",
+    marginTop: "3%",
   },
   horizontalLine: {
-    width: '100%',
+    width: "100%",
     height: 1,
-    backgroundColor: '#FFFFFF',
-    marginTop: '3%',
+    backgroundColor: "#FFFFFF",
+    marginTop: "3%",
   },
   checkbox: {
     width: 22,
     height: 22,
     borderRadius: 6,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     borderColor: Colors.white,
     borderWidth: 1,
   },
@@ -517,42 +515,43 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 14,
     borderTopLeftRadius: 14,
     borderTopWidth: 1,
-    padding: '5%',
-    marginTop: '10%',
+    padding: "5%",
+    marginTop: "10%",
   },
   enrollBtn: {
-    width: '100%',
+    width: "100%",
     height: 48,
     borderRadius: 7,
     backgroundColor: Colors.buttonBackgroundColor,
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   container: {
-    flexDirection: 'column',
-    alignItems: 'center',
+    flexDirection: "column",
+    alignItems: "center",
   },
   icon: {
     width: 38,
     height: 38,
-    marginTop: '-4%',
-    marginRight: '5%',
+    marginTop: "-12%",
   },
   badge: {
-    backgroundColor: '#E53777',
+    backgroundColor: "#E53777",
     borderRadius: 12,
     minWidth: 20,
     paddingVertical: 2,
     paddingHorizontal: 6,
-    justifyContent: 'center',
-    alignItems: 'center',
-    top: '5%',
+    justifyContent: "center",
+    alignItems: "center",
+    top: "5%",
+    zIndex: 5,
+    position: "relative",
   },
   badgeText: {
     fontSize: 12,
-    fontWeight: '600',
-    color: 'white',
+    fontWeight: "600",
+    color: "white",
   },
 });

@@ -79,7 +79,10 @@ const PracticeTestRefreshBottomSheet = (props) => {
               </Text>
             </View>
 
-            <TouchableOpacity style={{marginTop:'3%'}} onPress={()=>resetTopic(getTopicId)}>
+            <TouchableOpacity style={{marginTop:'3%'}} onPress={()=>{
+              resetTopic(getTopicId)
+              console.log('btn click')
+              }}>
               <PrimaryGradient
                 styleProp={[
                   styles.enrollBtn,

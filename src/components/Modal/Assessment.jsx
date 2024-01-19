@@ -326,7 +326,7 @@ const Assessment = (props) => {
     if (!submittedManually) {
       setIsLoading(true);
       const accessToken = await AsyncStorage.getItem("accessToken");
-      allSectionAnswers.push(questionAfterAddProperty);
+      s.push(questionAfterAddProperty);
       let submitBody = {
         sectionAnswers: allSectionAnswers,
       };

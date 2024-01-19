@@ -565,7 +565,7 @@ const PaynowAfterEnroll = () => {
                         { color: Colors.white },
                       ]}
                     >
-                      ₹ {couponDiscount}
+                      {(Math.round(couponDiscount * 100) / 100).toFixed(2)}
                     </Text>
                   </View>
                   <View style={styles.horizontalLine} />
