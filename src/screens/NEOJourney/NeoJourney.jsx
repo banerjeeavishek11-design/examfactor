@@ -101,6 +101,7 @@ const NeoJourney = () => {
         subjectId: selectedSubject.subjectId,
         chapterId: selectedTopic.chapterId,
         unitId: chapList[chapListIndex].unitId,
+        resumeId: selectedTopic.resumeId ?? '',
       });
     }
   };
@@ -138,10 +139,6 @@ const NeoJourney = () => {
       getDiagnosticsDetailsByUnitId(tpList);
     }
   }, [chapList, chapListIndex]);
-
-  useEffect(() => {
-    console.log('topic list useEffect', topicList);
-  }, [topicList]);
 
   const getProductsList = async () => {
     let isProductPurchased = false;
@@ -312,7 +309,6 @@ const NeoJourney = () => {
   const showSelectedTopic = (chapterId) => {
     const temp = topicList.find((ele) => ele.chapterId === chapterId);
     if (temp) {
-      console.log('selected topic', temp);
       setSelectedTopic(temp);
     }
   };

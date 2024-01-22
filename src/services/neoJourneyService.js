@@ -1,5 +1,5 @@
-import api from "./axios.config";
-import { host, studentService } from "../environment/Environment";
+import api from './axios.config';
+import { host, studentService } from '../environment/Environment';
 
 export const neoQuestionList = async (token, requiredBody) => {
   return await api.post(
@@ -9,7 +9,23 @@ export const neoQuestionList = async (token, requiredBody) => {
     },
     {
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+        Host: host,
+      },
+      params: {
+        active: true,
+      },
+    }
+  );
+};
+
+export const resumeNeoJourney = async (token, id, action) => {
+  return await api.patch(
+    `${studentService}/v1/my-diagnostics/${id}?action=${action}`,
+    {
+      headers: {
+        'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
         Host: host,
       },

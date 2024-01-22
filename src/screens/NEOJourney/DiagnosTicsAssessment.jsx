@@ -20,11 +20,11 @@ import {
   Image,
   ActivityIndicator,
   TouchableOpacity,
-} from "react-native";
-import React, { useEffect, useRef, useState } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation, useRoute } from "@react-navigation/native";
+} from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import {
   BookmarkAndReportBottomSheet,
   PrimaryGradient,
@@ -32,21 +32,24 @@ import {
   MathJax,
   QuestionParser,
   ContentParser,
-} from "../../components";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import Tripledot from "react-native-vector-icons/Entypo";
-import { ScrollView } from "react-native-gesture-handler";
+} from '../../components';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import Tripledot from 'react-native-vector-icons/Entypo';
+import { ScrollView } from 'react-native-gesture-handler';
 import {
   FinishNEOJourneyBottomSheet,
   ViewSolutionBottomSheet,
-} from "../../components";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { neoQuestionList } from "../../services/neoJourneyService";
+} from '../../components';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  neoQuestionList,
+  resumeNeoJourney,
+} from '../../services/neoJourneyService';
 // import MathJax from "react-native-mathjax";
-import { formatSeconds } from "../../utils/date-time-utility";
-import { notifyMessage } from "../../utils/error-toast-API";
-import RadioOptions from "../ChapterWiseJourney/RadioOptions";
-import CheckBoxOptions from "../ChapterWiseJourney/CheckBoxOptions";
+import { formatSeconds } from '../../utils/date-time-utility';
+import { notifyMessage } from '../../utils/error-toast-API';
+import RadioOptions from '../ChapterWiseJourney/RadioOptions';
+import CheckBoxOptions from '../ChapterWiseJourney/CheckBoxOptions';
 
 let interval;
 
@@ -63,8 +66,8 @@ const DiagnosTicsAssessment = () => {
   const [timeSpent, setTimeSpent] = useState(0);
   const [btnLoader, setBtnLoader] = useState(false);
   const [nextQuestion, setNextQuestion] = useState();
-  const [solution, setSolution] = useState("");
-  const [status, setStatus] = useState("");
+  const [solution, setSolution] = useState('');
+  const [status, setStatus] = useState('');
   const [pracId, setPracId] = useState(0);
   const [insight, setInsight] = useState([]);
   const [ansStats, setAnsStatus] = useState();
@@ -75,20 +78,19 @@ const DiagnosTicsAssessment = () => {
     setfinishNEOJourneyBottomSheetVisible,
   ] = useState(false);
   const [viewSolution, setViewSolution] = useState(false);
-  const { subjectId, chapterId, unitId } = route.params;
-  console.log(subjectId, chapterId, unitId);
+  const { subjectId, chapterId, unitId, resumeId } = route.params;
   const mmlOptions = {
     styles: {
-      "#formula": {
-        color: "white",
-        "font-family": "Poppins-SemiBold",
+      '#formula': {
+        color: 'white',
+        'font-family': 'Poppins-SemiBold',
       },
     },
-    jax: ["input/MathML"],
+    jax: ['input/MathML'],
   };
   const mathjaxStyles = {
     mathjaxContainer: {
-      backgroundColor: "transparent",
+      backgroundColor: 'transparent',
     },
   };
 
@@ -98,7 +100,7 @@ const DiagnosTicsAssessment = () => {
 
   useEffect(() => {
     if (viewSolution && sView.current) {
-      console.log("solution", solution);
+      console.log('solution', solution);
       setTimeout(() => {
         sView.current.scrollToEnd();
       }, 200);
@@ -107,53 +109,40 @@ const DiagnosTicsAssessment = () => {
 
   const getQuestionsList = async () => {
     setLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     const requiredBody = {
       subjectCode: subjectId,
       unitCode: unitId,
       chapterCode: chapterId,
     };
     try {
-      let quizData = await neoQuestionList(accessToken, requiredBody);
-      //   if (practiceId) {
-      //     quizData = await resumeQuestion(
-      //       accessToken,
-      //       practiceId,
-      //       selectedTopics,
-      //       "resume"
-      //     );
-      //   } else {
-      //     quizData = await questionList(
-      //       accessToken,
-      //       categoryId,
-      //       examId,
-      //       subjectId,
-      //       unitId,
-      //       chapterId,
-      //       selectedTopics
-      //     );
-      //   }
-      console.log("quiz data", quizData.data);
+      let quizData;
+      if (resumeId) {
+        quizData = await resumeNeoJourney(accessToken, resumeId, 'resume');
+      } else {
+        quizData = await neoQuestionList(accessToken, requiredBody);
+      }
+      console.log('quiz data', quizData);
       if (quizData?.data) {
-        console.log("quiz data:", quizData.data);
-        setQuestion(quizData.data.question);
-        createOptionStructure(quizData.data.question);
+        // console.log('quiz data:', quizData.data);
+        // setQuestion(quizData.data.question);
+        // createOptionStructure(quizData.data.question);
         // setPracId(practiceId ? practiceId : quizData.data.practiceId);
         setLoading(false);
         startTimer();
       }
     } catch (error) {
-      console.log("neoQuestion list error", error);
-      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+      console.log('neoQuestion list error', error);
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
+        AsyncStorage.removeItem('accessToken');
         setLoading(false);
-        notifyMessage("Login required");
+        notifyMessage('Login required');
       } else {
-        notifyMessage(error.response.data.message);
+        notifyMessage(error?.response?.data?.message);
         navigation.goBack();
       }
     }
@@ -163,40 +152,40 @@ const DiagnosTicsAssessment = () => {
     setBtnLoader(true);
     setPauseTime(true);
     stopTimer();
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     const ansIds = options
       .filter((option) => option.isSelected)
       .map((option) => option.ansId);
     try {
-      const res = await verifyAnswer(accessToken, pracId, "", {
-        answers: [...ansIds],
-        duration: timeSpent,
-      });
-      console.log("verify answer", res.data);
-      setNextQuestion(res.data.question);
-      setSolution(res.data.lastQuestion.solution);
-      setStatus(res.data.status);
-      setBtnLoader(false);
-      setPauseTime(false);
-      setCheckedAnswer(true);
-      setInsight(getInsights());
-      setAnsStatus({
-        answered: res.data.answered,
-        correctCount: res.data.correctCount,
-        incorrectCount: res.data.incorrectCount,
-        reattemptedAllowed: res.data.reattemptedAllowed,
-        skippedCount: res.data.skippedCount,
-      });
+      // const res = await verifyAnswer(accessToken, pracId, '', {
+      //   answers: [...ansIds],
+      //   duration: timeSpent,
+      // });
+      // console.log('verify answer', res.data);
+      // setNextQuestion(res.data.question);
+      // setSolution(res.data.lastQuestion.solution);
+      // setStatus(res.data.status);
+      // setBtnLoader(false);
+      // setPauseTime(false);
+      // setCheckedAnswer(true);
+      // setInsight(getInsights());
+      // setAnsStatus({
+      //   answered: res.data.answered,
+      //   correctCount: res.data.correctCount,
+      //   incorrectCount: res.data.incorrectCount,
+      //   reattemptedAllowed: res.data.reattemptedAllowed,
+      //   skippedCount: res.data.skippedCount,
+      // });
     } catch (error) {
-      console.log("check answer error", error);
-      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+      console.log('check answer error', error);
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
+        AsyncStorage.removeItem('accessToken');
         setBtnLoader(false);
-        notifyMessage("Login required");
+        notifyMessage('Login required');
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();
@@ -207,24 +196,24 @@ const DiagnosTicsAssessment = () => {
   const handleReattempt = async () => {
     setLoading(true);
     handleClearResponse();
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     try {
-      const res = await verifyAnswer(accessToken, pracId, "reattempt", {
-        duration: 0,
-      });
-      console.log("reattempt: ", res.data);
-      setLoading(false);
-      setTimeSpent(0);
+      // const res = await verifyAnswer(accessToken, pracId, 'reattempt', {
+      //   duration: 0,
+      // });
+      // console.log('reattempt: ', res.data);
+      // setLoading(false);
+      // setTimeSpent(0);
     } catch (error) {
-      console.log("reattempt error", error);
+      console.log('reattempt error', error);
       setLoading(false);
-      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
-        notifyMessage("Login required");
+        AsyncStorage.removeItem('accessToken');
+        notifyMessage('Login required');
       } else {
         notifyMessage(error.response.data.message);
         navigation.goBack();
@@ -240,7 +229,7 @@ const DiagnosTicsAssessment = () => {
         id: ans.id + id,
         ansId: ans.id,
         correct: ans.correct,
-        borderColor: "#ffffff33",
+        borderColor: '#ffffff33',
         isSelected: false,
         // ansContent: getCompleteText(ans.answerChoiceContents),
         ansContent: [...ans.answerChoiceContents],
@@ -266,7 +255,7 @@ const DiagnosTicsAssessment = () => {
     const temp = [...options];
     const mod = temp.map((option) => {
       option.isSelected = false;
-      option.borderColor = "#ffffff33";
+      option.borderColor = '#ffffff33';
       return option;
     });
     setOptions(mod);
@@ -284,7 +273,7 @@ const DiagnosTicsAssessment = () => {
 
   const handleNextQuestion = () => {
     setViewSolution(false);
-    if (status === "COMPLETED") {
+    if (status === 'COMPLETED') {
       setfinishNEOJourneyBottomSheetVisible(true);
     } else {
       startTimer();
@@ -303,26 +292,26 @@ const DiagnosTicsAssessment = () => {
     return [
       {
         id: 1,
-        title: "Difficulty Level",
-        value: question?.difficultyLevel ? question.difficultyLevel : "Easy",
+        title: 'Difficulty Level',
+        value: question?.difficultyLevel ? question.difficultyLevel : 'Easy',
       },
       {
         id: 2,
-        title: "Total user attempts",
+        title: 'Total user attempts',
         value: 45,
       },
-      { id: 3, title: "Got it right", value: "67%" },
-      { id: 4, title: "Time spent", value: formatSeconds(timeSpent) },
+      { id: 3, title: 'Got it right', value: '67%' },
+      { id: 4, title: 'Time spent', value: formatSeconds(timeSpent) },
     ];
   };
 
   const getCompleteText = (contentArr) => {
     if (contentArr?.length) {
-      const data = contentArr.map((ques) => ques.data).join(" ");
+      const data = contentArr.map((ques) => ques.data).join(' ');
       // console.log(data);
       return data;
     }
-    return "";
+    return '';
   };
 
   return (
@@ -330,21 +319,21 @@ const DiagnosTicsAssessment = () => {
       {loading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size="large"
+            size='large'
             color={Colors.buttonBackgroundColor}
           />
         </View>
       ) : (
         <View
           style={{
-            height: "100%",
-            justifyContent: "space-between",
+            height: '100%',
+            justifyContent: 'space-between',
           }}
         >
           <ScrollView
             ref={sView}
             contentContainerStyle={[Layout.paddingForFullScreen]}
-            overScrollMode="never"
+            overScrollMode='never'
           >
             <View
               style={[
@@ -366,8 +355,8 @@ const DiagnosTicsAssessment = () => {
                   Layout.justifyContentBetween,
                   Layout.row,
                   {
-                    width: "57%",
-                    height: "auto",
+                    width: '57%',
+                    height: 'auto',
                     backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                     borderRadius: 16,
                     padding: 8,
@@ -398,7 +387,7 @@ const DiagnosTicsAssessment = () => {
               style={[
                 Fonts.fontSizeRegular,
                 Fonts.fontWeightLarge,
-                { color: Colors.white, marginTop: "6%" },
+                { color: Colors.white, marginTop: '6%' },
               ]}
             >
               {/* {chapterName} */}
@@ -408,7 +397,7 @@ const DiagnosTicsAssessment = () => {
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { marginTop: "2%", paddingTop: 0, paddingBottom: 0 },
+                { marginTop: '2%', paddingTop: 0, paddingBottom: 0 },
               ]}
             >
               {question && (
@@ -481,13 +470,13 @@ const DiagnosTicsAssessment = () => {
                     tintColor: Colors.streakTextColor,
                   }}
                   source={Images.assessment.viewInstructions}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
                 <Text
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightTiny,
-                    { color: Colors.white, marginLeft: "8%" },
+                    { color: Colors.white, marginLeft: '8%' },
                   ]}
                 >
                   View Solution
@@ -497,7 +486,7 @@ const DiagnosTicsAssessment = () => {
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { marginLeft: "6%" },
+                  { marginLeft: '6%' },
                   {
                     opacity: isCheckAnswerEnabled() && !checkEdAnswer ? 1 : 0.4,
                   },
@@ -513,13 +502,13 @@ const DiagnosTicsAssessment = () => {
                     tintColor: Colors.streakTextColor,
                   }}
                   source={Images.assessment.clearResponse}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
                 <Text
                   style={[
                     Fonts.fontSizeSmall,
                     Fonts.fontWeightTiny,
-                    { color: Colors.white, marginLeft: "8%" },
+                    { color: Colors.white, marginLeft: '8%' },
                   ]}
                 >
                   Clear response
@@ -608,12 +597,12 @@ const DiagnosTicsAssessment = () => {
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightRegular,
-                      { marginLeft: "6%", color: Colors.buttonBackgroundColor },
+                      { marginLeft: '6%', color: Colors.buttonBackgroundColor },
                     ]}
                   >
-                    {status === "COMPLETED"
-                      ? "Finish Practice"
-                      : "Next Question"}
+                    {status === 'COMPLETED'
+                      ? 'Finish Practice'
+                      : 'Next Question'}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -668,7 +657,7 @@ const DiagnosTicsAssessment = () => {
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightRegular,
                         {
-                          marginLeft: "6%",
+                          marginLeft: '6%',
                           color: Colors.buttonBackgroundColor,
                         },
                       ]}
@@ -711,49 +700,49 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     paddingLeft: 25,
     paddingRight: 25,
-    alignItems: "center",
+    alignItems: 'center',
   },
   SectionStyle: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
     borderWidth: 1,
-    width: "100%",
-    height: "auto",
+    width: '100%',
+    height: 'auto',
     minHeight: 50,
     borderRadius: 10,
     margin: 6,
     marginLeft: 0,
-    paddingRight: "6%",
-    overflow: "hidden",
+    paddingRight: '6%',
+    overflow: 'hidden',
   },
   previousAndNextBtn: {
-    width: "49%",
+    width: '49%',
     height: 48,
     borderRadius: 9,
-    marginTop: "2%",
-    justifyContent: "center",
-    alignItems: "center",
+    marginTop: '2%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   nextBtn: {
-    width: "100%",
+    width: '100%',
     height: 48,
     borderRadius: 9,
-    marginTop: "2%",
-    justifyContent: "center",
-    alignItems: "center",
+    marginTop: '2%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   footerContainer: {
     // position: "absolute",
     bottom: 0,
-    width: "100%",
+    width: '100%',
     // paddingBottom: 8,
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   imageStyle: {
     width: 25,
@@ -767,9 +756,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
   },
   insightContent: {
-    width: "100%",
-    flexDirection: "row",
-    justifyContent: "space-between",
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     paddingVertical: 15,
   },
   borderBottom: {
