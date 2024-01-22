@@ -7,38 +7,38 @@ import {
   ScrollView,
   ActivityIndicator,
   TouchableOpacity,
-} from 'react-native';
+} from "react-native";
 // import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useEffect, useRef, useState } from 'react';
-import { useTheme } from '../../hooks';
-import { useNavigation } from '@react-navigation/native';
+import React, { useEffect, useRef, useState } from "react";
+import { useTheme } from "../../hooks";
+import { useNavigation } from "@react-navigation/native";
 import {
   Circularprogressbar,
   UnitProgressChapterStepper,
   ProgressGamify,
   MakepaymentBottomSheet,
   PrimaryGradient,
-} from '../../components';
-import { Colors, Opacity } from '../../theme/Variables';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { Badge, Provider } from 'react-native-paper';
-import { useSelector } from 'react-redux';
-import { chaptersList } from '../../services/practiceService';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { notifyMessage } from '../../utils/error-toast-API';
+} from "../../components";
+import { Colors, Opacity } from "../../theme/Variables";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import { Badge, Provider } from "react-native-paper";
+import { useSelector } from "react-redux";
+import { chaptersList } from "../../services/practiceService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { notifyMessage } from "../../utils/error-toast-API";
 import {
   getDiagnosticsAttemptCount,
   getDiagnosticsDetails,
   getMyPurchasedProducts,
-} from '../../services/studentService';
-import { getProductsData } from '../../services/productService';
+} from "../../services/studentService";
+import { getProductsData } from "../../services/productService";
 
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const progress = 0;
   const scrollViewRef = useRef(null);
-  const [activeButton, setActiveButton] = useState('button2');
+  const [activeButton, setActiveButton] = useState("button2");
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
     useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -74,12 +74,12 @@ const NeoJourney = () => {
     setActiveButton(buttonName);
   };
   const goToCoinScreen = () => {
-    navigation.navigate('Coins');
+    navigation.navigate("Coins");
   };
 
   const handleChapterChangePress = (type) => {
     const index = chapListIndex;
-    if (type === 'right') {
+    if (type === "right") {
       if (index + 1 >= chapList.length) {
         setChapListIndex(0);
       } else {
@@ -95,9 +95,14 @@ const NeoJourney = () => {
   };
 
   const handleStartNeoJourney = () => {
-    // navigation.navigate("NEOJourneyInstructions")
     if (attemptCount === 3 && !isSubscribe) {
-      setmakePaymentBottomSheetVisible(true);
+      // setmakePaymentBottomSheetVisible(true);
+      navigation.navigate("NEOJourneyInstructions", {
+        topic: selectedTopic?.displayNames[0]?.name,
+        estimatedTime: chapList[chapListIndex]?.estimatedDuration,
+      });
+    } else {
+      navigation.navigate("NEOJourneyInstructions");
     }
   };
 
@@ -105,6 +110,7 @@ const NeoJourney = () => {
     if (selectedSubject?.subjectId) {
       setChapList([]);
       getChapterList();
+      getProductsList();
     }
   }, [selectedSubject]);
 
@@ -117,7 +123,7 @@ const NeoJourney = () => {
       chapList[chapListIndex].topics.sort(
         (a, b) => a.displaySeq - b.displaySeq
       );
-      setTopicList(chapList[chapListIndex].topics);
+      setTopicList(chapList[chapListIndex]?.topics);
       setSelectedTopic(chapList[chapListIndex].topics[0]);
       getDiagnosticsDetailsByUnitId();
     }
@@ -126,14 +132,14 @@ const NeoJourney = () => {
   const getProductsList = async () => {
     let isProductPurchased = false;
     setPayLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       const res = await getMyPurchasedProducts(accessToken);
-      console.log('res from purchasedproduct', res.data);
+      console.log("res from purchasedproduct", res.data);
       res?.data?.forEach((ele) => {
         if (ele.prop)
           ele.prop.product.serviceMapping.forEach((val) => {
-            if (val.type === 'PRACTICE') {
+            if (val.type === "PRACTICE") {
               isProductPurchased = true;
               setIsSubscribe(true);
             }
@@ -144,9 +150,9 @@ const NeoJourney = () => {
           active: true,
           catagoryCode: selectedGoals[0].categoryName,
           examId: selectedGoals[0].exams[0].examId,
-          keyFeature: 'PRACTICE',
-          state: 'PUBLISHED',
-          sort: 'rowCreatedDate dsc',
+          keyFeature: "PRACTICE",
+          state: "PUBLISHED",
+          sort: "rowCreatedDate dsc",
         });
         const attemptRes = await getDiagnosticsAttemptCount(accessToken);
         const plan = plansRes.data.content
@@ -157,24 +163,25 @@ const NeoJourney = () => {
               months: val.studentTenure,
             };
           })
-          .filter((ele) => ele.productVisibility === 'YES');
+          .filter((ele) => ele.productVisibility === "YES");
 
         setPlansOptions(plan);
         setAttemptCount(attemptRes.data.count);
+        // setAttemptCount(1);
       }
       setPayLoading(false);
     } catch (error) {
-      console.log('product list error', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+      console.log("product list error", error);
+      if (error?.response?.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Login' }],
+          routes: [{ name: "Login" }],
         });
-        AsyncStorage.removeItem('accessToken');
+        AsyncStorage.removeItem("accessToken");
         setPayLoading(false);
-        notifyMessage('Login required');
+        notifyMessage("Login required");
       } else {
-        notifyMessage('Something went wrong while fetching chapters');
+        notifyMessage("Something went wrong while fetching chapters");
         navigation.goBack();
       }
     }
@@ -182,7 +189,7 @@ const NeoJourney = () => {
 
   const getChapterList = async () => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       const chapterData = await chaptersList(
         accessToken,
@@ -193,17 +200,17 @@ const NeoJourney = () => {
       getDiagnosticsDetailsByUnitId();
       setIsLoading(false);
     } catch (error) {
-      console.log('chapter list error', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+      console.log("chapter list error", error);
+      if (error?.response?.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Login' }],
+          routes: [{ name: "Login" }],
         });
-        AsyncStorage.removeItem('accessToken');
+        AsyncStorage.removeItem("accessToken");
         setIsLoading(false);
-        notifyMessage('Login required');
+        notifyMessage("Login required");
       } else {
-        notifyMessage('Something went wrong while fetching chapters');
+        notifyMessage("Something went wrong while fetching chapters");
         navigation.goBack();
       }
     }
@@ -211,7 +218,7 @@ const NeoJourney = () => {
 
   const getDiagnosticsDetailsByUnitId = async () => {
     setChapLoading(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     let queryParams = {
       sort: [],
       subjectId: selectedSubject.subjectId,
@@ -222,18 +229,18 @@ const NeoJourney = () => {
         setChapLoading(false);
       })
       .catch((error) => {
-        console.log('error From Diagnostics', error);
-        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+        console.log("error From Diagnostics", error);
+        if (error?.response?.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          AsyncStorage.removeItem('accessToken');
+          AsyncStorage.removeItem("accessToken");
           setChapLoading(false);
-          notifyMessage('Login required');
+          notifyMessage("Login required");
         } else {
           notifyMessage(
-            'Something went wrong while fetching diagnostics details'
+            "Something went wrong while fetching diagnostics details"
           );
         }
       });
@@ -248,7 +255,7 @@ const NeoJourney = () => {
 
   return (
     <View style={[Layout.container]}>
-      <View style={{ backgroundColor: '#0D0D1B' }}>
+      <View style={{ backgroundColor: "#0D0D1B" }}>
         <View style={[Layout.paddingForFullScreen]}>
           <View
             style={[
@@ -262,7 +269,7 @@ const NeoJourney = () => {
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { display: 'flex' },
+                  { display: "flex" },
                 ]}
               >
                 <Image
@@ -273,13 +280,13 @@ const NeoJourney = () => {
                     tintColor: Colors.streakTextColor,
                   }}
                   source={Images.header.backArrow}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: '4%' },
+                    { color: Colors.streakTextColor, marginLeft: "4%" },
                   ]}
                 >
                   NEO Journey
@@ -301,7 +308,7 @@ const NeoJourney = () => {
                   <Image
                     style={styles.icon}
                     source={Images.header.coin}
-                    resizeMode='contain'
+                    resizeMode="contain"
                   />
                 </View>
               </TouchableOpacity>
@@ -312,7 +319,7 @@ const NeoJourney = () => {
             horizontal={true}
             showsHorizontalScrollIndicator={false}
           >
-            <View style={[Layout.row, { marginTop: '2%', marginBottom: '2%' }]}>
+            <View style={[Layout.row, { marginTop: "2%", marginBottom: "2%" }]}>
               {selectedSubject?.subjectId &&
                 selectedGoals[0].exams[0].subjects.map((ele, i) => (
                   <TouchableOpacity
@@ -346,30 +353,30 @@ const NeoJourney = () => {
           {isLoading || payLoading ? null : (
             <View style={[Layout.rowHCenter, Layout.justifyContentBetween]}>
               <TouchableOpacity
-                onPress={() => handleChapterChangePress('left')}
+                onPress={() => handleChapterChangePress("left")}
                 disabled={chapListIndex === 0}
                 style={{ opacity: chapListIndex === 0 ? 0.5 : 1 }}
               >
-                <AntDesign name='arrowleft' color={'#27D4FA'} size={20} />
+                <AntDesign name="arrowleft" color={"#27D4FA"} size={20} />
               </TouchableOpacity>
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
                   Layout.textAlignCenter,
-                  { color: Colors.white, width: '80%' },
+                  { color: Colors.white, width: "80%" },
                 ]}
               >
                 Unit {chapListIndex + 1}: {chapList[chapListIndex]?.chapterDesc}
               </Text>
               <TouchableOpacity
-                onPress={() => handleChapterChangePress('right')}
+                onPress={() => handleChapterChangePress("right")}
                 style={{
                   opacity: chapListIndex === chapList.length - 1 ? 0.5 : 1,
                 }}
                 disabled={chapListIndex === chapList.length - 1}
               >
-                <AntDesign name='arrowright' color={'#27D4FA'} size={20} />
+                <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
               </TouchableOpacity>
             </View>
           )}
@@ -379,7 +386,7 @@ const NeoJourney = () => {
       {isLoading || chapLoading || payLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size='large'
+            size="large"
             color={Colors.buttonBackgroundColor}
           />
         </View>
@@ -393,7 +400,7 @@ const NeoJourney = () => {
                   height: 175,
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  paddingBottom: '20%',
+                  paddingBottom: "20%",
                 },
               ]}
             >
@@ -401,10 +408,10 @@ const NeoJourney = () => {
                 style={[
                   Layout.row,
                   Layout.justifyContentBetween,
-                  { padding: '4%' },
+                  { padding: "4%" },
                 ]}
               >
-                <View style={{ width: '65%' }}>
+                <View style={{ width: "65%" }}>
                   <Text
                     numberOfLines={1}
                     style={[
@@ -413,7 +420,7 @@ const NeoJourney = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    Ch {selectedTopic?.displaySeq}:{' '}
+                    Ch {selectedTopic?.displaySeq}:{" "}
                     {selectedTopic?.displayNames[0]?.name}
                   </Text>
                   <Text
@@ -423,7 +430,7 @@ const NeoJourney = () => {
                       Fonts.fontSizeSmall,
                       {
                         color: Colors.white,
-                        marginTop: '3%',
+                        marginTop: "3%",
                         opacity: Opacity.opacity,
                       },
                     ]}
@@ -441,10 +448,10 @@ const NeoJourney = () => {
                   Layout.row,
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
-                  { padding: '4%' },
+                  { padding: "4%" },
                 ]}
               >
-                <View style={{ width: isSubscribe ? '100%' : 'auto' }}>
+                <View style={{ width: isSubscribe ? "100%" : "auto" }}>
                   <TouchableOpacity onPress={handleStartNeoJourney}>
                     <PrimaryGradient
                       styleProp={[
@@ -455,8 +462,8 @@ const NeoJourney = () => {
                     >
                       <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>
                         {attemptCount === 3 && !isSubscribe
-                          ? 'Buy Now'
-                          : 'START YOUR JOURNEY'}
+                          ? "Buy Now"
+                          : "START YOUR JOURNEY"}
                       </Text>
                     </PrimaryGradient>
                   </TouchableOpacity>
@@ -468,8 +475,8 @@ const NeoJourney = () => {
                         Fonts.fontSizeSmall,
                         Fonts.fontWeightLarge,
                         {
-                          color: '#49E1FB',
-                          textAlign: 'right',
+                          color: "#49E1FB",
+                          textAlign: "right",
                         },
                       ]}
                     >
@@ -481,7 +488,7 @@ const NeoJourney = () => {
                         Fonts.fontWeightSmall,
                         {
                           color: Colors.white,
-                          textAlign: 'right',
+                          textAlign: "right",
                           opacity: Opacity.opacity,
                         },
                       ]}
@@ -519,7 +526,7 @@ const NeoJourney = () => {
                       { color: Colors.textGray },
                     ]}
                   >
-                    Estimated time:{' '}
+                    Estimated time:{" "}
                   </Text>
                   <Text
                     style={[
@@ -528,7 +535,8 @@ const NeoJourney = () => {
                       { color: Colors.textGray },
                     ]}
                   >
-                    10-30 mins per chapter{' '}
+                    {chapList[chapListIndex]?.estimatedDuration} mins per
+                    chapter{" "}
                   </Text>
                 </View>
                 <View style={[Layout.row]}>
@@ -576,7 +584,7 @@ const NeoJourney = () => {
                   <ProgressGamify chaptersList={currentChapList} />
                 </View>
               )} */}
-                {activeButton === 'button2' && (
+                {activeButton === "button2" && (
                   <View>
                     <UnitProgressChapterStepper
                       list={topicList?.map((ele) => {
@@ -688,7 +696,7 @@ const NeoJourney = () => {
                   backgroundColor: Colors.CardBackgroundColor,
                   height: 100,
                   borderRadius: 14,
-                  marginTop: '4%',
+                  marginTop: "4%",
                 },
               ]}
             >
@@ -705,13 +713,13 @@ const NeoJourney = () => {
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { marginTop: '2%' },
+                  { marginTop: "2%" },
                 ]}
               >
                 <Image
                   style={{ width: 16, height: 16 }}
                   source={Images.header.coin}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
                 <Text
                   style={[
@@ -719,7 +727,7 @@ const NeoJourney = () => {
                     Fonts.fontWeightSmall,
                     {
                       color: Colors.white,
-                      marginLeft: '2%',
+                      marginLeft: "2%",
                       opacity: Opacity.opacity,
                     },
                   ]}
@@ -731,13 +739,13 @@ const NeoJourney = () => {
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { marginTop: '2%' },
+                  { marginTop: "2%" },
                 ]}
               >
                 <Image
                   style={{ width: 16, height: 16 }}
                   source={Images.header.coin}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
                 <Text
                   style={[
@@ -745,7 +753,7 @@ const NeoJourney = () => {
                     Fonts.fontWeightSmall,
                     {
                       color: Colors.white,
-                      marginLeft: '2%',
+                      marginLeft: "2%",
                       opacity: Opacity.opacity,
                     },
                   ]}
@@ -801,7 +809,7 @@ const NeoJourney = () => {
                   { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
-                {' '}
+                {" "}
                 for {planOptions[0]?.months} months
               </Text>
             </View>
@@ -827,7 +835,7 @@ const NeoJourney = () => {
       <MakepaymentBottomSheet
         setmakePaymentBottomSheetVisible={setmakePaymentBottomSheetVisible}
         makePaymentBottomSheetVisible={makePaymentBottomSheetVisible}
-        keyFeature={'PRACTICE'}
+        keyFeature={"PRACTICE"}
       />
     </View>
   );
@@ -837,10 +845,10 @@ export default NeoJourney;
 
 const styles = StyleSheet.create({
   loader: {
-    minHeight: '70%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+    minHeight: "70%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   button: {
     height: 42,
@@ -848,8 +856,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.CardBackgroundColor,
     paddingLeft: 22,
     paddingRight: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     margin: 6,
     marginLeft: 0,
     borderWidth: 1,
@@ -867,30 +875,30 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: '#0B0B18',
+    backgroundColor: "#0B0B18",
     borderWidth: 1,
   },
   unitProgressCard: {
-    width: '100%',
-    height: 'auto',
+    width: "100%",
+    height: "auto",
     backgroundColor: Colors.CardBackgroundColor,
     borderRadius: 14,
-    marginTop: '4%',
-    paddingBottom: '6%',
+    marginTop: "4%",
+    paddingBottom: "6%",
   },
 
   button1: {
-    borderColor: 'lightgray',
+    borderColor: "lightgray",
     width: 50,
     height: 50,
     borderWidth: 1,
     borderRadius: 15,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     marginLeft: 10,
   },
   activeButton1: {
-    borderColor: '#27D4FA',
+    borderColor: "#27D4FA",
   },
   buttomView: {
     height: 90,
@@ -898,7 +906,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 14,
     borderTopWidth: 1,
     borderTopColor: Colors.white,
-    padding: '5%',
+    padding: "5%",
   },
   enrollBtn: {
     height: 42,
@@ -906,34 +914,34 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.buttonBackgroundColor,
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   coinContainer: {
-    flexDirection: 'column',
-    alignItems: 'center',
+    flexDirection: "column",
+    alignItems: "center",
   },
   icon: {
     width: 38,
     height: 38,
-    marginTop: '-12%',
+    marginTop: "-12%",
   },
   badge: {
-    backgroundColor: '#E53777',
+    backgroundColor: "#E53777",
     borderRadius: 12,
     minWidth: 20,
     paddingVertical: 2,
     paddingHorizontal: 6,
-    justifyContent: 'center',
-    alignItems: 'center',
-    top: '5%',
+    justifyContent: "center",
+    alignItems: "center",
+    top: "5%",
     zIndex: 5,
-    position: 'relative',
+    position: "relative",
   },
   badgeText: {
     fontSize: 12,
-    fontWeight: '600',
-    color: 'white',
+    fontWeight: "600",
+    color: "white",
   },
   activeButton: {
     color: Colors.buttonBorderColor,
@@ -947,25 +955,25 @@ const styles = StyleSheet.create({
 const chaptersList1 = [
   {
     id: 1,
-    name: 'Electric flux',
+    name: "Electric flux",
     completed: false,
     isStarted: false,
   },
   {
     id: 2,
-    name: 'Electric field',
+    name: "Electric field",
     completed: false,
     isStarted: false,
   },
   {
     id: 3,
-    name: 'Electric charges and their conservation',
+    name: "Electric charges and their conservation",
     completed: false,
     isStarted: false,
   },
   {
     id: 4,
-    name: 'Electric potential',
+    name: "Electric potential",
     completed: false,
     isStarted: false,
   },
@@ -973,25 +981,25 @@ const chaptersList1 = [
 const chaptersList2 = [
   {
     id: 1,
-    name: 'Electric flux',
+    name: "Electric flux",
     completed: true,
     isStarted: false,
   },
   {
     id: 2,
-    name: 'Electric field',
+    name: "Electric field",
     completed: true,
     isStarted: false,
   },
   {
     id: 3,
-    name: 'Electric charges and their conservation',
+    name: "Electric charges and their conservation",
     completed: false,
     isStarted: true,
   },
   {
     id: 4,
-    name: 'Electric potential',
+    name: "Electric potential",
     completed: false,
     isStarted: false,
   },
@@ -999,25 +1007,25 @@ const chaptersList2 = [
 const chaptersList3 = [
   {
     id: 1,
-    name: 'Electric flux',
+    name: "Electric flux",
     completed: true,
     isStarted: false,
   },
   {
     id: 2,
-    name: 'Electric field',
+    name: "Electric field",
     completed: true,
     isStarted: false,
   },
   {
     id: 3,
-    name: 'Electric charges and their conservation',
+    name: "Electric charges and their conservation",
     completed: true,
     isStarted: false,
   },
   {
     id: 4,
-    name: 'Electric potential',
+    name: "Electric potential",
     completed: true,
     isStarted: false,
   },
@@ -1025,13 +1033,13 @@ const chaptersList3 = [
 const chaptersList4 = [
   {
     id: 1,
-    name: 'Electric flux',
+    name: "Electric flux",
     completed: true,
     isStarted: false,
   },
   {
     id: 2,
-    name: 'Electric field',
+    name: "Electric field",
     completed: true,
     isStarted: false,
   },

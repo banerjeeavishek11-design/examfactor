@@ -2,49 +2,28 @@ import {
   StyleSheet,
   Text,
   View,
-  StatusBar,
+  // TouchableOpacity,
   Image,
-  Dimensions,
 } from "react-native";
 import React, { useState } from "react";
+import { TouchableOpacity } from "react-native-gesture-handler";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
-import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
-import { Badge } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
-import { PrimaryGradient } from "../../components";
+import { useRoute } from "@react-navigation/native";
+import { useSelector } from "react-redux";
+import { ScrollView } from "react-native-gesture-handler";
 
-const data = [
-  { id: 1, text: "This assessment consists of 50 questions and 5 sections." },
-  {
-    id: 2,
-    text: "Each of 4 section consists of total of questions reSpectively. ",
-  },
-  {
-    id: 3,
-    text: "Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.",
-  },
-  { id: 4, text: "No Negative marking" },
-  { id: 5, text: "All questions are of different type" },
-  { id: 6, text: "All answers will be autosaved" },
-];
-
-const windowWidth = Dimensions.get("window").width;
-
-const Instructions = () => {
+const ScholarShipTestInstructionScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
-  const [coinCount, setCoinCount] = useState();
   const navigation = useNavigation();
-
-  const goToCoinScreen = () => {
-    navigation.navigate("Coins");
-  };
+  const route = useRoute();
+  const { topic,estimatedTime } = route.params;
+  const coinCount = useSelector((state) => state.coinStore.coinContainer);
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
-      <View style={[{ display: "flex", flex: 1 }]}>
-        <View style={[Layout.paddingForFullScreen]}>
-          <View
+      <View style={[Layout.paddingForFullScreen]}>
+        {/* <View
             style={[
               Layout.rowHCenter,
               Layout.justifyContentBetween,
@@ -56,7 +35,7 @@ const Instructions = () => {
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { display: "flex" },
+                  { display: 'flex' },
                 ]}
               >
                 <Image
@@ -67,180 +46,313 @@ const Instructions = () => {
                     tintColor: Colors.streakTextColor,
                   }}
                   source={Images.header.backArrow}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: "7%" },
+                    { color: Colors.streakTextColor, marginLeft: '7%' },
                   ]}
                 >
                   Back
                 </Text>
               </View>
             </TouchableOpacity>
+          </View> */}
+        <View
+          style={[
+            Layout.rowHCenter,
+            Layout.justifyContentBetween,
+            Layout.display,
+          ]}
+        >
+          <TouchableOpacity onPress={() => navigation.goBack()}>
             <View
-              style={[
-                Layout.rowHCenter,
-                Layout.justifyContentBetween,
-                Layout.display,
-              ]}
+              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
             >
-              <TouchableOpacity onPress={goToCoinScreen}>
-                <View>
-                  <Image
-                    style={{ width: 38, height: 38, marginTop: "20%" }}
-                    source={Images.header.coin}
-                    resizeMode={"contain"}
-                  />
-                  <Badge
-                    style={{
-                      position: "absolute",
-                      top: -1,
-                      height: 17,
-                      width: 27,
-                      right: 0,
-                      backgroundColor: "#E53777",
-                      fontSize: 12,
-                      fontWeight: "600",
-                    }}
-                    visible={coinCount > 0}
-                    size={17}
-                  >
-                    {coinCount}
-                  </Badge>
-                </View>
-              </TouchableOpacity>
+              <Image
+                style={{
+                  width: 7,
+                  height: 11,
+                  top: -1,
+                  tintColor: Colors.streakTextColor,
+                }}
+                source={Images.header.backArrow}
+                resizeMode={"contain"}
+              />
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.streakTextColor, marginLeft: "6%" },
+                ]}
+              >
+                Back
+              </Text>
             </View>
-          </View>
-          <Image
-            style={{ width: "100%", height: 210, marginTop: "3%" }}
-            source={Images.practiceJourney.neoInstructions}
-            resizeMode={"contain"}
-          />
-
-          <Text
+          </TouchableOpacity>
+          <View
             style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              { color: Colors.white, marginTop: "5%" },
+              Layout.rowHCenter,
+              Layout.justifyContentBetween,
+              Layout.display,
             ]}
           >
-            Ch 1: Electric Flux
-          </Text>
-          <ScrollView>
-            <View
+            <TouchableOpacity
+              onPress={() => goToCoinScreen(navigation.navigate("Coins"))}
+            >
+              <View style={[styles.coinContainer]}>
+                <View style={styles.badge}>
+                  <Text style={styles.badgeText}>{coinCount}</Text>
+                </View>
+                <Image
+                  style={styles.icon}
+                  source={Images.header.coin}
+                  resizeMode="contain"
+                />
+              </View>
+            </TouchableOpacity>
+          </View>
+        </View>
+        <ScrollView
+          contentContainerStyle={styles.scrollViewContent}
+          showsVerticalScrollIndicator={false}
+          
+        >
+          <View>
+            <Image
+              style={{
+                width: "100%",
+                height: 300,
+                top: "3%",
+              }}
+              source={Images.scholarShipTest.scholarshipInstruction}
+              resizeMode={"contain"}
+            />
+          </View>
+          <View style={{ marginTop: "5%" }}>
+            <Text
               style={[
-                Layout.fullWidth,
-                Layout.autoHeight,
+                Fonts.fontSizeRegular,
+                Fonts.fontWeightLarge,
+                { color: Colors.white },
+              ]}
+            >
+              Topic: {topic}
+              <Text style={{ color: Colors.buttonBackgroundColor }}>
+                {/* {subjectName} */}
+              </Text>
+            </Text>
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightLarge,
                 {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  padding: 20,
-                  paddingTop: 10,
-                  borderRadius: 16,
-                  marginTop: 10,
+                  color: Colors.white,
+                  opacity: Opacity.opacity,
                 },
               ]}
             >
-              <Text
-                style={[
-                  Fonts.fontSizeSmall,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
-                Read the instruction carefully before attempting the questions
-              </Text>
-              <View style={{ marginLeft: "2%" }}>
-                {data.map((ele, index) => (
-                  <View key={index}>
-                    <View
-                      style={{ flexDirection: "row", alignItems: "flex-start" }}
-                    >
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.white, marginRight: "2%" },
-                        ]}
-                      >
-                        {index}.
-                      </Text>
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.white },
-                        ]}
-                      >
-                        {ele.text}
-                      </Text>
-                    </View>
-                  </View>
-                ))}
-              </View>
-            </View>
-          </ScrollView>
-        </View>
+              GENERAL INSTRUCTIONS
+            </Text>
+          </View>
 
-        <View style={[styles.footerContainer]}>
-          <TouchableOpacity
-            onPress={() => navigation.navigate("DiagnosticAssessment")}
+          <View
+            style={[
+              Layout.paddingForCard,
+              {
+                backgroundColor: Colors.CardBackgroundColor,
+                borderRadius: 14,
+                top: "1%",
+                height: "auto",
+              },
+            ]}
           >
-            <PrimaryGradient
-              styleProp={[
-                styles.enrollBtn,
-                Layout.alignItemsCenter,
-                Layout.justifyContentCenter,
-                { width: windowWidth - 32 },
+            <Text
+              style={[
+                Fonts.fontSizeTiny,
+                Fonts.fontWeightSmall,
+                { color: Colors.white },
               ]}
             >
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.homeScreenSmallBtnText },
-                ]}
-              >
-                START JOURNEY
-              </Text>
-            </PrimaryGradient>
-          </TouchableOpacity>
-        </View>
+              Read the instruction carefully before attempting the questions.
+            </Text>
+            <View style={[Layout.rowHCenter, { marginTop: "2%" }]}>
+              <Image
+                style={{
+                  width: 48,
+                  height: 48,
+                }}
+                source={Images.scholarShipTest.estimitedTime}
+                resizeMode={"contain"}
+              />
+              <View style={{ left: "30%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Estimated Time
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  {estimatedTime} minutes
+                </Text>
+              </View>
+            </View>
+
+            <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
+              <Image
+                style={{
+                  width: 48,
+                  height: 48,
+                }}
+                source={Images.scholarShipTest.type}
+                resizeMode={"contain"}
+              />
+              <View style={{ left: "30%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Type
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white },
+                  ]}
+                >
+                  {/* {scholarShipInstructionsDetails?.totalNoOfQuestions}{" "} */}
+                  Multiple Choice Questions
+                </Text>
+              </View>
+            </View>
+
+            <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
+              <Image
+                style={{
+                  width: 48,
+                  height: 48,
+                  bottom: "4%",
+                }}
+                source={Images.scholarShipTest.description}
+                resizeMode={"contain"}
+              />
+              <View style={{ left: "20%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.white, opacity: Opacity.opacity },
+                  ]}
+                >
+                  Description
+                </Text>
+                <View style={{ width: "90%", marginTop: "2%" }}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeRegular,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    Practice your stronger and weaker areas
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </View>
+        </ScrollView>
+      </View>
+
+      <View style={[styles.footerContainer, Layout.paddingForFullScreen]}>
+        <TouchableOpacity
+          style={[
+            styles.enrollBtn,
+            Layout.alignItemsCenter,
+            Layout.justifyContentCenter,
+            { backgroundColor: Colors.buttonBackgroundColor },
+            // { width: windowWidth - 32 },
+          ]}
+          // onPress={handleStart}
+        >
+          <Text
+            style={[
+              Fonts.fontSizeRegular,
+              Fonts.fontWeightLarge,
+              { color: Colors.homeScreenSmallBtnText },
+            ]}
+          >
+            Start Practice
+          </Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
 };
 
-export default Instructions;
+export default ScholarShipTestInstructionScreen;
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.screenBackgroundColor,
   },
+  icon: {
+    width: 38,
+    height: 38,
+    marginTop: "-12%",
+  },
+  badge: {
+    backgroundColor: "#E53777",
+    borderRadius: 12,
+    minWidth: 20,
+    paddingVertical: 2,
+    paddingHorizontal: 6,
+    justifyContent: "center",
+    alignItems: "center",
+    top: "5%",
+    zIndex: 5,
+    position: "relative",
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "white",
+  },
+  loader: {
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  scrollViewContent: {
+    flexGrow: 1,
+    paddingBottom: "40%",
+  },
   enrollBtn: {
-    // width: '100%',
+    width: "100%",
     height: 48,
     borderRadius: 10,
   },
   footerContainer: {
     position: "absolute",
     bottom: 0,
-    left: 0,
-    right: 0,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingLeft: "4%",
-    paddingRight: "4%",
-    paddingBottom: "3%",
-  },
-  gradientBackground: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    borderRadius: 10,
-    overflow: "hidden",
+    width: "100%",
+    backgroundColor: Colors.screenBackgroundColor,
+    // paddingBottom: 3,
   },
 });
