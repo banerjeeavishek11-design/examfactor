@@ -34,12 +34,12 @@ import {
 // import MathJax from "react-native-mathjax";
 import { formatSeconds } from '../../utils/date-time-utility';
 import { notifyMessage } from '../../utils/error-toast-API';
-import RadioOptions from '../ChapterWiseJourney/RadioOptions';
-import CheckBoxOptions from '../ChapterWiseJourney/CheckBoxOptions';
+import RadioOptions from './RadioOptions';
+import CheckBoxOptions from './CheckBoxOptions';
 
 let interval;
 
-const DiagnosticAssessment = () => {
+const Practice = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
 
@@ -715,7 +715,7 @@ const DiagnosticAssessment = () => {
   );
 };
 
-export default DiagnosticAssessment;
+export default Practice;
 
 const styles = StyleSheet.create({
   button: {

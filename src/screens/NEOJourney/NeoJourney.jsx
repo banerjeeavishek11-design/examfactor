@@ -96,15 +96,18 @@ const NeoJourney = () => {
 
   const handleStartNeoJourney = () => {
     if (attemptCount === 3 && !isSubscribe) {
-      // setmakePaymentBottomSheetVisible(true);
+      setmakePaymentBottomSheetVisible(true);
+    } else {
       navigation.navigate("NEOJourneyInstructions", {
         topic: selectedTopic?.displayNames[0]?.name,
         estimatedTime: chapList[chapListIndex]?.estimatedDuration,
+        subjectId:selectedSubject.subjectId,
+        chapterId:selectedTopic.chapterId,
+        unitId:chapList[chapListIndex].unitId
       });
-    } else {
-      navigation.navigate("NEOJourneyInstructions");
     }
   };
+  console.log('selectedTopic',selectedTopic)
 
   useEffect(() => {
     if (selectedSubject?.subjectId) {

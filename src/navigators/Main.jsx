@@ -29,7 +29,7 @@ import {
   NEOJourney,
   LandingPractice,
   Forgot,
-  DiagnosticAssessment,
+  Practice,
   FinishNEOTestSuccess,
   BlogsScreen,
   CurrentChapters,
@@ -174,8 +174,8 @@ const MainNavigator = () => {
         component={NEOJourneyInstructions}
       /> */}
       {/* <Stack.Screen
-        name="DiagnosticAssessment"
-        component={DiagnosticAssessment}
+        name="Practice"
+        component={Practice}
       /> */}
       {/* <Stack.Screen
         name="FinishNEOTestSuccess"

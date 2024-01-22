@@ -18,8 +18,18 @@ const ScholarShipTestInstructionScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const { topic,estimatedTime } = route.params;
+  const { topic, estimatedTime, subjectId, chapterId, unitId } = route.params;
+
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
+
+  const handleStart = () => {
+    navigation.navigate("DiagnosTicsAssessment", {
+      subjectId: subjectId,
+      chapterId: chapterId,
+      unitId: unitId,
+    });
+  };
+
   return (
     <View style={styles.container}>
       <View style={[Layout.paddingForFullScreen]}>
@@ -118,7 +128,6 @@ const ScholarShipTestInstructionScreen = () => {
         <ScrollView
           contentContainerStyle={styles.scrollViewContent}
           showsVerticalScrollIndicator={false}
-          
         >
           <View>
             <Image
@@ -287,7 +296,7 @@ const ScholarShipTestInstructionScreen = () => {
             { backgroundColor: Colors.buttonBackgroundColor },
             // { width: windowWidth - 32 },
           ]}
-          // onPress={handleStart}
+          onPress={handleStart}
         >
           <Text
             style={[

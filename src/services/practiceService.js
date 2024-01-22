@@ -22,20 +22,14 @@ export const chaptersList = async (token, subjectId) => {
 };
 
 export const neoChaptersList = async (token, subjectId) => {
-  return await api.get(
-    `${chooseYourGoalServive}/v1/subjects/${subjectId}`,
-    {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-        Host: host,
-      },
-    }
-  );
+  return await api.get(`${chooseYourGoalServive}/v1/subjects/${subjectId}`, {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  });
 };
-
-
-
 
 export const topicsList = async (token, subjectId, unitId, chapterId) => {
   return await api.get(
@@ -168,5 +162,4 @@ export const summaryReport = async (token) => {
     },
   });
 };
-
 

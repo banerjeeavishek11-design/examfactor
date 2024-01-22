@@ -154,7 +154,7 @@ const ChapterWiseJourneyInstruction = () => {
 
         <View style={[styles.footerContainer]}>
           <TouchableOpacity
-            onPress={() => navigation.navigate("DiagnosticAssessment")}
+            onPress={() => navigation.navigate("Practice")}
             style={[
               styles.enrollBtn,
               Layout.alignItemsCenter,

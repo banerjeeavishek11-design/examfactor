@@ -15,7 +15,7 @@ import {
   CountdownScreen,
   CouponsDetails,
   CurrentChapters,
-  DiagnosticAssessment,
+  Practice,
   FinishNEOTestSuccess,
   FinishTestSuccess,
   Home,

@@ -341,7 +341,7 @@ const CurrentChapters = () => {
   };
 
   const navigateToPracticeAssessment = (practiceId, selectedTopics) => {
-    navigation.navigate('DiagnosticAssessment', {
+    navigation.navigate('Practice', {
       categoryId: selectedGoals[0].categoryId,
       examId: selectedGoals[0].exams[0].examId,
       subjectId,

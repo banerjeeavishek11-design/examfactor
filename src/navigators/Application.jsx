@@ -22,7 +22,7 @@ import {
   CouponsDetails,
   CouponsScreen,
   CurrentChapters,
-  DiagnosticAssessment,
+  Practice,
   FinishNEOTestSuccess,
   FinishTestSuccess,
   Forgot,
@@ -59,6 +59,7 @@ import AuthorizecStack from './AuthorizecStack';
 import { Assessment, NewStory, SubjectDetailsCarousel } from '../components';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getUserActivity } from '../services/studentService';
+import DiagnosTicsAssessment from '../screens/NEOJourney/DiagnosTicsAssessment';
 
 const Stack = createStackNavigator();
 // const Stack = createStackNavigator<ApplicationStackParamList>();
@@ -306,9 +307,17 @@ const ApplicationNavigator = (props) => {
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
+           <Stack.Screen
+            name='DiagnosTicsAssessment'
+            component={DiagnosTicsAssessment}
+            options={{
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
           <Stack.Screen
-            name='DiagnosticAssessment'
-            component={DiagnosticAssessment}
+            name='Practice'
+            component={Practice}
             options={{
               drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
