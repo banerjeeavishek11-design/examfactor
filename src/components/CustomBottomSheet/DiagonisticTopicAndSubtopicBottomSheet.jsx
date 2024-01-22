@@ -31,9 +31,8 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
     diagonisticTopicAndSubTopicBottomSheetVisible,
     chapterName,
     list,
-    selectedChapter
+    selectedChapter,
   } = props;
-  console.log('selectedChapter',selectedChapter)
   const { Layout, Images, Fonts } = useTheme();
 
   const handleSlideDown = () => {

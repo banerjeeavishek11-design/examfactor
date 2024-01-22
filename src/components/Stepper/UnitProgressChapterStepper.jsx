@@ -1,10 +1,10 @@
-import { StyleSheet, Text, View, Image, Pressable } from "react-native";
-import React, { useEffect, useState } from "react";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { useTheme } from "../../hooks";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import DiagonisticTopicAndSubtopicBottomSheet from "../CustomBottomSheet/DiagonisticTopicAndSubtopicBottomSheet";
-import { Colors, Opacity } from "../../theme/Variables";
+import { StyleSheet, Text, View, Image, Pressable } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { useTheme } from '../../hooks';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import DiagonisticTopicAndSubtopicBottomSheet from '../CustomBottomSheet/DiagonisticTopicAndSubtopicBottomSheet';
+import { Colors, Opacity } from '../../theme/Variables';
 
 const ChapterStepper = ({ list, handlePress }) => {
   const { Layout, Images, Fonts } = useTheme();
@@ -13,12 +13,17 @@ const ChapterStepper = ({ list, handlePress }) => {
     setDiagonisticTopicAndSubTopicBottomSheetVisible,
   ] = useState(false);
   const [selectedId, setSelectedId] = useState();
-  const [chapterName, setChapterName] = useState("");
+  const [chapterName, setChapterName] = useState('');
   const [selectedChapter, setSelectedChapter] = useState([]);
 
   useEffect(() => {
     if (list && !selectedId) {
-      setSelectedId(list[0]?.id);
+      const selected = list.find((ele) => ele.status === 'INPROGRESS');
+      if (selected) {
+        setSelectedId(selected.id);
+      } else {
+        setSelectedId(list[0]?.id);
+      }
     }
   }, [list]);
 
@@ -26,19 +31,24 @@ const ChapterStepper = ({ list, handlePress }) => {
     const sortedSelectedChapter = list.find((ele) => ele.id === id);
     const topicList = sortedSelectedChapter.topics
       ?.map((ele) => {
-        console.log("ele.subTopics", ele.subTopics);
         const subTopics = ele.subTopics
           .map((subTopic) => {
             return {
               ...subTopic,
-              completedStatus: 0,
+              completedStatus:
+                ele.state === 'COMPLETED'
+                  ? 2
+                  : ele.state === 'INPROGRESS'
+                  ? 1
+                  : 0,
             };
           })
           .sort((a, b) => a.displaySeq - b.displaySeq);
 
         return {
           ...ele,
-          completedStatus: 0,
+          completedStatus:
+            ele.state === 'COMPLETED' ? 2 : ele.state === 'INPROGRESS' ? 1 : 0,
           subTopics,
         };
       })
@@ -57,13 +67,13 @@ const ChapterStepper = ({ list, handlePress }) => {
   };
 
   return (
-    <View style={[{ display: "flex", marginTop: "8%" }, Layout.col]}>
+    <View style={[{ display: 'flex', marginTop: '8%' }, Layout.col]}>
       {list?.map((ele, index) => (
         <View
           key={ele.id}
           style={[
             {
-              display: "flex",
+              display: 'flex',
               // backgroundColor: selectedId === ele.id ? "#445356" : null,
             },
             Layout.row,
@@ -73,29 +83,29 @@ const ChapterStepper = ({ list, handlePress }) => {
           <View
             style={[
               {
-                display: "flex",
-                width: "70%",
-                paddingLeft: "4%",
-                paddingRight: "4%",
+                display: 'flex',
+                width: '70%',
+                paddingLeft: '4%',
+                paddingRight: '4%',
               },
               Layout.row,
             ]}
           >
-            <View style={{ alignItems: "center" }}>
+            <View style={{ alignItems: 'center' }}>
               <View
                 style={[
                   styles.stepperBox,
                   {
                     // borderColor:
                     //   ele.completedStatus === 0 ? "#4E4E58" : "#3DD598",
-                    borderColor: "#3DD598",
+                    borderColor: '#3DD598',
                     borderWidth: 2,
-                    backgroundColor: ele.completedStatus === 1 ? "#3DD598" : "",
+                    backgroundColor: ele.completedStatus === 1 ? '#3DD598' : '',
                   },
                 ]}
               >
                 {ele.completedStatus == 1 ? (
-                  <AntDesign name="check" color={"black"} size={18} />
+                  <AntDesign name='check' color={'black'} size={18} />
                 ) : selectedId === ele.id ? (
                   <Image
                     source={Images.practiceJourney.stepperAnimatedIcon}
@@ -110,7 +120,7 @@ const ChapterStepper = ({ list, handlePress }) => {
                       styles.stepperBoxVerticalLine,
                       {
                         backgroundColor:
-                          ele.completedStatus === 2 ? "#3DD598" : "#4E4E58",
+                          ele.completedStatus === 1 ? '#3DD598' : '#4E4E58',
                       },
                     ]}
                   ></View>
@@ -118,7 +128,7 @@ const ChapterStepper = ({ list, handlePress }) => {
               </View>
             </View>
             <Pressable
-              style={{ marginLeft: "10%" }}
+              style={{ marginLeft: '10%' }}
               onPress={() => handleChapterPress(ele.id)}
             >
               <Text
@@ -128,10 +138,10 @@ const ChapterStepper = ({ list, handlePress }) => {
                   {
                     color:
                       ele.completedStatus === 1
-                        ? "#3DD598"
+                        ? '#3DD598'
                         : selectedId === ele.id
                         ? Colors.buttonBorderColor
-                        : "#FFFFFF",
+                        : '#FFFFFF',
                   },
                 ]}
               >
@@ -153,16 +163,16 @@ const ChapterStepper = ({ list, handlePress }) => {
               ) : null} */}
             </Pressable>
           </View>
-          <View style={{ paddingRight: "4%" }}>
+          <View style={{ paddingRight: '4%' }}>
             <TouchableOpacity onPress={() => buttonClick(ele.name, ele.id)}>
               <AntDesign
-                name="right"
+                name='right'
                 color={
                   ele.completedStatus === 1
-                    ? "#3DD598"
+                    ? '#3DD598'
                     : selectedId === ele.id
                     ? Colors.buttonBorderColor
-                    : "#FFFFFF"
+                    : '#FFFFFF'
                 }
                 size={18}
               />
@@ -193,13 +203,13 @@ const styles = StyleSheet.create({
     height: 25,
     borderRadius: 15,
     borderWidth: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   stepperBoxVerticalLine: {
     width: 1,
     height: 70,
-    backgroundColor: "#3DD598",
+    backgroundColor: '#3DD598',
   },
 });
 
