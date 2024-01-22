@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
-import { Divider, Badge, Provider, DataTable } from 'react-native-paper';
+import { Divider} from 'react-native-paper';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useSelector, useDispatch } from 'react-redux';

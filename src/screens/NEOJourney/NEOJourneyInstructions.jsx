@@ -13,6 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useRoute } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 import { ScrollView } from "react-native-gesture-handler";
+import { HeaderCoin } from "../../components";
 
 const ScholarShipTestInstructionScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -102,28 +103,7 @@ const ScholarShipTestInstructionScreen = () => {
               </Text>
             </View>
           </TouchableOpacity>
-          <View
-            style={[
-              Layout.rowHCenter,
-              Layout.justifyContentBetween,
-              Layout.display,
-            ]}
-          >
-            <TouchableOpacity
-              onPress={() => goToCoinScreen(navigation.navigate("Coins"))}
-            >
-              <View style={[styles.coinContainer]}>
-                <View style={styles.badge}>
-                  <Text style={styles.badgeText}>{coinCount}</Text>
-                </View>
-                <Image
-                  style={styles.icon}
-                  source={Images.header.coin}
-                  resizeMode="contain"
-                />
-              </View>
-            </TouchableOpacity>
-          </View>
+          <HeaderCoin />
         </View>
         <ScrollView
           contentContainerStyle={styles.scrollViewContent}
@@ -319,28 +299,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.screenBackgroundColor,
-  },
-  icon: {
-    width: 38,
-    height: 38,
-    marginTop: "-12%",
-  },
-  badge: {
-    backgroundColor: "#E53777",
-    borderRadius: 12,
-    minWidth: 20,
-    paddingVertical: 2,
-    paddingHorizontal: 6,
-    justifyContent: "center",
-    alignItems: "center",
-    top: "5%",
-    zIndex: 5,
-    position: "relative",
-  },
-  badgeText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "white",
   },
   loader: {
     minHeight: "100%",

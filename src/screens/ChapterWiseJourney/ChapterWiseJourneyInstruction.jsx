@@ -6,14 +6,11 @@ import {
   Image,
   Dimensions,
 } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, {  } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
-import { Badge } from "react-native-paper";
-import { useNavigation, useRoute } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { questionList } from "../../services/practiceService";
+import { useNavigation } from "@react-navigation/native";
 
 const data = [
   { id: 1, text: "This assessment consists of 50 questions and 5 sections." },

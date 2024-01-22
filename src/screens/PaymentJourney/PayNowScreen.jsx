@@ -4,9 +4,8 @@ import React, { useEffect, useState } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation, useRoute } from "@react-navigation/native";
-import { Badge } from "react-native-paper";
 import Ionicons from "react-native-vector-icons/Ionicons";
-import { MakepaymentBottomSheet } from "../../components";
+import { MakepaymentBottomSheet, HeaderCoin } from "../../components";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { useSelector } from "react-redux";
 import { saveOrdersAfterPay } from "../../services/orderService";
@@ -158,24 +157,7 @@ const PayNowScreen = () => {
               </Text>
             </View>
           </TouchableOpacity>
-          <View
-            style={[
-              Layout.rowHCenter,
-              Layout.justifyContentBetween,
-              Layout.display,
-            ]}
-          >
-            <TouchableOpacity onPress={goToCoinScreen}>
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>{coinCount}</Text>
-              </View>
-              <Image
-                style={styles.icon}
-                source={Images.header.coin}
-                resizeMode="contain"
-              />
-            </TouchableOpacity>
-          </View>
+          <HeaderCoin />
         </View>
         <Text
           style={[
@@ -527,31 +509,5 @@ const styles = StyleSheet.create({
     paddingRight: 20,
     alignItems: "center",
     justifyContent: "center",
-  },
-  container: {
-    flexDirection: "column",
-    alignItems: "center",
-  },
-  icon: {
-    width: 38,
-    height: 38,
-    marginTop: "-12%",
-  },
-  badge: {
-    backgroundColor: "#E53777",
-    borderRadius: 12,
-    minWidth: 20,
-    paddingVertical: 2,
-    paddingHorizontal: 6,
-    justifyContent: "center",
-    alignItems: "center",
-    top: "5%",
-    zIndex: 5,
-    position: "relative",
-  },
-  badgeText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "white",
   },
 });

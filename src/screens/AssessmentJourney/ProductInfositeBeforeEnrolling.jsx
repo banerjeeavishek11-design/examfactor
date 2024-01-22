@@ -6,7 +6,6 @@ import {
   StatusBar,
   ActivityIndicator,
   Platform,
-  PermissionsAndroid,
 } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useEffect, useState } from "react";
@@ -20,42 +19,19 @@ import Lock from "react-native-vector-icons/MaterialIcons";
 import Star from "react-native-vector-icons/FontAwesome";
 import {
   getProductsByProductId,
-  getSylabusByProductId,
 } from "../../services/productService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import moment from "moment";
 import HTMLView from "react-native-htmlview";
-import Rightarrow from "react-native-vector-icons/AntDesign";
-import { Badge } from "react-native-paper";
-import { object } from "yup";
-import { PrimaryGradient, AllSubjectBottomSheet } from "../../components";
+import { PrimaryGradient, AllSubjectBottomSheet,HeaderCoin } from "../../components";
 import { useDispatch, useSelector } from "react-redux";
 import { setSelectedCoupon } from "../../store/coupons";
 import { userActivity } from "../../utils/userActivity";
-import RNFS from "react-native-fs";
 import RNFetchBlob from "rn-fetch-blob";
 import { host, productService } from "../../environment/Environment";
 import Toast from "react-native-toast-message";
 import { notifyMessage } from "../../utils/error-toast-API";
 import { generateUniqueFilename } from "../../utils/utility-methods";
-import { set } from "react-hook-form";
-
-const buttons = {
-  Frequently_Asked_Question: {
-    name: "Frequently asked questions",
-    buttonDetails: [
-      {
-        id: 1,
-        title: "What kind of question will be there?",
-        subTitle:
-          "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock & 1 Diagnostic is already Live",
-      },
-      { id: 2, title: "How long is this course?" },
-      { id: 3, title: "Will there be a report after completion?" },
-      { id: 4, title: "How long is this course?" },
-    ],
-  },
-};
 
 const htmlstyle = {
   h2: { color: "white", fontSize: 26 },
@@ -63,7 +39,6 @@ const htmlstyle = {
   div: { color: "white" },
 };
 
-var buttonId;
 const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const route = useRoute();
@@ -153,9 +128,6 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const toggleExpanded = (id) => {
     setExpanded(!expanded);
     buttonId = id;
-  };
-  const goToCoinScreen = () => {
-    navigation.navigate("Coins");
   };
 
   const getProductById = async () => {
@@ -344,24 +316,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   </Text>
                 </View>
               </TouchableOpacity>
-              <View
-                style={[
-                  Layout.rowHCenter,
-                  Layout.justifyContentBetween,
-                  Layout.display,
-                ]}
-              >
-                <TouchableOpacity onPress={goToCoinScreen}>
-                  <View style={styles.badge}>
-                    <Text style={styles.badgeText}>{getCoinFromRedux}</Text>
-                  </View>
-                  <Image
-                    style={styles.icon}
-                    source={Images.header.coin}
-                    resizeMode="contain"
-                  />
-                </TouchableOpacity>
-              </View>
+              <HeaderCoin />
             </View>
           </View>
 
@@ -995,28 +950,6 @@ const styles = StyleSheet.create({
     paddingRight: 20,
     alignItems: "center",
     justifyContent: "center",
-  },
-  icon: {
-    width: 38,
-    height: 38,
-    marginTop: "-10%",
-  },
-  badge: {
-    backgroundColor: "#E53777",
-    borderRadius: 12,
-    minWidth: 20,
-    paddingVertical: 2,
-    paddingHorizontal: 6,
-    justifyContent: "center",
-    alignItems: "center",
-    top: "5%",
-    zIndex: 5,
-    position: "relative",
-  },
-  badgeText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "white",
   },
   overlay: {
     position: "absolute",

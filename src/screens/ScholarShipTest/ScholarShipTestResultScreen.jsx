@@ -11,7 +11,7 @@ import {
 import React, { useState, useEffect } from "react";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import { useTheme } from "../../hooks";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { Colors, Opacity } from "../../theme/Variables";
 import { ScrollView } from "react-native-gesture-handler";
 import { Divider } from "react-native-paper";
@@ -20,12 +20,12 @@ import {
   PrimaryGradient,
   TimeSpentTimer,
   ScholarShipTestAllSubjectBottomSheet,
+  HeaderCoin,
 } from "../../components";
 import { getScholarShipTestResult } from "../../services/studentService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   notifyMessage,
-  notifyWarningMessage,
 } from "../../utils/error-toast-API";
 import WebEngage from "react-native-webengage";
 
@@ -175,24 +175,7 @@ const ScholarShipTestResultScreen = () => {
                   </Text>
                 </View>
               </TouchableOpacity>
-              <View
-                style={[
-                  Layout.rowHCenter,
-                  Layout.justifyContentBetween,
-                  Layout.display,
-                ]}
-              >
-                <TouchableOpacity onPress={goToCoinScreen}>
-                  <View style={styles.badge}>
-                    <Text style={styles.badgeText}>{getCoinFromRedux}</Text>
-                  </View>
-                  <Image
-                    style={styles.icon}
-                    source={Images.header.coin}
-                    resizeMode="contain"
-                  />
-                </TouchableOpacity>
-              </View>
+              <HeaderCoin />
             </View>
           </View>
           <ScrollView
@@ -512,7 +495,7 @@ const ScholarShipTestResultScreen = () => {
                               disabled={
                                 scholarShipResult?.attempt_now === "false"
                               }
-                            >   
+                            >
                               <PrimaryGradient
                                 styleProp={[
                                   styles.attemptedButton,
@@ -580,28 +563,6 @@ const styles = StyleSheet.create({
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-  },
-  icon: {
-    width: 38,
-    height: 38,
-    marginTop: "-10%",
-  },
-  badge: {
-    backgroundColor: "#E53777",
-    borderRadius: 12,
-    minWidth: 20,
-    paddingVertical: 2,
-    paddingHorizontal: 6,
-    justifyContent: "center",
-    alignItems: "center",
-    top: "5%",
-    zIndex: 5,
-    position: "relative",
-  },
-  badgeText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "white",
   },
   scrollViewContent: {
     flexGrow: 1,

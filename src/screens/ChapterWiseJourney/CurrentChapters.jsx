@@ -11,7 +11,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { Badge } from 'react-native-paper';
 import { ScrollView } from 'react-native-gesture-handler';
 import {
   CurrentChapterWiseStepper,
