@@ -2,28 +2,25 @@ import {
   StyleSheet,
   Text,
   View,
-  StatusBar,
   Image,
   ScrollView,
   ActivityIndicator,
   TouchableOpacity,
 } from "react-native";
-// import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../hooks";
 import { useNavigation } from "@react-navigation/native";
 import {
   Circularprogressbar,
   UnitProgressChapterStepper,
-  ProgressGamify,
   MakepaymentBottomSheet,
   PrimaryGradient,
+  HeaderCoin,
 } from "../../components";
 import { Colors, Opacity } from "../../theme/Variables";
 import AntDesign from "react-native-vector-icons/AntDesign";
-import { Badge, Provider } from "react-native-paper";
 import { useSelector } from "react-redux";
-import { chaptersList, neoChaptersList } from "../../services/practiceService";
+import { neoChaptersList } from "../../services/practiceService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { notifyMessage } from "../../utils/error-toast-API";
 import {
@@ -101,13 +98,13 @@ const NeoJourney = () => {
       navigation.navigate("NEOJourneyInstructions", {
         topic: selectedTopic?.displayNames[0]?.name,
         estimatedTime: chapList[chapListIndex]?.estimatedDuration,
-        subjectId:selectedSubject.subjectId,
-        chapterId:selectedTopic.chapterId,
-        unitId:chapList[chapListIndex].unitId
+        subjectId: selectedSubject.subjectId,
+        chapterId: selectedTopic.chapterId,
+        unitId: chapList[chapListIndex].unitId,
       });
     }
   };
-  console.log('selectedTopic',selectedTopic)
+  console.log("selectedTopic", selectedTopic);
 
   useEffect(() => {
     if (selectedSubject?.subjectId) {
@@ -294,26 +291,7 @@ const NeoJourney = () => {
                 </Text>
               </View>
             </TouchableOpacity>
-            <View
-              style={[
-                Layout.rowHCenter,
-                Layout.justifyContentBetween,
-                Layout.display,
-              ]}
-            >
-              <TouchableOpacity onPress={goToCoinScreen}>
-                <View style={[styles.container]}>
-                  <View style={styles.badge}>
-                    <Text style={styles.badgeText}>{coinCount}</Text>
-                  </View>
-                  <Image
-                    style={styles.icon}
-                    source={Images.header.coin}
-                    resizeMode="contain"
-                  />
-                </View>
-              </TouchableOpacity>
-            </View>
+            <HeaderCoin />
           </View>
           <ScrollView
             ref={scrollViewRef}
@@ -368,7 +346,8 @@ const NeoJourney = () => {
                   { color: Colors.white, width: "80%" },
                 ]}
               >
-                Unit {chapListIndex + 1}: {chapList[chapListIndex]?.displayNames[0].name}
+                Unit {chapListIndex + 1}:{" "}
+                {chapList[chapListIndex]?.displayNames[0].name}
               </Text>
               <TouchableOpacity
                 onPress={() => handleChapterChangePress("right")}
@@ -536,8 +515,7 @@ const NeoJourney = () => {
                       { color: Colors.textGray },
                     ]}
                   >
-                    10-20 mins per
-                    chapter{" "}
+                    10-20 mins per chapter{" "}
                   </Text>
                 </View>
                 <View style={[Layout.row]}>
@@ -917,32 +895,6 @@ const styles = StyleSheet.create({
     paddingRight: 20,
     alignItems: "center",
     justifyContent: "center",
-  },
-  coinContainer: {
-    flexDirection: "column",
-    alignItems: "center",
-  },
-  icon: {
-    width: 38,
-    height: 38,
-    marginTop: "-12%",
-  },
-  badge: {
-    backgroundColor: "#E53777",
-    borderRadius: 12,
-    minWidth: 20,
-    paddingVertical: 2,
-    paddingHorizontal: 6,
-    justifyContent: "center",
-    alignItems: "center",
-    top: "5%",
-    zIndex: 5,
-    position: "relative",
-  },
-  badgeText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "white",
   },
   activeButton: {
     color: Colors.buttonBorderColor,

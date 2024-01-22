@@ -12,9 +12,7 @@ import React, { useEffect, useState } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import { useNavigation, useRoute } from "@react-navigation/native";
-// import { TouchableOpacity } from 'react-native-gesture-handler';
-import { Badge } from "react-native-paper";
-import { PrimaryGradient } from "../../components";
+import { HeaderCoin, PrimaryGradient } from "../../components";
 import { useDispatch, useSelector } from "react-redux";
 import { setSelectedCoupon } from "../../store/coupons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -192,73 +190,14 @@ const CouponsScreen = () => {
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: "7%" },
+                    { color: Colors.streakTextColor, marginLeft: "4%" },
                   ]}
                 >
                   Coupon
                 </Text>
               </View>
             </TouchableOpacity>
-
-            {/* <View
-              style={[
-                Layout.rowHCenter,
-                Layout.justifyContentBetween,
-                Layout.display,
-              ]}
-            >
-              <TouchableOpacity onPress={goToCoinScreen}>
-                <View>
-                  <Image
-                    style={{ width: 28, height: 28, marginTop: '20%' }}
-                    source={Images.header.coin}
-                    resizeMode={'contain'}
-                  />
-                  <Badge
-                    style={{
-                      position: 'absolute',
-                      top: -1,
-                      height: 17,
-                      width: 27,
-                      right: 0,
-                      backgroundColor: '#E53777',
-                      fontSize: 12,
-                      fontWeight: '600',
-                    }}
-                    visible={coinCount > 0}
-                    size={17}
-                  >
-                    {coinCount}
-                  </Badge>
-                </View>
-              </TouchableOpacity>
-            </View> */}
-            <View
-              style={[
-                Layout.rowHCenter,
-                Layout.justifyContentBetween,
-                Layout.display,
-              ]}
-            >
-              <View
-                style={[
-                  Layout.rowHCenter,
-                  Layout.justifyContentBetween,
-                  Layout.display,
-                ]}
-              >
-                <TouchableOpacity onPress={goToCoinScreen}>
-                  <View style={styles.badge}>
-                    <Text style={styles.badgeText}>{coinCount}</Text>
-                  </View>
-                  <Image
-                    style={styles.icon}
-                    source={Images.header.coin}
-                    resizeMode="contain"
-                  />
-                </TouchableOpacity>
-              </View>
-            </View>
+            <HeaderCoin />
           </View>
           <View
             style={[
@@ -456,27 +395,5 @@ const styles = StyleSheet.create({
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
-  },
-  icon: {
-    width: 38,
-    height: 38,
-    marginTop: "-12%",
-  },
-  badge: {
-    backgroundColor: "#E53777",
-    borderRadius: 12,
-    minWidth: 20,
-    paddingVertical: 2,
-    paddingHorizontal: 6,
-    justifyContent: "center",
-    alignItems: "center",
-    top: "5%",
-    zIndex: 5,
-    position: "relative",
-  },
-  badgeText: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "white",
   },
 });

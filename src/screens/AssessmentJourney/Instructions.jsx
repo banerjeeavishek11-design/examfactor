@@ -6,17 +6,13 @@ import {
   Image,
   Dimensions,
   ActivityIndicator,
-  Alert,
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useRoute } from '@react-navigation/native';
 import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
-import { useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Badge, Provider } from 'react-native-paper';
-import { Assessment } from '../../components';
 import HTMLView from 'react-native-htmlview';
 import {
   getAssessmentsByAssessmentId,
@@ -302,27 +298,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 10,
     overflow: 'hidden',
-  },
-  icon: {
-    width: 38,
-    height: 38,
-    marginTop: '-12%',
-  },
-  badge: {
-    backgroundColor: '#E53777',
-    borderRadius: 12,
-    minWidth: 20,
-    paddingVertical: 2,
-    paddingHorizontal: 6,
-    justifyContent: 'center',
-    alignItems: 'center',
-    top: '-1%',
-    zIndex: 5,
-    position: 'relative',
-  },
-  badgeText: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: 'white',
   },
 });

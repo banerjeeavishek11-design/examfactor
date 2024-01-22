@@ -11,7 +11,6 @@ import {
 } from 'react-native';
 import React, { useState, useEffect, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { Badge, Provider } from 'react-native-paper';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import {
