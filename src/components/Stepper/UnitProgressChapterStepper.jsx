@@ -13,7 +13,8 @@ const ChapterStepper = ({ list, handlePress }) => {
     setDiagonisticTopicAndSubTopicBottomSheetVisible,
   ] = useState(false);
   const [selectedId, setSelectedId] = useState();
-  const [chapterName,setChapterName] = useState('')
+  const [chapterName, setChapterName] = useState("");
+  const [selectedChapter, setSelectedChapter] = useState([]);
 
   useEffect(() => {
     if (list && !selectedId) {
@@ -21,9 +22,30 @@ const ChapterStepper = ({ list, handlePress }) => {
     }
   }, [list]);
 
-  const buttonClick = (name,id) => {
-    console.log(name);
-    setChapterName(name)
+  const buttonClick = (name, id) => {
+    const sortedSelectedChapter = list.find((ele) => ele.id === id);
+    const topicList = sortedSelectedChapter.topics
+      ?.map((ele) => {
+        console.log("ele.subTopics", ele.subTopics);
+        const subTopics = ele.subTopics
+          .map((subTopic) => {
+            return {
+              ...subTopic,
+              completedStatus: 0,
+            };
+          })
+          .sort((a, b) => a.displaySeq - b.displaySeq);
+
+        return {
+          ...ele,
+          completedStatus: 0,
+          subTopics,
+        };
+      })
+      .sort((a, b) => a.displaySeq - b.displaySeq);
+
+    setSelectedChapter(topicList);
+    setChapterName(name);
     setSelectedId(id);
     handlePress(id);
     setDiagonisticTopicAndSubTopicBottomSheetVisible(true);
@@ -132,7 +154,7 @@ const ChapterStepper = ({ list, handlePress }) => {
             </Pressable>
           </View>
           <View style={{ paddingRight: "4%" }}>
-            <TouchableOpacity onPress={() => buttonClick(ele.name,ele.id)}>
+            <TouchableOpacity onPress={() => buttonClick(ele.name, ele.id)}>
               <AntDesign
                 name="right"
                 color={
@@ -157,6 +179,7 @@ const ChapterStepper = ({ list, handlePress }) => {
         }
         chapterName={chapterName}
         list={list}
+        selectedChapter={selectedChapter}
       />
     </View>
   );

@@ -22,70 +22,6 @@ import {
 import { ScrollView } from 'react-native-gesture-handler';
 import { Item } from 'react-native-paper/lib/typescript/src/components/Drawer/Drawer';
 
-const data = [
-  {
-    id: 1,
-    chapterName: 'Electric Flux',
-    chapterTopic: [
-      {
-        id: 1,
-        subTopic: 'Drift of electrons & origin of resistance',
-        strongArea: true,
-      },
-      {
-        id: 2,
-        subTopic: 'Electric current and voltage',
-        strongArea: true,
-      },
-      { id: 3, subTopic: "Resistivity, and Ohm's law", strongArea: true },
-      { id: 4, subTopic: 'Electric power and DC circuits' },
-      //   { id: 5, subTopic: "Resistivity, and Ohm's law" },
-      //   { id: 6, subTopic: "Resistivity, and Ohm's law" },
-      //   { id: 7, subTopic: "Resistivity, and Ohm's law" },
-      //   { id: 8, subTopic: "Resistivity, and Ohm's law" },
-    ],
-    completedStatus: 2,
-  },
-  {
-    id: 2,
-    chapterName: 'Electric charges and their conservation',
-    chapterTopic: [
-      {
-        id: 1,
-        subTopic: 'Drift of electrons & origin of resistance',
-        strongArea: true,
-      },
-      { id: 1, subTopic: 'Electric current and voltage' },
-      { id: 1, subTopic: "Resistivity, and Ohm's law", strongArea: true },
-      { id: 1, subTopic: 'Electric power and DC circuits', strongArea: true },
-      { id: 1, subTopic: 'Combination of cells', strongArea: true },
-    ],
-    completedStatus: 2,
-  },
-  {
-    id: 3,
-    chapterName: 'Electric field',
-    chapterTopic: [
-      { id: 1, subTopic: 'Drift of electrons & origin of resistance' },
-      { id: 1, subTopic: 'Electric current and voltage' },
-      { id: 1, subTopic: "Resistivity, and Ohm's law" },
-      { id: 1, subTopic: 'Electric power and DC circuits' },
-    ],
-    completedStatus: 1,
-  },
-  {
-    id: 4,
-    chapterName: 'Electric potential',
-    chapterTopic: [
-      { id: 1, subTopic: 'Drift of electrons & origin of resistance' },
-      { id: 1, subTopic: 'Electric current and voltage' },
-      { id: 1, subTopic: "Resistivity, and Ohm's law" },
-      { id: 1, subTopic: 'Electric power and DC circuits' },
-    ],
-    completedStatus: 0,
-  },
-];
-
 const deviceHeight = Dimensions.get('window').height;
 const bottomSheetHeight = deviceHeight * 0.7;
 
@@ -95,7 +31,9 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
     diagonisticTopicAndSubTopicBottomSheetVisible,
     chapterName,
     list,
+    selectedChapter
   } = props;
+  console.log('selectedChapter',selectedChapter)
   const { Layout, Images, Fonts } = useTheme();
 
   const handleSlideDown = () => {
@@ -184,9 +122,9 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                 showsVerticalScrollIndicator={false}
               >
                 <View>
-                  {list?.map((ele, i) => (
+                  {selectedChapter?.map((ele, i) => (
                     <View
-                      key={ele.id}
+                      key={ele.topicId}
                       style={[Layout.row, { marginLeft: '2%', width: '90%' }]}
                     >
                       <View
@@ -247,7 +185,7 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                               { color: Colors.white },
                             ]}
                           >
-                            {ele.name}
+                            {ele.displayNames[0].name}
                           </Text>
                         </View>
                         {ele?.subTopics?.map((item, i) => (

@@ -23,7 +23,7 @@ import { Colors, Opacity } from "../../theme/Variables";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { Badge, Provider } from "react-native-paper";
 import { useSelector } from "react-redux";
-import { chaptersList } from "../../services/practiceService";
+import { chaptersList, neoChaptersList } from "../../services/practiceService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { notifyMessage } from "../../utils/error-toast-API";
 import {
@@ -120,11 +120,11 @@ const NeoJourney = () => {
 
   useEffect(() => {
     if (chapList[chapListIndex]?.unitId) {
-      chapList[chapListIndex].topics.sort(
+      chapList[chapListIndex].chapters.sort(
         (a, b) => a.displaySeq - b.displaySeq
       );
-      setTopicList(chapList[chapListIndex]?.topics);
-      setSelectedTopic(chapList[chapListIndex].topics[0]);
+      setTopicList(chapList[chapListIndex]?.chapters);
+      setSelectedTopic(chapList[chapListIndex].chapters[0]);
       getDiagnosticsDetailsByUnitId();
     }
   }, [chapList, chapListIndex]);
@@ -191,12 +191,10 @@ const NeoJourney = () => {
     setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
-      const chapterData = await chaptersList(
-        accessToken,
-        selectedSubject.subjectId
-      );
-      chapterData.data.chapters.sort((a, b) => a.displaySeq - b.displaySeq);
-      setChapList(chapterData.data.chapters);
+      const res = await neoChaptersList(accessToken, selectedSubject.subjectId);
+      console.log("res from neochapter", res.data);
+      res.data.units.sort((a, b) => a.displaySeq - b.displaySeq);
+      setChapList(res.data.units);
       getDiagnosticsDetailsByUnitId();
       setIsLoading(false);
     } catch (error) {
@@ -367,7 +365,7 @@ const NeoJourney = () => {
                   { color: Colors.white, width: "80%" },
                 ]}
               >
-                Unit {chapListIndex + 1}: {chapList[chapListIndex]?.chapterDesc}
+                Unit {chapListIndex + 1}: {chapList[chapListIndex]?.displayNames[0].name}
               </Text>
               <TouchableOpacity
                 onPress={() => handleChapterChangePress("right")}
@@ -435,7 +433,7 @@ const NeoJourney = () => {
                       },
                     ]}
                   >
-                    {selectedTopic?.topicDesc}
+                    {selectedTopic?.chapterDesc}
                   </Text>
                 </View>
                 <View>
@@ -535,7 +533,7 @@ const NeoJourney = () => {
                       { color: Colors.textGray },
                     ]}
                   >
-                    {chapList[chapListIndex]?.estimatedDuration} mins per
+                    10-20 mins per
                     chapter{" "}
                   </Text>
                 </View>
@@ -589,11 +587,11 @@ const NeoJourney = () => {
                     <UnitProgressChapterStepper
                       list={topicList?.map((ele) => {
                         return {
-                          id: ele.topicId,
+                          id: ele.chapterId,
                           name: ele.displayNames[0].name,
-                          description: ele.topicDesc,
+                          description: ele.chapterDesc,
                           completedStatus: 0,
-                          subTopics: ele.subTopics,
+                          topics: ele.topics,
                         };
                       })}
                       handlePress={showSelectedTopic}
