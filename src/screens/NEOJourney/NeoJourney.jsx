@@ -33,7 +33,6 @@ import { getProductsData } from '../../services/productService';
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
-  const progress = 0;
   const scrollViewRef = useRef(null);
   const [activeButton, setActiveButton] = useState('button2');
   const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
@@ -288,7 +287,7 @@ const NeoJourney = () => {
           return {
             ...val,
             topics,
-            resumeId: progressChap.id,
+            resumeId: progress.status === 'COMPLETED' ? '' : progressChap.id,
             status: progress.status,
             completionPercentage: progress.completionPercentage,
           };
@@ -302,9 +301,15 @@ const NeoJourney = () => {
       const selected = tempList?.find((val) => val.status === 'INPROGRESS');
       if (selected) {
         setSelectedTopic({ ...selected });
+      } else {
+        setSelectedTopic({ ...tempList[0] });
       }
     }
   };
+
+  useEffect(() => {
+    console.log('selected topic', selectedTopic);
+  }, [selectedTopic]);
 
   const showSelectedTopic = (chapterId) => {
     const temp = topicList.find((ele) => ele.chapterId === chapterId);
@@ -482,7 +487,9 @@ const NeoJourney = () => {
                 </View>
                 <View>
                   <Circularprogressbar
-                    progress={selectedTopic?.completionPercentage ?? 0}
+                    progress={Math.round(
+                      selectedTopic?.completionPercentage ?? 0
+                    )}
                   />
                 </View>
               </View>
@@ -649,7 +656,7 @@ const NeoJourney = () => {
               </View>
             </View>
             {/* weak and strong areas */}
-            {/* <View
+            <View
               style={[
                 Layout.fullWidth,
                 Layout.paddingForCard,
@@ -686,6 +693,7 @@ const NeoJourney = () => {
                   Layout.justifyContentBetween,
                   { paddingLeft: '4%', paddingRight: '4%' },
                 ]}
+                disabled={true}
               >
                 <Text
                   style={[
@@ -715,6 +723,7 @@ const NeoJourney = () => {
                   Layout.justifyContentBetween,
                   { paddingLeft: '4%', paddingRight: '4%' },
                 ]}
+                disabled={true}
               >
                 <Text
                   style={[
@@ -732,7 +741,7 @@ const NeoJourney = () => {
                   style={{ marginLeft: '6%' }}
                 />
               </TouchableOpacity>
-            </View> */}
+            </View>
 
             <View
               style={[

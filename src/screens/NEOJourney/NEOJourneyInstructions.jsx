@@ -30,6 +30,7 @@ const ScholarShipTestInstructionScreen = () => {
       chapterId: chapterId,
       unitId: unitId,
       resumeId,
+      chapterName: topic,
     });
   };
 

@@ -104,13 +104,13 @@ const ChapterStepper = ({ list, handlePress }) => {
                   },
                 ]}
               >
-                {ele.completedStatus == 1 ? (
-                  <AntDesign name='check' color={'black'} size={18} />
-                ) : selectedId === ele.id ? (
+                {selectedId === ele.id ? (
                   <Image
                     source={Images.practiceJourney.stepperAnimatedIcon}
                     style={[styles.buttonImage, { width: 70, height: 70 }]}
                   />
+                ) : ele.completedStatus == 1 ? (
+                  <AntDesign name='check' color={'black'} size={18} />
                 ) : null}
               </View>
               <View>

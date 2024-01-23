@@ -44,6 +44,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   neoQuestionList,
   resumeNeoJourney,
+  submitNeoJourney,
 } from '../../services/neoJourneyService';
 // import MathJax from "react-native-mathjax";
 import { formatSeconds } from '../../utils/date-time-utility';
@@ -66,7 +67,7 @@ const DiagnosTicsAssessment = () => {
   const [timeSpent, setTimeSpent] = useState(0);
   const [btnLoader, setBtnLoader] = useState(false);
   const [nextQuestion, setNextQuestion] = useState();
-  const [solution, setSolution] = useState('');
+  const [solution, setSolution] = useState([]);
   const [status, setStatus] = useState('');
   const [pracId, setPracId] = useState(0);
   const [insight, setInsight] = useState([]);
@@ -78,7 +79,7 @@ const DiagnosTicsAssessment = () => {
     setfinishNEOJourneyBottomSheetVisible,
   ] = useState(false);
   const [viewSolution, setViewSolution] = useState(false);
-  const { subjectId, chapterId, unitId, resumeId } = route.params;
+  const { subjectId, chapterId, unitId, resumeId, chapterName } = route.params;
   const mmlOptions = {
     styles: {
       '#formula': {
@@ -122,12 +123,11 @@ const DiagnosTicsAssessment = () => {
       } else {
         quizData = await neoQuestionList(accessToken, requiredBody);
       }
-      console.log('quiz data', quizData);
       if (quizData?.data) {
-        // console.log('quiz data:', quizData.data);
-        // setQuestion(quizData.data.question);
-        // createOptionStructure(quizData.data.question);
-        // setPracId(practiceId ? practiceId : quizData.data.practiceId);
+        console.log('quiz data:', quizData.data);
+        setQuestion(quizData.data.question);
+        createOptionStructure(quizData.data.question);
+        setPracId(resumeId ? resumeId : quizData.data.diagnosticId);
         setLoading(false);
         startTimer();
       }
@@ -148,7 +148,7 @@ const DiagnosTicsAssessment = () => {
     }
   };
 
-  const handleCheckAnswer = async (ansId) => {
+  const handleCheckAnswer = async () => {
     setBtnLoader(true);
     setPauseTime(true);
     stopTimer();
@@ -157,25 +157,25 @@ const DiagnosTicsAssessment = () => {
       .filter((option) => option.isSelected)
       .map((option) => option.ansId);
     try {
-      // const res = await verifyAnswer(accessToken, pracId, '', {
-      //   answers: [...ansIds],
-      //   duration: timeSpent,
-      // });
-      // console.log('verify answer', res.data);
-      // setNextQuestion(res.data.question);
-      // setSolution(res.data.lastQuestion.solution);
-      // setStatus(res.data.status);
-      // setBtnLoader(false);
-      // setPauseTime(false);
-      // setCheckedAnswer(true);
-      // setInsight(getInsights());
-      // setAnsStatus({
-      //   answered: res.data.answered,
-      //   correctCount: res.data.correctCount,
-      //   incorrectCount: res.data.incorrectCount,
-      //   reattemptedAllowed: res.data.reattemptedAllowed,
-      //   skippedCount: res.data.skippedCount,
-      // });
+      const res = await submitNeoJourney(accessToken, pracId, {
+        answers: [...ansIds],
+        duration: timeSpent,
+      });
+      console.log('verify answer', res.data);
+      setNextQuestion(res.data.question);
+      setSolution(res.data.lastQuestion.solution);
+      setStatus(res.data.status);
+      setBtnLoader(false);
+      setPauseTime(false);
+      setCheckedAnswer(true);
+      setInsight(getInsights());
+      setAnsStatus({
+        answered: res.data.answered,
+        correctCount: res.data.correctCount,
+        incorrectCount: res.data.incorrectCount,
+        reattemptedAllowed: res.data.reattemptedAllowed,
+        skippedCount: res.data.skippedCount,
+      });
     } catch (error) {
       console.log('check answer error', error);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
@@ -390,7 +390,7 @@ const DiagnosTicsAssessment = () => {
                 { color: Colors.white, marginTop: '6%' },
               ]}
             >
-              {/* {chapterName} */}
+              {chapterName ?? ''}
             </Text>
             <View
               style={[
@@ -409,42 +409,42 @@ const DiagnosTicsAssessment = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {/* Question {question.questionSerialNo} */}
+                    Question {question.questionSerialNo}
                   </Text>
                 </View>
               )}
-              {/* <TouchableOpacity
-                  onPress={() => setbookmarkAndReportBottomSheet(true)}
-                >
-                  <Tripledot
-                    name="dots-three-vertical"
-                    color={"#FFFFFF"}
-                    size={20}
-                  />
-                </TouchableOpacity> */}
+              <TouchableOpacity
+                onPress={() => setbookmarkAndReportBottomSheet(true)}
+              >
+                <Tripledot
+                  name='dots-three-vertical'
+                  color={'#FFFFFF'}
+                  size={20}
+                />
+              </TouchableOpacity>
             </View>
-            {/* <ScrollView>
+            <ScrollView>
               {question && (
-                <View pointerEvents="none">
+                <View pointerEvents='none'>
                   <ContentParser content={question.questionContents} />
                 </View>
               )}
 
-              {options && question.answerRenderType === "RDOBTN" && (
+              {options && question.answerRenderType === 'RDOBTN' && (
                 <RadioOptions
                   options={options}
                   setOptions={setOptions}
                   isSubmitted={checkEdAnswer}
                 />
               )}
-              {options && question.answerRenderType === "CHKBOX" && (
+              {options && question.answerRenderType === 'CHKBOX' && (
                 <CheckBoxOptions
                   options={options}
                   setOptions={setOptions}
                   isSubmitted={checkEdAnswer}
                 />
               )}
-            </ScrollView> */}
+            </ScrollView>
             <View
               style={[
                 Layout.row,
@@ -515,7 +515,7 @@ const DiagnosTicsAssessment = () => {
                 </Text>
               </TouchableOpacity>
             </View>
-            {/* {viewSolution && (
+            {viewSolution && (
               <View style={{ marginTop: 31 }}>
                 <View>
                   <View style={{ marginBottom: 10 }}>
@@ -532,7 +532,6 @@ const DiagnosTicsAssessment = () => {
                   <View
                     style={[styles.cardContainer, styles.solutionContainer]}
                   >
-                    
                     <ContentParser content={solution} />
                   </View>
                 </View>
@@ -576,7 +575,7 @@ const DiagnosTicsAssessment = () => {
                   ))}
                 </View>
               </View>
-            )} */}
+            )}
           </ScrollView>
           <View style={[Layout.paddingForFullScreen, styles.footerContainer]}>
             {checkEdAnswer ? (
@@ -681,7 +680,7 @@ const DiagnosTicsAssessment = () => {
         }
         finishNEOJourneyBottomSheetVisible={finishNEOJourneyBottomSheetVisible}
         reAttempt={handleReattempt}
-        // practiceId={pracId}
+        practiceId={pracId}
         ansStats={ansStats}
         status={status}
         subjectId={subjectId}
