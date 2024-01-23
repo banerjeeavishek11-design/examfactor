@@ -523,7 +523,13 @@ const NeoJourney = () => {
                 ]}
               >
                 <View style={{ width: isSubscribe ? '100%' : 'auto' }}>
-                  <TouchableOpacity onPress={handleStartNeoJourney}>
+                  <TouchableOpacity
+                    disabled={selectedTopic?.status === 'COMPLETED'}
+                    onPress={handleStartNeoJourney}
+                    style={{
+                      opacity: selectedTopic?.status === 'COMPLETED' ? 0.5 : 1,
+                    }}
+                  >
                     <PrimaryGradient
                       styleProp={[
                         styles.enrollBtn,

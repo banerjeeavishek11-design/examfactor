@@ -196,7 +196,7 @@ const ScholarShipTestInstructionScreen = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  {estimatedTime} minutes
+                  10-20 minutes
                 </Text>
               </View>
             </View>
