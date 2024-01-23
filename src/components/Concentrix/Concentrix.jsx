@@ -1,10 +1,10 @@
-
 import React, { useState } from "react";
 import { View, Text, Image } from "react-native";
 import { Svg, Path, Circle } from "react-native-svg";
 
 const ArcComponent = (props) => {
   const { scorePercentage } = props;
+  // console.log('scorePercentage',scorePercentage)
   const strokeWidth = 5;
   const radius = 100;
   const targetRadius = 5;
@@ -86,19 +86,13 @@ const ArcComponent = (props) => {
               // stroke="orange"
               // strokeWidth={8}
               stroke={
-                scorePercentage == 0 && scorePercentage <= 33.5
+                scorePercentage === 0 && scorePercentage <= 33.5
                   ? "#F26D0C"
                   : scorePercentage > 33.5 && scorePercentage <= 66.5
                   ? "#FDD649"
                   : "#3DD598"
               }
-              strokeWidth={
-                scorePercentage >= 0 && scorePercentage <= 33.5
-                  ? 8
-                  : scorePercentage > 33.5 && scorePercentage <= 66.5
-                  ? 8
-                  : 8
-              }
+              strokeWidth={8}
             />
           </>
         )}
