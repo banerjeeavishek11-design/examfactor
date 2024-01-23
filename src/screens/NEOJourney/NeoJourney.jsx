@@ -16,6 +16,7 @@ import {
   MakepaymentBottomSheet,
   PrimaryGradient,
   HeaderCoin,
+  ProgressGamify,
 } from '../../components';
 import { Colors, Opacity } from '../../theme/Variables';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -41,6 +42,7 @@ const NeoJourney = () => {
   const [chapLoading, setChapLoading] = useState(false);
   const [payLoading, setPayLoading] = useState(false);
   const [topicList, setTopicList] = useState([]);
+  const [roadChapList, setRoadChapList] = useState([]);
   const [selectedTopic, setSelectedTopic] = useState();
   const [chapListIndex, setChapListIndex] = useState(0);
   const [chapList, setChapList] = useState([]);
@@ -135,6 +137,15 @@ const NeoJourney = () => {
         status: '',
         resumeId: '',
       });
+      const roadData = tpList.map((val, index) => ({
+        id: val.chapterId,
+        name: val.displayNames[0].name,
+        completed: false,
+        isStarted: index === 0 ? true : false,
+      }));
+
+      setRoadChapList(roadData);
+
       getDiagnosticsDetailsByUnitId(tpList);
     }
   }, [chapList, chapListIndex]);
@@ -304,6 +315,15 @@ const NeoJourney = () => {
       } else {
         setSelectedTopic({ ...tempList[0] });
       }
+
+      const road = tempList.map((val) => ({
+        id: val.chapterId,
+        name: val.displayNames[0].name,
+        completed: val.status === 'COMPLETED',
+        isStarted: val.status === 'INPROGRESS',
+      }));
+
+      setRoadChapList(road);
     }
   };
 
@@ -592,50 +612,52 @@ const NeoJourney = () => {
                   </Text>
                 </View>
                 <View style={[Layout.row]}>
-                  {/* <TouchableOpacity
-                  onPress={() => handleButtonClick("button1")}
-                  style={[
-                    styles.button1,
-                    activeButton === "button1" && styles.activeButton1,
-                  ]}
-                >
-                  <Image
-                    source={Images.practiceJourney.roadStepper}
+                  <TouchableOpacity
+                    onPress={() => handleButtonClick('button2')}
                     style={[
-                      styles.buttonImage,
-                      { width: 25, height: 25 },
-                      activeButton === "button1" && { tintColor: "#27D4FA" },
+                      styles.button1,
+                      activeButton === 'button2' && styles.activeButton1,
                     ]}
-                  />
-                </TouchableOpacity> */}
-                  {/* <TouchableOpacity
-                  onPress={() => handleButtonClick("button2")}
-                  style={[
-                    styles.button1,
-                    activeButton === "button2" && styles.activeButton1,
-                  ]}
-                >
-                  <Image
-                    source={Images.practiceJourney.menuStepper}
+                  >
+                    <Image
+                      source={Images.practiceJourney.menuStepper}
+                      style={[
+                        styles.buttonImage,
+                        { width: 25, height: 25 },
+                        activeButton === 'button2' && { tintColor: '#27D4FA' },
+                      ]}
+                    />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => handleButtonClick('button1')}
                     style={[
-                      styles.buttonImage,
-                      { width: 25, height: 25 },
-                      activeButton === "button2" && { tintColor: "#27D4FA" },
+                      styles.button1,
+                      activeButton === 'button1' && styles.activeButton1,
                     ]}
-                  />
-                </TouchableOpacity> */}
+                  >
+                    <Image
+                      source={Images.practiceJourney.roadStepper}
+                      style={[
+                        styles.buttonImage,
+                        { width: 25, height: 25 },
+                        activeButton === 'button1' && { tintColor: '#27D4FA' },
+                      ]}
+                    />
+                  </TouchableOpacity>
                 </View>
               </View>
               <View>
-                {/* {activeButton === "button2" && (
-                <View
-                  style={{
-                    color: "white",
-                  }}
-                >
-                  <ProgressGamify chaptersList={currentChapList} />
-                </View>
-              )} */}
+                {activeButton === 'button1' && (
+                  <View
+                    style={{
+                      color: 'white',
+                    }}
+                  >
+                    {roadChapList?.length ? (
+                      <ProgressGamify chaptersList={roadChapList} />
+                    ) : null}
+                  </View>
+                )}
                 {activeButton === 'button2' && (
                   <View>
                     <UnitProgressChapterStepper

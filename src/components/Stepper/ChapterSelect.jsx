@@ -1,8 +1,8 @@
-import { StyleSheet, Text, View, Image } from "react-native";
-import React from "react";
-import { useTheme } from "../../hooks";
-import { Colors } from "../../theme/Variables";
-import { TouchableOpacity } from "react-native-gesture-handler";
+import { StyleSheet, Text, View, Image } from 'react-native';
+import React from 'react';
+import { useTheme } from '../../hooks';
+import { Colors } from '../../theme/Variables';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 
 const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
   const { Images, Fonts } = useTheme();
@@ -25,7 +25,11 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
           },
         ]}
       >
-        <TouchableOpacity style={{}} onPress={() => buttonClick()}>
+        <TouchableOpacity
+          disabled={true}
+          style={{}}
+          onPress={() => buttonClick()}
+        >
           <Text
             style={[
               Fonts.fontSizeSmall,
@@ -33,7 +37,7 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
                 width: 70,
                 paddingRight: 15,
                 color: getColor(),
-                textAlign: "right",
+                textAlign: 'right',
               },
             ]}
             numberOfLines={3}
@@ -48,7 +52,7 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
               ? Images.practiceJourney.completedIcon
               : Images.practiceJourney.lockedIcon
           }
-          resizeMode={"contain"}
+          resizeMode={'contain'}
         />
       </View>
     );
@@ -69,9 +73,9 @@ const ChapterSelect = ({ isStarted, isCompleted, reverse, name }) => {
               ? Images.practiceJourney.completedIcon
               : Images.practiceJourney.lockedIcon
           }
-          resizeMode={"contain"}
+          resizeMode={'contain'}
         />
-        <TouchableOpacity onPress={() => buttonClick()}>
+        <TouchableOpacity disabled={true} onPress={() => buttonClick()}>
           <Text
             style={[
               Fonts.fontSizeSmall,
@@ -95,7 +99,7 @@ export default ChapterSelect;
 
 const styles = StyleSheet.create({
   chapter: {
-    flexDirection: "row",
+    flexDirection: 'row',
   },
   image: {
     width: 20,
