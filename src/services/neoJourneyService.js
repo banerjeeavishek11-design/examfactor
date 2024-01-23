@@ -52,3 +52,17 @@ export const submitNeoJourney = async (token, id, body) => {
     }
   );
 };
+
+
+export const getDiagnosticsResult = async (token, id) => {
+  return await api.get(
+    `${studentService}/v1/my-diagnostics/${id}`,
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+        Host: host,
+      },
+    }
+  );
+};

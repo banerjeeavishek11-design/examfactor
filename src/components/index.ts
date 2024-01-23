@@ -33,6 +33,7 @@ export { default as BookmarkQuestionsFilterBottomsheet } from './CustomBottomShe
 export { default as ResendOTPBotomSheet } from './CustomBottomSheet/ResendOTPBottomSheet';
 export { default as GetVoucherBottomSheet } from './CustomBottomSheet/GetVoucherBottomSheet';
 export { default as FinishNEOJourneyBottomSheet } from './CustomBottomSheet/FinishNEOJourneyBottomSheet';
+export { default as FinishDiadnosticsTestBottomSheet } from './CustomBottomSheet/FinishDiagnosticsTestBottomSheet';
 export { default as AssessmentGeneralInstructionsBottomSheet } from './CustomBottomSheet/AssessmentGeneralInstructionsBottomSheet';
 export { default as Bellshape } from './BottomTab/Bellshape';
 export { default as ViewSolutionBottomSheet } from './CustomBottomSheet/ViewSolutionBottomSheet';
