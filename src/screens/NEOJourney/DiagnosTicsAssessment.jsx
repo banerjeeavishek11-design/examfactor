@@ -239,6 +239,7 @@ const DiagnosTicsAssessment = () => {
   const handleNextQuestion = () => {
     setViewSolution(false);
     if (status === 'COMPLETED') {
+      stopTimer();
       setfinishNEOJourneyBottomSheetVisible(true);
     } else {
       startTimer();
