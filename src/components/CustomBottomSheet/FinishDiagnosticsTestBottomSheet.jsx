@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 import {
   View,
   Modal,
@@ -7,27 +7,28 @@ import {
   ActivityIndicator,
   // TouchableOpacity,
   Image,
-} from 'react-native';
+} from "react-native";
 import {
   TouchableOpacity,
   GestureHandlerRootView,
-} from 'react-native-gesture-handler';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { Divider } from 'react-native-paper';
-import { useNavigation } from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { practiceById, verifyAnswer } from '../../services/practiceService';
-import { notifyMessage } from '../../utils/error-toast-API';
-import ExperienceBottomSheet from './ExperienceBottomSheet';
-import { getDiagnosticsResult } from '../../services/neoJourneyService';
+} from "react-native-gesture-handler";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import { Divider } from "react-native-paper";
+import { useNavigation } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { practiceById, verifyAnswer } from "../../services/practiceService";
+import { notifyMessage } from "../../utils/error-toast-API";
+import ExperienceBottomSheet from "./ExperienceBottomSheet";
+import { getDiagnosticsResult } from "../../services/neoJourneyService";
 
 const FinishDiagnosticsTestBottomSheet = (props) => {
   const {
     setFinishDiagnosticsTestBottomSheet,
     finishDiagnosticsTestBottomSheet,
     diagnosticsId,
+    chapterId,
   } = props;
 
   const { Layout, Images, Fonts } = useTheme();
@@ -42,6 +43,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
     skippedCount: 0,
   });
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
+  const [showDiagnosticsResult, setShowDiagnosticsResult] = useState();
   // const handleSlideDown = () => {
   //   setfinishNEOJourneyBottomSheetVisible(false);
   // };
@@ -66,6 +68,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
   //   };
   //   console.log('diagnosticsId',diagnosticsId)
   useEffect(() => {
+    console.log("chapterId", chapterId);
     if (diagnosticsId && finishDiagnosticsTestBottomSheet) {
       getDiagnosticsResultById();
     }
@@ -101,30 +104,40 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
   //   };
 
   const finishPractice = async () => {
-    navigation.navigate('NEOJourney');
+    navigation.navigate("NEOJourney");
     setFinishDiagnosticsTestBottomSheet(false);
   };
 
   const getDiagnosticsResultById = async () => {
     setLoader(true);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       let diagnosticsResult = await getDiagnosticsResult(
         accessToken,
         diagnosticsId
       );
-      console.log('diagnosticsResult', diagnosticsResult.data);
+      setShowDiagnosticsResult(
+        diagnosticsResult.data.chapterDetailsDtos.find(
+          (chapId) => chapId.chapterId === chapterId
+        )
+      );
+      console.log(
+        "diagnosticsResult",
+        diagnosticsResult.data.chapterDetailsDtos.find(
+          (chapId) => chapId.chapterId === chapterId
+        )
+      );
       setBtnLoader(false);
     } catch (error) {
-      console.log('finished', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+      console.log("finished", error);
+      if (error?.response?.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Login' }],
+          routes: [{ name: "Login" }],
         });
-        AsyncStorage.removeItem('accessToken');
+        AsyncStorage.removeItem("accessToken");
         setBtnLoader(false);
-        notifyMessage('Login required');
+        notifyMessage("Login required");
       } else {
         notifyMessage(error.response.data.message);
         // navigation.goBack();
@@ -136,7 +149,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={finishDiagnosticsTestBottomSheet}
-        animationType='slide'
+        animationType="slide"
         transparent={true}
         // onRequestClose={closeBottomSheet}
       >
@@ -178,10 +191,10 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                   style={styles.slideIndicator}
                   // onPress={handleSlideDown}
                 >
-                  <AntDesign name='minus' size={24} color='#2F2B3A' />
+                  <AntDesign name="minus" size={24} color="#2F2B3A" />
                 </TouchableOpacity>
               </View>
-              <View style={{ marginTop: '5%' }}>
+              <View style={{ marginTop: "5%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeRegular,
@@ -207,9 +220,9 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                   <Image
                     style={{ width: 40, height: 40 }}
                     source={Images.homeScreen.smile}
-                    resizeMode={'contain'}
+                    resizeMode={"contain"}
                   />
-                  <View style={{ width: '80%', marginLeft: '4%' }}>
+                  <View style={{ width: "80%", marginLeft: "4%" }}>
                     <Text
                       style={[
                         Fonts.fontSizeTiny,
@@ -231,7 +244,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     borderRadius: 14,
-                    marginTop: '5%',
+                    marginTop: "5%",
                   },
                 ]}
               >
@@ -241,7 +254,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                     Layout.row,
                     Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
-                    { marginTop: '4%' },
+                    { marginTop: "4%" },
                   ]}
                 >
                   <Text
@@ -260,17 +273,17 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                       { color: Colors.white },
                     ]}
                   >
-                    {stats.answered}
+                    {showDiagnosticsResult?.answered}
                   </Text>
                 </View>
-                <Divider style={{ marginTop: '4%' }} />
+                <Divider style={{ marginTop: "4%" }} />
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
-                    { marginTop: '4%' },
+                    { marginTop: "4%" },
                   ]}
                 >
                   <Text
@@ -289,17 +302,17 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                       { color: Colors.white },
                     ]}
                   >
-                    {stats.correctCount}
+                    {showDiagnosticsResult?.correctCount}
                   </Text>
                 </View>
-                <Divider style={{ marginTop: '4%' }} />
+                <Divider style={{ marginTop: "4%" }} />
                 <View
                   style={[
                     Layout.display,
                     Layout.row,
                     Layout.justifyContentBetween,
                     Layout.alignItemsCenter,
-                    { marginTop: '4%' },
+                    { marginTop: "4%" },
                   ]}
                 >
                   <Text
@@ -318,7 +331,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                       { color: Colors.white },
                     ]}
                   >
-                    {stats.incorrectCount}
+                    {showDiagnosticsResult?.incorrectCount}
                   </Text>
                 </View>
               </View>
@@ -328,7 +341,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                   Layout.alignItemsCenter,
                   Layout.justifyContentBetween,
                   Layout.fullWidth,
-                  { marginVertical: '10%', flex: 1, width: '50%' },
+                  { marginVertical: "10%", flex: 1, width: "50%" },
                 ]}
               >
                 {/* {stats.reattemptedAllowed && (
@@ -365,7 +378,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightRegular,
                       {
-                        marginLeft: '6%',
+                        marginLeft: "6%",
                         color: Colors.buttonBackgroundColor,
                       },
                     ]}
@@ -399,7 +412,7 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
                       style={[
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightRegular,
-                        { marginLeft: '6%', color: Colors.black },
+                        { marginLeft: "6%", color: Colors.black },
                       ]}
                     >
                       Finish
@@ -426,50 +439,50 @@ const FinishDiagnosticsTestBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
   modalContainer: {
     flex: 1,
-    justifyContent: 'flex-end',
-    backgroundColor: 'rgba(0, 0, 0, 0.9)',
+    justifyContent: "flex-end",
+    backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    height: 'auto',
+    height: "auto",
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
-    paddingBottom: '10%',
+    paddingBottom: "10%",
     borderTopWidth: 2,
     borderColor: Colors.textGray,
   },
   center: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: '#2F2B3A',
+    backgroundColor: "#2F2B3A",
     borderRadius: 20,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
   line: {
-    position: 'absolute',
-    top: '70%',
+    position: "absolute",
+    top: "70%",
     left: 18,
     right: 18,
     borderBottomWidth: 1,
-    borderBottomColor: 'white',
+    borderBottomColor: "white",
   },
   previousAndNextBtn: {
     // flex: 1,
     height: 48,
     borderRadius: 9,
-    marginTop: '2%',
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'row',
+    marginTop: "2%",
+    justifyContent: "center",
+    alignItems: "center",
+    flexDirection: "row",
   },
   // progresJourneyView: {
   //     marginTop: '8%',
@@ -517,52 +530,52 @@ const styles = StyleSheet.create({
   // },
 
   progresJourneyView: {
-    marginTop: '8%',
+    marginTop: "8%",
     borderWidth: 2,
     borderColor: Colors.earnAdisCountCOuponText,
     borderRadius: 16,
-    backgroundColor: 'rgba(255, 171, 72, 0.2)',
-    position: 'relative',
+    backgroundColor: "rgba(255, 171, 72, 0.2)",
+    position: "relative",
   },
   calloutArrow: {
     width: 0,
     height: 0,
-    backgroundColor: 'transparent',
-    borderStyle: 'solid',
+    backgroundColor: "transparent",
+    borderStyle: "solid",
     borderTopWidth: 10, // Change to 10
     borderRightWidth: 10,
     borderBottomWidth: 0, // Change to 0
     borderLeftWidth: 10,
-    borderTopColor: '#3E2906', // Change to '#3E2906'
-    borderRightColor: 'transparent',
-    borderBottomColor: 'transparent', // Change to 'transparent'
-    borderLeftColor: 'transparent',
-    position: 'absolute',
+    borderTopColor: "#3E2906", // Change to '#3E2906'
+    borderRightColor: "transparent",
+    borderBottomColor: "transparent", // Change to 'transparent'
+    borderLeftColor: "transparent",
+    position: "absolute",
     bottom: -10, // Change to negative value
-    left: '55%',
+    left: "55%",
     transform: [{ translateX: -5 }],
   },
   calloutArrow2: {
     width: 0,
     height: 0,
-    backgroundColor: 'transparent',
-    borderStyle: 'solid',
+    backgroundColor: "transparent",
+    borderStyle: "solid",
     borderTopWidth: 10,
     borderRightWidth: 10,
     borderBottomWidth: 0,
     borderLeftWidth: 10,
     borderTopColor: Colors.earnAdisCountCOuponText,
-    borderRightColor: 'transparent',
-    borderBottomColor: 'transparent',
-    borderLeftColor: 'transparent',
-    position: 'absolute',
+    borderRightColor: "transparent",
+    borderBottomColor: "transparent",
+    borderLeftColor: "transparent",
+    position: "absolute",
     bottom: -12, // Change to negative value
-    left: '55%',
+    left: "55%",
     transform: [{ translateX: -5 }],
   },
 
   calloutText: {
-    color: 'white',
+    color: "white",
     fontSize: 16,
   },
 });

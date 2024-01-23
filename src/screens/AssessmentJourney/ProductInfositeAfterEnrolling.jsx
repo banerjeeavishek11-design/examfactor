@@ -107,7 +107,7 @@ const ProductInfositeAfterEnrolling = () => {
   const [allSubjectBottomSheetVisible, setAllSubjectBottomSheetVisible] =
     useState(false);
   const [selectedSubject, setSelectedSubject] = useState(null);
-  const [allSubject, setAllSubject] = useState();
+  const [allSubject, setAllSubject] = useState([]);
   const [tableofContentsHtml, setTableofContentsHtml] = useState("");
   const { productId } = route.params;
   const launchDate = moment(productInfo?.launchDate).format("LL");
@@ -1013,7 +1013,7 @@ const ProductInfositeAfterEnrolling = () => {
                       </View>
                     );
                   })}
-                  {!filteredCompletedAssessments.length && (
+                  {!filteredCompletedAssessments?.length && (
                     <View
                       style={[
                         Layout.paddingForCard,
