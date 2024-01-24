@@ -5,34 +5,38 @@ import {
   Image,
   ScrollView,
   ActivityIndicator,
-} from 'react-native';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import React, { useState, useEffect, useRef } from 'react';
+} from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Concentrix,
   Progressbar,
   SubjectPreparednessCard,
-} from '../../components';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { useRoute, useNavigation } from '@react-navigation/native';
-import { CommonButton } from '../../theme';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+} from "../../components";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import {
+  useRoute,
+  useNavigation,
+  useFocusEffect,
+} from "@react-navigation/native";
+import { CommonButton } from "../../theme";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   subjectPreparednessList,
   subjectInsightDetails,
-} from '../../services/subjectPreparednessService';
-import { bookMarkedQuestionsList } from '../../services/bookmarkService';
-import { mySubjectInsightDetails } from '../../services/mySubjectInsightsService';
-import Feather from 'react-native-vector-icons/Feather';
-import { formatSecond2 } from '../../utils/date-time-utility';
-import { useSelector } from 'react-redux';
-import { userActivity } from '../../utils/userActivity';
+} from "../../services/subjectPreparednessService";
+import { bookMarkedQuestionsList } from "../../services/bookmarkService";
+import { mySubjectInsightDetails } from "../../services/mySubjectInsightsService";
+import Feather from "react-native-vector-icons/Feather";
+import { formatSecond2 } from "../../utils/date-time-utility";
+import { useSelector } from "react-redux";
+import { userActivity } from "../../utils/userActivity";
 import {
   notifyMessage,
   notifyWarningMessage,
-} from '../../utils/error-toast-API';
+} from "../../utils/error-toast-API";
 
 const SubjectInsights = () => {
   const progressPercentage = 60;
@@ -66,6 +70,13 @@ const SubjectInsights = () => {
   const [lastWeek, setLastWeek] = useState(675);
   const [peers, setPeers] = useState(1000);
 
+  useFocusEffect(
+    React.useCallback(() => {
+      const subject = subjectData.find((sub) => sub.subjectId === subjectId);
+      getBookmarkQuestions(subject?.subjectId);
+    }, [subjectId])
+  );
+
   useEffect(() => {
     const tabPath = `/post-login/HomeTab/SubjectInsights`;
     userActivity(tabPath);
@@ -83,10 +94,6 @@ const SubjectInsights = () => {
   }, [subjectId]);
 
   useEffect(() => {}, [selectedSubject]);
-
-  // useEffect(() => {
-  //   handleButtonPress(subjectData[0]);
-  // }, [subjectData]);
 
   const backToHomeScreen = () => {
     navigation.goBack();
@@ -108,7 +115,7 @@ const SubjectInsights = () => {
   const getSubjectInsightsDetails = async (subjectCode) => {
     if (subjectCode) {
       setIsLoading(true);
-      const accessToken = await AsyncStorage.getItem('accessToken');
+      const accessToken = await AsyncStorage.getItem("accessToken");
       await subjectInsightDetails(accessToken, subjectCode)
         .then((res) => {
           setSelectSubjectInsightDetails(res.data);
@@ -116,7 +123,7 @@ const SubjectInsights = () => {
         })
         .catch((error) => {
           setIsLoading(false);
-          console.log('SubjectInsightserror', error);
+          console.log("SubjectInsightserror", error);
         });
     }
   };
@@ -124,64 +131,66 @@ const SubjectInsights = () => {
   const formattedAccuracy =
     selectSubjectInsightDetails?.accuracyPercentage.toFixed(2);
 
-  const goToNEOInsightsScreen = () => {
-    navigation.navigate('NEOInsights');
-  };
   const goToAssessmentInsightsScreen = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    setIsLoading(true);
+    const accessToken = await AsyncStorage.getItem("accessToken");
     await mySubjectInsightDetails(accessToken, selectedSubject?.subjectId)
       .then((res) => {
         setMySubjectInsight(res.data);
-        navigation.navigate('TestInsights', {
+        setIsLoading(false);
+        navigation.navigate("TestInsights", {
           mySubjectInsight: res.data,
         });
       })
       .catch((error) => {
-        if (error.code === 'invalid_grant') {
-          console.log('Test Error', error, error.code);
+        setIsLoading(false);
+        if (error.code === "invalid_grant") {
+          console.log("Test Error", error, error.code);
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
           notifyMessage(
-            'Something went wrong while fetching Test Insight Details'
+            "Something went wrong while fetching Test Insight Details"
           );
         }
-        console.log('errorFromFetchDetails', error);
+        console.log("errorFromFetchDetails", error);
       });
   };
 
   const getBookmarkQuestions = async (subjectCode) => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    setIsLoading(true);
+    const accessToken = await AsyncStorage.getItem("accessToken");
     await bookMarkedQuestionsList(accessToken, subjectCode)
       .then((res) => {
         setAllBookmarkedQuestionsDetails(res.data.content);
+        setIsLoading(false);
       })
       .catch((error) => {
-        if (error.code === 'invalid_grant') {
-          console.log('Bookmark Questions Error', error, error.code);
+        setIsLoading(false);
+        if (error.code === "invalid_grant") {
+          console.log("Bookmark Questions Error", error, error.code);
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: "Login" }],
           });
-          AsyncStorage.removeItem('accessToken');
-          notifyMessage('Login required');
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
         } else {
           notifyMessage(
-            'Something went wrong while fetching Bookmark Questions'
+            "Something went wrong while fetching Bookmark Questions"
           );
         }
-        console.log('errorFromFetchDetails', error);
+        console.log("errorFromFetchDetails", error);
       });
   };
 
   const goToBookMarkQuestionscreen = () => {
-    navigation.navigate('BookmarkedQuestions', {
-      allBookmarkedQuestionsDetails: allBookmarkedQuestionsDetails,
-      getBookmarkQuestions: getBookmarkQuestions,
+    navigation.navigate("BookmarkedQuestions", {
+      selectedSubject: selectedSubject,
     });
   };
 
@@ -191,18 +200,18 @@ const SubjectInsights = () => {
 
   return (
     <View style={[Layout.container]}>
-      <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
+      <View style={[Layout.paddingForFullScreen, { paddingBottom: "0%" }]}>
         <View
           style={[
             Layout.row,
             Layout.justifyContentBetween,
             Layout.alignItemsCenter,
-            { display: 'flex' },
+            { display: "flex" },
           ]}
         >
           <TouchableOpacity onPress={backToHomeScreen}>
             <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
+              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
             >
               <Image
                 style={{
@@ -212,13 +221,13 @@ const SubjectInsights = () => {
                   top: -1,
                 }}
                 source={Images.header.backArrow}
-                resizeMode={'contain'}
+                resizeMode={"contain"}
               />
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: '10%' },
+                  { color: Colors.streakTextColor, marginLeft: "10%" },
                 ]}
               >
                 Back
@@ -230,7 +239,7 @@ const SubjectInsights = () => {
       <View
         style={[
           Layout.paddingForFullScreen,
-          { paddingBottom: '0%', paddingTop: '2%' },
+          { paddingBottom: "0%", paddingTop: "2%" },
         ]}
       >
         <ScrollView
@@ -273,12 +282,12 @@ const SubjectInsights = () => {
       {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size='large'
+            size="large"
             color={Colors.buttonBackgroundColor}
           />
         </View>
       ) : (
-        <ScrollView contentContainerStyle={{ paddingBottom: '10%' }}>
+        <ScrollView contentContainerStyle={{ paddingBottom: "10%" }}>
           <View style={[Layout.paddingForFullScreen]}>
             <SubjectPreparednessCard
               item={selectSubjectInsightDetails?.summary}
@@ -320,7 +329,7 @@ const SubjectInsights = () => {
                 Layout.autoHeight,
                 {
                   backgroundColor: Colors.CardBackgroundColor,
-                  padding: '4%',
+                  padding: "4%",
                 },
               ]}
             >
@@ -359,7 +368,7 @@ const SubjectInsights = () => {
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: '3%' },
+                  { marginTop: "3%" },
                 ]}
               >
                 <Text
@@ -388,7 +397,7 @@ const SubjectInsights = () => {
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: '3%' },
+                  { marginTop: "3%" },
                 ]}
               >
                 <Text
@@ -621,7 +630,7 @@ const SubjectInsights = () => {
                 Layout.autoHeight,
                 {
                   backgroundColor: Colors.CardBackgroundColor,
-                  padding: '4%',
+                  padding: "4%",
                 },
               ]}
             >
@@ -631,7 +640,7 @@ const SubjectInsights = () => {
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: '3%' },
+                  { marginTop: "3%" },
                 ]}
               >
                 <Text
@@ -650,7 +659,7 @@ const SubjectInsights = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  {selectSubjectInsightDetails?.noOfTestsTaken || '-'}
+                  {selectSubjectInsightDetails?.noOfTestsTaken || "-"}
                 </Text>
               </View>
               <View style={styles.horizontalLine} />
@@ -660,7 +669,7 @@ const SubjectInsights = () => {
                   Layout.row,
                   Layout.justifyContentBetween,
                   Layout.alignItemsCenter,
-                  { marginTop: '3%' },
+                  { marginTop: "3%" },
                 ]}
               >
                 <Text
@@ -679,7 +688,7 @@ const SubjectInsights = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  {formattedAccuracy || '-'}%
+                  {formattedAccuracy || "-"}%
                 </Text>
               </View>
             </View>
@@ -688,7 +697,7 @@ const SubjectInsights = () => {
                 allBookmarkedQuestionsDetails?.length ?? 0
               })`}
               // subTitle={ele.subTitle}
-              icon={<AntDesign name='arrowright' color={'#27D4FA'} size={20} />}
+              icon={<AntDesign name="arrowright" color={"#27D4FA"} size={20} />}
               titleColor={Colors.textGray}
               onPress={goToBookMarkQuestionscreen}
               // subTitleColor={Colors.buttonTextColor}
@@ -704,10 +713,10 @@ export default SubjectInsights;
 
 const styles = StyleSheet.create({
   loader: {
-    minHeight: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   button: {
     height: 42,
@@ -715,8 +724,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.CardBackgroundColor,
     paddingLeft: 22,
     paddingRight: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     margin: 10,
     marginTop: 0,
     marginLeft: 0,
@@ -735,24 +744,24 @@ const styles = StyleSheet.create({
   subjectAchiveScoreView: {
     backgroundColor: Colors.commonCardBackgroundColor,
     borderRadius: 12,
-    alignItems: 'center',
-    paddingBottom: '5%',
+    alignItems: "center",
+    paddingBottom: "5%",
   },
   totalNoOfChaptersCard: {
     borderRadius: 14,
-    paddingBottom: '5%',
-    marginTop: '3%',
+    paddingBottom: "5%",
+    marginTop: "3%",
   },
   horizontalLine: {
-    width: '100%',
+    width: "100%",
     height: 1,
     backgroundColor: Colors.textGray,
-    marginTop: '3%',
+    marginTop: "3%",
   },
   timeSpentCard: {
-    marginTop: '5%',
+    marginTop: "5%",
     borderRadius: 14,
-    padding: '4%',
+    padding: "4%",
   },
   timeLine1: {
     height: 8,
@@ -770,7 +779,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   assessmentInsightCard: {
-    marginTop: '4%',
+    marginTop: "4%",
     borderRadius: 14,
   },
 });

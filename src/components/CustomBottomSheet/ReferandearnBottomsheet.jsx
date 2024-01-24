@@ -20,7 +20,7 @@ import {
 } from "../../utils/error-toast-API";
 
 const ReferandearnBottomsheet = (props) => {
-  const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } =
+  const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible} =
     props;
   const { Layout, Images, Fonts } = useTheme();
   const [isCodeCopied, setIsCodeCopied] = useState(false);

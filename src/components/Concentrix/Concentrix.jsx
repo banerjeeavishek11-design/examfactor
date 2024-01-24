@@ -86,7 +86,7 @@ const ArcComponent = (props) => {
               // stroke="orange"
               // strokeWidth={8}
               stroke={
-                scorePercentage >= 0 && scorePercentage <= 33.5
+                scorePercentage >= 0 && scorePercentage <= 33.5 
                   ? "#F26D0C"
                   : scorePercentage > 33.5 && scorePercentage <= 66.5
                   ? "#FDD649"

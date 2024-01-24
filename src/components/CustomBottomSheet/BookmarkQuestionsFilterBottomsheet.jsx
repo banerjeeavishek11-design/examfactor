@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Button,
@@ -14,35 +14,35 @@ import AntDesign from "react-native-vector-icons/AntDesign";
 import { ScrollView } from "react-native-gesture-handler";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getbookMarkedQuestionsListAfterSearch } from "../../services/filterChapterService";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const BookmarkQuestionsFilterBottomsheet = (props) => {
   const {
     setBookmarkQuestionsFilterBottomsheetVisible,
     bookmarkQuestionsFilterBottomsheetVisible,
     allChapterWithTopics,
+    selectedSubject,
+    getBookmarkQuestionsAfterFilter,
+    setChapterCode,
+    setTopicCode
   } = props;
   const { Layout, Images, Fonts } = useTheme();
-  const [selectedTopics, setSelectedTopics] = useState([]);
+  const [selectedItem, setSelectedItem] = useState(null);
 
   const handleSlideDown = () => {
     setBookmarkQuestionsFilterBottomsheetVisible(false);
   };
 
-  // const handleToggle = (topic) => {
-  //   topic.checked = !topic.checked;
-  //   console.log(topic);
-  // };
+  const handleToggle = (chapterCode,topicCode) => {
+    console.log("topic", chapterCode,topicCode);
+    setChapterCode(chapterCode);
+    setTopicCode(topicCode)
+    setSelectedItem(selectedItem === topicCode ? null : topicCode);
+  };
 
-  const handleToggle = (topic) => {
-    const updatedTopics = [...selectedTopics];
-    const existingIndex = updatedTopics.indexOf(topic);
-
-    if (existingIndex !== -1) {
-      updatedTopics.splice(existingIndex, 1); // Remove topic if already selected
-    } else {
-      updatedTopics.push(topic); // Add topic if not selected
-    }
-    setSelectedTopics(updatedTopics);
+  const handleSearch = async () => {
+    getBookmarkQuestionsAfterFilter();
   };
 
   return (
@@ -90,69 +90,77 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
             </View>
             <ScrollView showsVerticalScrollIndicator={false}>
               <View>
-                {allChapterWithTopics?.map((item) => (
-                  <View
-                    key={item.chapterId}
-                    style={[
-                      Layout.fullWidth,
-                      Layout.paddingForCard,
-                      Layout.autoHeight,
-                      {
-                        backgroundColor: Colors.CardBackgroundColor,
-                        borderRadius: 14,
-                        marginTop: "5%",
-                      },
-                    ]}
-                  >
-                    <Text
+                {allChapterWithTopics?.map((item) => {
+                  return (
+                    <View
+                      key={item.chapterCode}
                       style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
+                        Layout.fullWidth,
+                        Layout.paddingForCard,
+                        Layout.autoHeight,
+                        {
+                          backgroundColor: Colors.CardBackgroundColor,
+                          borderRadius: 14,
+                          marginTop: "5%",
+                        },
                       ]}
                     >
-                      {item?.chapterDesc}
-                    </Text>
-                    {item.topics.map((topic) => (
-                      <View
-                        key={topic.topicId}
+                      <Text
                         style={[
-                          Layout.row,
-                          Layout.alignItemsCenter,
-                          Layout.justifyContentBetween,
-                          { width: "100%" },
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.white },
                         ]}
                       >
-                        <View style={{width:'90%'}}>
-                          <Text
-                            style={[
-                              Fonts.fontSizeSmall,
-                              Fonts.fontWeightSmall,
-                              { color: Colors.streakTextColor },
-                            ]}
-                          >
-                            {topic?.topicDesc}
-                          </Text>
-                        </View>
-
-                        <TouchableOpacity
-                          onPress={() => handleToggle(topic.topicDesc)}
-                          activeOpacity={0.8}
+                        {item?.chapterDesc}
+                      </Text>
+                      {item.bookmarkTopics.map((topic) => (
+                        <View
+                          key={topic.topicCode}
+                          style={[
+                            Layout.row,
+                            Layout.alignItemsCenter,
+                            Layout.justifyContentBetween,
+                            { width: "100%" },
+                          ]}
                         >
-                          <View style={[styles.checkbox]}>
-                            {selectedTopics.includes(topic.topicDesc) && (
-                              <Ionicons
-                                name="checkmark-outline"
-                                size={18}
-                                color="white"
-                              />
-                            )}
+                          <View style={{ width: "90%" }}>
+                            <Text
+                              style={[
+                                Fonts.fontSizeSmall,
+                                Fonts.fontWeightSmall,
+                                { color: Colors.streakTextColor },
+                              ]}
+                            >
+                              {topic?.topicDesc}
+                            </Text>
                           </View>
-                        </TouchableOpacity>
-                      </View>
-                    ))}
-                  </View>
-                ))}
+
+                          <TouchableOpacity
+                            onPress={() => handleToggle(item.chapterCode,topic.topicCode)}
+                            activeOpacity={0.8}
+                          >
+                            <View
+                              style={[
+                                styles.checkbox,
+                                selectedItem === topic.topicCode &&
+                                  styles.checked,
+                              ]}
+                            >
+                              {selectedItem === topic.topicCode && (
+                                <Ionicons
+                                  name="checkmark-outline"
+                                  size={18}
+                                  color="white"
+                                />
+                              )}
+                            </View>
+                          </TouchableOpacity>
+                        </View>
+                      ))}
+                    </View>
+                  );
+                })}
               </View>
             </ScrollView>
             <View style={[styles.buttonContainer]}>
@@ -174,7 +182,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
               </TouchableOpacity>
               <TouchableOpacity
                 style={styles.searchButton}
-                // onPress={() => handleSearch()}
+                onPress={handleSearch}
               >
                 <Text
                   style={[
@@ -206,7 +214,7 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
-    height: 500,
+    // height: 500,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
     borderTopWidth: 2,
