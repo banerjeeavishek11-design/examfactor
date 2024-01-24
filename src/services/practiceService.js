@@ -14,9 +14,6 @@ export const chaptersList = async (token, subjectId) => {
         Authorization: `Bearer ${token}`,
         Host: host,
       },
-      params: {
-        active: true,
-      },
     }
   );
 };
@@ -27,6 +24,9 @@ export const neoChaptersList = async (token, subjectId) => {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
       Host: host,
+    },
+    params: {
+      query: "mapped_diagnostic_subtopic",
     },
   });
 };
@@ -162,4 +162,3 @@ export const summaryReport = async (token) => {
     },
   });
 };
-

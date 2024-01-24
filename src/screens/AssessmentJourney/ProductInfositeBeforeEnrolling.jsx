@@ -223,6 +223,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               totalNoOfQuestions: res.totalNoOfQuestions,
               totalTime: res.totalTime,
               subjects: res.subjects,
+              assessmentTimeLineStartDate:res.assessmentTimeLineStartDate
             };
           });
         return {
@@ -685,9 +686,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                           <View key={sub.assessmentName} style={{ top: -10 }}>
                             <CommonButton
                               title={sub.assessmentName}
-                              subTitle={sub.totalNoOfQuestions}
-                              Question={<Text>Questions • </Text>}
-                              time={sub.totalTime}
+                              subTitle={<Text>Test will be</Text>}
+                              // Question={<Text>Questions • </Text>}
+                              // time={sub.totalTime}
+                              formateDate={sub?.assessmentTimeLineStartDate}
                               live={
                                 <View
                                   style={[

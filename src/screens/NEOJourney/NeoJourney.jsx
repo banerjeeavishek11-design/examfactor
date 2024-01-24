@@ -96,7 +96,7 @@ const NeoJourney = () => {
     if (attemptCount === 3 && !isSubscribe) {
       setmakePaymentBottomSheetVisible(true);
     } else {
-      navigation.navigate('NEOJourneyInstructions', {
+      navigation.replace('NEOJourneyInstructions', {
         topic: selectedTopic?.displayNames[0]?.name,
         estimatedTime: chapList[chapListIndex]?.estimatedDuration,
         subjectId: selectedSubject.subjectId,
@@ -211,6 +211,7 @@ const NeoJourney = () => {
   const getChapterList = async () => {
     setIsLoading(true);
     const accessToken = await AsyncStorage.getItem('accessToken');
+    
     try {
       const res = await neoChaptersList(accessToken, selectedSubject.subjectId);
       console.log('res from neochapter', res.data);

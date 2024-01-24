@@ -25,7 +25,7 @@ const ScholarShipTestInstructionScreen = () => {
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
 
   const handleStart = () => {
-    navigation.navigate('DiagnosTicsAssessment', {
+    navigation.replace('DiagnosTicsAssessment', {
       subjectId: subjectId,
       chapterId: chapterId,
       unitId: unitId,

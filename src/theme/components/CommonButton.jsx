@@ -3,6 +3,7 @@ import React from "react";
 import { useTheme } from "../../hooks";
 import { Colors, FontSize } from "../Variables";
 import { formatMinutes } from "../../utils/date-time-utility";
+import moment from "moment";
 
 const CommonButton = ({
   title,
@@ -23,11 +24,16 @@ const CommonButton = ({
   conceptsColor,
   subTitleFontFamily,
   hasBorder,
+  formateDate,
 }) => {
   const { Layout, Images, Fonts, Common } = useTheme();
   const borderColor = hasBorder
     ? { borderColor: "#27D4FA", borderWidth: 1 }
     : "";
+  const originalDate = formateDate;
+  const parsedDate = moment(originalDate);
+  const formattedDate = parsedDate.format("MMM D, YYYY");
+
   return (
     <TouchableOpacity
       style={[Common.button.commonButton, borderColor]}
@@ -94,6 +100,20 @@ const CommonButton = ({
               ]}
             >
               {formatMinutes(time)}
+            </Text>
+          ) : null}
+          {formateDate ? (
+            <Text
+              style={[
+                Fonts.fontSizeSmall,
+                Fonts.fontWeightSmall,
+                {
+                  color: subTitleColor,
+                  opacity: subTitleOpacity,
+                },
+              ]}
+            >
+             on {formattedDate}
             </Text>
           ) : null}
         </View>
