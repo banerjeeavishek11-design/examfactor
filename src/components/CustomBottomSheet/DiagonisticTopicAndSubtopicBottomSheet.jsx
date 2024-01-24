@@ -126,6 +126,7 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                       key={ele.topicId}
                       style={[Layout.row, { marginLeft: "2%", width: "90%" }]}
                     >
+                      
                       <View
                         style={{
                           width: 2,
