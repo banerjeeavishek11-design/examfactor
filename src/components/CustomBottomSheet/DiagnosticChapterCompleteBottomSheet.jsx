@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, {  } from "react";
 import {
   View,
   Modal,
@@ -6,18 +6,11 @@ import {
   TouchableOpacity,
   Text,
   Image,
-  Clipboard,
 } from "react-native";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getReferralDetails } from "../../services/studentService";
-import {
-  notifyMessage,
-  notifyWarningMessage,
-} from "../../utils/error-toast-API";
 import { Divider } from "react-native-paper";
 
 const DiagnosticChapterCompleteBottomSheet = (props) => {
@@ -26,10 +19,8 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
     diagnosticChapterCompleteBottomSheet,
     ansStats,
   } = props;
-  //   console.log('ansStats',ansStats)
+
   const { Layout, Images, Fonts } = useTheme();
-  const [isCodeCopied, setIsCodeCopied] = useState(false);
-  const [referralDetails, setReferralDetails] = useState();
 
   const handleSlideDown = () => {
     setDiagnosticChapterCompleteBottomSheet(false);
@@ -66,7 +57,12 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
             </View>
             <View style={{ marginTop: "5%", width: "70%" }}>
               <Image
-                style={{ width: 40, height: 40, marginRight: "4%",marginBottom:10 }}
+                style={{
+                  width: 40,
+                  height: 40,
+                  marginRight: "4%",
+                  marginBottom: 10,
+                }}
                 source={Images.practiceJourney.practiceGreen}
                 resizeMode={"contain"}
               />
@@ -92,17 +88,29 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                 identified. Added to the “Chapter-wise” Journey!
               </Text>
             </View>
-            <View style={[Layout.rowHCenter,{width:'50%',marginTop:10}]}> 
+            <View style={[Layout.rowHCenter, { width: "50%", marginTop: 10 }]}>
               <TouchableOpacity disabled={true}>
-                <Text style={[Fonts.fontSizeSmall,Fonts.fontWeightSmall,{color:Colors.buttonTextColor}]}>Go to chapter-wise journey</Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.buttonTextColor },
+                  ]}
+                >
+                  Go to chapter-wise journey
+                </Text>
               </TouchableOpacity>
-              <AntDesign name="right" size={10} color="#27D4FA"/>
+              <AntDesign name="right" size={10} color="#27D4FA" />
             </View>
             <Text
               style={[
                 Fonts.fontSizeTiny,
                 Fonts.fontWeightLarge,
-                { color: Colors.white, opacity: Opacity.opacity,marginTop:15 },
+                {
+                  color: Colors.white,
+                  opacity: Opacity.opacity,
+                  marginTop: 15,
+                },
               ]}
             >
               INSIGHTS FROM THIS CHAPTER
