@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Button,
@@ -7,15 +7,15 @@ import {
   TouchableOpacity,
   Text,
   Image,
-} from "react-native";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { ScrollView } from "react-native-gesture-handler";
-import Ionicons from "react-native-vector-icons/Ionicons";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getbookMarkedQuestionsListAfterSearch } from "../../services/filterChapterService";
-import { notifyMessage } from "../../utils/error-toast-API";
+} from 'react-native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { ScrollView } from 'react-native-gesture-handler';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getbookMarkedQuestionsListAfterSearch } from '../../services/filterChapterService';
+import { notifyMessage } from '../../utils/error-toast-API';
 
 const BookmarkQuestionsFilterBottomsheet = (props) => {
   const {
@@ -24,21 +24,27 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
     allChapterWithTopics,
     selectedSubject,
     getBookmarkQuestionsAfterFilter,
-    setChapterCode,
-    setTopicCode
+    setChapTopicList,
+    chapTopicList,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
-  const [selectedItem, setSelectedItem] = useState(null);
+  const [selectedItem, setSelectedItem] = useState([]);
 
   const handleSlideDown = () => {
     setBookmarkQuestionsFilterBottomsheetVisible(false);
   };
 
-  const handleToggle = (chapterCode,topicCode) => {
-    console.log("topic", chapterCode,topicCode);
-    setChapterCode(chapterCode);
-    setTopicCode(topicCode)
-    setSelectedItem(selectedItem === topicCode ? null : topicCode);
+  const handleToggle = (chapterCode, topicCode) => {
+    console.log('topic', chapterCode, topicCode);
+    if (selectedItem.includes(topicCode)) {
+      setSelectedItem((prev) => prev.filter((e) => e !== topicCode));
+      setChapTopicList((prev) =>
+        prev.filter((e) => e !== `${chapterCode}:${topicCode}`)
+      );
+    } else {
+      setSelectedItem((prev) => [...prev, topicCode]);
+      setChapTopicList((prev) => [...prev, `${chapterCode}:${topicCode}`]);
+    }
   };
 
   const handleSearch = async () => {
@@ -49,7 +55,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={bookmarkQuestionsFilterBottomsheetVisible}
-        animationType="slide"
+        animationType='slide'
         transparent={true}
       >
         <View style={styles.modalContainer}>
@@ -59,25 +65,25 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
               Layout.paddingForCard,
               {
                 backgroundColor: Colors.bottomTabBackgroundColor,
-                paddingBottom: "10%",
+                paddingBottom: '10%',
               },
             ]}
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name='close' size={24} color='gray' />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
                 style={styles.slideIndicator}
                 onPress={handleSlideDown}
               >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
+                <AntDesign name='minus' size={24} color='#2F2B3A' />
               </TouchableOpacity>
             </View>
-            <View style={{ marginTop: "5%" }}>
+            <View style={{ marginTop: '5%' }}>
               <Text
                 style={[
                   Fonts.fontSizeRegular,
@@ -101,7 +107,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                         {
                           backgroundColor: Colors.CardBackgroundColor,
                           borderRadius: 14,
-                          marginTop: "5%",
+                          marginTop: '5%',
                         },
                       ]}
                     >
@@ -121,10 +127,10 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                             Layout.row,
                             Layout.alignItemsCenter,
                             Layout.justifyContentBetween,
-                            { width: "100%" },
+                            { width: '100%' },
                           ]}
                         >
-                          <View style={{ width: "90%" }}>
+                          <View style={{ width: '90%' }}>
                             <Text
                               style={[
                                 Fonts.fontSizeSmall,
@@ -137,21 +143,23 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
                           </View>
 
                           <TouchableOpacity
-                            onPress={() => handleToggle(item.chapterCode,topic.topicCode)}
+                            onPress={() =>
+                              handleToggle(item.chapterCode, topic.topicCode)
+                            }
                             activeOpacity={0.8}
                           >
                             <View
                               style={[
                                 styles.checkbox,
-                                selectedItem === topic.topicCode &&
+                                selectedItem.includes(topic.topicCode) &&
                                   styles.checked,
                               ]}
                             >
-                              {selectedItem === topic.topicCode && (
+                              {selectedItem.includes(topic.topicCode) && (
                                 <Ionicons
-                                  name="checkmark-outline"
+                                  name='checkmark-outline'
                                   size={18}
-                                  color="white"
+                                  color='white'
                                 />
                               )}
                             </View>
@@ -205,13 +213,13 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     // height: 500,
@@ -221,36 +229,36 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   checkbox: {
     width: 20,
     height: 20,
     borderRadius: 4,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.white,
     marginTop: 10,
   },
   buttonContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     marginTop: 15,
   },
   button: {
     flex: 1,
     padding: 15,
-    alignItems: "center",
+    alignItems: 'center',
     borderRadius: 10,
     backgroundColor: Colors.CardBackgroundColor,
     marginRight: 3,
@@ -258,7 +266,7 @@ const styles = StyleSheet.create({
   searchButton: {
     flex: 1,
     padding: 15,
-    alignItems: "center",
+    alignItems: 'center',
     borderRadius: 10,
     backgroundColor: Colors.buttonBackgroundColor,
     marginLeft: 3,
