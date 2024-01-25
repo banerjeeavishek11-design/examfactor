@@ -93,7 +93,7 @@ const Assessment = (props) => {
     maximumQuestionAttemptBottomSheetVisible,
     setMaximumQuestionAttemptBottomSheetVisible,
   ] = useState(false);
-  const [submittedAnswer, setSubmittedAnswer] = useState([]);
+ 
 
   const mmlOptions = {
     styles: {
@@ -134,7 +134,6 @@ const Assessment = (props) => {
   /// for setsection question index
   useEffect(() => {
     if (assessmentInstruction && assessmentInstruction.length) {
-      createAnswersStructure(assessmentInstruction[sectionIndex].questions);
       setSectionQuestions(assessmentInstruction[sectionIndex].questions);
       sectionId = assessmentInstruction[sectionIndex].sectionName;
     }
@@ -263,17 +262,6 @@ const Assessment = (props) => {
     return selected !== null;
   };
 
-  const createAnswersStructure = (allQuestions) => {
-    console.log('sectionQustions from function',allQuestions.map((ele)=>{
-      return{
-        questionId: ele?.id,
-        answers: [],
-        visited: false,
-        marked: false,
-        timeSpent: 0,
-      }
-    }))
-  };
 
   //saveQuestionsButton
   const saveAndNextQuestion = async (status, currentIndex) => {
