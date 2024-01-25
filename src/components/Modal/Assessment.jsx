@@ -93,6 +93,7 @@ const Assessment = (props) => {
     maximumQuestionAttemptBottomSheetVisible,
     setMaximumQuestionAttemptBottomSheetVisible,
   ] = useState(false);
+  const [submittedAnswer, setSubmittedAnswer] = useState([]);
 
   const mmlOptions = {
     styles: {
@@ -133,6 +134,7 @@ const Assessment = (props) => {
   /// for setsection question index
   useEffect(() => {
     if (assessmentInstruction && assessmentInstruction.length) {
+      createAnswersStructure(assessmentInstruction[sectionIndex].questions);
       setSectionQuestions(assessmentInstruction[sectionIndex].questions);
       sectionId = assessmentInstruction[sectionIndex].sectionName;
     }
@@ -183,16 +185,16 @@ const Assessment = (props) => {
     };
   }, []);
 
-  const handleBackPress = () => {
-    SetExitFromExamConfirmationBottomSheetVisible(true);
-    return true;
-  };
-
   useEffect(() => {
     if (sectionQustions) {
       questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
     }
   }, [sectionQustions]);
+
+  const handleBackPress = () => {
+    SetExitFromExamConfirmationBottomSheetVisible(true);
+    return true;
+  };
 
   const resetTimer = () => {
     setTimeSpentForEachQuestion(0);
@@ -261,6 +263,18 @@ const Assessment = (props) => {
     return selected !== null;
   };
 
+  const createAnswersStructure = (allQuestions) => {
+    console.log('sectionQustions from function',allQuestions.map((ele)=>{
+      return{
+        questionId: ele?.id,
+        answers: [],
+        visited: false,
+        marked: false,
+        timeSpent: 0,
+      }
+    }))
+  };
+
   //saveQuestionsButton
   const saveAndNextQuestion = async (status, currentIndex) => {
     const updatedSectionQuestions = [...sectionQustions];
@@ -322,47 +336,48 @@ const Assessment = (props) => {
     if (!submittedManually) {
       setIsLoading(true);
       const accessToken = await AsyncStorage.getItem("accessToken");
-      s.push(questionAfterAddProperty);
+      allSectionAnswers.push(questionAfterAddProperty);
+      console.log("allSectionAnswers", allSectionAnswers);
       let submitBody = {
         sectionAnswers: allSectionAnswers,
       };
-      try {
-        const res = await assessmentSubmit(
-          accessToken,
-          getIdFromInstruction,
-          submitBody
-        );
-        setSubmitting(false);
-        dispatch(storeAssessmentSubmitData(res.data));
-        AsyncStorage.setItem("assessmentSubmitData", JSON.stringify(res.data));
-        setFinishAssessmentBottomSheet(false);
-        setIsLoading(false);
-        if (scholarShipTestName) {
-          setRateUsBottomsheet(false);
-          navigation.replace("FinishTestSuccess", {
-            totalTime,
-            timeSpentForEachQuestion,
-            scholarShipTestName,
-          });
-        } else {
-          setRateUsBottomsheet(true);
-        }
-        allSectionAnswers = [];
-        setIsTestSubmitted(true);
-      } catch (error) {
-        setSubmitting(false);
-        if (error?.response?.status === 401 || error.code === "invalid_grant") {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Login" }],
-          });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
-        } else {
-          notifyMessage("Something went wrong while finishing");
-        }
-        console.log("submitAssessment", error);
-      }
+      // try {
+      //   const res = await assessmentSubmit(
+      //     accessToken,
+      //     getIdFromInstruction,
+      //     submitBody
+      //   );
+      //   setSubmitting(false);
+      //   dispatch(storeAssessmentSubmitData(res.data));
+      //   AsyncStorage.setItem("assessmentSubmitData", JSON.stringify(res.data));
+      //   setFinishAssessmentBottomSheet(false);
+      //   setIsLoading(false);
+      //   if (scholarShipTestName) {
+      //     setRateUsBottomsheet(false);
+      //     navigation.replace("FinishTestSuccess", {
+      //       totalTime,
+      //       timeSpentForEachQuestion,
+      //       scholarShipTestName,
+      //     });
+      //   } else {
+      //     setRateUsBottomsheet(true);
+      //   }
+      //   allSectionAnswers = [];
+      //   setIsTestSubmitted(true);
+      // } catch (error) {
+      //   setSubmitting(false);
+      //   if (error?.response?.status === 401 || error.code === "invalid_grant") {
+      //     navigation.reset({
+      //       index: 0,
+      //       routes: [{ name: "Login" }],
+      //     });
+      //     AsyncStorage.removeItem("accessToken");
+      //     notifyMessage("Login required");
+      //   } else {
+      //     notifyMessage("Something went wrong while finishing");
+      //   }
+      //   console.log("submitAssessment", error);
+      // }
     }
   };
 
@@ -403,7 +418,6 @@ const Assessment = (props) => {
 
     return content;
   };
-
 
   return (
     <View style={styles.container}>
@@ -1022,7 +1036,7 @@ const Assessment = (props) => {
                   onPress={() =>
                     saveAndNextQuestion("SAVE_AND_NEXT", currentQuestionIndex)
                   }
-                  style={{width:'98%',marginLeft:'2.5%'}}
+                  style={{ width: "98%", marginLeft: "2.5%" }}
                 >
                   <PrimaryGradient
                     styleProp={[
@@ -1034,7 +1048,6 @@ const Assessment = (props) => {
                         backgroundColor: Colors.buttonTextColor,
                         opacity: isCheckAnswerEnabled() ? 1 : 0.5,
                         borderColor: Colors.white,
-                        
                       },
                     ]}
                   >
