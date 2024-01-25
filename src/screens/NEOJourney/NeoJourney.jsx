@@ -7,9 +7,9 @@ import {
   ActivityIndicator,
   TouchableOpacity,
 } from "react-native";
-import React, { useEffect, useRef, useState, } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../hooks";
-import { useNavigation,useFocusEffect } from "@react-navigation/native";
+import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import {
   Circularprogressbar,
   UnitProgressChapterStepper,
@@ -30,6 +30,7 @@ import {
   getMyPurchasedProducts,
 } from "../../services/studentService";
 import { getProductsData } from "../../services/productService";
+import * as Animatable from "react-native-animatable";
 
 const NeoJourney = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -59,14 +60,12 @@ const NeoJourney = () => {
     selectedGoals[0]?.exams[0]?.subjects[0]
   );
 
-
   useFocusEffect(
     React.useCallback(() => {
       getProductsList();
       getChapterList();
     }, [])
   );
-
 
   const handleButtonPress = (subject, index) => {
     setSelectedSubject(subject);
@@ -80,7 +79,6 @@ const NeoJourney = () => {
   const handleButtonClick = (buttonName) => {
     setActiveButton(buttonName);
   };
-
 
   const handleChapterChangePress = (type) => {
     const index = chapListIndex;
@@ -104,14 +102,14 @@ const NeoJourney = () => {
       setmakePaymentBottomSheetVisible(true);
     } else {
       if (selectedTopic?.resumeId) {
-        navigation.navigate('DiagnosTicsAssessment', {
+        navigation.navigate("DiagnosTicsAssessment", {
           subjectId: selectedSubject.subjectId,
           chapterId: selectedTopic.chapterId,
-          unitId:  chapList[chapListIndex].unitId,
-          resumeId:selectedTopic.resumeId ?? "",
+          unitId: chapList[chapListIndex].unitId,
+          resumeId: selectedTopic.resumeId ?? "",
           chapterName: selectedTopic?.displayNames[0]?.name,
         });
-      }else{
+      } else {
         navigation.navigate("NEOJourneyInstructions", {
           topic: selectedTopic?.displayNames[0]?.name,
           estimatedTime: chapList[chapListIndex]?.estimatedDuration,
@@ -551,13 +549,17 @@ const NeoJourney = () => {
                         Layout.justifyContentCenter,
                       ]}
                     >
-                      <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>
+                      <Animatable.Text
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}
+                        animation="lightSpeedIn"
+                        duration={2000}
+                      >
                         {attemptCount === 3 && !isSubscribe
                           ? "Buy Now"
                           : selectedTopic?.resumeId
                           ? "RESUME JOURNEY"
                           : "START YOUR JOURNEY"}
-                      </Text>
+                      </Animatable.Text>
                     </PrimaryGradient>
                   </TouchableOpacity>
                 </View>

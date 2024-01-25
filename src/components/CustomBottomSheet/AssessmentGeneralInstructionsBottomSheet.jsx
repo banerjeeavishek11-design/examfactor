@@ -149,7 +149,7 @@ const AssessmentGeneralInstructions = (props) => {
                           opacity: Opacity.opacity,
                         }}
                       >
-                        Attempted
+                       Answered
                       </Text>
                     </View>
                     <View style={[Layout.row, Layout.alignItemsCenter]}>

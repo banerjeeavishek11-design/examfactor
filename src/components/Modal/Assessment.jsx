@@ -133,10 +133,6 @@ const Assessment = (props) => {
   /// for setsection question index
   useEffect(() => {
     if (assessmentInstruction && assessmentInstruction.length) {
-      console.log(
-        "assessmentInstruction[sectionIndex].questions",
-        assessmentInstruction
-      );
       setSectionQuestions(assessmentInstruction[sectionIndex].questions);
       sectionId = assessmentInstruction[sectionIndex].sectionName;
     }
@@ -408,6 +404,7 @@ const Assessment = (props) => {
     return content;
   };
 
+
   return (
     <View style={styles.container}>
       {isLoading ? (
@@ -509,7 +506,7 @@ const Assessment = (props) => {
             </Text>
           )}
           {assessmentInstruction?.map((ele, i) => (
-            <View key={i}>
+            <View key={ele.sectionName}>
               <View
                 style={[
                   Layout.row,

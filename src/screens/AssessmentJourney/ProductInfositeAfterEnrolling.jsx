@@ -35,9 +35,6 @@ import {
   PrimaryGradient,
 } from "../../components";
 
-
-
-
 const buttons = {
   DIAGNOSTIC: {
     name: "DIAGNOSTIC",
@@ -297,26 +294,27 @@ const ProductInfositeAfterEnrolling = () => {
     }
   }, [filteredAssessmentType]);
 
-  useEffect(() => {
-    if (filterUniqueAssessmentType) {
-      const linkedAssessmentData = filterUniqueAssessmentType.map((val) => {
-        const productDetails = filteredInprogressAssessments
-          .filter((ele) => ele?.assessmentType === val)
-          .map((res) => {
-            return {
-              assessmentId: res.assessmentId,
-              assessmentName: res.assessmentName,
-              totalNoOfQuestions: res.totalNoOfQuestions,
-              totalTime: res.totalTime,
-              subjects: res.subjects,
-              assessmentTimeLineStartDate:res.assessmentTimeLineStartDate
-            };
-          });
+  const linkedAssessmentData = filterUniqueAssessmentType.map((val) => {
+    const productDetails = filteredInprogressAssessments
+      .filter((ele) => ele?.assessmentType === val)
+      .map((res) => {
         return {
-          assessmentType: val,
-          productDetails,
+          assessmentId: res.assessmentId,
+          assessmentName: res.assessmentName,
+          totalNoOfQuestions: res.totalNoOfQuestions,
+          totalTime: res.totalTime,
+          subjects: res.subjects,
+          assessmentTimeLineStartDate: res.assessmentTimeLineStartDate,
         };
       });
+    return {
+      assessmentType: val,
+      productDetails,
+    };
+  });
+
+  useEffect(() => {
+    if (filterUniqueAssessmentType) {
       setAllSubjectLinkedAssessmentData(linkedAssessmentData);
     }
   }, [filterUniqueAssessmentType]);
@@ -716,7 +714,7 @@ const ProductInfositeAfterEnrolling = () => {
                           { color: Colors.white },
                         ]}
                       >
-                        {selectedSubject || "ALL"}
+                        {selectedSubject || "All Subjects"}
                       </Text>
                     </View>
                     <View>

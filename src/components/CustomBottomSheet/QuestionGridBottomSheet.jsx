@@ -527,6 +527,7 @@ const QuestionGridBottmsheet = (props) => {
     assessmentInstruction,
     scholarShipName,
   } = props;
+  // console.log('sectionQustions',sectionQustions)
   const { Layout, Images, Fonts } = useTheme();
 
   // const getQuestionGridDataFromRedux = useSelector(
@@ -785,7 +786,7 @@ const QuestionGridBottmsheet = (props) => {
               </View> */}
 
               {assessmentInstruction?.map((ele, i) => (
-                <View key={i}>
+                <View key={ele.sectionName}>
                   {scholarShipName === "Scholarship Test" ? (
                     <Text
                       style={[
@@ -822,7 +823,7 @@ const QuestionGridBottmsheet = (props) => {
                 {openFrom === "assessment"
                   ? sectionQustions?.map((ele, index) => (
                       <View
-                        key={index}
+                        key={ele.id}
                         style={{
                           flexDirection: "row",
                           marginRight: "2.5%",

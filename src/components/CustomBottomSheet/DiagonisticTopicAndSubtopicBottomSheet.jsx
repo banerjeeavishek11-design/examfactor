@@ -200,7 +200,7 @@ const DiagonisticTopicAndSubtopicBottomSheet = (props) => {
                                 right: 4.5,
                                 marginTop: "6%",
                                 marginBottom:
-                                  i === ele?.subTopics?.length - 1 ? "20%" : 0,
+                                  i === ele?.subTopics?.length - 1 ? "10%" : 0,
                               },
                             ]}
                           >

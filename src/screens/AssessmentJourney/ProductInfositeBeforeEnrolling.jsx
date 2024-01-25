@@ -212,25 +212,26 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     }
   };
 
-  useEffect(() => {
-    if (filterUniqueAssessmentType) {
-      const linkedAssessmentData = filterUniqueAssessmentType.map((val) => {
-        const productDetails = productInfo?.linkedAssessment
-          .filter((ele) => ele?.assessmentType === val)
-          .map((res) => {
-            return {
-              assessmentName: res.assessmentName,
-              totalNoOfQuestions: res.totalNoOfQuestions,
-              totalTime: res.totalTime,
-              subjects: res.subjects,
-              assessmentTimeLineStartDate:res.assessmentTimeLineStartDate
-            };
-          });
+  const linkedAssessmentData = filterUniqueAssessmentType.map((val) => {
+    const productDetails = productInfo?.linkedAssessment
+      .filter((ele) => ele?.assessmentType === val)
+      .map((res) => {
         return {
-          assessmentType: val,
-          productDetails,
+          assessmentName: res.assessmentName,
+          totalNoOfQuestions: res.totalNoOfQuestions,
+          totalTime: res.totalTime,
+          subjects: res.subjects,
+          assessmentTimeLineStartDate:res.assessmentTimeLineStartDate
         };
       });
+    return {
+      assessmentType: val,
+      productDetails,
+    };
+  });
+
+  useEffect(() => {
+    if (filterUniqueAssessmentType) {
       setAllSubjectLinkedAssessmentData(linkedAssessmentData);
     }
   }, [filterUniqueAssessmentType]);
@@ -253,7 +254,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     if (selectedSubject != 'All Subjects') {
       selectedSubject =
         selectedSubject == 'GENERAL TEST' ? 'GT' : selectedSubject;
-      let subjectWiseFilterAssessment = linkedAssessmentData.map((ele) => {
+      let subjectWiseFilterAssessment = linkedAssessmentData?.map((ele) => {
         let assessmentType = ele.assessmentType;
         let productDetails = ele.productDetails.filter((item) => {
           let length = item.subjects[0].split('_').length;
@@ -540,7 +541,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                           { color: Colors.white },
                         ]}
                       >
-                        {selectedSubject || 'ALL'}
+                        {selectedSubject || 'All Subjects'}
                       </Text>
                     </View>
                     <View>

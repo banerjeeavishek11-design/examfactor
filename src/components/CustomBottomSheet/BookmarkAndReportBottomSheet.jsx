@@ -5,21 +5,21 @@ import {
   Modal,
   TouchableOpacity,
   Image,
-} from 'react-native';
-import React, { useState, useEffect } from 'react';
-import { Colors } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { Divider } from 'react-native-paper';
-import { useNavigation } from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import AssessmentGeneralInstructions from './AssessmentGeneralInstructionsBottomSheet';
-import ReportQuestionBottomSheet from './ReportQuestionBottomSheet';
-import { bookmarkIndividualQuestions } from '../../services/bookmarkService';
-import Toast from 'react-native-toast-message';
-import { toastConfig } from '../../utils/toast.config';
+} from "react-native";
+import React, { useState, useEffect } from "react";
+import { Colors } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import FontAwesome from "react-native-vector-icons/FontAwesome";
+import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
+import { Divider } from "react-native-paper";
+import { useNavigation } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import AssessmentGeneralInstructions from "./AssessmentGeneralInstructionsBottomSheet";
+import ReportQuestionBottomSheet from "./ReportQuestionBottomSheet";
+import { bookmarkIndividualQuestions } from "../../services/bookmarkService";
+import Toast from "react-native-toast-message";
+import { toastConfig } from "../../utils/toast.config";
 
 const BookmarkAndReportBottomSheet = (props) => {
   const {
@@ -51,10 +51,11 @@ const BookmarkAndReportBottomSheet = (props) => {
     setbookmarkAndReportBottomSheet(false);
   };
   const [isBookmarked, setIsBookmarked] = useState(false);
+  const [bookmarkQuestionId, setBookmarkQuestionId] = useState();
 
   useEffect(() => {
     const fetchData = async () => {
-      const id = await AsyncStorage.getItem('studentId');
+      const id = await AsyncStorage.getItem("studentId");
       setStudentIdForBookmark(id);
     };
     fetchData();
@@ -62,27 +63,29 @@ const BookmarkAndReportBottomSheet = (props) => {
 
   useEffect(() => {
     if (isBookmarked) {
-      // setIsBookmarked(false);
       Toast.show({
-        type: 'success',
-        text1: '',
-        text2: 'Question Bookmarked',
-        position: 'top',
+        type: "success",
+        text1: "",
+        text2: "Question Bookmarked",
+        position: "top",
       });
     }
   }, [isBookmarked]);
 
   const questionBookmark = async (quesId) => {
-    console.log('quesId', quesId);
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    if (quesId) {
+      setBookmarkQuestionId(quesId);
+      console.log("bookmarkQuestionId", bookmarkQuestionId);
+    }
+    const accessToken = await AsyncStorage.getItem("accessToken");
     await bookmarkIndividualQuestions(accessToken, quesId)
       .then((res) => {
+        console.log("res after bookamrk", res.data);
         setIsBookmarked(true);
-        setbookmarkAndReportBottomSheet(false);
+        // setbookmarkAndReportBottomSheet(false);
         setTimeout(() => {
           setIsBookmarked(false);
-        },1000);
-
+        }, 1000);
       })
       .catch((error) => {
         if (error.code === "invalid_grant") {
@@ -108,7 +111,7 @@ const BookmarkAndReportBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={bookmarkAndReportbottomSheet}
-        animationType='slide'
+        animationType="slide"
         transparent={true}
       >
         <View style={styles.modalContainer}>
@@ -121,16 +124,16 @@ const BookmarkAndReportBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: 'absolute', top: -35, left: '98%' }}
+              style={{ position: "absolute", top: -35, left: "98%" }}
             >
-              <AntDesign name='close' size={24} color='gray' />
+              <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
                 style={styles.slideIndicator}
                 onPress={handleSlideDown}
               >
-                <AntDesign name='minus' size={24} color='#2F2B3A' />
+                <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
             <TouchableOpacity
@@ -141,16 +144,16 @@ const BookmarkAndReportBottomSheet = (props) => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: '8%',
+                  marginTop: "8%",
                 },
               ]}
               onPress={oepnAssessmentInstructionsBottomSheet}
             >
               <View style={[Layout.row, Layout.alignItemsCenter]}>
                 <Image
-                  style={{ width: 20, height: 20, marginRight: '5%' }}
+                  style={{ width: 20, height: 20, marginRight: "5%" }}
                   source={Images.assessment.viewInstructions}
-                  resizeMode={'contain'}
+                  resizeMode={"contain"}
                 />
                 <Text
                   style={[
@@ -171,7 +174,7 @@ const BookmarkAndReportBottomSheet = (props) => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: '3%',
+                  marginTop: "3%",
                 },
               ]}
               onPress={() =>
@@ -182,12 +185,25 @@ const BookmarkAndReportBottomSheet = (props) => {
               }
             >
               <View style={[Layout.row, Layout.alignItemsCenter]}>
-                <FontAwesome
-                  name='bookmark-o'
-                  size={24}
-                  color='white'
-                  style={{ marginRight: '5%' }}
-                />
+                {!bookmarkQuestionId ||
+                !bookmarkQuestionId.questionIds.includes(
+                  questionIdForReportQuestion
+                ) ? (
+                  <FontAwesome
+                    name="bookmark-o"
+                    size={24}
+                    color="white"
+                    style={{ marginRight: "5%" }}
+                  />
+                ) : (
+                  <FontAwesome
+                    name="bookmark"
+                    size={24}
+                    color="white"
+                    style={{ marginRight: "5%" }}
+                  />
+                )}
+
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -207,17 +223,17 @@ const BookmarkAndReportBottomSheet = (props) => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 14,
-                  marginTop: '3%',
+                  marginTop: "3%",
                 },
               ]}
               onPress={openReportQuestionBottomSheet}
             >
               <View style={[Layout.row, Layout.alignItemsCenter]}>
                 <MaterialCommunityIcons
-                  name='block-helper'
+                  name="block-helper"
                   size={24}
-                  color='white'
-                  style={{ marginRight: '5%' }}
+                  color="white"
+                  style={{ marginRight: "5%" }}
                 />
                 <Text
                   style={[
@@ -262,13 +278,13 @@ export default BookmarkAndReportBottomSheet;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
   modalContainer: {
     flex: 1,
-    justifyContent: 'flex-end',
-    backgroundColor: 'rgba(0, 0, 0, 0.9)',
+    justifyContent: "flex-end",
+    backgroundColor: "rgba(0, 0, 0, 0.9)",
   },
   bottomSheetContent: {
     height: 300,
@@ -278,16 +294,16 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: '#2F2B3A',
+    backgroundColor: "#2F2B3A",
     borderRadius: 20,
-    alignSelf: 'center',
+    alignSelf: "center",
     // marginTop: '3%'
   },
   // line: {
@@ -296,12 +312,12 @@ const styles = StyleSheet.create({
   //     marginVertical: 10,
   //   },
   line: {
-    position: 'absolute',
-    top: '70%',
+    position: "absolute",
+    top: "70%",
     left: 18,
     right: 18,
     borderBottomWidth: 1,
-    borderBottomColor: 'white',
+    borderBottomColor: "white",
   },
   // smallBtn: {
   //     height: 32,
@@ -317,6 +333,6 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
-    alignItems: 'center',
+    alignItems: "center",
   },
 });

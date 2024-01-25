@@ -174,6 +174,7 @@ const BookmarkedQuestions = () => {
               .then((res) => {
                 getBookmarkQuestions();
                 console.log(res);
+                setIsLoading(false);
               })
               .catch((error) => {
                 setIsLoading(false);
