@@ -325,47 +325,46 @@ const Assessment = (props) => {
       setIsLoading(true);
       const accessToken = await AsyncStorage.getItem("accessToken");
       allSectionAnswers.push(questionAfterAddProperty);
-      console.log("allSectionAnswers", allSectionAnswers);
       let submitBody = {
         sectionAnswers: allSectionAnswers,
       };
-      // try {
-      //   const res = await assessmentSubmit(
-      //     accessToken,
-      //     getIdFromInstruction,
-      //     submitBody
-      //   );
-      //   setSubmitting(false);
-      //   dispatch(storeAssessmentSubmitData(res.data));
-      //   AsyncStorage.setItem("assessmentSubmitData", JSON.stringify(res.data));
-      //   setFinishAssessmentBottomSheet(false);
-      //   setIsLoading(false);
-      //   if (scholarShipTestName) {
-      //     setRateUsBottomsheet(false);
-      //     navigation.replace("FinishTestSuccess", {
-      //       totalTime,
-      //       timeSpentForEachQuestion,
-      //       scholarShipTestName,
-      //     });
-      //   } else {
-      //     setRateUsBottomsheet(true);
-      //   }
-      //   allSectionAnswers = [];
-      //   setIsTestSubmitted(true);
-      // } catch (error) {
-      //   setSubmitting(false);
-      //   if (error?.response?.status === 401 || error.code === "invalid_grant") {
-      //     navigation.reset({
-      //       index: 0,
-      //       routes: [{ name: "Login" }],
-      //     });
-      //     AsyncStorage.removeItem("accessToken");
-      //     notifyMessage("Login required");
-      //   } else {
-      //     notifyMessage("Something went wrong while finishing");
-      //   }
-      //   console.log("submitAssessment", error);
-      // }
+      try {
+        const res = await assessmentSubmit(
+          accessToken,
+          getIdFromInstruction,
+          submitBody
+        );
+        setSubmitting(false);
+        dispatch(storeAssessmentSubmitData(res.data));
+        AsyncStorage.setItem("assessmentSubmitData", JSON.stringify(res.data));
+        setFinishAssessmentBottomSheet(false);
+        setIsLoading(false);
+        if (scholarShipTestName) {
+          setRateUsBottomsheet(false);
+          navigation.replace("FinishTestSuccess", {
+            totalTime,
+            timeSpentForEachQuestion,
+            scholarShipTestName,
+          });
+        } else {
+          setRateUsBottomsheet(true);
+        }
+        allSectionAnswers = [];
+        setIsTestSubmitted(true);
+      } catch (error) {
+        setSubmitting(false);
+        if (error?.response?.status === 401 || error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while finishing");
+        }
+        console.log("submitAssessment", error);
+      }
     }
   };
 
