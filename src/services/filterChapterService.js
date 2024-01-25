@@ -1,9 +1,9 @@
-import api from "./axios.config";
+import api from './axios.config';
 import {
   chooseYourGoalServive,
   host,
   studentService,
-} from "../environment/Environment";
+} from '../environment/Environment';
 
 // export const getChaptersWithTopics = async (token, subjectId) => {
 //   return await api.get(
@@ -23,11 +23,11 @@ export const getChaptersWithTopics = async (token, subjectId) => {
     `${studentService}/v1/my-bookmark/subject-chapter/${subjectId}`,
     {
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`,
         Host: host,
       },
-      params: { action: "all-chapter" },
+      params: { action: 'all-chapter' },
     }
   );
 };
@@ -38,7 +38,7 @@ export const getbookMarkedQuestionsListAfterSearch = async (
 ) => {
   return await api.get(`${studentService}/v1/my-bookmark`, {
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
       Host: host,
     },
