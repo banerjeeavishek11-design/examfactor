@@ -19,9 +19,9 @@ const ScholarShipTestInstructionScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const { topic, estimatedTime, subjectId, chapterId, unitId, resumeId } =
+  const { topic, minCountDiagnostic,maxCountDiagnostic, subjectId, chapterId, unitId, resumeId } =
     route.params;
-
+console.log('minCountDiagnostic',minCountDiagnostic,maxCountDiagnostic)
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
 
   const handleStart = () => {
@@ -196,7 +196,7 @@ const ScholarShipTestInstructionScreen = () => {
                     { color: Colors.white },
                   ]}
                 >
-                  10-20 minutes
+                  {minCountDiagnostic}-{maxCountDiagnostic} minutes
                 </Text>
               </View>
             </View>

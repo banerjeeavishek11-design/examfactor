@@ -206,7 +206,7 @@ const Instructions = ({ navigation }) => {
                 },
               ]}
             >
-              <ScrollView showsVerticalScrollIndicator={false}>
+              <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom:'10%'}}>
                 <View style={{ marginLeft: '2%' }}>
                   <HTMLView
                     value={assessmentInstruction}

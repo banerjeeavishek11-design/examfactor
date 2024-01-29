@@ -111,7 +111,8 @@ const NeoJourney = () => {
       } else {
         navigation.navigate('NEOJourneyInstructions', {
           topic: selectedTopic?.displayNames[0]?.name,
-          estimatedTime: chapList[chapListIndex]?.estimatedDuration,
+          minCountDiagnostic: selectedTopic?.minCountDiagnostic,
+          maxCountDiagnostic: selectedTopic?.maxCountDiagnostic,
           subjectId: selectedSubject.subjectId,
           chapterId: selectedTopic.chapterId,
           unitId: chapList[chapListIndex].unitId,
@@ -348,6 +349,7 @@ const NeoJourney = () => {
       setSelectedTopic(temp);
     }
   };
+
 
   return (
     <View style={[Layout.container]}>
@@ -625,7 +627,7 @@ const NeoJourney = () => {
                       { color: Colors.textGray },
                     ]}
                   >
-                    10-20 mins per chapter{' '}
+                    {selectedTopic?.minCountDiagnostic}-{selectedTopic?.maxCountDiagnostic} mins per chapter{' '}
                   </Text>
                 </View>
                 <View style={[Layout.row]}>

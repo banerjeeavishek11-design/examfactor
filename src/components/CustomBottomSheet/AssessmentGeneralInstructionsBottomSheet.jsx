@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import {
   View,
   Button,
@@ -13,6 +13,11 @@ import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { ScrollView } from "react-native-gesture-handler";
 import HTMLView from "react-native-htmlview";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  getAssessmentsByAssessmentId,
+  getAssessmentsByAssessmentIdAndProductId,
+} from "../../services/assessmentService";
 
 const AssessmentGeneralInstructions = (props) => {
   const {
@@ -20,22 +25,66 @@ const AssessmentGeneralInstructions = (props) => {
     assessmentGeneralInstrucitionsBottomSheetVisible,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
-
-  const htmlContent = `
-  <span class=\"ui-provider fz b c d e f g h i j k l m n o p q r s t u v w x y z ab ac ae af ag ah ai aj ak\" dir=\"ltr\">Read the instruction carefully before attempting the questions<br>&#10;This assessment consists of 12 questions and 2 sections.<br>&#10;Each of 2 section consists of total of questions respectively.<br>&#10;Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.&#160;<br>&#10;No negative marking.<br>&#10;All questions are of different type.<br>&#10;All answers will be autosaved.</span>
-  `;
+  const [isLoading, setIsLoading] = useState(true);
+  const [assessmentInstruction, setAssessmentInstruction] = useState([]);
 
   const customStyles = {
-    span: {
+    p: {
       // Add your custom styles for the span tag here
       fontSize: 12,
       fontWeight: "400",
       color: "white",
+      marginTop: "2%",
+      textAlign: "left",
+      // marginTop: 0,
     },
+    li: {
+      color: "white",
+    },
+    ul: {
+      color: "white",
+    },
+    ol: {
+      color: "white",
+    },
+    'img[src="https://lh4.googleusercontent.com/OqmT1i0fdOvt0sBMdhW3N6FpI_FRY-4RZSaEycgInNgw-ASoArpxpdHdStkXmHFFOuyEBCJyqd6JqVMaBpmDFO7-CHxvCO24o43HLV8mEH0kujUDnJu4X06MLK056WgWtunCJmPM9EAuPPtNmiTXMKY"]':
+      {
+        maxWidth: 20, // Customize the maximum width
+        height: 20,
+      },
   };
 
   const handleSlideDown = () => {
     setAssessmentGeneralInstrucitionsBottomSheetVisible(false);
+  };
+
+  useEffect(() => {
+    getAssessmentInstructionById();
+  }, []);
+
+  const getAssessmentInstructionById = async () => {
+    let queryParams = {
+      mode: "INSTRUCTION",
+    };
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
+      .then((res) => {
+        setAssessmentInstruction(res.data.instructions);
+        setIsLoading(false);
+      })
+      .catch((error) => {
+        console.log("assessmentInstruction", error);
+        if (error?.response?.status === 401 || error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while fetching instruction");
+        }
+      });
   };
 
   return (
@@ -78,7 +127,7 @@ const AssessmentGeneralInstructions = (props) => {
                 General Instructions
               </Text>
             </View>
-            <ScrollView
+            {/* <ScrollView
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ paddingBottom: "10%" }}
             >
@@ -186,6 +235,18 @@ const AssessmentGeneralInstructions = (props) => {
                     </View>
                   </View>
                 </View>
+              </View>
+            </ScrollView> */}
+
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={{ paddingBottom: "10%" }}
+            >
+              <View style={{ marginLeft: "2%" }}>
+                <HTMLView
+                  value={assessmentInstruction}
+                  stylesheet={customStyles}
+                />
               </View>
             </ScrollView>
           </View>

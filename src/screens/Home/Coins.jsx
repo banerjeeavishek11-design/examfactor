@@ -8,7 +8,7 @@ import {
   Linking,
 } from 'react-native';
 import React, { useState, useEffect } from 'react';
-import { Colors } from '../../theme/Variables';
+import { Colors, Opacity } from '../../theme/Variables';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
@@ -636,7 +636,7 @@ const Coins = () => {
                         style={[
                           Fonts.fontSizeSmall,
                           Fonts.fontWeightSmall,
-                          { color: Colors.white, marginLeft: '3%' },
+                          { color: Colors.white, marginLeft: '3%',opacity:Opacity.opacity },
                         ]}
                       >
                         {ele}
