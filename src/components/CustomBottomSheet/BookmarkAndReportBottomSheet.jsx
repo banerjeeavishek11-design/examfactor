@@ -257,6 +257,7 @@ const BookmarkAndReportBottomSheet = (props) => {
         assessmentGeneralInstrucitionsBottomSheetVisible={
           assessmentGeneralInstrucitionsBottomSheetVisible
         }
+        assessmentId={assessmentId}
       />
       <ReportQuestionBottomSheet
         setOpenQuestionReportBottomSheetVisible={

@@ -6,7 +6,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import DiagonisticTopicAndSubtopicBottomSheet from '../CustomBottomSheet/DiagonisticTopicAndSubtopicBottomSheet';
 import { Colors, Opacity } from '../../theme/Variables';
 
-const ChapterStepper = ({ list, handlePress }) => {
+const ChapterStepper = ({ list, handlePress}) => {
   const { Layout, Images, Fonts } = useTheme();
   const [
     diagonisticTopicAndSubTopicBottomSheetVisible,

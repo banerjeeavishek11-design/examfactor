@@ -18,11 +18,13 @@ import {
   getAssessmentsByAssessmentId,
   getAssessmentsByAssessmentIdAndProductId,
 } from "../../services/assessmentService";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const AssessmentGeneralInstructions = (props) => {
   const {
     setAssessmentGeneralInstrucitionsBottomSheetVisible,
     assessmentGeneralInstrucitionsBottomSheetVisible,
+    assessmentId,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
   const [isLoading, setIsLoading] = useState(true);
@@ -67,7 +69,7 @@ const AssessmentGeneralInstructions = (props) => {
       mode: "INSTRUCTION",
     };
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
+    await getAssessmentsByAssessmentId(accessToken, queryParams,assessmentId)
       .then((res) => {
         setAssessmentInstruction(res.data.instructions);
         setIsLoading(false);
