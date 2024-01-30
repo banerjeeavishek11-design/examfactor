@@ -5,10 +5,10 @@ import {
   StyleSheet,
   Text,
   ActivityIndicator,
-  // TouchableOpacity,
+  TouchableOpacity,
 } from 'react-native';
 import {
-  TouchableOpacity,
+  // TouchableOpacity,
   GestureHandlerRootView,
 } from 'react-native-gesture-handler';
 import { Colors, Opacity } from '../../theme/Variables';

@@ -21,7 +21,6 @@ const ScholarShipTestInstructionScreen = () => {
   const route = useRoute();
   const { topic, minCountDiagnostic,maxCountDiagnostic, subjectId, chapterId, unitId, resumeId } =
     route.params;
-console.log('minCountDiagnostic',minCountDiagnostic,maxCountDiagnostic)
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
 
   const handleStart = () => {

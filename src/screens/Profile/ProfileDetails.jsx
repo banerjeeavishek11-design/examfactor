@@ -79,6 +79,7 @@ const ProfileDetails = () => {
       },
     };
     const response = await launchImageLibrary(options);
+    console.log('response',response)
     if (response && response.assets && response.assets.length > 0) {
       upload(
         response.assets[0].uri,
@@ -100,7 +101,7 @@ const ProfileDetails = () => {
         const response = await fetch(imageUri);
         console.log('image base64', response);
         const blob = await response.blob();
-        console.log('blob size', blob.size);
+        console.log('blob size', blob);
         if (blob.size > MAX_UPLOAD_SIZE) {
           Toast.show({
             type: 'error',
@@ -116,6 +117,7 @@ const ProfileDetails = () => {
           name: fileName,
           type: imageType,
         });
+        console.log('formData',formData)
         const uploadResponse = await uploadProfilePic(accessToken, formData);
         getMyProfileDetails();
         console.log('image uploaded response', uploadResponse);
