@@ -59,7 +59,7 @@ const LandingPractice = () => {
       <View style={[Layout.paddingForFullScreen]}>
         <ScrollView>
           {/* Neo Journey */}
-          <LinearGradient
+          {/* <LinearGradient
             start={{ x: 0.0, y: 0.0 }}
             end={{ x: 1.0, y: 0.0 }}
             colors={["#2F406D", "#22222D"]}
@@ -121,7 +121,7 @@ const LandingPractice = () => {
                     { color: Colors.progresJourneyCardBorderColor },
                   ]}
                 >
-                  {/* Customized for exam due in May'23 */}
+                  Customized for exam due in May'23
                 </Text>
               </View>
             </View>
@@ -169,7 +169,7 @@ const LandingPractice = () => {
               </Text>
               <AntDesign name="arrowright" color={"#27D4FA"} size={20} />
             </TouchableOpacity>
-          </LinearGradient>
+          </LinearGradient> */}
 
           {/* Practice */}
           <LinearGradient

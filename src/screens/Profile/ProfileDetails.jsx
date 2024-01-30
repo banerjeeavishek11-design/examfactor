@@ -91,17 +91,11 @@ const ProfileDetails = () => {
   const MAX_UPLOAD_SIZE = 2 * 1024 * 1024;
   const upload = async (imageUri, fileName, imageType) => {
     try {
-      console.log('imageUri', imageUri);
-      console.log('fileName', fileName);
-      console.log('imageType', imageType);
       const accessToken = await AsyncStorage.getItem('accessToken');
-      // const response = await fetch(imageUri);
       const doesExit = await RNFS.exists(imageUri);
       if (doesExit) {
         const response = await fetch(imageUri);
-        console.log('image base64', response);
         const blob = await response.blob();
-        console.log('blob size', blob);
         if (blob.size > MAX_UPLOAD_SIZE) {
           Toast.show({
             type: 'error',
@@ -117,10 +111,8 @@ const ProfileDetails = () => {
           name: fileName,
           type: imageType,
         });
-        console.log('formData',formData)
         const uploadResponse = await uploadProfilePic(accessToken, formData);
         getMyProfileDetails();
-        console.log('image uploaded response', uploadResponse);
       } else {
         Toast.show({
           type: 'error',
