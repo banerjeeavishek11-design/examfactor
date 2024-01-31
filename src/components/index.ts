@@ -43,6 +43,7 @@ export {default as DiagonisticTopicAndSubtopicBottomSheet} from './CustomBottomS
 export {default as MaximumQuestionAttemptBottomSheet} from './CustomBottomSheet/MaximumQuestionAttemptBottomSheet';
 export {default as DiagnosticChapterCompleteBottomSheet} from './CustomBottomSheet/DiagnosticChapterCompleteBottomSheet';
 export {default as AllSubjectBottomSheet} from './CustomBottomSheet/AllSubjectBottomSheet';
+export {default as RemoveBookmarkQuestionBottomSheet} from './CustomBottomSheet/RemoveBookmarkQuestionBottomSheet';
 export { default as OptionCard } from './OptionCard/OptionCard';
 export { default as ProgressGamify } from './Stepper/ProgressGamify';
 export { default as PrimaryGradient } from './LinearGradient/PrimaryGradient';

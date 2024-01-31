@@ -45,6 +45,7 @@ const SubjectInsights = () => {
   const scrollViewRef = useRef(null);
   const route = useRoute();
   const { subjectId } = route.params;
+  console.log('subjectId',subjectId)
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
@@ -73,9 +74,11 @@ const SubjectInsights = () => {
   useFocusEffect(
     React.useCallback(() => {
       const subject = subjectData.find((sub) => sub.subjectId === subjectId);
+      console.log('subject?.subjectId',subject?.subjectId)
       getBookmarkQuestions(subject?.subjectId);
     }, [subjectId])
   );
+
 
   useEffect(() => {
     const tabPath = `/post-login/HomeTab/SubjectInsights`;
@@ -167,6 +170,7 @@ const SubjectInsights = () => {
     await bookMarkedQuestionsList(accessToken, subjectCode)
       .then((res) => {
         setAllBookmarkedQuestionsDetails(res.data.content);
+        console.log('res.data.content',res.data.content)
         setIsLoading(false);
       })
       .catch((error) => {
@@ -694,7 +698,7 @@ const SubjectInsights = () => {
             </View>
             <CommonButton
               title={`See bookmarked questions (${
-                allBookmarkedQuestionsDetails?.length ?? 0
+                allBookmarkedQuestionsDetails?.length  ?? 0
               })`}
               // subTitle={ele.subTitle}
               icon={<AntDesign name="arrowright" color={"#27D4FA"} size={20} />}

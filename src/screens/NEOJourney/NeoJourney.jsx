@@ -102,14 +102,14 @@ const NeoJourney = () => {
     if (attemptCount === 3 && !isSubscribe) {
       setmakePaymentBottomSheetVisible(true);
     } else {
-      if(selectedTopic.status != "INPROGRESS" && isProgress){
+      if (selectedTopic.status != "INPROGRESS" && isProgress) {
         Toast.show({
           type: "info",
           text1: "",
           text2: "Please complete the started chapter",
           position: "bottom",
         });
-        return
+        return;
       }
       if (selectedTopic?.resumeId) {
         navigation.navigate("DiagnosTicsAssessment", {
@@ -635,16 +635,31 @@ const NeoJourney = () => {
                   >
                     Estimated time:{" "}
                   </Text>
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.textGray },
-                    ]}
-                  >
-                    {selectedTopic?.minCountDiagnostic}-
-                    {selectedTopic?.maxCountDiagnostic} mins per chapter{" "}
-                  </Text>
+
+                  {selectedTopic?.minCountDiagnostic ===
+                    selectedTopic?.maxCountDiagnostic ||
+                  selectedTopic?.minCountDiagnostic === 0 ? (
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,  
+                        Fonts.fontWeightSmall,
+                        { color: Colors.textGray },
+                      ]}
+                    >
+                      {selectedTopic?.maxCountDiagnostic} mins per chapter{" "}
+                    </Text>
+                  ) : (
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.textGray },
+                      ]}
+                    >
+                      {selectedTopic?.minCountDiagnostic}-
+                      {selectedTopic?.maxCountDiagnostic} mins per chapter{" "}
+                    </Text>
+                  )}
                 </View>
                 <View style={[Layout.row]}>
                   <TouchableOpacity

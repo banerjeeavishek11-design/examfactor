@@ -4,8 +4,9 @@ import {
   View,
   Image,
   ActivityIndicator,
-  TouchableOpacity,
+  // TouchableOpacity,
 } from "react-native";
+import {TouchableOpacity} from "react-native-gesture-handler";
 import React, { useEffect, useRef, useState } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -136,8 +137,9 @@ const DiagnosTicsAssessment = () => {
     try {
       const res = await submitNeoJourney(accessToken, pracId, {
         answers: [...ansIds],
-        duration: timeSpent,
+        timeSpent: timeSpent,
       });
+      console.log("res.data",res.data.timeSpent)
       setNextQuestion(res.data.question);
       setSolution(res.data.lastQuestion.solution);
       setStatus(res.data.status);
@@ -151,8 +153,10 @@ const DiagnosTicsAssessment = () => {
         incorrectCount: res.data.incorrectCount,
         reattemptedAllowed: res.data.reattemptedAllowed,
         skippedCount: res.data.skippedCount,
+        chapters:res.data.chapters,
         weak: 10,
         strong: 9,
+        timeSpent:res.data.timeSpent
       });
       if (res.data?.selectedChapterStatus === "COMPLETED") {
         setDiagnosticChapterCompleteBottomSheet(true);

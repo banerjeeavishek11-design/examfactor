@@ -82,7 +82,7 @@ const BookmarkAndReportBottomSheet = (props) => {
       .then((res) => {
         console.log("res after bookamrk", res.data);
         setIsBookmarked(true);
-        // setbookmarkAndReportBottomSheet(false);
+        setbookmarkAndReportBottomSheet(false);
         setTimeout(() => {
           setIsBookmarked(false);
         }, 1000);

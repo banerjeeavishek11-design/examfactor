@@ -20,6 +20,8 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
     ansStats,
   } = props;
 
+console.log('ansStats',ansStats.chapters[0].answered)
+
   const { Layout, Images, Fonts } = useTheme();
 
   const handleSlideDown = () => {
@@ -73,7 +75,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                   { color: "#3DD598" },
                 ]}
               >
-                Yay! You’ve completed a chapter in 15 mins
+                Yay! You’ve completed a chapter in {ansStats?.timeSpent} mins
               </Text>
             </View>
             <View style={{ marginTop: "5%", width: "70%" }}>
@@ -84,7 +86,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                   { color: "#FFAB48" },
                 ]}
               >
-                {ansStats?.weak} weak and {ansStats?.strong} strong areas
+                {ansStats?.chapters[0]?.weakAreaCount} weak and {ansStats?.chapters[0]?.strongAreaCount} strong areas
                 identified. Added to the “Chapter-wise” Journey!
               </Text>
             </View>
@@ -152,7 +154,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                     { color: Colors.white },
                   ]}
                 >
-                  {ansStats?.answered}
+                  {ansStats?.chapters[0]?.answered}
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -181,7 +183,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                     { color: Colors.white },
                   ]}
                 >
-                  {ansStats?.correctCount}
+                 {ansStats?.chapters[0]?.correctCount}
                 </Text>
               </View>
               <Divider style={{ marginTop: "4%" }} />
@@ -210,7 +212,7 @@ const DiagnosticChapterCompleteBottomSheet = (props) => {
                     { color: Colors.white },
                   ]}
                 >
-                  {ansStats?.incorrectCount}
+                   {ansStats?.chapters[0]?.incorrectCount}
                 </Text>
               </View>
             </View>

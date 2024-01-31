@@ -44,10 +44,20 @@ const Solution = () => {
   ] = useState(0);
   const [sectionQustions, setSectionQuestions] = useState();
   const [sectionIndex, setSectionIndex] = useState(0);
-  const [scrollViewHeight, setScrollViewHeight] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [questionSolution, setQuestionsolution] = useState([]);
   const [questionContent, setQuestionContent] = useState([]);
+  const [buttons, setButtons] = useState([
+    { id: 1, text: "All", active: true },
+    { id: 2, text: "Correct", active: false },
+    { id: 3, text: "Incorrect", active: false },
+  ]);
+
+  const viewReportDetails = useSelector(
+    (state) => state.viewReportData.viewReportContainer
+  );
+
+  console.log('viewReportDetails',viewReportDetails)
 
   const mmlOptions = {
     styles: {
@@ -75,57 +85,6 @@ const Solution = () => {
     return () => clearTimeout(loaderTimeout);
   }, []);
 
-  const viewReportDetails = useSelector(
-    (state) => state.viewReportData.viewReportContainer
-  );
-
-  useEffect(() => {
-    if (viewReportDetails?.sections[sectionIndex].answers) {
-      setQuestionsolution(viewReportDetails?.sections[sectionIndex].answers);
-    }
-  }, []);
-
-  // let questionSolution = viewReportDetails?.sections[sectionIndex].answers;
-  // console.log("questionSolution", questionSolution);
-
-  // console.log('viewReportDetails', viewReportDetails);
-
-  const [buttons, setButtons] = useState([
-    { id: 1, text: "All", active: true },
-    { id: 2, text: "Correct", active: false },
-    { id: 3, text: "Incorrect", active: false },
-  ]);
-
-  const handleButtonPress = (id) => {
-    setButtons((prevButtons) =>
-      prevButtons.map((button) => ({
-        ...button,
-        active: button.id === id,
-      }))
-    );
-
-    console.log("questionSolution", questionSolution);
-  };
-
-  const getCurrentQuestionIndex = (i) => {
-    setCurrentQuestionIndexFromSolution(i);
-    setQuestionGridBottomSheet(false);
-  };
-
-  const handleNext = () => {
-    const index = currentQuestionIndexFromSolution;
-    if (index < questionSolution.length - 1) {
-      setCurrentQuestionIndexFromSolution((prev) => prev + 1);
-    }
-  };
-
-  const handlePrev = () => {
-    const index = currentQuestionIndexFromSolution;
-    if (index > 0) {
-      setCurrentQuestionIndexFromSolution((prev) => prev - 1);
-    }
-  };
-
   useEffect(() => {
     if (viewReportDetails.sections[sectionIndex].questions) {
       setQuestionContent(allQuestionsContent());
@@ -134,6 +93,28 @@ const Solution = () => {
     viewReportDetails.sections[sectionIndex].questions,
     currentQuestionIndexFromSolution,
   ]);
+
+  useEffect(() => {
+    if (viewReportDetails?.sections[sectionIndex].answers) {
+      setQuestionsolution(viewReportDetails?.sections[sectionIndex].answers);
+    }
+  }, []);
+
+
+  const handleButtonPress = (id) => {
+    setButtons((prevButtons) =>
+      prevButtons.map((button) => ({
+        ...button,
+        active: button.id === id,
+      }))
+    );
+  };
+
+  const getCurrentQuestionIndex = (i) => {
+    setCurrentQuestionIndexFromSolution(i);
+    setQuestionGridBottomSheet(false);
+  };
+
 
   const allQuestionsContent = () => {
     const qcs = viewReportDetails.sections[sectionIndex].questions
@@ -276,6 +257,20 @@ const Solution = () => {
     return content;
   };
 
+  const handleNext = () => {
+    const index = currentQuestionIndexFromSolution;
+    if (index < questionSolution.length - 1) {
+      setCurrentQuestionIndexFromSolution((prev) => prev + 1);
+    }
+  };
+
+  const handlePrev = () => {
+    const index = currentQuestionIndexFromSolution;
+    if (index > 0) {
+      setCurrentQuestionIndexFromSolution((prev) => prev - 1);
+    }
+  };
+
   const questionsSolutions = allQuestionsSolutions();
 
   return (
@@ -391,7 +386,7 @@ const Solution = () => {
               </TouchableOpacity>
 
               <TouchableOpacity
-                onPress={() => setbookmarkAndReportBottomSheet(true)}
+                // onPress={() => setbookmarkAndReportBottomSheet(true)}
               >
                 <Entypo
                   name="dots-three-vertical"
@@ -439,82 +434,6 @@ const Solution = () => {
                 <Text style={{ color: "white" }}>- 1 marks</Text>
               </View>
             </View>
-
-            {/* <View>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
-                Choose the correct option
-              </Text>
-            </View> */}
-            {/* {viewReportDetails.sections[sectionIndex].questions &&
-            questionContent.length
-              ? questionContent.map((qcon, index) => {
-                  const id =
-                    questionSolution[currentQuestionIndexFromSolution]
-                      .questionId +
-                    "" +
-                    index;
-                  const renderMathMLQuestion = (qcon) => {
-                    if (
-                      qcon.contentType === "TEXT" &&
-                      qcon.data.includes(
-                        '<mfenced open="[" close="]" separators="|"'
-                      )
-                    ) {
-                      const modifiedContent = qcon.data.replace(
-                        '<mfenced open="[" close="]" separators="|"',
-                        '<mfenced open="[" close="]" separators="|" style="border-left: 1px solid gray; border-right: 1px solid gray;"'
-                      );
-                      return (
-                        <MathJax
-                          mathJaxOptions={mmlOptions}
-                          html={`<div>${modifiedContent}</div>`}
-                          style={[mathjaxStyles.mathjaxContainer]}
-                        />
-                      );
-                    } else if (qcon.contentType === "TEXT") {
-                      return (
-                        <MathJax
-                          mathJaxOptions={mmlOptions}
-                          html={`<div>${qcon.data}</div>`}
-                          style={[mathjaxStyles.mathjaxContainer]}
-                        />
-                      );
-                    }
-                    return null;
-                  };
-                  return (
-                    <View
-                      key={id}
-                      onLayout={(event) => handleContentLayout(event)}
-                      pointerEvents="none"
-                    >
-                      {qcon.contentType === "IMAGE" && (
-                        <Image
-                          source={{ uri: qcon.data }}
-                          style={{
-                            width: "100%",
-                            height: 215,
-                            borderRadius: 12,
-                            backgroundColor: "white",
-                            padding: 3,
-                            resizeMode: "contain",
-                          }}
-                        />
-                      )}
-                      {renderMathMLQuestion(qcon)}
-                      {qcon.contentType === "TABLE" && (
-                        <QuestionTable content={qcon.data} />
-                      )}
-                    </View>
-                  );
-                })
-              : null} */}
 
             {viewReportDetails.sections[sectionIndex].questions && (
               <View pointerEvents="none">
@@ -582,11 +501,6 @@ const Solution = () => {
                               },
                             ]}
                           >
-                            {/* <MathJax
-                              mathJaxOptions={mmlOptions}
-                              html={`<div>${item.answerChoiceContents[0].data}</div>`}
-                              style={[mathjaxStyles.mathjaxContainer]}
-                            /> */}
                             {renderOption(item.answerChoiceContents)}
                           </View>
                           <View

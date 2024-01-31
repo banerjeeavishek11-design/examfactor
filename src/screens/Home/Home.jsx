@@ -580,7 +580,7 @@ const Home = ({ route }) => {
             </View>
             <TouchableOpacity onPress={goToSubjectInsightsScreen}>
               <View
-                style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
+                style={[Layout.display, Layout.rowHCenter]}
               >
                 <Text
                   style={[
@@ -592,7 +592,7 @@ const Home = ({ route }) => {
                   SEE DETAILS
                 </Text>
                 <Image
-                  style={{ width: 7, height: 11 }}
+                  style={{ width: 7, height: 11,top:-1 }}
                   source={Images.assessment.seeAllArrow}
                   resizeMode='contain'
                 />

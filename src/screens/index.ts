@@ -15,6 +15,7 @@ export { default as SubjectInsights } from './Home/SubjectInsights';
 export { default as NEOInsights } from './Home/NEOInsights';
 export { default as AssessmentInsights } from './Home/AssessmentInsights';
 export { default as BookmarkedQuestions } from './Home/BookmarkedQuestions';
+export { default as BookmarkedQuestionSolution } from './Home/BookmarkedQuestionSolution';
 export { default as TestimonialScreen } from './Home/TestimonialScreen';
 export { default as BlogsScreen } from './Home/BlogsScreen';
 export { default as LandingAssessment } from './AssessmentJourney/LandingAssesment';

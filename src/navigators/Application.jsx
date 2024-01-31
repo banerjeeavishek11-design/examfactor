@@ -49,6 +49,7 @@ import {
   TestimonialScreen,
   ScholarShipTestInstruction,
   ScholarShipTestResult,
+  BookmarkedQuestionSolution,
 } from '../screens';
 import { useTheme } from '../hooks';
 import MainNavigator from './Main';
@@ -158,6 +159,14 @@ const ApplicationNavigator = (props) => {
           <Stack.Screen
             name='BookmarkedQuestions'
             component={BookmarkedQuestions}
+            options={{
+              drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
+              drawerContentContainerStyle: { paddingVertical: 20 },
+            }}
+          />
+           <Stack.Screen
+            name='BookmarkedQuestionSolution'
+            component={BookmarkedQuestionSolution}
             options={{
               drawerLabelStyle: { fontWeight: 'bold', fontSize: 16 },
               drawerContentContainerStyle: { paddingVertical: 20 },
