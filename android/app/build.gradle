@@ -99,8 +99,8 @@ android {
         applicationId "com.examfactor"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 8
-        versionName "1.0.8"
+        versionCode versionMajor * 10000 + versionMinor * 100 + versionPatch
+        versionName "${versionMajor}.${versionMinor}.${versionPatch}"
         manifestPlaceholders = [appAuthRedirectScheme: 'com.examfactor']
     }
 
