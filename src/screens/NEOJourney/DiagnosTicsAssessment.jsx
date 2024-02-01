@@ -6,7 +6,7 @@ import {
   ActivityIndicator,
   // TouchableOpacity,
 } from "react-native";
-import {TouchableOpacity} from "react-native-gesture-handler";
+import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useEffect, useRef, useState } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -139,7 +139,7 @@ const DiagnosTicsAssessment = () => {
         answers: [...ansIds],
         timeSpent: timeSpent,
       });
-      console.log("res.data",res.data.timeSpent)
+      console.log("res.data", res.data.timeSpent);
       setNextQuestion(res.data.question);
       setSolution(res.data.lastQuestion.solution);
       setStatus(res.data.status);
@@ -153,10 +153,8 @@ const DiagnosTicsAssessment = () => {
         incorrectCount: res.data.incorrectCount,
         reattemptedAllowed: res.data.reattemptedAllowed,
         skippedCount: res.data.skippedCount,
-        chapters:res.data.chapters,
-        weak: 10,
-        strong: 9,
-        timeSpent:res.data.timeSpent
+        chapters: res.data.chapters,
+        timeSpent: res.data.timeSpent,
       });
       if (res.data?.selectedChapterStatus === "COMPLETED") {
         setDiagnosticChapterCompleteBottomSheet(true);
@@ -177,6 +175,8 @@ const DiagnosTicsAssessment = () => {
       }
     }
   };
+
+  console.log("ansStatsdfdfdf", ansStats);
 
   const handleReattempt = async () => {
     setLoading(true);
@@ -682,15 +682,17 @@ const DiagnosTicsAssessment = () => {
         diagnosticsId={pracId}
         chapterId={chapterId}
       />
-      <DiagnosticChapterCompleteBottomSheet
-        setDiagnosticChapterCompleteBottomSheet={
-          setDiagnosticChapterCompleteBottomSheet
-        }
-        diagnosticChapterCompleteBottomSheet={
-          diagnosticChapterCompleteBottomSheet
-        }
-        ansStats={ansStats}
-      />
+      {ansStats?.chapters ? (
+        <DiagnosticChapterCompleteBottomSheet
+          setDiagnosticChapterCompleteBottomSheet={
+            setDiagnosticChapterCompleteBottomSheet
+          }
+          diagnosticChapterCompleteBottomSheet={
+            diagnosticChapterCompleteBottomSheet
+          }
+          ansStats={ansStats}
+        />
+      ) : null}
     </View>
   );
 };
