@@ -387,7 +387,7 @@ const BookmarkedQuestions = () => {
             overScrollMode="never"
           >
             <View>
-              <View
+              {/* <View
                 style={[
                   Layout.rowHCenter,
                   Layout.justifyContentBetween,
@@ -398,7 +398,7 @@ const BookmarkedQuestions = () => {
                   Question {currentQuestionIndex + 1}/
                   {allBookmarkedQuestionsDetails.length}
                 </Text>
-              </View>
+              </View> */}
               <View style={[Layout.row, Layout.justifyContentBetween]}>
                 <View style={{ width: "100%", height: "auto" }}>
                   {allBookmarkedQuestionsDetails &&
