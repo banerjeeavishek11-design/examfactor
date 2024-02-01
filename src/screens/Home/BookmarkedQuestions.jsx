@@ -405,6 +405,7 @@ const BookmarkedQuestions = () => {
                     allBookmarkedQuestionsDetails.map((questions, index) => {
                       const concatenatedData =
                         questions?.question?.questionContents
+                          .filter((ele) => ele.contentType === 'TEXT')
                           .map((ele) => ele.data)
                           .join(' ');
                       return (
@@ -466,11 +467,13 @@ const BookmarkedQuestions = () => {
                           >
                             {questions?.question?.subTopic}
                           </Text>
-                          <MathJax
-                            mathJaxOptions={mmlOptions}
-                            html={`<div>${concatenatedData}</div>`}
-                            style={[mathjaxStyles.mathjaxContainer]}
-                          />
+                          <View pointerEvents='none'>
+                            <MathJax
+                              mathJaxOptions={mmlOptions}
+                              html={`<div>${concatenatedData}</div>`}
+                              style={[mathjaxStyles.mathjaxContainer]}
+                            />
+                          </View>
                           <TouchableOpacity
                             style={[Layout.rowHCenter, { width: '50%' }]}
                             onPress={() =>

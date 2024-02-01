@@ -1,12 +1,12 @@
-import { Image, StyleSheet, Text, View } from "react-native";
-import React, { useEffect, useState } from "react";
-import { useTheme } from "../../hooks";
-import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useNavigation, useRoute } from "@react-navigation/native";
-import { ContentParser, MathJax } from "../../components";
-import FontAwesome from "react-native-vector-icons/FontAwesome";
-import { Divider } from "react-native-paper";
+import { Image, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { useTheme } from '../../hooks';
+import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { ContentParser, MathJax } from '../../components';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import { Divider } from 'react-native-paper';
 
 const BookmarkedQuestionSolution = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -21,25 +21,25 @@ const BookmarkedQuestionSolution = () => {
 
   const mmlOptions = {
     styles: {
-      "#formula": {
-        color: "white",
-        fontFamily: "Poppins-SemiBold",
+      '#formula': {
+        color: 'white',
+        fontFamily: 'Poppins-SemiBold',
         fontSize: 24,
-        textAlign: "center",
+        textAlign: 'center',
       },
     },
-    jax: ["input/MathML"],
+    jax: ['input/MathML'],
   };
   const mathjaxStyles = {
     mathjaxContainer: {
-      backgroundColor: "transparent",
-      fontFamily: "Poppins-SemiBold",
+      backgroundColor: 'transparent',
+      fontFamily: 'Poppins-SemiBold',
     },
   };
 
   useEffect(() => {
     if (questions) {
-      console.log("questions in solution", questions);
+      console.log('questions in solution', questions);
     }
   }, [questions]);
 
@@ -81,7 +81,7 @@ const BookmarkedQuestionSolution = () => {
 
   const renderOption = (optionContent) => {
     const content = optionContent?.map((val) => {
-      if (val?.contentType === "IMAGE") {
+      if (val?.contentType === 'IMAGE') {
         return (
           <Image
             key={val.data}
@@ -89,16 +89,16 @@ const BookmarkedQuestionSolution = () => {
               uri: val.data,
             }}
             style={{
-              width: "90%",
+              width: '90%',
               height: 250,
               borderRadius: 12,
-              backgroundColor: "white",
+              backgroundColor: 'white',
               marginVertical: 10,
-              resizeMode: "contain",
+              resizeMode: 'contain',
             }}
           />
         );
-      } else if (val?.contentType === "TEXT") {
+      } else if (val?.contentType === 'TEXT') {
         return (
           <MathJax
             key={val.data}
@@ -130,7 +130,7 @@ const BookmarkedQuestionSolution = () => {
                 style={[
                   Layout.row,
                   Layout.alignItemsCenter,
-                  { display: "flex" },
+                  { display: 'flex' },
                 ]}
               >
                 <Image
@@ -141,13 +141,13 @@ const BookmarkedQuestionSolution = () => {
                     top: -1,
                   }}
                   source={Images.header.backArrow}
-                  resizeMode={"contain"}
+                  resizeMode={'contain'}
                 />
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: "5%" },
+                    { color: Colors.streakTextColor, marginLeft: '5%' },
                   ]}
                 >
                   Solutions
@@ -199,99 +199,102 @@ const BookmarkedQuestionSolution = () => {
             </View> */}
 
           {questions && (
-            <View pointerEvents="none">
+            <View pointerEvents='none'>
               <ContentParser content={questions.questionContents} />
             </View>
           )}
-
-          {questions &&
-            questions.answerChoices.map((item, index) => {
-              console.log("item option", item);
-              const id = item.id;
-              // viewReportDetails.sections[sectionIndex].questions[
-              //   currentQuestionIndexFromSolution
-              // ].id;
-              return (
-                <View key={index}>
-                  <View>
-                    <View
-                      style={[
-                        styles.SectionStyle,
-                        {
-                          borderColor: item.correct ? "#3DD598" : Colors.white,
-                        },
-                      ]}
-                    >
-                      <View style={[Layout.rowHCenter]}>
-                        <Text
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightLarge,
-                            {
-                              color: Colors.white,
-                              // flex: 1,
-                              marginLeft: "5%",
-                              marginRight: 3,
-                            },
-                          ]}
-                        >
-                          {index === 0
-                            ? "A"
-                            : index === 1
-                            ? "B"
-                            : index === 2
-                            ? "C"
-                            : "D"}
-                        </Text>
-                        <View
-                          style={[
-                            Fonts.fontSizeTiny,
-                            Fonts.fontWeightSmall,
-                            {
-                              color: Colors.white,
-                              flex: 1,
-                              justifyContent: "center",
-                            },
-                          ]}
-                        >
-                          {renderOption(item.answerChoiceContents)}
-                        </View>
-                        <View
-                          style={{
-                            marginRight: "5%",
-                          }}
-                        >
-                          {item.correct ? (
-                            <View
-                              style={{
-                                borderColor: "#3DD598",
-                                borderWidth: 2,
-                                borderRadius: 100,
-                                width: 18,
-                                height: 18,
-                                justifyContent: "center",
-                                alignItems: "center",
-                              }}
-                            >
-                              <FontAwesome
-                                name="check"
-                                size={12}
-                                color="#3DD598"
-                              />
-                            </View>
-                          ) : null}
+          <View style={{ marginTop: 15 }}>
+            {questions &&
+              questions.answerChoices.map((item, index) => {
+                console.log('item option', item);
+                const id = item.id;
+                // viewReportDetails.sections[sectionIndex].questions[
+                //   currentQuestionIndexFromSolution
+                // ].id;
+                return (
+                  <View key={id}>
+                    <View>
+                      <View
+                        style={[
+                          styles.SectionStyle,
+                          {
+                            borderColor: item.correct
+                              ? '#3DD598'
+                              : Colors.white,
+                          },
+                        ]}
+                      >
+                        <View style={[Layout.rowHCenter]}>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              {
+                                color: Colors.white,
+                                // flex: 1,
+                                marginLeft: '5%',
+                                marginRight: 3,
+                              },
+                            ]}
+                          >
+                            {index === 0
+                              ? 'A'
+                              : index === 1
+                              ? 'B'
+                              : index === 2
+                              ? 'C'
+                              : 'D'}
+                          </Text>
+                          <View
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                flex: 1,
+                                justifyContent: 'center',
+                              },
+                            ]}
+                          >
+                            {renderOption(item.answerChoiceContents)}
+                          </View>
+                          <View
+                            style={{
+                              marginRight: '5%',
+                            }}
+                          >
+                            {item.correct ? (
+                              <View
+                                style={{
+                                  borderColor: '#3DD598',
+                                  borderWidth: 2,
+                                  borderRadius: 100,
+                                  width: 18,
+                                  height: 18,
+                                  justifyContent: 'center',
+                                  alignItems: 'center',
+                                }}
+                              >
+                                <FontAwesome
+                                  name='check'
+                                  size={12}
+                                  color='#3DD598'
+                                />
+                              </View>
+                            ) : null}
+                          </View>
                         </View>
                       </View>
                     </View>
+                    {item.correct ? (
+                      <Text style={{ color: '#3DD598', marginBottom: 7 }}>
+                        This is The correct Answer
+                      </Text>
+                    ) : null}
                   </View>
-                  {item.correct ? (
-                    <Text style={{ color: "#3DD598" }}>
-                      This is The correct Answer
-                    </Text>
-                  ) : null}
-                </View>
-              );
-            })}
+                );
+              })}
+          </View>
 
           <Text
             style={[
@@ -299,7 +302,7 @@ const BookmarkedQuestionSolution = () => {
               Fonts.fontWeightLarge,
               {
                 color: Colors.white,
-                marginTop: "5%",
+                marginTop: '5%',
                 opacity: Opacity.opacity,
               },
             ]}
@@ -315,10 +318,10 @@ const BookmarkedQuestionSolution = () => {
               {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
-                marginTop: "3%",
+                marginTop: '3%',
               },
             ]}
-            pointerEvents="none"
+            pointerEvents='none'
           >
             <ContentParser content={questions.solution} />
           </View>
@@ -466,7 +469,6 @@ const BookmarkedQuestionSolution = () => {
                 </Text>
               </View>
             </View> */}
-
         </View>
       </ScrollView>
     </View>
@@ -479,11 +481,11 @@ const styles = StyleSheet.create({
   SectionStyle: {
     borderWidth: 1,
     minHeight: 57,
-    maxHeight: "auto",
+    maxHeight: 'auto',
     flex: 1,
     borderRadius: 10,
     margin: 6,
     marginLeft: 0,
-    justifyContent: "center",
+    justifyContent: 'center',
   },
 });
