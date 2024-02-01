@@ -136,36 +136,38 @@ const BookmarkAndReportBottomSheet = (props) => {
                 <AntDesign name='minus' size={24} color='#2F2B3A' />
               </TouchableOpacity>
             </View>
-            <TouchableOpacity
-              style={[
-                Layout.fullWidth,
-                Layout.paddingForCard,
-                Layout.autoHeight,
-                {
-                  backgroundColor: Colors.CardBackgroundColor,
-                  borderRadius: 14,
-                  marginTop: '8%',
-                },
-              ]}
-              onPress={oepnAssessmentInstructionsBottomSheet}
-            >
-              <View style={[Layout.row, Layout.alignItemsCenter]}>
-                <Image
-                  style={{ width: 20, height: 20, marginRight: '5%' }}
-                  source={Images.assessment.viewInstructions}
-                  resizeMode={'contain'}
-                />
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightRegular,
-                    { color: Colors.white },
-                  ]}
-                >
-                  View instructions
-                </Text>
-              </View>
-            </TouchableOpacity>
+            {type === 'ASSESSMENT' && (
+              <TouchableOpacity
+                style={[
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  Layout.autoHeight,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    borderRadius: 14,
+                    marginTop: '8%',
+                  },
+                ]}
+                onPress={oepnAssessmentInstructionsBottomSheet}
+              >
+                <View style={[Layout.row, Layout.alignItemsCenter]}>
+                  <Image
+                    style={{ width: 20, height: 20, marginRight: '5%' }}
+                    source={Images.assessment.viewInstructions}
+                    resizeMode={'contain'}
+                  />
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightRegular,
+                      { color: Colors.white },
+                    ]}
+                  >
+                    View instructions
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            )}
             <TouchableOpacity
               style={[
                 Layout.fullWidth,

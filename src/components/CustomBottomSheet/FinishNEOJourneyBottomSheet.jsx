@@ -322,7 +322,12 @@ const ReferandearnBottomsheet = (props) => {
                     Layout.alignItemsCenter,
                     Layout.justifyContentBetween,
                     Layout.fullWidth,
-                    { marginVertical: '10%', flex: 1, width: '50%' },
+                    {
+                      marginVertical: '10%',
+                      flex: 1,
+                      width: '100%',
+                      gap: 10,
+                    },
                   ]}
                 >
                   {/* {stats.reattemptedAllowed && (
@@ -359,7 +364,6 @@ const ReferandearnBottomsheet = (props) => {
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightRegular,
                         {
-                          marginLeft: '6%',
                           color: Colors.buttonBackgroundColor,
                         },
                       ]}
@@ -380,7 +384,6 @@ const ReferandearnBottomsheet = (props) => {
                       styles.previousAndNextBtn,
                       {
                         backgroundColor: Colors.buttonBackgroundColor,
-                        marginLeft: 10,
                       },
                     ]}
                     onPress={finishPractice}
@@ -393,7 +396,7 @@ const ReferandearnBottomsheet = (props) => {
                         style={[
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightRegular,
-                          { marginLeft: '6%', color: Colors.black },
+                          { color: Colors.black },
                         ]}
                       >
                         Finish
@@ -464,6 +467,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
+    width: '48%',
   },
   // progresJourneyView: {
   //     marginTop: '8%',
