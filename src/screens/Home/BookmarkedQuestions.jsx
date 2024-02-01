@@ -6,33 +6,33 @@ import {
   Image,
   ActivityIndicator,
   Alert,
-} from "react-native";
-import React, { useState, useEffect } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useRoute, useNavigation } from "@react-navigation/native";
-import FontAwesome from "react-native-vector-icons/FontAwesome";
-import Tripledot from "react-native-vector-icons/Entypo";
-import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+} from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useRoute, useNavigation } from '@react-navigation/native';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import Tripledot from 'react-native-vector-icons/Entypo';
+import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   BookmarkQuestionsFilterBottomsheet,
   MathJax,
   PrimaryGradient,
   ContentParser,
   RemoveBookmarkQuestionBottomSheet,
-} from "../../components";
+} from '../../components';
 import {
   getChaptersWithTopics,
   getbookMarkedQuestionsListAfterSearch,
-} from "../../services/filterChapterService";
+} from '../../services/filterChapterService';
 import {
   bookMarkedQuestionsList,
   removeBookmarksQuestions,
-} from "../../services/bookmarkService";
-import { userActivity } from "../../utils/userActivity";
-import { notifyMessage } from "../../utils/error-toast-API";
-import { colors } from "react-native-elements";
+} from '../../services/bookmarkService';
+import { userActivity } from '../../utils/userActivity';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { colors } from 'react-native-elements';
 
 const BookmarkedQuestions = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -84,24 +84,24 @@ const BookmarkedQuestions = () => {
 
   const mmlOptions = {
     styles: {
-      "#formula": {
-        color: "white",
-        fontFamily: "Poppins-SemiBold",
+      '#formula': {
+        color: 'white',
+        fontFamily: 'Poppins-SemiBold',
         fontSize: 14,
       },
     },
-    jax: ["input/MathML"],
+    jax: ['input/MathML'],
   };
   const mathjaxStyles = {
     mathjaxContainer: {
-      backgroundColor: "transparent",
-      fontFamily: "Poppins-SemiBold",
+      backgroundColor: 'transparent',
+      fontFamily: 'Poppins-SemiBold',
     },
   };
 
   const getBookmarkQuestions = async () => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await bookMarkedQuestionsList(accessToken, selectedSubject.subjectId)
       .then((res) => {
         setAllBookmarkedQuestionsDetails(res.data.content);
@@ -109,26 +109,26 @@ const BookmarkedQuestions = () => {
       })
       .catch((error) => {
         setIsLoading(false);
-        if (error.code === "invalid_grant") {
-          console.log("Bookmark Questions Error", error, error.code);
+        if (error.code === 'invalid_grant') {
+          console.log('Bookmark Questions Error', error, error.code);
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
           notifyMessage(
-            "Something went wrong while fetching Bookmark Questions"
+            'Something went wrong while fetching Bookmark Questions'
           );
         }
-        console.log("errorFromFetchDetails", error);
+        console.log('errorFromFetchDetails', error);
       });
   };
 
   const goToFilterScreen = async () => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     await getChaptersWithTopics(accessToken, subjectIdOfBookmarkSubject)
       .then((res) => {
         setAllChapterWithTopics(res.data);
@@ -137,20 +137,20 @@ const BookmarkedQuestions = () => {
       })
       .catch((error) => {
         setIsLoading(false);
-        if (error.code === "invalid_grant") {
-          console.log("Bookmark Questions Error", error, error.code);
+        if (error.code === 'invalid_grant') {
+          console.log('Bookmark Questions Error', error, error.code);
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
           notifyMessage(
-            "Something went wrong while fetching Filtered Chapters"
+            'Something went wrong while fetching Filtered Chapters'
           );
         }
-        console.log("errorFromFetchDetails", error);
+        console.log('errorFromFetchDetails', error);
       });
   };
 
@@ -161,7 +161,7 @@ const BookmarkedQuestions = () => {
 
   const getBookmarkQuestionsAfterFilter = async () => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     let queryParams = {
       page: 0,
       size: 5,
@@ -171,29 +171,30 @@ const BookmarkedQuestions = () => {
         .map((chapter, index) =>
           index === 0 ? chapter : `chapterKey=${chapter}`
         )
-        .join("&"),
+        .join('&'),
     };
     getbookMarkedQuestionsListAfterSearch(accessToken, queryParams)
       .then((res) => {
+        setAllBookmarkedQuestionsDetails(res.data.content);
         setBookmarkQuestionsFilterBottomsheetVisible(false);
         setIsLoading(false);
       })
       .catch((error) => {
         setIsLoading(false);
-        if (error.code === "invalid_grant") {
-          console.log("Bookmark Questions Error", error, error.code);
+        if (error.code === 'invalid_grant') {
+          console.log('Bookmark Questions Error', error, error.code);
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
           notifyMessage(
-            "Something went wrong while fetching Bookmark Questions"
+            'Something went wrong while fetching Bookmark Questions'
           );
         }
-        console.log("errorFromFetchDetailsfefdfdfd", error);
+        console.log('errorFromFetchDetailsfefdfdfd', error);
       });
   };
 
@@ -208,19 +209,19 @@ const BookmarkedQuestions = () => {
     if (!qcs) return [];
 
     let questionparts = [];
-    let currentQc = "";
+    let currentQc = '';
 
     for (const qc of qcs) {
-      if (qc.startPosition === "NEW_LINE") {
+      if (qc.startPosition === 'NEW_LINE') {
         if (currentQc.trim()) {
           questionparts.push(currentQc.trim());
         }
-        currentQc = "";
+        currentQc = '';
       }
 
-      if (qc.contentType === "TEXT") {
+      if (qc.contentType === 'TEXT') {
         currentQc += ` ${qc.data}`;
-      } else if (qc.contentType === "IMAGE") {
+      } else if (qc.contentType === 'IMAGE') {
         currentQc = qc.data;
       }
     }
@@ -238,19 +239,19 @@ const BookmarkedQuestions = () => {
     if (!qcs) return [];
 
     let questionparts = [];
-    let currentQc = "";
+    let currentQc = '';
 
     for (const qc of qcs) {
-      if (qc.startPosition === "NEW_LINE") {
+      if (qc.startPosition === 'NEW_LINE') {
         if (currentQc.trim()) {
           questionparts.push(currentQc.trim());
         }
-        currentQc = "";
+        currentQc = '';
       }
 
-      if (qc.contentType === "TEXT") {
+      if (qc.contentType === 'TEXT') {
         currentQc += ` ${qc.data}`;
-      } else if (qc.contentType === "IMAGE") {
+      } else if (qc.contentType === 'IMAGE') {
         currentQc = qc.data;
       }
     }
@@ -273,7 +274,7 @@ const BookmarkedQuestions = () => {
   };
 
   const goToSolutionScreen = (questions) => {
-    navigation.navigate("BookmarkedQuestionSolution", { questions: questions });
+    navigation.navigate('BookmarkedQuestionSolution', { questions: questions });
   };
 
   const questionContent = allQuestionsContent();
@@ -297,7 +298,7 @@ const BookmarkedQuestions = () => {
         >
           <TouchableOpacity onPress={() => navigation.goBack()}>
             <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
+              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
             >
               <Image
                 style={{
@@ -307,14 +308,14 @@ const BookmarkedQuestions = () => {
                   top: -1,
                 }}
                 source={Images.header.backArrow}
-                resizeMode={"contain"}
+                resizeMode={'contain'}
               />
               <View>
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
-                    { color: Colors.streakTextColor, marginLeft: "2%" },
+                    { color: Colors.streakTextColor, marginLeft: '2%' },
                   ]}
                 >
                   Bookmarked Questions
@@ -322,15 +323,17 @@ const BookmarkedQuestions = () => {
               </View>
             </View>
           </TouchableOpacity>
-          <TouchableOpacity onPress={goToFilterScreen}>
-            <FontAwesome name="sliders" color={"#fff"} size={20} />
-          </TouchableOpacity>
+          {allBookmarkedQuestionsDetails?.length === 0 ? null : (
+            <TouchableOpacity onPress={goToFilterScreen}>
+              <FontAwesome name='sliders' color={'#fff'} size={20} />
+            </TouchableOpacity>
+          )}
         </View>
         <Text
           style={[
             Fonts.fontSizeExtraSmall,
             Fonts.fontWeightLarge,
-            { color: Colors.streakTextColor, marginLeft: "1%" },
+            { color: Colors.streakTextColor, marginLeft: '1%' },
           ]}
         >
           ({selectedSubject.subject})
@@ -339,7 +342,7 @@ const BookmarkedQuestions = () => {
       {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size="large"
+            size='large'
             color={Colors.buttonBackgroundColor}
           />
         </View>
@@ -357,23 +360,23 @@ const BookmarkedQuestions = () => {
           </Text>
         </View>
       ) : (
-        <View style={{ flex: 1, justifyContent: "space-between" }}>
+        <View style={{ flex: 1, justifyContent: 'space-between' }}>
           <ScrollView
             contentContainerStyle={[
               Layout.paddingForFullScreen,
-              { paddingBottom: "15%" },
+              { paddingBottom: '15%' },
             ]}
-            overScrollMode="never"
+            overScrollMode='never'
           >
             <View style={[Layout.row, Layout.justifyContentBetween]}>
-              <View style={{ width: "100%", height: "auto" }}>
+              <View style={{ width: '100%', height: 'auto' }}>
                 {allBookmarkedQuestionsDetails &&
                   allBookmarkedQuestionsDetails.map((questions, index) => {
                     const concatenatedData =
                       questions?.question?.questionContents
-                        .filter((ele) => ele.contentType === "TEXT")
+                        .filter((ele) => ele.contentType === 'TEXT')
                         .map((ele) => ele.data)
-                        .join(" ");
+                        .join(' ');
                     return (
                       <View
                         key={questions.questionId}
@@ -384,7 +387,7 @@ const BookmarkedQuestions = () => {
                           {
                             backgroundColor: Colors.bottomTabBackgroundColor,
                             borderRadius: 16,
-                            marginTop: "2%",
+                            marginTop: '2%',
                           },
                         ]}
                       >
@@ -392,7 +395,7 @@ const BookmarkedQuestions = () => {
                           style={[
                             Layout.row,
                             Layout.justifyContentBetween,
-                            { width: "100%" },
+                            { width: '100%' },
                           ]}
                         >
                           <View>
@@ -413,8 +416,8 @@ const BookmarkedQuestions = () => {
                             }
                           >
                             <Tripledot
-                              name="dots-three-vertical"
-                              color={"#FFFFFF"}
+                              name='dots-three-vertical'
+                              color={'#FFFFFF'}
                               size={20}
                             />
                           </TouchableOpacity>
@@ -426,13 +429,13 @@ const BookmarkedQuestions = () => {
                             {
                               color: Colors.white,
                               left: 7,
-                              fontFamily: "Poppins-Italic",
+                              fontFamily: 'Poppins-Italic',
                             },
                           ]}
                         >
                           {questions?.question?.subTopic}
                         </Text>
-                        <View pointerEvents="none">
+                        <View pointerEvents='none'>
                           <MathJax
                             mathJaxOptions={mmlOptions}
                             html={`<div>${concatenatedData}</div>`}
@@ -440,7 +443,7 @@ const BookmarkedQuestions = () => {
                           />
                         </View>
                         <TouchableOpacity
-                          style={[Layout.rowHCenter, { width: "50%" }]}
+                          style={[Layout.rowHCenter, { width: '50%' }]}
                           onPress={() =>
                             goToSolutionScreen(questions?.question)
                           }
@@ -455,7 +458,7 @@ const BookmarkedQuestions = () => {
                             View Solution
                           </Text>
                           <Tripledot
-                            name="chevron-small-right"
+                            name='chevron-small-right'
                             color={Colors.buttonBorderColor}
                             size={22}
                           />
@@ -500,21 +503,21 @@ export default BookmarkedQuestions;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    width: "100%",
+    width: '100%',
     backgroundColor: Colors.screenBackgroundColor,
     // padding: '4%'
   },
   loader: {
-    height: "80%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    height: '80%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   header: {
     height: 50,
-    backgroundColor: "lightblue",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: 'lightblue',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 
   contentText: {
@@ -522,12 +525,12 @@ const styles = StyleSheet.create({
   },
 
   SectionStyle: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
     borderWidth: 1,
-    width: "100%",
-    height: "auto",
+    width: '100%',
+    height: 'auto',
     minHeight: 50,
     borderRadius: 10,
     margin: 6,
@@ -538,8 +541,8 @@ const styles = StyleSheet.create({
     margin: 5,
     height: 25,
     width: 25,
-    resizeMode: "stretch",
-    alignItems: "center",
+    resizeMode: 'stretch',
+    alignItems: 'center',
   },
   // button: {
   //     backgroundColor: '#F26D0C',
@@ -548,8 +551,8 @@ const styles = StyleSheet.create({
   //     left: '10%'
   // },
   touchablebutton: {
-    alignItems: "center",
-    backgroundColor: "#DDDDDD",
+    alignItems: 'center',
+    backgroundColor: '#DDDDDD',
     padding: 10,
     // fontFamily
     // fontSize
@@ -561,17 +564,17 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     paddingLeft: 25,
     paddingRight: 25,
-    alignItems: "center",
+    alignItems: 'center',
   },
   previousAndNextBtn: {
-    width: "49%",
+    width: '49%',
     height: 48,
     borderRadius: 9,
     // margin: 5,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   clickedButton: {
-    backgroundColor: "red", // Change the background color for clicked button
+    backgroundColor: 'red', // Change the background color for clicked button
   },
 });
