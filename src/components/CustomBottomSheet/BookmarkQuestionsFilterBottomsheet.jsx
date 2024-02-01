@@ -30,12 +30,12 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
   const { Layout, Images, Fonts } = useTheme();
   const [selectedItem, setSelectedItem] = useState([]);
 
+
   const handleSlideDown = () => {
     setBookmarkQuestionsFilterBottomsheetVisible(false);
   };
 
   const handleToggle = (chapterCode, topicCode) => {
-    console.log('topic', chapterCode, topicCode);
     if (selectedItem.includes(topicCode)) {
       setSelectedItem((prev) => prev.filter((e) => e !== topicCode));
       setChapTopicList((prev) =>
@@ -46,6 +46,7 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
       setChapTopicList((prev) => [...prev, `${chapterCode}:${topicCode}`]);
     }
   };
+
 
   const handleSearch = async () => {
     getBookmarkQuestionsAfterFilter();
