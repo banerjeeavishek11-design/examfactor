@@ -22,13 +22,13 @@ const BookmarkQuestionsFilterBottomsheet = (props) => {
     setBookmarkQuestionsFilterBottomsheetVisible,
     bookmarkQuestionsFilterBottomsheetVisible,
     allChapterWithTopics,
-    selectedSubject,
     getBookmarkQuestionsAfterFilter,
     setChapTopicList,
-    chapTopicList,
+    setSelectedItem,
+    selectedItem
   } = props;
   const { Layout, Images, Fonts } = useTheme();
-  const [selectedItem, setSelectedItem] = useState([]);
+
 
 
   const handleSlideDown = () => {

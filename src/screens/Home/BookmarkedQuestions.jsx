@@ -61,6 +61,7 @@ const BookmarkedQuestions = () => {
     openRemoveBookmarkQuestionBottomSheet,
     setOpenRemoveBookmarkQuestionBottomSheet,
   ] = useState(false);
+  const [selectedItem, setSelectedItem] = useState([]);
 
   useEffect(() => {}, [chapTopicList]);
 
@@ -501,6 +502,8 @@ const BookmarkedQuestions = () => {
             getBookmarkQuestionsAfterFilter={getBookmarkQuestionsAfterFilter}
             setChapTopicList={setChapTopicList}
             chapTopicList={chapTopicList}
+            setSelectedItem={setSelectedItem}
+            selectedItem={selectedItem}
           />
           <RemoveBookmarkQuestionBottomSheet
             setOpenRemoveBookmarkQuestionBottomSheet={
