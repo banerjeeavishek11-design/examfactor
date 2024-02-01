@@ -156,48 +156,6 @@ const BookmarkedQuestionSolution = () => {
             </TouchableOpacity>
           </View>
 
-          {/* <View
-              style={[
-                Layout.row,
-                Layout.justifyContentBetween,
-                Layout.alignItemsCenter,
-                { marginTop: "5%" },
-              ]}
-            >
-              <TouchableOpacity
-                onPress={() => setQuestionGridBottomSheet(true)}
-              >
-                <View style={[Layout.row]}>
-                  <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightRegular,
-                      { color: "#27D4FA" },
-                    ]}
-                  >
-                    Question {currentQuestionIndexFromSolution + 1}/
-                    {viewReportDetails?.sections[sectionIndex].questions.length}
-                  </Text>
-                  <FontAwesome
-                    name="angle-down"
-                    color={"#27D4FA"}
-                    size={20}
-                    style={{ marginLeft: "3%", top: "-1%" }}
-                  />
-                </View>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                // onPress={() => setbookmarkAndReportBottomSheet(true)}
-              >
-                <Entypo
-                  name="dots-three-vertical"
-                  color={"#FFFFFF"}
-                  size={20}
-                />
-              </TouchableOpacity>
-            </View> */}
-
           {questions && (
             <View pointerEvents='none'>
               <ContentParser content={questions.questionContents} />
@@ -206,11 +164,7 @@ const BookmarkedQuestionSolution = () => {
           <View style={{ marginTop: 15 }}>
             {questions &&
               questions.answerChoices.map((item, index) => {
-                console.log('item option', item);
                 const id = item.id;
-                // viewReportDetails.sections[sectionIndex].questions[
-                //   currentQuestionIndexFromSolution
-                // ].id;
                 return (
                   <View key={id}>
                     <View>
@@ -231,7 +185,6 @@ const BookmarkedQuestionSolution = () => {
                               Fonts.fontWeightLarge,
                               {
                                 color: Colors.white,
-                                // flex: 1,
                                 marginLeft: '5%',
                                 marginRight: 3,
                               },
