@@ -19,8 +19,15 @@ const ScholarShipTestInstructionScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
-  const { topic, minCountDiagnostic,maxCountDiagnostic, subjectId, chapterId, unitId, resumeId } =
-    route.params;
+  const {
+    topic,
+    minCountDiagnostic,
+    maxCountDiagnostic,
+    subjectId,
+    chapterId,
+    unitId,
+    resumeId,
+  } = route.params;
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
 
   const handleStart = () => {
