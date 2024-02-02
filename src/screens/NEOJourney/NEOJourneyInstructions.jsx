@@ -4,16 +4,16 @@ import {
   View,
   // TouchableOpacity,
   Image,
-} from 'react-native';
-import React, { useState } from 'react';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { useNavigation } from '@react-navigation/native';
-import { useRoute } from '@react-navigation/native';
-import { useSelector } from 'react-redux';
-import { ScrollView } from 'react-native-gesture-handler';
-import { HeaderCoin } from '../../components';
+} from "react-native";
+import React, { useState } from "react";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { useNavigation } from "@react-navigation/native";
+import { useRoute } from "@react-navigation/native";
+import { useSelector } from "react-redux";
+import { ScrollView } from "react-native-gesture-handler";
+import { HeaderCoin } from "../../components";
 
 const ScholarShipTestInstructionScreen = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -31,7 +31,7 @@ const ScholarShipTestInstructionScreen = () => {
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
 
   const handleStart = () => {
-    navigation.replace('DiagnosTicsAssessment', {
+    navigation.replace("DiagnosTicsAssessment", {
       subjectId: subjectId,
       chapterId: chapterId,
       unitId: unitId,
@@ -89,7 +89,7 @@ const ScholarShipTestInstructionScreen = () => {
         >
           <TouchableOpacity onPress={() => navigation.goBack()}>
             <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
+              style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
             >
               <Image
                 style={{
@@ -99,13 +99,13 @@ const ScholarShipTestInstructionScreen = () => {
                   tintColor: Colors.streakTextColor,
                 }}
                 source={Images.header.backArrow}
-                resizeMode={'contain'}
+                resizeMode={"contain"}
               />
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
                   Fonts.fontWeightLarge,
-                  { color: Colors.streakTextColor, marginLeft: '6%' },
+                  { color: Colors.streakTextColor, marginLeft: "6%" },
                 ]}
               >
                 Back
@@ -121,15 +121,15 @@ const ScholarShipTestInstructionScreen = () => {
           <View>
             <Image
               style={{
-                width: '100%',
+                width: "100%",
                 height: 300,
-                top: '3%',
+                top: "3%",
               }}
               source={Images.scholarShipTest.scholarshipInstruction}
-              resizeMode={'contain'}
+              resizeMode={"contain"}
             />
           </View>
-          <View style={{ marginTop: '5%' }}>
+          <View style={{ marginTop: "5%" }}>
             <Text
               style={[
                 Fonts.fontSizeRegular,
@@ -162,8 +162,8 @@ const ScholarShipTestInstructionScreen = () => {
               {
                 backgroundColor: Colors.CardBackgroundColor,
                 borderRadius: 14,
-                top: '1%',
-                height: 'auto',
+                top: "1%",
+                height: "auto",
               },
             ]}
           >
@@ -176,16 +176,16 @@ const ScholarShipTestInstructionScreen = () => {
             >
               Read the instruction carefully before attempting the questions.
             </Text>
-            <View style={[Layout.rowHCenter, { marginTop: '2%' }]}>
+            <View style={[Layout.rowHCenter, { marginTop: "2%" }]}>
               <Image
                 style={{
                   width: 48,
                   height: 48,
                 }}
                 source={Images.scholarShipTest.estimitedTime}
-                resizeMode={'contain'}
+                resizeMode={"contain"}
               />
-              <View style={{ left: '30%' }}>
+              <View style={{ left: "30%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -195,7 +195,7 @@ const ScholarShipTestInstructionScreen = () => {
                 >
                   Estimated Time
                 </Text>
-                <Text
+                {/* <Text
                   style={[
                     Fonts.fontSizeRegular,
                     Fonts.fontWeightSmall,
@@ -203,20 +203,42 @@ const ScholarShipTestInstructionScreen = () => {
                   ]}
                 >
                   {minCountDiagnostic}-{maxCountDiagnostic} minutes
-                </Text>
+                </Text> */}
+                {minCountDiagnostic === maxCountDiagnostic ||
+                minCountDiagnostic === 0 ? (
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.textGray },
+                    ]}
+                  >
+                    {maxCountDiagnostic} mins per chapter{" "}
+                  </Text>
+                ) : (
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.textGray },
+                    ]}
+                  >
+                    {minCountDiagnostic}-{maxCountDiagnostic} mins per chapter{" "}
+                  </Text>
+                )}
               </View>
             </View>
 
-            <View style={[Layout.rowHCenter, { marginTop: '5%' }]}>
+            <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
               <Image
                 style={{
                   width: 48,
                   height: 48,
                 }}
                 source={Images.scholarShipTest.type}
-                resizeMode={'contain'}
+                resizeMode={"contain"}
               />
-              <View style={{ left: '30%' }}>
+              <View style={{ left: "30%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -239,17 +261,17 @@ const ScholarShipTestInstructionScreen = () => {
               </View>
             </View>
 
-            <View style={[Layout.rowHCenter, { marginTop: '5%' }]}>
+            <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
               <Image
                 style={{
                   width: 48,
                   height: 48,
-                  bottom: '4%',
+                  bottom: "4%",
                 }}
                 source={Images.scholarShipTest.description}
-                resizeMode={'contain'}
+                resizeMode={"contain"}
               />
-              <View style={{ left: '20%' }}>
+              <View style={{ left: "20%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -259,7 +281,7 @@ const ScholarShipTestInstructionScreen = () => {
                 >
                   Description
                 </Text>
-                <View style={{ width: '90%', marginTop: '2%' }}>
+                <View style={{ width: "90%", marginTop: "2%" }}>
                   <Text
                     style={[
                       Fonts.fontSizeRegular,
@@ -310,24 +332,24 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.screenBackgroundColor,
   },
   loader: {
-    minHeight: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   scrollViewContent: {
     flexGrow: 1,
-    paddingBottom: '40%',
+    paddingBottom: "40%",
   },
   enrollBtn: {
-    width: '100%',
+    width: "100%",
     height: 48,
     borderRadius: 10,
   },
   footerContainer: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 0,
-    width: '100%',
+    width: "100%",
     backgroundColor: Colors.screenBackgroundColor,
     // paddingBottom: 3,
   },
