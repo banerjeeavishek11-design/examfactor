@@ -1,6 +1,6 @@
 # USAGE bash ./release.sh <new.version.number>
 
-if [ $# < 2 ]
+if [ $# -lt 2 ]
 then
    echo "Usage:"
    echo "\tsh release.sh <Version-No> <platform: dev | uat | prod>"
@@ -15,6 +15,7 @@ then
     exit
 fi
 echo "Updating package version.. to $1. Done"
+
 
 
 CAN_BUILD_ANDROID=0
@@ -44,31 +45,31 @@ fi
 
 # ANDROID RELEASE BUILD
 
-if [ $CAN_BUILD_ANDROID != 0 ]
-then
-    read -p "Do you want a ANDROID build? [Y/N] " -n 1 -r
-    echo    # (optional) move to a new line
-    if [[ $REPLY =~ ^[Yy]$ ]]
-    then
-        cd android
-        ./gradlew clean
-        if [ $? != 0 ]
-        then
-            exit
-        fi
-        ./gradlew assembleRelease
-        if [ $? != 0 ]
-        then
-            exit
-        fi
-        mkdir -p ~/Desktop/release-$1
-        cp app/build/outputs/apk/release/*.apk ~/Desktop/release-$1/
-        cd ..
-        PLATFORM=' ANDROID '
-    fi
-else
-    echo "Versioning is done. Please run android build manually."    
-fi
+#if [ $CAN_BUILD_ANDROID != 0 ]
+#then
+#    read -p "You are using Mac OS. Do you want a ANDROID build? [Y/N] " -n 1 -r
+#    echo    # (optional) move to a new line
+#    if [[ $REPLY =~ ^[Yy]$ ]]
+#    then
+#        cd android
+#        ./gradlew clean
+#        if [ $? != 0 ]
+#        then
+#            exit
+#        fi
+#        ./gradlew assembleRelease
+#        if [ $? != 0 ]
+#        then
+#            exit
+#        fi
+#        mkdir -p ~/Desktop/release-$1
+#        cp app/build/outputs/apk/release/*.apk ~/Desktop/release-$1/
+#        cd ..
+#        PLATFORM=' ANDROID '
+#    fi
+#else
+#    echo "Versioning is done. Please run android build manually."    
+#fi
 
 #IOS VERSION INCREASE
 read -p "Do you want a IOS verson? [Y/N] " -n 1 -r

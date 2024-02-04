@@ -352,3 +352,7 @@ google-services.json
 Pods/
 
 # End of https://www.toptal.com/developers/gitignore/api/node,react,reactnative
+env.current.json
+env.dev.json
+env.prod.json
+env.uat.json

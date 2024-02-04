@@ -8,6 +8,9 @@ import "./translations";
 import Toast from "react-native-toast-message";
 import { toastConfig } from "./utils/toast.config";
 import { decode, encode } from "base-64";
+import env from './env'
+
+console.log(env)
 
 if (!global.btoa) {
   global.btoa = encode;
