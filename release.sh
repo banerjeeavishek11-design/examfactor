@@ -1,17 +1,21 @@
 # USAGE bash ./release.sh <new.version.number>
 
-if [ $# == 0 ]
+if [ $# < 2 ]
 then
    echo "Usage:"
-   echo "\tsh release.sh <Version-No>"
+   echo "\tsh release.sh <Version-No> <platform: dev | uat | prod>"
    exit
 fi
 
+echo "Updating package version.. to $1"
 yarn version --new-version $1 --no-git-tag-version
 if [ $? != 0 ]
 then
-   exit
+    echo "Updating package version.. to $1. Failed."
+    exit
 fi
+echo "Updating package version.. to $1. Done"
+
 
 CAN_BUILD_ANDROID=0
 
@@ -74,7 +78,9 @@ then
     sh ./version-ios.sh
     if [ $? == 0 ]
     then
-        echo "IOS versioning DONE!"
+        echo "IOS versioning.. Done."
+    else
+        echo "IOS versioning.. Failed."
     fi
     PLATFORM="$PLATFORM IOS"
 fi    
@@ -83,7 +89,7 @@ echo "Tagging in git ..."
 git tag $1 -m "changelog:$2 | $PLATFORM"
 if [ $? != 0 ]
 then
-    echo "Cannot git tag!!"
+echo "Tagging in git.. Failed."
     exit
 fi
-echo "Tagging in git ... Done."
+echo "Tagging in git.. Done."
