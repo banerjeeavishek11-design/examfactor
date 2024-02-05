@@ -152,7 +152,7 @@ const Coins = () => {
                   </Text>
                 </View>
               </TouchableOpacity>
-              <Text
+              {/* <Text
                 style={[
                   Fonts.fontWeightTiny,
                   Fonts.fontWeightLarge,
@@ -160,7 +160,7 @@ const Coins = () => {
                 ]}
               >
                 SHARE
-              </Text>
+              </Text> */}
             </View>
           </View>
           <ScrollView>
