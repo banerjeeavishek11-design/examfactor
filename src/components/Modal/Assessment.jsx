@@ -124,7 +124,7 @@ const Assessment = (props) => {
       route.params.assessmentDetails.assessment.assessmentSections
     ) {
       setAssessmentInstruction(
-        route.params.assessmentDetails.assessment.assessmentSections
+        route.params.assessmentDetails?.assessment?.assessmentSections
       );
       setIsLoading(false);
     }
@@ -134,13 +134,14 @@ const Assessment = (props) => {
   /// for setsection question index
   useEffect(() => {
     if (assessmentInstruction && assessmentInstruction.length) {
-      setSectionQuestions(assessmentInstruction[sectionIndex].questions);
+      setSectionQuestions(assessmentInstruction[sectionIndex]?.questions);
       sectionId = assessmentInstruction[sectionIndex].sectionName;
     }
+    console.log("assessmentInstruction",assessmentInstruction)
   }, [assessmentInstruction]);
 
   useEffect(() => {
-    if (sectionIndex < assessmentInstruction.length) {
+    if (sectionIndex < assessmentInstruction.length && assessmentInstruction[sectionIndex]?.questions) {
       setSectionQuestions(assessmentInstruction[sectionIndex].questions);
       let allSectionsQuestionsAfterAddProperty = assessmentInstruction[
         sectionIndex
@@ -328,6 +329,7 @@ const Assessment = (props) => {
       let submitBody = {
         sectionAnswers: allSectionAnswers,
       };
+      console.log('submitBody',submitBody)
       try {
         const res = await assessmentSubmit(
           accessToken,
@@ -362,6 +364,7 @@ const Assessment = (props) => {
           notifyMessage("Login required");
         } else {
           notifyMessage("Something went wrong while finishing");
+          navigation.goBack()
         }
         console.log("submitAssessment", error);
       }
