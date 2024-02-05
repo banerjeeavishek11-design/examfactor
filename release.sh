@@ -1,9 +1,9 @@
 # USAGE bash ./release.sh <new.version.number>
 
-if [ $# -lt 2 ]
+if [ $# -lt 1 ]
 then
    echo "Usage:"
-   echo "\tsh release.sh <Version-No> <platform: dev | uat | prod>"
+   echo "\tsh release.sh <Version-No>"
    exit
 fi
 
