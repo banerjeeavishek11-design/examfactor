@@ -27,14 +27,9 @@ const AssessmentGeneralInstructions = (props) => {
     assessmentId,
   } = props;
 
-  const htmlContent = `
-  <span class=\"ui-provider fz b c d e f g h i j k l m n o p q r s t u v w x y z ab ac ae af ag ah ai aj ak\" dir=\"ltr\">Read the instruction carefully before attempting the questions<br>&#10;This assessment consists of 12 questions and 2 sections.<br>&#10;Each of 2 section consists of total of questions respectively.<br>&#10;Your clock will be set at the server. The countdown timer at the top right corner of screen will display the remaining time available for you to complete the examination.&#160;<br>&#10;No negative marking.<br>&#10;All questions are of different type.<br>&#10;All answers will be autosaved.</span>
-  `;
-
-
   const { Layout, Images, Fonts } = useTheme();
   const [isLoading, setIsLoading] = useState(true);
-  const [assessmentInstruction, setAssessmentInstruction] = useState([]);
+  const [assessmentInstruction, setAssessmentInstruction] = useState('');
 
   const customStyles = {
     p: {
@@ -94,7 +89,7 @@ const AssessmentGeneralInstructions = (props) => {
       });
   };
 
-  
+  // console.log("assessmentInstruction",assessmentInstruction)
 
   return (
     <View style={styles.container}>
@@ -136,7 +131,7 @@ const AssessmentGeneralInstructions = (props) => {
                 General Instructions
               </Text>
             </View>
-            <ScrollView
+            {/* <ScrollView
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ paddingBottom: "10%" }}
             >
@@ -245,19 +240,19 @@ const AssessmentGeneralInstructions = (props) => {
                   </View>
                 </View>
               </View>
-            </ScrollView>
+            </ScrollView> */}
 
             {/* <ScrollView
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ paddingBottom: "10%" }}
-            >
+            > */}
               <View style={{ marginLeft: "2%" }}>
                 <HTMLView
                   value={assessmentInstruction}
                   stylesheet={customStyles}
                 />
               </View>
-            </ScrollView> */}
+            {/* </ScrollView> */}
           </View>
         </View>
       </Modal>
