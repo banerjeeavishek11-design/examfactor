@@ -41,7 +41,6 @@ const FinishTestSuccess = () => {
     (state) => state.assessmentSubmitData.getAssessmentSubmitData
   );
 
-  console.log("getSubmittedData", getSubmittedData);
 
   const goToReportScreen = async () => {
     if (totalTime && timeSpentForEachQuestion && !scholarShipTestName) {
@@ -50,7 +49,10 @@ const FinishTestSuccess = () => {
         timeSpentForEachQuestion,
       });
     } else {
-      navigation.navigate("ScholarShipTestResult", { scholarShipTestName });
+      navigation.navigate("ScholarShipTestResult", {
+        scholarShipTestName,
+        assessmentIdFromScholarshipResult: getSubmittedData?.assessmentId,
+      });
     }
   };
 
@@ -131,7 +133,7 @@ const FinishTestSuccess = () => {
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightSmall,
-                  { color: Colors.white,opacity:Opacity.opacity },
+                  { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
                 Answered
@@ -160,7 +162,7 @@ const FinishTestSuccess = () => {
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightSmall,
-                  { color: Colors.white,opacity:Opacity.opacity },
+                  { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
                 Correct
@@ -189,7 +191,7 @@ const FinishTestSuccess = () => {
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightSmall,
-                  { color: Colors.white,opacity:Opacity.opacity },
+                  { color: Colors.white, opacity: Opacity.opacity },
                 ]}
               >
                 Incorrect

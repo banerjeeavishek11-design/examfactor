@@ -826,6 +826,7 @@ const Assessment = (props) => {
           setSubmittedManually={setSubmittedManually}
           setSubmitting={setSubmitting}
           submitting={submitting}
+          scholarShipTestName={scholarShipTestName}
         />
         <ExperienceBottomSheet
           setRateUsBottomsheet={setRateUsBottomsheet}
