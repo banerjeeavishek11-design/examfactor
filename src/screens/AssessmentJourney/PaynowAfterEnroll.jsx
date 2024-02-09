@@ -24,6 +24,7 @@ import {
 import { notifyMessage } from "../../utils/error-toast-API";
 import { HeaderCoin } from "../../components";
 
+
 const PaynowAfterEnroll = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -153,9 +154,9 @@ const PaynowAfterEnroll = () => {
         id: item.id,
         quantity: 1,
       }));
-    console.log("selectedCoupon", selectedCoupon);
     const orderDetails = {
       couponId: selectedCoupon?.id ? selectedCoupon.id : "",
+      redeemCoin: usedCoin,
       orderItems: [
         {
           type: "PRODUCT",
@@ -164,15 +165,14 @@ const PaynowAfterEnroll = () => {
         },
         ...(selectedAddOn ?? []),
       ],
-      paymentGateway: "CCAVENUE",
-      redeemCoin: usedCoin,
-      redirectUrl: "examfactor://PaymentCompleted",
+      paymentGateway: "RAZORPAY",
+      // paymentGateway: "CCAVENUE",
+      // redirectUrl: "examfactor://PaymentCompleted",
     };
-    // console.log("saveOrdersAfterPay", orderDetails);
     await saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
         // savePurchasedProductAfterPay(accessToken, res.data.id);
-        console.log("savePurchasedProductAfterPay", res.data);
+        console.log("savePurchasedProductAfterPay", res.data.orderId);
         navigation.navigate("PaymentGateway", {
           payment: res.data,
         });
@@ -195,6 +195,7 @@ const PaynowAfterEnroll = () => {
   const savePurchasedProductAfterPay = async (token, orderId) => {
     await savePurchaseProduct(token, orderId)
       .then((response) => {
+        console.log()
         navigation.navigate("ProductInfositeAfterEnroll", { productId });
       })
       .catch((error) => {

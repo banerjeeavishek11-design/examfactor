@@ -13,7 +13,7 @@ import { Divider } from 'react-native-paper';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { PrimaryGradient } from '../../components';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { paymentStatus } from '../../services/orderService';
+import { paymentStatus, savePurchaseProduct } from '../../services/orderService';
 import { notifyMessage } from '../../utils/error-toast-API';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import WebEngage from 'react-native-webengage';
@@ -24,12 +24,12 @@ export default function PaymentCompleted() {
   const { Layout, Images, Fonts } = useTheme();
   const [isLoading, setIsLoading] = useState(false);
   const navigation = useNavigation();
-  const { orderId } = useRoute().params;
+  const { orderId,transactionId,orderStatus } = useRoute().params;
   const [order, setOrder] = useState(null);
 
   useEffect(() => {
-    console.log('orderId', orderId);
-    checkPaymentStatus();
+    console.log('orderId from completed screen', orderId,transactionId,orderStatus);
+    savePurchasedProductAfterPay()
   }, []);
 
   useEffect(() => {
@@ -42,6 +42,30 @@ export default function PaymentCompleted() {
       });
     }
   }, [order]);
+
+
+  const savePurchasedProductAfterPay = async (token) => {
+    let requiredBody={
+      transactionId:transactionId,
+      orderStatus:orderStatus
+    }
+    await savePurchaseProduct(token, orderId,requiredBody)
+      .then((response) => {
+        console.log('response',response)
+        checkPaymentStatus();
+        // navigation.navigate("ProductInfositeAfterEnroll", { productId });
+      })
+      .catch((error) => {
+        console.log("savePurchasedProductAfterPay", error);
+        if (error?.response?.status === 401) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+        }
+      });
+  };
 
   const checkPaymentStatus = async () => {
     const accessToken = await AsyncStorage.getItem('accessToken');

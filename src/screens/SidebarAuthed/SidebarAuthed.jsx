@@ -514,9 +514,9 @@ const SidebarUnAuthed = (props) => {
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightLarge,
-                      { color: Colors.homeScreenSmallBtnText },
+                      { color: Colors.homeScreenSmallBtnText,top:1},
                     ]}
-                  >
+                  > 
                     BUY NOW
                   </Text>
                 </PrimaryGradient>
@@ -559,7 +559,7 @@ const SidebarUnAuthed = (props) => {
                 source={Images.header.coin}
                 resizeMode={"contain"}
               />
-              <View style={{ width: "90%" }}>
+              <View style={{ width: "93%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -598,7 +598,7 @@ const SidebarUnAuthed = (props) => {
                       style={[
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightLarge,
-                        { color: Colors.homeScreenSmallBtnText },
+                        { color: Colors.homeScreenSmallBtnText,top:1 },
                       ]}
                     >
                       REDEEM
@@ -1272,8 +1272,8 @@ const styles = StyleSheet.create({
   },
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
-    padding: 10,
-    paddingTop: 11,
+    justifyContent:'center',
+    height:32,
     borderRadius: 9,
     alignItems: "center",
   },

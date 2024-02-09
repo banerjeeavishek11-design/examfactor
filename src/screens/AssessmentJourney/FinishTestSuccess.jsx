@@ -241,7 +241,7 @@ const FinishTestSuccess = () => {
                 <View
                   style={[
                     Layout.alignItemsCenter,
-                    { width: "70%", marginTop: "1%" },
+                    { width: "70%",},
                   ]}
                 >
                   <Text

@@ -11,10 +11,10 @@ export const saveOrdersAfterPay = async (token, orderDetails) => {
   });
 };
 
-export const savePurchaseProduct = async (token, orderId) => {
+export const savePurchaseProduct = async (token, orderId,requiredBody) => {
+  console.log('orderId,requiredBody from order service',orderId,requiredBody)
   return await api.patch(
-    `${orderService}/v1/orders/${orderId}`,
-    { transactionId: "985632147" },
+    `${orderService}/v1/orders/${orderId}`,requiredBody,
     {
       params: { action: "confirmation" },
       headers: {

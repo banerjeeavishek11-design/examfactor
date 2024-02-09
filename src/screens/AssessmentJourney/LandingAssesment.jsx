@@ -281,7 +281,7 @@ const LandingAssesment = () => {
                       styles.button,
                       {
                         borderColor: Colors.buttonBorderColor,
-                        borderWidth: ele.isChecked == true ? 1 : 0,
+                        borderWidth: ele.isChecked == true ? 2 : 0,
                       },
                     ]}
                     onPress={() => {
@@ -778,7 +778,7 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   button: {
-    height: 42,
+    height: 45,
     borderRadius: 12,
     backgroundColor: Colors.CardBackgroundColor,
     paddingLeft: 22,
@@ -788,8 +788,6 @@ const styles = StyleSheet.create({
     margin: 6,
     marginRight: 1,
     marginTop: 0,
-    borderWidth: 1,
-    borderColor: Colors.CardBackgroundColor,
   },
   activeButton: {
     color: Colors.buttonBorderColor,
