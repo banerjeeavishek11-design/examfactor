@@ -58,5 +58,6 @@ export { default as CoinEarnModal } from './coinEarn/CoinEarnModal';
 export { default as ContentParser } from './ContentParser/ContentParser';
 export { default as QuestionTable } from './Table/QuestionTable';
 export { default as ReportRevewBottomSheet } from './CustomBottomSheet/ReportReviewBottomSheet';
+export { default as ShareYourAchivementsBottomSheet } from './CustomBottomSheet/ShareYourAchivementBottomSheet';
 export { default as RadioButton } from './RadioButton/RadioButton';
 export { default as HeaderCoin } from './HeaderCoin/HeaderCoin';

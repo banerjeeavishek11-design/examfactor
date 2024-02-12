@@ -43,6 +43,8 @@ export default function ({}: ThemeVariables) {
       coninreceived: require('./assets/images/coinincrease.png'),
       coinexpenditure: require('./assets/images/coindecrease.png'),
       coinIcon: require('./assets/images/coinIcon.png'),
+      verticalLine:require('./assets/images/verticalline.png'),
+      coinShareStar:require('./assets/images/coinsharestar.png')
     },
     assessment: {
       seeAllArrow: require('./assets/images/seeallarrow.png'),
