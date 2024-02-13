@@ -398,7 +398,7 @@ const LandingReport = () => {
                           >
                             <Text
                               style={[
-                                Fonts.fontSizeRegular,
+                                Fonts.fontSizeTiny,
                                 Fonts.fontWeightLarge,
                                 { color: Colors.buttonBorderColor },
                               ]}

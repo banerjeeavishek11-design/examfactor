@@ -82,6 +82,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
     return temp;
   };
 
+
   return (
     <View>
       {loader ? (
@@ -96,41 +97,6 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
           <ActivityIndicator />
         </View>
       ) : (
-        // <View>
-        //   <Carousel
-        //     layoutCardOffset={9}
-        //     ref={isCarousel}
-        //     data={subjectData}
-        //     renderItem={({ item }) => <SubjectPreparednessCard item={item} />}
-        //     sliderWidth={SLIDER_WIDTH}
-        //     itemWidth={ITEM_WIDTH}
-        //     onSnapToItem={(index) => setSelectedIndex(index)}
-        //     useScrollView={true}
-        //   />
-        //   <Pagination
-        //     dotsLength={subjectData.length}
-        //     activeDotIndex={selectedIndex}
-        //     carouselRef={isCarousel}
-        //     containerStyle={{ top: "-5%" }}
-        //     dotStyle={{
-        //       width: 20,
-        //       height: 10,
-        //       borderRadius: 5,
-        //       backgroundColor: "#FFFFFF",
-        //       marginHorizontal: -8,
-        //     }}
-        //     inactiveDotStyle={{
-        //       width: 12,
-        //       height: 12,
-        //       borderRadius: 10,
-        //       backgroundColor: "gray",
-        //       marginHorizontal: -8,
-        //     }}
-        //     inactiveDotOpacity={0.4}
-        //     inactiveDotScale={0.6}
-        //     tappableDots={true}
-        //   />
-        // </View>
         <View style={styles.container}>
           <FlatList
             data={subjectData}

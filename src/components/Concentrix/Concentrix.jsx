@@ -86,7 +86,7 @@ const ArcComponent = (props) => {
               // stroke="orange"
               // strokeWidth={8}
               stroke={
-                scorePercentage >= 0 && scorePercentage <= 33.5 
+                scorePercentage >= 0 && scorePercentage <= 33.5
                   ? "#F26D0C"
                   : scorePercentage > 33.5 && scorePercentage <= 66.5
                   ? "#FDD649"
@@ -114,8 +114,8 @@ const ArcComponent = (props) => {
                 fontFamily: "Poppins-Bold",
               }}
             >
-              {scorePercentage}/
-              <Text
+              {scorePercentage}%
+              {/* <Text
                 style={[
                   {
                     fontSize: 12,
@@ -125,7 +125,7 @@ const ArcComponent = (props) => {
                 ]}
               >
                 100
-              </Text>
+              </Text> */}
             </Text>
           ) : (
             <Text
@@ -141,7 +141,7 @@ const ArcComponent = (props) => {
               0
             </Text>
           )}
-          <Text
+          {/* <Text
             style={{
               color: "white",
               textAlign: "center",
@@ -152,8 +152,8 @@ const ArcComponent = (props) => {
             }}
           >
             Achievable Score
-          </Text>
-          <Text
+          </Text> */}
+          {/* <Text
             style={[
               {
                 color: "white",
@@ -167,6 +167,21 @@ const ArcComponent = (props) => {
             ]}
           >
             based on chapters covered till date
+          </Text> */}
+          <Text
+            style={[
+              {
+                color: "white",
+                textAlign: "center",
+                width: "55%",
+                fontSize: 10,
+                fontWeight: 400,
+                fontFamily: "Poppins-Regular",
+                opacity: 0.5,
+              },
+            ]}
+          >
+            Average percentage of all given mocks
           </Text>
         </View>
       </Svg>
