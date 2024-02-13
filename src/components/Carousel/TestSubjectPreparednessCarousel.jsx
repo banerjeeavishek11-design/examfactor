@@ -81,7 +81,6 @@ import {
       return temp;
     };
   
-    // console.log("subjectData",subjectData)
 
     return (
       <View>

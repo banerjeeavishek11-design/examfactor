@@ -79,38 +79,39 @@ const LandingReport = () => {
       }
     }
   }
-  const questionStatus = {
-    correct: innerObjectOutsideLoop?.correctCount,
-    incorrect: innerObjectOutsideLoop?.incorrectCount,
-    unAttemptedCount: innerObjectOutsideLoop?.unAttemptedCount,
-  };
-  const totalQuestions = Object.values(questionStatus).reduce(
-    (sum, value) => sum + value,
-    0
-  );
 
-  const values = Object.values(questionStatus).map(
-    (value) => (value / totalQuestions) * 100
-  );
+  const renderSegments = (correct, incorrect, unAttemptedCount) => {
+    const questionStatus = {
+      correct: correct,
+      incorrect: incorrect,
+      unAttemptedCount: unAttemptedCount,
+    };
 
-  const colors = ["#3DD598", "#FF575F", "#FFC542", "#3D3D4B"];
+    const totalQuestions = Object.values(questionStatus).reduce(
+      (sum, value) => sum + value,
+      0
+    );
+    const values = Object.values(questionStatus).map(
+      (value) => (value / totalQuestions) * 100
+    );
 
-  // Calculate total value for all segments
-  const totalValue = values.reduce((sum, value) => sum + value, 0.01);
+    const colors = ["#3DD598", "#FF575F", "#FFC542", "#3D3D4B"];
 
-  // Calculate angles for each segment
-  const angles = values.map((value) => (value / totalValue) * Math.PI * 2);
+    // Calculate total value for all segments
+    const totalValue = values.reduce((sum, value) => sum + value, 0.01);
 
-  // Calculate cumulative angles for each segment
-  const cumulativeAngles = angles.reduce((acc, angle) => {
-    if (acc.length === 0) {
-      return [angle];
-    }
-    const lastAngle = acc[acc.length - 1];
-    return [...acc, lastAngle + angle];
-  }, []);
+    // Calculate angles for each segment
+    const angles = values.map((value) => (value / totalValue) * Math.PI * 2);
 
-  const renderSegments = () => {
+    // Calculate cumulative angles for each segment
+    const cumulativeAngles = angles.reduce((acc, angle) => {
+      if (acc.length === 0) {
+        return [angle];
+      }
+      const lastAngle = acc[acc.length - 1];
+      return [...acc, lastAngle + angle];
+    }, []);
+
     const centerX = 100; // X-coordinate of the center of the circle
     const centerY = 100; // Y-coordinate of the center of the circle
     const radius = 80; // Radius of the circle
@@ -147,6 +148,7 @@ const LandingReport = () => {
       );
     });
   };
+
   const goToReportScreen = (sessionId, assessmentId) => {
     if (sessionId) {
       navigation.navigate("ReportScreen", {
@@ -168,7 +170,10 @@ const LandingReport = () => {
       </View>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator size="large"  color={Colors.buttonBackgroundColor} />
+          <ActivityIndicator
+            size="large"
+            color={Colors.buttonBackgroundColor}
+          />
         </View>
       ) : (
         <ScrollView
@@ -251,7 +256,11 @@ const LandingReport = () => {
                       >
                         <View style={{ right: 25 }}>
                           <Svg width={200} height={200}>
-                            {renderSegments()}
+                            {renderSegments(
+                              item?.correctCount,
+                              item?.incorrectCount,
+                              item?.unAttemptedCount
+                            )}
                             <View>
                               <Text
                                 x={70}
