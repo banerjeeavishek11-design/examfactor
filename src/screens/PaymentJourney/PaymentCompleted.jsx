@@ -5,18 +5,22 @@ import {
   StyleSheet,
   Text,
   View,
-} from 'react-native';
-import React, { useState, useEffect } from 'react';
-import { Colors, Opacity } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { Divider } from 'react-native-paper';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import { PrimaryGradient } from '../../components';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import { paymentStatus, savePurchaseProduct } from '../../services/orderService';
-import { notifyMessage } from '../../utils/error-toast-API';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import WebEngage from 'react-native-webengage';
+} from "react-native";
+import React, { useState, useEffect } from "react";
+import { Colors, Opacity } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { Divider } from "react-native-paper";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import { PrimaryGradient } from "../../components";
+import { useNavigation, useRoute } from "@react-navigation/native";
+import {
+  paymentStatus,
+  retryPaymentByOrderId,
+  savePurchaseProduct,
+} from "../../services/orderService";
+import { notifyMessage } from "../../utils/error-toast-API";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import WebEngage from "react-native-webengage";
 
 var webengage = new WebEngage();
 
@@ -24,17 +28,26 @@ export default function PaymentCompleted() {
   const { Layout, Images, Fonts } = useTheme();
   const [isLoading, setIsLoading] = useState(false);
   const navigation = useNavigation();
-  const { orderId,transactionId,orderStatus } = useRoute().params;
+  const { orderId, transactionId, orderStatus } = useRoute().params;
   const [order, setOrder] = useState(null);
 
   useEffect(() => {
-    console.log('orderId from completed screen', orderId,transactionId,orderStatus);
-    savePurchasedProductAfterPay()
+    console.log(
+      "orderId from completed screen",
+      orderId,
+      transactionId,
+      orderStatus
+    );
+    if (orderStatus == "coin-success" || orderStatus == "zero-order") {
+      checkPaymentStatus();
+    } else {
+      savePurchasedProductAfterPay();
+    }
   }, []);
 
   useEffect(() => {
     if (order) {
-      webengage.track('buy_now', {
+      webengage.track("buy_now", {
         dollar_spent: order.totalPrice,
         coupon_discount: order.couponDiscount,
         coins: order.redeemCoin,
@@ -43,17 +56,15 @@ export default function PaymentCompleted() {
     }
   }, [order]);
 
-
   const savePurchasedProductAfterPay = async (token) => {
-    let requiredBody={
-      transactionId:transactionId,
-      orderStatus:orderStatus
-    }
-    await savePurchaseProduct(token, orderId,requiredBody)
+    let requiredBody = {
+      transactionId: transactionId,
+      orderStatus: orderStatus,
+    };
+    await savePurchaseProduct(token, orderId, requiredBody)
       .then((response) => {
-        console.log('response',response)
+        console.log("response", response.data);
         checkPaymentStatus();
-        // navigation.navigate("ProductInfositeAfterEnroll", { productId });
       })
       .catch((error) => {
         console.log("savePurchasedProductAfterPay", error);
@@ -68,32 +79,60 @@ export default function PaymentCompleted() {
   };
 
   const checkPaymentStatus = async () => {
-    const accessToken = await AsyncStorage.getItem('accessToken');
+    const accessToken = await AsyncStorage.getItem("accessToken");
     setIsLoading(true);
     try {
       const res = await paymentStatus(accessToken, orderId);
-      console.log('payment status', res.data);
+      console.log("payment status", res.data);
       setOrder(res.data);
       setIsLoading(false);
     } catch (error) {
-      console.log('payment status', error);
-      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+      console.log("payment status", error);
+      if (error?.response?.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Login' }],
+          routes: [{ name: "Login" }],
         });
-        AsyncStorage.removeItem('accessToken');
-        notifyMessage('Login required');
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
       } else {
-        notifyMessage('Something went wrong while fetching payment status');
+        notifyMessage("Something went wrong while fetching payment status");
       }
     }
   };
 
   const formatDate = (inputDate) => {
-    const options = { year: 'numeric', month: 'short', day: 'numeric' };
+    const options = { year: "numeric", month: "short", day: "numeric" };
     const date = new Date(inputDate);
-    return date.toLocaleDateString('en-US', options);
+    return date.toLocaleDateString("en-US", options);
+  };
+
+  const retryPayment = async (orderId) => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    try {
+      let response = await retryPaymentByOrderId(accessToken,orderId);
+      console.log('response from retry payment',response.data?.status)
+      if(response.data?.status === "success"){
+        navigation.navigate('PaymentGateway', {
+          payment: response.data,
+        });
+      }else{
+        alert(`${response.data?.message}`);
+      }
+     
+    } catch (error) {
+      console.log("error from retry payment", error);
+      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
+      } else {
+        notifyMessage("Something went wrong while fetching payment status");
+      }
+    }
   };
 
   return (
@@ -101,7 +140,7 @@ export default function PaymentCompleted() {
       {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size='large'
+            size="large"
             color={Colors.buttonBackgroundColor}
           />
         </View>
@@ -110,18 +149,18 @@ export default function PaymentCompleted() {
           {order && order.paymentStatus && (
             <View style={[Layout.paddingForFullScreen, { flex: 1 }]}>
               <View style={[Layout.alignItemsCenter]}>
-                {order.paymentStatus === 'FAILED' ||
-                order.paymentStatus === 'ABORTED' ? (
+                {order.paymentStatus === "FAILED" ||
+                order.paymentStatus === "ABORTED" ? (
                   <Image
-                    style={[{ width: 80, height: 80, marginTop: '20%' }]}
+                    style={[{ width: 80, height: 80, marginTop: "20%" }]}
                     source={Images.payment.paymentFailed}
-                    resizeMode={'contain'}
+                    resizeMode={"contain"}
                   />
                 ) : (
                   <Image
-                    style={[{ width: 80, height: 80, marginTop: '20%' }]}
+                    style={[{ width: 80, height: 80, marginTop: "20%" }]}
                     source={Images.assessment.finishTestTick}
-                    resizeMode={'contain'}
+                    resizeMode={"contain"}
                   />
                 )}
               </View>
@@ -129,7 +168,7 @@ export default function PaymentCompleted() {
                 <View
                   style={[
                     Layout.alignItemsCenter,
-                    { width: '60%', marginTop: '5%' },
+                    { width: "60%", marginTop: "5%" },
                   ]}
                 >
                   <Text
@@ -140,21 +179,21 @@ export default function PaymentCompleted() {
                       { color: Colors.white },
                     ]}
                   >
-                    {order.paymentStatus === 'FAILED' ||
-                    order.paymentStatus === 'ABORTED'
-                      ? 'Payment Failure!'
-                      : 'Payment successful!'}
+                    {order.paymentStatus === "FAILED" ||
+                    order.paymentStatus === "ABORTED"
+                      ? "Payment Failure!"
+                      : "Payment successful!"}
                   </Text>
                 </View>
                 <View style={[Layout.alignItemsCenter]}>
                   <View
                     style={[
                       Layout.alignItemsCenter,
-                      { width: '70%', marginTop: 10 },
+                      { width: "70%", marginTop: 10 },
                     ]}
                   >
-                    {order.paymentStatus === 'FAILED' ||
-                    order.paymentStatus === 'ABORTED' ? (
+                    {order.paymentStatus === "FAILED" ||
+                    order.paymentStatus === "ABORTED" ? (
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -180,8 +219,8 @@ export default function PaymentCompleted() {
                   </View>
                 </View>
               </View>
-              {order.paymentStatus === 'FAILED' ||
-              order.paymentStatus === 'ABORTED' ? (
+              {order.paymentStatus === "FAILED" ||
+              order.paymentStatus === "ABORTED" ? (
                 <>
                   <View
                     style={[
@@ -329,10 +368,31 @@ export default function PaymentCompleted() {
                   </View>
                 </View>
               )}
-              <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+
+              {order?.paymentStatus === "FAILED" && (
+                <View style={{ flex: 3, justifyContent: "flex-end" }}>
+                  <View style={[Layout.fullWidth]}>
+                    <TouchableOpacity onPress={() => retryPayment(order?.id)}>
+                      <PrimaryGradient styleProp={[styles.previousAndNextBtn]}>
+                        <Text
+                          style={[
+                            Fonts.fontSizeExtraSmall,
+                            Fonts.fontWeightRegular,
+                            { color: Colors.homeScreenSmallBtnText },
+                          ]}
+                        >
+                          Retry Payment
+                        </Text>
+                      </PrimaryGradient>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              )}
+
+              <View style={{ flex: 1, justifyContent: "flex-end" }}>
                 <View style={[Layout.fullWidth]}>
                   <TouchableOpacity
-                    onPress={() => navigation.navigate('HomeTab')}
+                    onPress={() => navigation.navigate("ProductInfositeBeforeEnroll")}
                   >
                     <PrimaryGradient styleProp={[styles.previousAndNextBtn]}>
                       <Text
@@ -342,7 +402,7 @@ export default function PaymentCompleted() {
                           { color: Colors.homeScreenSmallBtnText },
                         ]}
                       >
-                        Go to home
+                        Go to product
                       </Text>
                     </PrimaryGradient>
                   </TouchableOpacity>
@@ -360,15 +420,15 @@ const styles = StyleSheet.create({
   previousAndNextBtn: {
     height: 50,
     borderRadius: 9,
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'row',
+    justifyContent: "center",
+    alignItems: "center",
+    flexDirection: "row",
   },
   loader: {
-    minHeight: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   statsContainer: {
     backgroundColor: Colors.CardBackgroundColor,

@@ -170,10 +170,6 @@ const PaynowAfterEnroll = () => {
     };
     saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
-        console.log('savePurchasedProductAfterPay', res.data);
-        // navigation.navigate('PaymentGateway', {
-        //   payment: res.data,
-        // });
         handleOrderStatus(res.data.status, res.data);
       })
       .catch((error) => {
@@ -192,17 +188,18 @@ const PaynowAfterEnroll = () => {
   };
 
   const handleOrderStatus = (status, data) => {
+    console.log('data',data)
     switch (status) {
       case 'coin-success':
         navigation.navigate('PaymentCompleted', {
-          orderId: data?.orderId,
+          orderId: data?.id,
           transactionId: '',
           orderStatus: status,
         });
         break;
       case 'zero-order':
         navigation.navigate('PaymentCompleted', {
-          orderId: data?.orderId,
+          orderId: data?.id,
           transactionId: '',
           orderStatus: status,
         });

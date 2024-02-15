@@ -401,9 +401,9 @@ const ProductInfositeAfterEnrolling = () => {
   const socialShare = async () => {
     try {
       const shareOptions = {
-        title: "Share via",
-        message: "Some message to share",
-        url: "https://www.npmjs.com/package/react-native-share",
+        title: "Examfactor: Apps on Google Play",
+        message: "Examfactor: Your Essential Exam Prep App",
+        url: "https://play.google.com/store/apps/details?id=com.examfactor",
       };
       await Share.open(shareOptions);
     } catch (error) {
