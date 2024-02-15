@@ -170,10 +170,11 @@ const PaynowAfterEnroll = () => {
     };
     saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
-        console.log('savePurchasedProductAfterPay', res.data.orderId);
-        navigation.navigate('PaymentGateway', {
-          payment: res.data,
-        });
+        console.log('savePurchasedProductAfterPay', res.data);
+        // navigation.navigate('PaymentGateway', {
+        //   payment: res.data,
+        // });
+        handleOrderStatus(res.data.status,res.data)
       })
       .catch((error) => {
         console.log('saveOrdersAfterPay', error);
@@ -190,7 +191,21 @@ const PaynowAfterEnroll = () => {
       });
   };
 
-  const handleOrderStatus = (status) => {};
+  const handleOrderStatus = (status,data) => {
+     if (this.orderData.status == 'coin-success') {
+      this.router.navigate(['post-login/payment-result'], {
+        queryParams: { oId: this.orderData.id, prodType: 'assessment' },
+      });
+      //alert(this.orderData.message);
+    } else if (this.orderData.status == 'zero-order') {
+      this.router.navigate(['post-login/payment-result'], {
+        queryParams: { oId: this.orderData.id },
+      });
+      //alert(this.orderData.message);
+    } else {
+      this.toastService.show(this.orderData.message, { classname: 'toast-danger', delay: 5000 });
+    }
+  };
 
   return (
     <View style={[Layout.container]}>

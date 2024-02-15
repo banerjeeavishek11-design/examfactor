@@ -558,7 +558,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               <View style={{ marginTop: '2%' }}>
                 {productInfo?.serviceMapping?.map((ele, i) =>
                   ele.serviceItems.map((item) => (
-                    <View key={i} style={[Layout.row, { width: '92%' }]}>
+                    <View key={item.itemCode} style={[Layout.row, { width: '92%' }]}>
                       <View style={[Layout.rowCenter, { width: '92%' }]}>
                         <Text
                           style={[
