@@ -174,7 +174,7 @@ const PaynowAfterEnroll = () => {
         // navigation.navigate('PaymentGateway', {
         //   payment: res.data,
         // });
-        handleOrderStatus(res.data.status,res.data)
+        handleOrderStatus(res.data.status, res.data);
       })
       .catch((error) => {
         console.log('saveOrdersAfterPay', error);
@@ -191,19 +191,27 @@ const PaynowAfterEnroll = () => {
       });
   };
 
-  const handleOrderStatus = (status,data) => {
-     if (this.orderData.status == 'coin-success') {
-      this.router.navigate(['post-login/payment-result'], {
-        queryParams: { oId: this.orderData.id, prodType: 'assessment' },
-      });
-      //alert(this.orderData.message);
-    } else if (this.orderData.status == 'zero-order') {
-      this.router.navigate(['post-login/payment-result'], {
-        queryParams: { oId: this.orderData.id },
-      });
-      //alert(this.orderData.message);
-    } else {
-      this.toastService.show(this.orderData.message, { classname: 'toast-danger', delay: 5000 });
+  const handleOrderStatus = (status, data) => {
+    switch (status) {
+      case 'coin-success':
+        navigation.navigate('PaymentCompleted', {
+          orderId: data?.orderId,
+          transactionId: '',
+          orderStatus: status,
+        });
+        break;
+      case 'zero-order':
+        navigation.navigate('PaymentCompleted', {
+          orderId: data?.orderId,
+          transactionId: '',
+          orderStatus: status,
+        });
+        break;
+      case 'success':
+        navigation.navigate('PaymentGateway', {
+          payment: data,
+        });
+        break;
     }
   };
 
