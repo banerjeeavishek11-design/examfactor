@@ -22,6 +22,7 @@ import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import appVersion from "../../../package.json";
 import { current } from "../../../env.current.json"
+import {userlogOut} from '../../services/loginService'
 
 const appEnv = current==='prod'?'':`-${current}`;
 
@@ -282,19 +283,18 @@ const SidebarUnAuthed = (props) => {
 
   const logOut = async () => {
     try {
-      const idToken = await AsyncStorage.getItem("idToken");
-      const result = await logout(config, {
-        idToken: idToken,
-        postLogoutRedirectUrl: "examfactor://home",
-      });
-      webengage.user.logout();
+      console.log("enter logout");
+      const refreshToken = await AsyncStorage.getItem("refreshToken");
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      await userlogOut(refreshToken, accessToken);
+      // webengage.user.logout();
       await AsyncStorage.removeItem("accessToken");
       await AsyncStorage.removeItem("refreshToken");
-      await AsyncStorage.removeItem("idToken");
+      // await AsyncStorage.removeItem("idToken");
       await AsyncStorage.removeItem("selectedGoals");
       navigation.reset({
         index: 0,
-        routes: [{ name: "Login" }],
+        routes: [{ name: "SaptarshiLogin" }],
       });
     } catch (err) {
       console.log("logout error", err);
@@ -1135,7 +1135,7 @@ const SidebarUnAuthed = (props) => {
           </View>
         </TouchableOpacity>
 
-        <TouchableOpacity style={{ marginVertical: 40 }} onPress={logOut}>
+        <TouchableOpacity style={{ marginVertical: 40 }} onPress={()=>logOut()}>
           <Text
             style={[
               Fonts.fontSizeLarge,

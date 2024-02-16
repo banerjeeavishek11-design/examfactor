@@ -1,7 +1,8 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { refresh } from 'react-native-app-auth';
+// import { refresh } from 'react-native-app-auth';
 import { config } from '../utils/auth.config';
+import { refreshToken } from './loginService';
 // Create an instance of Axios with custom configuration (optional)
 //
 const api = axios.create({
@@ -32,28 +33,32 @@ let refreshPromise = null;
 
 api.interceptors.response.use(
   (response) => {
+    console.log("All OK");
     return response;
   },
   async (error) => {
+    console.log("entered ERROR");
     const originalRequest = error.config;
+    console.log("original req: ",originalRequest);
     console.log('token error', error);
     if (error?.response?.status === 401 && !originalRequest.retry) {
       originalRequest.retry = true;
-
+      console.log("ERROR ENTER");
       // Check if there's already a refreshPromise ongoing
       if (!isRefreshing) {
         isRefreshing = true;
+        console.log("ISREFRESHING ENTER");
         try {
-          const refreshToken = await AsyncStorage.getItem('refreshToken');
-          const result = await refresh(config, {
-            refreshToken,
-          });
+          const rt = await AsyncStorage.getItem('refreshToken');
+          const accessToken = await AsyncStorage.getItem('accessToken');
+          const result = await refreshToken(rt, accessToken);
 
-          await AsyncStorage.setItem('refreshToken', result.refreshToken);
-          await AsyncStorage.setItem('accessToken', result.accessToken);
+          await AsyncStorage.setItem('accessToken', result.data.access_token);
+              await AsyncStorage.setItem('refreshToken', result.data.refresh_token);
+          console.log("tokens updated");
 
           // Set the new token in the originalRequest header
-          originalRequest.headers.Authorization = `Bearer ${result.accessToken}`;
+          originalRequest.headers.Authorization = `Bearer ${result.data.accessToken}`;
           // Retry the original request with the new token
           return axios(originalRequest);
         } catch (err) {

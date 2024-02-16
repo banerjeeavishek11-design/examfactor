@@ -47,3 +47,29 @@ export const getOtpFromPhonenumber = async (params) => {
     }
   );
 };
+
+export const refreshToken = async (refreshToken, token)=> {
+  return await api.put(
+    `${studentService}/v1/auth/refresh_token`, {
+      refreshToken: refreshToken
+    },{
+      headers: {
+        "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+      }
+    }
+  )
+}
+
+export const userlogOut = async (refreshToken, token)=>{
+  return await api.post(`${studentService}/v1/auth/logout`, {
+    refreshToken: refreshToken
+  },{
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  })
+}
