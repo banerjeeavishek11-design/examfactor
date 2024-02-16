@@ -296,14 +296,14 @@ const SidebarUnAuthed = (props) => {
       await AsyncStorage.removeItem('selectedGoals');
       navigation.reset({
         index: 0,
-        routes: [{ name: 'SaptarshiLogin' }],
+        routes: [{ name: 'Login' }],
       });
     } catch (error) {
       console.log('logout error', error);
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'SaptarshiLogin' }],
+          routes: [{ name: 'Login' }],
         });
         AsyncStorage.removeItem('accessToken');
         setLoading(false);

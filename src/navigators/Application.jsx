@@ -99,7 +99,7 @@ const ApplicationNavigator = (props) => {
             component={UnauthorizedStack}
           />
           {/* <Stack.Screen name='Login' component={Login} /> */}
-          <Stack.Screen name='SaptarshiLogin' component={SaptarshiLoginScreen} />
+          <Stack.Screen name='Login' component={SaptarshiLoginScreen} />
           <Stack.Screen
             name='Forgot'
             component={Forgot}

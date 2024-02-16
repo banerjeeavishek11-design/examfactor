@@ -28,7 +28,7 @@ const CarouselCards = () => {
     if (!shouldNavigateToLogin) {
       setShouldNavigateToLogin(true);
       setTimeout(() => {
-        navigation.navigate('SaptarshiLogin');
+        navigation.navigate('Login');
       }, 1000);
     }
   };
@@ -45,7 +45,7 @@ const CarouselCards = () => {
           { paddingBottom: '0%' },
         ]}
       >
-        <TouchableOpacity onPress={() => navigation.navigate('SaptarshiLogin')}>
+        <TouchableOpacity onPress={() => navigation.navigate('Login')}>
           <Text
             style={[
               Fonts.fontSizeExtraSmall,
