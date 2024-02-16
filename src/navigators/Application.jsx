@@ -28,7 +28,7 @@ import {
   Forgot,
   Instructions,
   LeaderboardScreen,
-  Login,
+  // Login,
   NEOInsights,
   NEOJourney,
   NEOJourneyInstructions,
@@ -50,6 +50,8 @@ import {
   ScholarShipTestInstruction,
   ScholarShipTestResult,
   BookmarkedQuestionSolution,
+  SaptarshiLoginScreen,
+  // LoginScreen
 } from '../screens';
 import { useTheme } from '../hooks';
 import MainNavigator from './Main';
@@ -96,7 +98,8 @@ const ApplicationNavigator = (props) => {
             name='UnauthorizedStack'
             component={UnauthorizedStack}
           />
-          <Stack.Screen name='Login' component={Login} />
+          {/* <Stack.Screen name='Login' component={Login} /> */}
+          <Stack.Screen name='SaptarshiLogin' component={SaptarshiLoginScreen} />
           <Stack.Screen
             name='Forgot'
             component={Forgot}

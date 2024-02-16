@@ -53,7 +53,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
         if (error?.response?.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: "SaptarshiLogin" }],
           });
           await AsyncStorage.removeItem("accessToken");
           notifyMessage("Login required");

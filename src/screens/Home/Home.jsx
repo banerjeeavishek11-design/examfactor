@@ -188,7 +188,7 @@ const Home = ({ route }) => {
             console.log('assessmentsErr', error, error.code);
             navigation.reset({
               index: 0,
-              routes: [{ name: 'Login' }],
+              routes: [{ name: 'SaptarshiLogin' }],
             });
             AsyncStorage.removeItem('accessToken');
             notifyMessage('Login required');
@@ -220,7 +220,7 @@ const Home = ({ route }) => {
         if (error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: 'SaptarshiLogin' }],
           });
           AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
@@ -251,7 +251,7 @@ const Home = ({ route }) => {
         if (error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: 'SaptarshiLogin' }],
           });
           AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
@@ -272,7 +272,7 @@ const Home = ({ route }) => {
         if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: 'SaptarshiLogin' }],
           });
           AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
@@ -313,7 +313,7 @@ const Home = ({ route }) => {
       if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Login' }],
+          routes: [{ name: 'SaptarshiLogin' }],
         });
         AsyncStorage.removeItem('accessToken');
         notifyMessage('Login required');
@@ -341,7 +341,7 @@ const Home = ({ route }) => {
         if (error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: 'SaptarshiLogin' }],
           });
           AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
@@ -372,7 +372,7 @@ const Home = ({ route }) => {
           console.log('errorFromFetchCoinDetails', error);
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: 'SaptarshiLogin' }],
           });
           AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
@@ -391,7 +391,7 @@ const Home = ({ route }) => {
           console.log('assessmentsErr', error, error.code);
           navigation.reset({
             index: 0,
-            routes: [{ name: 'Login' }],
+            routes: [{ name: 'SaptarshiLogin' }],
           });
           AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
