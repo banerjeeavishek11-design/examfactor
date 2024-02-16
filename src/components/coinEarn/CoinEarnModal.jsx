@@ -109,7 +109,7 @@ const CoinEarnModal = (props) => {
                       {
                         backgroundColor: '#C3A759',
                         width: '60%',
-                        height: 30,
+                        height: 50,
                         borderRadius: 4,
                         paddingLeft: 6,
                         paddingRight: 6,

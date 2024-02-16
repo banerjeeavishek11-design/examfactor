@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
-import { Divider} from 'react-native-paper';
+import { Divider } from 'react-native-paper';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useSelector, useDispatch } from 'react-redux';
@@ -157,12 +157,8 @@ const Report = () => {
           />
         </View>
       ) : (
-        <ScrollView>
-          <View
-            style={[
-              { paddingHorizontal: 5, paddingBottom: '10%', paddingTop: '4%' },
-            ]}
-          >
+        <View>
+          <View style={[Layout.paddingForFullScreen, { paddingBottom: '0%' }]}>
             <View
               style={[
                 Layout.display,
@@ -214,6 +210,14 @@ const Report = () => {
             >
               Report: {reportDetailsData?.assessmentName || '-'}
             </Text>
+          </View>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[
+              Layout.paddingForFullScreen,
+              { paddingTop: '0%', paddingBottom: '30%' },
+            ]}
+          >
             <View
               style={[
                 Layout.fullWidth,
@@ -494,7 +498,7 @@ const Report = () => {
               </View>
             </View>
             <>
-              {reportDetailsData?.weakChapterList?.length ? (
+              {/* {reportDetailsData?.weakChapterList?.length ? (
                 <>
                   <Text
                     style={[
@@ -502,7 +506,7 @@ const Report = () => {
                       Fonts.fontWeightLarge,
                       {
                         color: Colors.white,
-                        marginTop: '5%',
+                        marginTop: "5%",
                         opacity: Opacity.opacity,
                       },
                     ]}
@@ -517,21 +521,21 @@ const Report = () => {
                       {
                         backgroundColor: Colors.CardBackgroundColor,
                         borderRadius: 14,
-                        marginTop: '3%',
+                        marginTop: "3%",
                       },
                     ]}
                   >
                     <View style={[Layout.row]}>
-                      <AntDesign name='star' color={'#FFAB48'} size={19} />
-                      <View style={{ width: '80%' }}>
+                      <AntDesign name="star" color={"#FFAB48"} size={19} />
+                      <View style={{ width: "80%" }}>
                         <Text
                           style={[
                             Fonts.fontSizeTiny,
                             Fonts.fontWeightSmall,
-                            { color: Colors.white, marginLeft: '4%' },
+                            { color: Colors.white, marginLeft: "4%" },
                           ]}
                         >
-                          We have identified{' '}
+                          We have identified{" "}
                           <Text
                             style={[
                               Fonts.fontSizeTiny,
@@ -539,12 +543,12 @@ const Report = () => {
                               { color: Colors.progresJourneyCardBorderColor },
                             ]}
                           >
-                            {reportDetailsData?.weakChapterList?.length}{' '}
+                            {reportDetailsData?.weakChapterList?.length}{" "}
                             Chapters that you should definitely practice
                           </Text>
                         </Text>
                         <TouchableOpacity
-                          style={{ marginLeft: '4%', marginTop: '3%' }}
+                          style={{ marginLeft: "4%", marginTop: "3%" }}
                           onPress={handlePracticeChapterWise}
                         >
                           <Text
@@ -561,7 +565,7 @@ const Report = () => {
                     </View>
                   </View>
                 </>
-              ) : null}
+              ) : null} */}
               <View
                 style={[
                   Layout.display,
@@ -1089,8 +1093,8 @@ const Report = () => {
                 assessmentStats={reportDetailsData?.assessmentTopicWiseReports}
               />
             </>
-          </View>
-        </ScrollView>
+          </ScrollView>
+        </View>
       )}
     </View>
   );

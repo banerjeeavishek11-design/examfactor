@@ -4,13 +4,14 @@ import {
   View,
   Image,
   TouchableOpacity,
-} from 'react-native';
-import React, { useState } from 'react';
-import WebView from 'react-native-webview';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import { Colors } from '../../theme/Variables';
-import { useTheme } from '../../hooks';
-import { Text } from 'react-native';
+} from "react-native";
+import React, { useEffect, useState } from "react";
+import WebView from "react-native-webview";
+import { useNavigation, useRoute } from "@react-navigation/native";
+import { Colors } from "../../theme/Variables";
+import { useTheme } from "../../hooks";
+import { Text } from "react-native";
+import RazorpayCheckout from "react-native-razorpay";
 
 export default PaymentGateway = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -18,23 +19,67 @@ export default PaymentGateway = () => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
 
-  const checkUrlChange = (getUrl) => {
-    console.log('getUrl', getUrl);
-    // Regular expression to validate a URL
-    const urlPattern = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/;
-    if (getUrl && getUrl.url && getUrl.url.match(urlPattern)) {
-      const match = getUrl.url.match(/[?&]oId=([^&]+)/);
-      if (match) {
-        navigation.navigate('PaymentCompleted', {
-          orderId: match[1],
+  // const checkUrlChange = (getUrl) => {
+  //   console.log("getUrl", getUrl);
+  //   // Regular expression to validate a URL
+  //   const urlPattern = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/;
+  //   if (getUrl && getUrl.url && getUrl.url.match(urlPattern)) {
+  //     const match = getUrl.url.match(/[?&]oId=([^&]+)/);
+  //     if (match) {
+  //       navigation.navigate("PaymentCompleted", {
+  //         orderId: match[1],
+  //       });
+  //     }
+  //   }
+  // };
+
+  useEffect(() => {
+    if (payment) {
+      var options = {
+        description: "ExamFactor payment gateway",
+        image: "https://i.imgur.com/3g7nmJC.jpg",
+        currency: payment.currency,
+        key: payment.keyId,
+        amount: payment.amount,
+        name: "ExamFactor",
+        order_id: payment.razorpayOrderId,
+        prefill: {
+          contact: "9876543210",
+          name: "Twinkle Sharma",
+          email: "smtwinkle@gmail.com",
+        },
+        theme: { color: "#7AF4FC" },
+      };
+      RazorpayCheckout.open(options)
+        .then((data) => {
+          console.log("data from success payment", data);
+          goToPaymentCompletedScreen(data?.razorpay_payment_id, "SUCCESS");
+        })
+        .catch((error) => {
+          console.log("error from razorpay", error);
+          if (error?.metadata?.payment_id) {
+            goToPaymentCompletedScreen(error.metadata?.payment_id, "FAILED");
+          } else {
+            goToPaymentCompletedScreen("", "FAILED");
+          }
+          if (error.error?.description) {
+            alert(`${error.error?.description}`);
+          }
         });
-      }
     }
+  }, [payment]);
+
+  const goToPaymentCompletedScreen = (transactionId, orderStatus) => {
+    navigation.navigate("PaymentCompleted", {
+      orderId: payment?.orderId,
+      transactionId,
+      orderStatus,
+    });
   };
 
   return (
     <>
-      {payment && (
+      {/* {payment && (
         <View
           style={{
             backgroundColor: Colors.screenBackgroundColor,
@@ -135,16 +180,16 @@ export default PaymentGateway = () => {
             }}
           />
         </View>
-      )}
+      )} */}
     </>
   );
 };
 
 const styles = StyleSheet.create({
   loader: {
-    minHeight: '100%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
+    minHeight: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

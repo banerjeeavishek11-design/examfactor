@@ -43,7 +43,6 @@ api.interceptors.response.use(
       // Check if there's already a refreshPromise ongoing
       if (!isRefreshing) {
         isRefreshing = true;
-
         try {
           const refreshToken = await AsyncStorage.getItem('refreshToken');
           const result = await refresh(config, {

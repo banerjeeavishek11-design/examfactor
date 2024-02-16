@@ -51,3 +51,4 @@ export { default as PaymentCompleted } from './PaymentJourney/PaymentCompleted';
 export { default as PaymentGateway } from './PaymentJourney/PaymentGateway';
 export { default as ScholarShipTestInstruction } from './ScholarShipTest/ScholarShipTestInstructionScreen';
 export { default as ScholarShipTestResult } from './ScholarShipTest/ScholarShipTestResultScreen';
+export { default as LandingReport } from './LandingReport/LandingReport';

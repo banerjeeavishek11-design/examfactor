@@ -18,9 +18,10 @@ import {
   notifyMessage,
   notifyWarningMessage,
 } from "../../utils/error-toast-API";
+import Share from "react-native-share";
 
 const ReferandearnBottomsheet = (props) => {
-  const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible} =
+  const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } =
     props;
   const { Layout, Images, Fonts } = useTheme();
   const [isCodeCopied, setIsCodeCopied] = useState(false);
@@ -63,16 +64,27 @@ const ReferandearnBottomsheet = (props) => {
       });
   };
 
+  const socialShare = async () => {
+    try {
+      const shareOptions = {
+        title: "Examfactor: Apps on Google Play",
+        message: "Examfactor: Your Essential Exam Prep App",
+        url: "https://play.google.com/store/apps/details?id=com.examfactor",
+      };
+      await Share.open(shareOptions);
+    } catch (error) {
+      //   console.error(error);
+    }
+  };
+
   return (
     <View style={styles.container}>
-      <Modal
+      {/* <Modal
         visible={referAndEarnBottomsheetVisible}
         animationType="slide"
         transparent={true}
-        // onRequestClose={closeBottomSheet}
       >
         <View style={styles.modalContainer}>
-          {/* Content of the bottom sheet */}
           <View
             style={[
               styles.bottomSheetContent,
@@ -80,8 +92,6 @@ const ReferandearnBottomsheet = (props) => {
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
-            {/* Add your bottom sheet content here */}
-            {/* For example: */}
             <TouchableOpacity
               onPress={handleSlideDown}
               style={{ position: "absolute", top: -35, left: "98%" }}
@@ -237,31 +247,268 @@ const ReferandearnBottomsheet = (props) => {
                   </PrimaryGradient>
                 </TouchableOpacity>
               </View>
-              {/* {isCodeCopied && (
-                // <Text
-                //   style={{ color: Colors.buttonBackgroundColor, marginTop: 10 }}
-                // >
-                //   Code copied!
-                // </Text>
-                // notifyWarningMessage("Coupon Copied!!!")}
-                <Toast config={toastConfig} />
-              )} */}
             </View>
-            {/* <View style={{ flex: 1, justifyContent: "flex-end" }}>
-              <TouchableOpacity>
-                <PrimaryGradient styleProp={[styles.button]}>
+          </View>
+        </View>
+      </Modal> */}
+      <Modal
+        visible={referAndEarnBottomsheetVisible}
+        animationType="slide"
+        transparent={true}
+      >
+        <View style={styles.modalContainer}>
+          <View
+            style={[
+              styles.bottomSheetContent,
+
+              { backgroundColor: Colors.bottomTabBackgroundColor },
+            ]}
+          >
+            <TouchableOpacity
+              onPress={handleSlideDown}
+              style={[{ position: "absolute", top: -35, left: "92%" }]}
+            >
+              <AntDesign name="close" size={24} color="gray" />
+            </TouchableOpacity>
+            {/* <View
+              style={[
+                Layout.fullWidth,
+                Layout.paddingForCard,
+                Layout.rowHCenter,
+                {
+                  backgroundColor: Colors.CardBackgroundColor,
+                  height: "auto",
+                  borderTopRightRadius: 10,
+                  borderTopLeftRadius: 10,
+                },
+              ]}
+            >
+              <Image
+                style={{
+                  width: 72,
+                  height: 72,
+                  top: -1,
+                  width: "20%",
+                }}
+                source={Images.scholarShipTest.trophy}
+                resizeMode={"contain"}
+              />
+              <View style={{ width: "70%", left: 20 }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeRegular,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.white },
+                  ]}
+                >
+                  You are doing great & have earned{" "}
+                  <Text style={{ color: "#FAB123" }}>1280</Text> coins.
+                </Text>
+                <Text
+                  style={[
+                    Fonts.fontSizeSmall,
+                    Fonts.fontWeightSmall,
+                    { color: Colors.streakTextColor },
+                  ]}
+                >
+                  Share your achievement with friends and earn more coins.
+                </Text>
+              </View>
+            </View> */}
+
+            <View style={[Layout.paddingForCard]}>
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
+                ]}
+              >
+                Learning is better with friends 🙂
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeSmall,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.streakTextColor },
+                ]}
+              >
+                Refer your friends & earn additional coins (1 coin = 1 Rs.) to buy Test series
+              </Text>
+            </View>
+
+            <View style={[Layout.paddingForCard]}>
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightSmall,
+                  { color: Colors.streakTextColor,},
+                ]}
+              >
+                How it works
+              </Text>
+              <View
+                style={[
+                  Layout.fullWidth,
+                  Layout.paddingForCard,
+                  {
+                    backgroundColor: Colors.CardBackgroundColor,
+                    height: "auto",
+                    borderRadius: 12,
+                    marginTop: "3%",
+                  },
+                ]}
+              >
+                <View style={[Layout.rowHCenter]}>
+                  <View
+                    style={{
+                      width: 20,
+                      height: 20,
+                      backgroundColor: "#3DD598",
+                      borderRadius: 20,
+                    }}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightRegular,
+                        Layout.textAlignCenter,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      1
+                    </Text>
+                  </View>
                   <Text
                     style={[
-                      Fonts.fontSizeLarge,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.homeScreenSmallBtnText },
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      { color: Colors.white, left: 10 },
                     ]}
                   >
-                    INVITE
+                    Share your achievement with your friends
                   </Text>
-                </PrimaryGradient>
-              </TouchableOpacity>
-            </View> */}
+                </View>
+                {/* <View style={styles.stepperBoxVerticalLine}></View> */}
+                <Image
+                  style={{
+                    width: 72,
+                    height: 82,
+                    right: 26,
+                  }}
+                  source={Images.coin.verticalLine}
+                  resizeMode={"contain"}
+                />
+                <View
+                  style={[Layout.rowHCenter, { width: "90%", bottom: "2%" }]}
+                >
+                  <View
+                    style={{
+                      width: 20,
+                      height: 20,
+                      backgroundColor: "#3DD598",
+                      borderRadius: 20,
+                    }}
+                  >
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightRegular,
+                        Layout.textAlignCenter,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      2
+                    </Text>
+                  </View>
+                  <View>
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white, left: 10 },
+                      ]}
+                    >
+                      If your friend signs up using your code then both you and
+                      your friend get additional coins for free
+                    </Text>
+                  </View>
+                </View>
+                <View
+                  style={[
+                    Layout.alignItemsCenter,
+                    Layout.justifyContentCenter,
+                    Layout.rowHCenter,
+                    {
+                      width: 120,
+                      height: 30,
+                      backgroundColor: Colors.screenBackgroundColor,
+                      borderRadius: 15,
+                      left: 25,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      Layout.rowHCenter,
+                      { color: Colors.streakTextColor },
+                    ]}
+                  >
+                    You get{" "}
+                  </Text>
+                  <Image
+                    style={{
+                      width: 16,
+                      height: 16,
+                      left: 2,
+                    }}
+                    source={Images.coin.coinShareStar}
+                    resizeMode={"contain"}
+                  />
+                  <Text
+                    style={[
+                      Fonts.fontSizeSmall,
+                      Fonts.fontWeightSmall,
+                      Layout.rowHCenter,
+                      { color: Colors.streakTextColor, left: 8 },
+                    ]}
+                  >
+                    50
+                  </Text>
+                </View>
+              </View>
+              <View style={{ justifyContent: "flex-end" }}>
+                <TouchableOpacity onPress={socialShare}>
+                  <PrimaryGradient
+                    styleProp={[
+                      styles.smallBtn,
+                      Layout.justifyContentCenter,
+                      { height: 48, borderRadius: 12, marginTop: "4%" },
+                    ]}
+                  >
+                    <View
+                      style={[
+                        Layout.display,
+                        Layout.row,
+                        Layout.alignItemsCenter,
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeRegular,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                       Share Links
+                      </Text>
+                    </View>
+                  </PrimaryGradient>
+                </TouchableOpacity>
+              </View>
+            </View>
           </View>
         </View>
       </Modal>
@@ -313,6 +560,14 @@ const styles = StyleSheet.create({
     paddingTop: 11,
     borderRadius: 9,
     alignItems: "center",
+  },
+  smallBtn: {
+    height: 32,
+    borderRadius: 9,
+    paddingLeft: 20,
+    paddingRight: 20,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
 

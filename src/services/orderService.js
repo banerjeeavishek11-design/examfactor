@@ -11,10 +11,9 @@ export const saveOrdersAfterPay = async (token, orderDetails) => {
   });
 };
 
-export const savePurchaseProduct = async (token, orderId) => {
+export const savePurchaseProduct = async (token, orderId,requiredBody) => {
   return await api.patch(
-    `${orderService}/v1/orders/${orderId}`,
-    { transactionId: "985632147" },
+    `${orderService}/v1/orders/${orderId}`,requiredBody,
     {
       params: { action: "confirmation" },
       headers: {
@@ -31,6 +30,16 @@ export const paymentStatus = async (token, orderId) => {
     params: {
       active: true,
     },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      Host: host,
+    },
+  });
+};
+
+export const retryPaymentByOrderId = async (token, orderId) => {
+  return await api.post(`${orderService}/v1/orders/retry/${orderId}`,{
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,

@@ -136,7 +136,6 @@ const Assessment = (props) => {
       setSectionQuestions(assessmentInstruction[sectionIndex]?.questions);
       sectionId = assessmentInstruction[sectionIndex].sectionName;
     }
-    console.log('assessmentInstruction', assessmentInstruction);
   }, [assessmentInstruction]);
 
   useEffect(() => {
@@ -378,6 +377,7 @@ const Assessment = (props) => {
   };
 
   const renderOption = (optionContent) => {
+    // console.log('options',optionContent)
     const content = optionContent?.map((val) => {
       if (val?.contentType === 'IMAGE') {
         return (
@@ -410,6 +410,9 @@ const Assessment = (props) => {
 
     return content;
   };
+
+
+
 
   return (
     <View style={styles.container}>
@@ -826,6 +829,7 @@ const Assessment = (props) => {
           setSubmittedManually={setSubmittedManually}
           setSubmitting={setSubmitting}
           submitting={submitting}
+          scholarShipTestName={scholarShipTestName}
         />
         <ExperienceBottomSheet
           setRateUsBottomsheet={setRateUsBottomsheet}

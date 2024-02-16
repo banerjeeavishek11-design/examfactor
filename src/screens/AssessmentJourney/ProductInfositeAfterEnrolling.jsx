@@ -13,8 +13,8 @@ import { useTheme } from "../../hooks";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { useRoute } from "@react-navigation/native";
 import Downarrow from "react-native-vector-icons/FontAwesome";
-import Rightarrow from "react-native-vector-icons/AntDesign";
-import Arrow from "react-native-vector-icons/AntDesign";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import Entypo from "react-native-vector-icons/Entypo";
 import Star from "react-native-vector-icons/FontAwesome";
 import { ScrollView } from "react-native-gesture-handler";
 import { CommonButton } from "../../theme";
@@ -34,6 +34,7 @@ import {
   HeaderCoin,
   PrimaryGradient,
 } from "../../components";
+import Share from "react-native-share";
 
 const buttons = {
   DIAGNOSTIC: {
@@ -321,6 +322,16 @@ const ProductInfositeAfterEnrolling = () => {
 
   useEffect(() => {}, [allSubjectLinkedAssessmentData]);
 
+  useEffect(() => {
+    if (productInfo?.tableofContents) {
+      const tableofContents = productInfo?.tableofContents.replace(
+        /\n|&nbsp;/g,
+        ""
+      );
+      setTableofContentsHtml(tableofContents);
+    }
+  }, [productInfo]);
+
   const handleCompleted = (product) => {
     const temp = product.linkedAssessment?.filter((ele) => {
       let assessmentState;
@@ -387,15 +398,18 @@ const ProductInfositeAfterEnrolling = () => {
     setAllSubjectBottomSheetVisible(false);
   };
 
-  useEffect(() => {
-    if (productInfo?.tableofContents) {
-      const tableofContents = productInfo?.tableofContents.replace(
-        /\n|&nbsp;/g,
-        ""
-      );
-      setTableofContentsHtml(tableofContents);
+  const socialShare = async () => {
+    try {
+      const shareOptions = {
+        title: "Examfactor: Apps on Google Play",
+        message: "Examfactor: Your Essential Exam Prep App",
+        url: "https://play.google.com/store/apps/details?id=com.examfactor",
+      };
+      await Share.open(shareOptions);
+    } catch (error) {
+      //   console.error(error);
     }
-  }, [productInfo]);
+  };
 
   return (
     <View style={styles.container}>
@@ -621,7 +635,7 @@ const ProductInfositeAfterEnrolling = () => {
                     )}
                   </View>
 
-                  <View style={{ marginTop: "5%" }}>
+                  <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
                     <TouchableOpacity
                       style={[
                         {
@@ -646,6 +660,41 @@ const ProductInfositeAfterEnrolling = () => {
                         ]}
                       >
                         Download Syllabus
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[
+                        Layout.rowHCenter,
+                        {
+                          width: 103,
+                          height: 40,
+                          borderColor: Colors.buttonBorderColor,
+                          borderWidth: 1,
+                          borderRadius: 8,
+                          justifyContent: "center",
+                          paddingHorizontal: 10,
+                          left: 10,
+                        },
+                      ]}
+                      onPress={socialShare}
+                    >
+                      <Entypo
+                        name="share"
+                        color={Colors.buttonBorderColor}
+                        size={22}
+                        style={{ marginRight: 5 }}
+                      />
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          Layout.textAlignCenter,
+                          {
+                            color: Colors.buttonBorderColor,
+                          },
+                        ]}
+                      >
+                        Share
                       </Text>
                     </TouchableOpacity>
                   </View>
@@ -833,7 +882,7 @@ const ProductInfositeAfterEnrolling = () => {
                 //         Question={<Text>Questions • </Text>}
                 //         time={ele.totalTime}
                 //         icon={
-                //           <Rightarrow
+                //           <AntDesign
                 //             name="arrowright"
                 //             color={"#27D4FA"}
                 //             size={25}
@@ -889,7 +938,7 @@ const ProductInfositeAfterEnrolling = () => {
                                 Question={<Text>Questions • </Text>}
                                 time={sub.totalTime}
                                 icon={
-                                  <Rightarrow
+                                  <AntDesign
                                     name="arrowright"
                                     color={"#27D4FA"}
                                     size={25}
@@ -950,7 +999,7 @@ const ProductInfositeAfterEnrolling = () => {
                                     </View>
                                   }
                                   icon={
-                                    <Rightarrow
+                                    <AntDesign
                                       name="arrowright"
                                       color={"#27D4FA"}
                                       size={25}

@@ -13,6 +13,7 @@ import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useRoute } from '@react-navigation/native';
 import Downarrow from 'react-native-vector-icons/FontAwesome';
+import Entypo from "react-native-vector-icons/Entypo";
 import { ScrollView } from 'react-native-gesture-handler';
 import { CommonButton } from '../../theme';
 import Lock from 'react-native-vector-icons/MaterialIcons';
@@ -34,6 +35,7 @@ import { host, productService } from '../../environment/Environment';
 import Toast from 'react-native-toast-message';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { generateUniqueFilename } from '../../utils/utility-methods';
+import Share from "react-native-share";
 
 const htmlstyle = {
   h2: { color: 'white', fontSize: 26 },
@@ -65,7 +67,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     useState();
   const [allSubject, setAllSubject] = useState();
 
-  const { productId } = route.params;
+  const { productId } = route.params || ""
   const launchDate = moment(productInfo?.launchDate).format('LL');
 
   const dispatch = useDispatch();
@@ -272,6 +274,20 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     setAllSubjectBottomSheetVisible(false);
   };
 
+  const socialShare = async () => {
+    try {
+      const shareOptions = {
+        title: "Examfactor: Apps on Google Play",
+        message: "Examfactor: Your Essential Exam Prep App",
+        url: "https://play.google.com/store/apps/details?id=com.examfactor",
+      };
+      await Share.open(shareOptions);
+    } catch (error) {
+      //   console.error(error);
+    }
+  };
+
+
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
@@ -454,7 +470,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   </Text>
                 )}
               </View>
-              <View style={{ marginTop: '5%' }}>
+              {/* <View style={{ marginTop: '5%' }}>
                 <TouchableOpacity
                   style={[
                     {
@@ -478,7 +494,72 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     Download Syllabus
                   </Text>
                 </TouchableOpacity>
-              </View>
+              </View> */}
+
+<View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
+                    <TouchableOpacity
+                      style={[
+                        {
+                          width: 166,
+                          height: 40,
+                          borderColor: Colors.buttonBorderColor,
+                          borderWidth: 1,
+                          borderRadius: 8,
+                          justifyContent: "center",
+                        },
+                      ]}
+                      onPress={downloadSyllabus}
+                    >
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          {
+                            color: Colors.buttonBorderColor,
+                            textAlign: "center",
+                          },
+                        ]}
+                      >
+                        Download Syllabus
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[
+                        Layout.rowHCenter,
+                        {
+                          width: 103,
+                          height: 40,
+                          borderColor: Colors.buttonBorderColor,
+                          borderWidth: 1,
+                          borderRadius: 8,
+                          justifyContent: "center",
+                          paddingHorizontal: 10,
+                          left: 10,
+                        },
+                      ]}
+                      onPress={socialShare}
+                    >
+                      <Entypo
+                        name="share"
+                        color={Colors.buttonBorderColor}
+                        size={22}
+                        style={{ marginRight: 5 }}
+                      />
+                      <Text
+                        style={[
+                          Fonts.fontSizeTiny,
+                          Fonts.fontWeightLarge,
+                          Layout.textAlignCenter,
+                          {
+                            color: Colors.buttonBorderColor,
+                          },
+                        ]}
+                      >
+                        Share
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+
 
               <View
                 style={[
@@ -558,7 +639,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
               <View style={{ marginTop: '2%' }}>
                 {productInfo?.serviceMapping?.map((ele, i) =>
                   ele.serviceItems.map((item) => (
-                    <View key={i} style={[Layout.row, { width: '92%' }]}>
+                    <View key={item.itemCode} style={[Layout.row, { width: '92%' }]}>
                       <View style={[Layout.rowCenter, { width: '92%' }]}>
                         <Text
                           style={[
