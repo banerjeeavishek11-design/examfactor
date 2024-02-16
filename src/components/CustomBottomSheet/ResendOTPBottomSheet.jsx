@@ -7,18 +7,37 @@ import {
   TouchableOpacity,
   Text,
   Image,
+  Alert,
 } from "react-native";
 import { Colors } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { TextInput } from "react-native-gesture-handler";
 import { useNavigation } from "@react-navigation/native";
+import { getOtpVerification } from "../../services/loginService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
 
 const ResendOTPBottomSheet = (props) => {
-  const { setResendOTPBottomSheetVisible, resendOTPBottomSheetVisible } = props;
+  const {
+    setResendOTPBottomSheetVisible,
+    resendOTPBottomSheetVisible,
+    mobileNumber,
+    count,
+    disableButton,
+    getStudentSelectedGoal,
+    // handleOtpValue,
+  } = props;
   const navigation = useNavigation();
   const { Layout, Images, Fonts } = useTheme();
-  const pinRefs = [useRef(null), useRef(null), useRef(null), useRef(null)];
+  const pinRefs = [
+    useRef(null),
+    useRef(null),
+    useRef(null),
+    useRef(null),
+    useRef(null),
+    useRef(null),
+  ];
   const [otpValue, setOTPValue] = useState("");
 
   useEffect(() => {
@@ -38,6 +57,9 @@ const ResendOTPBottomSheet = (props) => {
     } else if (otpValue.length === 3) {
       focusNextInput(2);
     } else if (otpValue.length === 4) {
+      focusNextInput(3);
+    } else if (otpValue.length === 5) {
+      focusNextInput(4);
     }
   }, [otpValue]);
 
@@ -47,11 +69,22 @@ const ResendOTPBottomSheet = (props) => {
     setResendOTPBottomSheetVisible(false);
   };
 
-  const handleVerify = () => {
-    // setTimeout(() => {
-    //     navigation.navigate('Category');
-    // }, 1000)
-    navigation.navigate("Category");
+  const handleVerify = async () => {
+    let requiredBody = {
+      userName: mobileNumber,
+      otp: otpValue,
+      mode: "PHONE",
+    };
+    try {
+      let data = await getOtpVerification(requiredBody);
+      // console.log("console from getOtpVerification");
+      // console.log(data);
+      await AsyncStorage.setItem("accessToken", data.data.access_token);
+      await AsyncStorage.setItem("refreshToken", data.data.refresh_token);
+      getStudentSelectedGoal();
+    } catch (error) {
+      console.log("error from handle verify" + error);
+    }
     setOTPValue("");
   };
 
@@ -116,7 +149,7 @@ const ResendOTPBottomSheet = (props) => {
                 { color: Colors.white, marginLeft: "5%", marginTop: "5%" },
               ]}
             >
-              Please, enter 4-digit code we sent on 987654351 as SMS
+              Please, enter 6-digit code we sent on {mobileNumber} as SMS
             </Text>
             <View
               style={[
@@ -126,12 +159,18 @@ const ResendOTPBottomSheet = (props) => {
                 { width: "98%", marginTop: "5%" },
               ]}
             >
-              <TouchableOpacity style={{ marginLeft: "4%" }}>
+              <TouchableOpacity
+                disabled={disableButton}
+                style={{ marginLeft: "4%" }}
+              >
                 <Text
                   style={[
                     Fonts.fontSizeRegular,
                     Fonts.fontWeightSmall,
-                    { color: Colors.buttonBackgroundColor },
+                    {
+                      color: Colors.buttonBackgroundColor,
+                      color: disableButton && "lightblue",
+                    },
                   ]}
                 >
                   Resend OTP
@@ -144,7 +183,7 @@ const ResendOTPBottomSheet = (props) => {
                       { color: Colors.white },
                     ]}
                   >
-                    in 30 seconds
+                    in {count} seconds
                   </Text>
                 </View>
               </TouchableOpacity>
@@ -170,12 +209,18 @@ const ResendOTPBottomSheet = (props) => {
               <TouchableOpacity
                 style={[
                   styles.button,
-                  otpValue.length === 4
-                    ? null
-                    : { backgroundColor: "lightblue" },
+                  // otpValue.length === 4
+                  //   ? null
+                  //   : { backgroundColor: "lightblue" },
+                  {
+                    backgroundColor:
+                      otpValue.length === 6
+                        ? Colors.buttonBackgroundColor
+                        : "lightblue",
+                  },
                 ]}
-                onPress={handleVerify}
-                disabled={otpValue.length !== 4}
+                onPress={() => handleVerify()}
+                disabled={otpValue.length !== 6}
               >
                 <Text
                   style={[
