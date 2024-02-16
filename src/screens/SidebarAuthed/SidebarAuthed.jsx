@@ -41,11 +41,12 @@ import {
   getProductsData,
   getPurchasedProductList,
 } from "../../services/productService";
-import { logout } from "react-native-app-auth";
+// import { logout } from "react-native-app-auth";
 import { notifyMessage } from "../../utils/error-toast-API";
 import { config } from "../../utils/auth.config";
 import WebEngage from "react-native-webengage";
 import { getMyPurchasedProducts } from "../../services/studentService";
+import {userLogOut } from "../../services/loginService";
 import moment from "moment";
 import { host, studentService } from "../../environment/Environment";
 import RNFetchBlob from "rn-fetch-blob";
@@ -281,16 +282,18 @@ const SidebarUnAuthed = (props) => {
   };
 
   const logOut = async () => {
+    console.log('click')
     try {
-      const idToken = await AsyncStorage.getItem("accessToken");
-      const result = await logout(config, {
-        idToken: idToken,
-        postLogoutRedirectUrl: "examfactor://home",
-      });
+      const refreshToken = await AsyncStorage.getItem('refreshToken');
+      const result = await userLogOut(refreshToken);
+      console.log('result from userLogOut',result)
+      // const result = await logOut(config, {
+      //   idToken: idToken,
+      //   postLogoutRedirectUrl: "examfactor://home",
+      // });
       webengage.user.logout();
       await AsyncStorage.removeItem("accessToken");
       await AsyncStorage.removeItem("refreshToken");
-      // await AsyncStorage.removeItem("idToken");
       await AsyncStorage.removeItem("selectedGoals");
       navigation.reset({
         index: 0,

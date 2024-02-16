@@ -46,3 +46,16 @@ export const getOtpFromPhonenumber = async (params) => {
     }
   );
 };
+
+export const refreShToken = async (refreshToken) => {
+  return await api.put(
+    `${studentService}/v1/auth/refresh_token`, {refreshToken}
+  );
+};
+
+
+export const userLogOut = async (refreshToken) => {
+  return await api.post(
+    `${studentService}/v1/auth/logout`, {refreshToken}
+  );
+};

@@ -76,7 +76,7 @@ const ResendOTPBottomSheet = (props) => {
     };
     try {
       let data = await getOtpVerification(requiredBody);
-      console.log(data);
+      console.log('login with phone number',data);
       await AsyncStorage.setItem("accessToken", data.data.access_token);
       await AsyncStorage.setItem("refreshToken", data.data.refresh_token);
       getStudentSelectedGoal();
