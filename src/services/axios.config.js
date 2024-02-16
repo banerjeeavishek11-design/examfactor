@@ -47,7 +47,7 @@ api.interceptors.response.use(
         try {
           const refreshToken = await AsyncStorage.getItem('refreshToken');
           const result = await refreShToken(refreshToken);
-          console.log('result from refresh token',result.data.refresh_token)
+          console.log('result from refresh token', result.data);
           // const result = await refresh(config, {
           //   refreshToken,
           // });
