@@ -282,7 +282,7 @@ const SidebarUnAuthed = (props) => {
 
   const logOut = async () => {
     try {
-      const idToken = await AsyncStorage.getItem("idToken");
+      const idToken = await AsyncStorage.getItem("accessToken");
       const result = await logout(config, {
         idToken: idToken,
         postLogoutRedirectUrl: "examfactor://home",
@@ -290,11 +290,11 @@ const SidebarUnAuthed = (props) => {
       webengage.user.logout();
       await AsyncStorage.removeItem("accessToken");
       await AsyncStorage.removeItem("refreshToken");
-      await AsyncStorage.removeItem("idToken");
+      // await AsyncStorage.removeItem("idToken");
       await AsyncStorage.removeItem("selectedGoals");
       navigation.reset({
         index: 0,
-        routes: [{ name: "Login" }],
+        routes: [{ name: "SaptarshiLogin" }],
       });
     } catch (err) {
       console.log("logout error", err);

@@ -18,13 +18,15 @@ import { useTheme } from "../../hooks";
 import { useForm, Controller } from "react-hook-form";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-
-
-import { loginByUsername, getOtpFromPhonenumber } from "../../services/loginService";
+import {
+  loginByUsername,
+  getOtpFromPhonenumber,
+} from "../../services/loginService";
 import { getStudentSelectedGoalByToken } from "../../services/studentSelectedGoalService";
 import { useDispatch } from "react-redux";
 import { notifyMessage } from "../../utils/error-toast-API";
 import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData";
+
 
 const LoginScreen = () => {
   LogBox.ignoreAllLogs();
@@ -34,15 +36,16 @@ const LoginScreen = () => {
   const [phoneNumber, setPhoneNumber] = useState();
   const [resendOtpCount, setResendOtpCount] = useState(0);
   const [textInputValues, setTextInputValues] = useState({
-    username: '',
-    password: '',
-    referralCode: '',
-    mobileNumber:''
+    username: "",
+    password: "",
+    referralCode: "",
+    mobileNumber: "",
   });
 
   const dispatch = useDispatch();
 
   const navigation = useNavigation();
+
 
   const { Fonts, Images, Layout } = useTheme();
 
@@ -60,64 +63,70 @@ const LoginScreen = () => {
     setIsModalVisible((prev) => !prev);
   };
 
-
-  const clearTextInputs=()=> {
+  const clearTextInputs = () => {
     setTextInputValues({
-    username: '',
-    password: '',
-    referralCode: '',
-    mobileNumber:''
-    })
-  }
+      username: "",
+      password: "",
+      referralCode: "",
+      mobileNumber: "",
+    });
+  };
 
   //Starting resend otp countdown
-  useEffect(()=>{
-    if(resendOtpCount != 0){
+  useEffect(() => {
+    if (resendOtpCount != 0) {
       const interval = setInterval(() => {
-        setResendOtpCount(prevCountdown => prevCountdown - 1);
+        setResendOtpCount((prevCountdown) => prevCountdown - 1);
       }, 1000);
-  
+
       return () => clearInterval(interval);
-    }
-    else if(resendOtpCount === 0){
+    } else if (resendOtpCount === 0) {
       return;
     }
-  },[resendOtpCount])
+  }, [resendOtpCount]);
 
-  const getStudentSelectedGoal = async ()=>{
+  const getStudentSelectedGoal = async () => {
     try {
-      const accessToken = await AsyncStorage.getItem('accessToken');
-      let selectedGoalsByStudent = await getStudentSelectedGoalByToken(accessToken);
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      let selectedGoalsByStudent = await getStudentSelectedGoalByToken(
+        accessToken
+      );
 
-      await AsyncStorage.setItem('studentId', selectedGoalsByStudent.data.studentId);
+      await AsyncStorage.setItem(
+        "studentId",
+        selectedGoalsByStudent.data.studentId
+      );
 
       if (selectedGoalsByStudent.data.selectedGoals.length > 0) {
-
-        const subjects = selectedGoalsByStudent.data.selectedGoals[0].exams[0].subjects;
+        const subjects =
+          selectedGoalsByStudent.data.selectedGoals[0].exams[0].subjects;
 
         subjects.sort((a, b) => a.displaySequence - b.displaySequence);
 
-        dispatch(showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals));
+        dispatch(
+          showStudentSelectedGoalData(selectedGoalsByStudent.data.selectedGoals)
+        );
 
-        await AsyncStorage.setItem('selectedGoals',JSON.stringify(selectedGoalsByStudent.data.selectedGoals));
+        await AsyncStorage.setItem(
+          "selectedGoals",
+          JSON.stringify(selectedGoalsByStudent.data.selectedGoals)
+        );
 
         navigation.reset({
           index: 0,
-          routes: [{ name: 'AuthorizecStack' }],
+          routes: [{ name: "AuthorizecStack" }],
         });
       } else {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Category' }],
+          routes: [{ name: "Category" }],
         });
       }
-
     } catch (error) {
-      console.log('consolefromCategoryforselectedgoal', error);
+      console.log("consolefromCategoryforselectedgoal", error);
       notifyMessage(error.message);
     }
-  }
-
+  };
 
   //handle login submit with phone number
   const handleLogin = async (data) => {
@@ -125,51 +134,60 @@ const LoginScreen = () => {
       setPhoneNumber(data.mobileNumber);
       let params = {
         phoneNumber: data.mobileNumber,
-      }
+      };
       try {
         let data = await getOtpFromPhonenumber(params);
         setResendOtpCount(data.data.expires_in);
         setIsModalVisible((prev) => !prev);
-
       } catch (error) {
-        console.log(`error from getOtp : ${error}`);
-        notifyMessage(error.message)
+        console.log("error from getOTP " + error);
+        if (error?.response?.status === 401 || error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "SaptarshiLogin" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          setLoading(false);
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while get OTP");
+          navigation.goBack();
+        }
       }
-      
     }
   };
 
   //handle login submit using username and password
   const handleUsernameLogin = async (data) => {
     if (Object.keys(errors).length === 0) {
-            console.log(data);
-            let requiredBody = {
-              userName: data.username,
-              password: data.password,
-              mode: "USERNAME_PASSWORD"
-            }
-            try {
-              let data = await loginByUsername(requiredBody);
-              console.log("Data from loginByUsername ");
-              console.log( data.data.access_token + data.data.refresh_token);
-              // console.log(data.data.access_token);
-              // console.log(data.data.refresh_token);
-              await AsyncStorage.setItem('accessToken', data.data.access_token);
-              await AsyncStorage.setItem('refreshToken', data.data.refresh_token);
-              getStudentSelectedGoal();
-              
-            } catch (error) {
-              console.log("error from loginByUsername " + error);
-            }
-
+      let requiredBody = {
+        userName: data.username,
+        password: data.password,
+        mode: "USERNAME_PASSWORD",
+      };
+      try {
+        let data = await loginByUsername(requiredBody);
+        console.log("data from login", data.data);
+        await AsyncStorage.setItem("accessToken", data.data.access_token);
+        await AsyncStorage.setItem("refreshToken", data.data.refresh_token);
+        getStudentSelectedGoal();
+      } catch (error) {
+        console.log("error from loginByUsername " + error);
+        if (error?.response?.status === 401 || error.code === "invalid_grant") {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "SaptarshiLogin" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          setLoading(false);
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while user login");
+          navigation.goBack();
+        }
+      }
     }
   };
-
-  // console.log(errors);
-  // console.log(errors.mobileNumber);
-  // console.log(loginWithMobile);
-  // console.log(otpValue);
-  // console.log(responseData);
 
   return (
     <View>
@@ -275,12 +293,12 @@ const LoginScreen = () => {
                     keyboardType="numeric"
                     placeholder="Mobile Number"
                     placeholderTextColor="#94939B"
-                    onChangeText={(value)=>{
+                    onChangeText={(value) => {
                       onChange(value);
-                      setTextInputValues(prevState=> ({
+                      setTextInputValues((prevState) => ({
                         ...prevState,
-                        mobileNumber: value
-                      }))
+                        mobileNumber: value,
+                      }));
                     }}
                     onBlur={onBlur}
                     value={textInputValues.mobileNumber}
@@ -331,12 +349,12 @@ const LoginScreen = () => {
                     ]}
                     placeholder="Enter referral code (optional)"
                     placeholderTextColor="#94939B"
-                    onChangeText={(value)=>{
+                    onChangeText={(value) => {
                       onChange(value);
-                      setTextInputValues(prevState=> ({
+                      setTextInputValues((prevState) => ({
                         ...prevState,
-                        referralCode: value
-                      }))
+                        referralCode: value,
+                      }));
                     }}
                     onBlur={onBlur}
                     value={textInputValues.referralCode}
@@ -348,10 +366,12 @@ const LoginScreen = () => {
           </View>
 
           <View>
-            <TouchableOpacity onPress={() => {
-              setLoginWithMobile(false)
-              clearTextInputs()
-              }}>
+            <TouchableOpacity
+              onPress={() => {
+                setLoginWithMobile(false);
+                clearTextInputs();
+              }}
+            >
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
@@ -436,12 +456,12 @@ const LoginScreen = () => {
                     placeholder="Username"
                     placeholderTextColor="#94939B"
                     onBlur={onBlur}
-                    onChangeText={(value)=>{
+                    onChangeText={(value) => {
                       onChange(value);
-                      setTextInputValues(prevState=> ({
+                      setTextInputValues((prevState) => ({
                         ...prevState,
-                        username: value
-                      }))
+                        username: value,
+                      }));
                     }}
                     value={textInputValues.username}
                   />
@@ -503,12 +523,12 @@ const LoginScreen = () => {
                     placeholderTextColor="#94939B"
                     secureTextEntry={true}
                     onBlur={onBlur}
-                    onChangeText={(value)=>{
+                    onChangeText={(value) => {
                       onChange(value);
-                      setTextInputValues(prevState=> ({
+                      setTextInputValues((prevState) => ({
                         ...prevState,
-                        password: value
-                      }))
+                        password: value,
+                      }));
                     }}
                     value={textInputValues.password}
                   />
@@ -528,11 +548,14 @@ const LoginScreen = () => {
               </Text>
             )}
           </View>
+
           <View>
-            <TouchableOpacity onPress={() =>{
-              setLoginWithMobile(true)
-              clearTextInputs()
-              }}>
+            <TouchableOpacity
+              onPress={() => {
+                setLoginWithMobile(true);
+                clearTextInputs();
+              }}
+            >
               <Text
                 style={[
                   Fonts.fontSizeExtraSmall,
@@ -560,7 +583,10 @@ const LoginScreen = () => {
             { top: 597, left: 30, position: "absolute" },
           ]}
         >
-          <TouchableOpacity onPress={() => handleCheckboxToggle()} activeOpacity={0.8}>
+          <TouchableOpacity
+            onPress={() => handleCheckboxToggle()}
+            activeOpacity={0.8}
+          >
             <View
               style={[
                 styles.checkbox,
@@ -678,7 +704,7 @@ const LoginScreen = () => {
       </View>
       <ResendOTPBotomSheet
         // handleOtpValue={handleOtpValue}
-        getStudentSelectedGoal = {getStudentSelectedGoal}
+        getStudentSelectedGoal={getStudentSelectedGoal}
         disableButton={resendOtpCount === 0 ? false : true}
         count={resendOtpCount}
         resendOTPBottomSheetVisible={isModalVisible}

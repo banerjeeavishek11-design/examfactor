@@ -1,6 +1,5 @@
 import api from "./axios.config";
 import {
-  assessmentService,
   host,
   studentService,
 } from "../environment/Environment";

@@ -17,7 +17,6 @@ import { useNavigation } from "@react-navigation/native";
 import { getOtpVerification } from "../../services/loginService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-
 const ResendOTPBottomSheet = (props) => {
   const {
     setResendOTPBottomSheetVisible,
@@ -77,13 +76,24 @@ const ResendOTPBottomSheet = (props) => {
     };
     try {
       let data = await getOtpVerification(requiredBody);
-      // console.log("console from getOtpVerification");
-      // console.log(data);
+      console.log(data);
       await AsyncStorage.setItem("accessToken", data.data.access_token);
       await AsyncStorage.setItem("refreshToken", data.data.refresh_token);
       getStudentSelectedGoal();
     } catch (error) {
-      console.log("error from handle verify" + error);
+      console.log("error from get OTP Verification " + error);
+      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "SaptarshiLogin" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        setLoading(false);
+        notifyMessage("Login required");
+      } else {
+        notifyMessage("Something went wrong while OTP Verification");
+        navigation.goBack();
+      }
     }
     setOTPValue("");
   };
