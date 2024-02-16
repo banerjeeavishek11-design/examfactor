@@ -298,9 +298,20 @@ const SidebarUnAuthed = (props) => {
         index: 0,
         routes: [{ name: 'SaptarshiLogin' }],
       });
-    } catch (err) {
-      console.log('logout error', err);
-      notifyMessage('Something went wrong while logging out');
+    } catch (error) {
+      console.log('logout error', error);
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'SaptarshiLogin' }],
+        });
+        AsyncStorage.removeItem('accessToken');
+        setLoading(false);
+        notifyMessage('Login required');
+      } else {
+        notifyMessage('Something went wrong while logging out');
+        navigation.goBack();
+      }
     }
   };
 
