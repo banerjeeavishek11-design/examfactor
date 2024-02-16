@@ -144,7 +144,7 @@ const LoginScreen = () => {
         if (error?.response?.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Logins" }],
+            routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
           setLoading(false);
@@ -176,7 +176,7 @@ const LoginScreen = () => {
         if (error?.response?.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: "SaptarshiLogin" }],
+            routes: [{ name: "Login" }],
           });
           AsyncStorage.removeItem("accessToken");
           setLoading(false);

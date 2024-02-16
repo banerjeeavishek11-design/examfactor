@@ -281,7 +281,6 @@ const SidebarUnAuthed = (props) => {
   };
 
   const logOut = async () => {
-    console.log('click');
     try {
       const refreshToken = await AsyncStorage.getItem('refreshToken');
       const result = await userLogOut(refreshToken);
