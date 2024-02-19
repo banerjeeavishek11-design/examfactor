@@ -15,7 +15,7 @@ import RazorpayCheckout from "react-native-razorpay";
 
 export default PaymentGateway = () => {
   const { Layout, Images, Fonts } = useTheme();
-  const { payment } = useRoute().params;
+  const { payment,productId } = useRoute().params;
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
 
@@ -74,6 +74,7 @@ export default PaymentGateway = () => {
       orderId: payment?.orderId,
       transactionId,
       orderStatus,
+      productId:productId
     });
   };
 

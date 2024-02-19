@@ -13,6 +13,7 @@ import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
 import Share from "react-native-share";
+import { useSelector } from "react-redux";
 
 const ShareYourAchivementBottomSheet = (props) => {
   const {
@@ -20,6 +21,8 @@ const ShareYourAchivementBottomSheet = (props) => {
     setShareYourAchivementsBottomSheetVisible,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
+
+  const coinVal = useSelector((state) => state.coinStore.coinContainer);
 
   const handleSlideDown = () => {
     // setIsCodeCopied(false);
@@ -88,8 +91,8 @@ const ShareYourAchivementBottomSheet = (props) => {
             >
               <Image
                 style={{
-                  width: 72,
-                  height: 72,
+                  width: 85,
+                  height: 85,
                   top: -1,
                   width: "20%",
                 }}
@@ -104,7 +107,7 @@ const ShareYourAchivementBottomSheet = (props) => {
                     { color: Colors.white },
                   ]}
                 >
-                  You are doing great & have earned <Text style={{color:'#FAB123'}}>1280</Text> coins.
+                  You are doing great & have earned <Text style={{color:'#FAB123'}}>{coinVal}</Text> coins.
                 </Text>
                 <Text
                   style={[
@@ -283,7 +286,7 @@ const ShareYourAchivementBottomSheet = (props) => {
                           { color: Colors.homeScreenSmallBtnText },
                         ]}
                       >
-                        Share Your Achivements
+                        Share Your Achivement
                       </Text>
                     </View>
                   </PrimaryGradient>

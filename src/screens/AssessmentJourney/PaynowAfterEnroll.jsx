@@ -3,10 +3,11 @@ import {
   Text,
   View,
   Image,
-  TouchableOpacity,
+  // TouchableOpacity,
   ActivityIndicator,
   ScrollView,
 } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import React, { useState, useEffect } from 'react';
 import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
@@ -28,6 +29,7 @@ const PaynowAfterEnroll = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const { productId } = useRoute().params;
+  console.log('productId from after enroll',productId)
   const [isChecked, setIsChecked] = useState(false);
   const [productInfo, setProductInfo] = useState([]);
   const [totalAmount, setTotalAmount] = useState([]);
@@ -195,6 +197,7 @@ const PaynowAfterEnroll = () => {
           orderId: data?.id,
           transactionId: '',
           orderStatus: status,
+          productId:productId
         });
         break;
       case 'zero-order':
@@ -202,11 +205,13 @@ const PaynowAfterEnroll = () => {
           orderId: data?.id,
           transactionId: '',
           orderStatus: status,
+          productId:productId
         });
         break;
       case 'success':
         navigation.navigate('PaymentGateway', {
           payment: data,
+          productId:productId
         });
         break;
     }
