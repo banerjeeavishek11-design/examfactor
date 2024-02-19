@@ -113,6 +113,7 @@ export default function PaymentCompleted() {
   };
 
   const retryPayment = async (orderId) => {
+    setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       let response = await retryPaymentByOrderId(accessToken, orderId);
@@ -121,10 +122,12 @@ export default function PaymentCompleted() {
         navigation.navigate("PaymentGateway", {
           payment: response.data,
         });
+        setIsLoading(false);
       } else {
         alert(`${response.data?.message}`);
       }
     } catch (error) {
+      setIsLoading(false);
       console.log("error from retry payment", error);
       if (error?.response?.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
@@ -140,13 +143,14 @@ export default function PaymentCompleted() {
   };
 
   const handleGoToProduct = async () => {
+    setIsLoading(true);
     const accessToken = await AsyncStorage.getItem("accessToken");
     try {
       let data = await getMyPurchasedProducts(accessToken);
       console.log("data from purchaseproduct", data.data);
       const purchasedProductAfterFilter = data.data.filter(
         (purchasedProduct) =>
-          purchasedProduct?.prop?.product?.keyFeature === 'ASSESSMENT'
+          purchasedProduct?.prop?.product?.keyFeature === "ASSESSMENT"
       );
       dispatch(showPurchasedProduct(purchasedProductAfterFilter));
       console.log("data from afterfilter", purchasedProductAfterFilter);
@@ -159,8 +163,8 @@ export default function PaymentCompleted() {
           productId: productId,
         });
       }
-
     } catch (error) {
+      setIsLoading(false);
       if (error?.response?.status === 401 || error?.code === "invalid_grant") {
         navigation.reset({
           index: 0,
@@ -433,15 +437,22 @@ export default function PaymentCompleted() {
                 <View style={[Layout.fullWidth]}>
                   <TouchableOpacity onPress={handleGoToProduct}>
                     <PrimaryGradient styleProp={[styles.previousAndNextBtn]}>
-                      <Text
-                        style={[
-                          Fonts.fontSizeExtraSmall,
-                          Fonts.fontWeightRegular,
-                          { color: Colors.homeScreenSmallBtnText },
-                        ]}
-                      >
-                        Go to product
-                      </Text>
+                      {isLoading ? (
+                        <ActivityIndicator
+                          size="small"
+                          color={Colors.homeScreenSmallBtnText}
+                        />
+                      ) : (
+                        <Text
+                          style={[
+                            Fonts.fontSizeExtraSmall,
+                            Fonts.fontWeightRegular,
+                            { color: Colors.homeScreenSmallBtnText },
+                          ]}
+                        >
+                          Go to product
+                        </Text>
+                      )}
                     </PrimaryGradient>
                   </TouchableOpacity>
                 </View>

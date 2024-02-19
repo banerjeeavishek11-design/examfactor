@@ -13,3 +13,17 @@ export const mySubjectInsightDetails = async (token, subjectId) => {
     }
   );
 };
+
+
+export const mySumaryMockDetails = async (token) => {
+  return await api.get(
+    `${studentService}/v1/my-summary-report/mock`,
+    {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+        Host: host,
+      },
+    }
+  );
+};
