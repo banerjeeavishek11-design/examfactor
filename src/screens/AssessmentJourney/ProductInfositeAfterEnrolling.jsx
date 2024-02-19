@@ -108,7 +108,8 @@ const ProductInfositeAfterEnrolling = () => {
   const [selectedSubject, setSelectedSubject] = useState(null);
   const [allSubject, setAllSubject] = useState([]);
   const [tableofContentsHtml, setTableofContentsHtml] = useState("");
-  const { productId } = route.params;
+  const { productId } = route.params || "";
+  console.log('productId after enroll',productId)
   const launchDate = moment(productInfo?.launchDate).format("LL");
   const [filteredAssessmentType, setFilteredAssessmentType] = useState([]);
   const [filterUniqueAssessmentType, setFilterUniqueAssessmentType] = useState(
@@ -258,9 +259,11 @@ const ProductInfositeAfterEnrolling = () => {
   const mockDetails = useSelector(
     (state) => state.purchasedProduct.purchasedProductContainer
   );
+  console.log('mockDetails',mockDetails)
 
   const handleInprogress = (product) => {
-    const temp = product.linkedAssessment?.filter((ele) => {
+    console.log('product from product after enroll',product)
+    const temp = product?.linkedAssessment?.filter((ele) => {
       let assessmentState;
       for (let i = 0; i < mockDetails.length; i++) {
         if (
@@ -275,6 +278,7 @@ const ProductInfositeAfterEnrolling = () => {
         assessmentState?.state === "NOT_STARTED"
       );
     });
+    console.log('temp from product after enroll',temp)
     setFilteredInprogressAssessments(temp);
     toDoAssessmentsForSubjectWiseFilter = temp;
   };

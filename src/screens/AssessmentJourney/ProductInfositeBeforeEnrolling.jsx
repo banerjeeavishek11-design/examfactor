@@ -156,6 +156,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
       console.log('productError', error);
     }
   };
+  
   const goToProductInfositeAfterEnrollScreen = () => {
     dispatch(setSelectedCoupon(null));
     navigation.navigate('PaynowAfterEnroll', { productId });

@@ -18,8 +18,7 @@ import { Svg, Path } from "react-native-svg";
 import { ScrollView } from "react-native-gesture-handler";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { ActivityIndicator } from "react-native";
-
-let innerObjectOutsideLoop;
+import { Image } from "react-native";
 
 const LandingReport = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -52,7 +51,7 @@ const LandingReport = () => {
       setIsLoading(false);
     } catch (error) {
       console.log("product list error", error);
-      setLoading(false);
+      setIsLoading(false);
       if (error?.response?.status === 401 || error.code === "invalid_grant") {
         navigation.reset({
           index: 0,
@@ -66,19 +65,6 @@ const LandingReport = () => {
       }
     }
   };
-
-  for (let i = 0; i < mockReportData.length; i++) {
-    const outerObject = mockReportData[i];
-    const completedMockArray = outerObject.completedMock;
-
-    // Check if completedMockArray is an array
-    if (Array.isArray(completedMockArray)) {
-      for (let j = 0; j < completedMockArray.length; j++) {
-        const innerObject = completedMockArray[j];
-        innerObjectOutsideLoop = innerObject;
-      }
-    }
-  }
 
   const renderSegments = (correct, incorrect, unAttemptedCount) => {
     const questionStatus = {
@@ -179,256 +165,315 @@ const LandingReport = () => {
         <ScrollView
           style={[Layout.paddingForFullScreen, { paddingBottom: "15%" }]}
         >
-          {mockReportData?.map((ele) => (
-            <View key={ele.id}>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white, opacity: Opacity.opacity },
-                ]}
+          {mockReportData?.length === 0 ? (
+            <View
+              style={[
+                Layout.fullWidth,
+                {
+                  backgroundColor: Colors.CardBackgroundColor,
+                  borderRadius: 5,
+                  height: 550,
+                },
+              ]}
+            >
+              <View
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  marginTop: "40%",
+                }}
               >
-                {ele?.productName}
-              </Text>
-              {ele?.completedMock?.map((item) => {
-                // Given millisecond timestamp
-                const timestamp = item?.testEndTimeStamp;
-                // Create a Date object using the timestamp
-                const date = new Date(timestamp);
-                // Format the date string
-                const formattedDate = new Intl.DateTimeFormat("en-US", {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric",
-                  hour: "numeric",
-                  minute: "numeric",
-                  // second: "numeric",
-                }).format(date);
-                const hour = date.getHours();
-                const minute = date.getMinutes();
-                //   const second = date.getSeconds();
-
-                return (
-                  <View key={item?.assessmentId}>
-                    <View
-                      style={[
-                        Layout.fullWidth,
-                        Layout.paddingForCard,
-                        {
-                          height: "auto",
-                          backgroundColor: Colors.CardBackgroundColor,
-                          borderRadius: 12,
-                          marginTop: 10,
-                          bottom: 5,
-                        },
-                      ]}
-                    >
-                      <Text
-                        style={[
-                          Fonts.fontSizeRegular,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.white },
-                        ]}
-                      >
-                        {item?.assessmentName}
-                      </Text>
-                      <Text
-                        style={[
-                          Fonts.fontSizeSmall,
-                          Fonts.fontWeightSmall,
-                          { color: Colors.white, opacity: Opacity.opacity },
-                        ]}
-                      >
-                        {formatSeconds(item?.timeSpent)}
-                      </Text>
-                      <View
-                        style={[
-                          Layout.fullWidth,
-                          Layout.paddingForCard,
-                          Layout.rowHCenter,
-                          {
-                            backgroundColor:
-                              Colors.leaderBoardCellBackgroundColor,
-                            borderRadius: 12,
-                            height: "auto",
-                          },
-                        ]}
-                      >
-                        <View style={{ right: 25 }}>
-                          <Svg width={200} height={200}>
-                            {renderSegments(
-                              item?.correctCount,
-                              item?.incorrectCount,
-                              item?.unAttemptedCount
-                            )}
-                            <View>
-                              <Text
-                                x={70}
-                                y={70}
-                                fill="#000"
-                                style={[
-                                  Fonts.fontSizeSmall,
-                                  Fonts.fontWeightSmall,
-                                  {
-                                    textAlign: "center",
-                                    justifyContent: "center",
-                                    marginTop: "40%",
-                                    color: Colors.white,
-                                    opacity: Opacity.opacity,
-                                  },
-                                ]}
-                              >
-                                {item?.numberOfQuestions}
-                              </Text>
-                              <Text
-                                style={[
-                                  Fonts.fontSizeSmall,
-                                  Fonts.fontWeightSmall,
-                                  {
-                                    textAlign: "center",
-                                    justifyContent: "center",
-                                    color: Colors.white,
-                                    opacity: Opacity.opacity,
-                                  },
-                                ]}
-                              >
-                                Questions
-                              </Text>
-                            </View>
-                          </Svg>
-                        </View>
-
-                        <View
-                          style={{
-                            right: 25,
-                            width: "45%",
-                            borderWidth: 1,
-                            borderRadius: 10,
-                            borderColor: Colors.white,
-                          }}
-                        >
-                          <View
-                            style={[
-                              Layout.display,
-                              Layout.row,
-                              Layout.justifyContentBetween,
-                              Layout.alignItemsCenter,
-                              { marginTop: "3%", width: "90%" },
-                            ]}
-                          >
-                            <Text
-                              style={[
-                                Fonts.fontSizeSmall,
-                                Fonts.fontWeightSmall,
-                                {
-                                  color: Colors.white,
-                                  opacity: Opacity.tinyOpacity,
-                                  paddingLeft: "4%",
-                                },
-                              ]}
-                            >
-                              Accuracy Percentage
-                            </Text>
-                            <Text
-                              style={[
-                                Fonts.fontSizeTiny,
-                                Fonts.fontWeightSmall,
-                                { color: Colors.white },
-                              ]}
-                            >
-                              {/* {formattedAccuracy || "-"}% */}
-                              {item?.percentage.toFixed(2)}
-                            </Text>
-                          </View>
-                          <View style={styles.horizontalLine} />
-                          <View
-                            style={[
-                              Layout.display,
-                              Layout.row,
-                              Layout.justifyContentBetween,
-                              Layout.alignItemsCenter,
-                              { marginTop: "3%", width: "90%" },
-                            ]}
-                          >
-                            <Text
-                              style={[
-                                Fonts.fontSizeSmall,
-                                Fonts.fontWeightSmall,
-                                {
-                                  color: Colors.white,
-                                  opacity: Opacity.tinyOpacity,
-                                  paddingLeft: "4%",
-                                },
-                              ]}
-                            >
-                              Score
-                            </Text>
-                            <Text
-                              style={[
-                                Fonts.fontSizeTiny,
-                                Fonts.fontWeightSmall,
-                                { color: Colors.white },
-                              ]}
-                            >
-                              {item?.score}/{item?.fullMark}
-                            </Text>
-                          </View>
-                        </View>
-                      </View>
-                      <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightSmall,
-                          {
-                            color: Colors.white,
-                            marginTop: "2%",
-                            fontFamily: "Poppins-Italic",
-                            opacity: Opacity.opacity,
-                          },
-                        ]}
-                      >
-                        Completed on {formattedDate || "-"}
-                      </Text>
-                      <View
-                        style={{ justifyContent: "flex-end", marginTop: "3%" }}
-                      >
-                        <TouchableOpacity
-                          style={styles.smallBtn}
-                          onPress={() =>
-                            goToReportScreen(item?.id, item?.assessmentId)
-                          }
-                        >
-                          <View
-                            style={[
-                              Layout.display,
-                              Layout.row,
-                              Layout.alignItemsCenter,
-                            ]}
-                          >
-                            <Text
-                              style={[
-                                Fonts.fontSizeTiny,
-                                Fonts.fontWeightLarge,
-                                { color: Colors.buttonBorderColor },
-                              ]}
-                            >
-                              View Complete Report
-                            </Text>
-                            <AntDesign
-                              name="arrowright"
-                              size={20}
-                              color={Colors.buttonBorderColor}
-                              style={{ marginLeft: "2%", top: -1 }}
-                            />
-                          </View>
-                        </TouchableOpacity>
-                      </View>
-                    </View>
-                  </View>
-                );
-              })}
+                <Image
+                  style={{ width: 252, height: 213 }}
+                  source={Images.reportTab.landingReport}
+                  resizeMode="contain"
+                />
+                <TouchableOpacity
+                  style={[
+                    Layout.justifyContentCenter,
+                    Layout.alignItemsCenter,
+                    {
+                      width: 208,
+                      height: 38,
+                      borderWidth: 1,
+                      borderColor: Colors.buttonBorderColor,
+                      borderRadius: 8,
+                      marginTop: "8%",
+                    },
+                  ]}
+                  onPress={() => navigation.navigate("AssessmentTab")}
+                >
+                  <Text
+                    style={[
+                      Fonts.fontSizeExtraSmall,
+                      Fonts.fontWeightLarge,
+                      Layout.textAlignCenter,
+                      { color: Colors.buttonBorderColor },
+                    ]}
+                  >
+                    Explore Product
+                  </Text>
+                </TouchableOpacity>
+              </View>
             </View>
-          ))}
+          ) : (
+            <>
+              {mockReportData?.map((ele) => (
+                <View key={ele.id}>
+                  <Text
+                    style={[
+                      Fonts.fontSizeTiny,
+                      Fonts.fontWeightLarge,
+                      { color: Colors.white, opacity: Opacity.opacity },
+                    ]}
+                  >
+                    {ele?.productName}
+                  </Text>
+                  {ele?.completedMock?.map((item) => {
+                    // Given millisecond timestamp
+                    const timestamp = item?.testEndTimeStamp;
+                    // Create a Date object using the timestamp
+                    const date = new Date(timestamp);
+                    // Format the date string
+                    const formattedDate = new Intl.DateTimeFormat("en-US", {
+                      month: "long",
+                      day: "numeric",
+                      year: "numeric",
+                      hour: "numeric",
+                      minute: "numeric",
+                      // second: "numeric",
+                    }).format(date);
+                    const hour = date.getHours();
+                    const minute = date.getMinutes();
+                    //   const second = date.getSeconds();
+
+                    return (
+                      <View key={item?.assessmentId}>
+                        <View
+                          style={[
+                            Layout.fullWidth,
+                            Layout.paddingForCard,
+                            {
+                              height: "auto",
+                              backgroundColor: Colors.CardBackgroundColor,
+                              borderRadius: 12,
+                              marginTop: 10,
+                              bottom: 5,
+                            },
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeRegular,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.white },
+                            ]}
+                          >
+                            {item?.assessmentName}
+                          </Text>
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              { color: Colors.white, opacity: Opacity.opacity },
+                            ]}
+                          >
+                            {formatSeconds(item?.timeSpent)}
+                          </Text>
+                          <View
+                            style={[
+                              Layout.fullWidth,
+                              Layout.paddingForCard,
+                              Layout.rowHCenter,
+                              {
+                                backgroundColor:
+                                  Colors.leaderBoardCellBackgroundColor,
+                                borderRadius: 12,
+                                height: "auto",
+                              },
+                            ]}
+                          >
+                            <View style={{ right: 25 }}>
+                              <Svg width={200} height={200}>
+                                {renderSegments(
+                                  item?.correctCount,
+                                  item?.incorrectCount,
+                                  item?.unAttemptedCount
+                                )}
+                                <View>
+                                  <Text
+                                    x={70}
+                                    y={70}
+                                    fill="#000"
+                                    style={[
+                                      Fonts.fontSizeSmall,
+                                      Fonts.fontWeightSmall,
+                                      {
+                                        textAlign: "center",
+                                        justifyContent: "center",
+                                        marginTop: "40%",
+                                        color: Colors.white,
+                                        opacity: Opacity.opacity,
+                                      },
+                                    ]}
+                                  >
+                                    {item?.numberOfQuestions}
+                                  </Text>
+                                  <Text
+                                    style={[
+                                      Fonts.fontSizeSmall,
+                                      Fonts.fontWeightSmall,
+                                      {
+                                        textAlign: "center",
+                                        justifyContent: "center",
+                                        color: Colors.white,
+                                        opacity: Opacity.opacity,
+                                      },
+                                    ]}
+                                  >
+                                    Questions
+                                  </Text>
+                                </View>
+                              </Svg>
+                            </View>
+
+                            <View
+                              style={{
+                                right: 25,
+                                width: "45%",
+                                borderWidth: 1,
+                                borderRadius: 10,
+                                borderColor: Colors.white,
+                              }}
+                            >
+                              <View
+                                style={[
+                                  Layout.display,
+                                  Layout.row,
+                                  Layout.justifyContentBetween,
+                                  Layout.alignItemsCenter,
+                                  { marginTop: "3%", width: "90%" },
+                                ]}
+                              >
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeSmall,
+                                    Fonts.fontWeightSmall,
+                                    {
+                                      color: Colors.white,
+                                      opacity: Opacity.tinyOpacity,
+                                      paddingLeft: "4%",
+                                    },
+                                  ]}
+                                >
+                                  Accuracy Percentage
+                                </Text>
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeTiny,
+                                    Fonts.fontWeightSmall,
+                                    { color: Colors.white },
+                                  ]}
+                                >
+                                  {/* {formattedAccuracy || "-"}% */}
+                                  {item?.percentage.toFixed(2)}
+                                </Text>
+                              </View>
+                              <View style={styles.horizontalLine} />
+                              <View
+                                style={[
+                                  Layout.display,
+                                  Layout.row,
+                                  Layout.justifyContentBetween,
+                                  Layout.alignItemsCenter,
+                                  { marginTop: "3%", width: "90%" },
+                                ]}
+                              >
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeSmall,
+                                    Fonts.fontWeightSmall,
+                                    {
+                                      color: Colors.white,
+                                      opacity: Opacity.tinyOpacity,
+                                      paddingLeft: "4%",
+                                    },
+                                  ]}
+                                >
+                                  Score
+                                </Text>
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeTiny,
+                                    Fonts.fontWeightSmall,
+                                    { color: Colors.white },
+                                  ]}
+                                >
+                                  {item?.score}/{item?.fullMark}
+                                </Text>
+                              </View>
+                            </View>
+                          </View>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                marginTop: "2%",
+                                fontFamily: "Poppins-Italic",
+                                opacity: Opacity.opacity,
+                              },
+                            ]}
+                          >
+                            Completed on {formattedDate || "-"}
+                          </Text>
+                          <View
+                            style={{
+                              justifyContent: "flex-end",
+                              marginTop: "3%",
+                            }}
+                          >
+                            <TouchableOpacity
+                              style={styles.smallBtn}
+                              onPress={() =>
+                                goToReportScreen(item?.id, item?.assessmentId)
+                              }
+                            >
+                              <View
+                                style={[
+                                  Layout.display,
+                                  Layout.row,
+                                  Layout.alignItemsCenter,
+                                ]}
+                              >
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeTiny,
+                                    Fonts.fontWeightLarge,
+                                    { color: Colors.buttonBorderColor },
+                                  ]}
+                                >
+                                  View Complete Report
+                                </Text>
+                                <AntDesign
+                                  name="arrowright"
+                                  size={20}
+                                  color={Colors.buttonBorderColor}
+                                  style={{ marginLeft: "2%", top: -1 }}
+                                />
+                              </View>
+                            </TouchableOpacity>
+                          </View>
+                        </View>
+                      </View>
+                    );
+                  })}
+                </View>
+              ))}
+            </>
+          )}
         </ScrollView>
       )}
 
