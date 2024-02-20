@@ -994,13 +994,13 @@ const LoginScreen = () => {
   };
 
   return (
-    <View style={[Layout.paddingForFullScreen, { marginTop: "0%",}]}>
+    <View style={[Layout.paddingForFullScreen, { marginTop: "10%" }]}>
       <View>
         <Image source={Images.logo} style={styles.logo} />
       </View>
       {loginWithMobile ? (
         <View>
-          <View style={{ width: "60%" }}>
+          <View style={{ width: "80%" }}>
             <Text
               style={[
                 Fonts.fontSizeExtraLarge,
@@ -1011,7 +1011,7 @@ const LoginScreen = () => {
               Welcome to ExamFactor!
             </Text>
           </View>
-          <View style={{ width: "60%" }}>
+          <View style={{ width: "75%" }}>
             <Text
               style={[
                 Fonts.fontSizeExtraSmall,
@@ -1027,7 +1027,7 @@ const LoginScreen = () => {
             enabled={true}
           >
             <TouchableWithoutFeedback onPress={handleOutsideTap}>
-              <View>
+              <View style={{ marginTop: "3%", marginLeft: "3%" }}>
                 <Controller
                   name="mobileNumber"
                   control={control}
@@ -1115,11 +1115,8 @@ const LoginScreen = () => {
                 {errors.mobileNumber && (
                   <Text
                     style={{
-                      // position: "absolute",
                       flex: 1,
                       color: "red",
-                      // marginTop: "2%",
-                      // marginLeft: "1%",
                       left: 20,
                       top: 10,
                       opacity: 0.5,
@@ -1174,29 +1171,26 @@ const LoginScreen = () => {
               </View>
             </TouchableWithoutFeedback>
           </KeyboardAvoidingView>
-          <TouchableOpacity
-            onPress={() => {
-              setLoginWithMobile(false);
-              clearTextInputs();
-            }}
-            style={{ marginTop: "5%" }}
-          >
-            <Text
-              style={[
-                Fonts.fontSizeExtraSmall,
-                Fonts.fontWeightRegular,
-                {
-                  color: Colors.buttonTextColor,
-                  // marginTop: 90,
-                  top: 80,
-                  left: 20,
-                  // position: "absolute",
-                },
-              ]}
+          {/* <View style={{marginTop:'3%',marginLeft:'5%'}}>
+            <TouchableOpacity
+              onPress={() => {
+                setLoginWithMobile(false);
+                clearTextInputs();
+              }}
             >
-              Login with Username & Password
-            </Text>
-          </TouchableOpacity>
+              <Text
+                style={[
+                  Fonts.fontSizeExtraSmall,
+                  Fonts.fontWeightRegular,
+                  {
+                    color: Colors.buttonTextColor,
+                  },
+                ]}
+              >
+                 Login with Username & Password
+              </Text>
+            </TouchableOpacity>
+          </View> */}
         </View>
       ) : (
         <>
@@ -1228,7 +1222,7 @@ const LoginScreen = () => {
             enabled={true}
           >
             <TouchableWithoutFeedback onPress={handleOutsideTap}>
-              <View>
+              <View style={{ marginTop: "3%", marginLeft: "3%" }}>
                 <Controller
                   name="username"
                   control={control}
@@ -1281,9 +1275,6 @@ const LoginScreen = () => {
                 {errors.username && (
                   <Text
                     style={{
-                      // position: "absolute",
-                      top: 75,
-                      left: 20,
                       color: "rgba(255,0,0,0.5)",
                     }}
                   >
@@ -1347,9 +1338,6 @@ const LoginScreen = () => {
                 {errors.password && (
                   <Text
                     style={{
-                      // position: "absolute",
-                      top: 75,
-                      left: 20,
                       color: "rgba(255,0,0,0.5)",
                     }}
                   >
@@ -1359,7 +1347,7 @@ const LoginScreen = () => {
               </View>
             </TouchableWithoutFeedback>
           </KeyboardAvoidingView>
-          <View>
+          {/* <View style={{marginTop:'3%',marginLeft:'5%'}}>
             <TouchableOpacity
               onPress={() => {
                 setLoginWithMobile(true);
@@ -1372,24 +1360,40 @@ const LoginScreen = () => {
                   Fonts.fontWeightRegular,
                   {
                     color: Colors.buttonTextColor,
-                    // marginTop: 90,
-                    top: 90,
-                    left: 20,
-                    // position: "absolute",
                   },
                 ]}
               >
                 Login with phone number
               </Text>
             </TouchableOpacity>
-          </View>
+          </View> */}
         </>
       )}
 
-      <View style={{ marginTop: "5%" }}>
-        <View
-          style={[Layout.row, Layout.alignItemsCenter, { top: 90, left: 20 }]}
+      <View style={{ marginTop: "6%", marginLeft: "5%" }}>
+        <TouchableOpacity
+          onPress={() => {
+            setLoginWithMobile(!loginWithMobile);
+            clearTextInputs();
+            console.log("Button pressed!");
+          }}
         >
+          <Text
+            style={{
+              fontSize: 16,
+              fontWeight: "400",
+              color: Colors.buttonTextColor,
+            }}
+          >
+            {loginWithMobile
+              ? "Login with Username & Password"
+              : "Login with phone number"}
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      <View style={{ marginTop: "5%", marginLeft: "5%" }}>
+        <View style={[Layout.row, Layout.alignItemsCenter]}>
           <TouchableOpacity
             onPress={() => handleCheckboxToggle()}
             activeOpacity={0.8}
@@ -1416,7 +1420,7 @@ const LoginScreen = () => {
           </Text>
         </View>
       </View>
-      <View  style={styles.footerContainer}>
+      <View style={{marginTop:'15%'}}>
         <View style={[Layout.row, styles.termsAndConditions]}>
           <Text
             style={[
@@ -1471,7 +1475,7 @@ const LoginScreen = () => {
             flexDirection: "row",
             justifyContent: "center",
             alignContent: "center",
-            top: 130,
+            marginTop: "5%",
           }}
         >
           <TouchableOpacity
@@ -1528,29 +1532,25 @@ export default LoginScreen;
 
 const styles = StyleSheet.create({
   logo: {
-    top: 50,
-    left: 20,
+    marginTop: "10%",
+    marginLeft: "4%",
   },
   heading: {
     color: Colors.white,
-    top: 60,
-    left: 20,
+    marginLeft: "5%",
   },
   subheading: {
     color: Colors.shareText,
-    top: 60,
-    left: 20,
+    marginLeft: "5%",
   },
   mobileNumberInput: {
-    width: "90%",
+    width: "100%",
     height: 48,
-    top: 70,
-    left: 20,
     color: "rgba(255, 255, 255, 0.3)",
     borderWidth: 1,
     borderRadius: 12,
     paddingHorizontal: 10,
-    marginTop: 10,
+    marginTop: 12,
   },
   checkbox: {
     width: 22,
@@ -1563,7 +1563,9 @@ const styles = StyleSheet.create({
   },
 
   termsAndConditions: {
-    top: 110,
+    marginTop: "5%",
+    // marginLeft: "5%",
+    marginRight: "4%",
     width: "80%",
     height: 18,
     alignSelf: "center",
@@ -1578,5 +1580,4 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
- 
 });
