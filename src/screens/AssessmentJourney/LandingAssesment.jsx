@@ -169,7 +169,7 @@ const LandingAssesment = () => {
       dispatch(showProductsData(categorizedProducts));
       setIsLoading(false);
     } catch (error) {
-      if (error?.response?.status === 401 || error?.code === 'invalid_grant') {
+      if (error?.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
           routes: [{ name: 'Login' }],

@@ -294,7 +294,7 @@ const SidebarUnAuthed = (props) => {
       await AsyncStorage.removeItem("selectedGoals");
       navigation.reset({
         index: 0,
-        routes: [{ name: "SaptarshiLogin" }],
+        routes: [{ name: "Login" }],
       });
     } catch (err) {
       console.log("logout error", err);

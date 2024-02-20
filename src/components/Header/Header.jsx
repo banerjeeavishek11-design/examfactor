@@ -53,7 +53,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
         if (error?.response?.status === 401 || error.code === "invalid_grant") {
           navigation.reset({
             index: 0,
-            routes: [{ name: "SaptarshiLogin" }],
+            routes: [{ name: "Login" }],
           });
           await AsyncStorage.removeItem("accessToken");
           notifyMessage("Login required");
@@ -133,7 +133,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
             </View>
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={handleOpenDrawer}
+            onPress={()=>handleOpenDrawer()}
             style={{ marginTop: "10%" }}
           >
             <Image

@@ -39,23 +39,25 @@ api.interceptors.response.use(
   async (error) => {
     console.log("entered ERROR");
     const originalRequest = error.config;
-    console.log("original req: ",originalRequest);
+    // console.log("original req: ",originalRequest);
     console.log('token error', error);
     if (error?.response?.status === 401 && !originalRequest.retry) {
       originalRequest.retry = true;
-      console.log("ERROR ENTER");
+      console.log("ERROR ENTER 401");
       // Check if there's already a refreshPromise ongoing
       if (!isRefreshing) {
         isRefreshing = true;
         console.log("ISREFRESHING ENTER");
         try {
+          console.log("ENTER TRY CATCH");
           const rt = await AsyncStorage.getItem('refreshToken');
           const accessToken = await AsyncStorage.getItem('accessToken');
-          const result = await refreshToken(rt, accessToken);
 
+          const result = await refreshToken(rt, accessToken);
+          console.log("RESULTTT: ",result);
           await AsyncStorage.setItem('accessToken', result.data.access_token);
-              await AsyncStorage.setItem('refreshToken', result.data.refresh_token);
-          console.log("tokens updated");
+          await AsyncStorage.setItem('refreshToken', result.data.refresh_token);
+          console.log("TOKENS UPDATED!!!");
 
           // Set the new token in the originalRequest header
           originalRequest.headers.Authorization = `Bearer ${result.data.accessToken}`;
