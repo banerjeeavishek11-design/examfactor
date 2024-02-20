@@ -46,6 +46,7 @@ jobs:
 
       - name: Build
         run: ./android/gradlew assembleRelease
+        working-directory: ./android
         env:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
