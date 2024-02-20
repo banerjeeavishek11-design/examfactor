@@ -130,7 +130,7 @@ const ResendOTPBottomSheet = (props) => {
 
             <View style={[Layout.rowCenter, Layout.justifyContentAround]}>
               {pinRefs.map((ref, index) => (
-                <View key={ref}>
+                <View key={index}>
                   <View style={styles.textInputView}>
                     <TextInput
                       ref={ref}
