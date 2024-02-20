@@ -825,7 +825,7 @@ import { showStudentSelectedGoalData } from "../../store/studentSelectedGoalData
 const LoginScreen = () => {
   const [loginWithMobile, setLoginWithMobile] = useState(true);
   const [isChecked, setIsChecked] = useState(true);
-  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isModalVisible, setIsModalVisible] = useState(true);
   const [phoneNumber, setPhoneNumber] = useState();
   const [resendOtpCount, setResendOtpCount] = useState(0);
   const [textInputValues, setTextInputValues] = useState({
