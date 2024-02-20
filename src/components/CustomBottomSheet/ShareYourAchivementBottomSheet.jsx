@@ -23,6 +23,10 @@ const ShareYourAchivementBottomSheet = (props) => {
   const { Layout, Images, Fonts } = useTheme();
 
   const coinVal = useSelector((state) => state.coinStore.coinContainer);
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+  const examName = selectedGoals[0].exams[0].exam;
 
   const handleSlideDown = () => {
     // setIsCodeCopied(false);
@@ -32,9 +36,9 @@ const ShareYourAchivementBottomSheet = (props) => {
   const socialShare = async () => {
     try {
       const shareOptions = {
-        title: "Examfactor: Apps on Google Play",
-        message: "Examfactor: Your Essential Exam Prep App",
-        url: "https://play.google.com/store/apps/details?id=com.examfactor",
+        title: "Examfactor",
+        message: `I am practicing with the most realistic ${selectedGoals[0].categoryName} ${examName} test series. Sign up and you will get 50 coins for free to buy this.`,
+        url: "https://www.examfactor.com/share/coins",
       };
       await Share.open(shareOptions);
     } catch (error) {
@@ -48,10 +52,8 @@ const ShareYourAchivementBottomSheet = (props) => {
         visible={shareYourAchivementsBottomSheetVisible}
         animationType="slide"
         transparent={true}
-        // onRequestClose={closeBottomSheet}
       >
         <View style={styles.modalContainer}>
-          {/* Content of the bottom sheet */}
           <View
             style={[
               styles.bottomSheetContent,
@@ -59,23 +61,12 @@ const ShareYourAchivementBottomSheet = (props) => {
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
-            {/* Add your bottom sheet content here */}
-            {/* For example: */}
             <TouchableOpacity
               onPress={handleSlideDown}
               style={[{ position: "absolute", top: -35, left: "92%" }]}
             >
               <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
-            {/* <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
-              </TouchableOpacity>
-            </View> */}
-
             <View
               style={[
                 Layout.fullWidth,
@@ -107,7 +98,8 @@ const ShareYourAchivementBottomSheet = (props) => {
                     { color: Colors.white },
                   ]}
                 >
-                  You are doing great & have earned <Text style={{color:'#FAB123'}}>{coinVal}</Text> coins.
+                  You are doing great & have earned{" "}
+                  <Text style={{ color: "#FAB123" }}>{coinVal}</Text> coins.
                 </Text>
                 <Text
                   style={[

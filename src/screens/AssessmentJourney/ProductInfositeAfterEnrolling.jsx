@@ -126,7 +126,11 @@ const ProductInfositeAfterEnrolling = () => {
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
-
+  
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+  const examName = selectedGoals[0].exams[0].exam;
   useFocusEffect(
     React.useCallback(() => {
       getProductById();
@@ -405,9 +409,9 @@ const ProductInfositeAfterEnrolling = () => {
   const socialShare = async () => {
     try {
       const shareOptions = {
-        title: "Examfactor: Apps on Google Play",
-        message: "Examfactor: Your Essential Exam Prep App",
-        url: "https://play.google.com/store/apps/details?id=com.examfactor",
+        title: "Examfactor",
+        message: `Hey, check out the most realistic ${selectedGoals[0].categoryName} ${examName} test series from ExamFactor.Sign up now and get free 50 coins to purchase it.`,
+        url: "https://www.examfactor.com/share/product",
       };
       await Share.open(shareOptions);
     } catch (error) {

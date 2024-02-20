@@ -330,7 +330,6 @@ const Home = ({ route }) => {
     getMyProfile(accessToken)
       .then((res) => {
         const { fullName, dob, email } = res.data;
-        console.log("fullName, dob, email", fullName, dob, email);
         if (!fullName || !dob || !email) {
           setShowAutoProfileBottomSheet(true);
         } else {

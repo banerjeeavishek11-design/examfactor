@@ -63,8 +63,6 @@ const ResendOTPBottomSheet = (props) => {
     }
   }, [otpValue]);
 
-  console.log(otpValue);
-
   const handleSlideDown = () => {
     setResendOTPBottomSheetVisible(false);
   };
@@ -98,6 +96,33 @@ const ResendOTPBottomSheet = (props) => {
     }
     setOTPValue("");
   };
+
+  const handleBackspace = (index) => {
+    if (index > 0 && otpValue[index - 1]) {
+      const newOTPValue = [...otpValue];
+      newOTPValue[index - 1] = "";
+      setOTPValue(newOTPValue);
+      // Move focus to the previous input field
+      if (pinRefs[index - 1] && pinRefs[index - 1].current) {
+        pinRefs[index - 1].current.focus();
+      }
+    }
+  };
+
+  const handleInputChange = (text, index) => {
+    const newOTPValue = [...otpValue];
+    newOTPValue[index] = text;
+    setOTPValue(newOTPValue.join(""));
+    // Move focus to the next input field
+    if (
+      index < pinRefs.length - 1 &&
+      pinRefs[index + 1] &&
+      pinRefs[index + 1].current
+    ) {
+      pinRefs[index + 1].current.focus();
+    }
+  };
+
 
   return (
     <View style={styles.container}>
@@ -147,9 +172,15 @@ const ResendOTPBottomSheet = (props) => {
                         newOTPValue[index] = text;
                         setOTPValue(newOTPValue.join(""));
                       }}
+                      // onChangeText={(text) => handleInputChange(text, index)}
+                      // onKeyPress={({ nativeEvent }) => {
+                      //   if (nativeEvent.key === "Backspace") {
+                      //     handleBackspace(index);
+                      //   }
+                      // }}
                       style={[
                         Fonts.fontSizeExtraLarge,
-                        { color: Colors.white,textAlign:'center' },
+                        { color: Colors.white, textAlign: "center" },
                       ]}
                     />
                   </View>
@@ -184,7 +215,7 @@ const ResendOTPBottomSheet = (props) => {
                     Fonts.fontWeightSmall,
                     {
                       color: Colors.buttonBackgroundColor,
-                      color: disableButton && "lightblue",
+                      opacity: disableButton ? 1 : 0.5,
                     },
                   ]}
                 >
@@ -202,7 +233,9 @@ const ResendOTPBottomSheet = (props) => {
                   </Text>
                 </View>
               </TouchableOpacity>
-              <TouchableOpacity onPress={()=>setResendOTPBottomSheetVisible(false)}>
+              <TouchableOpacity
+                onPress={() => setResendOTPBottomSheetVisible(false)}
+              >
                 <Text
                   style={[
                     Fonts.fontSizeRegular,
@@ -219,8 +252,8 @@ const ResendOTPBottomSheet = (props) => {
                 style={[
                   styles.button,
                   {
-                      backgroundColor:Colors.buttonBackgroundColor,
-                      opacity: otpValue.length === 6 ? 1: 0.5,
+                    backgroundColor: Colors.buttonBackgroundColor,
+                    opacity: otpValue.length === 6 ? 1 : 0.5,
                   },
                 ]}
                 onPress={() => handleVerify()}
@@ -230,7 +263,10 @@ const ResendOTPBottomSheet = (props) => {
                   style={[
                     Fonts.fontSizeRegular,
                     Fonts.fontWeightLarge,
-                    { color: Colors.homeScreenSmallBtnText,textAlign:'center' },
+                    {
+                      color: Colors.homeScreenSmallBtnText,
+                      textAlign: "center",
+                    },
                   ]}
                 >
                   VERIFY
@@ -282,9 +318,9 @@ const styles = StyleSheet.create({
     borderBottomColor: "white",
   },
   button: {
-    justifyContent:'center',
+    justifyContent: "center",
     backgroundColor: Colors.buttonBackgroundColor,
-    height:48,
+    height: 48,
     borderRadius: 15,
     alignItems: "center",
   },
