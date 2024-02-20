@@ -202,7 +202,7 @@ const ResendOTPBottomSheet = (props) => {
                   </Text>
                 </View>
               </TouchableOpacity>
-              <TouchableOpacity>
+              <TouchableOpacity onPress={()=>setResendOTPBottomSheetVisible(false)}>
                 <Text
                   style={[
                     Fonts.fontSizeRegular,
