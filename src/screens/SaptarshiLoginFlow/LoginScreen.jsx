@@ -1000,7 +1000,7 @@ const LoginScreen = () => {
       </View>
       {loginWithMobile ? (
         <View>
-          <View style={{ width: "50%" }}>
+          <View style={{ width: "60%" }}>
             <Text
               style={[
                 Fonts.fontSizeExtraLarge,
@@ -1120,8 +1120,8 @@ const LoginScreen = () => {
                       color: "red",
                       // marginTop: "2%",
                       // marginLeft: "1%",
-                      left: 32,
-                      top: 30,
+                      left: 20,
+                      top: 10,
                       opacity: 0.5,
                     }}
                   >
@@ -1200,7 +1200,7 @@ const LoginScreen = () => {
         </View>
       ) : (
         <>
-          <View style={{ width: "50%" }}>
+          <View style={{ width: "60%" }}>
             <Text
               style={[
                 Fonts.fontSizeExtraLarge,
