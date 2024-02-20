@@ -34,6 +34,13 @@ jobs:
         with:
           fileName: 'android/app/debug.keystore'
           encodedString: ${{ secrets.KEYSTORE }}
+          
+      - name: Decode Keystore - 2
+        id: decode_keystore_2
+        uses: timheuer/base64-to-file@v1
+        with:
+          fileName: 'android/app/google-services.json'
+          encodedString: ${{ secrets.GOOGOLE_SERVICES }}
 
       # Set Current Date As Env Variable
       - name: Set current date as env variable
