@@ -40,7 +40,7 @@ jobs:
         uses: timheuer/base64-to-file@v1
         with:
           fileName: 'android/app/google-services.json'
-          encodedString: ${{ secrets.GOOGOLE_SERVICES }}
+          encodedString: ${{ secrets.GOOGLE_SERVICES }}
 
       # Set Current Date As Env Variable
       - name: Set current date as env variable
