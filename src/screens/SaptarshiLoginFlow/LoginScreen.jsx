@@ -1375,7 +1375,6 @@ const LoginScreen = () => {
           onPress={() => {
             setLoginWithMobile(!loginWithMobile);
             clearTextInputs();
-            console.log("Button pressed!");
           }}
         >
           <Text
