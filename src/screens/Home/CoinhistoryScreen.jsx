@@ -199,7 +199,7 @@ const CoinhistoryScreen = () => {
             </View>
             <ScrollView
               showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ paddingBottom: '20%' }}
+              contentContainerStyle={{ paddingBottom: '35%' }}
             >
               {selectedOption === 'Received' ? (
                 <>

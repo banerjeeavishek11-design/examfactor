@@ -163,7 +163,8 @@ const LandingReport = () => {
         </View>
       ) : (
         <ScrollView
-          style={[Layout.paddingForFullScreen, { paddingBottom: "15%" }]}
+          contentContainerStyle={[Layout.paddingForFullScreen, { paddingBottom: "20%" }]}
+          showsVerticalScrollIndicator={false}
         >
           {mockReportData?.length === 0 ? (
             <View
