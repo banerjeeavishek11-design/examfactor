@@ -1370,7 +1370,23 @@ const LoginScreen = () => {
         </>
       )}
 
-      <View style={{ marginTop: "6%", marginLeft: "5%" }}>
+      {!loginWithMobile ? (
+        <View style={{ marginTop: "6%", marginLeft: "5%" }}>
+          <TouchableOpacity>
+            <Text
+              style={{
+                fontSize: 16,
+                fontWeight: "400",
+                color: Colors.buttonTextColor,
+              }}
+            >
+              Forgot password?
+            </Text>
+          </TouchableOpacity>
+        </View>
+      ) : null}
+
+      <View style={{ marginTop: "4%", marginLeft: "5%" }}>
         <TouchableOpacity
           onPress={() => {
             setLoginWithMobile(!loginWithMobile);
@@ -1419,7 +1435,7 @@ const LoginScreen = () => {
           </Text>
         </View>
       </View>
-      <View style={{marginTop:'15%'}}>
+      <View style={{ marginTop: "15%" }}>
         <View style={[Layout.row, styles.termsAndConditions]}>
           <Text
             style={[
