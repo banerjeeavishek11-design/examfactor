@@ -269,10 +269,7 @@ const EditProfileDetailsBottomSheet = (props) => {
                                 flex: 1,
                                 justifyContent: 'flex-end',
                                 top: 5,
-                                opacity:
-                                  values.fullName && values.dob && values.email
-                                    ? 1
-                                    : 0.5,
+                                opacity: values.fullName && values.dob && values.email ? 1 : 0.5,
                               },
                             ]}
                           >

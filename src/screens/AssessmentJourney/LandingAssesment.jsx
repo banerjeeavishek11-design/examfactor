@@ -29,6 +29,7 @@ import { showPurchasedProduct } from '../../store/purchasedProduct';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { userActivity } from '../../utils/userActivity';
 import moment from 'moment';
+import LinearGradient from 'react-native-linear-gradient';
 
 const LandingAssesment = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -53,6 +54,7 @@ const LandingAssesment = () => {
   const [studentPurchasedProduct, setStudentPurchasedProduct] = useState([]);
   const [allPurchaseProduct, setAllPurchaseProduct] = useState([]);
   const [allCategorizedProduct, setAllCategorizedProduct] = useState([]);
+
 
   const onRefresh = React.useCallback(() => {
     setRefreshing(true);
@@ -444,6 +446,50 @@ const LandingAssesment = () => {
                     );
                   })}
                 </ScrollView>
+
+                <View style={[{ marginTop: "3%" }]}>
+                <TouchableOpacity
+                  onPress={() => setreferAndEarnBottomsheetVisible(true)}
+                >
+                  <LinearGradient
+                    start={{ x: 0.0, y: 0.0 }}
+                    end={{ x: 1.0, y: 0.0 }}
+                    colors={["#F0C654", "#F3D678", "#D6BDA6"]}
+                    style={[
+                      Layout.fullWidth,
+                      Layout.paddingForCard,
+                      {
+                        borderRadius: 16,
+                        height: 67,
+                        paddingTop: "2%",
+                      },
+                    ]}
+                  >
+                    <View
+                      style={[
+                        Layout.row,
+                        Layout.alignItemsCenter,
+                        Layout.justifyContentBetween,
+                      ]}
+                    >
+                      <Text
+                        style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}
+                      >
+                        Refer & Earn 100 coins
+                      </Text>
+                      <Image
+                        style={{ width: 23, height: 12 }}
+                        source={Images.homeScreen.referRightArrow}
+                        resizeMode={"contain"}
+                      />
+                    </View>
+                    <Text style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}>
+                      Invite your friends today!
+                    </Text>
+                  </LinearGradient>
+                </TouchableOpacity>
+              </View>
+
 
                 {showProductInCategorized?.length === 0 ? (
                   <Text

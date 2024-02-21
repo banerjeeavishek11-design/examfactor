@@ -14,6 +14,9 @@ import AntDesign from "react-native-vector-icons/AntDesign";
 import PrimaryGradient from "../LinearGradient/PrimaryGradient";
 import Share from "react-native-share";
 import { useSelector } from "react-redux";
+import { getReferralDetails } from "../../services/studentService";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const ShareYourAchivementBottomSheet = (props) => {
   const {
@@ -21,6 +24,7 @@ const ShareYourAchivementBottomSheet = (props) => {
     setShareYourAchivementsBottomSheetVisible,
   } = props;
   const { Layout, Images, Fonts } = useTheme();
+  const [referralDetails, setReferralDetails] = useState();
 
   const coinVal = useSelector((state) => state.coinStore.coinContainer);
   const selectedGoals = useSelector(
@@ -28,16 +32,49 @@ const ShareYourAchivementBottomSheet = (props) => {
   );
   const examName = selectedGoals[0].exams[0].exam;
 
+
+
+  useEffect(() => {
+    getReferralDetailsData();
+  }, [shareYourAchivementsBottomSheetVisible]);
+
   const handleSlideDown = () => {
     // setIsCodeCopied(false);
     setShareYourAchivementsBottomSheetVisible(false);
   };
 
+  const getReferralDetailsData = async () => {
+    const accessToken = await AsyncStorage.getItem("accessToken");
+    await getReferralDetails(accessToken)
+      .then((res) => {
+        setReferralDetails(res.data);
+        console.log("resFromReferral", res.data);
+      })
+      .catch((error) => {
+        console.log("errorFromFetchCoinDetails", error);
+        if (error.code === "invalid_grant") {
+          console.log("errorFromFetchCoinDetails", error);
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Login" }],
+          });
+          AsyncStorage.removeItem("accessToken");
+          notifyMessage("Login required");
+        } else {
+          notifyMessage("Something went wrong while fetching coupon details");
+        }
+      });
+  };
+
+
+
+
+
   const socialShare = async () => {
     try {
       const shareOptions = {
         title: "Examfactor",
-        message: `I am practicing with the most realistic ${selectedGoals[0].categoryName} ${examName} test series. Sign up and you will get 50 coins for free to buy this.`,
+        message: `I am practicing with the most realistic ${selectedGoals[0].categoryName} ${examName} test series. Sign up and you will get 50 coins for free to buy this. Your referral code is: ${referralDetails.referralCode}`,
         url: "https://www.examfactor.com/share/coins",
       };
       await Share.open(shareOptions);
@@ -82,18 +119,18 @@ const ShareYourAchivementBottomSheet = (props) => {
             >
               <Image
                 style={{
-                  width: 85,
-                  height: 85,
+                  width: 95,
+                  height: 80,
                   top: -1,
-                  width: "20%",
+                  // width: "20%",
                 }}
                 source={Images.scholarShipTest.trophy}
                 resizeMode={"contain"}
               />
-              <View style={{ width: "70%", left: 20 }}>
+              <View style={{ width: "65%", left: 20 }}>
                 <Text
                   style={[
-                    Fonts.fontSizeRegular,
+                    Fonts.fontSizeExtraSmall,
                     Fonts.fontWeightLarge,
                     { color: Colors.white },
                   ]}

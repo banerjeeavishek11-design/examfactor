@@ -71,11 +71,13 @@ const ReferandearnBottomsheet = (props) => {
       });
   };
 
+// console.log('referralDetails',referralDetails.referralCode)
+
   const socialShare = async () => {
     try {
       const shareOptions = {
         title: "Examfactor",
-        message: `Let’s crack ${selectedGoals[0].categoryName} ${examName} with the most realistic Test series from ExamFactor. Sign up to get free 50 coins.`,
+        message: `Let’s crack ${selectedGoals[0].categoryName} ${examName} with the most realistic Test series from ExamFactor. Sign up to get free 50 coins. Your referral code is: ${referralDetails.referralCode}`,
         url: "https://www.examfactor.com/share/refer",
       };
       await Share.open(shareOptions);

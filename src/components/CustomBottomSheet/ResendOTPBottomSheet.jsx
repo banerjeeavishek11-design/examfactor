@@ -15,9 +15,12 @@ import { useTheme } from "../../hooks";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { TextInput } from "react-native-gesture-handler";
 import { useNavigation } from "@react-navigation/native";
-import { getOtpVerification } from "../../services/loginService";
+import {
+  getOtpFromPhonenumber,
+  getOtpVerification,
+} from "../../services/loginService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { notifyMessage } from "../../utils/error-toast-API";
+import { notifyInfoMessage, notifyMessage } from "../../utils/error-toast-API";
 
 const ResendOTPBottomSheet = (props) => {
   const {
@@ -41,6 +44,7 @@ const ResendOTPBottomSheet = (props) => {
     useRef(null),
   ];
   const [otpValue, setOTPValue] = useState("");
+  const [resendOtpCount, setResendOtpCount] = useState(0);
 
   useEffect(() => {
     const focusNextInput = (index) => {
@@ -81,6 +85,7 @@ const ResendOTPBottomSheet = (props) => {
       await AsyncStorage.setItem("accessToken", data.data.access_token);
       await AsyncStorage.setItem("refreshToken", data.data.refresh_token);
       getStudentSelectedGoal();
+      setResendOTPBottomSheetVisible(false);
     } catch (error) {
       console.log("error from get OTP Verification " + error);
       if (error?.response?.status === 401 || error.code === "invalid_grant") {
@@ -91,9 +96,10 @@ const ResendOTPBottomSheet = (props) => {
         AsyncStorage.removeItem("accessToken");
         setLoading(false);
         notifyMessage("Login required");
+        setResendOTPBottomSheetVisible(false);
       } else {
-        notifyMessage("Something went wrong while OTP Verification");
-        navigation.goBack();
+        setResendOTPBottomSheetVisible(false);
+        notifyInfoMessage("OTP has been Expired");
       }
     }
     setOTPValue("");
@@ -103,27 +109,58 @@ const ResendOTPBottomSheet = (props) => {
     if (index > 0 && otpValue[index - 1]) {
       const newOTPValue = [...otpValue];
       newOTPValue[index - 1] = "";
-      setOTPValue(newOTPValue);
+      setOTPValue(newOTPValue.join(""));
       // Move focus to the previous input field
       if (pinRefs[index - 1] && pinRefs[index - 1].current) {
         pinRefs[index - 1].current.focus();
       }
+    } else if (index === 0 && otpValue[index]) {
+      const newOTPValue = [...otpValue];
+      newOTPValue[index] = "";
+      setOTPValue(newOTPValue.join(""));
     }
   };
 
-  const handleInputChange = (text, index) => {
-    const newOTPValue = [...otpValue];
-    newOTPValue[index] = text;
-    setOTPValue(newOTPValue.join(""));
-    // Move focus to the next input field
-    if (
-      index < pinRefs.length - 1 &&
-      pinRefs[index + 1] &&
-      pinRefs[index + 1].current
-    ) {
-      pinRefs[index + 1].current.focus();
+  const resendOTP = async () => {
+    // if (Object.keys(errors).length === 0) {
+    // setPhoneNumber(mobileNumber);
+    let params = {
+      phoneNumber: mobileNumber,
+    };
+    try {
+      let data = await getOtpFromPhonenumber(params);
+      console.log("data from resend", data);
+      setResendOtpCount(data.data.expires_in);
+      // setIsModalVisible((prev) => !prev);
+    } catch (error) {
+      console.log("error from getOTP " + error);
+      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        setLoading(false);
+        notifyMessage("Login required");
+      } else {
+        notifyMessage("Something went wrong while get OTP");
+        setResendOTPBottomSheetVisible(false);
+      }
     }
+    // }
   };
+
+  useEffect(() => {
+    if (resendOtpCount != 0) {
+      const interval = setInterval(() => {
+        setResendOtpCount((prevCountdown) => prevCountdown - 1);
+      }, 1000);
+
+      return () => clearInterval(interval);
+    } else if (resendOtpCount === 0) {
+      return;
+    }
+  }, [resendOtpCount]);
 
   return (
     <View style={styles.container}>
@@ -144,12 +181,12 @@ const ResendOTPBottomSheet = (props) => {
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
-            <TouchableOpacity
+            {/* <TouchableOpacity
               onPress={handleSlideDown}
               style={{ position: "absolute", top: -35, left: "98%" }}
             >
               <AntDesign name="close" size={24} color="white" />
-            </TouchableOpacity>
+            </TouchableOpacity> */}
             <View style={styles.center}>
               <TouchableOpacity
                 style={styles.slideIndicator}
@@ -174,11 +211,11 @@ const ResendOTPBottomSheet = (props) => {
                         setOTPValue(newOTPValue.join(""));
                       }}
                       // onChangeText={(text) => handleInputChange(text, index)}
-                      // onKeyPress={({ nativeEvent }) => {
-                      //   if (nativeEvent.key === "Backspace") {
-                      //     handleBackspace(index);
-                      //   }
-                      // }}
+                      onKeyPress={({ nativeEvent }) => {
+                        if (nativeEvent.key === "Backspace") {
+                          handleBackspace(index);
+                        }
+                      }}
                       style={[
                         Fonts.fontSizeExtraLarge,
                         { color: Colors.white, textAlign: "center" },
@@ -219,6 +256,7 @@ const ResendOTPBottomSheet = (props) => {
                       opacity: disableButton ? 1 : 0.5,
                     },
                   ]}
+                  onPress={resendOTP}
                 >
                   Resend OTP
                 </Text>
@@ -232,6 +270,19 @@ const ResendOTPBottomSheet = (props) => {
                       ]}
                     >
                       in {count} seconds
+                    </Text>
+                  </View>
+                ) : null}
+                {resendOtpCount != 0 ? (
+                  <View>
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      in {resendOtpCount} seconds
                     </Text>
                   </View>
                 ) : null}
