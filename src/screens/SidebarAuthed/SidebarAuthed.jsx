@@ -129,8 +129,6 @@ const SidebarUnAuthed = (props) => {
       });
   };
 
-  console.log('profile', profile);
-
   const getProductDetails = async () => {
     try {
       const accessToken = await AsyncStorage.getItem('accessToken');
@@ -142,11 +140,9 @@ const SidebarUnAuthed = (props) => {
           productIds
         );
         setProductList(purchasedProductDetails.data.content);
-        console.log('purchasedProductDetails', purchasedProductDetails.data);
       } else {
         setProductList([]);
       }
-      console.log('purchasedProduct', purchasedProduct.data);
       setProductsPurchased(purchasedProduct.data);
     } catch (error) {
       console.log('product list error', error);
@@ -285,7 +281,6 @@ const SidebarUnAuthed = (props) => {
       const refreshToken = await AsyncStorage.getItem('refreshToken');
       const accessToken = await AsyncStorage.getItem('accessToken');
       const result = await userLogOut(accessToken, refreshToken);
-      console.log('result from userLogOut', result);
       // const result = await logOut(config, {
       //   idToken: idToken,
       //   postLogoutRedirectUrl: "examfactor://home",

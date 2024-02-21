@@ -982,11 +982,11 @@ const LoginScreen = () => {
   };
 
   const openPrivacyPolicy = () => {
-    Linking.openURL("https://examfactor.com/privacy-policy/");
+    Linking.openURL("https://www.examfactor.com/privacy-policy/");
   };
 
   const openTermsAndCondition = () => {
-    Linking.openURL("https://examfactor.com/terms-and-conditions/");
+    Linking.openURL("https://www.examfactor.com/terms-and-conditions/");
   };
 
   const handleOutsideTap = () => {
@@ -1362,7 +1362,7 @@ const LoginScreen = () => {
             </>
           )}
 
-          {!loginWithMobile ? (
+          {/* {!loginWithMobile ? (
             <View style={{ marginTop: "6%", marginLeft: "5%" }}>
               <TouchableOpacity>
                 <Text
@@ -1376,7 +1376,7 @@ const LoginScreen = () => {
                 </Text>
               </TouchableOpacity>
             </View>
-          ) : null}
+          ) : null} */}
 
           <View style={{ marginTop: "4%", marginLeft: "5%" }}>
             <TouchableOpacity
@@ -1399,7 +1399,7 @@ const LoginScreen = () => {
             </TouchableOpacity>
           </View>
 
-          <View style={{ marginTop: "5%", marginLeft: "5%" }}>
+          {/* <View style={{ marginTop: "5%", marginLeft: "5%" }}>
             <View style={[Layout.row, Layout.alignItemsCenter]}>
               <TouchableOpacity
                 onPress={() => handleCheckboxToggle()}
@@ -1432,7 +1432,8 @@ const LoginScreen = () => {
                 Get updates on WhatsApp
               </Text>
             </View>
-          </View>
+          </View> */}
+
           <View style={{ marginTop: "15%" }}>
             <View style={[Layout.row, styles.termsAndConditions]}>
               <Text
@@ -1535,7 +1536,7 @@ const LoginScreen = () => {
           <ResendOTPBotomSheet
             // handleOtpValue={handleOtpValue}
             getStudentSelectedGoal={getStudentSelectedGoal}
-            disableButton={resendOtpCount === 0 ? false : true}
+            disableButton={resendOtpCount === 0 ? true : false}
             count={resendOtpCount}
             resendOTPBottomSheetVisible={isModalVisible}
             mobileNumber={phoneNumber}

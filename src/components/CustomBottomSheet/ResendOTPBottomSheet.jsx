@@ -17,6 +17,7 @@ import { TextInput } from "react-native-gesture-handler";
 import { useNavigation } from "@react-navigation/native";
 import { getOtpVerification } from "../../services/loginService";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { notifyMessage } from "../../utils/error-toast-API";
 
 const ResendOTPBottomSheet = (props) => {
   const {
@@ -28,6 +29,7 @@ const ResendOTPBottomSheet = (props) => {
     getStudentSelectedGoal,
     // handleOtpValue,
   } = props;
+
   const navigation = useNavigation();
   const { Layout, Images, Fonts } = useTheme();
   const pinRefs = [
@@ -122,7 +124,6 @@ const ResendOTPBottomSheet = (props) => {
       pinRefs[index + 1].current.focus();
     }
   };
-
 
   return (
     <View style={styles.container}>
@@ -221,17 +222,19 @@ const ResendOTPBottomSheet = (props) => {
                 >
                   Resend OTP
                 </Text>
-                <View>
-                  <Text
-                    style={[
-                      Fonts.fontSizeSmall,
-                      Fonts.fontWeightSmall,
-                      { color: Colors.white },
-                    ]}
-                  >
-                    in {count} seconds
-                  </Text>
-                </View>
+                {count != 0 ? (
+                  <View>
+                    <Text
+                      style={[
+                        Fonts.fontSizeSmall,
+                        Fonts.fontWeightSmall,
+                        { color: Colors.white },
+                      ]}
+                    >
+                      in {count} seconds
+                    </Text>
+                  </View>
+                ) : null}
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => setResendOTPBottomSheetVisible(false)}
