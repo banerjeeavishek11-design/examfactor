@@ -63,6 +63,7 @@ import { Assessment, NewStory, SubjectDetailsCarousel } from '../components';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getUserActivity } from '../services/studentService';
 import DiagnosTicsAssessment from '../screens/NEOJourney/DiagnosTicsAssessment';
+import PaymentFailure from '../screens/SaptarshiLoginFlow/PaymentFailure';
 
 const Stack = createStackNavigator();
 // const Stack = createStackNavigator<ApplicationStackParamList>();
@@ -108,6 +109,7 @@ const ApplicationNavigator = (props) => {
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
+          <Stack.Screen name='PaymentFailureScreen' component={PaymentFailure}/>
           <Stack.Screen name='Category' component={Category} />
           <Stack.Screen name='AuthorizecStack' component={AuthorizecStack} />
           <Stack.Screen

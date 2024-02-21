@@ -53,3 +53,4 @@ export { default as ScholarShipTestInstruction } from './ScholarShipTest/Scholar
 export { default as ScholarShipTestResult } from './ScholarShipTest/ScholarShipTestResultScreen';
 export { default as LandingReport } from './LandingReport/LandingReport';
 export { default as SaptarshiLoginScreen} from './SaptarshiLoginFlow/LoginScreen';
+export {default as PaymentFailureScreen} from './SaptarshiLoginFlow/PaymentFailure'
