@@ -29,7 +29,7 @@ const PaymentFailure = () => {
           </Text>
         </View>
         <View>
-          <Text>Please try again with a different mode of payment</Text>
+          <Text style={{color:'white'}}>Please try again with a different mode of payment</Text>
         </View>
       </View>
     </View>
