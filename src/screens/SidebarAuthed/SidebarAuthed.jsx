@@ -22,6 +22,7 @@ import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import appVersion from "../../../package.json";
 import { current } from "../../../env.current.json"
+import {userlogOut} from '../../services/loginService'
 
 const appEnv = current==='prod'?'':`-${current}`;
 
@@ -1135,7 +1136,7 @@ const SidebarUnAuthed = (props) => {
           </View>
         </TouchableOpacity>
 
-        <TouchableOpacity style={{ marginVertical: 40 }} onPress={logOut}>
+        <TouchableOpacity style={{ marginVertical: 40 }} onPress={()=>logOut()}>
           <Text
             style={[
               Fonts.fontSizeLarge,

@@ -79,6 +79,8 @@ const ResendOTPBottomSheet = (props) => {
       console.log(data);
       await AsyncStorage.setItem("accessToken", data.data.access_token);
       await AsyncStorage.setItem("refreshToken", data.data.refresh_token);
+      const acc = await AsyncStorage.getItem("accessToken")
+      const ref = await AsyncStorage.getItem("refreshToken")
       getStudentSelectedGoal();
     } catch (error) {
       console.log("error from get OTP Verification " + error);

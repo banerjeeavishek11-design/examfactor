@@ -23,7 +23,7 @@ const Logoscreen = ({ navigation }) => {
           navigation.navigate("SplashScreen");
         } else {
           
-          navigation.navigate("SaptarshiLogin");
+          navigation.navigate("Login");
         }
       } catch (error) {
         console.error("Error reading AsyncStorage:", error);
