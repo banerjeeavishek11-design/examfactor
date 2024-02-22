@@ -46,6 +46,10 @@ const EditProfileDetailsBottomSheet = (props) => {
     setShowAutoProfileBottomSheet(false);
   };
 
+  useEffect(() => {
+    console.log('first', formValues);
+  }, [formValues]);
+
   const [formValues, setFormValues] = useState({
     fullName: '',
     dateOfBirth: '',
@@ -58,16 +62,18 @@ const EditProfileDetailsBottomSheet = (props) => {
         ? moment(profile.dob).format('DD-MM-YYYY')
         : '';
       setFormValues({
-        fullName: profile.fullName || '',
-        dob: formattedDate || '',
-        email: profile.email || '',
+        fullName: profile.fullName ?? '',
+        dob: formattedDate ?? '',
+        email: profile.email ?? '',
       });
+      setSelectedDate(formattedDate);
     }
   }, [profile]);
 
-  const handleSubmit = async (values) => {
+  const handleSubmit = async () => {
     const dataToSend = {
-      ...values,
+      fullName: formValues.fullName,
+      email: formValues.email,
       dob: moment(selectedDate, 'DD-MM-YYYY').toDate(),
       dobDisplay: selectedDate,
     };
@@ -161,147 +167,156 @@ const EditProfileDetailsBottomSheet = (props) => {
                 ]}
                 showsVerticalScrollIndicator={false}
               >
-                <Formik initialValues={formValues} onSubmit={handleSubmit}>
+                {/* <Formik initialValues={formValues} onSubmit={handleSubmit}>
                   {({ handleChange, handleSubmit, values, errors }) => (
-                    <View>
-                      <View style={styles.inputContainer}>
-                        <Text style={styles.label}>Full Name</Text>
+                  )}
+                </Formik> */}
+                <View>
+                  <View style={styles.inputContainer}>
+                    <Text style={styles.label}>Full Name</Text>
+                    <TextInput
+                      style={[
+                        styles.inputField,
+                        Layout.fullWidth,
+                        Layout.justifyContentCenter,
+                        Fonts.textCenter,
+                        Fonts.fontSizeExtraSmall,
+                        {
+                          color: Colors.textGray,
+                          textAlign: 'left',
+                          paddingLeft: '3%',
+                        },
+                      ]}
+                      placeholder='Full name'
+                      placeholderTextColor='#94939B'
+                      onChangeText={(text) =>
+                        setFormValues((prev) => ({ ...prev, fullName: text }))
+                      }
+                      value={formValues.fullName}
+                    />
+                  </View>
+
+                  <View style={styles.inputContainer}>
+                    <Text style={styles.label}>Date of Birth</Text>
+                    <View style={[styles.inputField, Layout.rowHCenter]}>
+                      <View style={{ width: '90%' }}>
                         <TextInput
                           style={[
-                            styles.inputField,
                             Layout.fullWidth,
                             Layout.justifyContentCenter,
-                            Fonts.textCenter,
-                            Fonts.fontSizeExtraSmall,
+                            // Fonts.textCenter,
+                            // Fonts.fontSizeExtraSmall,
                             {
                               color: Colors.textGray,
                               textAlign: 'left',
                               paddingLeft: '3%',
                             },
                           ]}
-                          placeholder='Full name'
+                          keyboardType='phone-pad'
+                          placeholder='DD-MM-YYYY'
                           placeholderTextColor='#94939B'
-                          onChangeText={handleChange('fullName')}
-                          value={values.fullName}
+                          value={selectedDate}
+                          editable={false}
                         />
                       </View>
-
-                      <View style={styles.inputContainer}>
-                        <Text style={styles.label}>Date of Birth</Text>
-                        <View style={[styles.inputField, Layout.rowHCenter]}>
-                          <View style={{ width: '90%' }}>
-                            <TextInput
-                              style={[
-                                Layout.fullWidth,
-                                Layout.justifyContentCenter,
-                                // Fonts.textCenter,
-                                // Fonts.fontSizeExtraSmall,
-                                {
-                                  color: Colors.textGray,
-                                  textAlign: 'left',
-                                  paddingLeft: '3%',
-                                },
-                              ]}
-                              keyboardType='phone-pad'
-                              placeholder='DD-MM-YYYY'
-                              placeholderTextColor='#94939B'
-                              value={selectedDate}
-                              editable={false}
-                            />
-                          </View>
-                          <TouchableOpacity
-                            onPress={() => setShowDatePicker(true)}
-                          >
-                            <AntDesign
-                              name='calendar'
-                              size={20}
-                              style={{ marginLeft: '2%', color: 'white' }}
-                            />
-                          </TouchableOpacity>
-                        </View>
-                        <DateTimePickerModal
-                          isVisible={showDatePicker}
-                          mode='date'
-                          onConfirm={(date) => {
-                            setSelectedDate(moment(date).format('DD-MM-YYYY'));
-                            setShowDatePicker(false);
-                          }}
-                          onCancel={() => setShowDatePicker(false)}
+                      <TouchableOpacity onPress={() => setShowDatePicker(true)}>
+                        <AntDesign
+                          name='calendar'
+                          size={20}
+                          style={{ marginLeft: '2%', color: 'white' }}
                         />
-                      </View>
+                      </TouchableOpacity>
+                    </View>
+                    <DateTimePickerModal
+                      isVisible={showDatePicker}
+                      mode='date'
+                      onConfirm={(date) => {
+                        setSelectedDate(moment(date).format('DD-MM-YYYY'));
+                        setShowDatePicker(false);
+                      }}
+                      onCancel={() => setShowDatePicker(false)}
+                    />
+                  </View>
 
-                      <View style={styles.inputContainer}>
-                        <Text style={styles.label}>Email</Text>
-                        <TextInput
+                  <View style={styles.inputContainer}>
+                    <Text style={styles.label}>Email</Text>
+                    <TextInput
+                      style={[
+                        styles.inputField,
+                        Layout.fullWidth,
+                        Layout.justifyContentCenter,
+                        Fonts.textCenter,
+                        Fonts.fontSizeExtraSmall,
+                        {
+                          color: Colors.textGray,
+                          textAlign: 'left',
+                          paddingLeft: '3%',
+                        },
+                      ]}
+                      placeholder='Email'
+                      placeholderTextColor='#94939B'
+                      onChangeText={(text) =>
+                        setFormValues((prev) => ({ ...prev, email: text }))
+                      }
+                      value={formValues.email}
+                    />
+                  </View>
+
+                  <View>
+                    <TouchableOpacity
+                      onPress={handleSubmit}
+                      disabled={
+                        !formValues.fullName ||
+                        !selectedDate ||
+                        !formValues.email
+                      }
+                    >
+                      <PrimaryGradient
+                        styleProp={[
+                          styles.submitButton,
+                          Layout.justifyContentCenter,
+                          {
+                            height: 48,
+                            borderRadius: 12,
+                            flex: 1,
+                            justifyContent: 'flex-end',
+                            top: 5,
+                            opacity:
+                              formValues.fullName &&
+                              formValues.dob &&
+                              formValues.email
+                                ? 1
+                                : 0.5,
+                          },
+                        ]}
+                      >
+                        <View
                           style={[
-                            styles.inputField,
-                            Layout.fullWidth,
-                            Layout.justifyContentCenter,
-                            Fonts.textCenter,
-                            Fonts.fontSizeExtraSmall,
-                            {
-                              color: Colors.textGray,
-                              textAlign: 'left',
-                              paddingLeft: '3%',
-                            },
+                            Layout.display,
+                            Layout.row,
+                            Layout.alignItemsCenter,
                           ]}
-                          placeholder='Email'
-                          placeholderTextColor='#94939B'
-                          onChangeText={handleChange('email')}
-                          value={values.email}
-                        />
-                      </View>
-
-                      <View>
-                        <TouchableOpacity
-                          onPress={handleSubmit}
-                          disabled={
-                            !values.fullName || !selectedDate || !values.email
-                          }
                         >
-                          <PrimaryGradient
-                            styleProp={[
-                              styles.submitButton,
-                              Layout.justifyContentCenter,
-                              {
-                                height: 48,
-                                borderRadius: 12,
-                                flex: 1,
-                                justifyContent: 'flex-end',
-                                top: 5,
-                                opacity: values.fullName && values.dob && values.email ? 1 : 0.5,
-                              },
+                          <Text
+                            style={[
+                              Layout.textAlignCenter,
+                              Fonts.fontSizeExtraSmall,
+                              Fonts.fontWeightLarge,
+                              { color: Colors.homeScreenSmallBtnText },
                             ]}
                           >
-                            <View
-                              style={[
-                                Layout.display,
-                                Layout.row,
-                                Layout.alignItemsCenter,
-                              ]}
-                            >
-                              <Text
-                                style={[
-                                  Layout.textAlignCenter,
-                                  Fonts.fontSizeExtraSmall,
-                                  Fonts.fontWeightLarge,
-                                  { color: Colors.homeScreenSmallBtnText },
-                                ]}
-                              >
-                                Continue
-                              </Text>
-                              <AntDesign
-                                name='arrowright'
-                                size={20}
-                                style={{ marginLeft: '2%' }}
-                              />
-                            </View>
-                          </PrimaryGradient>
-                        </TouchableOpacity>
-                      </View>
-                    </View>
-                  )}
-                </Formik>
+                            Continue
+                          </Text>
+                          <AntDesign
+                            name='arrowright'
+                            size={20}
+                            style={{ marginLeft: '2%' }}
+                          />
+                        </View>
+                      </PrimaryGradient>
+                    </TouchableOpacity>
+                  </View>
+                </View>
               </ScrollView>
             </View>
           </TouchableWithoutFeedback>

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
   Button,
@@ -9,18 +9,16 @@ import {
   Image,
   Alert,
   KeyboardAvoidingView,
-} from "react-native";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { TextInput } from "react-native-gesture-handler";
-import { useNavigation } from "@react-navigation/native";
-import {
-  getOtpFromPhonenumber,
-  getOtpVerification,
-} from "../../services/loginService";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { notifyInfoMessage, notifyMessage } from "../../utils/error-toast-API";
+} from 'react-native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { TextInput } from 'react-native-gesture-handler';
+import { useNavigation } from '@react-navigation/native';
+import { getOtpVerification } from '../../services/loginService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { notifyMessage } from '../../utils/error-toast-API';
+import OTPInputView from '@twotalltotems/react-native-otp-input';
 
 const ResendOTPBottomSheet = (props) => {
   const {
@@ -43,31 +41,30 @@ const ResendOTPBottomSheet = (props) => {
     useRef(null),
     useRef(null),
   ];
-  const [otpValue, setOTPValue] = useState("");
-  const [resendOtpCount, setResendOtpCount] = useState(0);
+  const [otpValue, setOTPValue] = useState('');
 
-  useEffect(() => {
-    const focusNextInput = (index) => {
-      if (
-        index < pinRefs.length - 1 &&
-        pinRefs[index + 1] &&
-        pinRefs[index + 1].current
-      ) {
-        pinRefs[index + 1].current.focus();
-      }
-    };
-    if (otpValue.length === 1) {
-      focusNextInput(0);
-    } else if (otpValue.length === 2) {
-      focusNextInput(1);
-    } else if (otpValue.length === 3) {
-      focusNextInput(2);
-    } else if (otpValue.length === 4) {
-      focusNextInput(3);
-    } else if (otpValue.length === 5) {
-      focusNextInput(4);
-    }
-  }, [otpValue]);
+  // useEffect(() => {
+  //   const focusNextInput = (index) => {
+  //     if (
+  //       index < pinRefs.length - 1 &&
+  //       pinRefs[index + 1] &&
+  //       pinRefs[index + 1].current
+  //     ) {
+  //       pinRefs[index + 1].current.focus();
+  //     }
+  //   };
+  //   if (otpValue.length === 1) {
+  //     focusNextInput(0);
+  //   } else if (otpValue.length === 2) {
+  //     focusNextInput(1);
+  //   } else if (otpValue.length === 3) {
+  //     focusNextInput(2);
+  //   } else if (otpValue.length === 4) {
+  //     focusNextInput(3);
+  //   } else if (otpValue.length === 5) {
+  //     focusNextInput(4);
+  //   }
+  // }, [otpValue]);
 
   const handleSlideDown = () => {
     setResendOTPBottomSheetVisible(false);
@@ -77,100 +74,68 @@ const ResendOTPBottomSheet = (props) => {
     let requiredBody = {
       userName: mobileNumber,
       otp: otpValue,
-      mode: "PHONE",
+      mode: 'PHONE',
     };
     try {
       let data = await getOtpVerification(requiredBody);
-      console.log("login with phone number", data);
-      await AsyncStorage.setItem("accessToken", data.data.access_token);
-      await AsyncStorage.setItem("refreshToken", data.data.refresh_token);
+      console.log('login with phone number', data);
+      await AsyncStorage.setItem('accessToken', data.data.access_token);
+      await AsyncStorage.setItem('refreshToken', data.data.refresh_token);
       getStudentSelectedGoal();
-      setResendOTPBottomSheetVisible(false);
     } catch (error) {
-      console.log("error from get OTP Verification " + error);
-      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+      console.log('error from get OTP Verification ' + error);
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
+        AsyncStorage.removeItem('accessToken');
         setLoading(false);
-        notifyMessage("Login required");
-        setResendOTPBottomSheetVisible(false);
+        notifyMessage('Login required');
       } else {
-        setResendOTPBottomSheetVisible(false);
-        notifyInfoMessage("OTP has been Expired");
+        notifyMessage('Something went wrong while OTP Verification');
+        navigation.goBack();
       }
     }
-    setOTPValue("");
+    setOTPValue('');
   };
 
   const handleBackspace = (index) => {
     if (index > 0 && otpValue[index - 1]) {
       const newOTPValue = [...otpValue];
-      newOTPValue[index - 1] = "";
-      setOTPValue(newOTPValue.join(""));
+      newOTPValue[index - 1] = '';
+      setOTPValue(newOTPValue);
       // Move focus to the previous input field
       if (pinRefs[index - 1] && pinRefs[index - 1].current) {
         pinRefs[index - 1].current.focus();
       }
-    } else if (index === 0 && otpValue[index]) {
-      const newOTPValue = [...otpValue];
-      newOTPValue[index] = "";
-      setOTPValue(newOTPValue.join(""));
     }
   };
 
-  const resendOTP = async () => {
-    // if (Object.keys(errors).length === 0) {
-    // setPhoneNumber(mobileNumber);
-    let params = {
-      phoneNumber: mobileNumber,
-    };
-    try {
-      let data = await getOtpFromPhonenumber(params);
-      console.log("data from resend", data);
-      setResendOtpCount(data.data.expires_in);
-      // setIsModalVisible((prev) => !prev);
-    } catch (error) {
-      console.log("error from getOTP " + error);
-      if (error?.response?.status === 401 || error.code === "invalid_grant") {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Login" }],
-        });
-        AsyncStorage.removeItem("accessToken");
-        setLoading(false);
-        notifyMessage("Login required");
-      } else {
-        notifyMessage("Something went wrong while get OTP");
-        setResendOTPBottomSheetVisible(false);
-      }
+  const handleInputChange = (text, index) => {
+    const newOTPValue = [...otpValue];
+    newOTPValue[index] = text;
+    setOTPValue(newOTPValue.join(''));
+    // Move focus to the next input field
+    if (
+      text &&
+      index < pinRefs.length - 1 &&
+      pinRefs[index + 1] &&
+      pinRefs[index + 1].current
+    ) {
+      pinRefs[index + 1].current.focus();
     }
-    // }
   };
-
-  useEffect(() => {
-    if (resendOtpCount != 0) {
-      const interval = setInterval(() => {
-        setResendOtpCount((prevCountdown) => prevCountdown - 1);
-      }, 1000);
-
-      return () => clearInterval(interval);
-    } else if (resendOtpCount === 0) {
-      return;
-    }
-  }, [resendOtpCount]);
 
   return (
     <View style={styles.container}>
       <Modal
         visible={resendOTPBottomSheetVisible}
-        animationType="slide"
+        animationType='slide'
         transparent={true}
       >
         <KeyboardAvoidingView
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           enabled={true}
           style={styles.modalContainer}
         >
@@ -181,56 +146,67 @@ const ResendOTPBottomSheet = (props) => {
               { backgroundColor: Colors.bottomTabBackgroundColor },
             ]}
           >
-            {/* <TouchableOpacity
+            <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name="close" size={24} color="white" />
-            </TouchableOpacity> */}
+              <AntDesign name='close' size={24} color='white' />
+            </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
                 style={styles.slideIndicator}
                 onPress={handleSlideDown}
               >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
+                <AntDesign name='minus' size={24} color='#2F2B3A' />
               </TouchableOpacity>
             </View>
 
             <View style={[Layout.rowCenter, Layout.justifyContentAround]}>
-              {pinRefs.map((ref, index) => (
+              {/* {pinRefs.map((ref, index) => (
                 <View key={index}>
                   <View style={styles.textInputView}>
                     <TextInput
                       ref={ref}
-                      keyboardType="phone-pad"
+                      keyboardType='phone-pad'
                       maxLength={1}
-                      value={otpValue[index] || ""}
-                      onChangeText={(text) => {
-                        const newOTPValue = [...otpValue];
-                        newOTPValue[index] = text;
-                        setOTPValue(newOTPValue.join(""));
-                      }}
-                      // onChangeText={(text) => handleInputChange(text, index)}
+                      value={otpValue[index] || ''}
+                      // onChangeText={(text) => {
+                      //   const newOTPValue = [...otpValue];
+                      //   newOTPValue[index] = text;
+                      //   setOTPValue(newOTPValue.join(''));
+                      // }}
+                      onChangeText={(text) => handleInputChange(text, index)}
                       onKeyPress={({ nativeEvent }) => {
-                        if (nativeEvent.key === "Backspace") {
+                        console.log('nativeEvent', nativeEvent);
+                        if (nativeEvent.key === 'Backspace') {
                           handleBackspace(index);
                         }
                       }}
                       style={[
                         Fonts.fontSizeExtraLarge,
-                        { color: Colors.white, textAlign: "center" },
+                        { color: Colors.white, textAlign: 'center' },
                       ]}
                     />
                   </View>
                 </View>
-              ))}
+              ))} */}
+              <OTPInputView
+                style={{ width: '90%', height: 200 }}
+                pinCount={6}
+                autoFocusOnLoad
+                codeInputFieldStyle={styles.underlineStyleBase}
+                codeInputHighlightStyle={styles.underlineStyleHighLighted}
+                onCodeFilled={(code) => {
+                  setOTPValue(code);
+                }}
+              />
             </View>
 
             <Text
               style={[
                 Fonts.fontSizeRegular,
                 Fonts.fontWeightSmall,
-                { color: Colors.white, marginLeft: "5%", marginTop: "5%" },
+                { color: Colors.white, marginLeft: '5%', marginTop: '5%' },
               ]}
             >
               Please, enter 6-digit code we sent on {mobileNumber} as SMS
@@ -240,12 +216,12 @@ const ResendOTPBottomSheet = (props) => {
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { width: "98%", marginTop: "5%" },
+                { width: '98%', marginTop: '5%' },
               ]}
             >
               <TouchableOpacity
                 disabled={disableButton}
-                style={{ marginLeft: "4%" }}
+                style={{ marginLeft: '4%' }}
               >
                 <Text
                   style={[
@@ -256,7 +232,6 @@ const ResendOTPBottomSheet = (props) => {
                       opacity: disableButton ? 1 : 0.5,
                     },
                   ]}
-                  onPress={resendOTP}
                 >
                   Resend OTP
                 </Text>
@@ -270,19 +245,6 @@ const ResendOTPBottomSheet = (props) => {
                       ]}
                     >
                       in {count} seconds
-                    </Text>
-                  </View>
-                ) : null}
-                {resendOtpCount != 0 ? (
-                  <View>
-                    <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      in {resendOtpCount} seconds
                     </Text>
                   </View>
                 ) : null}
@@ -301,7 +263,7 @@ const ResendOTPBottomSheet = (props) => {
                 </Text>
               </TouchableOpacity>
             </View>
-            <View style={{ marginTop: "10%", marginBottom: "10%" }}>
+            <View style={{ marginTop: '10%', marginBottom: '10%' }}>
               <TouchableOpacity
                 style={[
                   styles.button,
@@ -319,7 +281,7 @@ const ResendOTPBottomSheet = (props) => {
                     Fonts.fontWeightLarge,
                     {
                       color: Colors.homeScreenSmallBtnText,
-                      textAlign: "center",
+                      textAlign: 'center',
                     },
                   ]}
                 >
@@ -337,13 +299,13 @@ const ResendOTPBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     borderTopLeftRadius: 10,
@@ -352,36 +314,46 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "70%",
+    position: 'absolute',
+    top: '70%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
-    borderBottomColor: "white",
+    borderBottomColor: 'white',
   },
   button: {
-    justifyContent: "center",
+    justifyContent: 'center',
     backgroundColor: Colors.buttonBackgroundColor,
     height: 48,
     borderRadius: 15,
-    alignItems: "center",
+    alignItems: 'center',
   },
   textInputView: {
     borderBottomWidth: 1,
     width: 50,
     borderColor: Colors.white,
+  },
+  underlineStyleBase: {
+    width: 40,
+    height: 45,
+    borderWidth: 0,
+    borderBottomWidth: 1,
+  },
+
+  underlineStyleHighLighted: {
+    borderColor: '#7AF4FC',
   },
 });
 
