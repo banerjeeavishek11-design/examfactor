@@ -18,6 +18,7 @@ import { useNavigation } from '@react-navigation/native';
 import { getOtpVerification } from '../../services/loginService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { notifyMessage } from '../../utils/error-toast-API';
+import OTPInputView from '@twotalltotems/react-native-otp-input';
 
 const ResendOTPBottomSheet = (props) => {
   const {
@@ -161,7 +162,7 @@ const ResendOTPBottomSheet = (props) => {
             </View>
 
             <View style={[Layout.rowCenter, Layout.justifyContentAround]}>
-              {pinRefs.map((ref, index) => (
+              {/* {pinRefs.map((ref, index) => (
                 <View key={index}>
                   <View style={styles.textInputView}>
                     <TextInput
@@ -188,7 +189,17 @@ const ResendOTPBottomSheet = (props) => {
                     />
                   </View>
                 </View>
-              ))}
+              ))} */}
+              <OTPInputView
+                style={{ width: '90%', height: 200 }}
+                pinCount={6}
+                autoFocusOnLoad
+                codeInputFieldStyle={styles.underlineStyleBase}
+                codeInputHighlightStyle={styles.underlineStyleHighLighted}
+                onCodeFilled={(code) => {
+                  setOTPValue(code);
+                }}
+              />
             </View>
 
             <Text
@@ -333,6 +344,16 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     width: 50,
     borderColor: Colors.white,
+  },
+  underlineStyleBase: {
+    width: 40,
+    height: 45,
+    borderWidth: 0,
+    borderBottomWidth: 1,
+  },
+
+  underlineStyleHighLighted: {
+    borderColor: '#7AF4FC',
   },
 });
 
