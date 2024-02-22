@@ -16,6 +16,7 @@ import Downarrow from "react-native-vector-icons/FontAwesome";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import Entypo from "react-native-vector-icons/Entypo";
 import Star from "react-native-vector-icons/FontAwesome";
+import FontAwesome from "react-native-vector-icons/FontAwesome";
 import { ScrollView } from "react-native-gesture-handler";
 import { CommonButton } from "../../theme";
 import { getProductsByProductId } from "../../services/productService";
@@ -36,52 +37,7 @@ import {
 } from "../../components";
 import Share from "react-native-share";
 
-const buttons = {
-  DIAGNOSTIC: {
-    name: "DIAGNOSTIC",
-    buttonDetails: [
-      {
-        id: 1,
-        title: "Science  -  Thermodynamics",
-        subTitle: "20 Questions •  30 mins",
-      },
-      {
-        id: 2,
-        title: "Physics  -  Magnetism",
-        subTitle: "20 Questions •  30 mins",
-      },
-    ],
-  },
-  MOCKS: {
-    name: "MOCKS",
-    buttonDetails: [
-      {
-        id: 1,
-        title: "Conductors and insulators",
-        subTitle: "Going live on June 22, 2023",
-      },
-      {
-        id: 2,
-        title: "Electric potential",
-        subTitle: "Going live on June 22, 2023",
-      },
-    ],
-  },
-  Frequently_Asked_Question: {
-    name: "Frequently asked questions",
-    buttonDetails: [
-      {
-        id: 1,
-        title: "What kind of question will be there?",
-        subTitle:
-          "The test has questions varying in levels from Easy to moderate to difficult. Live test will be scheduled online. These tests will be available till 3 months from unlocking the test. 1 Mock & 1 Diagnostic is already Live",
-      },
-      { id: 2, title: "How long is this course?" },
-      { id: 3, title: "Will there be a report after completion?" },
-      { id: 4, title: "How long is this course?" },
-    ],
-  },
-};
+var buttonId;
 
 const htmlstyle = {
   h2: { color: "white", fontSize: 26 },
@@ -108,8 +64,8 @@ const ProductInfositeAfterEnrolling = () => {
   const [selectedSubject, setSelectedSubject] = useState(null);
   const [allSubject, setAllSubject] = useState([]);
   const [tableofContentsHtml, setTableofContentsHtml] = useState("");
+  const [expanded, setExpanded] = useState(false);
   const { productId } = route.params || "";
-  console.log('productId after enroll',productId)
   const launchDate = moment(productInfo?.launchDate).format("LL");
   const [filteredAssessmentType, setFilteredAssessmentType] = useState([]);
   const [filterUniqueAssessmentType, setFilterUniqueAssessmentType] = useState(
@@ -123,10 +79,60 @@ const ProductInfositeAfterEnrolling = () => {
     { id: 2, text: "Completed", active: false },
   ]);
 
+  const FAQ_CONSTANT = [
+    {
+      Id: 1,
+
+      TAG: "ALL",
+
+      DisplaySEQ: "1",
+
+      QS: "What sets your ExamFactor CUET Mock Test Series apart?",
+
+      ANS: "Our series provides a realistic exam experience, accurately replicating the CUET's test environment to boost confidence and performance. Furthermore, we offer an insider advantage in mocks as no one understands the paper setter mentality better than we do.",
+    },
+
+    {
+      Id: 2,
+
+      TAG: "ALL",
+
+      DisplaySEQ: "2",
+
+      QS: "How do you ensure the relevance of your mock tests?",
+
+      ANS: "Our tests strictly adhere to National Testing Agency (NTA) standards, ensuring alignment with official CUET questions and patterns. We firmly believe that meticulously going through each question and working on every solution will pave the way to your dream college.",
+    },
+
+    {
+      Id: 3,
+
+      TAG: "ALL",
+
+      DisplaySEQ: "3",
+
+      QS: "What is the benefit of the phased learning approach?",
+
+      ANS: "With a structured series of 10 mock tests per subject, we facilitate gradual skill and confidence building, providing a comprehensive and effective preparation strategy.",
+    },
+
+    {
+      Id: 4,
+
+      TAG: "ALL",
+
+      DisplaySEQ: "4",
+
+      QS: "How does your platform support personalised improvement?",
+
+      ANS: "Our platform facilitates personalised improvement through in-depth performance analytics that unveils, both strengths and weaknesses. Using these insights, we offer tailored recommendations and strategies designed to enhance your CUET scores.",
+    },
+  ];
+
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
   );
-  
+
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
@@ -256,6 +262,11 @@ const ProductInfositeAfterEnrolling = () => {
     setTabButtons(updatedButtons);
   };
 
+  const toggleExpanded = (id) => {
+    setExpanded(!expanded);
+    buttonId = id;
+  };
+
   const showDetails = () => {
     setViewDetails((viewDetails) => !viewDetails);
   };
@@ -263,10 +274,9 @@ const ProductInfositeAfterEnrolling = () => {
   const mockDetails = useSelector(
     (state) => state.purchasedProduct.purchasedProductContainer
   );
-  console.log('mockDetails',mockDetails)
 
   const handleInprogress = (product) => {
-    console.log('product from product after enroll',product)
+    console.log("product from product after enroll", product);
     const temp = product?.linkedAssessment?.filter((ele) => {
       let assessmentState;
       for (let i = 0; i < mockDetails.length; i++) {
@@ -282,7 +292,7 @@ const ProductInfositeAfterEnrolling = () => {
         assessmentState?.state === "NOT_STARTED"
       );
     });
-    console.log('temp from product after enroll',temp)
+    console.log("temp from product after enroll", temp);
     setFilteredInprogressAssessments(temp);
     toDoAssessmentsForSubjectWiseFilter = temp;
   };
@@ -474,7 +484,7 @@ const ProductInfositeAfterEnrolling = () => {
 
             <ScrollView
               showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ paddingBottom: "25%" }}
+              contentContainerStyle={{ paddingBottom: "30%" }}
             >
               {productInfo?.imageUrl ? (
                 <Image
@@ -1150,6 +1160,84 @@ const ProductInfositeAfterEnrolling = () => {
               //   </Text>
               // ) :
               null}
+              <View style={{ marginTop: "5%" }}>
+                <Text
+                  style={[
+                    Fonts.fontSizeTiny,
+                    Fonts.fontWeightLarge,
+                    { color: Colors.textGray },
+                  ]}
+                >
+                  Frequently asked questions
+                </Text>
+              </View>
+              <ScrollView>
+                <View style={[{ paddingTop: "0%" }]}>
+                  {FAQ_CONSTANT.map((ele) => (
+                    <View
+                      style={[
+                        styles.arrowView,
+                        {
+                          backgroundColor:
+                            Colors.categoryScreenbuttonBackgroundColor,
+                        },
+                      ]}
+                      key={ele.QS}
+                    >
+                      <TouchableOpacity onPress={() => toggleExpanded(ele.Id)}>
+                        <View
+                          style={[Layout.row, Layout.justifyContentBetween]}
+                        >
+                          <View style={{ width: "95%" }}>
+                            <Text
+                              style={[
+                                Fonts.fontSizeExtraSmall,
+                                Fonts.fontWeightSmall,
+                                { color: Colors.white },
+                              ]}
+                            >
+                              {ele.QS}
+                            </Text>
+                          </View>
+                          {expanded && buttonId === ele.Id ? (
+                            <FontAwesome
+                              name="angle-up"
+                              color={"#27D4FA"}
+                              size={20}
+                              style={{
+                                bottom: 3,
+                                color: Colors.buttonTextColor,
+                              }}
+                            />
+                          ) : (
+                            <FontAwesome
+                              name="angle-down"
+                              color={"#27D4FA"}
+                              size={20}
+                              style={{ color: Colors.buttonTextColor }}
+                            />
+                          )}
+                        </View>
+                        <View>
+                          {expanded && buttonId === ele.Id ? (
+                            <View>
+                              <Text
+                                style={[
+                                  Fonts.fontSizeSmall,
+                                  Fonts.fontWeightSmall,
+                                  { color: Colors.textGray },
+                                ]}
+                              >
+                                {ele.ANS}
+                              </Text>
+                            </View>
+                          ) : null}
+                        </View>
+                      </TouchableOpacity>
+                    </View>
+                  ))}
+                </View>
+              </ScrollView>
             </ScrollView>
           </View>
         )}
@@ -1189,6 +1277,15 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     elevation: 2,
     marginTop: 15,
+  },
+  arrowView: {
+    borderRadius: 16,
+    overflow: "hidden",
+    width: "100%",
+    height: "auto",
+    borderWidth: 1,
+    padding: "4%",
+    marginTop: "3%",
   },
   TabButton: {
     height: 42,

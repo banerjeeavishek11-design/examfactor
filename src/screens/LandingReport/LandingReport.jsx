@@ -14,7 +14,7 @@ import { getMockReportDetails } from "../../services/bottomtabReportService";
 import { Colors, Opacity } from "../../theme/Variables";
 import { Text } from "react-native";
 import { formatSeconds } from "../../utils/date-time-utility";
-import { Svg, Path } from "react-native-svg";
+import { Svg, Path, G } from "react-native-svg";
 import { ScrollView } from "react-native-gesture-handler";
 import AntDesign from "react-native-vector-icons/AntDesign";
 import { ActivityIndicator } from "react-native";
@@ -324,46 +324,50 @@ const LandingReport = () => {
                                   item?.incorrectCount,
                                   item?.unAttemptedCount
                                 )}
-                                <View>
-                                  <Text
-                                    x={50}
-                                    y={50}
-                                    fill="#000"
-                                    style={[
-                                      Fonts.fontSizeSmall,
-                                      Fonts.fontWeightSmall,
-                                      {
-                                        textAlign: "center",
-                                        justifyContent: "center",
-                                        marginTop: "40%",
-                                        color: Colors.white,
-                                        opacity: Opacity.opacity,
-                                      },
-                                    ]}
-                                  >
-                                    {item?.numberOfQuestions}
-                                  </Text>
-                                  <Text
-                                    style={[
-                                      Fonts.fontSizeSmall,
-                                      Fonts.fontWeightSmall,
-                                      {
-                                        textAlign: "center",
-                                        justifyContent: "center",
-                                        color: Colors.white,
-                                        opacity: Opacity.opacity,
-                                      },
-                                    ]}
-                                  >
-                                    Questions
-                                  </Text>
-                                </View>
+
+                                <Text
+                                  x="50%"
+                                  y="50%"
+                                  fill="#000"
+                                  style={[
+                                    Fonts.fontSizeSmall,
+                                    Fonts.fontWeightSmall,
+                                    {
+                                      textAlign: "center",
+                                      justifyContent: "center",
+                                      marginTop: "43%",
+                                      color: Colors.white,
+                                      opacity: Opacity.opacity,
+                                      marginLeft:'10%',
+                                    },
+                                  ]}
+                                >
+                                  {item?.numberOfQuestions}
+                                </Text>
+                                <Text
+                                  x="50%" 
+                                  y="60%" 
+                                  style={[
+                                    Fonts.fontSizeSmall,
+                                    Fonts.fontWeightSmall,
+                                    {
+                                      textAlign: "center",
+                                      justifyContent: "center",
+                                      color: Colors.white,
+                                      opacity: Opacity.opacity,
+                                      marginLeft:'10%',
+                                      
+                                    },
+                                  ]}
+                                >
+                                  Questions
+                                </Text>
                               </Svg>
                             </View>
 
                             <View
                               style={{
-                                left:8,
+                                left: 8,
                                 width: "50%",
                                 borderWidth: 1,
                                 borderRadius: 10,
@@ -381,7 +385,7 @@ const LandingReport = () => {
                                     width: "100%",
                                     paddingLeft: "3%",
                                     paddingRight: "3%",
-                                    paddingBottom:'3%'
+                                    paddingBottom: "3%",
                                   },
                                 ]}
                               >
@@ -437,7 +441,7 @@ const LandingReport = () => {
                                       },
                                     ]}
                                   >
-                                     Score
+                                    Score
                                   </Text>
                                 </View>
 

@@ -180,8 +180,7 @@ const LoginScreen = () => {
           setLoading(false);
           notifyMessage("Login required");
         } else {
-          notifyMessage("Something went wrong while user login");
-          navigation.goBack();
+          notifyMessage("Invalid UserName Or Passowrd");
         }
       }
     }
@@ -545,45 +544,8 @@ const LoginScreen = () => {
                   </View>
                 </TouchableWithoutFeedback>
               </KeyboardAvoidingView>
-              {/* <View style={{marginTop:'3%',marginLeft:'5%'}}>
-            <TouchableOpacity
-              onPress={() => {
-                setLoginWithMobile(true);
-                clearTextInputs();
-              }}
-            >
-              <Text
-                style={[
-                  Fonts.fontSizeExtraSmall,
-                  Fonts.fontWeightRegular,
-                  {
-                    color: Colors.buttonTextColor,
-                  },
-                ]}
-              >
-                Login with phone number
-              </Text>
-            </TouchableOpacity>
-          </View> */}
             </>
           )}
-
-          {/* {!loginWithMobile ? (
-            <View style={{ marginTop: "6%", marginLeft: "5%" }}>
-              <TouchableOpacity>
-                <Text
-                  style={{
-                    fontSize: 16,
-                    fontWeight: "400",
-                    color: Colors.buttonTextColor,
-                  }}
-                >
-                  Forgot password?
-                </Text>
-              </TouchableOpacity>
-            </View>
-          ) : null} */}
-
           <View style={{ marginTop: "4%", marginLeft: "5%" }}>
             <TouchableOpacity
               onPress={() => {
@@ -604,42 +566,6 @@ const LoginScreen = () => {
               </Text>
             </TouchableOpacity>
           </View>
-
-          {/* <View style={{ marginTop: "5%", marginLeft: "5%" }}>
-            <View style={[Layout.row, Layout.alignItemsCenter]}>
-              <TouchableOpacity
-                onPress={() => handleCheckboxToggle()}
-                activeOpacity={0.8}
-              >
-                <View
-                  style={[
-                    styles.checkbox,
-                    isChecked && {
-                      backgroundColor: Colors.buttonBackgroundColor,
-                    },
-                  ]}
-                >
-                  {isChecked && (
-                    <Ionicons
-                      name="checkmark-outline"
-                      size={18}
-                      color="black"
-                    />
-                  )}
-                </View>
-              </TouchableOpacity>
-              <Text
-                style={[
-                  Fonts.fontSizeTiny,
-                  Fonts.fontWeightSmall,
-                  { color: Colors.white, marginLeft: "4%" },
-                ]}
-              >
-                Get updates on WhatsApp
-              </Text>
-            </View>
-          </View> */}
-
           <View style={{ marginTop: "15%" }}>
             <View style={[Layout.row, styles.termsAndConditions]}>
               <Text
