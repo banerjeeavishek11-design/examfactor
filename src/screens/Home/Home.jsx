@@ -330,7 +330,7 @@ const Home = ({ route }) => {
     getMyProfile(accessToken)
       .then((res) => {
         const { fullName, dob, email } = res.data;
-        if (!fullName || !dob || email) {
+        if (!fullName || !dob || !email) {
           setShowAutoProfileBottomSheet(true);
         } else {
           fetchCoinDetails();
