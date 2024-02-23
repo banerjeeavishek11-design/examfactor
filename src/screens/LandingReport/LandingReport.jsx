@@ -374,7 +374,7 @@ const LandingReport = () => {
 
                             <View
                               style={{
-                                left: 8,
+                                // left: 8,
                                 width: '50%',
                                 borderWidth: 1,
                                 borderRadius: 10,
@@ -396,7 +396,12 @@ const LandingReport = () => {
                                   },
                                 ]}
                               >
-                                <View style={{ width: '50%', height: 30 }}>
+                                <View
+                                  style={{
+                                    width: '50%',
+                                    flexDirection: 'row',
+                                  }}
+                                >
                                   <Text
                                     style={[
                                       Fonts.fontSizeSmall,
@@ -404,6 +409,7 @@ const LandingReport = () => {
                                       {
                                         color: Colors.white,
                                         opacity: Opacity.tinyOpacity,
+                                        flexShrink: 1,
                                       },
                                     ]}
                                   >
