@@ -59,7 +59,7 @@ api.interceptors.response.use(
           console.log("TOKENS UPDATED!!!");
 
           // Set the new token in the originalRequest header
-          originalRequest.headers.Authorization = `Bearer ${result.data.accessToken}`;
+          originalRequest.headers.Authorization = `Bearer ${result.data.access_token}`;
           // Retry the original request with the new token
           return axios(originalRequest);
         } catch (err) {

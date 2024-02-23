@@ -147,7 +147,6 @@ const PaynowAfterEnroll = () => {
   };
 
   const goToProductInfositeAfterEnrollment = async (productId) => {
-    navigation.navigate("PaymentCompleted",);
     const accessToken = await AsyncStorage.getItem("accessToken");
     const selectedAddOn = addOn
       ?.filter((item) => item.selected)
@@ -169,23 +168,23 @@ const PaynowAfterEnroll = () => {
       ],
       paymentGateway: "RAZORPAY",
     };
-    // saveOrdersAfterPay(accessToken, orderDetails)
-    //   .then((res) => {
-    //     handleOrderStatus(res.data.status, res.data);
-    //   })
-    //   .catch((error) => {
-    //     console.log('saveOrdersAfterPay', error);
-    //     if (error?.response?.status === 401 || error.code === 'invalid_grant') {
-    //       navigation.reset({
-    //         index: 0,
-    //         routes: [{ name: 'Login' }],
-    //       });
-    //       AsyncStorage.removeItem('accessToken');
-    //       notifyMessage('Login required');
-    //     } else {
-    //       notifyMessage(error.response.data.message);
-    //     }
-    //   });
+    saveOrdersAfterPay(accessToken, orderDetails)
+      .then((res) => {
+        handleOrderStatus(res.data.status, res.data);
+      })
+      .catch((error) => {
+        console.log('saveOrdersAfterPay', error);
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+          });
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
+        } else {
+          notifyMessage(error.response.data.message);
+        }
+      });
   };
 
   const handleOrderStatus = (status, data) => {
