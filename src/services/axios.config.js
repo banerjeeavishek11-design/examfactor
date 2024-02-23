@@ -33,7 +33,6 @@ let refreshPromise = null;
 
 api.interceptors.response.use(
   (response) => {
-    console.log("All OK");
     return response;
   },
   async (error) => {

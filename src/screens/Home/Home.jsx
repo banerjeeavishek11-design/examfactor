@@ -1382,11 +1382,7 @@ const Home = ({ route }) => {
           >
             Made with ❤️ in India
           </Text>
-
         </View>
-        <TouchableOpacity onPress={()=> navigation.navigate('PaymentFailureScreen')}>
-          <Text style={{color: 'white'}}>Go tO Payment</Text>
-        </TouchableOpacity>
       </ScrollView>
       <ReferandearnBottomsheet
         setreferAndEarnBottomsheetVisible={setreferAndEarnBottomsheetVisible}
