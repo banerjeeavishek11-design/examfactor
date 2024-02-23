@@ -5,7 +5,6 @@ import { Colors, Opacity } from '../../theme/Variables';
 import { useTheme } from '../../hooks';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
-import moment from 'moment';
 
 const ProductPurchased = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
@@ -121,7 +120,10 @@ const ProductPurchased = () => {
   };
 
   const mapSubjectName = (subjectId) => {
-    return subjectId.replace(/^CUET_/, '');
+    return subjectId
+      .split('_')
+      .filter((val, index) => index > 0)
+      .join(' ');
   };
 
   return (
