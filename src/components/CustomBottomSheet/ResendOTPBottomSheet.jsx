@@ -224,7 +224,8 @@ const ResendOTPBottomSheet = (props) => {
                   Fonts.fontSizeRegular,
                 ]}
                 codeInputHighlightStyle={styles.underlineStyleHighLighted}
-                onCodeFilled={(code) => {
+                onCodeChanged={(code) => {
+                  console.log('code', code);
                   setOTPValue(code);
                 }}
               />
