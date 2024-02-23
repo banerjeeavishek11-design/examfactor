@@ -196,7 +196,7 @@ const ProductPurchased = () => {
             ))}
           </View>
         </ScrollView>
-        <ScrollView style={{ marginTop: '1%' }}>
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom:'10%'}}>
           {filteredRecommendedProducts?.map((item) => {
             return (
               <View
@@ -206,7 +206,7 @@ const ProductPurchased = () => {
                     backgroundColor: Colors.CardBackgroundColor,
                     height: 'auto',
                     borderRadius: 14,
-                    width: '100%',
+                    // width: '100%',
                     margin: 12,
                     marginLeft: 0,
                     paddingBottom: '4%',

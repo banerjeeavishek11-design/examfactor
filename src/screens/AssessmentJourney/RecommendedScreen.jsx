@@ -281,7 +281,7 @@ const Assessments = () => {
                 ) : null}
               </View>
 
-              <ScrollView>
+              <ScrollView showsVerticalScrollIndicator={false}>
                 {filteredRecommendedProducts?.products.length > 0 ? (
                   <>
                     {filteredRecommendedProducts?.products?.map((item, i) => {
@@ -293,7 +293,7 @@ const Assessments = () => {
                               backgroundColor: Colors.CardBackgroundColor,
                               height: 'auto',
                               borderRadius: 14,
-                              width: Layout.fullWidth,
+                              // width: '100%',
                               margin: 12,
                               marginLeft: 0,
                               marginTop: 14,
@@ -535,6 +535,7 @@ const Assessments = () => {
                                   borderWidth: 1,
                                   borderColor: Colors.buttonBorderColor,
                                   backgroundColor: "#09070E",
+                                  justifyContent:'center'
                                 },
                               ]}
                               onPress={() =>
@@ -549,7 +550,7 @@ const Assessments = () => {
                                   Layout.textAlignCenter,
                                   {
                                     color: Colors.buttonBorderColor,
-                                    top: 2,
+                                    
                                   },
                                 ]}
                               >

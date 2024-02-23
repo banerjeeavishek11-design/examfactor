@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
+  Pressable,
 } from 'react-native';
 import React, { useState, useEffect, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
@@ -519,13 +520,13 @@ const LandingAssesment = () => {
                       'days'
                     );
                     return (
-                      <View
+                      <Pressable
                         key={i}
-                        // onPress={() =>
-                        //   gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct(
-                        //     item.productId
-                        //   )
-                        // }
+                        onPress={() =>
+                          gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct(
+                            item.productId
+                          )
+                        }
                         style={[
                           {
                             backgroundColor: Colors.CardBackgroundColor,
@@ -787,7 +788,7 @@ const LandingAssesment = () => {
                             {showButtonState(item?.state)}
                           </TouchableOpacity>
                         </View>
-                      </View>
+                      </Pressable>
                     );
                   })}
                 </ScrollView>

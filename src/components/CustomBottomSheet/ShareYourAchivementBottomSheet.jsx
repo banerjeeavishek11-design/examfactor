@@ -315,7 +315,7 @@ const ShareYourAchivementBottomSheet = (props) => {
                           { color: Colors.homeScreenSmallBtnText },
                         ]}
                       >
-                        Share Your Achivement
+                        Share Your Achievement
                       </Text>
                     </View>
                   </PrimaryGradient>
