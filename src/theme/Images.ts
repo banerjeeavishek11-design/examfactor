@@ -106,6 +106,9 @@ export default function ({}: ThemeVariables) {
       referRightArrow: require('./assets/images/right-icon.png'),
       optiontick:require('./assets/images/optiontick.png')
     },
+    reportTab:{
+      landingReport:require('./assets/images/reporttab.png')
+    },
     story: {
       story1: require('./assets/images/story1.png'),
       story2: require('./assets/images/story2.png'),

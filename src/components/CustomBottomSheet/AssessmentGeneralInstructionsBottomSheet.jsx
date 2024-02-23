@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Button,
@@ -29,7 +29,7 @@ const AssessmentGeneralInstructions = (props) => {
 
   const { Layout, Images, Fonts } = useTheme();
   const [isLoading, setIsLoading] = useState(true);
-  const [assessmentInstruction, setAssessmentInstruction] = useState('');
+  const [assessmentInstruction, setAssessmentInstruction] = useState("");
 
   const customStyles = {
     p: {
@@ -70,7 +70,7 @@ const AssessmentGeneralInstructions = (props) => {
       mode: "INSTRUCTION",
     };
     const accessToken = await AsyncStorage.getItem("accessToken");
-    await getAssessmentsByAssessmentId(accessToken, queryParams,assessmentId)
+    await getAssessmentsByAssessmentId(accessToken, queryParams, assessmentId)
       .then((res) => {
         setAssessmentInstruction(res.data.instructions);
         setIsLoading(false);
@@ -246,12 +246,15 @@ const AssessmentGeneralInstructions = (props) => {
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ paddingBottom: "10%" }}
             > */}
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom:'10%'}}>
               <View style={{ marginLeft: "2%" }}>
                 <HTMLView
                   value={assessmentInstruction}
                   stylesheet={customStyles}
                 />
               </View>
+            </ScrollView>
+
             {/* </ScrollView> */}
           </View>
         </View>

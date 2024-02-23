@@ -19,6 +19,7 @@ import {
   notifyWarningMessage,
 } from "../../utils/error-toast-API";
 import Share from "react-native-share";
+import { useSelector } from "react-redux";
 
 const ReferandearnBottomsheet = (props) => {
   const { setreferAndEarnBottomsheetVisible, referAndEarnBottomsheetVisible } =
@@ -26,6 +27,12 @@ const ReferandearnBottomsheet = (props) => {
   const { Layout, Images, Fonts } = useTheme();
   const [isCodeCopied, setIsCodeCopied] = useState(false);
   const [referralDetails, setReferralDetails] = useState();
+
+
+  const selectedGoals = useSelector(
+    (state) => state.myGoalData.chooseMyGoalDataContainer
+  );
+  const examName = selectedGoals[0].exams[0].exam;
 
   useEffect(() => {
     getReferralDetailsData();
@@ -64,12 +71,14 @@ const ReferandearnBottomsheet = (props) => {
       });
   };
 
+// console.log('referralDetails',referralDetails.referralCode)
+
   const socialShare = async () => {
     try {
       const shareOptions = {
-        title: "Examfactor: Apps on Google Play",
-        message: "Examfactor: Your Essential Exam Prep App",
-        url: "https://play.google.com/store/apps/details?id=com.examfactor",
+        title: "Examfactor",
+        message: `Let’s crack ${selectedGoals[0].categoryName} ${examName} with the most realistic Test series from ExamFactor. Sign up to get free 50 coins. Your referral code is: ${referralDetails.referralCode}`,
+        url: "https://www.examfactor.com/share/refer",
       };
       await Share.open(shareOptions);
     } catch (error) {
@@ -502,7 +511,7 @@ const ReferandearnBottomsheet = (props) => {
                           { color: Colors.homeScreenSmallBtnText },
                         ]}
                       >
-                       Share Links
+                       Share Link
                       </Text>
                     </View>
                   </PrimaryGradient>

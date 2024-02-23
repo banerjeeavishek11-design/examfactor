@@ -663,8 +663,8 @@ const Solution = () => {
                   }
                 </Text>
               </View>
-              <Divider style={{ marginTop: "4%" }} />
-              <View
+              {/* <Divider style={{ marginTop: "4%" }} /> */}
+              {/* <View
                 style={[
                   Layout.display,
                   Layout.row,
@@ -689,11 +689,11 @@ const Solution = () => {
                     { color: Colors.white, opacity: Opacity.opacity },
                   ]}
                 >
-                  {/* {viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution]?.dificullty } */}
+                  {viewReportDetails.sections[sectionIndex].answers[currentQuestionIndexFromSolution]?.dificullty }
                   --
                 </Text>
-              </View>
-              <Divider style={{ marginTop: "4%" }} />
+              </View> */}
+              {/* <Divider style={{ marginTop: "4%" }} />
               <View
                 style={[
                   Layout.display,
@@ -721,7 +721,7 @@ const Solution = () => {
                 >
                   --
                 </Text>
-              </View>
+              </View> */}
               <Divider style={{ marginTop: "4%" }} />
               <View
                 style={[
