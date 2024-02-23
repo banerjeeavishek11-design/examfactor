@@ -1,26 +1,26 @@
-import { StyleSheet, TouchableOpacity, View } from "react-native";
-import React, { useEffect, useState } from "react";
-import { useTheme } from "../../hooks";
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { useTheme } from '../../hooks';
 import {
   Header,
   ChangeYourCategoryBottomSheet,
   Reportcharts,
   PrimaryGradient,
-} from "../../components";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { notifyMessage } from "../../utils/error-toast-API";
-import { getMockReportDetails } from "../../services/bottomtabReportService";
-import { Colors, Opacity } from "../../theme/Variables";
-import { Text } from "react-native";
-import { formatSeconds } from "../../utils/date-time-utility";
-import { Svg, Path, G } from "react-native-svg";
-import { ScrollView } from "react-native-gesture-handler";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { ActivityIndicator } from "react-native";
-import { Image } from "react-native";
-import { useSelector } from "react-redux";
-import { userActivity } from "../../utils/userActivity";
+} from '../../components';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { getMockReportDetails } from '../../services/bottomtabReportService';
+import { Colors, Opacity } from '../../theme/Variables';
+import { Text } from 'react-native';
+import { formatSeconds } from '../../utils/date-time-utility';
+import { Svg, Path, G } from 'react-native-svg';
+import { ScrollView } from 'react-native-gesture-handler';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { ActivityIndicator } from 'react-native';
+import { Image } from 'react-native';
+import { useSelector } from 'react-redux';
+import { userActivity } from '../../utils/userActivity';
 
 const LandingReport = () => {
   const { Layout, Images, Fonts } = useTheme();
@@ -37,21 +37,21 @@ const LandingReport = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const tabPath = "/post-login/ReportTab";
+    const tabPath = '/post-login/ReportTab';
     getReportDetails();
     userActivity(tabPath);
   }, []);
 
   useFocusEffect(
     React.useCallback(() => {
-      const tabPath = "/post-login/ReportTab";
+      const tabPath = '/post-login/ReportTab';
       userActivity(tabPath);
       getReportDetails();
     }, [selectedGoals])
   );
 
   const goToCoinScreen = () => {
-    navigation.navigate("Coins");
+    navigation.navigate('Coins');
   };
 
   const openCategoryBottomSheet = () => {
@@ -60,24 +60,24 @@ const LandingReport = () => {
 
   const getReportDetails = async () => {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     try {
       let result = await getMockReportDetails(accessToken);
-      console.log("result", result.data);
+      console.log('result', result.data);
       setMockReportData(result.data);
       setIsLoading(false);
     } catch (error) {
-      console.log("product list error", error);
+      console.log('product list error', error);
       setIsLoading(false);
-      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
-        notifyMessage("Login required");
+        AsyncStorage.removeItem('accessToken');
+        notifyMessage('Login required');
       } else {
-        notifyMessage("Something went wrong while fetching prices");
+        notifyMessage('Something went wrong while fetching prices');
         setmakePaymentBottomSheetVisible(false);
       }
     }
@@ -98,7 +98,7 @@ const LandingReport = () => {
       (value) => (value / totalQuestions) * 100
     );
 
-    const colors = ["#3DD598", "#FF575F", "#FFC542", "#3D3D4B"];
+    const colors = ['#3DD598', '#FF575F', '#FFC542', '#3D3D4B'];
 
     // Calculate total value for all segments
     const totalValue = values.reduce((sum, value) => sum + value, 0.01);
@@ -117,7 +117,7 @@ const LandingReport = () => {
 
     const centerX = 100; // X-coordinate of the center of the circle
     const centerY = 100; // Y-coordinate of the center of the circle
-    const radius = 80; // Radius of the circle
+    const radius = 60; // Radius of the circle
     const strokeWidth = 10; // Width of the donut
 
     return angles.map((angle, index) => {
@@ -154,7 +154,7 @@ const LandingReport = () => {
 
   const goToReportScreen = (sessionId, assessmentId) => {
     if (sessionId) {
-      navigation.navigate("ReportScreen", {
+      navigation.navigate('ReportScreen', {
         sessionId,
         assessmentId,
         // totalTime,
@@ -164,7 +164,7 @@ const LandingReport = () => {
 
   return (
     <View style={[Layout.container]}>
-      <View style={{ backgroundColor: "#0D0D1B" }}>
+      <View style={{ backgroundColor: '#0D0D1B' }}>
         <Header
           goToCoinScreen={goToCoinScreen}
           openCategoryBottomSheet={openCategoryBottomSheet}
@@ -174,7 +174,7 @@ const LandingReport = () => {
       {isLoading ? (
         <View style={styles.loader}>
           <ActivityIndicator
-            size="large"
+            size='large'
             color={Colors.buttonBackgroundColor}
           />
         </View>
@@ -182,7 +182,7 @@ const LandingReport = () => {
         <ScrollView
           contentContainerStyle={[
             Layout.paddingForFullScreen,
-            { paddingBottom: "20%" },
+            { paddingBottom: '20%' },
           ]}
           showsVerticalScrollIndicator={false}
         >
@@ -193,24 +193,24 @@ const LandingReport = () => {
                 {
                   backgroundColor: Colors.CardBackgroundColor,
                   borderRadius: 5,
-                  height: "auto",
-                  paddingTop: "20%",
-                  paddingBottom: "20%",
+                  height: 'auto',
+                  paddingTop: '20%',
+                  paddingBottom: '20%',
                 },
               ]}
             >
               <View
                 style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
                   // marginTop: "0%",
                 }}
               >
                 <Image
                   style={{ width: 252, height: 213 }}
                   source={Images.reportTab.landingReport}
-                  resizeMode="contain"
+                  resizeMode='contain'
                 />
                 <TouchableOpacity
                   style={[
@@ -222,10 +222,10 @@ const LandingReport = () => {
                       borderWidth: 1,
                       borderColor: Colors.buttonBorderColor,
                       borderRadius: 8,
-                      marginTop: "8%",
+                      marginTop: '8%',
                     },
                   ]}
-                  onPress={() => navigation.navigate("AssessmentTab")}
+                  onPress={() => navigation.navigate('AssessmentTab')}
                 >
                   <Text
                     style={[
@@ -251,7 +251,7 @@ const LandingReport = () => {
                       { color: Colors.white, opacity: Opacity.opacity },
                     ]}
                   >
-                    {ele?.completedMock?.length ? ele?.productName : ""}
+                    {ele?.completedMock?.length ? ele?.productName : ''}
                   </Text>
                   {ele?.completedMock?.map((item) => {
                     // Given millisecond timestamp
@@ -259,12 +259,12 @@ const LandingReport = () => {
                     // Create a Date object using the timestamp
                     const date = new Date(timestamp);
                     // Format the date string
-                    const formattedDate = new Intl.DateTimeFormat("en-US", {
-                      month: "long",
-                      day: "numeric",
-                      year: "numeric",
-                      hour: "numeric",
-                      minute: "numeric",
+                    const formattedDate = new Intl.DateTimeFormat('en-US', {
+                      month: 'long',
+                      day: 'numeric',
+                      year: 'numeric',
+                      hour: 'numeric',
+                      minute: 'numeric',
                       // second: "numeric",
                     }).format(date);
                     const hour = date.getHours();
@@ -278,7 +278,7 @@ const LandingReport = () => {
                             Layout.fullWidth,
                             Layout.paddingForCard,
                             {
-                              height: "auto",
+                              height: 'auto',
                               backgroundColor: Colors.CardBackgroundColor,
                               borderRadius: 12,
                               marginTop: 10,
@@ -313,62 +313,69 @@ const LandingReport = () => {
                                 backgroundColor:
                                   Colors.leaderBoardCellBackgroundColor,
                                 borderRadius: 12,
-                                height: "auto",
+                                height: 'auto',
                               },
                             ]}
                           >
-                            <View style={{ right: 25, width: "50%" }}>
-                              <Svg width={180} height={180}>
+                            <View
+                              style={{
+                                position: 'relative',
+                                width: '50%',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                              }}
+                            >
+                              <Svg
+                                width={180}
+                                height={180}
+                                style={{ right: 10, bottom: 5 }}
+                              >
                                 {renderSegments(
                                   item?.correctCount,
                                   item?.incorrectCount,
                                   item?.unAttemptedCount
                                 )}
-
+                              </Svg>
+                              <View
+                                style={{
+                                  position: 'absolute',
+                                }}
+                              >
                                 <Text
-                                  x="50%"
-                                  y="50%"
-                                  fill="#000"
                                   style={[
                                     Fonts.fontSizeSmall,
                                     Fonts.fontWeightSmall,
                                     {
-                                      textAlign: "center",
-                                      justifyContent: "center",
-                                      marginTop: "43%",
+                                      textAlign: 'center',
+                                      justifyContent: 'center',
                                       color: Colors.white,
                                       opacity: Opacity.opacity,
-                                      marginLeft:'10%',
                                     },
                                   ]}
                                 >
                                   {item?.numberOfQuestions}
                                 </Text>
                                 <Text
-                                  x="50%" 
-                                  y="60%" 
                                   style={[
                                     Fonts.fontSizeSmall,
                                     Fonts.fontWeightSmall,
                                     {
-                                      textAlign: "center",
-                                      justifyContent: "center",
+                                      textAlign: 'center',
+                                      justifyContent: 'center',
                                       color: Colors.white,
                                       opacity: Opacity.opacity,
-                                      marginLeft:'10%',
-                                      
                                     },
                                   ]}
                                 >
                                   Questions
                                 </Text>
-                              </Svg>
+                              </View>
                             </View>
 
                             <View
                               style={{
                                 left: 8,
-                                width: "50%",
+                                width: '50%',
                                 borderWidth: 1,
                                 borderRadius: 10,
                                 borderColor: Colors.white,
@@ -381,15 +388,15 @@ const LandingReport = () => {
                                   Layout.justifyContentBetween,
                                   Layout.alignItemsCenter,
                                   {
-                                    marginTop: "3%",
-                                    width: "100%",
-                                    paddingLeft: "3%",
-                                    paddingRight: "3%",
-                                    paddingBottom: "3%",
+                                    marginTop: '3%',
+                                    width: '100%',
+                                    paddingLeft: '3%',
+                                    paddingRight: '3%',
+                                    paddingBottom: '3%',
                                   },
                                 ]}
                               >
-                                <View style={{ width: "50%", height: 30 }}>
+                                <View style={{ width: '50%', height: 30 }}>
                                   <Text
                                     style={[
                                       Fonts.fontSizeSmall,
@@ -423,14 +430,14 @@ const LandingReport = () => {
                                   Layout.justifyContentBetween,
                                   Layout.alignItemsCenter,
                                   {
-                                    marginTop: "3%",
-                                    width: "100%",
-                                    paddingLeft: "3%",
-                                    paddingRight: "3%",
+                                    marginTop: '3%',
+                                    width: '100%',
+                                    paddingLeft: '3%',
+                                    paddingRight: '3%',
                                   },
                                 ]}
                               >
-                                <View style={{ width: "50%", height: 30 }}>
+                                <View style={{ width: '50%', height: 30 }}>
                                   <Text
                                     style={[
                                       Fonts.fontSizeSmall,
@@ -496,18 +503,18 @@ const LandingReport = () => {
                               Fonts.fontWeightSmall,
                               {
                                 color: Colors.white,
-                                marginTop: "2%",
-                                fontFamily: "Poppins-Italic",
+                                marginTop: '2%',
+                                fontFamily: 'Poppins-Italic',
                                 opacity: Opacity.opacity,
                               },
                             ]}
                           >
-                            Completed on {formattedDate || "-"}
+                            Completed on {formattedDate || '-'}
                           </Text>
                           <View
                             style={{
-                              justifyContent: "flex-end",
-                              marginTop: "3%",
+                              justifyContent: 'flex-end',
+                              marginTop: '3%',
                             }}
                           >
                             <TouchableOpacity
@@ -533,10 +540,10 @@ const LandingReport = () => {
                                   View Complete Report
                                 </Text>
                                 <AntDesign
-                                  name="arrowright"
+                                  name='arrowright'
                                   size={20}
                                   color={Colors.buttonBorderColor}
-                                  style={{ marginLeft: "2%", top: -1 }}
+                                  style={{ marginLeft: '2%', top: -1 }}
                                 />
                               </View>
                             </TouchableOpacity>
@@ -559,7 +566,7 @@ const LandingReport = () => {
         changeYourCategoryBottomsheetVisible={
           changeYourCategoryBottomsheetVisible
         }
-        text={"Change your goal"}
+        text={'Change your goal'}
       />
     </View>
   );
@@ -569,10 +576,10 @@ export default LandingReport;
 
 const styles = StyleSheet.create({
   horizontalLine: {
-    width: "100%",
+    width: '100%',
     height: 1,
     backgroundColor: Colors.textGray,
-    marginTop: "3%",
+    marginTop: '3%',
   },
   smallBtn: {
     height: 42,
@@ -581,13 +588,13 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     paddingLeft: 20,
     paddingRight: 20,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   loader: {
-    minHeight: "85%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '85%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
   Button,
@@ -9,21 +9,21 @@ import {
   Image,
   Alert,
   KeyboardAvoidingView,
-} from "react-native";
-import { Colors } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { TextInput } from "react-native-gesture-handler";
-import { useNavigation } from "@react-navigation/native";
+} from 'react-native';
+import { Colors } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { TextInput } from 'react-native-gesture-handler';
+import { useNavigation } from '@react-navigation/native';
 import {
   getOtpFromPhonenumber,
   getOtpVerification,
-} from "../../services/loginService";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { notifyInfoMessage, notifyMessage } from "../../utils/error-toast-API";
-import OTPInputView from "@twotalltotems/react-native-otp-input";
-import { toastConfig } from "../../utils/toast.config";
-import Toast from "react-native-toast-message";
+} from '../../services/loginService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { notifyInfoMessage, notifyMessage } from '../../utils/error-toast-API';
+import OTPInputView from '@twotalltotems/react-native-otp-input';
+import { toastConfig } from '../../utils/toast.config';
+import Toast from 'react-native-toast-message';
 
 const ResendOTPBottomSheet = (props) => {
   const {
@@ -46,7 +46,7 @@ const ResendOTPBottomSheet = (props) => {
     useRef(null),
     useRef(null),
   ];
-  const [otpValue, setOTPValue] = useState("");
+  const [otpValue, setOTPValue] = useState('');
   const [resendOtpCount, setResendOtpCount] = useState(0);
 
   // useEffect(() => {
@@ -80,28 +80,28 @@ const ResendOTPBottomSheet = (props) => {
     let requiredBody = {
       userName: mobileNumber,
       otp: otpValue,
-      mode: "PHONE",
+      mode: 'PHONE',
     };
     try {
       let data = await getOtpVerification(requiredBody);
-      console.log("login with phone number", data);
-      await AsyncStorage.setItem("accessToken", data.data.access_token);
-      await AsyncStorage.setItem("refreshToken", data.data.refresh_token);
+      console.log('login with phone number', data);
+      await AsyncStorage.setItem('accessToken', data.data.access_token);
+      await AsyncStorage.setItem('refreshToken', data.data.refresh_token);
       getStudentSelectedGoal();
       setResendOTPBottomSheetVisible(false);
-      setOTPValue("");
+      setOTPValue('');
     } catch (error) {
-      console.log("error from get OTP Verification " + error);
-      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+      console.log('error from get OTP Verification ' + error);
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
+        AsyncStorage.removeItem('accessToken');
         setLoading(false);
-        notifyMessage("Login required");
+        notifyMessage('Login required');
       } else {
-        notifyMessage("OTP is Expired Or Invalid");
+        notifyMessage('OTP is Expired Or Invalid');
       }
     }
   };
@@ -114,21 +114,21 @@ const ResendOTPBottomSheet = (props) => {
     };
     try {
       let data = await getOtpFromPhonenumber(params);
-      console.log("data from resend", data);
+      console.log('data from resend', data);
       setResendOtpCount(data.data.expires_in);
       // setIsModalVisible((prev) => !prev);
     } catch (error) {
-      console.log("error from getOTP " + error);
-      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+      console.log('error from getOTP ' + error);
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
+        AsyncStorage.removeItem('accessToken');
         setLoading(false);
-        notifyMessage("Login required");
+        notifyMessage('Login required');
       } else {
-        notifyMessage("Something went wrong while get OTP");
+        notifyMessage('Something went wrong while get OTP');
       }
     }
     // }
@@ -150,11 +150,11 @@ const ResendOTPBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={resendOTPBottomSheetVisible}
-        animationType="slide"
+        animationType='slide'
         transparent={true}
       >
         <KeyboardAvoidingView
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           enabled={true}
           style={styles.modalContainer}
         >
@@ -176,7 +176,7 @@ const ResendOTPBottomSheet = (props) => {
                 style={styles.slideIndicator}
                 onPress={handleSlideDown}
               >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
+                <AntDesign name='minus' size={24} color='#2F2B3A' />
               </TouchableOpacity>
             </View>
 
@@ -210,10 +210,19 @@ const ResendOTPBottomSheet = (props) => {
                 </View>
               ))} */}
               <OTPInputView
-                style={{ width: "90%", height: 200 }}
+                style={{
+                  width: '90%',
+                  height: 50,
+                  // backgroundColor: 'orange',
+                  marginTop: 10,
+                }}
                 pinCount={6}
+                selectionColor={Colors.buttonBackgroundColor}
                 autoFocusOnLoad={false}
-                codeInputFieldStyle={styles.underlineStyleBase}
+                codeInputFieldStyle={[
+                  styles.underlineStyleBase,
+                  Fonts.fontSizeRegular,
+                ]}
                 codeInputHighlightStyle={styles.underlineStyleHighLighted}
                 onCodeFilled={(code) => {
                   setOTPValue(code);
@@ -225,7 +234,7 @@ const ResendOTPBottomSheet = (props) => {
               style={[
                 Fonts.fontSizeRegular,
                 Fonts.fontWeightSmall,
-                { color: Colors.white, marginLeft: "5%", marginTop: "5%" },
+                { color: Colors.white, marginLeft: '5%', marginTop: '5%' },
               ]}
             >
               Please enter 6-digit code we sent on {mobileNumber} as SMS
@@ -235,12 +244,12 @@ const ResendOTPBottomSheet = (props) => {
                 Layout.row,
                 Layout.justifyContentBetween,
                 Layout.alignItemsCenter,
-                { width: "98%", marginTop: "5%" },
+                { width: '98%', marginTop: '5%' },
               ]}
             >
               <TouchableOpacity
                 disabled={disableButton}
-                style={{ marginLeft: "4%" }}
+                style={{ marginLeft: '4%' }}
               >
                 <Text
                   style={[
@@ -297,7 +306,7 @@ const ResendOTPBottomSheet = (props) => {
                 </Text>
               </TouchableOpacity>
             </View>
-            <View style={{ marginTop: "10%", marginBottom: "10%" }}>
+            <View style={{ marginTop: '10%', marginBottom: '10%' }}>
               <TouchableOpacity
                 style={[
                   styles.button,
@@ -315,7 +324,7 @@ const ResendOTPBottomSheet = (props) => {
                     Fonts.fontWeightLarge,
                     {
                       color: Colors.homeScreenSmallBtnText,
-                      textAlign: "center",
+                      textAlign: 'center',
                     },
                   ]}
                 >
@@ -334,13 +343,13 @@ const ResendOTPBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     borderTopLeftRadius: 10,
@@ -349,31 +358,31 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "70%",
+    position: 'absolute',
+    top: '70%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
-    borderBottomColor: "white",
+    borderBottomColor: 'white',
   },
   button: {
-    justifyContent: "center",
+    justifyContent: 'center',
     backgroundColor: Colors.buttonBackgroundColor,
     height: 48,
     borderRadius: 15,
-    alignItems: "center",
+    alignItems: 'center',
   },
   textInputView: {
     borderBottomWidth: 1,
@@ -388,7 +397,7 @@ const styles = StyleSheet.create({
   },
 
   underlineStyleHighLighted: {
-    borderColor: "#7AF4FC",
+    borderColor: '#7AF4FC',
   },
 });
 
