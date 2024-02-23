@@ -1,11 +1,11 @@
-import { StyleSheet, Text, View, Image, ScrollView } from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import React, { useState, useEffect, useRef } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useNavigation } from "@react-navigation/native";
-import { useSelector } from "react-redux";
-import moment from "moment";
+import { StyleSheet, Text, View, Image, ScrollView } from 'react-native';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import React, { useState, useEffect, useRef } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useNavigation } from '@react-navigation/native';
+import { useSelector } from 'react-redux';
+import moment from 'moment';
 
 const ProductPurchased = () => {
   const { Layout, Images, Fonts, Common } = useTheme();
@@ -39,7 +39,7 @@ const ProductPurchased = () => {
       return obj;
     });
     let filterTypeList = [
-      { subject: "ALL", isChecked: true, subjectId: "ALL" },
+      { subject: 'ALL', isChecked: true, subjectId: 'ALL' },
       ...allSubjectList,
     ];
     setFilterData(filterTypeList);
@@ -50,7 +50,7 @@ const ProductPurchased = () => {
     updatedData.forEach((item) => (item.isChecked = false));
     updatedData[index].isChecked = true;
     setFilterData(updatedData);
-    if (element.subjectId === "ALL") {
+    if (element.subjectId === 'ALL') {
       setFilteredRecommendedProducts(data);
     } else {
       const filteredProducts = data.filter((purChasedProduct) => {
@@ -74,31 +74,31 @@ const ProductPurchased = () => {
   const gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct = (
     productId
   ) => {
-    navigation.navigate("ProductInfositeAfterEnroll", { productId });
+    navigation.navigate('ProductInfositeAfterEnroll', { productId });
   };
 
   const showButtonState = (btnState) => {
-    if (btnState === "INPROGRESS") {
+    if (btnState === 'INPROGRESS') {
       return (
         <Text
           style={[
             Fonts.fontSizeExtraSmall,
             Fonts.fontWeightLarge,
             Layout.textAlignCenter,
-            { color: Colors.buttonBorderColor, top: 2 },
+            { color: Colors.buttonBorderColor },
           ]}
         >
           Continue
         </Text>
       );
-    } else if (btnState === "COMPLETED") {
+    } else if (btnState === 'COMPLETED') {
       return (
         <Text
           style={[
             Fonts.fontSizeExtraSmall,
             Fonts.fontWeightLarge,
             Layout.textAlignCenter,
-            { color: Colors.buttonBorderColor, top: 2 },
+            { color: Colors.buttonBorderColor },
           ]}
         >
           Completed
@@ -111,7 +111,7 @@ const ProductPurchased = () => {
             Fonts.fontSizeExtraSmall,
             Fonts.fontWeightLarge,
             Layout.textAlignCenter,
-            { color: Colors.buttonBorderColor, top: 2 },
+            { color: Colors.buttonBorderColor },
           ]}
         >
           Start Now
@@ -121,15 +121,15 @@ const ProductPurchased = () => {
   };
 
   const mapSubjectName = (subjectId) => {
-    return subjectId.replace(/^CUET_/, "");
+    return subjectId.replace(/^CUET_/, '');
   };
 
   return (
     <View style={styles.container}>
-      <View style={[Layout.paddingForFullScreen, { paddingBottom: "30%" }]}>
+      <View style={[Layout.paddingForFullScreen, { paddingBottom: '30%' }]}>
         <TouchableOpacity onPress={backToLandingAssessmentScreen}>
           <View
-            style={[Layout.row, Layout.alignItemsCenter, { display: "flex" }]}
+            style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
           >
             <Image
               style={{
@@ -139,13 +139,13 @@ const ProductPurchased = () => {
                 top: -1,
               }}
               source={Images.header.backArrow}
-              resizeMode={"contain"}
+              resizeMode={'contain'}
             />
             <Text
               style={[
                 Fonts.fontSizeExtraSmall,
                 Fonts.fontWeightLarge,
-                { color: Colors.streakTextColor, marginLeft: "2%" },
+                { color: Colors.streakTextColor, marginLeft: '2%' },
               ]}
             >
               Product Purchased
@@ -161,7 +161,7 @@ const ProductPurchased = () => {
             style={[
               Layout.row,
               {
-                marginVertical: "2%",
+                marginVertical: '2%',
               },
             ]}
           >
@@ -194,24 +194,20 @@ const ProductPurchased = () => {
             ))}
           </View>
         </ScrollView>
-        <ScrollView style={{ marginTop: "1%" }}>
-          {filteredRecommendedProducts?.map((item, i) => {
-            const studentTenure = item?.prop?.product?.studentTenure;
-            const tenureInDays = studentTenure ? studentTenure * 30 : null;
-            const endDate = item?.endDate;
-            const remainingDays = moment(endDate).diff(moment(), "days");
+        <ScrollView style={{ marginTop: '1%' }}>
+          {filteredRecommendedProducts?.map((item) => {
             return (
               <View
-                key={i}
+                key={item?.id}
                 style={[
                   {
                     backgroundColor: Colors.CardBackgroundColor,
-                    height: "auto",
+                    height: 'auto',
                     borderRadius: 14,
-                    width: Layout.fullWidth,
+                    width: '100%',
                     margin: 12,
                     marginLeft: 0,
-                    paddingBottom:'4%'
+                    paddingBottom: '4%',
                   },
                 ]}
               >
@@ -228,12 +224,12 @@ const ProductPurchased = () => {
                     Fonts.fontWeightLarge,
                     {
                       color: Colors.white,
-                      marginLeft: "5%",
-                      marginTop: "5%",
+                      marginLeft: '5%',
+                      marginTop: '5%',
                     },
                   ]}
                   numberOfLines={2}
-                  ellipsizeMode="tail"
+                  ellipsizeMode='tail'
                 >
                   {item?.prop?.product?.productName}
                 </Text>
@@ -241,7 +237,7 @@ const ProductPurchased = () => {
                 <View
                   style={[
                     Layout.rowHCenter,
-                    { width: "60%", marginLeft: "5%" },
+                    { width: '60%', marginLeft: '5%' },
                   ]}
                 >
                   <Text
@@ -250,7 +246,7 @@ const ProductPurchased = () => {
                       Fonts.fontWeightSmall,
                       {
                         color: Colors.streakTextColor,
-                        marginRight: "5%",
+                        marginRight: '5%',
                       },
                     ]}
                   >
@@ -276,7 +272,7 @@ const ProductPurchased = () => {
                           Fonts.fontWeightSmall,
                           {
                             color: Colors.streakTextColor,
-                            marginLeft: "5%",
+                            marginLeft: '5%',
                           },
                         ]}
                       >
@@ -309,7 +305,7 @@ const ProductPurchased = () => {
                           Fonts.fontWeightSmall,
                           {
                             color: Colors.streakTextColor,
-                            marginLeft: "5%",
+                            marginLeft: '5%',
                           },
                         ]}
                       >
@@ -318,7 +314,7 @@ const ProductPurchased = () => {
                     </>
                   )}
                 </View>
-                <View style={{ paddingLeft: "4%", paddingRight: "4%" }}>
+                <View style={{ paddingLeft: '4%', paddingRight: '4%' }}>
                   <View style={styles.horizontalLine} />
                 </View>
                 <View style={[Layout.rowHCenter, Layout.fullWidth]}>
@@ -326,9 +322,9 @@ const ProductPurchased = () => {
                     style={[
                       Layout.rowHCenter,
                       {
-                        marginTop: "4%",
-                        marginLeft: "5%",
-                        width: "60%",
+                        marginTop: '4%',
+                        marginLeft: '5%',
+                        width: '60%',
                       },
                     ]}
                   >
@@ -339,15 +335,15 @@ const ProductPurchased = () => {
                           style={{
                             width: 18,
                             height: 18,
-                            marginRight: "0%",
-                            marginLeft: "4%",
+                            marginRight: '0%',
+                            marginLeft: '4%',
                           }}
                           source={Images.header.coin}
-                          resizeMode="contain"
+                          resizeMode='contain'
                         />
                         <View style={styles.overlay} />
                         <Text
-                          style={[styles.text, { left: 3, color: "#FEE98D" }]}
+                          style={[styles.text, { left: 3, color: '#FEE98D' }]}
                         >
                           {Math.floor(item?.prop?.product?.totalPrice)}
                         </Text>
@@ -362,7 +358,7 @@ const ProductPurchased = () => {
                           // left: 10,
                         }}
                         source={Images.header.coin}
-                        resizeMode="contain"
+                        resizeMode='contain'
                       />
                       <Text
                         style={[
@@ -407,14 +403,14 @@ const ProductPurchased = () => {
                     </View>
                   </View>
                   {item?.prop?.product?.flatDiscountPercent != 0 ? (
-                    <View style={{ width: "50%" }}>
+                    <View style={{ width: '50%' }}>
                       <View
                         style={{
                           width: 72,
                           height: 21,
-                          backgroundColor: "#3DD598",
+                          backgroundColor: '#3DD598',
                           borderRadius: 10,
-                          marginLeft: "10%",
+                          marginLeft: '10%',
                         }}
                       >
                         <Text
@@ -433,9 +429,9 @@ const ProductPurchased = () => {
                 </View>
                 <View
                   style={{
-                    paddingLeft: "4%",
-                    paddingRight: "4%",
-                    marginTop: "3%",
+                    paddingLeft: '4%',
+                    paddingRight: '4%',
+                    marginTop: '3%',
                   }}
                 >
                   <TouchableOpacity
@@ -446,7 +442,8 @@ const ProductPurchased = () => {
                         borderRadius: 8,
                         borderWidth: 1,
                         borderColor: Colors.buttonBorderColor,
-                        backgroundColor: "#09070E",
+                        backgroundColor: '#09070E',
+                        justifyContent: 'center',
                       },
                     ]}
                     onPress={() =>
@@ -461,9 +458,6 @@ const ProductPurchased = () => {
               </View>
             );
           })}
-          {/* </View> */}
-          {/* );
-          })} */}
         </ScrollView>
       </View>
     </View>
@@ -483,8 +477,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.CardBackgroundColor,
     paddingLeft: 22,
     paddingRight: 22,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     margin: 6,
     marginRight: 1,
     marginTop: 0,
@@ -499,10 +493,10 @@ const styles = StyleSheet.create({
     opacity: Opacity.opacity,
   },
   overlay: {
-    position: "absolute",
-    backgroundColor: "white",
+    position: 'absolute',
+    backgroundColor: 'white',
     height: 1,
-    width: "85%",
+    width: '85%',
   },
   card: {
     backgroundColor: Colors.CardBackgroundColor,
@@ -510,22 +504,22 @@ const styles = StyleSheet.create({
     minHeight: 100,
     margin: 12,
     marginLeft: 0,
-    padding: "6%",
+    padding: '6%',
   },
   image: {
-    width: "100%",
+    width: '100%',
     height: 200,
     borderTopLeftRadius: 12,
     borderTopRightRadius: 12,
-    resizeMode: "contain",
+    resizeMode: 'contain',
   },
   content: {
     padding: 20,
   },
   description: {
-    fontFamily: "Poppins-Regular",
-    marginTop: "1%",
-    width: "60%",
-    flexWrap: "wrap",
+    fontFamily: 'Poppins-Regular',
+    marginTop: '1%',
+    width: '60%',
+    flexWrap: 'wrap',
   },
 });
