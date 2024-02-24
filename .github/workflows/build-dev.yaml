@@ -36,20 +36,22 @@ jobs:
         id: decode_keystore
         uses: timheuer/base64-to-file@v1
         with:
-          fileName: './android/app/debug.keystore'
+          fileDir: './android/app/'
+          fileName: 'debug.keystore'
           encodedString: ${{ secrets.KEYSTORE }}
           
       - name: Decode Keystore - 2
         id: decode_keystore_2
         uses: timheuer/base64-to-file@v1
         with:
-          fileName: './android/app/google-services.json'
+          fileDir: './android/app/'
+          fileName: 'google-services.json'
           encodedString: ${{ secrets.GOOGLE_SERVICES }}
 
       - name: Test base64 decode - 1
-        run: cat ./android/app/debug.keystore
+        run: cat ${{ steps.decode_keystore.outputs.filePath }}
       - name: Test base64 decode - 1
-        run: cat ./android/app/google-services.json
+        run: cat ${{ steps.decode_keystore_2.outputs.filePath }}
         
       # Set Current Date As Env Variable
       - name: Set current date as env variable
