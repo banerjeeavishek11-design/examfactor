@@ -8,9 +8,9 @@ env:
   playstore_name: Examfactor
 
 on:
-  push:
+  workflow_dispatch:
     # only trigger on branches, not on tags
-    branches: 'master'
+    # branches: 'master'
     #tags:
     #  - '[0-9]+.[0-9]+.[0-9]+'
     #  - '[0-9]+\.[0-9]+\.[0-9]+(\.([0-9])+)?'
