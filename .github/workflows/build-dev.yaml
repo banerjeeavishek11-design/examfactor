@@ -76,7 +76,7 @@ jobs:
         run: chmod +x ./android/gradlew
 
       - name: Build
-        run: ./gradlew assembleRelease  --debug
+        run: ./gradlew assembleRelease
         working-directory: ./android
         env:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
