@@ -57,13 +57,6 @@ jobs:
           echo "${{ env.ENV_UAT }}" > ./env.uat.json
           echo "${{ env.ENV_PROD }}" > ./env.prod.json
         
-      - name: Test env files
-        run: |
-          cat ./env.current.json
-          cat ./env.dev.json
-          cat ./env.uat.json
-          cat ./env.prod.json
-        
       # Set Current Date As Env Variable
       - name: Set current date as env variable
         run: echo "date_today=$(date +'%Y-%m-%d')" >> $GITHUB_ENV
@@ -83,7 +76,7 @@ jobs:
         run: chmod +x ./android/gradlew
 
       - name: Build
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleRelease  --debug
         working-directory: ./android
         env:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
