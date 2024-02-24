@@ -9,9 +9,11 @@ env:
 
 on:
   push:
-    tags:
-      - '[0-9]+.[0-9]+.[0-9]+'
-      - '[0-9]+\.[0-9]+\.[0-9]+(\.([0-9])+)?'
+    # only trigger on branches, not on tags
+    branches: 'master'
+    #tags:
+    #  - '[0-9]+.[0-9]+.[0-9]+'
+    #  - '[0-9]+\.[0-9]+\.[0-9]+(\.([0-9])+)?'
 
 jobs:
   build:
@@ -23,10 +25,12 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: '18.x'
+          cache: 'yarn'
       - name: Run install
-        uses: borales/actions-yarn@v4
-        with:
-          cmd: install
+        #uses: borales/actions-yarn@v4
+        #with:
+        #  cmd: install
+        run: yarn
 
       - name: Decode Keystore
         id: decode_keystore
@@ -42,6 +46,11 @@ jobs:
           fileName: 'android/app/google-services.json'
           encodedString: ${{ secrets.GOOGLE_SERVICES }}
 
+      - name: Test base64 decode - 1
+        run: cat android/app/debug.keystore
+      - name: Test base64 decode - 1
+        run: cat android/app/google-services.json
+        
       # Set Current Date As Env Variable
       - name: Set current date as env variable
         run: echo "date_today=$(date +'%Y-%m-%d')" >> $GITHUB_ENV
