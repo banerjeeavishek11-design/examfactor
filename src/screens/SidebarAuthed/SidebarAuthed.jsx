@@ -11,18 +11,18 @@ import React, { useState, useEffect } from 'react';
 import {
   DrawerContentScrollView,
   useDrawerStatus,
-} from "@react-navigation/drawer";
-import { DrawerActions } from "@react-navigation/native";
-import { useTheme } from "../../hooks";
-import { Colors, Opacity } from "../../theme/Variables";
-import LinearGradient from "react-native-linear-gradient";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import { useNavigation } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import appVersion from "../../../package.json";
-import { current } from "../../../env.current.json"
-import {userlogOut} from '../../services/loginService'
+} from '@react-navigation/drawer';
+import { DrawerActions } from '@react-navigation/native';
+import { useTheme } from '../../hooks';
+import { Colors, Opacity } from '../../theme/Variables';
+import LinearGradient from 'react-native-linear-gradient';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import appVersion from '../../../package.json';
+import { current } from '../../../env.current.json';
+import { userlogOut } from '../../services/loginService';
 
 const appEnv = current === 'prod' ? '' : `-${current}`;
 
@@ -270,11 +270,11 @@ const SidebarUnAuthed = (props) => {
   };
 
   const openTermsAndCondition = () => {
-    Linking.openURL('https://examfactor.com/terms-and-conditions/');
+    Linking.openURL('https://www.examfactor.com/terms-and-conditions/');
   };
 
   const openPrivacyPolicy = () => {
-    Linking.openURL('https://examfactor.com/privacy-policy/');
+    Linking.openURL('https://www.examfactor.com/privacy-policy/');
   };
 
   const logOut = async () => {
@@ -1144,7 +1144,10 @@ const SidebarUnAuthed = (props) => {
           </View>
         </TouchableOpacity>
 
-        <TouchableOpacity style={{ marginVertical: 40 }} onPress={()=>logOut()}>
+        <TouchableOpacity
+          style={{ marginVertical: 40 }}
+          onPress={() => logOut()}
+        >
           <Text
             style={[
               Fonts.fontSizeLarge,
