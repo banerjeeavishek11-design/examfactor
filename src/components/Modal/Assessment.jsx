@@ -64,7 +64,7 @@ const Assessment = (props) => {
   const [selected, setSelected] = useState(null);
   const [selectedCheckboxes, setSelectedCheckboxes] = useState([]);
   const [sectionIndex, setSectionIndex] = useState(0);
-  const [sectionQustions, setSectionQuestions] = useState();
+  const [sectionQustions, setSectionQuestions] = useState([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [finishAssessmentBottomSheet, setFinishAssessmentBottomSheet] =
     useState(false);
@@ -83,7 +83,6 @@ const Assessment = (props) => {
   const [timeSpentForEachQuestion, setTimeSpentForEachQuestion] = useState(0);
   const [rateUsBottomSheet, setRateUsBottomsheet] = useState(false);
   const [questionContent, setQuestionContent] = useState([]);
-  const [clearResponse, setClearResponse] = useState();
   const [
     exitFromExamConfirmationBottomSheetVisible,
     SetExitFromExamConfirmationBottomSheetVisible,
@@ -93,6 +92,8 @@ const Assessment = (props) => {
     maximumQuestionAttemptBottomSheetVisible,
     setMaximumQuestionAttemptBottomSheetVisible,
   ] = useState(false);
+
+  const [totalAnswered, setTotalAnswered] = useState(0);
 
   const mmlOptions = {
     styles: {
@@ -114,7 +115,6 @@ const Assessment = (props) => {
     const tabPath = `/post-login/AssessmentTab/ProductInfositeBeforeEnroll/${productId}/Instructions/${assessmentId}/test`;
     userActivity(tabPath);
   }, []);
-  useEffect(() => {}, [selected]);
 
   useEffect(() => {
     setIsLoading(true);
@@ -189,6 +189,13 @@ const Assessment = (props) => {
   useEffect(() => {
     if (sectionQustions) {
       questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
+      const ta = sectionQustions.filter(
+        (val) =>
+          val.status === 'SAVE_AND_NEXT' ||
+          val.status === 'SAVE_AND_MARK_FOR_REVIEW'
+      );
+      setTotalAnswered(ta.length);
+      console.log(sectionQustions);
     }
   }, [sectionQustions]);
 
@@ -246,13 +253,19 @@ const Assessment = (props) => {
   }, [sectionQustions, currentQuestionIndex]);
 
   // OptionSelected
-  const handleClick = (id, clearResponse) => {
+  const handleClick = (id) => {
     setSelected(id);
+    const updatedSectionQuestions = [...sectionQustions];
+    updatedSectionQuestions[currentQuestionIndex].selectedId = id;
+    setSectionQuestions(updatedSectionQuestions);
   };
 
-  const handleClearResponse = (answerClear) => {
+  const handleClearResponse = (currentQuestionIndex) => {
     setSelected(null);
-    setClearResponse(answerClear);
+    const updatedSectionQuestions = [...sectionQustions];
+    updatedSectionQuestions[currentQuestionIndex].status = '';
+    updatedSectionQuestions[currentQuestionIndex].selectedId = '';
+    setSectionQuestions(updatedSectionQuestions);
   };
 
   //answerBottonBorderColor
@@ -266,9 +279,24 @@ const Assessment = (props) => {
 
   //saveQuestionsButton
   const saveAndNextQuestion = async (status, currentIndex) => {
+    if (
+      totalAnswered + 1 >
+        assessmentInstruction[sectionIndex]?.maxQuestionToAttempt &&
+      !(
+        status === 'SAVE_AND_NEXT' &&
+        sectionQustions[currentIndex].status === 'SAVE_AND_MARK_FOR_REVIEW'
+      ) &&
+      !(
+        status === 'SAVE_AND_MARK_FOR_REVIEW' &&
+        sectionQustions[currentIndex].status === 'SAVE_AND_NEXT'
+      ) &&
+      status !== 'MARK_FOR_REVIEW_AND_NEXT'
+    ) {
+      setMaximumQuestionAttemptBottomSheetVisible(true);
+      return;
+    }
     const updatedSectionQuestions = [...sectionQustions];
     updatedSectionQuestions[currentQuestionIndex].status = status;
-    setSectionQuestions(updatedSectionQuestions);
     if (status === 'MARK_FOR_REVIEW_AND_NEXT') {
       questionAfterAddProperty.answers[currentQuestionIndex].answers = [];
       questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
@@ -277,6 +305,7 @@ const Assessment = (props) => {
         timeSpentForEachQuestion;
       setQuestionAfterAddProperty(questionAfterAddProperty);
     } else {
+      updatedSectionQuestions[currentIndex].selectedId = selected;
       questionAfterAddProperty.answers[currentQuestionIndex].answers = [
         selected,
       ];
@@ -286,19 +315,14 @@ const Assessment = (props) => {
         timeSpentForEachQuestion;
       setQuestionAfterAddProperty(questionAfterAddProperty);
     }
+
     if (sectionQustions.length - 1 == currentIndex) {
       setFinishAssessmentBottomSheet(true);
     } else {
-      if (
-        currentIndex < assessmentInstruction[sectionIndex]?.maxQuestionToAttempt
-      ) {
-        setCurrentQuestionIndex(currentIndex + 1);
-      } else {
-        setMaximumQuestionAttemptBottomSheetVisible(true);
-      }
+      setCurrentQuestionIndex(currentIndex + 1);
+      setSectionQuestions(updatedSectionQuestions);
     }
     setClickedButton(status);
-    setSelected(null);
     resetTimer();
   };
 
@@ -410,9 +434,6 @@ const Assessment = (props) => {
 
     return content;
   };
-
-
-
 
   return (
     <View style={styles.container}>
@@ -764,9 +785,11 @@ const Assessment = (props) => {
                           style={[
                             styles.SectionStyle,
                             {
-                              borderColor: isRadioSelected(item.id)
-                                ? '#27D4FA'
-                                : '1px solid rgba(255, 255, 255, 0.2);',
+                              borderColor:
+                                item.id ===
+                                sectionQustions[currentQuestionIndex].selectedId
+                                  ? '#27D4FA'
+                                  : '1px solid rgba(255, 255, 255, 0.2);',
                             },
                           ]}
                           pointerEvents='none'
@@ -911,14 +934,17 @@ const Assessment = (props) => {
                       Layout.justifyContentCenter,
                       {
                         backgroundColor: Colors.CardBackgroundColor,
-                        opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                        opacity: sectionQustions[currentQuestionIndex]
+                          .selectedId
+                          ? 1
+                          : 0.5,
                         borderColor: Colors.white,
                         // borderWidth: 1,
                       },
                       clickedButton === 'SaveAndMarkForReview' &&
                         styles.clickedButton,
                     ]}
-                    disabled={!isCheckAnswerEnabled()}
+                    disabled={!sectionQustions[currentQuestionIndex].selectedId}
                     onPress={() =>
                       saveAndNextQuestion(
                         'SAVE_AND_MARK_FOR_REVIEW',
@@ -944,12 +970,15 @@ const Assessment = (props) => {
                       Layout.justifyContentCenter,
                       {
                         backgroundColor: Colors.CardBackgroundColor,
-                        opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                        opacity: sectionQustions[currentQuestionIndex]
+                          .selectedId
+                          ? 1
+                          : 0.5,
                         borderColor: Colors.white,
                         // borderWidth: 1,
                       },
                     ]}
-                    disabled={!isCheckAnswerEnabled()}
+                    disabled={!sectionQustions[currentQuestionIndex].selectedId}
                     onPress={() =>
                       saveAndNextQuestion(
                         'MARK_FOR_REVIEW_AND_NEXT',
@@ -979,14 +1008,16 @@ const Assessment = (props) => {
                     Layout.justifyContentCenter,
                     {
                       backgroundColor: Colors.CardBackgroundColor,
-                      opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                      opacity: sectionQustions[currentQuestionIndex].selectedId
+                        ? 1
+                        : 0.5,
                       borderColor: Colors.white,
                       // borderWidth: 1,
                     },
                   ]}
-                  disabled={!isCheckAnswerEnabled()}
+                  disabled={!sectionQustions[currentQuestionIndex].selectedId}
                   // onPress={() => handleClick("clearResponse")}
-                  onPress={() => handleClearResponse('answerClear')}
+                  onPress={() => handleClearResponse(currentQuestionIndex)}
                 >
                   <Text
                     style={[
@@ -1028,7 +1059,7 @@ const Assessment = (props) => {
                 </TouchableOpacity> */}
 
                 <TouchableOpacity
-                  disabled={!isCheckAnswerEnabled()}
+                  disabled={!sectionQustions[currentQuestionIndex].selectedId}
                   onPress={() =>
                     saveAndNextQuestion('SAVE_AND_NEXT', currentQuestionIndex)
                   }
@@ -1042,7 +1073,10 @@ const Assessment = (props) => {
                       Layout.justifyContentCenter,
                       {
                         backgroundColor: Colors.buttonTextColor,
-                        opacity: isCheckAnswerEnabled() ? 1 : 0.5,
+                        opacity: sectionQustions[currentQuestionIndex]
+                          .selectedId
+                          ? 1
+                          : 0.5,
                         borderColor: Colors.white,
                       },
                     ]}
