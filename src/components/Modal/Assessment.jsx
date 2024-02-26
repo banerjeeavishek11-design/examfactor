@@ -924,7 +924,7 @@ const Assessment = (props) => {
                   scholarShipTestName === 'Scholarship Test' ? 'auto' : 'auto',
               }}
             >
-              {scholarShipTestName === 'Scholarship Test' ? null : (
+              {scholarShipTestName ? null : (
                 <View style={[Layout.row, Layout.justifyContentBetween]}>
                   <TouchableOpacity
                     style={[
