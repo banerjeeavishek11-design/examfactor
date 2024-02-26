@@ -186,7 +186,8 @@ const LandingReport = () => {
           ]}
           showsVerticalScrollIndicator={false}
         >
-          {mockReportData?.length === 0 ? (
+          {mockReportData?.length === 0 ||
+          mockReportData[0].completedMock?.length === 0 ? (
             <View
               style={[
                 Layout.fullWidth,
