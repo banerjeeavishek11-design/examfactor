@@ -920,8 +920,7 @@ const Assessment = (props) => {
                 paddingLeft: '2%',
                 paddingRight: '2%',
                 paddingBottom: '2%',
-                height:
-                  scholarShipTestName === 'Scholarship Test' ? 'auto' : 'auto',
+                height: 'auto',
               }}
             >
               {scholarShipTestName ? null : (
