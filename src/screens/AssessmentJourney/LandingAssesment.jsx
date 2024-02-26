@@ -110,7 +110,7 @@ const LandingAssesment = () => {
 
   const getData = async () => {
     try {
-      // setIsLoading(true);
+      setIsLoading(true);
       const accessToken = await AsyncStorage.getItem('accessToken');
       const params = {
         active: true,
@@ -182,6 +182,7 @@ const LandingAssesment = () => {
         notifyMessage('Something went wrong while showing product');
       }
       console.error('Error fetching while purchased product:', error);
+      setIsLoading(false);
     }
   };
 
