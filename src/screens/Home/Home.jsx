@@ -239,14 +239,16 @@ const Home = ({ route }) => {
       active: true,
       categoryId: selectedGoals[0].categoryName,
       examId: selectedGoals[0].exams[0].examId,
+      couponType:'GENERAL_DISCOUNT'
     };
     const accessToken = await AsyncStorage.getItem('accessToken');
     await getCouponDetails(accessToken, params)
       .then((res) => {
-        let filteredCoupon = res.data.content.filter(
-          (ele) => ele.couponType === 'GENERAL_DISCOUNT'
-        );
-        setCouponsDetails(filteredCoupon);
+        console.log("res from coupon",res.data)
+        // let filteredCoupon = res.data.content.filter(
+        //   (ele) => ele.couponType === 'GENERAL_DISCOUNT'
+        // );
+        setCouponsDetails(res.data);
       })
       .catch((error) => {
         console.log('consolefromHomeForCoupons', error);

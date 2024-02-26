@@ -55,6 +55,7 @@ export { default as TestSubjectPreparednessCard } from './Card/TestSubjectPrepar
 export { default as CoinRedemptionBottomSheet } from './CustomBottomSheet/CoinRedemptionBottomSheet';
 export { default as MathJax } from './mathJax/MathJax';
 export { default as GoalChangeConfirmationBottomSheet } from './CustomBottomSheet/GoalChangeConfirmationBottomSheet';
+export { default as ScholarShipTestInstructionBottomSheet } from './CustomBottomSheet/ScholarShipTestInstructionBottomSheet';
 export { default as ExperienceBottomSheet } from './CustomBottomSheet/ExperienceBottomSheet';
 export { default as CoinEarnModal } from './coinEarn/CoinEarnModal';
 export { default as ContentParser } from './ContentParser/ContentParser';

@@ -218,7 +218,7 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
                 </TouchableOpacity>
               </View>
 
-              <Text
+              {/* <Text
                 style={[
                   Fonts.fontSizeTiny,
                   Fonts.fontWeightLarge,
@@ -226,9 +226,9 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
                 ]}
               >
                 Subscribe to Practice Tools
-              </Text>
+              </Text> */}
 
-              <View
+              {/* <View
                 style={[
                   Layout.paddingForCard,
                   {
@@ -296,7 +296,8 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
                     </View>
                   </PrimaryGradient>
                 </TouchableOpacity>
-              </View>
+              </View> */}
+
             </ScrollView>
           </View>
         </View>

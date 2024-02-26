@@ -122,6 +122,7 @@ const ScholarShipTestInstructionScreen = () => {
         productId,
         scholarShipTestName: assessmentInstruction?.assessmentName,
         getIdFromInstruction: res?.data?.id,
+        scholarShipTestSubjectId:subjectId
       });
     } catch (error) {
       console.log("error From Scholarship Test", error);

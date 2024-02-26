@@ -60,6 +60,8 @@ const Assessment = (props) => {
     productId,
     scholarShipTestName,
     getIdFromInstruction,
+    type,
+    scholarShipTestSubjectId
   } = route.params;
   const [selected, setSelected] = useState(null);
   const [selectedCheckboxes, setSelectedCheckboxes] = useState([]);
@@ -787,7 +789,7 @@ const Assessment = (props) => {
                             {
                               borderColor:
                                 item.id ===
-                                sectionQustions[currentQuestionIndex].selectedId
+                                sectionQustions[currentQuestionIndex]?.selectedId
                                   ? '#27D4FA'
                                   : '1px solid rgba(255, 255, 255, 0.2);',
                             },
@@ -878,8 +880,10 @@ const Assessment = (props) => {
           visible={visible}
           setVisible={setVisible}
           questionIdForReportQuestion={questionIdForReportQuestion}
-          type={'ASSESSMENT'}
+          type={type}
           assessmentId={assessmentId}
+          scholarShipTestName={scholarShipTestName}
+          scholarShipTestSubjectId={scholarShipTestSubjectId}
         />
         <GoalChangeConfirmationBottomSheet
           SetExitFromExamConfirmationBottomSheetVisible={
@@ -934,7 +938,7 @@ const Assessment = (props) => {
                       {
                         backgroundColor: Colors.CardBackgroundColor,
                         opacity: sectionQustions[currentQuestionIndex]
-                          .selectedId
+                          ?.selectedId
                           ? 1
                           : 0.5,
                         borderColor: Colors.white,
@@ -943,7 +947,7 @@ const Assessment = (props) => {
                       clickedButton === 'SaveAndMarkForReview' &&
                         styles.clickedButton,
                     ]}
-                    disabled={!sectionQustions[currentQuestionIndex].selectedId}
+                    disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
                     onPress={() =>
                       saveAndNextQuestion(
                         'SAVE_AND_MARK_FOR_REVIEW',
@@ -970,14 +974,14 @@ const Assessment = (props) => {
                       {
                         backgroundColor: Colors.CardBackgroundColor,
                         opacity: sectionQustions[currentQuestionIndex]
-                          .selectedId
+                          ?.selectedId
                           ? 1
                           : 0.5,
                         borderColor: Colors.white,
                         // borderWidth: 1,
                       },
                     ]}
-                    disabled={!sectionQustions[currentQuestionIndex].selectedId}
+                    disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
                     onPress={() =>
                       saveAndNextQuestion(
                         'MARK_FOR_REVIEW_AND_NEXT',
@@ -1007,14 +1011,14 @@ const Assessment = (props) => {
                     Layout.justifyContentCenter,
                     {
                       backgroundColor: Colors.CardBackgroundColor,
-                      opacity: sectionQustions[currentQuestionIndex].selectedId
+                      opacity: sectionQustions[currentQuestionIndex]?.selectedId
                         ? 1
                         : 0.5,
                       borderColor: Colors.white,
                       // borderWidth: 1,
                     },
                   ]}
-                  disabled={!sectionQustions[currentQuestionIndex].selectedId}
+                  disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
                   // onPress={() => handleClick("clearResponse")}
                   onPress={() => handleClearResponse(currentQuestionIndex)}
                 >
@@ -1058,7 +1062,7 @@ const Assessment = (props) => {
                 </TouchableOpacity> */}
 
                 <TouchableOpacity
-                  disabled={!sectionQustions[currentQuestionIndex].selectedId}
+                  disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
                   onPress={() =>
                     saveAndNextQuestion('SAVE_AND_NEXT', currentQuestionIndex)
                   }
@@ -1073,7 +1077,7 @@ const Assessment = (props) => {
                       {
                         backgroundColor: Colors.buttonTextColor,
                         opacity: sectionQustions[currentQuestionIndex]
-                          .selectedId
+                          ?.selectedId
                           ? 1
                           : 0.5,
                         borderColor: Colors.white,
