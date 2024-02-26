@@ -56,6 +56,7 @@ const FinishAssessmentBottomSheet = (props) => {
     (ele) => ele.status === "SAVE_AND_MARK_FOR_REVIEW"
   );
   let notVisited = sectionQustions?.filter((ele) => !ele.status);
+  
   return (
     <View style={styles.container}>
       <Modal
