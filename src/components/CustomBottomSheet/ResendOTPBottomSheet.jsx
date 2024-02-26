@@ -225,7 +225,6 @@ const ResendOTPBottomSheet = (props) => {
                 ]}
                 codeInputHighlightStyle={styles.underlineStyleHighLighted}
                 onCodeChanged={(code) => {
-                  console.log('code', code);
                   setOTPValue(code);
                 }}
               />
@@ -265,7 +264,7 @@ const ResendOTPBottomSheet = (props) => {
                 >
                   Resend OTP
                 </Text>
-                {count != 0 ? (
+                {count != 0 && resendOtpCount === 0 ? (
                   <View>
                     <Text
                       style={[
