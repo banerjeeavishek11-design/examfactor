@@ -109,7 +109,7 @@ const CoinEarnModal = (props) => {
                       {
                         backgroundColor: '#C3A759',
                         width: '60%',
-                        height: 50,
+                        height: 'auto',
                         borderRadius: 4,
                         paddingLeft: 6,
                         paddingRight: 6,
@@ -125,7 +125,7 @@ const CoinEarnModal = (props) => {
                         { color: Colors.white },
                       ]}
                     >
-                      Expire On {formattedDate}
+                      Expire On {formattedDate} 
                     </Text>
                   </View>
                 </View>

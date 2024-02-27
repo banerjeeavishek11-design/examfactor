@@ -122,7 +122,7 @@ const ScholarShipTestInstructionScreen = () => {
         productId,
         scholarShipTestName: assessmentInstruction?.assessmentName,
         getIdFromInstruction: res?.data?.id,
-        scholarShipTestSubjectId:subjectId
+        scholarShipTestSubjectId: subjectId,
       });
     } catch (error) {
       console.log("error From Scholarship Test", error);
@@ -376,15 +376,19 @@ const ScholarShipTestInstructionScreen = () => {
             ]}
             onPress={handleStart}
           >
-            <Text
-              style={[
-                Fonts.fontSizeRegular,
-                Fonts.fontWeightLarge,
-                { color: Colors.homeScreenSmallBtnText },
-              ]}
-            >
-              START TEST
-            </Text>
+            {isLoading ? (
+              <ActivityIndicator size="large" color={Colors.black} />
+            ) : (
+              <Text
+                style={[
+                  Fonts.fontSizeRegular,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.homeScreenSmallBtnText },
+                ]}
+              >
+                START TEST
+              </Text>
+            )}
           </TouchableOpacity>
         </View>
       )}

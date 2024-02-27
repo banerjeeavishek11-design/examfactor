@@ -700,7 +700,7 @@ const ProfileDetails = () => {
                       { marginTop: "4%" },
                     ]}
                   >
-                    <View style={{width:'40%'}}>
+                    <View style={{ width: "40%" }}>
                       <Text
                         style={[
                           Fonts.fontSizeTiny,
@@ -711,12 +711,13 @@ const ProfileDetails = () => {
                         Email address
                       </Text>
                     </View>
-                    <View style={{width:'60%'}}>
+                    <View style={{ width: "60%" }}>
                       <Text
+                        numberOfLines={1}
                         style={[
                           Fonts.fontSizeTiny,
                           Fonts.fontWeightSmall,
-                          { color: Colors.white,textAlign:'right' },
+                          { color: Colors.white, textAlign: "right" },
                         ]}
                       >
                         {profile?.email ? maskEmail(profile.email) : "--"}

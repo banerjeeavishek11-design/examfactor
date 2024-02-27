@@ -359,7 +359,7 @@ const Report = () => {
                       { color: Colors.white },
                     ]}
                   >
-                    {reportDetailsData?.accuracy || '-'}
+                    {reportDetailsData?.accuracy.toFixed(2) || '-'}%
                   </Text>
                 </View>
               </View>
