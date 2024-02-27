@@ -1055,7 +1055,7 @@ const Home = ({ route }) => {
                   Layout.alignItemsCenter,
                 ]}
               >
-                <View style={{ width: '55%' }}>
+                <View style={{ width: '60%' }}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -1063,13 +1063,13 @@ const Home = ({ route }) => {
                       { color: Colors.earnAdisCountCOuponText },
                     ]}
                   >
-                    Get unlimited access to practice module
+                    Ace your CUET preparation with full length Mocks.
                   </Text>
                   <View
                     style={[
                       Layout.row,
                       Layout.alignItemsCenter,
-                      { width: '30%', marginTop: '3%' },
+                      { width: '32%', marginTop: '3%' },
                     ]}
                   >
                     <Text
@@ -1079,7 +1079,7 @@ const Home = ({ route }) => {
                         { color: Colors.white, opacity: Opacity.opacity },
                       ]}
                     >
-                      starting{' '}
+                      starting at{' '}
                     </Text>
                     <Text
                       style={[
@@ -1103,7 +1103,7 @@ const Home = ({ route }) => {
                           { color: Colors.homeScreenSmallBtnText },
                         ]}
                       >
-                        SELECT PLAN
+                        BUY MOCKS
                       </Text>
                     </PrimaryGradient>
                   </TouchableOpacity>
