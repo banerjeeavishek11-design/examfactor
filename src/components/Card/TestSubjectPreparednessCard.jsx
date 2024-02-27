@@ -39,7 +39,7 @@ const TestSubjectPreparednessCard = ({ item }) => {
         {item ? item.subject : null}
       </Text>
       <View style={{ marginTop: "3%" }}>
-        <Concentrix scorePercentage={item ? item?.avgGivenMock : null} />
+        <Concentrix scorePercentage={item ? item?.avgGivenMock.toFixed(2) : null} />
       </View>
       <Progressbar percentage={item ? item?.progressMockPercentage : "0"} />
       <TouchableOpacity style={{ top: "-12%" }} onPress={()=>handleImproveScore(item)}>
