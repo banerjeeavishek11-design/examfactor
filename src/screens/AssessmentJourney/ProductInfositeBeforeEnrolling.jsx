@@ -134,6 +134,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
   const examName = selectedGoals[0].exams[0].exam;
+  const subjectNames = selectedGoals[0].exams[0].subjects;
 
   useEffect(() => {}, [allSubjectLinkedAssessmentData]);
 
@@ -335,6 +336,10 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     }
   };
 
+  const allCapsChanger = (item)=>{
+   return item.charAt(0).toUpperCase() + item.slice(1).toLowerCase()
+  }
+
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
@@ -395,9 +400,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   Layout.fullWidth,
                   {
                     backgroundColor: Colors.CardBackgroundColor,
-                    height: 'auto',
+                    height: "auto",
                     borderRadius: 16,
-                    paddingBottom:'3%'
+                    paddingBottom: "3%",
                   },
                 ]}
               >
@@ -414,14 +419,97 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                     resizeMode={"contain"}
                   />
                 ) : null}
-                {/* <View
+
+                <View
                   style={{
                     paddingLeft: "4%",
                     paddingRight: "4%",
                   }}
                 >
+                  <Text
+                    style={[
+                      Fonts.fontSizeRegular,
+                      Fonts.fontWeightLarge,
+                      {
+                        color: Colors.white,
+                        marginVertical: "4%",
+                        opacity: Opacity.opacity,
+                      },
+                    ]}
+                  >
+                    Subjects
+                  </Text>
+                  {productInfo.productLineItems[0].subjects.length > 1 ? (
+                    <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+                      {subjectNames.map((item, index) => {
+                        return (
+                          <View key={item.subject}>
+                            <View
+                              style={{
+                                flexDirection: "row",
+                                justifyContent: "space-around",
+                                // borderWidth: 0.2,
+                                // borderColor: 'red'
+                              }}
+                            >
+                              {index != 0 ? (
+                                <View
+                                  style={{
+                                    justifyContent: "space-between",
+                                    alignSelf: "center",
+                                    width: 8,
+                                    height: 8,
+                                    borderRadius: 8,
+                                    backgroundColor: Colors.streakTextColor,
+                                    marginHorizontal: "4%",
+                                  }}
+                                />
+                              ) : null}
+                              <Text
+                                style={[
+                                  Fonts.fontSizeExtraSmall,
+                                  { color: Colors.white },
+                                ]}
+                              >
+                                {allCapsChanger(item.subject)}
+                              </Text>
+                            </View>
+                          </View>
+                        );
+                      })}
+                    </View>
+                  ) : (
+                    <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+                      <View>
+                        <View
+                          style={{
+                            flexDirection: "row",
+                            justifyContent: "space-around",
+                            // borderWidth: 0.2,
+                            // borderColor: 'red'
+                          }}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeExtraSmall,
+                              { color: Colors.white },
+                            ]}
+                          >
+                            {allCapsChanger(
+                              subjectNames.find(
+                                (obj) =>
+                                  productInfo.productLineItems[0].subjects[0]
+                                    .id === obj.subjectId
+                              ).subject
+                            )}
+                          </Text>
+                        </View>
+                      </View>
+                    </View>
+                  )}
                   <View style={styles.horizontalLine} />
-                </View> */}
+                </View>
+
                 <View style={[Layout.paddingForCard]}>
                   <View style={{}}>
                     {/<[a-z][\s\S]*>/i.test(productInfo?.summary) ? (
