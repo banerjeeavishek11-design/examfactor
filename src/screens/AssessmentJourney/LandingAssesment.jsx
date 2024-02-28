@@ -37,6 +37,7 @@ const LandingAssesment = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
+  const productScrollRef = useRef(null);
   const dispatch = useDispatch();
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
@@ -244,6 +245,9 @@ const LandingAssesment = () => {
     const scrollX = index * buttonWidth;
     if (scrollViewRef.current) {
       scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
+    }
+    if (productScrollRef.current) {
+      productScrollRef.current?.scrollTo({ x: 0, animated: true });
     }
   };
 
@@ -910,8 +914,9 @@ const LandingAssesment = () => {
                         <ScrollView
                           horizontal
                           showsHorizontalScrollIndicator={false}
+                          ref={productScrollRef}
                         >
-                          {item?.products?.map((item, i) => {
+                          {item?.products?.map((item) => {
                             return (
                               <Pressable
                                 key={item?.id}
