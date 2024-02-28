@@ -504,8 +504,8 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                               subjectNames.find(
                                 (obj) =>
                                   productInfo.productLineItems[0].subjects[0]
-                                    .id === obj.subjectId
-                              ).subject
+                                    ?.id === obj.subjectId
+                              )?.subject
                             )}
                           </Text>
                         </View>
