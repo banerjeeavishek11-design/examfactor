@@ -31,10 +31,9 @@
 // export const issuer = 'https://identity.examfactor.com/realms/exam-factor';
 
 // UAT Variables
-export const rootApiUrl = 'https://api.uat.theexamfactor.com/';
-export const host = 'api.uat.theexamfactor.co';
-export const issuer =
-  'https://identity.uat.theexamfactor.com/realms/exam-factor';
+export const rootApiUrl = "https://api.uat.theexamfactor.com/";
+export const host = "api.uat.theexamfactor.co";
+export const issuer = "https://identity.uat.theexamfactor.com/realms/exam-factor";
 
 export const storyService = `${rootApiUrl}/story-service`;
 export const carouselService = `${rootApiUrl}/carousel-service`;
