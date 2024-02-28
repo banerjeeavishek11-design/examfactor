@@ -411,12 +411,12 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   <Image
                     style={{
                       width: "100%",
-                      height: 190,
+                      height:205,
                       borderTopLeftRadius: 16,
                       borderTopRightRadius: 16,
                       marginTop: "0%",
                     }}
-                    source={{ uri: productInfo?.infoSiteImageUrl }}
+                    source={{ uri: productInfo?.imageUrl }}
                     resizeMode={"contain"}
                   />
                 ) : null}
