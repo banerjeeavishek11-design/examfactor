@@ -355,8 +355,8 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
               >
                 {KEY_FEATURES.map((item, index) => {
                   return (
-                    <View style={[{ marginVertical: "2%" }, Layout.fullWidth]}>
-                      <View key={item.title} style={[Layout.rowVCenter]}>
+                    <View style={[{ marginVertical: "2%" }, Layout.fullWidth]} key={item.title} >
+                      <View style={[Layout.rowVCenter]}>
                         <View style={{ width: "20%" }}>
                           <Image
                             source={Images.homeScreen.bookIcon}

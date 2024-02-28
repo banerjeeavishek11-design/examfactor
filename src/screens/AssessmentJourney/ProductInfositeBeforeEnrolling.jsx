@@ -337,9 +337,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
     }
   };
 
-  const allCapsChanger = (item)=>{
-   return item.charAt(0).toUpperCase() + item.slice(1).toLowerCase()
-  }
+  const allCapsChanger = (item) => {
+    return item.charAt(0).toUpperCase() + item.slice(1).toLowerCase();
+  };
 
   return (
     <View style={styles.container}>
@@ -440,35 +440,39 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                   >
                     Subjects
                   </Text>
-                  {productInfo.productLineItems[0].subjects.length > 1 ? (
+                  {productInfo?.productLineItems[0].subjects.length > 1 ? (
                     <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
                       {subjectNames.map((item, index) => {
                         return (
                           <View key={item.subject}>
                             <View
-                              style={{
-                                flexDirection: "row",
-                                justifyContent: "space-around",
-                                // borderWidth: 0.2,
-                                // borderColor: 'red'
-                              }}
+                              style={[
+                                Layout.rowHCenter,
+                                {
+                                  justifyContent: "space-around",
+                                },
+                              ]}
                             >
                               {index != 0 ? (
                                 <View
-                                  style={{
-                                    justifyContent: "space-between",
-                                    alignSelf: "center",
-                                    width: 8,
-                                    height: 8,
-                                    borderRadius: 8,
-                                    backgroundColor: Colors.streakTextColor,
-                                    marginHorizontal: "4%",
-                                  }}
+                                  style={[
+                                    Layout.justifyContentBetween,
+                                    Layout.alignItemsCenter,
+                                    {
+                                      alignSelf: "center",
+                                      width: 8,
+                                      height: 8,
+                                      borderRadius: 8,
+                                      backgroundColor: Colors.streakTextColor,
+                                      marginHorizontal: "2%",
+                                    },
+                                  ]}
                                 />
                               ) : null}
                               <Text
                                 style={[
-                                  Fonts.fontSizeExtraSmall,
+                                  Fonts.fontSizeSmall,
+                                  Fonts.fontWeightSmall,
                                   { color: Colors.white },
                                 ]}
                               >
@@ -480,15 +484,15 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                       })}
                     </View>
                   ) : (
-                    <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+                    <View style={[Layout.rowHCenter, { flexWrap: "wrap" }]}>
                       <View>
                         <View
-                          style={{
-                            flexDirection: "row",
-                            justifyContent: "space-around",
-                            // borderWidth: 0.2,
-                            // borderColor: 'red'
-                          }}
+                          style={[
+                            Layout.rowHCenter,
+                            {
+                              justifyContent: "space-around",
+                            },
+                          ]}
                         >
                           <Text
                             style={[
