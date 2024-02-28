@@ -136,6 +136,7 @@ const ProductInfositeAfterEnrolling = () => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
+  // console.log('selectedGoals',selectedGoals)
   const examName = selectedGoals[0].exams[0].exam;
   useFocusEffect(
     React.useCallback(() => {
@@ -1191,7 +1192,7 @@ const ProductInfositeAfterEnrolling = () => {
                           <View style={{ width: "95%" }}>
                             <Text
                               style={[
-                                Fonts.fontSizeExtraSmall,
+                                Fonts.fontSizeSmall,
                                 Fonts.fontWeightSmall,
                                 { color: Colors.white },
                               ]}
@@ -1205,7 +1206,8 @@ const ProductInfositeAfterEnrolling = () => {
                               color={"#27D4FA"}
                               size={20}
                               style={{
-                                bottom: 3,
+                                // bottom: 3,
+                                top:-1 ,
                                 color: Colors.buttonTextColor,
                               }}
                             />
@@ -1214,7 +1216,7 @@ const ProductInfositeAfterEnrolling = () => {
                               name="angle-down"
                               color={"#27D4FA"}
                               size={20}
-                              style={{ color: Colors.buttonTextColor }}
+                              style={{ color: Colors.buttonTextColor,top:-1 }}
                             />
                           )}
                         </View>

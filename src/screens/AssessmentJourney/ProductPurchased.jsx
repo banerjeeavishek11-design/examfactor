@@ -450,7 +450,7 @@ const ProductPurchased = () => {
                     ]}
                     onPress={() =>
                       gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct(
-                        item.id
+                        item?.prop?.product?.id
                       )
                     }
                   >

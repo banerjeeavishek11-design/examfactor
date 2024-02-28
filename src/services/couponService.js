@@ -2,7 +2,7 @@ import api from './axios.config';
 import { couponService, host } from '../environment/Environment';
 
 export const getCouponDetails = async (token, params) => {
-  return await api.get(`${couponService}/v1/coupons`, {
+  return await api.get(`${couponService}/v1/coupons/lms/active/coupons`, {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,

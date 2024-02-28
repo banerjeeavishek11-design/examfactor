@@ -133,6 +133,7 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
+  // console.log('selectedGoals',selectedGoals[0].exams[0].subjects)
   const examName = selectedGoals[0].exams[0].exam;
   const subjectNames = selectedGoals[0].exams[0].subjects;
 

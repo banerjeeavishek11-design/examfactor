@@ -332,7 +332,7 @@ const SubjectInsights = () => {
               item={selectSubjectInsightDetails?.summary}
             /> */}
             <TestSubjectPreparednessCard item={mockSummaryData[0]} />
-            <View
+            {/* <View
               style={[
                 Layout.display,
                 Layout.row,
@@ -350,7 +350,7 @@ const SubjectInsights = () => {
               >
                 CHAPTER INSIGHTS
               </Text>
-              {/* <TouchableOpacity>
+              <TouchableOpacity>
                 <Text
                   style={[
                     Fonts.fontWeightTiny,
@@ -360,9 +360,9 @@ const SubjectInsights = () => {
                 >
                   SEE DETAILS
                 </Text>
-              </TouchableOpacity> */}
-            </View>
-            <View
+              </TouchableOpacity>
+            </View> */}
+            {/* <View
               style={[
                 styles.totalNoOfChaptersCard,
                 Layout.fullWidth,
@@ -459,7 +459,7 @@ const SubjectInsights = () => {
                   -
                 </Text>
               </View>
-            </View>
+            </View> */}
             {/* <View
                 style={[
                   styles.timeSpentCard,

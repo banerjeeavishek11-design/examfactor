@@ -34,7 +34,7 @@ const SubjectPreparednessCard = ({ item }) => {
         {item ? item.subject : null}
       </Text>
       <View style={{ marginTop: '3%' }}>
-        <Concentrix scorePercentage={item ? item?.achievableScore : null} />
+        <Concentrix scorePercentage={item ? item?.achievableScore.toFixed(2) : null} />
       </View>
       <Progressbar percentage={item ? item?.completionPercentage : '0'} />
       <TouchableOpacity style={{ top: '-12%' }} onPress={handleImproveScore}>

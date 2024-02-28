@@ -1,23 +1,8 @@
-import React, { useEffect, useState } from "react";
-import {
-  View,
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  Text,
-  Image,
-  Clipboard,
-} from "react-native";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import PrimaryGradient from "../LinearGradient/PrimaryGradient";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getReferralDetails } from "../../services/studentService";
-import {
-  notifyMessage,
-  notifyWarningMessage,
-} from "../../utils/error-toast-API";
+import React, { useEffect, useState } from 'react';
+import { View, Modal, StyleSheet, TouchableOpacity, Text } from 'react-native';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 
 const MaximumQuestionAttemptBottomSheet = (props) => {
   const {
@@ -36,7 +21,7 @@ const MaximumQuestionAttemptBottomSheet = (props) => {
     <View style={styles.container}>
       <Modal
         visible={maximumQuestionAttemptBottomSheetVisible}
-        animationType="slide"
+        animationType='slide'
         transparent={true}
       >
         <View style={styles.modalContainer}>
@@ -49,45 +34,51 @@ const MaximumQuestionAttemptBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
-              <AntDesign name="close" size={24} color="gray" />
+              <AntDesign name='close' size={24} color='gray' />
             </TouchableOpacity>
             <View style={styles.center}>
               <TouchableOpacity
                 style={styles.slideIndicator}
                 onPress={handleSlideDown}
               >
-                <AntDesign name="minus" size={24} color="#2F2B3A" />
+                <AntDesign name='minus' size={24} color='#2F2B3A' />
               </TouchableOpacity>
             </View>
-            <View style={{ marginTop: "5%" }}>
+            <View style={{ marginTop: '5%' }}>
               <Text
                 style={[
                   Fonts.fontSizeLarge,
                   Fonts.fontWeightLarge,
-                  { color: "#F55757" },
+                  { color: '#F55757' },
                 ]}
               >
-                {QuestionsLength}/{MaximumQuestionAtemptLength} questions
+                {MaximumQuestionAtemptLength}/{QuestionsLength} questions
                 attempted
               </Text>
             </View>
-            <View style={{ marginTop: "3%" }}>
+            <View style={{ marginTop: '3%' }}>
               <Text
                 style={[
                   Fonts.fontSizeSmall,
                   Fonts.fontWeightTiny,
-                  { color: Colors.white,textAlign:'justify',opacity:Opacity.opacity },
+                  {
+                    color: Colors.white,
+                    textAlign: 'justify',
+                    opacity: Opacity.opacity,
+                  },
                 ]}
               >
                 You have attempted {MaximumQuestionAtemptLength} questions which
                 is the maximum number of questions to be attempted , in case you
-                want to attempt any other question{" "}
-                <Text style={[Fonts.fontSizeTiny,Fonts.fontWeightLarge]}>please clear your response and attempt.</Text>
+                want to attempt any other question{' '}
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge]}>
+                  please clear your response and attempt.
+                </Text>
               </Text>
             </View>
-            <View style={{ flex: 1, justifyContent: "flex-end" }}>
+            <View style={{ flex: 1, justifyContent: 'flex-end' }}>
               <TouchableOpacity
                 style={[
                   Layout.fullWidth,
@@ -129,13 +120,13 @@ const MaximumQuestionAttemptBottomSheet = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.9)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.9)',
   },
   bottomSheetContent: {
     minHeight: 350,
@@ -145,20 +136,20 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
   line: {
-    position: "absolute",
-    top: "65%",
+    position: 'absolute',
+    top: '65%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
@@ -169,7 +160,7 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
-    alignItems: "center",
+    alignItems: 'center',
   },
 });
 
