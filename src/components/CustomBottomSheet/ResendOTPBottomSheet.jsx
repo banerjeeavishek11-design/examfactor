@@ -114,7 +114,7 @@ const ResendOTPBottomSheet = (props) => {
     };
     try {
       let data = await getOtpFromPhonenumber(params);
-      console.log('data from resend', data);
+      console.log('data from resend', data.data);
       setResendOtpCount(data.data.expires_in);
       // setIsModalVisible((prev) => !prev);
     } catch (error) {

@@ -192,6 +192,7 @@ const Assessment = (props) => {
   useEffect(() => {
     if (sectionQustions) {
       questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
+      console.log('questionIdForReportQuestion from assessment',questionIdForReportQuestion)
       const ta = sectionQustions.filter(
         (val) =>
           val.status === 'SAVE_AND_NEXT' ||

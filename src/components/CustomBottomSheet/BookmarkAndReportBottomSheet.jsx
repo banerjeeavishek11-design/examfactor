@@ -34,6 +34,7 @@ const BookmarkAndReportBottomSheet = (props) => {
     scholarShipTestName,
     scholarShipTestSubjectId,
   } = props;
+  // console.log('questionIdForReportQuestion from bookmarkbottomsheet',questionIdForReportQuestion)
 
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
@@ -87,9 +88,9 @@ const BookmarkAndReportBottomSheet = (props) => {
   }, [isBookmarked]);
 
   const questionBookmark = async (quesId) => {
+    console.log('quesId',quesId.questionIds[0])
     if (quesId) {
       setBookmarkQuestionId(quesId);
-      console.log("bookmarkQuestionId", bookmarkQuestionId);
     }
     const accessToken = await AsyncStorage.getItem("accessToken");
     await bookmarkIndividualQuestions(accessToken, quesId)
