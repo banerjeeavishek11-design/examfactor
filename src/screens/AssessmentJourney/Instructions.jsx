@@ -110,6 +110,7 @@ const Instructions = ({ navigation }) => {
         productId,
         assessmentName,
         getIdFromInstruction: res?.data?.id,
+        type:'ASSESSMENT'
       });
     } catch (error) {
       if (error?.response?.status === 400) {

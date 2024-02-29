@@ -43,6 +43,8 @@ export default function ({}: ThemeVariables) {
       coninreceived: require('./assets/images/coinincrease.png'),
       coinexpenditure: require('./assets/images/coindecrease.png'),
       coinIcon: require('./assets/images/coinIcon.png'),
+      verticalLine:require('./assets/images/verticalline.png'),
+      coinShareStar:require('./assets/images/coinsharestar.png')
     },
     assessment: {
       seeAllArrow: require('./assets/images/seeallarrow.png'),
@@ -102,7 +104,11 @@ export default function ({}: ThemeVariables) {
       cardBackground: require('./assets/images/carouselbackground.png'),
       referUnion: require('./assets/images/referUnion.png'),
       referRightArrow: require('./assets/images/right-icon.png'),
-      optiontick:require('./assets/images/optiontick.png')
+      optiontick:require('./assets/images/optiontick.png'),
+      bookIcon: require('./assets/images/bookIcon.png')
+    },
+    reportTab:{
+      landingReport:require('./assets/images/reporttab.png')
     },
     story: {
       story1: require('./assets/images/story1.png'),

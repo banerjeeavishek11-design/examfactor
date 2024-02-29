@@ -3,7 +3,7 @@ export { default as Example } from './Example/Example';
 export { default as SideBarAuthedScreen } from './SidebarAuthed/SidebarAuthed';
 export { default as LogoScreen } from './LoginFlow/Logoscreen';
 export { default as SplashScreen } from './LoginFlow/SplashScreen';
-export { default as Login } from './LoginFlow/LoginScren';
+// export { default as Login } from './LoginFlow/LoginScren';
 export { default as Forgot } from '././LoginFlow/ForgotPassword';
 export { default as Category } from './LoginFlow/CategoryScreen';
 export { default as Home } from './Home/Home';
@@ -51,3 +51,6 @@ export { default as PaymentCompleted } from './PaymentJourney/PaymentCompleted';
 export { default as PaymentGateway } from './PaymentJourney/PaymentGateway';
 export { default as ScholarShipTestInstruction } from './ScholarShipTest/ScholarShipTestInstructionScreen';
 export { default as ScholarShipTestResult } from './ScholarShipTest/ScholarShipTestResultScreen';
+export { default as LandingReport } from './LandingReport/LandingReport';
+export { default as SaptarshiLoginScreen} from './SaptarshiLoginFlow/LoginScreen';
+export {default as PaymentFailureScreen} from './SaptarshiLoginFlow/PaymentFailure'

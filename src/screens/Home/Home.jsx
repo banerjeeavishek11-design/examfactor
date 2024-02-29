@@ -24,6 +24,7 @@ import {
   ChangeYourCategoryBottomSheet,
   PrimaryGradient,
   SubjectPreparednessCarousel,
+  TestSubjectPreparednessCarousel,
   CoinRedemptionBottomSheet,
   MakepaymentBottomSheet,
   CoinEarnModal,
@@ -109,6 +110,7 @@ const Home = ({ route }) => {
   const [scholarShipResult, setScholarShipResult] = useState();
   const [isCouponValid, setIsCouponValid] = useState(false);
   const isInitialRender = useRef(true);
+  const [profileData, setProfileData] = useState();
 
   useEffect(() => {
     fetchMyProfileDetails();
@@ -237,14 +239,16 @@ const Home = ({ route }) => {
       active: true,
       categoryId: selectedGoals[0].categoryName,
       examId: selectedGoals[0].exams[0].examId,
+      couponType:'GENERAL_DISCOUNT'
     };
     const accessToken = await AsyncStorage.getItem('accessToken');
     await getCouponDetails(accessToken, params)
       .then((res) => {
-        let filteredCoupon = res.data.content.filter(
-          (ele) => ele.couponType === 'GENERAL_DISCOUNT'
-        );
-        setCouponsDetails(filteredCoupon);
+        console.log("res from coupon",res.data)
+        // let filteredCoupon = res.data.content.filter(
+        //   (ele) => ele.couponType === 'GENERAL_DISCOUNT'
+        // );
+        setCouponsDetails(res.data);
       })
       .catch((error) => {
         console.log('consolefromHomeForCoupons', error);
@@ -329,8 +333,8 @@ const Home = ({ route }) => {
     getMyProfile(accessToken)
       .then((res) => {
         const { fullName, dob, email } = res.data;
-        console.log('fullName, dob, email', fullName, dob, email);
         if (!fullName || !dob || !email) {
+          setProfileData({ fullName, dob, email });
           setShowAutoProfileBottomSheet(true);
         } else {
           fetchCoinDetails();
@@ -579,9 +583,7 @@ const Home = ({ route }) => {
               </Text>
             </View>
             <TouchableOpacity onPress={goToSubjectInsightsScreen}>
-              <View
-                style={[Layout.display, Layout.rowHCenter]}
-              >
+              <View style={[Layout.display, Layout.rowHCenter]}>
                 <Text
                   style={[
                     Fonts.fontWeightTiny,
@@ -592,7 +594,7 @@ const Home = ({ route }) => {
                   SEE DETAILS
                 </Text>
                 <Image
-                  style={{ width: 7, height: 11,top:-1 }}
+                  style={{ width: 7, height: 11, top: -1 }}
                   source={Images.assessment.seeAllArrow}
                   resizeMode='contain'
                 />
@@ -600,7 +602,11 @@ const Home = ({ route }) => {
             </TouchableOpacity>
           </View>
           <View>
-            <SubjectPreparednessCarousel
+            {/* <SubjectPreparednessCarousel
+              refresh={refreshing}
+              setSelectedSubjectCode={setSelectedSubjectCode}
+            /> */}
+            <TestSubjectPreparednessCarousel
               refresh={refreshing}
               setSelectedSubjectCode={setSelectedSubjectCode}
             />
@@ -1051,7 +1057,7 @@ const Home = ({ route }) => {
                   Layout.alignItemsCenter,
                 ]}
               >
-                <View style={{ width: '55%' }}>
+                <View style={{ width: '60%' }}>
                   <Text
                     style={[
                       Fonts.fontSizeTiny,
@@ -1059,13 +1065,13 @@ const Home = ({ route }) => {
                       { color: Colors.earnAdisCountCOuponText },
                     ]}
                   >
-                    Get unlimited access to practice module
+                    Ace your CUET preparation with full length Mocks.
                   </Text>
                   <View
                     style={[
                       Layout.row,
                       Layout.alignItemsCenter,
-                      { width: '30%', marginTop: '3%' },
+                      { width: '32%', marginTop: '3%' },
                     ]}
                   >
                     <Text
@@ -1075,7 +1081,7 @@ const Home = ({ route }) => {
                         { color: Colors.white, opacity: Opacity.opacity },
                       ]}
                     >
-                      starting{' '}
+                      starting at{' '}
                     </Text>
                     <Text
                       style={[
@@ -1099,7 +1105,7 @@ const Home = ({ route }) => {
                           { color: Colors.homeScreenSmallBtnText },
                         ]}
                       >
-                        SELECT PLAN
+                        BUY MOCKS
                       </Text>
                     </PrimaryGradient>
                   </TouchableOpacity>
@@ -1418,6 +1424,7 @@ const Home = ({ route }) => {
         showAutoProfileBottomSheet={showAutoProfileBottomSheet}
         fetchMyProfileDetails={fetchMyProfileDetails}
         fetchCoinDetails={fetchCoinDetails}
+        profile={profileData}
       />
       <ScholarShipTestAllSubjectBottomSheet
         setOpenScholarShipTestAllSubjectBottomSheetVisible={
