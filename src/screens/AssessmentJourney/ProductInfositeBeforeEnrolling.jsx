@@ -1010,9 +1010,9 @@ const ProductInfositeBeforeEnrolling = ({ navigation }) => {
                           style={[Layout.row, Layout.justifyContentBetween]}
                         >
                           <View style={{ width: "95%" }}>
-                            <Text
+                          <Text
                               style={[
-                                Fonts.fontSizeExtraSmall,
+                                Fonts.fontSizeSmall,
                                 Fonts.fontWeightSmall,
                                 { color: Colors.white },
                               ]}

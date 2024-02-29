@@ -20,7 +20,7 @@ const TestSubjectPreparednessCard = ({ item }) => {
         navigation.navigate('AssessmentTab')
     }
   };
-
+// console.log('item from test card',item)
   return (
     <View
       style={[
@@ -41,7 +41,7 @@ const TestSubjectPreparednessCard = ({ item }) => {
       <View style={{ marginTop: "3%" }}>
         <Concentrix scorePercentage={item ? item?.avgGivenMock.toFixed(2) : null} />
       </View>
-      <Progressbar percentage={item ? item?.progressMockPercentage : "0"} />
+      <Progressbar percentage={item && item.progressMockPercentage !== undefined ? item.progressMockPercentage.toFixed(2) : "0"} />
       <TouchableOpacity style={{ top: "-12%" }} onPress={()=>handleImproveScore(item)}>
         <Text
           style={[
