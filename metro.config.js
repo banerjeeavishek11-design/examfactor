@@ -10,8 +10,16 @@ module.exports = {
     getTransformOptions: async () => ({
       transform: {
         experimentalImportSupport: false,
-        inlineRequires: true,
+        inlineRequires: false,
       },
     }),
+  },
+  resolver: {
+    resolverMainFields: ['react-native', 'browser', 'main'],
+  },
+  serializer: {
+    getModulesRunBeforeMainModule: () => [
+      require.resolve('metro-hermes-compiler'),
+    ],
   },
 };
