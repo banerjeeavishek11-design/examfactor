@@ -133,7 +133,7 @@ const Header = ({ goToCoinScreen, openCategoryBottomSheet, refresh }) => {
             </View>
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={handleOpenDrawer}
+            onPress={()=>handleOpenDrawer()}
             style={{ marginTop: "10%" }}
           >
             <Image

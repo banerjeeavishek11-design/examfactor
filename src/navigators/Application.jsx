@@ -28,7 +28,7 @@ import {
   Forgot,
   Instructions,
   LeaderboardScreen,
-  Login,
+  // Login,
   NEOInsights,
   NEOJourney,
   NEOJourneyInstructions,
@@ -50,6 +50,8 @@ import {
   ScholarShipTestInstruction,
   ScholarShipTestResult,
   BookmarkedQuestionSolution,
+  SaptarshiLoginScreen,
+  // LoginScreen
 } from '../screens';
 import { useTheme } from '../hooks';
 import { useFlipper } from '@react-navigation/devtools';
@@ -57,6 +59,7 @@ import UnauthorizedStack from './UnauthorizedStack';
 import AuthorizecStack from './AuthorizecStack';
 import { Assessment, NewStory, SubjectDetailsCarousel } from '../components';
 import DiagnosTicsAssessment from '../screens/NEOJourney/DiagnosTicsAssessment';
+import PaymentFailure from '../screens/SaptarshiLoginFlow/PaymentFailure';
 
 const Stack = createStackNavigator();
 // const Stack = createStackNavigator<ApplicationStackParamList>();
@@ -92,7 +95,8 @@ const ApplicationNavigator = (props) => {
             name='UnauthorizedStack'
             component={UnauthorizedStack}
           />
-          <Stack.Screen name='Login' component={Login} />
+          {/* <Stack.Screen name='Login' component={Login} /> */}
+          <Stack.Screen name='Login' component={SaptarshiLoginScreen} />
           <Stack.Screen
             name='Forgot'
             component={Forgot}
@@ -101,6 +105,7 @@ const ApplicationNavigator = (props) => {
               drawerContentContainerStyle: { paddingVertical: 20 },
             }}
           />
+          <Stack.Screen name='PaymentFailureScreen' component={PaymentFailure}/>
           <Stack.Screen name='Category' component={Category} />
           <Stack.Screen name='AuthorizecStack' component={AuthorizecStack} />
           <Stack.Screen

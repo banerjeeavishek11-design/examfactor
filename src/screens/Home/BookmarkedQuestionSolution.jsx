@@ -13,11 +13,6 @@ const BookmarkedQuestionSolution = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const { questions } = route.params;
-  const [sectionIndex, setSectionIndex] = useState(0);
-  const [
-    currentQuestionIndexFromSolution,
-    setCurrentQuestionIndexFromSolution,
-  ] = useState(0);
 
   const mmlOptions = {
     styles: {
@@ -42,42 +37,6 @@ const BookmarkedQuestionSolution = () => {
       console.log('questions in solution', questions);
     }
   }, [questions]);
-
-  //   const isCorrect = (item) => {
-  //     const correctAnswer =
-
-  //     if (
-  //       item.id === correctAnswer &&
-  //       viewReportDetails.sections[sectionIndex].answers[
-  //         currentQuestionIndexFromSolution
-  //       ].correct === false
-  //     ) {
-  //       return {
-  //         color: "#FF575F",
-  //         text: "Your Answer Is Incorrect",
-  //         icon: "times",
-  //       };
-  //     }
-
-  //     if (
-  //       item.id === correctAnswer &&
-  //       viewReportDetails.sections[sectionIndex].answers[
-  //         currentQuestionIndexFromSolution
-  //       ].correct === true
-  //     ) {
-  //       return {
-  //         color: "#3DD598",
-  //         text: "Your Answer Is Correct",
-  //         icon: "check",
-  //       };
-  //     }
-
-  //     if (item.id && item.correct) {
-  //       return { color: "#3DD598", icon: "check" };
-  //     }
-
-  //     return { color: "rgba(255, 255, 255, 0.2)" };
-  //   };
 
   const renderOption = (optionContent) => {
     const content = optionContent?.map((val) => {

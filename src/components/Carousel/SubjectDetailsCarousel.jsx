@@ -81,9 +81,6 @@ const SubjectDetailsCarousel = ({ refresh, openPayment }) => {
     active: true,
     categoryId: selectedGoals[0].categoryName,
     examId: selectedGoals[0].exams[0].examId,
-    carouselType: 'IMAGE',
-    displayStatus: 'ACTIVE',
-    visibilityType: 'ALL',
   };
 
   const getCarouselList = async () => {

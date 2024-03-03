@@ -1,7 +1,8 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { refresh } from 'react-native-app-auth';
+// import { refresh } from 'react-native-app-auth';
 import { config } from '../utils/auth.config';
+import { refreshToken } from './loginService';
 // Create an instance of Axios with custom configuration (optional)
 //
 const api = axios.create({
@@ -36,25 +37,24 @@ api.interceptors.response.use(
   },
   async (error) => {
     const originalRequest = error.config;
+    // console.log("original req: ",originalRequest);
     console.log('token error', error);
     if (error?.response?.status === 401 && !originalRequest.retry) {
       originalRequest.retry = true;
-
       // Check if there's already a refreshPromise ongoing
       if (!isRefreshing) {
         isRefreshing = true;
-
         try {
-          const refreshToken = await AsyncStorage.getItem('refreshToken');
-          const result = await refresh(config, {
-            refreshToken,
-          });
+          const rt = await AsyncStorage.getItem('refreshToken');
+          const accessToken = await AsyncStorage.getItem('accessToken');
 
-          await AsyncStorage.setItem('refreshToken', result.refreshToken);
-          await AsyncStorage.setItem('accessToken', result.accessToken);
+          const result = await refreshToken(rt, accessToken);
+          console.log('refresh: ', result);
+          await AsyncStorage.setItem('accessToken', result.data.access_token);
+          await AsyncStorage.setItem('refreshToken', result.data.refresh_token);
 
           // Set the new token in the originalRequest header
-          originalRequest.headers.Authorization = `Bearer ${result.accessToken}`;
+          originalRequest.headers.Authorization = `Bearer ${result.data.access_token}`;
           // Retry the original request with the new token
           return axios(originalRequest);
         } catch (err) {

@@ -21,9 +21,10 @@ import { TouchableOpacity } from "react-native-gesture-handler";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import appVersion from "../../../package.json";
-import { current } from "../../../env.current.json"
+import { current } from "../../../env.current.json";
+import { userlogOut } from "../../services/loginService";
 
-const appEnv = current==='prod'?'':`-${current}`;
+const appEnv = current === "prod" ? "" : `-${current}`;
 
 import {
   ReferandearnBottomsheet,
@@ -41,11 +42,12 @@ import {
   getProductsData,
   getPurchasedProductList,
 } from "../../services/productService";
-import { logout } from "react-native-app-auth";
+// import { logout } from "react-native-app-auth";
 import { notifyMessage } from "../../utils/error-toast-API";
 import { config } from "../../utils/auth.config";
 import WebEngage from "react-native-webengage";
 import { getMyPurchasedProducts } from "../../services/studentService";
+import { userLogOut } from "../../services/loginService";
 import moment from "moment";
 import { host, studentService } from "../../environment/Environment";
 import RNFetchBlob from "rn-fetch-blob";
@@ -82,7 +84,6 @@ const SidebarUnAuthed = (props) => {
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible,
   ] = useState(false);
   const [studentId, setStudentId] = useState(null);
-
 
   const getCoinFromRedux = useSelector(
     (state) => state.coinStore.coinContainer
@@ -129,8 +130,6 @@ const SidebarUnAuthed = (props) => {
       });
   };
 
-  console.log("profile", profile);
-
   const getProductDetails = async () => {
     try {
       const accessToken = await AsyncStorage.getItem("accessToken");
@@ -142,11 +141,9 @@ const SidebarUnAuthed = (props) => {
           productIds
         );
         setProductList(purchasedProductDetails.data.content);
-        console.log("purchasedProductDetails", purchasedProductDetails.data);
       } else {
         setProductList([]);
       }
-      console.log("purchasedProduct", purchasedProduct.data);
       setProductsPurchased(purchasedProduct.data);
     } catch (error) {
       console.log("product list error", error);
@@ -273,32 +270,44 @@ const SidebarUnAuthed = (props) => {
   };
 
   const openTermsAndCondition = () => {
-    Linking.openURL("https://examfactor.com/terms-and-conditions/");
+    Linking.openURL("https://www.examfactor.com/terms-and-conditions/");
   };
 
   const openPrivacyPolicy = () => {
-    Linking.openURL("https://examfactor.com/privacy-policy/");
+    Linking.openURL("https://www.examfactor.com/privacy-policy/");
   };
 
   const logOut = async () => {
     try {
-      const idToken = await AsyncStorage.getItem("idToken");
-      const result = await logout(config, {
-        idToken: idToken,
-        postLogoutRedirectUrl: "examfactor://home",
-      });
+      const refreshToken = await AsyncStorage.getItem("refreshToken");
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      const result = await userLogOut(accessToken, refreshToken);
+      // const result = await logOut(config, {
+      //   idToken: idToken,
+      //   postLogoutRedirectUrl: "examfactor://home",
+      // });
       webengage.user.logout();
       await AsyncStorage.removeItem("accessToken");
       await AsyncStorage.removeItem("refreshToken");
-      await AsyncStorage.removeItem("idToken");
       await AsyncStorage.removeItem("selectedGoals");
       navigation.reset({
         index: 0,
         routes: [{ name: "Login" }],
       });
-    } catch (err) {
-      console.log("logout error", err);
-      notifyMessage("Something went wrong while logging out");
+    } catch (error) {
+      console.log("logout error", error);
+      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        setLoading(false);
+        notifyMessage("Login required");
+      } else {
+        notifyMessage("Something went wrong while logging out");
+        navigation.goBack();
+      }
     }
   };
 
@@ -404,7 +413,7 @@ const SidebarUnAuthed = (props) => {
                 { flex: 1 },
               ]}
             >
-              <View style={{ marginLeft: "6%" }}>
+              <View style={{ marginLeft: "6%",width:'70%' }}>
                 {profile?.fullName ? (
                   <Text
                     style={[
@@ -418,13 +427,15 @@ const SidebarUnAuthed = (props) => {
                 ) : null}
 
                 <Text
+                  numberOfLines={1}
                   style={[
                     Fonts.fontSizeTiny,
                     Fonts.fontWeightSmall,
                     { color: Colors.streakTextColor },
                   ]}
                 >
-                  {isPhoneNumber(studentId) ? "+91" : ""} {studentId}
+                  {/* {isPhoneNumber(studentId) ? "+91" : ""} {studentId} */}
+                  {profile?.email}
                 </Text>
               </View>
               <AntDesign
@@ -514,7 +525,7 @@ const SidebarUnAuthed = (props) => {
                     style={[
                       Fonts.fontSizeTiny,
                       Fonts.fontWeightLarge,
-                      { color: Colors.homeScreenSmallBtnText },
+                      { color: Colors.homeScreenSmallBtnText, top: 1 },
                     ]}
                   >
                     BUY NOW
@@ -559,7 +570,7 @@ const SidebarUnAuthed = (props) => {
                 source={Images.header.coin}
                 resizeMode={"contain"}
               />
-              <View style={{ width: "90%" }}>
+              <View style={{ width: "93%" }}>
                 <Text
                   style={[
                     Fonts.fontSizeTiny,
@@ -598,7 +609,7 @@ const SidebarUnAuthed = (props) => {
                       style={[
                         Fonts.fontSizeTiny,
                         Fonts.fontWeightLarge,
-                        { color: Colors.homeScreenSmallBtnText },
+                        { color: Colors.homeScreenSmallBtnText, top: 1 },
                       ]}
                     >
                       REDEEM
@@ -1135,7 +1146,10 @@ const SidebarUnAuthed = (props) => {
           </View>
         </TouchableOpacity>
 
-        <TouchableOpacity style={{ marginVertical: 40 }} onPress={logOut}>
+        <TouchableOpacity
+          style={{ marginVertical: 40 }}
+          onPress={() => logOut()}
+        >
           <Text
             style={[
               Fonts.fontSizeLarge,
@@ -1201,7 +1215,8 @@ const SidebarUnAuthed = (props) => {
             { color: Colors.textGray, marginTop: "2%" },
           ]}
         >
-          APP VERSION {appVersion.version}{appEnv}
+          APP VERSION {appVersion.version}
+          {appEnv}
         </Text>
         <CoinRedemptionBottomSheet
           setCoinRedemptionBottomSheetVisible={
@@ -1272,8 +1287,8 @@ const styles = StyleSheet.create({
   },
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
-    padding: 10,
-    paddingTop: 11,
+    justifyContent: "center",
+    height: 32,
     borderRadius: 9,
     alignItems: "center",
   },

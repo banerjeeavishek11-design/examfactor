@@ -25,7 +25,10 @@ const FinishAssessmentBottomSheet = (props) => {
     sectionQustions,
     setSubmittedManually,
     submitting,
+    scholarShipTestName,
   } = props;
+
+
   const { Layout, Images, Fonts } = useTheme();
   const handleSlideDown = () => {
     setFinishAssessmentBottomSheet(false);
@@ -38,7 +41,7 @@ const FinishAssessmentBottomSheet = (props) => {
         setLoading(false);
       }, 2000);
     }
-  }, [finishAssessmentBottomSheet,sectionQustions]);
+  }, [finishAssessmentBottomSheet, sectionQustions]);
 
   let answered = sectionQustions?.filter(
     (ele) => ele.status === "SAVE_AND_NEXT"
@@ -53,6 +56,7 @@ const FinishAssessmentBottomSheet = (props) => {
     (ele) => ele.status === "SAVE_AND_MARK_FOR_REVIEW"
   );
   let notVisited = sectionQustions?.filter((ele) => !ele.status);
+  
   return (
     <View style={styles.container}>
       <Modal
@@ -106,7 +110,10 @@ const FinishAssessmentBottomSheet = (props) => {
             </View>
             {loading ? (
               <View style={styles.loader}>
-                <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
+                <ActivityIndicator
+                  size="large"
+                  color={Colors.buttonBackgroundColor}
+                />
               </View>
             ) : (
               <View
@@ -246,92 +253,95 @@ const FinishAssessmentBottomSheet = (props) => {
                     </Text>
                   </View>
                 </View>
-                <Divider style={{ marginTop: "2%" }} />
-
-                {/* Marked for Review */}
-                <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { marginTop: "3%" },
-                  ]}
-                >
-                  <Image
-                    style={{ width: 20, height: 20, marginRight: "5%" }}
-                    source={Images.instructions.marked}
-                    resizeMode="contain"
-                  />
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.justifyContentBetween,
-                      { width: "88%" },
-                    ]}
-                  >
-                    <Text
+                {!scholarShipTestName && (
+                  <View>
+                    <Divider style={{ marginTop: "2%" }} />
+                    {/* Marked for Review */}
+                    <View
                       style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightTiny,
-                        { color: Colors.white, opacity: Opacity.opacity },
+                        Layout.display,
+                        Layout.row,
+                        Layout.alignItemsCenter,
+                        { marginTop: "3%" },
                       ]}
                     >
-                      Marked for review
-                    </Text>
-                    <Text
+                      <Image
+                        style={{ width: 20, height: 20, marginRight: "5%" }}
+                        source={Images.instructions.marked}
+                        resizeMode="contain"
+                      />
+                      <View
+                        style={[
+                          Layout.display,
+                          Layout.row,
+                          Layout.justifyContentBetween,
+                          { width: "88%" },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightTiny,
+                            { color: Colors.white, opacity: Opacity.opacity },
+                          ]}
+                        >
+                          Marked for review
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightTiny,
+                            { color: Colors.white },
+                          ]}
+                        >
+                          {markedForReview?.length || "-"}
+                        </Text>
+                      </View>
+                    </View>
+                    <Divider style={{ marginTop: "2%" }} />
+                    <View
                       style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightTiny,
-                        { color: Colors.white },
+                        Layout.display,
+                        Layout.row,
+                        Layout.alignItemsCenter,
+                        { marginTop: "3%" },
                       ]}
                     >
-                      {markedForReview?.length || "-"}
-                    </Text>
+                      <Image
+                        style={{ width: 20, height: 20, marginRight: "5%" }}
+                        source={Images.instructions.markedAndAnswered}
+                        resizeMode="contain"
+                      />
+                      <View
+                        style={[
+                          Layout.display,
+                          Layout.row,
+                          Layout.justifyContentBetween,
+                          { width: "88%" },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightTiny,
+                            { color: Colors.white, opacity: Opacity.opacity },
+                          ]}
+                        >
+                          Answered and marked for review
+                        </Text>
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightTiny,
+                            { color: Colors.white },
+                          ]}
+                        >
+                          {markedAndAnswered?.length || "-"}
+                        </Text>
+                      </View>
+                    </View>
                   </View>
-                </View>
-                <Divider style={{ marginTop: "2%" }} />
-                <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { marginTop: "3%" },
-                  ]}
-                >
-                  <Image
-                    style={{ width: 20, height: 20, marginRight: "5%" }}
-                    source={Images.instructions.markedAndAnswered}
-                    resizeMode="contain"
-                  />
-                  <View
-                    style={[
-                      Layout.display,
-                      Layout.row,
-                      Layout.justifyContentBetween,
-                      { width: "88%" },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightTiny,
-                        { color: Colors.white, opacity: Opacity.opacity },
-                      ]}
-                    >
-                     Answered and marked for review
-                    </Text>
-                    <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightTiny,
-                        { color: Colors.white },
-                      ]}
-                    >
-                      {markedAndAnswered?.length || "-"}
-                    </Text>
-                  </View>
-                </View>
+                )}
               </View>
             )}
             {loading ? (
@@ -373,6 +383,12 @@ export default FinishAssessmentBottomSheet;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  loader: {
+    height:'50%',
+    display: "flex",
     justifyContent: "center",
     alignItems: "center",
   },

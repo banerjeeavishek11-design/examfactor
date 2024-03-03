@@ -15,6 +15,8 @@ const CountdownModal = ({ navigation }) => {
     scholarShipTestName,
     assessmentName,
     getIdFromInstruction,
+    type,
+    scholarShipTestSubjectId
   } = route.params;
   const [time, setTime] = useState(3);
   const [modalVisible, setModalVisible] = React.useState(false);
@@ -38,6 +40,8 @@ const CountdownModal = ({ navigation }) => {
         scholarShipTestName,
         assessmentName,
         getIdFromInstruction,
+        type:type,
+        scholarShipTestSubjectId
       });
       setTime(null);
     }, 3500);

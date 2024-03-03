@@ -3,10 +3,11 @@ import {
   Text,
   View,
   Image,
-  TouchableOpacity,
+  // TouchableOpacity,
   ActivityIndicator,
   ScrollView,
 } from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
 import React, { useState, useEffect } from "react";
 import { Colors, Opacity } from "../../theme/Variables";
 import { useTheme } from "../../hooks";
@@ -28,6 +29,7 @@ const PaynowAfterEnroll = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const { productId } = useRoute().params;
+  console.log("productId from after enroll", productId);
   const [isChecked, setIsChecked] = useState(false);
   const [productInfo, setProductInfo] = useState([]);
   const [totalAmount, setTotalAmount] = useState([]);
@@ -153,9 +155,9 @@ const PaynowAfterEnroll = () => {
         id: item.id,
         quantity: 1,
       }));
-    console.log("selectedCoupon", selectedCoupon);
     const orderDetails = {
       couponId: selectedCoupon?.id ? selectedCoupon.id : "",
+      redeemCoin: usedCoin,
       orderItems: [
         {
           type: "PRODUCT",
@@ -164,49 +166,53 @@ const PaynowAfterEnroll = () => {
         },
         ...(selectedAddOn ?? []),
       ],
-      paymentGateway: "CCAVENUE",
-      redeemCoin: usedCoin,
-      redirectUrl: "examfactor://PaymentCompleted",
+      paymentGateway: "RAZORPAY",
     };
-    // console.log("saveOrdersAfterPay", orderDetails);
-    await saveOrdersAfterPay(accessToken, orderDetails)
+    saveOrdersAfterPay(accessToken, orderDetails)
       .then((res) => {
-        // savePurchasedProductAfterPay(accessToken, res.data.id);
-        console.log("savePurchasedProductAfterPay", res.data);
-        navigation.navigate("PaymentGateway", {
-          payment: res.data,
-        });
+        handleOrderStatus(res.data.status, res.data);
       })
       .catch((error) => {
-        console.log("saveOrdersAfterPay", error);
-        if (error?.response?.status === 401 || error.code === "invalid_grant") {
+        console.log('saveOrdersAfterPay', error);
+        if (error?.response?.status === 401 || error.code === 'invalid_grant') {
           navigation.reset({
             index: 0,
-            routes: [{ name: "Login" }],
+            routes: [{ name: 'Login' }],
           });
-          AsyncStorage.removeItem("accessToken");
-          notifyMessage("Login required");
+          AsyncStorage.removeItem('accessToken');
+          notifyMessage('Login required');
         } else {
           notifyMessage(error.response.data.message);
         }
       });
   };
 
-  const savePurchasedProductAfterPay = async (token, orderId) => {
-    await savePurchaseProduct(token, orderId)
-      .then((response) => {
-        navigation.navigate("ProductInfositeAfterEnroll", { productId });
-      })
-      .catch((error) => {
-        console.log("savePurchasedProductAfterPay", error);
-        if (error?.response?.status === 401) {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Login" }],
-          });
-          AsyncStorage.removeItem("accessToken");
-        }
-      });
+  const handleOrderStatus = (status, data) => {
+    console.log("data", data);
+    switch (status) {
+      case "coin-success":
+        navigation.navigate("PaymentCompleted", {
+          orderId: data?.id,
+          transactionId: "",
+          orderStatus: status,
+          productId: productId,
+        });
+        break;
+      case "zero-order":
+        navigation.navigate("PaymentCompleted", {
+          orderId: data?.id,
+          transactionId: "",
+          orderStatus: status,
+          productId: productId,
+        });
+        break;
+      case "success":
+        navigation.navigate("PaymentGateway", {
+          payment: data,
+          productId: productId,
+        });
+        break;
+    }
   };
 
   return (

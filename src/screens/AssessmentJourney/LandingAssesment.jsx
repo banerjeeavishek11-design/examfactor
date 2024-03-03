@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
+  Pressable,
 } from 'react-native';
 import React, { useState, useEffect, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
@@ -29,16 +30,18 @@ import { showPurchasedProduct } from '../../store/purchasedProduct';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { userActivity } from '../../utils/userActivity';
 import moment from 'moment';
+import LinearGradient from 'react-native-linear-gradient';
+import { color } from 'react-native-elements/dist/helpers';
 
 const LandingAssesment = () => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const scrollViewRef = useRef(null);
+  const productScrollRef = useRef(null);
   const dispatch = useDispatch();
   const selectedGoals = useSelector(
     (state) => state.myGoalData.chooseMyGoalDataContainer
   );
-
   const [
     changeYourCategoryBottomsheetVisible,
     setchangeYourCategoryBottomsheetVisible,
@@ -180,6 +183,7 @@ const LandingAssesment = () => {
         notifyMessage('Something went wrong while showing product');
       }
       console.error('Error fetching while purchased product:', error);
+      setIsLoading(false);
     }
   };
 
@@ -242,6 +246,69 @@ const LandingAssesment = () => {
     if (scrollViewRef.current) {
       scrollViewRef.current.scrollTo({ x: scrollX, y: 0, animated: true });
     }
+    if (productScrollRef.current) {
+      productScrollRef.current?.scrollTo({ x: 0, animated: true });
+    }
+  };
+
+  const showButtonState = (btnState) => {
+    if (btnState === 'INPROGRESS') {
+      return (
+        <Text
+          style={[
+            Fonts.fontSizeExtraSmall,
+            Fonts.fontWeightLarge,
+            Layout.textAlignCenter,
+            { color: Colors.buttonBorderColor },
+          ]}
+        >
+          Continue
+        </Text>
+      );
+    } else if (btnState === 'COMPLETED') {
+      return (
+        <Text
+          style={[
+            Fonts.fontSizeExtraSmall,
+            Fonts.fontWeightLarge,
+            Layout.textAlignCenter,
+            { color: Colors.buttonBorderColor },
+          ]}
+        >
+          Completed
+        </Text>
+      );
+    } else {
+      return (
+        <Text
+          style={[
+            Fonts.fontSizeExtraSmall,
+            Fonts.fontWeightLarge,
+            Layout.textAlignCenter,
+            { color: Colors.buttonBorderColor },
+          ]}
+        >
+          Start Now
+        </Text>
+      );
+    }
+  };
+
+  // const mapSubjectName = (subjectId) => {
+  //   switch (subjectId) {
+  //     case 'CUET_MATH':
+  //       return 'Mathematics';
+  //     case 'CUET_GT':
+  //       return 'General Test';
+  //       case 'CUET_GT':
+  //       return 'General Test';
+  //     default:
+  //       return subjectId;
+  //   }
+  // };
+
+  const mapSubjectName = (subjectId) => {
+    return subjectId.replace(/^CUET_/, '');
   };
 
   return (
@@ -281,7 +348,7 @@ const LandingAssesment = () => {
                       styles.button,
                       {
                         borderColor: Colors.buttonBorderColor,
-                        borderWidth: ele.isChecked == true ? 1 : 0,
+                        borderWidth: ele.isChecked == true ? 2 : 0,
                       },
                     ]}
                     onPress={() => {
@@ -363,7 +430,7 @@ const LandingAssesment = () => {
                   </View>
                 ) : null}
 
-                <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                {/* <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                   {studentPurchasedProduct?.map((item, i) => {
                     const studentTenure = item.prop.product?.studentTenure;
                     const tenureInDays = studentTenure
@@ -443,7 +510,338 @@ const LandingAssesment = () => {
                       </TouchableOpacity>
                     );
                   })}
+                </ScrollView> */}
+
+                <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                  {studentPurchasedProduct?.map((item, i) => {
+                    // console.log('item',item)
+                    const studentTenure = item.prop.product?.studentTenure;
+                    const tenureInDays = studentTenure
+                      ? studentTenure * 30
+                      : null;
+                    const endDate = item?.endDate;
+                    const remainingDays = moment(endDate).diff(
+                      moment(),
+                      'days'
+                    );
+                    return (
+                      <Pressable
+                        key={i}
+                        onPress={() =>
+                          gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct(
+                            item.productId
+                          )
+                        }
+                        style={[
+                          {
+                            backgroundColor: Colors.CardBackgroundColor,
+                            height: 318,
+                            borderRadius: 14,
+                            width: 272,
+                            margin: 12,
+                            // marginTop: 6,
+                            // paddingBottom: "4%",
+                            // marginBottom: 5,
+                            marginLeft: 0,
+                          },
+                        ]}
+                      >
+                        <View>
+                          <Image
+                            source={{ uri: item?.prop?.product?.imageUrl }}
+                            style={styles.image}
+                          />
+                        </View>
+
+                        <Text
+                          style={[
+                            Fonts.fontSizeTiny,
+                            Fonts.fontWeightLarge,
+                            {
+                              color: Colors.white,
+                              marginLeft: '5%',
+                              marginTop: '5%',
+                            },
+                          ]}
+                          numberOfLines={2}
+                          ellipsizeMode='tail'
+                        >
+                          {item?.prop?.product?.productName}
+                        </Text>
+
+                        <View
+                          style={[
+                            Layout.rowHCenter,
+                            { width: '60%', marginLeft: '5%' },
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.streakTextColor,
+                                marginRight: '5%',
+                              },
+                            ]}
+                          >
+                            {item?.prop?.product?.linkedAssessment?.length > 0
+                              ? `${item?.prop?.product?.linkedAssessment?.length} mocks`
+                              : null}
+                          </Text>
+
+                          {item?.prop?.product?.productLineItems[0]?.subjects
+                            ?.length > 0 ? (
+                            <>
+                              <View
+                                style={{
+                                  width: 6,
+                                  height: 6,
+                                  borderRadius: 6,
+                                  backgroundColor: Colors.streakTextColor,
+                                }}
+                              />
+                              <Text
+                                style={[
+                                  Fonts.fontSizeSmall,
+                                  Fonts.fontWeightSmall,
+                                  {
+                                    color: Colors.streakTextColor,
+                                    marginLeft: '5%',
+                                  },
+                                ]}
+                              >
+                                {item?.prop?.product?.productLineItems[0]
+                                  ?.subjects?.length === 1 ? (
+                                  <>
+                                    {mapSubjectName(
+                                      item?.prop?.product?.productLineItems[0]
+                                        ?.subjects[0]?.id
+                                    )}
+                                  </>
+                                ) : (
+                                  `${item?.prop?.product?.productLineItems[0]?.subjects?.length} Subjects`
+                                )}
+                              </Text>
+                            </>
+                          ) : (
+                            <>
+                              <View
+                                style={{
+                                  width: 6,
+                                  height: 6,
+                                  borderRadius: 6,
+                                  backgroundColor: Colors.streakTextColor,
+                                }}
+                              />
+                              <Text
+                                style={[
+                                  Fonts.fontSizeSmall,
+                                  Fonts.fontWeightSmall,
+                                  {
+                                    color: Colors.streakTextColor,
+                                    marginLeft: '5%',
+                                  },
+                                ]}
+                              >
+                                {`${selectedGoals[0]?.exams[0]?.subjects?.length} Subjects`}
+                              </Text>
+                            </>
+                          )}
+                        </View>
+                        <View style={{ paddingLeft: '4%', paddingRight: '4%' }}>
+                          <View style={styles.horizontalLine} />
+                        </View>
+                        <View style={[Layout.rowHCenter, Layout.fullWidth]}>
+                          <View
+                            style={[
+                              Layout.rowHCenter,
+                              {
+                                marginTop: '4%',
+                                marginLeft: '5%',
+                                width: '60%',
+                              },
+                            ]}
+                          >
+                            {item?.prop?.product?.totalPriceAfterDiscount ==
+                            item?.prop?.product?.totalPrice ? (
+                              <View style={[Layout.rowHCenter]}>
+                                <Image
+                                  style={{
+                                    width: 18,
+                                    height: 18,
+                                    marginRight: '0%',
+                                    marginLeft: '4%',
+                                  }}
+                                  source={Images.header.coin}
+                                  resizeMode='contain'
+                                />
+                                <View style={styles.overlay} />
+                                <Text
+                                  style={[
+                                    styles.text,
+                                    { left: 3, color: '#FEE98D' },
+                                  ]}
+                                >
+                                  {Math.floor(item?.prop?.product?.totalPrice)}
+                                </Text>
+                              </View>
+                            ) : null}
+
+                            <View style={[Layout.rowHCenter]}>
+                              <Image
+                                style={{
+                                  width: 20,
+                                  height: 20,
+                                  // left: 10,
+                                }}
+                                source={Images.header.coin}
+                                resizeMode='contain'
+                              />
+                              <Text
+                                style={[
+                                  Fonts.fontSizeTiny,
+                                  Fonts.fontWeightLarge,
+                                  { left: 5, color: Colors.white },
+                                ]}
+                              >
+                                {Math.floor(
+                                  item?.prop?.product?.totalPriceAfterDiscount
+                                )}
+                              </Text>
+                            </View>
+
+                            <View style={[Layout.rowHCenter]}>
+                              <Text
+                                style={[
+                                  Fonts.fontSizeSmall,
+                                  Fonts.fontWeightSmall,
+                                  {
+                                    color: Colors.white,
+                                    opacity: Opacity.opacity,
+                                    top: 2,
+                                    left: 10,
+                                  },
+                                ]}
+                              >
+                                or
+                              </Text>
+                              <Text
+                                style={[
+                                  Fonts.fontSizeTiny,
+                                  Fonts.fontWeightLarge,
+                                  { left: 15, color: Colors.white },
+                                ]}
+                              >
+                                ₹
+                                {Math.floor(
+                                  item?.prop?.product?.totalPriceAfterDiscount
+                                )}
+                              </Text>
+                            </View>
+                          </View>
+                          {item?.prop?.product?.flatDiscountPercent != 0 ? (
+                            <View style={{ width: '50%' }}>
+                              <View
+                                style={{
+                                  width: 72,
+                                  height: 21,
+                                  backgroundColor: '#3DD598',
+                                  borderRadius: 10,
+                                  marginLeft: '10%',
+                                }}
+                              >
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeTiny,
+                                    Fonts.fontWeightSmall,
+                                    Layout.textAlignCenter,
+                                    { color: Colors.white },
+                                  ]}
+                                >
+                                  {`${item?.prop?.product?.flatDiscountPercent}% off`}
+                                </Text>
+                              </View>
+                            </View>
+                          ) : null}
+                        </View>
+                        <View
+                          style={{
+                            paddingLeft: '4%',
+                            paddingRight: '4%',
+                            marginTop: '3%',
+                          }}
+                        >
+                          <TouchableOpacity
+                            style={[
+                              Layout.fullWidth,
+                              {
+                                height: 34,
+                                borderRadius: 8,
+                                borderWidth: 1,
+                                borderColor: Colors.buttonBorderColor,
+                                backgroundColor: '#09070E',
+                                justifyContent: 'center',
+                              },
+                            ]}
+                            onPress={() =>
+                              gotoProductInfositeAfterEnrollScreenAfterPurchaseProduct(
+                                item?.productId
+                              )
+                            }
+                          >
+                            {showButtonState(item?.state)}
+                          </TouchableOpacity>
+                        </View>
+                      </Pressable>
+                    );
+                  })}
                 </ScrollView>
+
+                <View style={[{ marginTop: '3%' }]}>
+                  <TouchableOpacity
+                    onPress={() => setreferAndEarnBottomsheetVisible(true)}
+                  >
+                    <LinearGradient
+                      start={{ x: 0.0, y: 0.0 }}
+                      end={{ x: 1.0, y: 0.0 }}
+                      colors={['#F0C654', '#F3D678', '#D6BDA6']}
+                      style={[
+                        Layout.fullWidth,
+                        Layout.paddingForCard,
+                        {
+                          borderRadius: 16,
+                          height: 67,
+                          paddingTop: '2%',
+                        },
+                      ]}
+                    >
+                      <View
+                        style={[
+                          Layout.row,
+                          Layout.alignItemsCenter,
+                          Layout.justifyContentBetween,
+                        ]}
+                      >
+                        <Text
+                          style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}
+                        >
+                          Refer & Earn 100 coins
+                        </Text>
+                        <Image
+                          style={{ width: 23, height: 12 }}
+                          source={Images.homeScreen.referRightArrow}
+                          resizeMode={'contain'}
+                        />
+                      </View>
+                      <Text
+                        style={[Fonts.fontSizeSmall, Fonts.fontWeightSmall]}
+                      >
+                        Invite your friends today!
+                      </Text>
+                    </LinearGradient>
+                  </TouchableOpacity>
+                </View>
 
                 {showProductInCategorized?.length === 0 ? (
                   <Text
@@ -460,14 +858,14 @@ const LandingAssesment = () => {
                 ) : (
                   <>
                     {showProductInCategorized.map((item, i) => (
-                      <View style={{}} key={i}>
+                      <View style={{ marginTop: '1%' }} key={i}>
                         {item?.products?.length > 0 ? (
                           <View
                             style={[
                               Layout.display,
                               Layout.rowHCenter,
                               Layout.justifyContentBetween,
-                              { top: '3%' },
+                              { marginTop: '2%' },
                             ]}
                           >
                             <Text
@@ -514,148 +912,311 @@ const LandingAssesment = () => {
                         ) : null}
 
                         <ScrollView
-                          style={[Layout.display, Layout.row]}
                           horizontal
                           showsHorizontalScrollIndicator={false}
+                          ref={productScrollRef}
                         >
-                          {item?.products?.map((ele, index) => (
-                            <TouchableOpacity
-                              style={{ top: 5 }}
-                              key={index}
-                              onPress={() =>
-                                gotoProductInfositeBeforeEnrollScreen(ele.id)
-                              }
-                            >
-                              <View
+                          {item?.products?.map((item) => {
+                            return (
+                              <Pressable
+                                key={item?.id}
                                 style={[
-                                  styles.card,
-                                  Layout.paddingForCard,
-                                  { paddingBottom: '10%' },
+                                  {
+                                    backgroundColor: Colors.CardBackgroundColor,
+                                    height: 318,
+                                    borderRadius: 14,
+                                    width: 272,
+                                    margin: 12,
+                                    marginLeft: 0,
+                                    marginTop: 14,
+                                  },
                                 ]}
+                                onPress={() =>
+                                  gotoProductInfositeBeforeEnrollScreen(
+                                    item?.id
+                                  )
+                                }
                               >
-                                <View style={[Layout.row]}>
-                                  <View style={[{ width: '60%' }]}>
-                                    <Text
-                                      style={[
-                                        Fonts.fontSizeTiny,
-                                        Fonts.fontWeightLarge,
-                                        {
-                                          color: Colors.white,
-                                          marginTop: '6%',
-                                        },
-                                      ]}
-                                      numberOfLines={2}
-                                      ellipsizeMode='tail'
-                                    >
-                                      {ele.productName}
-                                    </Text>
-                                    <Text
-                                      style={[
-                                        Fonts.fontSizeSmall,
-                                        Fonts.fontWeightSmall,
-                                        {
-                                          color: Colors.streakTextColor,
-                                          top: 5,
-                                        },
-                                      ]}
-                                    >
-                                      {ele.studentTenure} months
-                                    </Text>
-                                  </View>
-                                  <View
-                                    style={[
-                                      Layout.alignItemsEnd,
-                                      { width: '40%', marginTop: '3%' },
-                                    ]}
-                                  >
-                                    <Image
-                                      source={{ uri: ele.imageUrl }}
-                                      style={styles.image}
-                                    />
-                                  </View>
+                                <View>
+                                  <Image
+                                    source={{ uri: item?.imageUrl }}
+                                    style={styles.image}
+                                  />
                                 </View>
+
+                                <Text
+                                  style={[
+                                    Fonts.fontSizeTiny,
+                                    Fonts.fontWeightLarge,
+                                    {
+                                      color: Colors.white,
+                                      marginLeft: '5%',
+                                      marginTop: '5%',
+                                    },
+                                  ]}
+                                  numberOfLines={2}
+                                  ellipsizeMode='tail'
+                                >
+                                  {item?.productName}
+                                </Text>
+
                                 <View
                                   style={[
                                     Layout.rowHCenter,
-                                    { marginTop: '4%' },
+                                    { width: '60%', marginLeft: '5%' },
                                   ]}
                                 >
-                                  {ele?.totalPriceAfterDiscount !=
-                                  ele?.totalPrice ? (
-                                    <View style={[Layout.rowHCenter]}>
+                                  <Text
+                                    style={[
+                                      Fonts.fontSizeSmall,
+                                      Fonts.fontWeightSmall,
+                                      {
+                                        color: Colors.streakTextColor,
+                                        marginRight: '5%',
+                                      },
+                                    ]}
+                                  >
+                                    {item?.linkedAssessment?.length > 0
+                                      ? `${item?.linkedAssessment?.length} mocks`
+                                      : null}
+                                  </Text>
+
+                                  {item?.productLineItems[0]?.subjects?.length >
+                                  0 ? (
+                                    <>
+                                      <View
+                                        style={{
+                                          width: 6,
+                                          height: 6,
+                                          borderRadius: 6,
+                                          backgroundColor:
+                                            Colors.streakTextColor,
+                                        }}
+                                      />
+                                      <Text
+                                        style={[
+                                          Fonts.fontSizeSmall,
+                                          Fonts.fontWeightSmall,
+                                          {
+                                            color: Colors.streakTextColor,
+                                            marginLeft: '5%',
+                                          },
+                                        ]}
+                                      >
+                                        {item?.productLineItems[0]?.subjects
+                                          ?.length === 1 ? (
+                                          <>
+                                            {mapSubjectName(
+                                              item?.productLineItems[0]
+                                                ?.subjects[0]?.id
+                                            )}
+                                          </>
+                                        ) : (
+                                          `${item?.productLineItems[0]?.subjects?.length} Subjects`
+                                        )}
+                                      </Text>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <View
+                                        style={{
+                                          width: 6,
+                                          height: 6,
+                                          borderRadius: 6,
+                                          backgroundColor:
+                                            Colors.streakTextColor,
+                                        }}
+                                      />
+                                      <Text
+                                        style={[
+                                          Fonts.fontSizeSmall,
+                                          Fonts.fontWeightSmall,
+                                          {
+                                            color: Colors.streakTextColor,
+                                            marginLeft: '5%',
+                                          },
+                                        ]}
+                                      >
+                                        {`${selectedGoals[0]?.exams[0]?.subjects?.length} Subjects`}
+                                      </Text>
+                                    </>
+                                  )}
+                                </View>
+                                <View
+                                  style={{
+                                    paddingLeft: '4%',
+                                    paddingRight: '4%',
+                                  }}
+                                >
+                                  <View style={styles.horizontalLine} />
+                                </View>
+                                <View
+                                  style={[Layout.rowHCenter, Layout.fullWidth]}
+                                >
+                                  <View
+                                    style={[
+                                      Layout.rowHCenter,
+                                      {
+                                        marginTop: '4%',
+                                        marginLeft: '5%',
+                                        width: '60%',
+                                      },
+                                    ]}
+                                  >
+                                    {item?.totalPriceAfterDiscount !=
+                                    item?.totalPrice ? (
+                                      <View
+                                        style={[
+                                          Layout.rowHCenter,
+                                          {
+                                            position: 'relative',
+                                          },
+                                        ]}
+                                      >
+                                        <Image
+                                          style={{
+                                            width: 18,
+                                            height: 18,
+                                          }}
+                                          source={Images.header.coin}
+                                          resizeMode='contain'
+                                        />
+                                        <View style={styles.overlay} />
+                                        <Text
+                                          style={[
+                                            styles.text,
+                                            { color: '#FEE98D' },
+                                          ]}
+                                        >
+                                          {Math.floor(item?.totalPrice)}
+                                        </Text>
+                                      </View>
+                                    ) : null}
+
+                                    <View
+                                      style={[
+                                        Layout.rowHCenter,
+                                        { marginLeft: 3 },
+                                      ]}
+                                    >
                                       <Image
                                         style={{
-                                          width: 18,
-                                          height: 18,
-                                          marginRight: '0%',
-                                          marginLeft: '4%',
+                                          width: 20,
+                                          height: 20,
                                         }}
                                         source={Images.header.coin}
                                         resizeMode='contain'
                                       />
-                                      <View style={styles.overlay} />
                                       <Text
                                         style={[
-                                          styles.text,
-                                          { left: 3, color: '#FEE98D' },
+                                          Fonts.fontSizeTiny,
+                                          Fonts.fontWeightLarge,
+                                          { color: Colors.white },
                                         ]}
                                       >
-                                        {Math.floor(ele?.totalPrice)}
+                                        {Math.floor(
+                                          item?.totalPriceAfterDiscount
+                                        )}
                                       </Text>
                                     </View>
-                                  ) : null}
 
-                                  <View style={[Layout.rowHCenter]}>
-                                    <Image
-                                      style={{
-                                        width: 20,
-                                        height: 20,
-                                        // left: 10,
-                                      }}
-                                      source={Images.header.coin}
-                                      resizeMode='contain'
-                                    />
-                                    <Text
-                                      style={[
-                                        Fonts.fontSizeTiny,
-                                        Fonts.fontWeightLarge,
-                                        { left: 5, color: Colors.white },
-                                      ]}
-                                    >
-                                      {Math.floor(ele?.totalPriceAfterDiscount)}
-                                    </Text>
+                                    <View style={[Layout.rowHCenter]}>
+                                      <Text
+                                        style={[
+                                          Fonts.fontSizeSmall,
+                                          Fonts.fontWeightSmall,
+                                          {
+                                            color: Colors.white,
+                                            opacity: Opacity.opacity,
+                                            top: 2,
+                                            paddingHorizontal: 5,
+                                          },
+                                        ]}
+                                      >
+                                        or
+                                      </Text>
+                                      <Text
+                                        style={[
+                                          Fonts.fontSizeTiny,
+                                          Fonts.fontWeightLarge,
+                                          { color: Colors.white },
+                                        ]}
+                                      >
+                                        ₹
+                                        {Math.floor(
+                                          item?.totalPriceAfterDiscount
+                                        )}
+                                      </Text>
+                                    </View>
                                   </View>
-
-                                  <View style={[Layout.rowHCenter]}>
+                                  {item?.flatDiscountPercent != 0 ? (
+                                    <View style={{ width: '50%' }}>
+                                      <View
+                                        style={{
+                                          width: 72,
+                                          height: 21,
+                                          backgroundColor: '#3DD598',
+                                          borderRadius: 10,
+                                          marginLeft: '10%',
+                                        }}
+                                      >
+                                        <Text
+                                          style={[
+                                            Fonts.fontSizeTiny,
+                                            Fonts.fontWeightSmall,
+                                            Layout.textAlignCenter,
+                                            { color: Colors.white },
+                                          ]}
+                                        >
+                                          {`${item?.flatDiscountPercent}% off`}
+                                        </Text>
+                                      </View>
+                                    </View>
+                                  ) : null}
+                                </View>
+                                <View
+                                  style={{
+                                    paddingLeft: '4%',
+                                    paddingRight: '4%',
+                                    marginTop: '3%',
+                                  }}
+                                >
+                                  <TouchableOpacity
+                                    style={[
+                                      Layout.fullWidth,
+                                      {
+                                        height: 34,
+                                        borderRadius: 8,
+                                        borderWidth: 1,
+                                        borderColor: Colors.buttonBorderColor,
+                                        backgroundColor: '#09070E',
+                                        justifyContent: 'center',
+                                      },
+                                    ]}
+                                    onPress={() =>
+                                      gotoProductInfositeBeforeEnrollScreen(
+                                        item?.id
+                                      )
+                                    }
+                                  >
+                                    {/* {showButtonState(item?.state)} */}
                                     <Text
                                       style={[
-                                        Fonts.fontSizeSmall,
-                                        Fonts.fontWeightSmall,
+                                        Fonts.fontSizeExtraSmall,
+                                        Fonts.fontWeightLarge,
+                                        Layout.textAlignCenter,
                                         {
-                                          color: Colors.white,
-                                          opacity: Opacity.opacity,
-                                          top: 2,
-                                          left: 10,
+                                          color: Colors.buttonBorderColor,
                                         },
                                       ]}
                                     >
-                                      or
+                                      Enroll Now
                                     </Text>
-                                    <Text
-                                      style={[
-                                        Fonts.fontSizeTiny,
-                                        Fonts.fontWeightLarge,
-                                        { left: 15, color: Colors.white },
-                                      ]}
-                                    >
-                                      ₹
-                                      {Math.floor(ele?.totalPriceAfterDiscount)}
-                                    </Text>
-                                  </View>
+                                  </TouchableOpacity>
                                 </View>
-                              </View>
-                            </TouchableOpacity>
-                          ))}
+                              </Pressable>
+                            );
+                          })}
                         </ScrollView>
                       </View>
                     ))}
@@ -737,9 +1298,10 @@ const styles = StyleSheet.create({
     left: 12,
   },
   image: {
-    width: 60,
-    height: 60,
-    borderRadius: 12,
+    width: 272,
+    height: 155,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
     resizeMode: 'contain',
   },
   content: {
@@ -778,7 +1340,7 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   button: {
-    height: 42,
+    height: 45,
     borderRadius: 12,
     backgroundColor: Colors.CardBackgroundColor,
     paddingLeft: 22,
@@ -788,8 +1350,6 @@ const styles = StyleSheet.create({
     margin: 6,
     marginRight: 1,
     marginTop: 0,
-    borderWidth: 1,
-    borderColor: Colors.CardBackgroundColor,
   },
   activeButton: {
     color: Colors.buttonBorderColor,
@@ -802,10 +1362,17 @@ const styles = StyleSheet.create({
     position: 'absolute',
     backgroundColor: 'white',
     height: 1,
-    width: '85%',
+    left: 2,
+    width: '96%',
   },
   text: {
     fontSize: 11,
     fontWeight: '400',
+  },
+  horizontalLine: {
+    width: '100%',
+    height: 1,
+    backgroundColor: '#373746',
+    marginTop: '3%',
   },
 });

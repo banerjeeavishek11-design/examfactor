@@ -24,6 +24,7 @@ import {
 import { ScrollView } from "react-native-gesture-handler";
 import MakePaymentBottomSheet from "./MakePaymentBottomSheet";
 import WebEngage from "react-native-webengage";
+import { Divider } from "react-native-paper";
 
 var webengage = new WebEngage();
 const deviceHeight = Dimensions.get("window").height;
@@ -57,6 +58,29 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
       point: "Practice at your own pace.",
     },
     { id: 4, point: "Concept-level knowledge journey." },
+  ];
+
+  const KEY_FEATURES = [
+    {
+      title: "Realistic CUET Experience",
+      subtitle:
+        "Build your skills with Mock tests designed as per the NTA standards.",
+    },
+    {
+      title: "Detailed Analysis",
+      subtitle:
+        "Get detailed insights into your performance such as areas of strength, improvement, percentile and more",
+    },
+    {
+      title: "Live Mocks",
+      subtitle:
+        "Live the CUET experience with Live Mocks that replicate exam conditions to get you ready for the Exam Day",
+    },
+    {
+      title: "Skill Development",
+      subtitle:
+        "The mocks provide comprehensive topical coverage and help you progressively build your skills",
+    },
   ];
 
   const getCoinFromRedux = useSelector(
@@ -110,7 +134,7 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
               </TouchableOpacity>
             </View>
 
-            <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
+            {/* <View style={[Layout.rowHCenter, { marginTop: "5%" }]}>
               <Image
                 style={{ width: 28, height: 28, marginRight: "2%" }}
                 source={Images.header.coin}
@@ -297,7 +321,110 @@ const SelectOptionBeforeMakePaymentBottomSheet = (props) => {
                   </PrimaryGradient>
                 </TouchableOpacity>
               </View>
-            </ScrollView>
+            </ScrollView> */}
+
+            <View style={[{ marginTop: "5%" }]}>
+              <Text
+                style={[
+                  Fonts.fontSizeLarge,
+                  Fonts.fontWeightLarge,
+                  { color: Colors.white },
+                ]}
+              >
+                Explore Products
+              </Text>
+              <Text
+                style={[
+                  Fonts.fontSizeTiny,
+                  Fonts.fontWeightRegular,
+                  { color: Colors.white, marginTop: "5%" },
+                ]}
+              >
+                Buy Tests
+              </Text>
+
+              <View
+                style={[
+                  Layout.paddingForFullScreen,
+                  {
+                    backgroundColor: "#222230",
+                    borderRadius: 10,
+                    marginTop: "3%",
+                  },
+                ]}
+              >
+                {KEY_FEATURES.map((item, index) => {
+                  return (
+                    <View style={[{ marginVertical: "2%" }, Layout.fullWidth]} key={item.title} >
+                      <View style={[Layout.rowVCenter]}>
+                        <View style={{ width: "20%" }}>
+                          <Image
+                            source={Images.homeScreen.bookIcon}
+                            style={{ width: 50, height: 50 }}
+                          />
+                        </View>
+                        <View
+                          style={[
+                            {
+                              width: "75%",
+                            },
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightRegular,
+                              { color: Colors.white },
+                            ]}
+                          >
+                            {item.title}
+                          </Text>
+                          <Text
+                            // numberOfLines={4}
+                            style={[
+                              Fonts.fontSizeSmall,
+                              Fonts.fontWeightSmall,
+                              { color: Colors.white, opacity: Opacity.opacity },
+                            ]}
+                          >
+                            {item.subtitle}
+                          </Text>
+                        </View>
+                      </View>
+                      {index !== KEY_FEATURES.length - 1 ? (<Divider style={{ marginTop: "4%", opacity: 0.5 }} />) : null}
+                    </View>
+                  );
+                })}
+                <View
+                  style={[
+                    Layout.paddingForFullScreen,
+                    styles.primaryGradientWrapper,
+                  ]}
+                >
+                  <TouchableOpacity
+                    style={{ marginTop: "2%", width: "100%" }}
+                    onPress={() => navigation.navigate("AssessmentTab")}
+                  >
+                    <PrimaryGradient styleProp={[styles.previousAndNextBtn]}>
+                      <Text
+                        style={[
+                          Fonts.fontSizeExtraSmall,
+                          Fonts.fontWeightLarge,
+                          { color: Colors.homeScreenSmallBtnText },
+                        ]}
+                      >
+                        Buy Now
+                      </Text>
+                      <AntDesign
+                        name="arrowright"
+                        size={20}
+                        style={{ marginLeft: "2%" }}
+                      />
+                    </PrimaryGradient>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
           </View>
         </View>
       </Modal>
@@ -355,6 +482,13 @@ const styles = StyleSheet.create({
     paddingRight: 15,
     alignItems: "center",
     justifyContent: "center",
+  },
+  previousAndNextBtn: {
+    height: 50,
+    borderRadius: 9,
+    justifyContent: "center",
+    alignItems: "center",
+    flexDirection: "row",
   },
 });
 
