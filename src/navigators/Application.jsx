@@ -54,14 +54,10 @@ import {
   // LoginScreen
 } from '../screens';
 import { useTheme } from '../hooks';
-import MainNavigator from './Main';
 import { useFlipper } from '@react-navigation/devtools';
-import { ApplicationStackParamList } from '../../@types/navigation';
 import UnauthorizedStack from './UnauthorizedStack';
 import AuthorizecStack from './AuthorizecStack';
 import { Assessment, NewStory, SubjectDetailsCarousel } from '../components';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getUserActivity } from '../services/studentService';
 import DiagnosTicsAssessment from '../screens/NEOJourney/DiagnosTicsAssessment';
 import PaymentFailure from '../screens/SaptarshiLoginFlow/PaymentFailure';
 
