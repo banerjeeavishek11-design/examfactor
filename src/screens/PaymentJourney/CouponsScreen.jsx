@@ -181,8 +181,6 @@ const CouponsScreen = () => {
     const existing = couponList.find((val) => val.code === couponCode);
     if (!existing) {
       const validatedCoupon = await getGenericCoupon(couponCode);
-      console.log("validatedCoupon", validatedCoupon);
-      console.log(validatedCoupon?.couponCnt);
       if (validatedCoupon?.couponCnt > 0) {
         const newCoupon =
           validatedCoupon.couponDto[0] || validatedCoupon.couponDto;
@@ -289,6 +287,7 @@ const CouponsScreen = () => {
               placeholder="Enter coupon code"
               placeholderTextColor="#94939B"
               onChangeText={onTextChange}
+              value={couponCode}
             />
             <TouchableOpacity
               style={[styles.button, { opacity: isButtonDisabled ? 0.5 : 1 }]}
