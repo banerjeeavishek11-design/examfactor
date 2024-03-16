@@ -44,12 +44,42 @@ const CouponsScreen = () => {
     getAllCoupons();
   }, []);
 
-  useEffect(() => {
+  /* useEffect(() => {
     if (couponList.length && selectedCoupon) {
+      console.log("selectedCoupon", selectedCoupon);
       const index = couponList.findIndex(
         (val) => val.code === selectedCoupon.code
       );
       if (index !== -1) handleSelectedCoupon(index);
+    }
+  }, [couponList]); */
+
+  useEffect(() => {
+    if (!couponCode) return;
+    const index = couponList.findIndex((val) => val.code === couponCode);
+
+    if (index === -1) {
+      Toast.show({
+        type: "info",
+        text1: `${couponCode} coupon not found`,
+        position: "bottom",
+      });
+    } else if (
+      productPrice < couponList[index].discountValue.minimumCartValue
+    ) {
+      Toast.show({
+        type: "info",
+        text1: `${couponCode} cannot apply`,
+        text2: `Product price should be greater than ₹${couponList[index].discountValue.minimumCartValue}`,
+        position: "bottom",
+      });
+    } else {
+      Toast.show({
+        type: "success",
+        text1: `${couponCode} applied`,
+        position: "bottom",
+      });
+      handleSelectedCoupon(index);
     }
   }, [couponList]);
 
@@ -88,6 +118,7 @@ const CouponsScreen = () => {
       } else {
         notifyMessage("Something went wrong while fetching coupon details");
       }
+      return null;
     }
   };
   const getAllCoupons = async () => {
@@ -147,42 +178,25 @@ const CouponsScreen = () => {
 
   const handleApplyCoupon = async () => {
     if (!couponCode) return;
-    const validatedCoupon = await getGenericCoupon(couponCode);
-    let newCouponList = couponList;
-    if (validatedCoupon && validatedCoupon.couponDto) {
-      newCouponList = [...couponList, validatedCoupon.couponDto];
-      setCouponList(newCouponList);
+    const existing = couponList.find((val) => val.code === couponCode);
+    if (!existing) {
+      const validatedCoupon = await getGenericCoupon(couponCode);
+      console.log("validatedCoupon", validatedCoupon);
+      console.log(validatedCoupon?.couponCnt);
+      if (validatedCoupon?.couponCnt > 0) {
+        const newCoupon =
+          validatedCoupon.couponDto[0] || validatedCoupon.couponDto;
+        const newCouponList = [...couponList, newCoupon];
+        setCouponList(newCouponList);
+      } else {
+        Toast.show({
+          type: "info",
+          text1: `${couponCode} coupon not found / expired`,
+          position: "bottom",
+        });
+      }
     }
   };
-
-  useEffect(() => {
-    if (!couponCode) return;
-    const index = couponList.findIndex((val) => val.code === couponCode);
-
-    if (index === -1) {
-      Toast.show({
-        type: "info",
-        text1: `${couponCode} coupon not found`,
-        position: "bottom",
-      });
-    } else if (
-      productPrice < couponList[index].discountValue.minimumCartValue
-    ) {
-      Toast.show({
-        type: "info",
-        text1: `${couponCode} cannot apply`,
-        text2: `Product price should be greater than ₹${couponList[index].discountValue.minimumCartValue}`,
-        position: "bottom",
-      });
-    } else {
-      Toast.show({
-        type: "success",
-        text1: `${couponCode} applied`,
-        position: "bottom",
-      });
-      handleSelectedCoupon(index);
-    }
-  }, [couponList]);
 
   const handleSelectedCoupon = (index) => {
     setSelectedIndex(index);
@@ -275,7 +289,6 @@ const CouponsScreen = () => {
               placeholder="Enter coupon code"
               placeholderTextColor="#94939B"
               onChangeText={onTextChange}
-              value={couponCode}
             />
             <TouchableOpacity
               style={[styles.button, { opacity: isButtonDisabled ? 0.5 : 1 }]}
