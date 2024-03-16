@@ -94,6 +94,9 @@ const LandingReport = () => {
       (sum, value) => sum + value,
       0
     );
+    if (totalQuestions === 0) {
+      return <Text>-</Text>;
+    }
     const values = Object.values(questionStatus).map(
       (value) => (value / totalQuestions) * 100
     );

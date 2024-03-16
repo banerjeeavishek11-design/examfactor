@@ -26,8 +26,10 @@ const FinishAssessmentBottomSheet = (props) => {
     setSubmittedManually,
     submitting,
     scholarShipTestName,
+    assessmentInstruction,
   } = props;
 
+  // console.log("sectionQustions", sectionQustions);
 
   const { Layout, Images, Fonts } = useTheme();
   const handleSlideDown = () => {
@@ -43,20 +45,21 @@ const FinishAssessmentBottomSheet = (props) => {
     }
   }, [finishAssessmentBottomSheet, sectionQustions]);
 
-  let answered = sectionQustions?.filter(
-    (ele) => ele.status === "SAVE_AND_NEXT"
-  );
-  let notAnswered = sectionQustions?.filter(
+  const allQuestions =
+    assessmentInstruction.map((sec) => sec.questions).flat() || [];
+
+  let answered = allQuestions?.filter((ele) => ele.status === "SAVE_AND_NEXT");
+  let notAnswered = allQuestions?.filter(
     (ele) => ele.status === "NOt_Answered"
   );
-  let markedForReview = sectionQustions?.filter(
+  let markedForReview = allQuestions?.filter(
     (ele) => ele.status === "MARK_FOR_REVIEW_AND_NEXT"
   );
-  let markedAndAnswered = sectionQustions?.filter(
+  let markedAndAnswered = allQuestions?.filter(
     (ele) => ele.status === "SAVE_AND_MARK_FOR_REVIEW"
   );
-  let notVisited = sectionQustions?.filter((ele) => !ele.status);
-  
+  let notVisited = allQuestions?.filter((ele) => !ele.status);
+
   return (
     <View style={styles.container}>
       <Modal
@@ -205,7 +208,7 @@ const FinishAssessmentBottomSheet = (props) => {
                         { color: Colors.white },
                       ]}
                     >
-                      {notAnswered?.length || "-"}
+                      {notAnswered?.length || "0"}
                     </Text>
                   </View>
                 </View>
@@ -249,7 +252,7 @@ const FinishAssessmentBottomSheet = (props) => {
                         { color: Colors.white },
                       ]}
                     >
-                      {notVisited?.length || "-"}
+                      {notVisited?.length || "0"}
                     </Text>
                   </View>
                 </View>
@@ -294,7 +297,7 @@ const FinishAssessmentBottomSheet = (props) => {
                             { color: Colors.white },
                           ]}
                         >
-                          {markedForReview?.length || "-"}
+                          {markedForReview?.length || "0"}
                         </Text>
                       </View>
                     </View>
@@ -336,7 +339,7 @@ const FinishAssessmentBottomSheet = (props) => {
                             { color: Colors.white },
                           ]}
                         >
-                          {markedAndAnswered?.length || "-"}
+                          {markedAndAnswered?.length || "0"}
                         </Text>
                       </View>
                     </View>
@@ -352,7 +355,7 @@ const FinishAssessmentBottomSheet = (props) => {
               <View style={{ flex: 1, justifyContent: "flex-end" }}>
                 <TouchableOpacity
                   onPress={() => {
-                    setSubmittedManually(true);
+                    // setSubmittedManually(true);
                     goToFinishTestSuccessScreen();
                   }}
                   disabled={submitting}
@@ -387,7 +390,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   loader: {
-    height:'50%',
+    height: "50%",
     display: "flex",
     justifyContent: "center",
     alignItems: "center",

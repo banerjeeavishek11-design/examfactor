@@ -1,4 +1,5 @@
 {
   "cSpell.words": ["Gamify"],
-  "java.configuration.updateBuildConfiguration": "disabled"
+  "java.configuration.updateBuildConfiguration": "disabled",
+  "files.eol": "\n",
 }

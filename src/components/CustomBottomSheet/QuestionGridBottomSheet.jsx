@@ -494,7 +494,6 @@
 
 // export default QuestionGridBottmsheet;
 
-
 import React, { useState } from "react";
 import {
   View,
@@ -526,6 +525,9 @@ const QuestionGridBottmsheet = (props) => {
     allANswersAfterSubmit,
     assessmentInstruction,
     scholarShipName,
+    setActiveIndex,
+    currentId,
+    setCurrentId,
   } = props;
   // console.log('sectionQustions',sectionQustions)
   const { Layout, Images, Fonts } = useTheme();
@@ -543,6 +545,7 @@ const QuestionGridBottmsheet = (props) => {
   const handleSlideDown = () => {
     setQuestionGridBottomSheet(false);
   };
+  // console.log("assessmentInstruction", assessmentInstruction);
 
   return (
     <View style={styles.container}>
@@ -729,6 +732,7 @@ const QuestionGridBottmsheet = (props) => {
                             Incorrect answered
                           </Text>
                         </View>
+
                         <View style={[Layout.rowHCenter, { marginTop: "4%" }]}>
                           <Image
                             style={{ width: 20, height: 20, marginRight: "5%" }}
@@ -785,7 +789,7 @@ const QuestionGridBottmsheet = (props) => {
                 </Text>
               </View> */}
 
-              {assessmentInstruction?.map((ele, i) => (
+              {/* {assessmentInstruction?.map((ele, i) => (
                 <View key={ele.sectionName}>
                   {scholarShipName === "Scholarship Test" ? (
                     <Text
@@ -1043,6 +1047,201 @@ const QuestionGridBottmsheet = (props) => {
                         </TouchableOpacity>
                       </View>
                     ))}
+              </View> */}
+
+              <View
+                style={{
+                  flexDirection: "row",
+                  flexWrap: "wrap",
+                }}
+              >
+                {openFrom === "assessment" ? (
+                  assessmentInstruction?.map((ele, i) => (
+                    <View key={ele.sectionName}>
+                      {scholarShipName === "Scholarship Test" ? (
+                        <>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              {
+                                color: Colors.white,
+                                marginTop: "6%",
+                                opacity: Opacity.opacity,
+                              },
+                            ]}
+                          >
+                            {ele.sectionName}
+                          </Text>
+                        </>
+                      ) : (
+                        <>
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              {
+                                color: Colors.white,
+                                marginTop: "6%",
+                                opacity: Opacity.opacity,
+                              },
+                            ]}
+                          >
+                            {ele.sectionName}
+                          </Text>
+                          <View
+                            style={{
+                              flexDirection: "row",
+                              flexWrap: "wrap",
+                            }}
+                          >
+                            {ele?.questions?.map((ele1, index) => (
+                              <View
+                                key={ele1.id}
+                                style={{
+                                  flexDirection: "row",
+                                  marginRight: "2.5%",
+                                  // flexWrap:'wrap',
+                                  marginBottom: "3%",
+                                  marginTop: "5%",
+                                }}
+                              >
+                                <TouchableOpacity
+                                  onPress={() => {
+                                    getSectionIndex(index);
+                                    setActiveIndex(i);
+                                    setCurrentId(ele1.id);
+                                  }}
+                                  style={[
+                                    styles.questionsGridBox,
+                                    {
+                                      borderColor:
+                                        ele1.id === currentId
+                                          ? "#6696E0"
+                                          : ele1.status ===
+                                            "SAVE_AND_MARK_FOR_REVIEW"
+                                          ? "#B98A23"
+                                          : ele1.status ===
+                                            "MARK_FOR_REVIEW_AND_NEXT"
+                                          ? "#B98A23"
+                                          : ele1.status === "SAVE_AND_NEXT"
+                                          ? "#007A4B"
+                                          : ele1.status === "NOt_Answered"
+                                          ? "red"
+                                          : "#69788C",
+                                    },
+                                  ]}
+                                >
+                                  <Text
+                                    style={{
+                                      color: "#fff",
+                                      fontSize: 14,
+                                      fontWeight: "700",
+                                      textAlign: "center",
+                                    }}
+                                  >
+                                    {index + 1}
+                                  </Text>
+                                  {ele1.id === currentId ? (
+                                    <Image
+                                      style={[
+                                        {
+                                          width: 20,
+                                          height: 20,
+                                          position: "absolute",
+                                          top: -9,
+                                          left: 28,
+                                        },
+                                      ]}
+                                      source={Images.instructions.current}
+                                      resizeMode="contain"
+                                    />
+                                  ) : ele1.status ===
+                                    "SAVE_AND_MARK_FOR_REVIEW" ? (
+                                    <Image
+                                      style={[
+                                        {
+                                          width: 20,
+                                          height: 20,
+                                          position: "absolute",
+                                          top: -9,
+                                          left: 28,
+                                        },
+                                      ]}
+                                      source={
+                                        Images.instructions.markedAndAnswered
+                                      }
+                                      resizeMode="contain"
+                                    />
+                                  ) : ele1.status ===
+                                    "MARK_FOR_REVIEW_AND_NEXT" ? (
+                                    <Image
+                                      style={[
+                                        {
+                                          width: 20,
+                                          height: 20,
+                                          position: "absolute",
+                                          top: -9,
+                                          left: 28,
+                                        },
+                                      ]}
+                                      source={Images.instructions.marked}
+                                      resizeMode="contain"
+                                    />
+                                  ) : ele1.status === "SAVE_AND_NEXT" ? (
+                                    <Image
+                                      style={[
+                                        {
+                                          width: 20,
+                                          height: 20,
+                                          position: "absolute",
+                                          top: -9,
+                                          left: 28,
+                                        },
+                                      ]}
+                                      source={Images.instructions.attempted}
+                                      resizeMode="contain"
+                                    />
+                                  ) : ele1.status === "NOt_Answered" ? (
+                                    <Image
+                                      style={[
+                                        {
+                                          width: 20,
+                                          height: 20,
+                                          position: "absolute",
+                                          top: -9,
+                                          left: 28,
+                                        },
+                                      ]}
+                                      source={Images.instructions.notAnswered}
+                                      resizeMode="contain"
+                                    />
+                                  ) : (
+                                    <Image
+                                      style={[
+                                        {
+                                          width: 20,
+                                          height: 20,
+                                          position: "absolute",
+                                          top: -9,
+                                          left: 28,
+                                        },
+                                      ]}
+                                      source={Images.instructions.notVisited}
+                                      resizeMode="contain"
+                                    />
+                                  )}
+                                </TouchableOpacity>
+                              </View>
+                            ))}
+                          </View>
+                        </>
+                      )}
+                    </View>
+                  ))
+                ) : (
+                  <View></View>
+                )}
               </View>
             </ScrollView>
           </View>

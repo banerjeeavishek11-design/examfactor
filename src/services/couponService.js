@@ -51,6 +51,6 @@ export const validateCoupon = async (token, params) => {
       Authorization: `Bearer ${token}`,
       Host: host,
     },
-    params,
+    params: {...params,query: 'validate'},
   });
 };

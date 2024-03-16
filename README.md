@@ -1,5 +1,7 @@
 # abp lms mobile-app-rn
-
-Follow the instructions in https://thecodingmachine.github.io/react-native-boilerplate/docs/Installation
-
+```
+TODO: 
+git rm --cached -r .  # Remove every file from git's index.
+git reset --hard      # Rewrite git's index to pick up all the new line endings.
+```
 

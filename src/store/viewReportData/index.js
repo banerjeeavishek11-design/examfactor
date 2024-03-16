@@ -15,5 +15,5 @@ const viewReportSlice = createSlice({
 });
 
 export const { showViewReport } = viewReportSlice.actions;
- 
+
 export default viewReportSlice.reducer;

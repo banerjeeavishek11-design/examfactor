@@ -19,6 +19,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   getActiveCoupon,
   getCouponByStudent,
+  validateCoupon,
 } from "../../services/couponService";
 import { notifyMessage } from "../../utils/error-toast-API";
 import Toast from "react-native-toast-message";
@@ -52,6 +53,43 @@ const CouponsScreen = () => {
     }
   }, [couponList]);
 
+  const getGenericCoupon = async (code) => {
+    setIsLoading(true);
+    try {
+      const studentId = await AsyncStorage.getItem("studentId");
+      const accessToken = await AsyncStorage.getItem("accessToken");
+      const categoryId = selectedGoals[0].categoryName;
+      const examId = selectedGoals[0].exams[0].examId;
+
+      const genericCouponParams = {
+        studentId,
+        productId,
+        categoryId,
+        examId,
+      };
+
+      const { data: genericCoupon } = await validateCoupon(accessToken, {
+        ...genericCouponParams,
+        code,
+      });
+
+      setIsLoading(false);
+      return genericCoupon;
+    } catch (error) {
+      console.log("generic coupon error", error);
+      setIsLoading(false);
+      if (error.code === "invalid_grant") {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Login" }],
+        });
+        AsyncStorage.removeItem("accessToken");
+        notifyMessage("Login required");
+      } else {
+        notifyMessage("Something went wrong while fetching coupon details");
+      }
+    }
+  };
   const getAllCoupons = async () => {
     setIsLoading(true);
     const studentId = await AsyncStorage.getItem("studentId");
@@ -107,9 +145,20 @@ const CouponsScreen = () => {
     navigation.navigate("Coins");
   };
 
-  const handleApplyCoupon = () => {
+  const handleApplyCoupon = async () => {
+    if (!couponCode) return;
+    const validatedCoupon = await getGenericCoupon(couponCode);
+    let newCouponList = couponList;
+    if (validatedCoupon && validatedCoupon.couponDto) {
+      newCouponList = [...couponList, validatedCoupon.couponDto];
+      setCouponList(newCouponList);
+    }
+  };
+
+  useEffect(() => {
     if (!couponCode) return;
     const index = couponList.findIndex((val) => val.code === couponCode);
+
     if (index === -1) {
       Toast.show({
         type: "info",
@@ -133,7 +182,7 @@ const CouponsScreen = () => {
       });
       handleSelectedCoupon(index);
     }
-  };
+  }, [couponList]);
 
   const handleSelectedCoupon = (index) => {
     setSelectedIndex(index);
@@ -146,7 +195,7 @@ const CouponsScreen = () => {
   };
 
   const onTextChange = (val) => {
-    setCouponCode(val);
+    setCouponCode(val.toUpperCase());
     setButtonDisabled(val === "");
   };
 
@@ -226,6 +275,7 @@ const CouponsScreen = () => {
               placeholder="Enter coupon code"
               placeholderTextColor="#94939B"
               onChangeText={onTextChange}
+              value={couponCode}
             />
             <TouchableOpacity
               style={[styles.button, { opacity: isButtonDisabled ? 0.5 : 1 }]}
