@@ -26,9 +26,9 @@ export const rootApiUrl = 'https://api.dev.examfactor.co';
 export const issuer = 'https://identity.dev.examfactor.co/realms/exam-factor'; */
 
 //Prod Variables
-export const rootApiUrl = "https://api.examfactor.com/";
-export const host = "api.examfactor.co";
-export const issuer = "https://identity.examfactor.com/realms/exam-factor";
+export const rootApiUrl = 'https://api.examfactor.com/';
+export const host = 'api.examfactor.co';
+export const issuer = 'https://identity.examfactor.com/realms/exam-factor';
 
 // UAT Variables
 // export const rootApiUrl = "https://api.uat.theexamfactor.com/";

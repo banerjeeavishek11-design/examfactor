@@ -115,7 +115,7 @@ const ContentParser = ({ content }) => {
     <View>
       {parsed.map((val, index) => {
         return (
-          <View key={val.data + index} pointerEvents='none'>
+          <View key={val.data + index} pointerEvents="none">
             {getParsedType(val.contentType, val.data)}
           </View>
         );

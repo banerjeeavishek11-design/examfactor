@@ -9,41 +9,30 @@ import {
   ActivityIndicator,
   Alert,
   BackHandler,
-} from "react-native";
+} from 'react-native';
 // import {TouchableOpacity} from "react-native-gesture-handler";
-import React, { useState, useEffect } from "react";
-import { useTheme } from "../../hooks";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useNavigation } from "@react-navigation/native";
-import { useRoute } from "@react-navigation/native";
-import Downarrow from "react-native-vector-icons/FontAwesome";
-import Tripledot from "react-native-vector-icons/Entypo";
-import { ScrollView } from "react-native-gesture-handler";
-import FinishAssessmentBottomSheet from "../CustomBottomSheet/FinishAssessmentBottomSheet";
-import QuestionGridBottomSheet from "../CustomBottomSheet/QuestionGridBottomSheet";
-import BookmarkAndReportBottomSheet from "../CustomBottomSheet/BookmarkAndReportBottomSheet";
-import { useDispatch } from "react-redux";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { assessmentSubmit } from "../../services/studentService";
-import { storeAssessmentSubmitData } from "../../store/assessmentSubmitData";
-import {
-  ExperienceBottomSheet,
-  MaximumQuestionAttemptBottomSheet,
-} from "../../components";
-import { userActivity } from "../../utils/userActivity";
-import {
-  GoalChangeConfirmationBottomSheet,
-  ContentParser,
-} from "../../components";
+import React, { useState, useEffect } from 'react';
+import { useTheme } from '../../hooks';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useNavigation } from '@react-navigation/native';
+import { useRoute } from '@react-navigation/native';
+import Downarrow from 'react-native-vector-icons/FontAwesome';
+import Tripledot from 'react-native-vector-icons/Entypo';
+import { ScrollView } from 'react-native-gesture-handler';
+import FinishAssessmentBottomSheet from '../CustomBottomSheet/FinishAssessmentBottomSheet';
+import QuestionGridBottomSheet from '../CustomBottomSheet/QuestionGridBottomSheet';
+import BookmarkAndReportBottomSheet from '../CustomBottomSheet/BookmarkAndReportBottomSheet';
+import { useDispatch } from 'react-redux';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { assessmentSubmit } from '../../services/studentService';
+import { storeAssessmentSubmitData } from '../../store/assessmentSubmitData';
+import { ExperienceBottomSheet, MaximumQuestionAttemptBottomSheet } from '../../components';
+import { userActivity } from '../../utils/userActivity';
+import { GoalChangeConfirmationBottomSheet, ContentParser } from '../../components';
 
-import {
-  PrimaryGradient,
-  MathJax,
-  Timer,
-  QuestionTable,
-} from "../../components";
-import { notifyMessage } from "../../utils/error-toast-API";
-import { Platform } from "react-native";
+import { PrimaryGradient, MathJax, Timer, QuestionTable } from '../../components';
+import { notifyMessage } from '../../utils/error-toast-API';
+import { Platform } from 'react-native';
 
 let sectionId;
 let allSectionAnswers = [];
@@ -68,11 +57,9 @@ const Assessment = (props) => {
   const [sectionIndex, setSectionIndex] = useState(0);
   const [sectionQustions, setSectionQuestions] = useState([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [finishAssessmentBottomSheet, setFinishAssessmentBottomSheet] =
-    useState(false);
+  const [finishAssessmentBottomSheet, setFinishAssessmentBottomSheet] = useState(false);
   const [questionGridBottomSheet, setQuestionGridBottomSheet] = useState(false);
-  const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] =
-    useState(false);
+  const [bookmarkAndReportbottomSheet, setbookmarkAndReportBottomSheet] = useState(false);
   const [assessmentInstruction, setAssessmentInstruction] = useState([]);
   const [questionAfterAddProperty, setQuestionAfterAddProperty] = useState([]);
   const [visible, setVisible] = React.useState(true);
@@ -90,32 +77,30 @@ const Assessment = (props) => {
     SetExitFromExamConfirmationBottomSheetVisible,
   ] = useState(false);
   const [isTestSubmitted, setIsTestSubmitted] = useState(false);
-  const [
-    maximumQuestionAttemptBottomSheetVisible,
-    setMaximumQuestionAttemptBottomSheetVisible,
-  ] = useState(false);
+  const [maximumQuestionAttemptBottomSheetVisible, setMaximumQuestionAttemptBottomSheetVisible] =
+    useState(false);
 
   const [totalAnswered, setTotalAnswered] = useState(0);
 
   ///
   const [activeIndex, setActiveIndex] = useState(0);
-  const [currentId, setCurrentId] = useState("");
+  const [currentId, setCurrentId] = useState('');
 
   const mmlOptions = {
     styles: {
-      "#formula": {
-        color: "white",
-        fontFamily: "Poppins-SemiBold",
+      '#formula': {
+        color: 'white',
+        fontFamily: 'Poppins-SemiBold',
         fontSize: 24,
       },
     },
-    jax: ["input/MathML"],
+    jax: ['input/MathML'],
   };
 
   const mathjaxStyles = {
     mathjaxContainer: {
-      backgroundColor: "transparent",
-      fontFamily: "Poppins-SemiBold",
+      backgroundColor: 'transparent',
+      fontFamily: 'Poppins-SemiBold',
     },
   };
 
@@ -126,21 +111,15 @@ const Assessment = (props) => {
 
   useEffect(() => {
     setIsLoading(true);
-    if (
-      route.params &&
-      route.params.assessmentDetails.assessment.assessmentSections
-    ) {
+    if (route.params && route.params.assessmentDetails.assessment.assessmentSections) {
       console.log(
-        " route.params.assessmentDetails?.assessment?.assessmentSections",
+        ' route.params.assessmentDetails?.assessment?.assessmentSections',
         route.params.assessmentDetails?.assessment?.assessmentSections
       );
-      setAssessmentInstruction(
-        route.params.assessmentDetails?.assessment?.assessmentSections
-      );
+      setAssessmentInstruction(route.params.assessmentDetails?.assessment?.assessmentSections);
 
       setCurrentId(
-        route.params.assessmentDetails?.assessment?.assessmentSections[0]
-          ?.questions[0]?.id
+        route.params.assessmentDetails?.assessment?.assessmentSections[0]?.questions[0]?.id
       );
       setIsLoading(false);
     }
@@ -164,19 +143,19 @@ const Assessment = (props) => {
     ) {
       // setSectionIndex(activeIndex);
       setSectionQuestions(assessmentInstruction[activeIndex].questions);
-      let allSectionsQuestionsAfterAddProperty = assessmentInstruction[
-        activeIndex
-      ].questions.map((ques) => {
-        // setCurrentId(ques.id);
-        let obj = {
-          questionId: ques.id,
-          answers: [],
-          visited: false,
-          marked: false,
-          timeSpent: 0,
-        };
-        return obj;
-      });
+      let allSectionsQuestionsAfterAddProperty = assessmentInstruction[activeIndex].questions.map(
+        (ques) => {
+          // setCurrentId(ques.id);
+          let obj = {
+            questionId: ques.id,
+            answers: [],
+            visited: false,
+            marked: false,
+            timeSpent: 0,
+          };
+          return obj;
+        }
+      );
       let sectionQuestionsObj = {
         sectionId: sectionId,
         answers: [...allSectionsQuestionsAfterAddProperty],
@@ -198,10 +177,7 @@ const Assessment = (props) => {
   }, [assessmentInstruction[activeIndex]?.timeDuration]);
 
   useEffect(() => {
-    const backHandler = BackHandler.addEventListener(
-      "hardwareBackPress",
-      handleBackPress
-    );
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', handleBackPress);
     return () => {
       backHandler.remove();
     };
@@ -210,14 +186,9 @@ const Assessment = (props) => {
   useEffect(() => {
     if (sectionQustions) {
       questionIdForReportQuestion = sectionQustions[currentQuestionIndex]?.id;
-      console.log(
-        "questionIdForReportQuestion from assessment",
-        questionIdForReportQuestion
-      );
+      console.log('questionIdForReportQuestion from assessment', questionIdForReportQuestion);
       const ta = sectionQustions.filter(
-        (val) =>
-          val.status === "SAVE_AND_NEXT" ||
-          val.status === "SAVE_AND_MARK_FOR_REVIEW"
+        (val) => val.status === 'SAVE_AND_NEXT' || val.status === 'SAVE_AND_MARK_FOR_REVIEW'
       );
       setTotalAnswered(ta.length);
     }
@@ -239,31 +210,29 @@ const Assessment = (props) => {
 
   //RenderQuestions
   const allQuestionsContent = () => {
-    const qcs = sectionQustions
-      ? sectionQustions[currentQuestionIndex]?.questionContents
-      : null;
+    const qcs = sectionQustions ? sectionQustions[currentQuestionIndex]?.questionContents : null;
     if (!qcs) {
       return [];
     }
 
     let questionparts = [];
-    let currentQc = { contentType: "TEXT", data: "" };
+    let currentQc = { contentType: 'TEXT', data: '' };
 
     for (const qc of qcs) {
-      if (qc.startPosition === "NEW_LINE") {
+      if (qc.startPosition === 'NEW_LINE') {
         if (currentQc.data) {
           questionparts.push(currentQc);
         }
-        currentQc = { contentType: "TEXT", data: "" };
+        currentQc = { contentType: 'TEXT', data: '' };
       }
-      if (qc.contentType === "TEXT" && qc.data) {
-        currentQc.contentType = "TEXT";
+      if (qc.contentType === 'TEXT' && qc.data) {
+        currentQc.contentType = 'TEXT';
         currentQc.data += ` ${qc.data}`;
-      } else if (qc.contentType === "IMAGE" && qc.data) {
-        currentQc.contentType = "IMAGE";
+      } else if (qc.contentType === 'IMAGE' && qc.data) {
+        currentQc.contentType = 'IMAGE';
         currentQc.data = qc.data;
-      } else if (qc.contentType === "TABLE" && qc.dataTableContent) {
-        currentQc.contentType = "TABLE";
+      } else if (qc.contentType === 'TABLE' && qc.dataTableContent) {
+        currentQc.contentType = 'TABLE';
         currentQc.data = qc.dataTableContent;
       }
     }
@@ -290,8 +259,8 @@ const Assessment = (props) => {
   const handleClearResponse = (currentQuestionIndex) => {
     setSelected(null);
     const updatedSectionQuestions = [...sectionQustions];
-    updatedSectionQuestions[currentQuestionIndex].status = "";
-    updatedSectionQuestions[currentQuestionIndex].selectedId = "";
+    updatedSectionQuestions[currentQuestionIndex].status = '';
+    updatedSectionQuestions[currentQuestionIndex].selectedId = '';
     setSectionQuestions(updatedSectionQuestions);
   };
 
@@ -311,59 +280,48 @@ const Assessment = (props) => {
     // console.log("sectionQustions.length", sectionQustions.length);
     // console.log("activeIndex", activeIndex);
     // console.log("currentIndex", currentIndex);
-    console.log(
-      "setting index",
-      assessmentInstruction[activeIndex]?.questions[currentIndex]?.id
-    );
-    setCurrentId(
-      assessmentInstruction[activeIndex]?.questions[currentIndex + 1]?.id
-    );
+    console.log('setting index', assessmentInstruction[activeIndex]?.questions[currentIndex]?.id);
+    setCurrentId(assessmentInstruction[activeIndex]?.questions[currentIndex + 1]?.id);
     if (
-      totalAnswered + 1 >
-        assessmentInstruction[activeIndex]?.maxQuestionToAttempt &&
+      totalAnswered + 1 > assessmentInstruction[activeIndex]?.maxQuestionToAttempt &&
       !(
-        status === "SAVE_AND_NEXT" &&
-        sectionQustions[currentIndex].status === "SAVE_AND_MARK_FOR_REVIEW"
+        status === 'SAVE_AND_NEXT' &&
+        sectionQustions[currentIndex].status === 'SAVE_AND_MARK_FOR_REVIEW'
       ) &&
       !(
-        status === "SAVE_AND_MARK_FOR_REVIEW" &&
-        sectionQustions[currentIndex].status === "SAVE_AND_NEXT"
+        status === 'SAVE_AND_MARK_FOR_REVIEW' &&
+        sectionQustions[currentIndex].status === 'SAVE_AND_NEXT'
       ) &&
-      status !== "MARK_FOR_REVIEW_AND_NEXT"
+      status !== 'MARK_FOR_REVIEW_AND_NEXT'
     ) {
-      console.log("reached max btn");
+      console.log('reached max btn');
       setMaximumQuestionAttemptBottomSheetVisible(true);
       return;
     }
 
     const updatedSectionQuestions = [...sectionQustions];
     updatedSectionQuestions[currentQuestionIndex].status = status;
-    if (status === "MARK_FOR_REVIEW_AND_NEXT") {
+    if (status === 'MARK_FOR_REVIEW_AND_NEXT') {
       questionAfterAddProperty.answers[currentQuestionIndex].answers = [];
       questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
       questionAfterAddProperty.answers[currentQuestionIndex].marked = true;
-      questionAfterAddProperty.answers[currentQuestionIndex].timeSpent =
-        timeSpentForEachQuestion;
+      questionAfterAddProperty.answers[currentQuestionIndex].timeSpent = timeSpentForEachQuestion;
       setQuestionAfterAddProperty(questionAfterAddProperty);
     } else {
       updatedSectionQuestions[currentIndex].selectedId = selected;
-      questionAfterAddProperty.answers[currentQuestionIndex].answers = [
-        selected,
-      ];
+      questionAfterAddProperty.answers[currentQuestionIndex].answers = [selected];
       questionAfterAddProperty.answers[currentQuestionIndex].visited = true;
       questionAfterAddProperty.answers[currentQuestionIndex].marked = false;
-      questionAfterAddProperty.answers[currentQuestionIndex].timeSpent =
-        timeSpentForEachQuestion;
+      questionAfterAddProperty.answers[currentQuestionIndex].timeSpent = timeSpentForEachQuestion;
       setQuestionAfterAddProperty(questionAfterAddProperty);
     }
     updatedSectionQuestions[currentIndex].ans = {
       answers: questionAfterAddProperty.answers[currentQuestionIndex].answers,
       visited: questionAfterAddProperty.answers[currentQuestionIndex].visited,
       marked: questionAfterAddProperty.answers[currentQuestionIndex].marked,
-      timeSpent:
-        questionAfterAddProperty.answers[currentQuestionIndex].timeSpent,
+      timeSpent: questionAfterAddProperty.answers[currentQuestionIndex].timeSpent,
     };
-    console.log("questionAfterAddProperty", questionAfterAddProperty);
+    console.log('questionAfterAddProperty', questionAfterAddProperty);
 
     // if(sectionQustions.length -1 === activeIndex){}
     if (sectionQustions.length - 1 == currentIndex) {
@@ -385,13 +343,9 @@ const Assessment = (props) => {
 
   //notAnsweredPropertyAdded
   const getSectionIndex = (index) => {
-    if (
-      currentQuestionIndex != index &&
-      !sectionQustions[currentQuestionIndex].status
-    ) {
+    if (currentQuestionIndex != index && !sectionQustions[currentQuestionIndex].status) {
       const updatedSectionQuestionsForNotAnswered = [...sectionQustions];
-      updatedSectionQuestionsForNotAnswered[currentQuestionIndex].status =
-        "NOt_Answered";
+      updatedSectionQuestionsForNotAnswered[currentQuestionIndex].status = 'NOt_Answered';
       setSectionQuestions(updatedSectionQuestionsForNotAnswered);
     }
     setSelected(null);
@@ -406,7 +360,7 @@ const Assessment = (props) => {
     // console.log("submittedManually", submittedManually);
     // if (!submittedManually) {
     setIsLoading(true);
-    const accessToken = await AsyncStorage.getItem("accessToken");
+    const accessToken = await AsyncStorage.getItem('accessToken');
     allSectionAnswers.push(questionAfterAddProperty);
     console.log({ assessmentInstruction });
     const dataToBeSent = [];
@@ -430,22 +384,18 @@ const Assessment = (props) => {
     let submitBody = {
       sectionAnswers: dataToBeSent,
     };
-    console.log("submitBody", submitBody);
+    console.log('submitBody', submitBody);
     try {
-      const res = await assessmentSubmit(
-        accessToken,
-        getIdFromInstruction,
-        submitBody
-      );
+      const res = await assessmentSubmit(accessToken, getIdFromInstruction, submitBody);
       setSubmitting(false);
-      console.log("assessmentSubmitData", res.data);
+      console.log('assessmentSubmitData', res.data);
       dispatch(storeAssessmentSubmitData(res.data));
-      AsyncStorage.setItem("assessmentSubmitData", JSON.stringify(res.data));
+      AsyncStorage.setItem('assessmentSubmitData', JSON.stringify(res.data));
       setFinishAssessmentBottomSheet(false);
       setIsLoading(false);
       if (scholarShipTestName) {
         setRateUsBottomsheet(false);
-        navigation.replace("FinishTestSuccess", {
+        navigation.replace('FinishTestSuccess', {
           totalTime,
           timeSpentForEachQuestion,
           scholarShipTestName,
@@ -457,19 +407,19 @@ const Assessment = (props) => {
       setIsTestSubmitted(true);
     } catch (error) {
       setSubmitting(false);
-      if (error?.response?.status === 401 || error.code === "invalid_grant") {
+      if (error?.response?.status === 401 || error.code === 'invalid_grant') {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" }],
+          routes: [{ name: 'Login' }],
         });
-        AsyncStorage.removeItem("accessToken");
-        notifyMessage("Login required");
+        AsyncStorage.removeItem('accessToken');
+        notifyMessage('Login required');
       } else {
-        notifyMessage("Something went wrong while finishing");
+        notifyMessage('Something went wrong while finishing');
         navigation.goBack();
       }
       allSectionAnswers = [];
-      console.log("submitAssessment", error);
+      console.log('submitAssessment', error);
     }
     // }
   };
@@ -481,7 +431,7 @@ const Assessment = (props) => {
 
   const renderOption = (optionContent) => {
     const content = optionContent?.map((val) => {
-      if (val?.contentType === "IMAGE") {
+      if (val?.contentType === 'IMAGE') {
         return (
           <Image
             key={val.data}
@@ -489,16 +439,16 @@ const Assessment = (props) => {
               uri: val.data,
             }}
             style={{
-              width: "90%",
+              width: '90%',
               height: 250,
               borderRadius: 12,
-              backgroundColor: "white",
+              backgroundColor: 'white',
               marginVertical: 10,
-              resizeMode: "contain",
+              resizeMode: 'contain',
             }}
           />
         );
-      } else if (val?.contentType === "TEXT") {
+      } else if (val?.contentType === 'TEXT') {
         return (
           <MathJax
             key={val.data}
@@ -519,10 +469,7 @@ const Assessment = (props) => {
     <View style={styles.container}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size="large"
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <>
@@ -547,8 +494,8 @@ const Assessment = (props) => {
                 Layout.justifyContentBetween,
                 Layout.row,
                 {
-                  width: "57%",
-                  height: "auto",
+                  width: '57%',
+                  height: 'auto',
                   backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                   borderRadius: 16,
                   padding: 8,
@@ -557,9 +504,7 @@ const Assessment = (props) => {
             >
               {assessmentInstruction && assessmentInstruction.length ? (
                 <Timer
-                  totalDuration={
-                    assessmentInstruction[activeIndex]?.timeDuration
-                  }
+                  totalDuration={assessmentInstruction[activeIndex]?.timeDuration}
                   goToFinishTestSuccessScreen={goToFinishTestSuccessScreen}
                   isTestSubmitted={isTestSubmitted}
                 />
@@ -588,7 +533,7 @@ const Assessment = (props) => {
                 Layout.paddingForFullScreen,
                 {
                   color: Colors.white,
-                  marginTop: "8%",
+                  marginTop: '8%',
                   paddingTop: 0,
                   paddingBottom: 0,
                   opacity: Opacity.opacity,
@@ -605,7 +550,7 @@ const Assessment = (props) => {
                 Layout.paddingForFullScreen,
                 {
                   color: Colors.white,
-                  marginTop: "8%",
+                  marginTop: '8%',
                   paddingTop: 0,
                   paddingBottom: 0,
                   opacity: Opacity.opacity,
@@ -627,7 +572,7 @@ const Assessment = (props) => {
                       Layout.alignItemsCenter,
                       Layout.paddingForFullScreen,
                       {
-                        marginTop: "2%",
+                        marginTop: '2%',
                         paddingTop: 0,
                         paddingBottom: 0,
                       },
@@ -639,30 +584,23 @@ const Assessment = (props) => {
                           style={[
                             Fonts.fontSizeTiny,
                             Fonts.fontWeightRegular,
-                            { color: "#27D4FA" },
+                            { color: '#27D4FA' },
                           ]}
                         >
-                          Section {ele.sectionName} - Question{" "}
-                          {currentQuestionIndex + 1}/
+                          Section {ele.sectionName} - Question {currentQuestionIndex + 1}/
                           {sectionQustions && sectionQustions.length}
                         </Text>
                         <Downarrow
                           name="angle-down"
-                          color={"#27D4FA"}
+                          color={'#27D4FA'}
                           size={20}
-                          style={{ marginLeft: "3%", top: -3 }}
+                          style={{ marginLeft: '3%', top: -3 }}
                         />
                       </View>
                     </TouchableOpacity>
 
-                    <TouchableOpacity
-                      onPress={() => setbookmarkAndReportBottomSheet(true)}
-                    >
-                      <Tripledot
-                        name="dots-three-vertical"
-                        color={"#FFFFFF"}
-                        size={20}
-                      />
+                    <TouchableOpacity onPress={() => setbookmarkAndReportBottomSheet(true)}>
+                      <Tripledot name="dots-three-vertical" color={'#FFFFFF'} size={20} />
                     </TouchableOpacity>
                   </View>
                   <View
@@ -681,10 +619,9 @@ const Assessment = (props) => {
                       style={[
                         Layout.alignItemsCenter,
                         {
-                          width: "25%",
+                          width: '25%',
                           height: 30,
-                          backgroundColor:
-                            Colors.categoryScreenbuttonBackgroundColor,
+                          backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                           borderRadius: 8,
                           padding: 5,
                           // paddingBottom:5
@@ -725,13 +662,12 @@ const Assessment = (props) => {
                       style={[
                         Layout.alignItemsCenter,
                         {
-                          width: "25%",
+                          width: '25%',
                           height: 30,
-                          backgroundColor:
-                            Colors.categoryScreenbuttonBackgroundColor,
+                          backgroundColor: Colors.categoryScreenbuttonBackgroundColor,
                           borderRadius: 8,
                           padding: 5,
-                          marginLeft: "2%",
+                          marginLeft: '2%',
                         },
                       ]}
                     >
@@ -778,7 +714,7 @@ const Assessment = (props) => {
                 {
                   // height: scrollViewHeight,
                   paddingTop: 0,
-                  paddingBottom: "50%",
+                  paddingBottom: '50%',
                 },
               ]}
             >
@@ -849,82 +785,66 @@ const Assessment = (props) => {
               {sectionQustions && (
                 <View pointerEvents="none">
                   <ContentParser
-                    content={
-                      sectionQustions[currentQuestionIndex]?.questionContents
-                    }
+                    content={sectionQustions[currentQuestionIndex]?.questionContents}
                   />
                 </View>
               )}
 
               {sectionQustions &&
                 sectionQustions.length > currentQuestionIndex &&
-                sectionQustions[currentQuestionIndex].optionChoices.map(
-                  (item, index) => {
-                    const id =
-                      item.id + sectionQustions[currentQuestionIndex].id;
-                    // const answerType =
-                    //   sectionQustions[currentQuestionIndex].answerRenderType;
-                    return (
-                      <TouchableOpacity
-                        key={id}
-                        onPress={() => handleClick(item.id)}
-                        style={{ marginTop: "0%" }}
+                sectionQustions[currentQuestionIndex].optionChoices.map((item, index) => {
+                  const id = item.id + sectionQustions[currentQuestionIndex].id;
+                  // const answerType =
+                  //   sectionQustions[currentQuestionIndex].answerRenderType;
+                  return (
+                    <TouchableOpacity
+                      key={id}
+                      onPress={() => handleClick(item.id)}
+                      style={{ marginTop: '0%' }}
+                    >
+                      <View
+                        style={[
+                          styles.SectionStyle,
+                          {
+                            borderColor:
+                              item.id === sectionQustions[currentQuestionIndex]?.selectedId
+                                ? '#27D4FA'
+                                : '1px solid rgba(255, 255, 255, 0.2);',
+                          },
+                        ]}
+                        pointerEvents="none"
                       >
-                        <View
-                          style={[
-                            styles.SectionStyle,
-                            {
-                              borderColor:
-                                item.id ===
-                                sectionQustions[currentQuestionIndex]
-                                  ?.selectedId
-                                  ? "#27D4FA"
-                                  : "1px solid rgba(255, 255, 255, 0.2);",
-                            },
-                          ]}
-                          pointerEvents="none"
-                        >
-                          <View
-                            style={[Layout.rowHCenter]}
-                            pointerEvents="none"
+                        <View style={[Layout.rowHCenter]} pointerEvents="none">
+                          <Text
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightLarge,
+                              {
+                                color: Colors.white,
+                                flex: 1,
+                                marginLeft: '5%',
+                              },
+                            ]}
                           >
-                            <Text
-                              style={[
-                                Fonts.fontSizeTiny,
-                                Fonts.fontWeightLarge,
-                                {
-                                  color: Colors.white,
-                                  flex: 1,
-                                  marginLeft: "5%",
-                                },
-                              ]}
-                            >
-                              {index === 0
-                                ? "A"
-                                : index === 1
-                                ? "B"
-                                : index === 2
-                                ? "C"
-                                : "D"}
-                            </Text>
-                            <View
-                              style={[
-                                Fonts.fontSizeTiny,
-                                Fonts.fontWeightSmall,
-                                {
-                                  color: Colors.white,
-                                  flex: 11,
-                                },
-                              ]}
-                            >
-                              {renderOption(item.answerChoiceContents)}
-                            </View>
+                            {index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'}
+                          </Text>
+                          <View
+                            style={[
+                              Fonts.fontSizeTiny,
+                              Fonts.fontWeightSmall,
+                              {
+                                color: Colors.white,
+                                flex: 11,
+                              },
+                            ]}
+                          >
+                            {renderOption(item.answerChoiceContents)}
                           </View>
                         </View>
-                      </TouchableOpacity>
-                    );
-                  }
-                )}
+                      </View>
+                    </TouchableOpacity>
+                  );
+                })}
             </View>
           </ScrollView>
         </>
@@ -949,7 +869,7 @@ const Assessment = (props) => {
           setRateUsBottomsheet={setRateUsBottomsheet}
           rateUsBottomSheet={rateUsBottomSheet}
           assessmentId={assessmentId}
-          type={"ASSESSMENT"}
+          type={'ASSESSMENT'}
           totalTime={totalTime}
           timeSpentForEachQuestion={timeSpentForEachQuestion}
         />
@@ -959,7 +879,7 @@ const Assessment = (props) => {
           sectionQustions={sectionQustions}
           currentQuestionIndex={currentQuestionIndex}
           getSectionIndex={getSectionIndex}
-          openFrom={"assessment"}
+          openFrom={'assessment'}
           assessmentInstruction={assessmentInstruction}
           scholarShipTestName={scholarShipTestName}
           setActiveIndex={setActiveIndex}
@@ -981,26 +901,18 @@ const Assessment = (props) => {
           SetExitFromExamConfirmationBottomSheetVisible={
             SetExitFromExamConfirmationBottomSheetVisible
           }
-          exitFromExamConfirmationBottomSheetVisible={
-            exitFromExamConfirmationBottomSheetVisible
-          }
+          exitFromExamConfirmationBottomSheetVisible={exitFromExamConfirmationBottomSheetVisible}
           productId={productId}
         />
         <MaximumQuestionAttemptBottomSheet
-          setMaximumQuestionAttemptBottomSheetVisible={
-            setMaximumQuestionAttemptBottomSheetVisible
-          }
-          maximumQuestionAttemptBottomSheetVisible={
-            maximumQuestionAttemptBottomSheetVisible
-          }
+          setMaximumQuestionAttemptBottomSheetVisible={setMaximumQuestionAttemptBottomSheetVisible}
+          maximumQuestionAttemptBottomSheetVisible={maximumQuestionAttemptBottomSheetVisible}
           QuestionsLength={sectionQustions?.length}
-          MaximumQuestionAtemptLength={
-            assessmentInstruction[activeIndex]?.maxQuestionToAttempt
-          }
+          MaximumQuestionAtemptLength={assessmentInstruction[activeIndex]?.maxQuestionToAttempt}
         />
       </View>
 
-      <View style={{ position: "absolute", bottom: 0, left: 0, right: 0 }}>
+      <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
         {isLoading ? (
           <View style={styles.loader}>
             {/* <ActivityIndicator
@@ -1012,12 +924,12 @@ const Assessment = (props) => {
           <View>
             <View
               style={{
-                backgroundColor: "#100C17",
-                paddingTop: "0%",
-                paddingLeft: "2%",
-                paddingRight: "2%",
-                paddingBottom: "2%",
-                height: "auto",
+                backgroundColor: '#100C17',
+                paddingTop: '0%',
+                paddingLeft: '2%',
+                paddingRight: '2%',
+                paddingBottom: '2%',
+                height: 'auto',
               }}
             >
               {scholarShipTestName ? null : (
@@ -1037,24 +949,18 @@ const Assessment = (props) => {
                         borderColor: Colors.white,
                         // borderWidth: 1,
                       },
-                      clickedButton === "SaveAndMarkForReview" &&
-                        styles.clickedButton,
+                      clickedButton === 'SaveAndMarkForReview' && styles.clickedButton,
                     ]}
-                    disabled={
-                      !sectionQustions[currentQuestionIndex]?.selectedId
-                    }
+                    disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
                     onPress={() =>
-                      saveAndNextQuestion(
-                        "SAVE_AND_MARK_FOR_REVIEW",
-                        currentQuestionIndex
-                      )
+                      saveAndNextQuestion('SAVE_AND_MARK_FOR_REVIEW', currentQuestionIndex)
                     }
                   >
                     <Text
                       style={[
                         Fonts.fontSizeSmall,
                         Fonts.fontWeightLarge,
-                        { color: Colors.white, marginLeft: "6%" },
+                        { color: Colors.white, marginLeft: '6%' },
                       ]}
                     >
                       Save & mark for review
@@ -1068,30 +974,18 @@ const Assessment = (props) => {
                       Layout.justifyContentCenter,
                       {
                         backgroundColor: Colors.CardBackgroundColor,
-                        opacity: sectionQustions[currentQuestionIndex]
-                          ?.selectedId
-                          ? 1
-                          : 0.5,
+                        opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.5,
                         borderColor: Colors.white,
                         // borderWidth: 1,
                       },
                     ]}
-                    disabled={
-                      !sectionQustions[currentQuestionIndex]?.selectedId
-                    }
+                    disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
                     onPress={() =>
-                      saveAndNextQuestion(
-                        "MARK_FOR_REVIEW_AND_NEXT",
-                        currentQuestionIndex
-                      )
+                      saveAndNextQuestion('MARK_FOR_REVIEW_AND_NEXT', currentQuestionIndex)
                     }
                   >
                     <Text
-                      style={[
-                        Fonts.fontSizeSmall,
-                        Fonts.fontWeightLarge,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeSmall, Fonts.fontWeightLarge, { color: Colors.white }]}
                     >
                       Mark for review & next
                     </Text>
@@ -1108,9 +1002,7 @@ const Assessment = (props) => {
                     Layout.justifyContentCenter,
                     {
                       backgroundColor: Colors.CardBackgroundColor,
-                      opacity: sectionQustions[currentQuestionIndex]?.selectedId
-                        ? 1
-                        : 0.5,
+                      opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.5,
                       borderColor: Colors.white,
                       // borderWidth: 1,
                     },
@@ -1123,7 +1015,7 @@ const Assessment = (props) => {
                     style={[
                       Fonts.fontSizeSmall,
                       Fonts.fontWeightLarge,
-                      { marginLeft: "6%", color: Colors.white },
+                      { marginLeft: '6%', color: Colors.white },
                     ]}
                   >
                     Clear Response
@@ -1160,10 +1052,8 @@ const Assessment = (props) => {
 
                 <TouchableOpacity
                   disabled={!sectionQustions[currentQuestionIndex]?.selectedId}
-                  onPress={() =>
-                    saveAndNextQuestion("SAVE_AND_NEXT", currentQuestionIndex)
-                  }
-                  style={{ width: "98%", marginLeft: "2.5%" }}
+                  onPress={() => saveAndNextQuestion('SAVE_AND_NEXT', currentQuestionIndex)}
+                  style={{ width: '98%', marginLeft: '2.5%' }}
                 >
                   <PrimaryGradient
                     styleProp={[
@@ -1173,10 +1063,7 @@ const Assessment = (props) => {
                       Layout.justifyContentCenter,
                       {
                         backgroundColor: Colors.buttonTextColor,
-                        opacity: sectionQustions[currentQuestionIndex]
-                          ?.selectedId
-                          ? 1
-                          : 0.5,
+                        opacity: sectionQustions[currentQuestionIndex]?.selectedId ? 1 : 0.5,
                         borderColor: Colors.white,
                       },
                     ]}
@@ -1185,7 +1072,7 @@ const Assessment = (props) => {
                       style={[
                         Fonts.fontSizeSmall,
                         Fonts.fontWeightLarge,
-                        { marginLeft: "6%", color: Colors.black },
+                        { marginLeft: '6%', color: Colors.black },
                       ]}
                     >
                       Save & Next
@@ -1205,20 +1092,20 @@ export default Assessment;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    width: "100%",
+    width: '100%',
     backgroundColor: Colors.screenBackgroundColor,
   },
   loader: {
-    minHeight: "100%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    minHeight: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   header: {
     height: 50,
-    backgroundColor: "lightblue",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: 'lightblue',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 
   contentText: {
@@ -1226,12 +1113,12 @@ const styles = StyleSheet.create({
   },
 
   SectionStyle: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
     borderWidth: 1,
-    width: "100%",
-    height: "auto",
+    width: '100%',
+    height: 'auto',
     minHeight: 50,
     borderRadius: 10,
     margin: 6,
@@ -1242,12 +1129,12 @@ const styles = StyleSheet.create({
     margin: 5,
     height: 25,
     width: 25,
-    resizeMode: "contain",
-    alignItems: "center",
+    resizeMode: 'contain',
+    alignItems: 'center',
   },
   touchablebutton: {
-    alignItems: "center",
-    backgroundColor: "#DDDDDD",
+    alignItems: 'center',
+    backgroundColor: '#DDDDDD',
     padding: 10,
   },
   button: {
@@ -1257,17 +1144,17 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     paddingLeft: 25,
     paddingRight: 25,
-    alignItems: "center",
+    alignItems: 'center',
   },
   previousAndNextBtn: {
-    width: "49%",
+    width: '49%',
     height: 48,
     borderRadius: 9,
-    marginTop: "2%",
-    justifyContent: "center",
-    alignItems: "center",
+    marginTop: '2%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   clickedButton: {
-    backgroundColor: "red", // Change the background color for clicked button
+    backgroundColor: 'red', // Change the background color for clicked button
   },
 });

@@ -173,9 +173,7 @@ const CategoryScreen = () => {
     const accessToken = await AsyncStorage.getItem('accessToken');
     getChooseYourGoalDataByToken(accessToken)
       .then((res) => {
-        const sortedCategory = res?.data?.sort(
-          (a, b) => a.displaySequence - b.displaySequence
-        );
+        const sortedCategory = res?.data?.sort((a, b) => a.displaySequence - b.displaySequence);
         setCategory(sortedCategory);
       })
       .catch((error) => {
@@ -238,10 +236,7 @@ const CategoryScreen = () => {
         // console.log("resFromSelectGoalpostcall", res.data);
         const responseData = res.data;
         AsyncStorage.setItem('firstLogin', JSON.stringify(responseData));
-        console.log(
-          'Stored selected goals data in AsyncStorage:',
-          responseData.firstLogin
-        );
+        console.log('Stored selected goals data in AsyncStorage:', responseData.firstLogin);
         webengage.track('set_your_goal_clicked', {
           goal_name: selectedGoalAfterConfirmation.exams[0].examId,
           page_url: '',
@@ -272,10 +267,7 @@ const CategoryScreen = () => {
         subjects.sort((a, b) => a.displaySequence - b.displaySequence);
         console.log('finalselectedgoalbystudent', response.data.selectedGoals);
         dispatch(showStudentSelectedGoalData(response.data.selectedGoals));
-        AsyncStorage.setItem(
-          'selectedGoals',
-          JSON.stringify(response.data.selectedGoals)
-        );
+        AsyncStorage.setItem('selectedGoals', JSON.stringify(response.data.selectedGoals));
         setIsLoading(false);
         navigation.reset({
           index: 0,
@@ -302,10 +294,7 @@ const CategoryScreen = () => {
       </View>
       <ScrollView>
         {category?.map((ele, i) => (
-          <View
-            key={i}
-            style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}
-          >
+          <View key={i} style={{ paddingRight: '4%', paddingLeft: '4%', marginTop: '5%' }}>
             <Text
               style={[
                 Fonts.fontSizeRegular,
@@ -338,16 +327,9 @@ const CategoryScreen = () => {
                   }
                   icon={
                     isLoading && item.examId == getIndex ? (
-                      <ActivityIndicator
-                        size='small'
-                        color={Colors.buttonBorderColor}
-                      />
+                      <ActivityIndicator size="small" color={Colors.buttonBorderColor} />
                     ) : (
-                      <AntDesign
-                        name='arrowright'
-                        color={'#27D4FA'}
-                        size={20}
-                      />
+                      <AntDesign name="arrowright" color={'#27D4FA'} size={20} />
                     )
                   }
                 />

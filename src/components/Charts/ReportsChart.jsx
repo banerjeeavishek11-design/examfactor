@@ -1,34 +1,27 @@
-import React from "react";
-import { View, Text } from "react-native";
-import { Svg, Path } from "react-native-svg";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import { useSelector } from "react-redux";
+import React from 'react';
+import { View, Text } from 'react-native';
+import { Svg, Path } from 'react-native-svg';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import { useSelector } from 'react-redux';
 const ReportsChart = () => {
   const { Layout, Images, Fonts } = useTheme();
-  const viewReportDetails = useSelector(
-    (state) => state.viewReportData.viewReportContainer
-  );
+  const viewReportDetails = useSelector((state) => state.viewReportData.viewReportContainer);
 
   const questionStatus = {
     correct: viewReportDetails.correctCount,
     incorrect: viewReportDetails.incorrectCount,
     unAttemptedCount: viewReportDetails.unAttemptedCount,
   };
-  const totalQuestions = Object.values(questionStatus).reduce(
-    (sum, value) => sum + value,
-    0
-  );
+  const totalQuestions = Object.values(questionStatus).reduce((sum, value) => sum + value, 0);
 
   if (totalQuestions <= 0) {
     return <Text>-</Text>;
   }
 
-  const values = Object.values(questionStatus).map(
-    (value) => (value / totalQuestions) * 100
-  );
+  const values = Object.values(questionStatus).map((value) => (value / totalQuestions) * 100);
 
-  const colors = ["#3DD598", "#FF575F", "#FFC542", "#3D3D4B"];
+  const colors = ['#3DD598', '#FF575F', '#FFC542', '#3D3D4B'];
 
   // Calculate total value for all segments
   const totalValue = values.reduce((sum, value) => sum + value, 0.01);
@@ -52,8 +45,7 @@ const ReportsChart = () => {
     const strokeWidth = 10; // Width of the donut
 
     return angles.map((angle, index) => {
-      const startAngle =
-        index === 0 ? -Math.PI / 2 : cumulativeAngles[index - 1] - Math.PI / 2;
+      const startAngle = index === 0 ? -Math.PI / 2 : cumulativeAngles[index - 1] - Math.PI / 2;
       const endAngle = cumulativeAngles[index] - Math.PI / 2;
 
       const startX = centerX + Math.cos(startAngle) * radius;
@@ -67,25 +59,21 @@ const ReportsChart = () => {
             M ${startX} ${startY}
             A ${radius} ${radius} 0 ${largeArcFlag} 1 ${endX} ${endY}
             L ${centerX + Math.cos(endAngle) * (radius - strokeWidth)} ${
-        centerY + Math.sin(endAngle) * (radius - strokeWidth)
-      }
-            A ${radius - strokeWidth} ${
-        radius - strokeWidth
-      } 0 ${largeArcFlag} 0 ${
-        centerX + Math.cos(startAngle) * (radius - strokeWidth)
-      } ${centerY + Math.sin(startAngle) * (radius - strokeWidth)}
+              centerY + Math.sin(endAngle) * (radius - strokeWidth)
+            }
+            A ${radius - strokeWidth} ${radius - strokeWidth} 0 ${largeArcFlag} 0 ${
+              centerX + Math.cos(startAngle) * (radius - strokeWidth)
+            } ${centerY + Math.sin(startAngle) * (radius - strokeWidth)}
             Z
           `;
 
-      return (
-        <Path key={`segment-${index}`} d={pathData} fill={colors[index]} />
-      );
+      return <Path key={`segment-${index}`} d={pathData} fill={colors[index]} />;
     });
   };
 
   return (
     <View style={[Layout.row]}>
-      <View style={{ width: "60%" }}>
+      <View style={{ width: '60%' }}>
         <Svg width={200} height={200}>
           {renderSegments()}
           <View>
@@ -97,9 +85,9 @@ const ReportsChart = () => {
                 Fonts.fontSizeSmall,
                 Fonts.fontWeightSmall,
                 {
-                  textAlign: "center",
-                  justifyContent: "center",
-                  marginTop: "40%",
+                  textAlign: 'center',
+                  justifyContent: 'center',
+                  marginTop: '40%',
                   color: Colors.white,
                   opacity: Opacity.opacity,
                 },
@@ -112,8 +100,8 @@ const ReportsChart = () => {
                 Fonts.fontSizeSmall,
                 Fonts.fontWeightSmall,
                 {
-                  textAlign: "center",
-                  justifyContent: "center",
+                  textAlign: 'center',
+                  justifyContent: 'center',
                   color: Colors.white,
                   opacity: Opacity.opacity,
                 },
@@ -124,9 +112,7 @@ const ReportsChart = () => {
           </View>
         </Svg>
       </View>
-      <View
-        style={[{ marginTop: "0%", justifyContent: "center", width: "40%" }]}
-      >
+      <View style={[{ marginTop: '0%', justifyContent: 'center', width: '40%' }]}>
         <View style={[Layout.rowHCenter, { left: 10 }]}>
           <View
             style={[
@@ -134,7 +120,7 @@ const ReportsChart = () => {
                 width: 15,
                 height: 8,
                 borderRadius: 16,
-                backgroundColor: "#3DD598",
+                backgroundColor: '#3DD598',
               },
             ]}
           ></View>
@@ -152,14 +138,14 @@ const ReportsChart = () => {
             Correct ({viewReportDetails.correctCount})
           </Text>
         </View>
-        <View style={[Layout.rowHCenter, { left: 10, marginTop: "20%" }]}>
+        <View style={[Layout.rowHCenter, { left: 10, marginTop: '20%' }]}>
           <View
             style={[
               {
                 width: 15,
                 height: 8,
                 borderRadius: 16,
-                backgroundColor: "#FF575F",
+                backgroundColor: '#FF575F',
               },
             ]}
           ></View>
@@ -177,14 +163,14 @@ const ReportsChart = () => {
             Incorrect ({viewReportDetails.incorrectCount})
           </Text>
         </View>
-        <View style={[Layout.rowHCenter, { left: 10, marginTop: "20%" }]}>
+        <View style={[Layout.rowHCenter, { left: 10, marginTop: '20%' }]}>
           <View
             style={[
               {
                 width: 15,
                 height: 8,
                 borderRadius: 16,
-                backgroundColor: "#FFC542",
+                backgroundColor: '#FFC542',
               },
             ]}
           ></View>

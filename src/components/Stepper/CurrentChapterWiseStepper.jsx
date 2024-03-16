@@ -31,12 +31,7 @@ const ChapterWiseStepper = (props) => {
             </Text>
           </View>
           {!ele.weak ? (
-            <AntDesign
-              name='star'
-              color={'#FFAB48'}
-              size={16}
-              style={{ marginLeft: '2%' }}
-            />
+            <AntDesign name="star" color={'#FFAB48'} size={16} style={{ marginLeft: '2%' }} />
           ) : null}
         </View>
       );
@@ -51,8 +46,7 @@ const ChapterWiseStepper = (props) => {
             styles.stepperBoxVerticalLine,
             {
               backgroundColor:
-                ele.completedStatus &&
-                arr.filter((ele) => ele.completedStatus).length - 1 != index
+                ele.completedStatus && arr.filter((ele) => ele.completedStatus).length - 1 != index
                   ? '#3DD598'
                   : '#4E4E58',
             },
@@ -99,42 +93,24 @@ const ChapterWiseStepper = (props) => {
           {data.map((ele, index, arr) => (
             <View
               key={ele.id}
-              style={[
-                { display: 'flex' },
-                Layout.row,
-                Layout.justifyContentBetween,
-              ]}
+              style={[{ display: 'flex' }, Layout.row, Layout.justifyContentBetween]}
             >
               <View style={[{ display: 'flex', width: '95%' }, Layout.row]}>
                 <View style={{ alignItems: 'center' }}>
                   {index == 0 ? (
                     <TouchableOpacity
                       onPress={() => handleCheckbox(ele.id)}
-                      style={[
-                        ele.isSelected ? styles.checkBox : styles.uncheckBox,
-                      ]}
+                      style={[ele.isSelected ? styles.checkBox : styles.uncheckBox]}
                     >
-                      {ele.isSelected && (
-                        <AntDesign name='check' color={'black'} size={15} />
-                      )}
+                      {ele.isSelected && <AntDesign name="check" color={'black'} size={15} />}
                     </TouchableOpacity>
                   ) : (
                     renderSphere(ele)
                   )}
-                  <View>
-                    {index != data.length - 1
-                      ? renderLine(ele, arr, index)
-                      : null}
-                  </View>
+                  <View>{index != data.length - 1 ? renderLine(ele, arr, index) : null}</View>
                 </View>
                 {index == 0 ? (
-                  <View
-                    style={[
-                      Layout.row,
-                      Layout.justifyContentBetween,
-                      { width: '100%' },
-                    ]}
-                  >
+                  <View style={[Layout.row, Layout.justifyContentBetween, { width: '100%' }]}>
                     <TouchableOpacity
                       activeOpacity={1}
                       style={{
@@ -153,10 +129,7 @@ const ChapterWiseStepper = (props) => {
                           Fonts.fontWeightSmall,
                           {
                             color: '#FFFFFF',
-                            maxWidth:
-                              ele.topicId && ele.completedStatus
-                                ? '91%'
-                                : '95%',
+                            maxWidth: ele.topicId && ele.completedStatus ? '91%' : '95%',
                           },
                         ]}
                       >
@@ -173,11 +146,7 @@ const ChapterWiseStepper = (props) => {
                         style={{ top: -3 }}
                         onPress={() => handleReset(ele.topicId)}
                       >
-                        <SimpleLineIcons
-                          name='reload'
-                          color={Colors.white}
-                          size={18}
-                        />
+                        <SimpleLineIcons name="reload" color={Colors.white} size={18} />
                       </TouchableOpacity>
                     )}
                   </View>

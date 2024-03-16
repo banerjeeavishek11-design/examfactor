@@ -85,13 +85,7 @@ const BookmarkedQuestionSolution = () => {
             ]}
           >
             <TouchableOpacity onPress={() => navigation.goBack()}>
-              <View
-                style={[
-                  Layout.row,
-                  Layout.alignItemsCenter,
-                  { display: 'flex' },
-                ]}
-              >
+              <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                 <Image
                   style={{
                     width: 7,
@@ -116,7 +110,7 @@ const BookmarkedQuestionSolution = () => {
           </View>
 
           {questions && (
-            <View pointerEvents='none'>
+            <View pointerEvents="none">
               <ContentParser content={questions.questionContents} />
             </View>
           )}
@@ -131,9 +125,7 @@ const BookmarkedQuestionSolution = () => {
                         style={[
                           styles.SectionStyle,
                           {
-                            borderColor: item.correct
-                              ? '#3DD598'
-                              : Colors.white,
+                            borderColor: item.correct ? '#3DD598' : Colors.white,
                           },
                         ]}
                       >
@@ -149,13 +141,7 @@ const BookmarkedQuestionSolution = () => {
                               },
                             ]}
                           >
-                            {index === 0
-                              ? 'A'
-                              : index === 1
-                              ? 'B'
-                              : index === 2
-                              ? 'C'
-                              : 'D'}
+                            {index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'}
                           </Text>
                           <View
                             style={[
@@ -187,11 +173,7 @@ const BookmarkedQuestionSolution = () => {
                                   alignItems: 'center',
                                 }}
                               >
-                                <FontAwesome
-                                  name='check'
-                                  size={12}
-                                  color='#3DD598'
-                                />
+                                <FontAwesome name="check" size={12} color="#3DD598" />
                               </View>
                             ) : null}
                           </View>
@@ -233,7 +215,7 @@ const BookmarkedQuestionSolution = () => {
                 marginTop: '3%',
               },
             ]}
-            pointerEvents='none'
+            pointerEvents="none"
           >
             <ContentParser content={questions.solution} />
           </View>

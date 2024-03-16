@@ -7,15 +7,15 @@ import {
   Image,
   Alert,
   ActivityIndicator,
-} from "react-native";
-import React, { useState, useEffect } from "react";
-import { Colors, Opacity } from "../../theme/Variables";
-import { useTheme } from "../../hooks";
-import AntDesign from "react-native-vector-icons/AntDesign";
-import { Divider } from "react-native-paper";
-import { useNavigation } from "@react-navigation/native";
-import { useDispatch } from "react-redux";
-import { PrimaryGradient } from "../../components";
+} from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { Colors, Opacity } from '../../theme/Variables';
+import { useTheme } from '../../hooks';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Divider } from 'react-native-paper';
+import { useNavigation } from '@react-navigation/native';
+import { useDispatch } from 'react-redux';
+import { PrimaryGradient } from '../../components';
 
 const FinishAssessmentBottomSheet = (props) => {
   const {
@@ -45,28 +45,17 @@ const FinishAssessmentBottomSheet = (props) => {
     }
   }, [finishAssessmentBottomSheet, sectionQustions]);
 
-  const allQuestions =
-    assessmentInstruction.map((sec) => sec.questions).flat() || [];
+  const allQuestions = assessmentInstruction.map((sec) => sec.questions).flat() || [];
 
-  let answered = allQuestions?.filter((ele) => ele.status === "SAVE_AND_NEXT");
-  let notAnswered = allQuestions?.filter(
-    (ele) => ele.status === "NOt_Answered"
-  );
-  let markedForReview = allQuestions?.filter(
-    (ele) => ele.status === "MARK_FOR_REVIEW_AND_NEXT"
-  );
-  let markedAndAnswered = allQuestions?.filter(
-    (ele) => ele.status === "SAVE_AND_MARK_FOR_REVIEW"
-  );
+  let answered = allQuestions?.filter((ele) => ele.status === 'SAVE_AND_NEXT');
+  let notAnswered = allQuestions?.filter((ele) => ele.status === 'NOt_Answered');
+  let markedForReview = allQuestions?.filter((ele) => ele.status === 'MARK_FOR_REVIEW_AND_NEXT');
+  let markedAndAnswered = allQuestions?.filter((ele) => ele.status === 'SAVE_AND_MARK_FOR_REVIEW');
   let notVisited = allQuestions?.filter((ele) => !ele.status);
 
   return (
     <View style={styles.container}>
-      <Modal
-        visible={finishAssessmentBottomSheet}
-        animationType="slide"
-        transparent={true}
-      >
+      <Modal visible={finishAssessmentBottomSheet} animationType="slide" transparent={true}>
         <View style={styles.modalContainer}>
           <View
             style={[
@@ -77,30 +66,21 @@ const FinishAssessmentBottomSheet = (props) => {
           >
             <TouchableOpacity
               onPress={handleSlideDown}
-              style={{ position: "absolute", top: -35, left: "98%" }}
+              style={{ position: 'absolute', top: -35, left: '98%' }}
             >
               <AntDesign name="close" size={24} color="gray" />
             </TouchableOpacity>
             <View style={styles.center}>
-              <TouchableOpacity
-                style={styles.slideIndicator}
-                onPress={handleSlideDown}
-              >
+              <TouchableOpacity style={styles.slideIndicator} onPress={handleSlideDown}>
                 <AntDesign name="minus" size={24} color="#2F2B3A" />
               </TouchableOpacity>
             </View>
-            <View style={{ marginTop: "5%" }}>
-              <Text
-                style={[
-                  Fonts.fontSizeRegular,
-                  Fonts.fontWeightLarge,
-                  { color: Colors.white },
-                ]}
-              >
+            <View style={{ marginTop: '5%' }}>
+              <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge, { color: Colors.white }]}>
                 Do you want to submit?
               </Text>
             </View>
-            <View style={{ marginTop: "3%" }}>
+            <View style={{ marginTop: '3%' }}>
               <Text
                 style={[
                   Fonts.fontSizeTiny,
@@ -113,10 +93,7 @@ const FinishAssessmentBottomSheet = (props) => {
             </View>
             {loading ? (
               <View style={styles.loader}>
-                <ActivityIndicator
-                  size="large"
-                  color={Colors.buttonBackgroundColor}
-                />
+                <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
               </View>
             ) : (
               <View
@@ -127,16 +104,14 @@ const FinishAssessmentBottomSheet = (props) => {
                   {
                     backgroundColor: Colors.CardBackgroundColor,
                     borderRadius: 14,
-                    marginTop: "3%",
+                    marginTop: '3%',
                   },
                 ]}
               >
                 {/* Answered */}
-                <View
-                  style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
-                >
+                <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                   <Image
-                    style={{ width: 20, height: 20, marginRight: "5%" }}
+                    style={{ width: 20, height: 20, marginRight: '5%' }}
                     source={Images.instructions.attempted}
                     resizeMode="contain"
                   />
@@ -145,7 +120,7 @@ const FinishAssessmentBottomSheet = (props) => {
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
-                      { width: "88%" },
+                      { width: '88%' },
                     ]}
                   >
                     <Text
@@ -158,29 +133,20 @@ const FinishAssessmentBottomSheet = (props) => {
                       Answered
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightTiny,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
                     >
-                      {answered?.length || "-"}
+                      {answered?.length || '-'}
                     </Text>
                   </View>
                 </View>
-                <Divider style={{ marginTop: "2%" }} />
+                <Divider style={{ marginTop: '2%' }} />
 
                 {/* Not Answered */}
                 <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { marginTop: "3%" },
-                  ]}
+                  style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
                 >
                   <Image
-                    style={{ width: 20, height: 20, marginRight: "5%" }}
+                    style={{ width: 20, height: 20, marginRight: '5%' }}
                     source={Images.instructions.notAnswered}
                     resizeMode="contain"
                   />
@@ -189,7 +155,7 @@ const FinishAssessmentBottomSheet = (props) => {
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
-                      { width: "88%" },
+                      { width: '88%' },
                     ]}
                   >
                     <Text
@@ -202,29 +168,20 @@ const FinishAssessmentBottomSheet = (props) => {
                       Not answered
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightTiny,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
                     >
-                      {notAnswered?.length || "0"}
+                      {notAnswered?.length || '0'}
                     </Text>
                   </View>
                 </View>
-                <Divider style={{ marginTop: "2%" }} />
+                <Divider style={{ marginTop: '2%' }} />
 
                 {/* Not Visited */}
                 <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { marginTop: "3%" },
-                  ]}
+                  style={[Layout.display, Layout.row, Layout.alignItemsCenter, { marginTop: '3%' }]}
                 >
                   <Image
-                    style={{ width: 20, height: 20, marginRight: "5%" }}
+                    style={{ width: 20, height: 20, marginRight: '5%' }}
                     source={Images.instructions.notVisited}
                     resizeMode="contain"
                   />
@@ -233,7 +190,7 @@ const FinishAssessmentBottomSheet = (props) => {
                       Layout.display,
                       Layout.row,
                       Layout.justifyContentBetween,
-                      { width: "88%" },
+                      { width: '88%' },
                     ]}
                   >
                     <Text
@@ -246,30 +203,26 @@ const FinishAssessmentBottomSheet = (props) => {
                       Not visited
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightTiny,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightTiny, { color: Colors.white }]}
                     >
-                      {notVisited?.length || "0"}
+                      {notVisited?.length || '0'}
                     </Text>
                   </View>
                 </View>
                 {!scholarShipTestName && (
                   <View>
-                    <Divider style={{ marginTop: "2%" }} />
+                    <Divider style={{ marginTop: '2%' }} />
                     {/* Marked for Review */}
                     <View
                       style={[
                         Layout.display,
                         Layout.row,
                         Layout.alignItemsCenter,
-                        { marginTop: "3%" },
+                        { marginTop: '3%' },
                       ]}
                     >
                       <Image
-                        style={{ width: 20, height: 20, marginRight: "5%" }}
+                        style={{ width: 20, height: 20, marginRight: '5%' }}
                         source={Images.instructions.marked}
                         resizeMode="contain"
                       />
@@ -278,7 +231,7 @@ const FinishAssessmentBottomSheet = (props) => {
                           Layout.display,
                           Layout.row,
                           Layout.justifyContentBetween,
-                          { width: "88%" },
+                          { width: '88%' },
                         ]}
                       >
                         <Text
@@ -297,21 +250,21 @@ const FinishAssessmentBottomSheet = (props) => {
                             { color: Colors.white },
                           ]}
                         >
-                          {markedForReview?.length || "0"}
+                          {markedForReview?.length || '0'}
                         </Text>
                       </View>
                     </View>
-                    <Divider style={{ marginTop: "2%" }} />
+                    <Divider style={{ marginTop: '2%' }} />
                     <View
                       style={[
                         Layout.display,
                         Layout.row,
                         Layout.alignItemsCenter,
-                        { marginTop: "3%" },
+                        { marginTop: '3%' },
                       ]}
                     >
                       <Image
-                        style={{ width: 20, height: 20, marginRight: "5%" }}
+                        style={{ width: 20, height: 20, marginRight: '5%' }}
                         source={Images.instructions.markedAndAnswered}
                         resizeMode="contain"
                       />
@@ -320,7 +273,7 @@ const FinishAssessmentBottomSheet = (props) => {
                           Layout.display,
                           Layout.row,
                           Layout.justifyContentBetween,
-                          { width: "88%" },
+                          { width: '88%' },
                         ]}
                       >
                         <Text
@@ -339,7 +292,7 @@ const FinishAssessmentBottomSheet = (props) => {
                             { color: Colors.white },
                           ]}
                         >
-                          {markedAndAnswered?.length || "0"}
+                          {markedAndAnswered?.length || '0'}
                         </Text>
                       </View>
                     </View>
@@ -352,7 +305,7 @@ const FinishAssessmentBottomSheet = (props) => {
                 {/* <ActivityIndicator size="large" color="white" /> */}
               </View>
             ) : (
-              <View style={{ flex: 1, justifyContent: "flex-end" }}>
+              <View style={{ flex: 1, justifyContent: 'flex-end' }}>
                 <TouchableOpacity
                   onPress={() => {
                     // setSubmittedManually(true);
@@ -368,7 +321,7 @@ const FinishAssessmentBottomSheet = (props) => {
                         { color: Colors.homeScreenSmallBtnText },
                       ]}
                     >
-                      {submitting ? "SUBMITTING..." : "SUBMIT TEST"}
+                      {submitting ? 'SUBMITTING...' : 'SUBMIT TEST'}
                     </Text>
                   </PrimaryGradient>
                 </TouchableOpacity>
@@ -386,19 +339,19 @@ export default FinishAssessmentBottomSheet;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   loader: {
-    height: "50%",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+    height: '50%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   modalContainer: {
     flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 1)",
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 1)',
   },
   bottomSheetContent: {
     height: 420,
@@ -408,31 +361,31 @@ const styles = StyleSheet.create({
     borderColor: Colors.textGray,
   },
   center: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slideIndicator: {
     width: 88,
     height: 8,
-    backgroundColor: "#2F2B3A",
+    backgroundColor: '#2F2B3A',
     borderRadius: 20,
-    alignSelf: "center",
+    alignSelf: 'center',
   },
 
   line: {
-    position: "absolute",
-    top: "70%",
+    position: 'absolute',
+    top: '70%',
     left: 18,
     right: 18,
     borderBottomWidth: 1,
-    borderBottomColor: "white",
+    borderBottomColor: 'white',
   },
   button: {
     backgroundColor: Colors.buttonBackgroundColor,
     padding: 10,
     paddingTop: 11,
     borderRadius: 9,
-    alignItems: "center",
+    alignItems: 'center',
   },
 });

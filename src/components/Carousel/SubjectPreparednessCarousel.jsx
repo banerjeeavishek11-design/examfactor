@@ -1,10 +1,4 @@
-import {
-  View,
-  Dimensions,
-  ActivityIndicator,
-  StyleSheet,
-  FlatList,
-} from 'react-native';
+import { View, Dimensions, ActivityIndicator, StyleSheet, FlatList } from 'react-native';
 import React from 'react';
 import SubjectPreparednessCard from '../Card/SubjectPreparednessCard';
 import Carousel, { Pagination } from 'react-native-snap-carousel';
@@ -26,9 +20,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
   const [loader, setLoader] = React.useState(true);
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const isCarousel = React.useRef(null);
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   const { Layout } = useTheme();
 
@@ -82,7 +74,6 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
     return temp;
   };
 
-
   return (
     <View>
       {loader ? (
@@ -119,9 +110,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
             keyExtractor={(item, i) => `${i}-${Math.random()}`}
             pagingEnabled
             onMomentumScrollEnd={(event) => {
-              const newIndex = Math.round(
-                event.nativeEvent.contentOffset.x / ITEM_LENGTH
-              );
+              const newIndex = Math.round(event.nativeEvent.contentOffset.x / ITEM_LENGTH);
               setSelectedIndex(newIndex);
             }}
           />
@@ -142,8 +131,7 @@ const SubjectPreparednessCarousel = ({ refresh, setSelectedSubjectCode }) => {
                     width: selectedIndex == index ? 20 : 8,
                     height: selectedIndex == index ? 10 : 8,
                     borderRadius: selectedIndex == index ? 5 : 4,
-                    backgroundColor:
-                      selectedIndex == index ? '#FFFFFF' : 'gray',
+                    backgroundColor: selectedIndex == index ? '#FFFFFF' : 'gray',
                     marginLeft: 5,
                   }}
                 ></View>

@@ -26,10 +26,7 @@ import {
   getChaptersWithTopics,
   getbookMarkedQuestionsListAfterSearch,
 } from '../../services/filterChapterService';
-import {
-  bookMarkedQuestionsList,
-  removeBookmarksQuestions,
-} from '../../services/bookmarkService';
+import { bookMarkedQuestionsList, removeBookmarksQuestions } from '../../services/bookmarkService';
 import { userActivity } from '../../utils/userActivity';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { colors } from 'react-native-elements';
@@ -39,10 +36,8 @@ const BookmarkedQuestions = () => {
   const navigation = useNavigation();
   const route = useRoute();
   const { selectedSubject } = route.params;
-  const [
-    bookmarkQuestionsFilterBottomsheetVisible,
-    setBookmarkQuestionsFilterBottomsheetVisible,
-  ] = useState(false);
+  const [bookmarkQuestionsFilterBottomsheetVisible, setBookmarkQuestionsFilterBottomsheetVisible] =
+    useState(false);
   const [allChapterWithTopics, setAllChapterWithTopics] = useState([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [scrollViewHeight, setScrollViewHeight] = useState(0);
@@ -50,23 +45,17 @@ const BookmarkedQuestions = () => {
   const [isFirstQuestion, setIsFirstQuestion] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [bookmarkQuestionId, setBookmarkQuestionId] = useState();
-  const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] =
-    useState([]);
-  const [
-    allBookmarkedQuestionsAfterFilter,
-    setAllBookmarkedQuestionsAfterFilter,
-  ] = useState([]);
+  const [allBookmarkedQuestionsDetails, setAllBookmarkedQuestionsDetails] = useState([]);
+  const [allBookmarkedQuestionsAfterFilter, setAllBookmarkedQuestionsAfterFilter] = useState([]);
   const [chapTopicList, setChapTopicList] = useState([]);
-  const [
-    openRemoveBookmarkQuestionBottomSheet,
-    setOpenRemoveBookmarkQuestionBottomSheet,
-  ] = useState(false);
+  const [openRemoveBookmarkQuestionBottomSheet, setOpenRemoveBookmarkQuestionBottomSheet] =
+    useState(false);
   const [selectedItem, setSelectedItem] = useState([]);
 
   useEffect(() => {}, [chapTopicList]);
 
   useEffect(() => {
-    const tabPath = `/post-login/HomeTab/SubjectInsights/BookmarkedQuestionsc`;
+    const tabPath = '/post-login/HomeTab/SubjectInsights/BookmarkedQuestionsc';
     userActivity(tabPath);
     const delay = setTimeout(() => {
       setIsLoading(false);
@@ -124,9 +113,7 @@ const BookmarkedQuestions = () => {
           AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
-          notifyMessage(
-            'Something went wrong while fetching Bookmark Questions'
-          );
+          notifyMessage('Something went wrong while fetching Bookmark Questions');
         }
         console.log('errorFromFetchDetails', error);
       });
@@ -152,9 +139,7 @@ const BookmarkedQuestions = () => {
           AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
-          notifyMessage(
-            'Something went wrong while fetching Filtered Chapters'
-          );
+          notifyMessage('Something went wrong while fetching Filtered Chapters');
         }
         console.log('errorFromFetchDetails', error);
       });
@@ -174,9 +159,7 @@ const BookmarkedQuestions = () => {
       active: true,
       subjectCode: selectedSubject.subjectId,
       chapterKey: chapTopicList
-        .map((chapter, index) =>
-          index === 0 ? chapter : `chapterKey=${chapter}`
-        )
+        .map((chapter, index) => (index === 0 ? chapter : `chapterKey=${chapter}`))
         .join('&'),
     };
     getbookMarkedQuestionsListAfterSearch(accessToken, queryParams)
@@ -197,21 +180,17 @@ const BookmarkedQuestions = () => {
           AsyncStorage.removeItem('accessToken');
           notifyMessage('Login required');
         } else {
-          notifyMessage(
-            'Something went wrong while fetching Bookmark Questions'
-          );
+          notifyMessage('Something went wrong while fetching Bookmark Questions');
         }
         console.log('errorFromFetchDetailsfefdfdfd', error);
       });
   };
 
-  let subjectIdOfBookmarkSubject =
-    allBookmarkedQuestionsDetails[0]?.question.subjectCode;
+  let subjectIdOfBookmarkSubject = allBookmarkedQuestionsDetails[0]?.question.subjectCode;
 
   const allQuestionsContent = () => {
     const qcs = allBookmarkedQuestionsDetails
-      ? allBookmarkedQuestionsDetails[currentQuestionIndex]?.question
-          .questionContents
+      ? allBookmarkedQuestionsDetails[currentQuestionIndex]?.question.questionContents
       : null;
     if (!qcs) return [];
 
@@ -239,8 +218,7 @@ const BookmarkedQuestions = () => {
   };
 
   const allQuestionsSolutions = () => {
-    const qcs = allBookmarkedQuestionsDetails[currentQuestionIndex]?.question
-      .solution
+    const qcs = allBookmarkedQuestionsDetails[currentQuestionIndex]?.question.solution
       ? allBookmarkedQuestionsDetails[currentQuestionIndex]?.question.solution
       : null;
     if (!qcs) return [];
@@ -304,9 +282,7 @@ const BookmarkedQuestions = () => {
           ]}
         >
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
-            >
+            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
               <Image
                 style={{
                   width: 7,
@@ -332,7 +308,7 @@ const BookmarkedQuestions = () => {
           </TouchableOpacity>
           {allBookmarkedQuestionsDetails?.length === 0 ? null : (
             <TouchableOpacity onPress={goToFilterScreen}>
-              <FontAwesome name='sliders' color={'#fff'} size={20} />
+              <FontAwesome name="sliders" color={'#fff'} size={20} />
             </TouchableOpacity>
           )}
         </View>
@@ -348,10 +324,7 @@ const BookmarkedQuestions = () => {
       </View>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size='large'
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : allBookmarkedQuestionsDetails?.length === 0 ? (
         <View style={[Layout.justifyContentCenter, { flex: 1 }]}>
@@ -382,21 +355,17 @@ const BookmarkedQuestions = () => {
       ) : (
         <View style={{ flex: 1, justifyContent: 'space-between' }}>
           <ScrollView
-            contentContainerStyle={[
-              Layout.paddingForFullScreen,
-              { paddingBottom: '15%' },
-            ]}
-            overScrollMode='never'
+            contentContainerStyle={[Layout.paddingForFullScreen, { paddingBottom: '15%' }]}
+            overScrollMode="never"
           >
             <View style={[Layout.row, Layout.justifyContentBetween]}>
               <View style={{ width: '100%', height: 'auto' }}>
                 {allBookmarkedQuestionsAfterFilter &&
                   allBookmarkedQuestionsAfterFilter.map((questions, index) => {
-                    const concatenatedData =
-                      questions?.question?.questionContents
-                        .filter((ele) => ele.contentType === 'TEXT')
-                        .map((ele) => ele.data)
-                        .join(' ');
+                    const concatenatedData = questions?.question?.questionContents
+                      .filter((ele) => ele.contentType === 'TEXT')
+                      .map((ele) => ele.data)
+                      .join(' ');
                     return (
                       <View
                         key={questions.questionId}
@@ -411,13 +380,7 @@ const BookmarkedQuestions = () => {
                           },
                         ]}
                       >
-                        <View
-                          style={[
-                            Layout.row,
-                            Layout.justifyContentBetween,
-                            { width: '100%' },
-                          ]}
-                        >
+                        <View style={[Layout.row, Layout.justifyContentBetween, { width: '100%' }]}>
                           <View>
                             <Text
                               style={[
@@ -431,15 +394,9 @@ const BookmarkedQuestions = () => {
                           </View>
 
                           <TouchableOpacity
-                            onPress={() =>
-                              removeFromBookmark(questions.questionId)
-                            }
+                            onPress={() => removeFromBookmark(questions.questionId)}
                           >
-                            <Tripledot
-                              name='dots-three-vertical'
-                              color={'#FFFFFF'}
-                              size={20}
-                            />
+                            <Tripledot name="dots-three-vertical" color={'#FFFFFF'} size={20} />
                           </TouchableOpacity>
                         </View>
                         <Text
@@ -455,7 +412,7 @@ const BookmarkedQuestions = () => {
                         >
                           {questions?.question?.subTopic}
                         </Text>
-                        <View pointerEvents='none'>
+                        <View pointerEvents="none">
                           <MathJax
                             mathJaxOptions={mmlOptions}
                             html={`<div>${concatenatedData}</div>`}
@@ -464,9 +421,7 @@ const BookmarkedQuestions = () => {
                         </View>
                         <TouchableOpacity
                           style={[Layout.rowHCenter, { width: '50%' }]}
-                          onPress={() =>
-                            goToSolutionScreen(questions?.question)
-                          }
+                          onPress={() => goToSolutionScreen(questions?.question)}
                         >
                           <Text
                             style={[
@@ -478,7 +433,7 @@ const BookmarkedQuestions = () => {
                             View Solution
                           </Text>
                           <Tripledot
-                            name='chevron-small-right'
+                            name="chevron-small-right"
                             color={Colors.buttonBorderColor}
                             size={22}
                           />
@@ -493,9 +448,7 @@ const BookmarkedQuestions = () => {
             setBookmarkQuestionsFilterBottomsheetVisible={
               setBookmarkQuestionsFilterBottomsheetVisible
             }
-            bookmarkQuestionsFilterBottomsheetVisible={
-              bookmarkQuestionsFilterBottomsheetVisible
-            }
+            bookmarkQuestionsFilterBottomsheetVisible={bookmarkQuestionsFilterBottomsheetVisible}
             allChapterWithTopics={allChapterWithTopics}
             selectedSubject={selectedSubject}
             getBookmarkQuestionsAfterFilter={getBookmarkQuestionsAfterFilter}
@@ -505,12 +458,8 @@ const BookmarkedQuestions = () => {
             selectedItem={selectedItem}
           />
           <RemoveBookmarkQuestionBottomSheet
-            setOpenRemoveBookmarkQuestionBottomSheet={
-              setOpenRemoveBookmarkQuestionBottomSheet
-            }
-            openRemoveBookmarkQuestionBottomSheet={
-              openRemoveBookmarkQuestionBottomSheet
-            }
+            setOpenRemoveBookmarkQuestionBottomSheet={setOpenRemoveBookmarkQuestionBottomSheet}
+            openRemoveBookmarkQuestionBottomSheet={openRemoveBookmarkQuestionBottomSheet}
             bookmarkQuestionId={bookmarkQuestionId}
             getBookmarkQuestions={getBookmarkQuestions}
             setIsLoading={setIsLoading}

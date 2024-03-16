@@ -36,25 +36,23 @@ const SubjectPreparednessCard = ({ item }) => {
       <View style={{ marginTop: '3%' }}>
         <Concentrix scorePercentage={item ? item?.achievableScore.toFixed(2) : null} />
       </View>
-      <Progressbar percentage={item && item.completionPercentage !== undefined ? item.completionPercentage.toFixed(2) : "0"} />
+      <Progressbar
+        percentage={
+          item && item.completionPercentage !== undefined
+            ? item.completionPercentage.toFixed(2)
+            : '0'
+        }
+      />
       <TouchableOpacity style={{ top: '-12%' }} onPress={handleImproveScore}>
         {item?.completionPercentage === 0 ? (
           <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              { color: Colors.buttonTextColor },
-            ]}
+            style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}
           >
             CHECK YOUR SCORE
           </Text>
         ) : (
           <Text
-            style={[
-              Fonts.fontSizeTiny,
-              Fonts.fontWeightLarge,
-              { color: Colors.buttonTextColor },
-            ]}
+            style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.buttonTextColor }]}
           >
             IMPROVE YOUR SCORE
           </Text>

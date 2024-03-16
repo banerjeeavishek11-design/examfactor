@@ -59,10 +59,7 @@ const CouponsDetails = () => {
     <View style={[Layout.container]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size='large'
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <View style={{ flex: 1 }}>
@@ -76,13 +73,7 @@ const CouponsDetails = () => {
               ]}
             >
               <TouchableOpacity onPress={backToHomeScreen}>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { display: 'flex' },
-                  ]}
-                >
+                <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                   <Image
                     style={{ width: 7, height: 11, top: '-1%' }}
                     source={Images.header.backArrow}
@@ -109,31 +100,15 @@ const CouponsDetails = () => {
                 colors={['#FF575F', '#D63BB3', '#954BCF']}
                 style={styles.offersCard}
               >
-                <View
-                  style={[
-                    Layout.display,
-                    Layout.row,
-                    Layout.justifyContentBetween,
-                  ]}
-                >
+                <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                   <Image
                     source={require('../../theme/assets/images/percentage.png')}
                     style={{ width: 20, height: 20 }}
                   />
                   <View style={{ width: '85%' }}>
-                    <View
-                      style={[
-                        Layout.display,
-                        Layout.row,
-                        Layout.justifyContentBetween,
-                      ]}
-                    >
+                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                       <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.white },
-                        ]}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                       >
                         {showCouponDetails.code}
                       </Text>
@@ -144,15 +119,10 @@ const CouponsDetails = () => {
                     </View>
                     <View style={{ width: '85%', marginTop: '2%' }}>
                       <Text
-                        style={[
-                          Fonts.fontSizeTiny,
-                          Fonts.fontWeightLarge,
-                          { color: Colors.white },
-                        ]}
+                        style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                       >
-                        Get {showCouponDetails.discountValue?.discountValue}% on
-                        total payable bill up to Rs.{' '}
-                        {showCouponDetails.discountValue?.minimumCartValue}
+                        Get {showCouponDetails.discountValue?.discountValue}% on total payable bill
+                        up to Rs. {showCouponDetails.discountValue?.minimumCartValue}
                       </Text>
                     </View>
                   </View>
@@ -162,13 +132,7 @@ const CouponsDetails = () => {
               {subjectType.PRODUCT_PURCHASED.card.map((item, id) => (
                 <TouchableOpacity key={item.id}>
                   <View style={styles.card}>
-                    <View
-                      style={[
-                        Layout.display,
-                        Layout.row,
-                        Layout.justifyContentBetween,
-                      ]}
-                    >
+                    <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                       <View style={{ width: '60%' }}>
                         <Text
                           style={[
@@ -238,10 +202,7 @@ const CouponsDetails = () => {
                           </Text>
                         </View>
                       </View>
-                      <Image
-                        source={{ uri: item.image }}
-                        style={styles.image}
-                      />
+                      <Image source={{ uri: item.image }} style={styles.image} />
                     </View>
                   </View>
                 </TouchableOpacity>

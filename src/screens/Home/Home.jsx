@@ -40,21 +40,12 @@ import LinearGradient from 'react-native-linear-gradient';
 import { getDayStreak } from '../../services/streakService';
 import { useSelector } from 'react-redux';
 import { getProductsData } from '../../services/productService';
-import {
-  notifyMessage,
-  notifyWarningMessage,
-} from '../../utils/error-toast-API';
+import { notifyMessage, notifyWarningMessage } from '../../utils/error-toast-API';
 import { getAssessmentsData } from '../../services/assessmentService';
-import {
-  getSocialProofText,
-  getScholarShipTestResult,
-} from '../../services/studentService';
+import { getSocialProofText, getScholarShipTestResult } from '../../services/studentService';
 import WebEngage from 'react-native-webengage';
 import { userActivity } from '../../utils/userActivity';
-import {
-  getCoinDetails,
-  getCoinDetailsMsgUpdate,
-} from '../../services/coinService';
+import { getCoinDetails, getCoinDetailsMsgUpdate } from '../../services/coinService';
 import { getMyProfile } from '../../services/myProfileService';
 import moment from 'moment';
 
@@ -64,34 +55,23 @@ const Home = ({ route }) => {
   const { Layout, Images, Fonts } = useTheme();
   const navigation = useNavigation();
   const [rating, setRating] = useState(5);
-  const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] =
+  const [referAndEarnBottomsheetVisible, setreferAndEarnBottomsheetVisible] = React.useState(false);
+  const [changeYourCategoryBottomsheetVisible, setchangeYourCategoryBottomsheetVisible] =
     React.useState(false);
-  const [
-    changeYourCategoryBottomsheetVisible,
-    setchangeYourCategoryBottomsheetVisible,
-  ] = React.useState(false);
-  const [
-    coinRedemptionBottomSheetVisible,
-    setCoinRedemptionBottomSheetVisible,
-  ] = useState(false);
+  const [coinRedemptionBottomSheetVisible, setCoinRedemptionBottomSheetVisible] = useState(false);
   const [
     selectOptionBeforeMakePaymentBottomSheetVisible,
     setselectOptionBeforeMakePaymentBottomSheetVisibleVisible,
   ] = useState(false);
-  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] =
-    useState(false);
+  const [makePaymentBottomSheetVisible, setmakePaymentBottomSheetVisible] = useState(false);
   const [couponsDetails, setCouponsDetails] = useState([]);
   const [text, setText] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [dayStreak, setDayStreak] = useState();
   const [socialProofText, setSocialProofText] = useState();
 
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
-  const getCoinFromRedux = useSelector(
-    (state) => state.coinStore.coinContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
+  const getCoinFromRedux = useSelector((state) => state.coinStore.coinContainer);
 
   const [refreshing, setRefreshing] = React.useState(false);
   const [planOptions, setPlansOptions] = useState([]);
@@ -101,8 +81,7 @@ const Home = ({ route }) => {
   const [showModal, setShowModal] = useState(false);
   const [selectedSubjectCode, setSelectedSubjectCode] = useState('');
   const [showFetchCoinDetails, setShowFetchCoinDetails] = useState({});
-  const [showAutoProfileBottomSheet, setShowAutoProfileBottomSheet] =
-    useState(false);
+  const [showAutoProfileBottomSheet, setShowAutoProfileBottomSheet] = useState(false);
   const [
     openScholarShipTestAllSubjectBottomSheetVisible,
     setOpenScholarShipTestAllSubjectBottomSheetVisible,
@@ -140,15 +119,9 @@ const Home = ({ route }) => {
   useEffect(() => {
     if (socialProofText) {
       setText([
-        `${
-          socialProofText?.questionAttempted || ''
-        } questions attempted in last 90 days`,
-        `${
-          socialProofText?.subscriptionPurchased || ''
-        } subscription sold in last 90 days`,
-        `${
-          socialProofText?.testAttempted || ''
-        } tests attempted by learners in last 90 days`,
+        `${socialProofText?.questionAttempted || ''} questions attempted in last 90 days`,
+        `${socialProofText?.subscriptionPurchased || ''} subscription sold in last 90 days`,
+        `${socialProofText?.testAttempted || ''} tests attempted by learners in last 90 days`,
       ]);
     }
   }, [socialProofText]);
@@ -239,12 +212,12 @@ const Home = ({ route }) => {
       active: true,
       categoryId: selectedGoals[0].categoryName,
       examId: selectedGoals[0].exams[0].examId,
-      couponType:'GENERAL_DISCOUNT'
+      couponType: 'GENERAL_DISCOUNT',
     };
     const accessToken = await AsyncStorage.getItem('accessToken');
     await getCouponDetails(accessToken, params)
       .then((res) => {
-        console.log("res from coupon",res.data)
+        console.log('res from coupon', res.data);
         // let filteredCoupon = res.data.content.filter(
         //   (ele) => ele.couponType === 'GENERAL_DISCOUNT'
         // );
@@ -304,9 +277,7 @@ const Home = ({ route }) => {
             months: val.studentTenure,
             price: val.totalPriceAfterDiscount,
             summary: val.faqs,
-            coupons: val.coupons.sort(
-              (a, b) => a.displayOrder - b.displayOrder
-            ),
+            coupons: val.coupons.sort((a, b) => a.displayOrder - b.displayOrder),
           };
         })
       );
@@ -432,9 +403,7 @@ const Home = ({ route }) => {
   };
 
   useEffect(() => {
-    const couponValidityDate = new Date(
-      scholarShipResult?.scholarshipCouponValidity
-    );
+    const couponValidityDate = new Date(scholarShipResult?.scholarshipCouponValidity);
     console.log('couponValidityDate', couponValidityDate);
     const currentDate = new Date();
 
@@ -488,7 +457,7 @@ const Home = ({ route }) => {
 
   return (
     <View style={[Layout.container]}>
-      <StatusBar backgroundColor='#0D0D1B' barStyle='light-content' />
+      <StatusBar backgroundColor="#0D0D1B" barStyle="light-content" />
       <View style={{ backgroundColor: '#0D0D1B' }}>
         <Header
           goToCoinScreen={goToCoinScreen}
@@ -503,11 +472,7 @@ const Home = ({ route }) => {
         addCoin={showFetchCoinDetails.addCoin}
         coinExpiryDate={showFetchCoinDetails.coinExpiryDate}
       />
-      <ScrollView
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-        }
-      >
+      <ScrollView refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
         <View style={[Layout.paddingForFullScreen, { paddingBottom: '15%' }]}>
           <View>
             <NewStory />
@@ -523,9 +488,7 @@ const Home = ({ route }) => {
                 },
               ]}
             >
-              <View
-                style={[Layout.display, Layout.row, Layout.alignItemsCenter]}
-              >
+              <View style={[Layout.display, Layout.row, Layout.alignItemsCenter]}>
                 <Image
                   style={{ width: 46, height: 25 }}
                   source={Images.homeScreen.group}
@@ -557,10 +520,7 @@ const Home = ({ route }) => {
             </View>
           ) : null}
           <View style={{ marginTop: '6%', alignItems: 'center' }}>
-            <SubjectDetailsCarousel
-              refresh={refreshing}
-              openPayment={openMakePaymentBottomSheet}
-            />
+            <SubjectDetailsCarousel refresh={refreshing} openPayment={openMakePaymentBottomSheet} />
           </View>
           <View
             style={[
@@ -596,7 +556,7 @@ const Home = ({ route }) => {
                 <Image
                   style={{ width: 7, height: 11, top: -1 }}
                   source={Images.assessment.seeAllArrow}
-                  resizeMode='contain'
+                  resizeMode="contain"
                 />
               </View>
             </TouchableOpacity>
@@ -742,8 +702,7 @@ const Home = ({ route }) => {
                   >
                     You have won{' '}
                     <Text style={{ color: Colors.earnAdisCountCOuponText }}>
-                      {scholarShipResult?.coupon?.discountValue?.discountValue}%
-                      scholarship
+                      {scholarShipResult?.coupon?.discountValue?.discountValue}% scholarship
                     </Text>
                   </Text>
                 ) : (
@@ -813,8 +772,7 @@ const Home = ({ route }) => {
                     onPress={() =>
                       navigation.navigate('ScholarShipTestResult', {
                         showScholarShipResult: true,
-                        assessmentIdFromScholarshipResult:
-                          scholarShipResult?.assessmentId,
+                        assessmentIdFromScholarshipResult: scholarShipResult?.assessmentId,
                       })
                     }
                   >
@@ -834,9 +792,7 @@ const Home = ({ route }) => {
               ) : (
                 <View style={[{ width: '32%' }]}>
                   <TouchableOpacity
-                    onPress={() =>
-                      setOpenScholarShipTestAllSubjectBottomSheetVisible(true)
-                    }
+                    onPress={() => setOpenScholarShipTestAllSubjectBottomSheetVisible(true)}
                   >
                     <PrimaryGradient styleProp={[styles.button]}>
                       <Text
@@ -856,9 +812,7 @@ const Home = ({ route }) => {
           </View>
 
           <View style={{ marginTop: '8%' }}>
-            <TouchableOpacity
-              onPress={() => setreferAndEarnBottomsheetVisible(true)}
-            >
+            <TouchableOpacity onPress={() => setreferAndEarnBottomsheetVisible(true)}>
               <LinearGradient
                 start={{ x: 0.0, y: 0.0 }}
                 end={{ x: 1.0, y: 0.0 }}
@@ -873,13 +827,7 @@ const Home = ({ route }) => {
                   },
                 ]}
               >
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    Layout.justifyContentBetween,
-                  ]}
-                >
+                <View style={[Layout.row, Layout.alignItemsCenter, Layout.justifyContentBetween]}>
                   <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
                     Refer & Earn 100 coins
                   </Text>
@@ -925,13 +873,7 @@ const Home = ({ route }) => {
                 />
               </View>
               <View style={{ marginLeft: '5%' }}>
-                <Text
-                  style={[
-                    Fonts.fontSizeLarge,
-                    Fonts.fontWeightLarge,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeLarge, Fonts.fontWeightLarge, { color: Colors.white }]}>
                   {dayStreak?.streakCount} day streak
                 </Text>
                 <Text
@@ -946,11 +888,7 @@ const Home = ({ route }) => {
               </View>
             </View>
             <View
-              style={[
-                Layout.row,
-                Layout.justifyContentBetween,
-                { marginTop: '5%', width: '90%' },
-              ]}
+              style={[Layout.row, Layout.justifyContentBetween, { marginTop: '5%', width: '90%' }]}
             >
               {dayStreak?.streaks.map((ele, index) => (
                 <View key={index}>
@@ -963,7 +901,7 @@ const Home = ({ route }) => {
                           Layout.alignItemsCenter,
                         ]}
                       >
-                        <AntDesign name='check' color='black' size={18} />
+                        <AntDesign name="check" color="black" size={18} />
                       </View>
                       <Text
                         style={[
@@ -1036,13 +974,7 @@ const Home = ({ route }) => {
               { backgroundColor: Colors.CardBackgroundColor },
             ]}
           >
-            <View
-              style={[
-                styles.backgroundContainerStar,
-                Layout.top0,
-                Layout.right0,
-              ]}
-            >
+            <View style={[styles.backgroundContainerStar, Layout.top0, Layout.right0]}>
               <ImageBackground
                 source={Images.homeScreen.star}
                 style={[styles.backgroundImage, Layout.fill]}
@@ -1068,11 +1000,7 @@ const Home = ({ route }) => {
                     Ace your CUET preparation with full length Mocks.
                   </Text>
                   <View
-                    style={[
-                      Layout.row,
-                      Layout.alignItemsCenter,
-                      { width: '32%', marginTop: '3%' },
-                    ]}
+                    style={[Layout.row, Layout.alignItemsCenter, { width: '32%', marginTop: '3%' }]}
                   >
                     <Text
                       style={[
@@ -1084,11 +1012,7 @@ const Home = ({ route }) => {
                       starting at{' '}
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {' '}
                       ₹{planOptions[0]?.price}
@@ -1163,11 +1087,7 @@ const Home = ({ route }) => {
                       />
                       <View style={{ width: '85%' }}>
                         <View
-                          style={[
-                            Layout.display,
-                            Layout.rowHCenter,
-                            Layout.justifyContentBetween,
-                          ]}
+                          style={[Layout.display, Layout.rowHCenter, Layout.justifyContentBetween]}
                         >
                           <Text
                             style={[
@@ -1178,9 +1098,7 @@ const Home = ({ route }) => {
                           >
                             {item?.code}
                           </Text>
-                          <TouchableOpacity
-                            onPress={() => handleCopyCode(item.code)}
-                          >
+                          <TouchableOpacity onPress={() => handleCopyCode(item.code)}>
                             <Image
                               source={require('../../theme/assets/images/copy.png')}
                               style={{
@@ -1190,8 +1108,7 @@ const Home = ({ route }) => {
                               }}
                             />
                           </TouchableOpacity>
-                          {isCodeCopied &&
-                            notifyWarningMessage('Code Copied!!!')}
+                          {isCodeCopied && notifyWarningMessage('Code Copied!!!')}
                         </View>
                         <View style={{ width: '85%', marginTop: '3%' }}>
                           <Text
@@ -1201,8 +1118,7 @@ const Home = ({ route }) => {
                               { color: Colors.white },
                             ]}
                           >
-                            Get {item.discountValue.discountValue}% on total
-                            payable bill up to Rs.{' '}
+                            Get {item.discountValue.discountValue}% on total payable bill up to Rs.{' '}
                             {item.discountValue.minimumCartValue}
                           </Text>
                         </View>
@@ -1222,26 +1138,14 @@ const Home = ({ route }) => {
               { backgroundColor: Colors.CardBackgroundColor },
             ]}
           >
-            <View
-              style={[
-                styles.backgroundContainerCoin,
-                Layout.top0,
-                Layout.right0,
-              ]}
-            >
+            <View style={[styles.backgroundContainerCoin, Layout.top0, Layout.right0]}>
               <ImageBackground
                 source={Images.homeScreen.backgroundCoin}
                 style={[styles.backgroundImage, Layout.fill]}
               ></ImageBackground>
             </View>
             <View style={{ width: '67%' }}>
-              <View
-                style={[
-                  Layout.display,
-                  Layout.row,
-                  Layout.justifyContentBetween,
-                ]}
-              >
+              <View style={[Layout.display, Layout.row, Layout.justifyContentBetween]}>
                 <Image
                   style={{ width: 28, height: 28, marginRight: '6%' }}
                   source={Images.header.coin}
@@ -1249,11 +1153,7 @@ const Home = ({ route }) => {
                 />
                 <View style={{ width: '88%' }}>
                   <Text
-                    style={[
-                      Fonts.fontSizeTiny,
-                      Fonts.fontWeightLarge,
-                      { color: Colors.white },
-                    ]}
+                    style={[Fonts.fontSizeTiny, Fonts.fontWeightLarge, { color: Colors.white }]}
                   >
                     You have {getCoinFromRedux} coins
                   </Text>
@@ -1302,9 +1202,7 @@ const Home = ({ route }) => {
             >
               TESTIMONIALS
             </Text>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('TestimonialScreen')}
-            >
+            <TouchableOpacity onPress={() => navigation.navigate('TestimonialScreen')}>
               <View style={[Layout.display, Layout.rowHCenter]}>
                 <Text
                   style={[
@@ -1318,7 +1216,7 @@ const Home = ({ route }) => {
                 <Image
                   style={{ width: 7, height: 11 }}
                   source={Images.assessment.seeAllArrow}
-                  resizeMode='contain'
+                  resizeMode="contain"
                 />
               </View>
             </TouchableOpacity>
@@ -1391,18 +1289,12 @@ const Home = ({ route }) => {
         referAndEarnBottomsheetVisible={referAndEarnBottomsheetVisible}
       />
       <ChangeYourCategoryBottomSheet
-        setchangeYourCategoryBottomsheetVisible={
-          setchangeYourCategoryBottomsheetVisible
-        }
-        changeYourCategoryBottomsheetVisible={
-          changeYourCategoryBottomsheetVisible
-        }
+        setchangeYourCategoryBottomsheetVisible={setchangeYourCategoryBottomsheetVisible}
+        changeYourCategoryBottomsheetVisible={changeYourCategoryBottomsheetVisible}
         text={'Change your goal'}
       />
       <CoinRedemptionBottomSheet
-        setCoinRedemptionBottomSheetVisible={
-          setCoinRedemptionBottomSheetVisible
-        }
+        setCoinRedemptionBottomSheetVisible={setCoinRedemptionBottomSheetVisible}
         coinRedemptionBottomSheetVisible={coinRedemptionBottomSheetVisible}
       />
       <MakepaymentBottomSheet

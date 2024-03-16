@@ -29,8 +29,7 @@ const PayNowScreen = () => {
 
   useEffect(() => {
     if (selectedCoupon) {
-      const discountedValue =
-        price * (selectedCoupon.discountValue.discountValue / 100);
+      const discountedValue = price * (selectedCoupon.discountValue.discountValue / 100);
       const discount =
         discountedValue > selectedCoupon.discountValue.maximumDiscountedAmount
           ? selectedCoupon.discountValue.maximumDiscountedAmount
@@ -134,17 +133,9 @@ const PayNowScreen = () => {
   return (
     <View style={[Layout.container]}>
       <View style={[Layout.paddingForFullScreen]}>
-        <View
-          style={[
-            Layout.rowHCenter,
-            Layout.justifyContentBetween,
-            Layout.display,
-          ]}
-        >
+        <View style={[Layout.rowHCenter, Layout.justifyContentBetween, Layout.display]}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <View
-              style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}
-            >
+            <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
               <Image
                 style={{
                   width: 7,
@@ -189,13 +180,7 @@ const PayNowScreen = () => {
             },
           ]}
         >
-          <View
-            style={[
-              Layout.row,
-              Layout.justifyContentBetween,
-              Layout.alignItemsCenter,
-            ]}
-          >
+          <View style={[Layout.row, Layout.justifyContentBetween, Layout.alignItemsCenter]}>
             <View>
               <Text
                 style={[
@@ -306,22 +291,10 @@ const PayNowScreen = () => {
               {},
             ]}
           >
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
-              ]}
-            >
+            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
               Item total
             </Text>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
-              ]}
-            >
+            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
               ₹ {price ? price : 0}
             </Text>
           </View>
@@ -339,22 +312,10 @@ const PayNowScreen = () => {
                   },
                 ]}
               >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                   Applied Coupon - {selectedCoupon.code}
                 </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                   ₹ {couponDiscount}
                 </Text>
               </View>
@@ -373,23 +334,9 @@ const PayNowScreen = () => {
             <View>
               {/* <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white, }]}>Strong areas</Text> */}
               <View style={[Layout.row, Layout.alignItemsCenter]}>
-                <TouchableOpacity
-                  onPress={() => handleToggle()}
-                  activeOpacity={0.8}
-                >
-                  <View
-                    style={[
-                      styles.checkbox,
-                      isChecked && styles.checkboxChecked,
-                    ]}
-                  >
-                    {isChecked && (
-                      <Ionicons
-                        name="checkmark-outline"
-                        size={18}
-                        color="black"
-                      />
-                    )}
+                <TouchableOpacity onPress={() => handleToggle()} activeOpacity={0.8}>
+                  <View style={[styles.checkbox, isChecked && styles.checkboxChecked]}>
+                    {isChecked && <Ionicons name="checkmark-outline" size={18} color="black" />}
                   </View>
                 </TouchableOpacity>
                 <Text
@@ -403,13 +350,7 @@ const PayNowScreen = () => {
                 </Text>
               </View>
             </View>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
-              ]}
-            >
+            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
               {usedCoin}/{coinCount}
             </Text>
           </View>
@@ -423,22 +364,10 @@ const PayNowScreen = () => {
               { marginTop: '3%' },
             ]}
           >
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
-              ]}
-            >
+            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
               Total
             </Text>
-            <Text
-              style={[
-                Fonts.fontSizeTiny,
-                Fonts.fontWeightSmall,
-                { color: Colors.white },
-              ]}
-            >
+            <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
               ₹ {totalAmount}
             </Text>
           </View>
@@ -465,9 +394,7 @@ const PayNowScreen = () => {
               { backgroundColor: Colors.buttonBackgroundColor },
             ]}
           >
-            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-              BUY NOW
-            </Text>
+            <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>BUY NOW</Text>
           </TouchableOpacity>
         </View>
       </View>

@@ -19,10 +19,7 @@ import { useSelector } from 'react-redux';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getProductsByProductId } from '../../services/productService';
-import {
-  saveOrdersAfterPay,
-  savePurchaseProduct,
-} from '../../services/orderService';
+import { saveOrdersAfterPay, savePurchaseProduct } from '../../services/orderService';
 import { notifyMessage } from '../../utils/error-toast-API';
 import { HeaderCoin } from '../../components';
 import Toast from 'react-native-toast-message';
@@ -42,15 +39,12 @@ const PaynowAfterEnroll = () => {
   const [addOn, setAddOn] = useState([]);
   const selectedCoupon = useSelector((state) => state.coupon.couponDetails);
   const coinCount = useSelector((state) => state.coinStore.coinContainer);
-  const selectedGoals = useSelector(
-    (state) => state.myGoalData.chooseMyGoalDataContainer
-  );
+  const selectedGoals = useSelector((state) => state.myGoalData.chooseMyGoalDataContainer);
 
   useEffect(() => {
     if (selectedCoupon) {
       const discountedValue =
-        productInfo.totalPriceAfterDiscount *
-        (selectedCoupon.discountValue.discountValue / 100);
+        productInfo.totalPriceAfterDiscount * (selectedCoupon.discountValue.discountValue / 100);
       const discount =
         discountedValue > selectedCoupon.discountValue.maximumDiscountedAmount
           ? selectedCoupon.discountValue.maximumDiscountedAmount
@@ -229,19 +223,13 @@ const PaynowAfterEnroll = () => {
     <View style={[Layout.container]}>
       {isLoading ? (
         <View style={styles.loader}>
-          <ActivityIndicator
-            size="large"
-            color={Colors.buttonBackgroundColor}
-          />
+          <ActivityIndicator size="large" color={Colors.buttonBackgroundColor} />
         </View>
       ) : (
         <View style={{ flex: 1 }}>
           <ScrollView
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={[
-              Layout.paddingForFullScreen,
-              { paddingBottom: 100 },
-            ]}
+            contentContainerStyle={[Layout.paddingForFullScreen, { paddingBottom: 100 }]}
           >
             <View
               style={[
@@ -252,13 +240,7 @@ const PaynowAfterEnroll = () => {
               ]}
             >
               <TouchableOpacity onPress={() => navigation.goBack()}>
-                <View
-                  style={[
-                    Layout.row,
-                    Layout.alignItemsCenter,
-                    { display: 'flex' },
-                  ]}
-                >
+                <View style={[Layout.row, Layout.alignItemsCenter, { display: 'flex' }]}>
                   <Image
                     style={{
                       width: 7,
@@ -307,13 +289,7 @@ const PaynowAfterEnroll = () => {
                 },
               ]}
             >
-              <View
-                style={[
-                  Layout.display,
-                  Layout.rowCenter,
-                  Layout.justifyContentBetween,
-                ]}
-              >
+              <View style={[Layout.display, Layout.rowCenter, Layout.justifyContentBetween]}>
                 <Text
                   style={[
                     Fonts.fontSizeExtraSmall,
@@ -424,12 +400,7 @@ const PaynowAfterEnroll = () => {
                     },
                   ]}
                 >
-                  <View
-                    style={[
-                      Layout.rowHCenter,
-                      { justifyContent: 'space-between' },
-                    ]}
-                  >
+                  <View style={[Layout.rowHCenter, { justifyContent: 'space-between' }]}>
                     <View style={{ width: '80%' }}>
                       <Text
                         style={[
@@ -505,22 +476,10 @@ const PaynowAfterEnroll = () => {
                   {},
                 ]}
               >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                   Item total
                 </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                   ₹ {Math.floor(productInfo?.totalPriceAfterDiscount).toFixed(2)}
                 </Text>
               </View>
@@ -540,20 +499,12 @@ const PaynowAfterEnroll = () => {
                     ]}
                   >
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       Applied Coupon - {selectedCoupon?.code}
                     </Text>
                     <Text
-                      style={[
-                        Fonts.fontSizeTiny,
-                        Fonts.fontWeightSmall,
-                        { color: Colors.white },
-                      ]}
+                      style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}
                     >
                       {(Math.round(couponDiscount * 100) / 100).toFixed(2)}
                     </Text>
@@ -574,23 +525,9 @@ const PaynowAfterEnroll = () => {
               >
                 <View>
                   <View style={[Layout.row, Layout.alignItemsCenter]}>
-                    <TouchableOpacity
-                      onPress={() => handleToggle()}
-                      activeOpacity={0.8}
-                    >
-                      <View
-                        style={[
-                          styles.checkbox,
-                          isChecked && styles.checkboxChecked,
-                        ]}
-                      >
-                        {isChecked && (
-                          <Ionicons
-                            name="checkmark-outline"
-                            size={18}
-                            color="black"
-                          />
-                        )}
+                    <TouchableOpacity onPress={() => handleToggle()} activeOpacity={0.8}>
+                      <View style={[styles.checkbox, isChecked && styles.checkboxChecked]}>
+                        {isChecked && <Ionicons name="checkmark-outline" size={18} color="black" />}
                       </View>
                     </TouchableOpacity>
                     <Text
@@ -604,13 +541,7 @@ const PaynowAfterEnroll = () => {
                     </Text>
                   </View>
                 </View>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                   {usedCoin}/{coinCount}
                 </Text>
               </View>
@@ -624,24 +555,12 @@ const PaynowAfterEnroll = () => {
                   { marginTop: '3%' },
                 ]}
               >
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
                   Total
                 </Text>
-                <Text
-                  style={[
-                    Fonts.fontSizeTiny,
-                    Fonts.fontWeightSmall,
-                    { color: Colors.white },
-                  ]}
-                >
-                  {/* ₹ {getTotalAmount(productInfo?.totalPriceAfterDiscount)}.00 */}
-                  ₹ {parseFloat(totalAmount+"").toFixed(2)}
+                <Text style={[Fonts.fontSizeTiny, Fonts.fontWeightSmall, { color: Colors.white }]}>
+                  {/* ₹ {getTotalAmount(productInfo?.totalPriceAfterDiscount)}.00 */}₹{' '}
+                  {parseFloat(totalAmount + '').toFixed(2)}
                 </Text>
               </View>
             </View>
@@ -733,13 +652,9 @@ const PaynowAfterEnroll = () => {
                   Layout.justifyContentCenter,
                   { backgroundColor: Colors.buttonBackgroundColor },
                 ]}
-                onPress={() =>
-                  goToProductInfositeAfterEnrollment(productInfo?.id)
-                }
+                onPress={() => goToProductInfositeAfterEnrollment(productInfo?.id)}
               >
-                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>
-                  PAY NOW
-                </Text>
+                <Text style={[Fonts.fontSizeRegular, Fonts.fontWeightLarge]}>PAY NOW</Text>
               </TouchableOpacity>
             </View>
           </View>

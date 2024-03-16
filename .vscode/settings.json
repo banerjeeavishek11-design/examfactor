@@ -2,4 +2,9 @@
   "cSpell.words": ["Gamify"],
   "java.configuration.updateBuildConfiguration": "disabled",
   "files.eol": "\n",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true
 }

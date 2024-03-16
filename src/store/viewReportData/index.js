@@ -1,11 +1,11 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   viewReportContainer: [],
 };
 
 const viewReportSlice = createSlice({
-  name: "viewReport",
+  name: 'viewReport',
   initialState,
   reducers: {
     showViewReport(state, action) {
