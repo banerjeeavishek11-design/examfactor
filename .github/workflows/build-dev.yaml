@@ -82,9 +82,12 @@ jobs:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
-
-      - name: Display directory tree
-        uses: nodakai/tree-command@v1
+          
+      - name: Install tree command
+        run: sudo apt-get install tree
+      
+      - name: Display directory structure
+        run: tree android/app/build/
         
       - name: Archive Test Results
         if: always()
