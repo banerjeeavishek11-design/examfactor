@@ -83,6 +83,9 @@ jobs:
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
 
+      - name: Display directory tree
+        uses: nodakai/tree-command@2.0.2
+        
       - name: Archive Test Results
         if: always()
         uses: actions/upload-artifact@v3
